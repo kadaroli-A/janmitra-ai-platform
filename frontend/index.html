@@ -114,7 +114,7 @@
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             </svg>
                         </div>
-                        <span class="feature-label" id="feature-secure-label">Scam Protection</span>
+                        <span class="feature-label" id="feature-secure-label">Scheme Catalog</span>
                     </div>
                     <div class="feature-card" id="feature-ai">
                         <div class="feature-icon">
@@ -123,7 +123,7 @@
                                     d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                             </svg>
                         </div>
-                        <span class="feature-label" id="feature-ai-label">AI Agent Reasoning</span>
+                        <span class="feature-label" id="feature-ai-label">Rule-Based Demo</span>
                     </div>
                 </div>
 
@@ -146,6 +146,7 @@
                 </div>
 
                 <!-- INPUT MODE SELECTOR -->
+                <p class="page-desc hidden" id="voice-notice" role="status" aria-live="polite"></p>
                 <div class="input-mode-selector" id="input-mode-selector">
                     <p class="mode-selector-label" id="mode-selector-label">Select your input mode</p>
                     <div class="mode-buttons">
@@ -190,11 +191,13 @@
                         <p class="listening-text" id="listening-text">Listening...</p>
                     </div>
 
+                </div>
+
                     <!-- AI DETECTED DETAILS CARD -->
                     <div class="ai-detected-card hidden" id="ai-detected-card">
                         <div class="detected-header">
                             <span class="detected-icon">🧠</span>
-                            <h3 class="detected-title" id="detected-title">AI Detected Details</h3>
+                            <h3 class="detected-title" id="detected-title">Review Transcribed Details</h3>
                         </div>
                         <div class="detected-grid" id="detected-grid">
                             <!-- Dynamic detected fields will be inserted here -->
@@ -203,8 +206,6 @@
                             <span id="edit-detected-text">Edit Details</span>
                         </button>
                     </div>
-                </div>
-
                 <!-- MANUAL FORM MODE (EXISTING FORM) -->
                 <div class="manual-mode-container hidden" id="manual-mode-container">
                     <!-- Google Forms-Style Form -->
@@ -352,7 +353,7 @@
             </div>
         </section>
 
-        <!-- PAGE 3: AI Agent Reasoning + Results -->
+        <!-- PAGE 3: Rule-Based Demo + Results -->
         <section class="page page-reasoning hidden" id="page-3">
             <div class="page-content">
                 <div class="page-header">

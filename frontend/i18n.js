@@ -12,8 +12,8 @@ const I18N = {
         langSelectLabel: "Choose your language",
         featureVoice: "Voice First",
         featureLang: "3 Languages",
-        featureSecure: "Scam Protection",
-        featureAI: "AI Agent Reasoning",
+        featureSecure: "Scheme Catalog",
+        featureAI: "Rule-Based Demo",
         startBtn: "Start Analysis",
         introVoiceBtn: "Listen",
         // Voice guidance - Page 1
@@ -44,7 +44,7 @@ const I18N = {
         aiDetectedTitle: "AI Detected Details",
         editDetectedText: "Edit Details",
         // Page 3
-        page3Title: "AI Agent Reasoning",
+        page3Title: "Rule-Based Demo",
         page3Desc: "I'm analyzing your profile against all schemes. Watch my reasoning process below.",
         explainBtn: "See Detailed Explanations",
         voicePage3: "I am now analyzing your information against all government schemes. Please wait while I find the best matches for you.",
@@ -108,8 +108,8 @@ const I18N = {
         langSelectLabel: "अपनी भाषा चुनें",
         featureVoice: "आवाज़ पहले",
         featureLang: "3 भाषाएं",
-        featureSecure: "धोखाधड़ी सुरक्षा",
-        featureAI: "AI एजेंट तर्क",
+        featureSecure: "योजना सूची",
+        featureAI: "नियम आधारित डेमो",
         startBtn: "विश्लेषण शुरू करें",
         introVoiceBtn: "सुनें",
         // Voice guidance - Page 1
@@ -140,7 +140,7 @@ const I18N = {
         aiDetectedTitle: "AI द्वारा पहचाना गया विवरण",
         editDetectedText: "विवरण संपादित करें",
         // Page 3
-        page3Title: "AI एजेंट तर्क प्रक्रिया",
+        page3Title: "नियम आधारित डेमो प्रक्रिया",
         page3Desc: "मैं सभी योजनाओं के खिलाफ आपकी प्रोफ़ाइल का विश्लेषण कर रहा हूँ। नीचे मेरी तर्क प्रक्रिया देखें।",
         explainBtn: "विस्तृत स्पष्टीकरण देखें",
         voicePage3: "मैं अब सभी सरकारी योजनाओं के विरुद्ध आपकी जानकारी का विश्लेषण कर रहा हूँ। कृपया प्रतीक्षा करें।",
@@ -204,8 +204,8 @@ const I18N = {
         langSelectLabel: "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
         featureVoice: "குரல் முதலில்",
         featureLang: "3 மொழிகள்",
-        featureSecure: "மோசடி பாதுகாப்பு",
-        featureAI: "AI முகவர் ஆராய்ச்சி",
+        featureSecure: "திட்டப் பட்டியல்",
+        featureAI: "விதி சார்ந்த மாதிரி",
         startBtn: "பகுப்பாய்வைத் தொடங்கு",
         introVoiceBtn: "கேளுங்கள்",
         // Voice guidance - Page 1
@@ -236,7 +236,7 @@ const I18N = {
         aiDetectedTitle: "AI கண்டறிந்த விவரங்கள்",
         editDetectedText: "விவரங்களைத் திருத்து",
         // Page 3
-        page3Title: "AI முகவர் ஆராய்ச்சி செயல்முறை",
+        page3Title: "விதி சார்ந்த மாதிரி செயல்முறை",
         page3Desc: "அனைத்து திட்டங்களுக்கு எதிராக உங்கள் சுயவிவரத்தை பகுப்பாய்வு செய்கிறேன். கீழே எனது ஆராய்ச்சி செயல்முறையைப் பாருங்கள்.",
         explainBtn: "விரிவான விளக்கங்களைப் பாருங்கள்",
         voicePage3: "நான் இப்போது அனைத்து அரசுத் திட்டங்களுக்கு எதிராக உங்கள் தகவலை பகுப்பாய்வு செய்கிறேன். தயவுசெய்து காத்திருங்கள்.",

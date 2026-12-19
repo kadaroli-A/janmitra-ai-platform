@@ -41,21 +41,12 @@ function prepareSpeechText(text) {
 }
 let availableVoices = [];
 
-function loadVoices() {
-    availableVoices = synthesis.getVoices();
-}
-
-loadVoices();
-
-if (speechSynthesis.onvoiceschanged !== undefined) {
-    speechSynthesis.onvoiceschanged = loadVoices;
-}
 let collectedRawText = '';
 let analysisResults = null;
 let activeGuideSchemeIndex = 0;
 let chatbotOpen = false;
 let currentInputMode = 'voice'; // 'voice' or 'manual'
-let fullVoiceRecognition = null;
+let activeVoiceCapture = null;
 let detectedData = {};
 
 // ============================================
@@ -104,6 +95,7 @@ function resetAssistantState() {
 // ---- Initialize ----
 document.addEventListener('DOMContentLoaded', () => {
     initSpeechRecognition();
+    document.documentElement.classList.toggle('janmitra-voice-input', Boolean(recognition) && window.isSecureContext !== false);
     initKeyboardHandlers();
     loadVoices();
     if (synthesis) { synthesis.onvoiceschanged = loadVoices; }
@@ -124,131 +116,141 @@ document.addEventListener('DOMContentLoaded', () => {
 // ---- Voice Loading ----
 function loadVoices() {
     if (!synthesis) return;
-    availableVoices = synthesis.getVoices();
+    availableVoices = synthesis.getVoices() || [];
+}
+
+const VOICE_LOCALES = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN' };
+const VOICE_TEXT = {
+    en: {
+        blocked: 'Microphone permission is off. Enter your details manually, or allow access in your browser.',
+        unavailable: 'Voice input is unavailable here. You can enter your details manually.',
+        retry: 'No speech was captured. Try the microphone again or enter your details manually.',
+        noVoice: 'Read-aloud is unavailable in this language on this device. The text is still available.',
+        field: 'That field could not be recognized. Please type or select its value.'
+    },
+    hi: {
+        blocked: 'माइक्रोफ़ोन की अनुमति बंद है। जानकारी टाइप करें या ब्राउज़र में अनुमति दें।',
+        unavailable: 'यहाँ आवाज़ इनपुट उपलब्ध नहीं है। आप जानकारी टाइप कर सकते हैं।',
+        retry: 'आवाज़ नहीं मिली। फिर से बोलें या जानकारी टाइप करें।',
+        noVoice: 'इस डिवाइस में इस भाषा की आवाज़ उपलब्ध नहीं है। आप टेक्स्ट पढ़ सकते हैं।',
+        field: 'यह जानकारी समझ नहीं आई। इसे टाइप करें या चुनें।'
+    },
+    ta: {
+        blocked: 'மைக் அனுமதி இல்லை. விவரங்களை டைப் செய்யலாம் அல்லது உலாவியில் மைக்கை அனுமதிக்கலாம்.',
+        unavailable: 'இங்கே குரல் உள்ளீடு கிடைக்கவில்லை. விவரங்களை டைப் செய்யலாம்.',
+        retry: 'குரல் பதிவாகவில்லை. மீண்டும் பேசிப் பாருங்கள் அல்லது விவரங்களை டைப் செய்யுங்கள்.',
+        noVoice: 'இந்தச் சாதனத்தில் இந்த மொழியில் வாசிக்கும் குரல் இல்லை. உரையைப் படிக்கலாம்.',
+        field: 'இந்த விவரம் புரியவில்லை. அதை டைப் செய்யுங்கள் அல்லது பட்டியலில் தேர்ந்தெடுங்கள்.'
+    }
+};
+
+function voiceMessage(key, lang = currentLang) {
+    return (VOICE_TEXT[lang] || VOICE_TEXT.en)[key];
 }
 
 function findVoiceForLang(lang) {
-    if (!availableVoices.length) availableVoices = synthesis ? synthesis.getVoices() : [];
-    const langMap = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN' };
-    const targetLang = langMap[lang] || 'en-IN';
-    const prefix = lang === 'en' ? 'en' : lang === 'hi' ? 'hi' : 'ta';
-    
-    // Try exact match first
-    let voice = availableVoices.find(v => v.lang === targetLang);
-    if (voice) return voice;
-    
-    // Try language prefix match
-    voice = availableVoices.find(v => v.lang.startsWith(prefix));
-    if (voice) return voice;
-    
-    // For Tamil, try multiple patterns
-    if (lang === 'ta') {
-        voice = availableVoices.find(v => 
-            v.name.toLowerCase().includes('tamil') || 
-            v.lang.includes('ta') ||
-            v.name.toLowerCase().includes('ta-in')
-        );
-        if (voice) return voice;
-    }
-    
-    // Try name-based search
-    voice = availableVoices.find(v => v.name.toLowerCase().includes(prefix === 'ta' ? 'tamil' : prefix === 'hi' ? 'hindi' : 'india'));
-    if (voice) return voice;
-    
-    // Fallback to en-IN
-    voice = availableVoices.find(v => v.lang === 'en-IN');
-    if (voice) return voice;
-    
-    // Last resort: any English voice
-    return availableVoices.find(v => v.lang.startsWith('en')) || null;
+    loadVoices();
+    const target = (VOICE_LOCALES[lang] || VOICE_LOCALES.en).toLowerCase();
+    const prefix = target.split('-')[0];
+    const languageOf = voice => (voice.lang || '').toLowerCase().replaceAll('_', '-');
+    return availableVoices.find(v => languageOf(v) === target)
+        || availableVoices.find(v => languageOf(v).split('-')[0] === prefix)
+        || null;
 }
 
-// ---- Speech Synthesis ----
+function setVoiceNotice(key, lang = currentLang) {
+    const notice = document.getElementById('voice-notice');
+    if (!notice || (key === 'noVoice' && notice.dataset.kind && notice.dataset.kind !== 'noVoice')) return;
+    notice.dataset.kind = key || '';
+    notice.textContent = key ? voiceMessage(key, lang) : '';
+    notice.classList.toggle('hidden', !key);
+}
+
 function speakText(text, lang) {
-    try {
-        if (!synthesis || typeof synthesis.speak !== 'function') return;
-      synthesis.cancel();
-
-// stop backend audio if playing
-if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
+    const speechAvailable = synthesis && typeof window.SpeechSynthesisUtterance === 'function';
+    if (activeVoiceCapture || !text || !speechAvailable) return;
+    const selectedVoice = findVoiceForLang(lang);
+    if (!selectedVoice && availableVoices.length > 0) {
+        setVoiceNotice('noVoice', lang);
+        return;
+    }
+    stopSpeech();
+    const utterance = new SpeechSynthesisUtterance(prepareSpeechText(text));
+    utterance.lang = VOICE_LOCALES[lang] || VOICE_LOCALES.en;
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.rate = { en: 0.9, hi: 0.85, ta: 0.8 }[lang] || 0.9;
+    utterance.onerror = event => {
+        if (!['interrupted', 'canceled'].includes(event.error)) setVoiceNotice('noVoice', lang);
+    };
+    try { synthesis.speak(utterance); }
+    catch (_) { setVoiceNotice('noVoice', lang); }
 }
-        let speechText = prepareSpeechText(text);
-        
-        // Fix pronunciation for speech-only text (UI text remains unchanged)
-        speechText = speechText.replace(/\bAI\b/g, "A I");
-        speechText = speechText.replace(/\bPMAY\b/g, "P M A Y");
-        speechText = speechText.replace(/\bUPI\b/g, "U P I");
-        speechText = speechText.replace(/\bCSC\b/g, "C S C");
-        speechText = speechText.replace(/\bAPI\b/g, "A P I");
-        speechText = speechText.replace(/\bGST\b/g, "G S T");
-        speechText = speechText.replace(/\bKYC\b/g, "K Y C");
-        speechText = speechText.replace(/\bOTP\b/g, "O T P");
-        
-       const utterance = new SpeechSynthesisUtterance(speechText);
-       const voices = synthesis.getVoices();
 
-if (currentLang === "hi") {
-    const hindiVoice = voices.find(v => v.lang.includes("hi"));
-    if (hindiVoice) {
-        utterance.voice = hindiVoice;
-        utterance.lang = "hi-IN";
+function stopSpeech() {
+    try { synthesis?.cancel(); } catch (_) {}
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
     }
 }
 
-if (currentLang === "en") {
-    const englishVoice = voices.find(v => v.lang.includes("en"));
-    if (englishVoice) {
-        utterance.voice = englishVoice;
-        utterance.lang = "en-IN";
+function cancelVoiceCapture() {
+    if (!activeVoiceCapture) return;
+    const capture = activeVoiceCapture;
+    capture.finish();
+    try { capture.recognizer.abort(); } catch (_) {}
+}
+
+function captureVoice({ onTranscript, onFailure, onFinish = () => {} }) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR || window.isSecureContext === false) {
+        onFinish();
+        onFailure('unavailable');
+        return;
     }
-}
-       if (currentLang === "en") {
-    utterance.lang = "en-IN";
-}
-
-if (currentLang === "hi") {
-    utterance.lang = "hi-IN";
-}
-
-if (currentLang === "ta") {
-    utterance.lang = "ta-IN";
-}
-        const langMap = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN' };
-        utterance.lang = langMap[lang] || 'en-IN';
-        
-        // Adjust rate and pitch for better Tamil pronunciation
-        if (lang === 'ta') {
-            utterance.rate = 0.8; // Slower for Tamil
-            utterance.pitch = 1.1; // Slightly higher pitch
-        } else if (lang === 'hi') {
-            utterance.rate = 0.85;
-            utterance.pitch = 1;
-        } else {
-            utterance.rate = 0.9;
-            utterance.pitch = 1;
+    cancelVoiceCapture();
+    stopSpeech();
+    let recognizer;
+    try { recognizer = new SR(); }
+    catch (_) {
+        onFinish();
+        onFailure('unavailable');
+        return;
+    }
+    recognizer.lang = VOICE_LOCALES[currentLang] || VOICE_LOCALES.en;
+    recognizer.continuous = false;
+    recognizer.interimResults = false;
+    let deadline;
+    const capture = {
+        recognizer,
+        finish() {
+            if (activeVoiceCapture !== capture) return false;
+            activeVoiceCapture = null;
+            clearTimeout(deadline);
+            onFinish();
+            return true;
         }
-        
-        utterance.volume = 1;
-        const selectedVoice = findVoiceForLang(lang);
-        if (selectedVoice) {
-            utterance.voice = selectedVoice;
-            console.log(`Using voice: ${selectedVoice.name} (${selectedVoice.lang}) for language: ${lang}`);
-        } else {
-            console.warn(`No suitable voice found for language: ${lang}`);
-        }
-        utterance.onerror = (e) => {
-    if (e.error !== "interrupted") {
-        console.warn("TTS error:", e.error);
-    }
-};
-        window.speechSynthesis.cancel();
-        synthesis.speak(utterance);
-    } catch (err) { console.warn('TTS failed:', err); }
+    };
+    activeVoiceCapture = capture;
+    const fail = reason => { if (capture.finish()) onFailure(reason); };
+    recognizer.onresult = event => {
+        const transcript = event.results?.[event.resultIndex ?? 0]?.[0]?.transcript?.trim();
+        if (!transcript) { fail('retry'); return; }
+        if (capture.finish()) onTranscript(transcript);
+    };
+    recognizer.onerror = ({ error }) => {
+        if (error === 'aborted') { capture.finish(); return; }
+        fail(['not-allowed', 'service-not-allowed'].includes(error) ? 'blocked' :
+            ['network', 'language-not-supported', 'audio-capture'].includes(error) ? 'unavailable' : 'retry');
+    };
+    recognizer.onend = () => fail('retry');
+    deadline = setTimeout(() => {
+        fail('retry');
+        try { recognizer.abort(); } catch (_) {}
+    }, 15000);
+    try { recognizer.start(); }
+    catch (_) { fail('unavailable'); }
 }
-
-function stopSpeech() { try { if (synthesis) synthesis.cancel(); } catch (e) { } }
 
 // ---- Speech Recognition ----
 function initSpeechRecognition() {
@@ -313,6 +315,8 @@ function initKeyboardHandlers() {
 //  LANGUAGE SELECTION
 // ============================================
 function selectLanguage(lang) {
+    cancelVoiceCapture();
+    setVoiceNotice(null);
     currentLang = lang;
     document.querySelectorAll('.language-card').forEach(card => {
         card.classList.toggle('active', card.dataset.lang === lang);
@@ -356,6 +360,7 @@ function getEstimatedSpeechDuration(text) {
 //  PAGE NAVIGATION
 // ============================================
 function navigateToPage(pageNum) {
+    cancelVoiceCapture();
     for (let i = 1; i <= 5; i++) {
         const page = document.getElementById(`page-${i}`);
         if (page) { page.classList.add('hidden'); page.classList.remove('active'); }
@@ -406,7 +411,8 @@ function startAnalysis() {
 // ============================================
 //  INPUT MODE SELECTION (PAGE 2)
 // ============================================
-function selectInputMode(mode) {
+function selectInputMode(mode, announce = true) {
+    cancelVoiceCapture();
     currentInputMode = mode;
     
     // Update button states
@@ -418,19 +424,21 @@ function selectInputMode(mode) {
     const manualContainer = document.getElementById('manual-mode-container');
     
     if (mode === 'voice') {
+        document.getElementById('ai-detected-card')?.classList.add('hidden');
         voiceContainer.classList.remove('hidden');
         manualContainer.classList.add('hidden');
-        speakVoiceInstructions();
+        if (announce) speakVoiceInstructions();
     } else {
         voiceContainer.classList.add('hidden');
         manualContainer.classList.remove('hidden');
-        speakText(t('voicePage2Manual', currentLang), currentLang);
+        if (announce) speakText(t('voicePage2Manual', currentLang), currentLang);
     }
 }
 
 function initializeInputMode() {
-    // Default to voice mode
-    selectInputMode('voice');
+    const supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition) && window.isSecureContext !== false;
+    selectInputMode(supported ? 'voice' : 'manual');
+    if (!supported) setVoiceNotice('unavailable');
 }
 
 function speakVoiceInstructions() {
@@ -455,129 +463,27 @@ function speakVoiceInstructions() {
 //  FULL VOICE INPUT MODE
 // ============================================
 function startFullVoiceInput() {
-    if (!recognition) {
-        showToast('⚠️', t('voiceNotSupported', currentLang));
-        return;
-    }
-    
-    // Safety check: ensure we're on the correct page
-    const voiceMicBig = document.getElementById('voice-mic-big');
-    const listeningIndicator = document.getElementById('voice-listening-indicator');
-    
-    if (!voiceMicBig || !listeningIndicator) {
-        console.warn('Voice UI elements not found. User may not be on the input page.');
-        return;
-    }
-    
-    // Set assistant to listening state
-    setAssistantState('listening');
+    if (activeVoiceCapture) { cancelVoiceCapture(); return; }
+    const mic = document.getElementById('voice-mic-big');
+    const indicator = document.getElementById('voice-listening-indicator');
+    if (!mic || !indicator) return;
+    setVoiceNotice(null);
+    mic.classList.add('listening');
+    indicator.classList.remove('hidden');
     setFloatingAssistantState('robotListening');
-    
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-        showToast('⚠️', t('voiceNotSupported', currentLang));
-        return;
-    }
-    
-    fullVoiceRecognition = new SR();
-    fullVoiceRecognition.continuous = false;
-    fullVoiceRecognition.interimResults = false;
-    
-    const langMap = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN' };
-    fullVoiceRecognition.lang = langMap[currentLang] || 'en-IN';
-    
-    // Show listening indicator with updated text
-    voiceMicBig.classList.add('listening');
-    listeningIndicator.classList.remove('hidden');
-    
-    // Update listening text to "Listening... Speak your details"
-    const listeningText = currentLang === 'hi' 
-        ? 'सुन रहा हूँ... अपनी जानकारी बताएं' 
-        : currentLang === 'ta' 
-        ? 'கேட்கிறேன்... உங்கள் விவரங்களை சொல்லுங்கள்' 
-        : 'Listening... Speak your details';
-    const listeningTextEl = document.getElementById('listening-text');
-    if (listeningTextEl) {
-        listeningTextEl.textContent = listeningText;
-    }
-    
-    fullVoiceRecognition.onstart = () => {
-        console.log('Full voice input started');
-    };
-    
-    fullVoiceRecognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        
-        // Show processing state
-        showProcessingState();
-        
-        // Parse the transcript after a brief delay to show processing
-        setTimeout(() => {
-            processVoiceTranscript(transcript);
-        }, 1000);
-    };
-    
-    fullVoiceRecognition.onerror = (event) => {
-        console.error('Voice recognition error:', event.error);
-        stopFullVoiceInput();
-        showToast('⚠️', t('voiceNotSupported', currentLang));
-    };
-    
-    fullVoiceRecognition.onend = () => {
-        // Don't stop immediately - let processing state show
-        const micBtn = document.getElementById('voice-mic-big');
-        if (micBtn) micBtn.classList.remove('listening');
-    };
-    
-    try {
-        fullVoiceRecognition.start();
-    } catch (e) {
-        console.error('Failed to start voice recognition:', e);
-        stopFullVoiceInput();
-        showToast('⚠️', 'Voice input failed. Please try again.');
-    }
-}
-
-function showProcessingState() {
-    const listeningIndicator = document.getElementById('voice-listening-indicator');
-    const listeningTextEl = document.getElementById('listening-text');
-    const micBtn = document.getElementById('voice-mic-big');
-    
-    if (listeningIndicator && listeningTextEl) {
-        // Update text to show processing
-        const processingText = currentLang === 'hi' 
-            ? 'AI के साथ आपकी आवाज़ को प्रोसेस कर रहे हैं...' 
-            : currentLang === 'ta' 
-            ? 'AI உடன் உங்கள் குரலை செயலாக்குகிறது...' 
-            : 'Processing your voice with AI...';
-        
-        listeningTextEl.textContent = processingText;
-        
-        // Change button to processing state
-        if (micBtn) {
-            micBtn.classList.remove('listening');
-            micBtn.classList.add('processing');
+    captureVoice({
+        onTranscript: processVoiceTranscript,
+        onFailure: reason => {
+            selectInputMode('manual', false);
+            setVoiceNotice(reason);
+            showToast('🎤', voiceMessage(reason));
+        },
+        onFinish: () => {
+            mic.classList.remove('listening', 'processing');
+            indicator.classList.add('hidden');
+            resetAssistantState();
         }
-        
-        // Set assistant to thinking state
-        setAssistantState('thinking');
-        setFloatingAssistantState('robotThinking');
-    }
-}
-
-function stopFullVoiceInput() {
-    const micBtn = document.getElementById('voice-mic-big');
-    const listeningIndicator = document.getElementById('voice-listening-indicator');
-    
-    // Safety checks to prevent errors if elements don't exist
-    if (micBtn) {
-        micBtn.classList.remove('listening');
-        micBtn.classList.remove('processing');
-    }
-    if (listeningIndicator) listeningIndicator.classList.add('hidden');
-    
-    // Reset assistant to idle state
-    resetAssistantState();
+    });
 }
 
 function processVoiceTranscript(transcript) {
@@ -592,13 +498,12 @@ function processVoiceTranscript(transcript) {
         age: parsed.age,
         gender: parsed.gender,
         occupation: parsed.occupation,
-        state: parsed.state
+        state: parsed.state || extractStateFromSpeech(transcript)
     };
     
     // Display detected details
+    selectInputMode('manual', false);
     displayDetectedDetails(detectedData);
-    
-    // Auto-fill form
     autoFillForm(detectedData);
     
     // Voice confirmation
@@ -640,12 +545,6 @@ function extractName(text, lang) {
     return '';
 }
 
-function extractMobile(text) {
-    // Extract 10-digit mobile number
-    const match = text.match(/\b\d{10}\b/);
-    return match ? match[0] : '';
-}
-
 function displayDetectedDetails(data) {
     const card = document.getElementById('ai-detected-card');
     const grid = document.getElementById('detected-grid');
@@ -684,10 +583,10 @@ function displayDetectedDetails(data) {
     const detectedTitle = document.getElementById('detected-title');
     if (detectedTitle) {
         detectedTitle.textContent = lang === 'hi' 
-            ? 'AI द्वारा पहचाने गए विवरण' 
+            ? 'पहचाने गए विवरण की समीक्षा करें'
             : lang === 'ta' 
-            ? 'AI கண்டறிந்த விவரங்கள்' 
-            : 'AI Detected Details';
+            ? 'பதிவான விவரங்களைச் சரிபாருங்கள்'
+            : 'Review Transcribed Details';
     }
     
     // Update button text for "Edit Details"
@@ -744,30 +643,15 @@ function displayDetectedDetails(data) {
 }
 
 function confirmDetectedDetails() {
-    const lang = currentLang;
-    
-    // Auto-fill form with detected data
-    autoFillForm(detectedData);
-    
-    // Voice confirmation
-    const confirmMsg = lang === 'hi' 
-        ? 'विवरण की पुष्टि हो गई। अब योजनाओं का विश्लेषण कर रहे हैं।'
-        : lang === 'ta'
-        ? 'விவரங்கள் உறுதிப்படுத்தப்பட்டன. இப்போது திட்டங்களை பகுப்பாய்வு செய்கிறது.'
-        : 'Details confirmed. Analyzing schemes now.';
-    
-    speakText(confirmMsg, lang);
-    
-    // Update collectedProfile with detected data
-    collectedProfile.age = detectedData.age;
-    collectedProfile.gender = detectedData.gender;
-    collectedProfile.occupation = detectedData.occupation;
-    collectedProfile.state = detectedData.state;
-    
-    // Proceed to analysis page
-    setTimeout(() => {
-        runAgentAnalysis();
-    }, 1000);
+    // Submit the form as it looks now, not the old transcript snapshot.
+    const before = document.getElementById('applicant-form');
+    const missing = ['name', 'age', 'gender', 'occupation', 'state'].filter(key => !document.getElementById('input-' + key)?.value);
+    if (missing.length) {
+        askFollowUpQuestion(missing);
+        document.getElementById('input-' + missing[0])?.focus();
+        return;
+    }
+    if (before.reportValidity()) submitApplicantForm();
 }
 
 function autoFillForm(data) {
@@ -1526,25 +1410,29 @@ function processChatbotQuery(query, lang) {
 }
 
 function toggleChatbotMic() {
-    if (!recognition) { showToast('⚠️', t('voiceNotSupported', currentLang)); return; }
-    const langMap = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN' };
-    const chatRecognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-    chatRecognition.lang = langMap[currentLang] || 'en-IN';
-    chatRecognition.continuous = false;
-    chatRecognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        document.getElementById('chatbot-input').value = transcript;
-        sendChatbotMessage();
-    };
-    chatRecognition.onerror = () => showToast('⚠️', t('voiceNotSupported', currentLang));
-    try { chatRecognition.start(); } catch (e) { }
+    if (activeVoiceCapture) { cancelVoiceCapture(); return; }
+    const input = document.getElementById('chatbot-input');
+    captureVoice({
+        onTranscript: transcript => {
+            input.value = transcript;
+            input.focus();
+        },
+        onFailure: reason => {
+            showToast('🎤', voiceMessage(reason));
+            input.focus();
+        }
+    });
 }
 
 // ============================================
 //  RESTART FLOW
 // ============================================
 function restartFlow() {
+    cancelVoiceCapture();
     stopSpeech();
+    document.getElementById('applicant-form')?.reset();
+    document.getElementById('ai-detected-card')?.classList.add('hidden');
+    setVoiceNotice(null);
     resetConversationState();
     collectedRawText = '';
     analysisResults = null;
@@ -1642,6 +1530,11 @@ function updateFormLabels(lang) {
     if (optOther) optOther.textContent = getFormLabel('genderOther', lang);
     
     if (submitText) submitText.textContent = getFormLabel('submitForm', lang);
+    for (const field of ['name', 'age', 'occupation', 'state']) {
+        const label = document.getElementById('label-' + field)?.textContent;
+        const button = document.getElementById('input-' + field)?.parentElement.querySelector('.voice-input-btn');
+        if (button && label) button.setAttribute('aria-label', label + ' · 🎤');
+    }
 }
 
 // Get realistic scheme icons
@@ -1770,171 +1663,36 @@ function getRealisticSchemeImage(schemeId) {
 // ============================================
 //  ENHANCED VOICE INPUT FOR COMPREHENSIVE PARSING
 // ============================================
-let currentVoiceField = null;
-let fieldVoiceRecognition = null;
 
 function startVoiceInput(fieldType) {
-    if (!recognition) {
-        showToast('⚠️', t('voiceNotSupported', currentLang));
-        return;
-    }
-    
-    // Safety check: ensure voice status element exists
-    const voiceStatus = document.getElementById('voice-status');
-    if (!voiceStatus) {
-        console.warn('Voice status element not found. User may not be on the input page.');
-        return;
-    }
-    
-    currentVoiceField = fieldType;
-    
-    // Create new recognition instance for comprehensive voice input
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-        showToast('⚠️', t('voiceNotSupported', currentLang));
-        return;
-    }
-    
-    fieldVoiceRecognition = new SR();
-    fieldVoiceRecognition.continuous = false;
-    fieldVoiceRecognition.interimResults = false;
-    
-    const langMap = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN' };
-    fieldVoiceRecognition.lang = langMap[currentLang] || 'en-IN';
-    
-    // Show voice status
-    const voiceBtn = document.querySelector(`[onclick="startVoiceInput('${fieldType}')"]`);
-    
-    voiceStatus.classList.remove('hidden');
-    const voiceStatusText = document.getElementById('voice-status-text');
-    if (voiceStatusText) {
-        voiceStatusText.textContent = currentLang === 'hi' ? 'सुन रहा हूँ...' : currentLang === 'ta' ? 'கேட்கிறேன்...' : 'Listening...';
-    }
-    
-    if (voiceBtn) {
-        voiceBtn.classList.add('listening');
-    }
-    
-    fieldVoiceRecognition.onstart = () => {
-        console.log('Voice input started for field:', fieldType);
-    };
-    
-    fieldVoiceRecognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript.trim();
-        
-        // Process comprehensive voice input - extract ALL information
-        processComprehensiveVoiceInput(transcript);
-        
-        // Hide voice status
-        if (voiceStatus) voiceStatus.classList.add('hidden');
-        if (voiceBtn) voiceBtn.classList.remove('listening');
-    };
-    
-    fieldVoiceRecognition.onerror = (event) => {
-        console.error('Voice input error:', event.error);
-        if (voiceStatus) voiceStatus.classList.add('hidden');
-        if (voiceBtn) voiceBtn.classList.remove('listening');
-        
-        if (event.error === 'not-allowed') {
-            showToast('🎤', t('voiceNotSupported', currentLang));
-        } else {
-            showToast('⚠️', currentLang === 'hi' ? 'आवाज़ स्पष्ट नहीं सुनाई दी' : currentLang === 'ta' ? 'குரல் தெளிவாக கேட்கவில்லை' : 'Voice not clear, please try again');
-        }
-    };
-    
-    fieldVoiceRecognition.onend = () => {
-        if (voiceStatus) voiceStatus.classList.add('hidden');
-        if (voiceBtn) voiceBtn.classList.remove('listening');
-    };
-    
-    try {
-        fieldVoiceRecognition.start();
-    } catch (e) {
-        console.error('Failed to start voice recognition:', e);
-        showToast('⚠️', t('voiceNotSupported', currentLang));
-    }
-}
-
-function processComprehensiveVoiceInput(transcript) {
-    
-    // Extract ALL possible information from the voice input
-    const extractedData = extractAllInformationFromSpeech(transcript);
-    
-    // Fill all available fields
-    if (extractedData.name) {
-        const nameInput = document.getElementById('input-name');
-        if (nameInput) nameInput.value = extractedData.name;
-    }
-    
-    if (extractedData.age) {
-        const ageInput = document.getElementById('input-age');
-        if (ageInput) ageInput.value = extractedData.age;
-    }
-    
-    if (extractedData.gender) {
-        const genderSelect = document.getElementById('input-gender');
-        if (genderSelect) genderSelect.value = extractedData.gender;
-    }
-    
-    if (extractedData.state) {
-        const stateSelect = document.getElementById('input-state');
-        if (stateSelect) stateSelect.value = extractedData.state;
-    }
-    
-    if (extractedData.occupation) {
-        const occupationSelect = document.getElementById('input-occupation');
-        if (occupationSelect) occupationSelect.value = extractedData.occupation;
-    }
-    
-    // Check for missing information and ask follow-up questions
-    checkForMissingInformation(extractedData, transcript);
-}
-
-function extractAllInformationFromSpeech(transcript) {
-    const lowerTranscript = transcript.toLowerCase();
-    const extractedData = {};
-    
-    // Extract Name
-    extractedData.name = extractNameFromSpeech(transcript);
-    
-    // Extract Age
-    extractedData.age = extractAgeFromSpeech(transcript);
-    
-    // Extract Gender
-    extractedData.gender = extractGenderFromSpeech(transcript);
-    
-    // Extract State
-    extractedData.state = extractStateFromSpeech(transcript);
-    
-    // Extract Occupation
-    extractedData.occupation = extractOccupationFromSpeech(transcript);
-    
-    
-    return extractedData;
-}
-
-function extractGenderFromSpeech(transcript) {
-    return parseUserInput(transcript, currentLang).gender;
-}
-
-function checkForMissingInformation(extractedData, originalTranscript) {
-    const missingFields = [];
-    
-    if (!extractedData.name) missingFields.push('name');
-    if (!extractedData.age) missingFields.push('age');
-    if (!extractedData.gender) missingFields.push('gender');
-    if (!extractedData.state) missingFields.push('state');
-    if (!extractedData.occupation) missingFields.push('occupation');
-    
-    if (missingFields.length > 0) {
-        // Ask follow-up question for missing information
-        setTimeout(() => {
-            askFollowUpQuestion(missingFields);
-        }, 1000);
-    } else {
-        // All information extracted successfully
-        showToast('✅', currentLang === 'hi' ? 'सभी जानकारी सफलतापूर्वक भरी गई' : currentLang === 'ta' ? 'அனைத்து தகவல்களும் வெற்றிகரமாக நிரப்பப்பட்டன' : 'All information filled successfully');
-    }
+    if (activeVoiceCapture) { cancelVoiceCapture(); return; }
+    const field = document.getElementById('input-' + fieldType);
+    const status = document.getElementById('voice-status');
+    if (!field || !status) return;
+    status.classList.remove('hidden');
+    captureVoice({
+        onTranscript: transcript => {
+            const parsed = parseUserInput(transcript, currentLang);
+            let value;
+            if (fieldType === 'name') {
+                const bareName = transcript.replace(/[.!?।]+$/, '');
+                value = extractName(transcript, currentLang) ||
+                    (/^[\p{L}\p{M}][\p{L}\p{M} .'-]{0,59}$/u.test(bareName) ? bareName : null);
+            } else if (fieldType === 'age') {
+                value = parsed.age;
+            } else if (fieldType === 'state') {
+                const key = normalizeEligibilityState(parsed.state || extractStateFromSpeech(transcript) || transcript);
+                value = [...field.options].find(option => key && normalizeEligibilityState(option.value) === key)?.value;
+            } else if (fieldType === 'occupation') {
+                const key = normalizeOccupation(parsed.occupation || transcript.toLowerCase());
+                value = [...field.options].find(option => key && normalizeOccupation(option.value) === key)?.value;
+            }
+            if (value) field.value = value;
+            else showToast('🎤', voiceMessage('field'));
+        },
+        onFailure: reason => showToast('🎤', voiceMessage(reason)),
+        onFinish: () => status.classList.add('hidden')
+    });
 }
 
 function askFollowUpQuestion(missingFields) {
@@ -1960,57 +1718,6 @@ function askFollowUpQuestion(missingFields) {
     showToast('🎤', question);
 }
 
-// Helper functions to extract information from speech
-function extractNameFromSpeech(transcript) {
-    const lowerTranscript = transcript.toLowerCase();
-    
-    // Common patterns for name extraction
-    const namePatterns = [
-        /(?:my name is|i am|i'm|मेरा नाम|मैं हूं|என் பெயர்|நான்)\s+([a-zA-Z\s]+)/i,
-        /^([a-zA-Z\s]+)$/i // If it's just a name
-    ];
-    
-    for (const pattern of namePatterns) {
-        const match = transcript.match(pattern);
-        if (match && match[1]) {
-            return match[1].trim().replace(/\b\w/g, l => l.toUpperCase()); // Title case
-        }
-    }
-    
-    return transcript.trim();
-}
-
-function extractAgeFromSpeech(transcript) {
-    return parseUserInput(transcript, currentLang).age;
-}
-
-function extractOccupationFromSpeech(transcript) {
-    const lowerTranscript = transcript.toLowerCase();
-    
-    // Occupation mapping with enhanced patterns
-    const occupationMap = {
-        'farmer': ['farmer', 'farming', 'agriculture', 'cultivator', 'किसान', 'खेती', 'कृषि', 'விவசாயி', 'விவசாயம்', 'கृषि'],
-        'student': ['student', 'studying', 'study', 'scholar', 'छात्र', 'छात्रा', 'पढ़ाई', 'अध्ययन', 'மாணவர்', 'மாணவி', 'படிப்பு', 'கல்வி'],
-        'unemployed': ['unemployed', 'jobless', 'no job', 'without work', 'बेरोजगार', 'काम नहीं', 'नौकरी नहीं', 'வேலையில்லாத', 'வேலை இல்லை', 'தொழில் இல்லை'],
-        'self-employed': ['self employed', 'business', 'own business', 'entrepreneur', 'व्यापार', 'धंधा', 'स्वरोजगार', 'சுயதொழில்', 'வியாபாரம்', 'சொந்த தொழில்'],
-        'private-employee': ['private job', 'company', 'office', 'corporate', 'प्राइवेट', 'कंपनी', 'ऑफिस', 'तनखाह', 'தனியார்', 'கம்பெனி', 'அலுவலகம்'],
-        'government-employee': ['government', 'sarkari', 'govt', 'civil service', 'सरकारी', 'राज्य सेवा', 'केंद्र सरकार', 'அரசு', 'அரசாங்கம்', 'அரசு வேலை'],
-        'daily-wage-worker': ['daily wage', 'labor', 'worker', 'labourer', 'construction worker', 'मजदूर', 'दिहाड़ी', 'श्रमिक', 'काम करने वाला', 'கூலி', 'தொழிலாளர்', 'கட்டுமான தொழிலாளி', 'நாள் கூலி'],
-        'housewife': ['housewife', 'homemaker', 'house work', 'गृहिणी', 'घर', 'घरेलू काम', 'इल्लत्तरसि', 'வீட்டு வேலை', 'இல்லத்தரசி'],
-        'retired': ['retired', 'pension', 'pensioner', 'रिटायर', 'पेंशन', 'सेवानिवृत्त', 'ஓய்வு', 'பென்ஷன்', 'ஓய்வு பெற்ற']
-    };
-    
-    for (const [occupation, keywords] of Object.entries(occupationMap)) {
-        for (const keyword of keywords) {
-            if (lowerTranscript.includes(keyword)) {
-                return occupation;
-            }
-        }
-    }
-    
-    return null;
-}
-
 function extractStateFromSpeech(transcript) {
     const lowerTranscript = transcript.toLowerCase();
     
@@ -2027,7 +1734,7 @@ function extractStateFromSpeech(transcript) {
         'Odisha': ['odisha', 'orissa', 'ओडिशा', 'ஒடிசா'],
         'Punjab': ['punjab', 'पंजाब', 'பஞ்சாப்'],
         'Rajasthan': ['rajasthan', 'राजस्थान', 'ராஜஸ்தான்'],
-        'Tamil Nadu': ['tamil nadu', 'tamilnadu', 'तमिलनाडु', 'தமிழ்நாடு'],
+        'Tamil Nadu': ['tamil nadu', 'tamilnadu', 'तमिलनाडु', 'தமிழ்நாடு', 'தமிழ் நாடு'],
         'Telangana': ['telangana', 'तेलंगाना', 'தெலங்கானா'],
         'Uttar Pradesh': ['uttar pradesh', 'up', 'उत्तर प्रदेश', 'உத்தர பிரதேசம்'],
         'West Bengal': ['west bengal', 'bengal', 'पश्चिम बंगाल', 'மேற்கு வங்காளம்'],
@@ -2039,26 +1746,11 @@ function extractStateFromSpeech(transcript) {
     
     for (const [state, variations] of Object.entries(stateMap)) {
         for (const variation of variations) {
-            if (lowerTranscript.includes(variation)) {
+            const haystack = ' ' + lowerTranscript.replace(/[.,;:!?]/g, ' ') + ' ';
+            if (variation.length <= 2 ? haystack.includes(' ' + variation + ' ') : lowerTranscript.includes(variation)) {
                 return state;
             }
         }
-    }
-    
-    return null;
-}
-
-function extractMobileFromSpeech(transcript) {
-    // Extract 10-digit mobile numbers
-    const mobileMatch = transcript.match(/\d{10}/);
-    if (mobileMatch) {
-        return mobileMatch[0];
-    }
-    
-    // Try to extract numbers with spaces
-    const numbersOnly = transcript.replace(/\D/g, '');
-    if (numbersOnly.length === 10) {
-        return numbersOnly;
     }
     
     return null;

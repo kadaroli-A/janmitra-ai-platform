@@ -1,24 +1,19 @@
-import boto3
-import json
+"""Opt-in live check. Importing this file never contacts Bedrock."""
 
-client = boto3.client("bedrock-runtime", region_name="us-east-1")
+import argparse
 
-prompt = "Explain PM Kisan scheme in simple English."
+from backend.app import ask_bedrock
 
-body = {
-    "prompt": prompt,
-    "max_gen_len": 300,
-    "temperature": 0.5,
-    "top_p": 0.9
-}
 
-response = client.invoke_model(
-    modelId="meta.llama3-8b-instruct-v1:0",
-    contentType="application/json",
-    accept="application/json",
-    body=json.dumps(body)
-)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-metered", action="store_true",
+                        help="Authorize one live AWS model invocation on the configured account")
+    args = parser.parse_args()
+    if not args.allow_metered:
+        parser.error("Use --allow-metered only if you want one live AWS invocation")
+    print(ask_bedrock("What is the purpose of a public scheme catalog?", "en"))
 
-result = json.loads(response["body"].read())
 
-print(result)
+if __name__ == "__main__":
+    main()
