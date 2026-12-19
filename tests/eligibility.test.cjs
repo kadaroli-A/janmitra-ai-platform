@@ -16,7 +16,7 @@ test('does not turn money or other unlabelled numbers into an age', () => {
 });
 
 test('extracts a stated age in English, Tamil, or Hindi', () => {
-    for (const text of ['I am 25 years old', 'வயது 25', 'मेरी उम्र 25', '25']) {
+    for (const text of ['I am 25 years old', 'வயது 25', 'வயது ௨௫', 'வயது ௨௫, மாணவர்', 'मेरी उम्र 25', 'मेरी उम्र २५', '25']) {
         assert.equal(read('parseUserInput(' + JSON.stringify(text) + ', "en").age'), 25);
     }
 });

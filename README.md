@@ -14,7 +14,7 @@ python -m http.server 5500 --bind 127.0.0.1 --directory frontend
 
 Open [http://127.0.0.1:5500](http://127.0.0.1:5500/), choose a language, then choose **Enter Details Manually**. Try a synthetic profile, such as an 18-year-old student in Tamil Nadu. When a field required by a bundled rule is missing, that rule reports **More information needed**, not a match. The assistant answers named catalog queries such as “What is PM-KISAN?” without a backend.
 
-Microphone input and read-aloud availability depend on the browser, device and installed voices. Voice input is optional; manual entry works without microphone permission. This demo does not submit applications or authenticate messages about schemes.
+Microphone input and read-aloud depend on browser support, microphone permission, and installed voices. If capture is unavailable or no speech is received, the app opens manual entry and explains why. Review and edit transcribed details before analyzing; a voice question in the chatbot stays in the input until you press Send. Tamil and Hindi speech never deliberately use an installed English voice as a substitute. The equivalent text is always available. This demo does not submit applications or authenticate messages about schemes.
 
 ## Optional explanation API
 
@@ -51,6 +51,20 @@ For the optional browser smoke test, start the static server on port 5500, then 
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser_smoke.py
+python tests/voice_smoke.py
 ```
 
 The smoke test blocks external traffic and uses synthetic profiles. Set `JANMITRA_TEST_CHROMIUM` to test with an existing headless Chromium binary instead.
+
+The voice smoke suite injects synthetic speech events and mock voice lists. AWS contract tests stub the SDK; neither test proves that a physical microphone, a specific device voice, or a live AWS account is working.
+
+### Optional live provider checks
+
+Run these only with your own configured AWS session and approval for metered calls. Each command makes one real request; neither runs as part of the automated suite.
+
+```bash
+python -m backend.test_bedrock --allow-metered
+python -m backend.test_polly --allow-metered
+```
+
+To test a physical microphone, open the demo in a compatible browser, allow the site to use the microphone, choose a language, and speak a synthetic profile. Confirm the transcribed fields before continuing. Do not use actual personal details.

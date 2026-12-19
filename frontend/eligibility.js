@@ -39,13 +39,14 @@ function parseUserInput(text, lang) {
         rawText: text
     };
 
-    const lower = text.toLowerCase();
+    const lower = text.toLowerCase().replace(/[௦-௯०-९]/g, digit =>
+        String(digit.codePointAt(0) - (digit >= '௦' ? '௦' : '०').codePointAt(0)));
 
     // --- Age Extraction ---
     const agePatterns = [
-        /\b(?:my age is|age|aged)\s*[:=]?\s*(\d{1,3})(?![\d.,])/i,
+        /\b(?:my age is|age|aged)\s*[:=]?\s*(\d{1,3})(?!\d|[.,]\d)/i,
         /(?:^|[^\d.,])(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|வயது|साल|वर्ष)/i,
-        /(?:வயது|उम्र|आयु)\s*:?\s*(\d{1,3})(?![\d.,])/i,
+        /(?:வயது|उम्र|आयु)\s*:?\s*(\d{1,3})(?!\d|[.,]\d)/i,
         /^(?:i am|i'm|am)\s+(\d{1,3})(?:\s*[.,;]\s*|\s+(?:and|from|a|an)\b.*)?$/i,
         /^(\d{1,3})$/
     ];
@@ -132,7 +133,7 @@ function parseUserInput(text, lang) {
         "himachal pradesh", "goa", "tripura", "meghalaya", "manipur",
         "nagaland", "mizoram", "arunachal pradesh", "sikkim", "delhi",
         "jammu", "kashmir", "ladakh",
-        "தமிழ்நாடு", "கேரளா", "कर्नाटक", "उत्तर प्रदेश", "बिहार",
+        "தமிழ்நாடு", "தமிழ் நாடு", "கேரளா", "कर्नाटक", "उत्तर प्रदेश", "बिहार",
         "महाराष्ट्र", "राजस्थान", "दिल्ली", "गुजरात"
     ];
 

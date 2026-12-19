@@ -3670,3 +3670,18 @@ body {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+/* Optional per-field dictation sits beside, never over, manual inputs. */
+.janmitra-voice-input .manual-mode-container .form-input-wrapper:has(.voice-input-btn) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4rem;
+}
+.janmitra-voice-input .manual-mode-container .voice-input-btn {
+    display: flex !important;
+    position: static;
+    transform: none;
+    align-items: center;
+    justify-content: center;
+}
