@@ -3726,3 +3726,7 @@ body {
 .scheme-catalog-search { width: min(100%, 32rem); padding: .55rem; margin: .5rem 0; }
 #local-scheme-catalog { margin-block: 1rem; }
 .catalog-card a { text-decoration: underline; }
+
+/* Status text never intercepts taps on the form behind it. */
+#speech-playback { pointer-events: none; }
+#speech-stop { pointer-events: auto; }
