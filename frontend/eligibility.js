@@ -43,23 +43,19 @@ function parseUserInput(text, lang) {
 
     // --- Age Extraction ---
     const agePatterns = [
-        /(?:i am|i'm|my age is|age|aged|am)\s*(\d{1,3})/i,
-        /(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|வயது|साल|वर्ष)/i,
-        /(?:வயது|age|उम्र|आयु)\s*[\s:]*(\d{1,3})/i,
-        /(?:என் வயது|எனது வயது)\s*(\d{1,3})/i,
-        /(?:मेरी उम्र|मेरा उम्र|मैं)\s*(\d{1,3})/i,
-        /(\d{1,3})\s*(?:year|sal|vayas)/i,
-        /\b(\d{1,3})\b/
+        /\b(?:my age is|age|aged)\s*[:=]?\s*(\d{1,3})(?![\d.,])/i,
+        /(?:^|[^\d.,])(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|வயது|साल|वर्ष)/i,
+        /(?:வயது|उम्र|आयु)\s*:?\s*(\d{1,3})(?![\d.,])/i,
+        /^(?:i am|i'm|am)\s+(\d{1,3})(?:\s*[.,;]\s*|\s+(?:and|from|a|an)\b.*)?$/i,
+        /^(\d{1,3})$/
     ];
-
     for (const pattern of agePatterns) {
-        const match = lower.match(pattern);
-        if (match) {
-            const parsedAge = parseInt(match[1]);
-            if (parsedAge > 0 && parsedAge < 150) {
-                profile.age = parsedAge;
-                break;
-            }
+        const match = lower.trim().match(pattern);
+        if (!match) continue;
+        const age = Number(match[1]);
+        if (age >= 1 && age <= 120) {
+            profile.age = age;
+            break;
         }
     }
 
@@ -108,11 +104,6 @@ function parseUserInput(text, lang) {
             profile.occupation = occ;
             break;
         }
-    }
-
-    // Auto-detect senior citizen from age if occupation not specified
-    if (!profile.occupation && profile.age && profile.age >= 60) {
-        profile.occupation = 'senior_citizen';
     }
 
     // --- Gender Extraction ---
@@ -192,86 +183,92 @@ function getIdentityResponse(lang) {
 /**
  * Check eligibility for a specific scheme
  */
+function normalizeOccupation(occupation) {
+    return ({ 'self-employed': 'self_employed', 'daily-wage-worker': 'worker',
+        housewife: 'homemaker', retired: 'senior_citizen' })[occupation] || occupation || null;
+}
+
+function normalizeEligibilityState(state) {
+    const key = String(state || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+    if (['tamilnadu', 'தமிழ்நாடு', 'तमिलनाडु'].includes(key)) return 'tamilnadu';
+    return ['other', 'unknown', 'n/a', ''].includes(key) ? '' : key;
+}
+
+function missingEligibilityMessage(fields, lang) {
+    const labels = {
+        en: { age: 'age', occupation: 'occupation', gender: 'gender', state: 'state' },
+        hi: { age: 'उम्र', occupation: 'व्यवसाय', gender: 'लिंग', state: 'राज्य' },
+        ta: { age: 'வயது', occupation: 'தொழில்', gender: 'பாலினம்', state: 'மாநிலம்' }
+    };
+    const list = fields.map(field => (labels[lang] || labels.en)[field]).join(', ');
+    return lang === 'hi' ? 'डेमो जाँच के लिए और जानकारी चाहिए: ' + list :
+        lang === 'ta' ? 'மாதிரிச் சரிபார்ப்புக்கு மேலும் தகவல் தேவை: ' + list :
+        'More information is needed for this demo check: ' + list + '.';
+}
+
 function checkEligibility(profile, scheme, lang) {
     const criteria = scheme.criteria;
     const reasons = [];
-    let eligible = true;
-    let confidence = 0.5;
+    const missingFields = [];
+    let failed = false;
     let checks = 0;
     let passed = 0;
-
-    // --- Age Check ---
-    if (profile.age !== null) {
+    const check = (field, known, matches, reason) => {
         checks++;
-        if (criteria.minAge !== undefined && profile.age < criteria.minAge) {
-            eligible = false;
-            reasons.push(getAgeFailMessage(lang, profile.age, criteria.minAge, 'min'));
-        } else if (criteria.maxAge !== undefined && profile.age > criteria.maxAge) {
-            eligible = false;
-            reasons.push(getAgeFailMessage(lang, profile.age, criteria.maxAge, 'max'));
-        } else {
-            passed++;
-            reasons.push(getAgePassMessage(lang, profile.age));
-        }
-    } else {
-        reasons.push(getAgeMissingMessage(lang));
+        if (!known) missingFields.push(field);
+        else if (matches) passed++;
+        else failed = true;
+        if (reason) reasons.push(reason);
+    };
+
+    if (criteria.minAge !== undefined || criteria.maxAge !== undefined) {
+        const age = profile.age;
+        const known = Number.isInteger(age) && age >= 0 && age <= 120;
+        const under = known && criteria.minAge !== undefined && age < criteria.minAge;
+        const over = known && criteria.maxAge !== undefined && age > criteria.maxAge;
+        check('age', known, !under && !over, !known ? getAgeMissingMessage(lang) :
+            under ? getAgeFailMessage(lang, age, criteria.minAge, 'min') :
+            over ? getAgeFailMessage(lang, age, criteria.maxAge, 'max') : getAgePassMessage(lang, age));
+    }
+    if (criteria.occupation && !criteria.occupation.includes('any')) {
+        const occupation = normalizeOccupation(profile.occupation);
+        const known = !!occupation && occupation !== 'other';
+        const matches = criteria.occupation.includes(occupation);
+        check('occupation', known, matches, !known ? getOccupationMissingMessage(lang) :
+            matches ? getOccupationPassMessage(lang, occupation) :
+                getOccupationFailMessage(lang, occupation, criteria.occupation, scheme.name[lang]));
+    }
+    if (criteria.gender && criteria.gender !== 'any') {
+        // "Other / prefer not to say" cannot settle a gender-restricted rule.
+        const known = profile.gender === 'female' || profile.gender === 'male';
+        const matches = profile.gender === criteria.gender;
+        check('gender', known, matches, !known ? getGenderMissingMessage(lang, criteria.gender) :
+            matches ? getGenderPassMessage(lang, criteria.gender) : getGenderFailMessage(lang, criteria.gender));
+    }
+    if (criteria.state) {
+        const state = normalizeEligibilityState(profile.state);
+        const required = normalizeEligibilityState(criteria.state);
+        const matches = state === required;
+        const message = {
+            en: 'Check the required state on the official scheme website.',
+            hi: 'राज्य की शर्त आधिकारिक वेबसाइट पर देखें।',
+            ta: 'மாநிலத் தேவையைத் திட்டத்தின் அதிகாரப்பூர்வ தளத்தில் பாருங்கள்.'
+        };
+        check('state', !!state, matches, matches ? null : message[lang] || message.en);
     }
 
-    // --- Occupation Check ---
-    if (profile.occupation) {
-        checks++;
-        if (criteria.occupation && !criteria.occupation.includes("any")) {
-            if (criteria.occupation.includes(profile.occupation)) {
-                passed++;
-                reasons.push(getOccupationPassMessage(lang, profile.occupation));
-            } else {
-                eligible = false;
-                reasons.push(getOccupationFailMessage(lang, profile.occupation, criteria.occupation, scheme.name[lang]));
-            }
-        } else {
-            passed++;
-            reasons.push(getOccupationOpenMessage(lang));
-        }
-    } else {
-        reasons.push(getOccupationMissingMessage(lang));
-    }
-
-    // --- Gender Check ---
-    if (criteria.gender && criteria.gender !== "any") {
-        checks++;
-        if (profile.gender) {
-            if (profile.gender === criteria.gender) {
-                passed++;
-                reasons.push(getGenderPassMessage(lang, criteria.gender));
-            } else {
-                eligible = false;
-                reasons.push(getGenderFailMessage(lang, criteria.gender));
-            }
-        } else {
-            reasons.push(getGenderMissingMessage(lang, criteria.gender));
-        }
-    }
-
-    // Calculate confidence
-    if (checks > 0) {
-        confidence = passed / checks;
-        if (passed === checks && checks >= 2) confidence = Math.min(0.95, confidence + 0.1);
-        if (profile.age === null) confidence = Math.max(0.3, confidence - 0.2);
-        if (profile.occupation === null) confidence = Math.max(0.3, confidence - 0.15);
-    }
-
-    if (!eligible) {
-        confidence = Math.min(confidence, 0.9);
-    }
-
-    confidence = Math.round(confidence * 100) / 100;
-
-    const explanation = buildExplanation(eligible, reasons, scheme, lang, profile);
+    const status = failed ? 'not_eligible' : missingFields.length ? 'need_more_info' : 'eligible';
+    const eligible = status === 'eligible';
+    const confidence = eligible ? 0.95 : Math.round((checks ? passed / checks : 0) * 100) / 100;
+    const explanation = status === 'need_more_info' ? missingEligibilityMessage(missingFields, lang) :
+        buildExplanation(eligible, reasons, scheme, lang, profile);
     const missingDocuments = getMissingDocuments(profile, scheme, lang);
-    const nextSteps = getNextSteps(eligible, scheme, lang);
+    const nextSteps = status === 'need_more_info' ? [] : getNextSteps(eligible, scheme, lang);
 
     return {
         eligible,
+        status,
+        missing_fields: missingFields,
         explanation,
         confidence,
         scheme_name: scheme.name[lang],
@@ -279,7 +276,7 @@ function checkEligibility(profile, scheme, lang) {
             age: profile.age ? String(profile.age) : (lang === 'hi' ? 'प्रदान नहीं किया गया' : lang === 'ta' ? 'வழங்கப்படவில்லை' : 'Not provided'),
             occupation: profile.occupation ? getOccupationLabel(profile.occupation, lang) : (lang === 'hi' ? 'प्रदान नहीं किया गया' : lang === 'ta' ? 'வழங்கப்படவில்லை' : 'Not provided'),
             state: profile.state || (lang === 'hi' ? 'प्रदान नहीं किया गया' : lang === 'ta' ? 'வழங்கப்படவில்லை' : 'Not provided'),
-            gender: profile.gender ? (lang === 'hi' ? (profile.gender === 'female' ? 'महिला' : 'पुरुष') : lang === 'ta' ? (profile.gender === 'female' ? 'பெண்' : 'ஆண்') : profile.gender) : (lang === 'hi' ? 'प्रदान नहीं किया गया' : lang === 'ta' ? 'வழங்கப்படவில்லை' : 'Not provided')
+            gender: profile.gender ? (lang === 'hi' ? (profile.gender === 'female' ? 'महिला' : profile.gender === 'male' ? 'पुरुष' : 'अन्य / नहीं बताया') : lang === 'ta' ? (profile.gender === 'female' ? 'பெண்' : profile.gender === 'male' ? 'ஆண்' : 'மற்றவை / கூறவில்லை') : profile.gender) : (lang === 'hi' ? 'प्रदान नहीं किया गया' : lang === 'ta' ? 'வழங்கப்படவில்லை' : 'Not provided')
         },
         missing_documents: missingDocuments,
         next_steps: nextSteps
@@ -443,19 +440,19 @@ function buildExplanation(eligible, reasons, scheme, lang, profile) {
 
     if (lang === "en") {
         if (eligible) {
-            text = `Great news! You appear to be eligible for ${schemeName}.\n\n`;
+            text = `Your details match the demo rules for ${schemeName}.\n\n`;
             text += `${scheme.description[lang]}\n\n`;
             text += "Here's why:\n";
             reasons.forEach(r => { text += `• ${r}\n`; });
         } else {
-            text = `Based on the information provided, you may not be eligible for ${schemeName} at this time.\n\n`;
+            text = `Your details do not match all of the demo rules for ${schemeName}. This is not an official eligibility decision.\n\n`;
             text += "Here's why:\n";
             reasons.forEach(r => { text += `• ${r}\n`; });
             text += "\nDon't worry — eligibility criteria can change, and there may be other schemes that suit you better.";
         }
     } else if (lang === "hi") {
         if (eligible) {
-            text = `अच्छी खबर! आप ${schemeName} के लिए पात्र प्रतीत होते हैं।\n\n`;
+            text = `आपकी जानकारी ${schemeName} के डेमो नियमों से मेल खाती है।\n\n`;
             text += `${scheme.description[lang]}\n\n`;
             text += "कारण:\n";
             reasons.forEach(r => { text += `• ${r}\n`; });
@@ -467,7 +464,7 @@ function buildExplanation(eligible, reasons, scheme, lang, profile) {
         }
     } else if (lang === "ta") {
         if (eligible) {
-            text = `நல்ல செய்தி! ${schemeName} திட்டத்திற்கு நீங்கள் தகுதியுடையவராகத் தெரிகிறது.\n\n`;
+            text = `${schemeName} திட்டத்தின் மாதிரி விதிகளுடன் உங்கள் தகவல் பொருந்துகிறது.\n\n`;
             text += `${scheme.description[lang]}\n\n`;
             text += "காரணங்கள்:\n";
             reasons.forEach(r => { text += `• ${r}\n`; });
@@ -737,7 +734,7 @@ function processUserQuery(text, lang) {
         const scheme = VERIFIED_SCHEMES[workingProfile.schemeName];
         const result = checkEligibility(workingProfile, scheme, lang);
         return {
-            type: result.eligible ? "eligible" : "not_eligible",
+            type: result.status,
             result,
             profile: workingProfile,
             scheme
@@ -751,7 +748,7 @@ function processUserQuery(text, lang) {
         const topScheme = relevantSchemes[0];
         const result = checkEligibility(workingProfile, topScheme, lang);
         return {
-            type: result.eligible ? "eligible" : "not_eligible",
+            type: result.status,
             result,
             profile: workingProfile,
             scheme: topScheme,

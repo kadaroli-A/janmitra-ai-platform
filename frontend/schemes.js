@@ -377,6 +377,7 @@ const SCHEME_ALIASES = {
     "kisan samman": "pm-kisan",
     "kisan nidhi": "pm-kisan",
     "farmer scheme": "pm-kisan",
+    "pm-kisan-maandhan": "pm-kisan-maandhan",
     "kisan maandhan": "pm-kisan-maandhan",
     "kisan pension": "pm-kisan-maandhan",
     "farmer pension": "pm-kisan-maandhan",
@@ -434,13 +435,15 @@ function findSchemeByName(input) {
     const normalizedInput = input.toLowerCase().trim();
 
     // Direct match
-    if (VERIFIED_SCHEMES[normalizedInput]) {
+    if (Object.hasOwn(VERIFIED_SCHEMES, normalizedInput)) {
         return VERIFIED_SCHEMES[normalizedInput];
     }
 
     // Alias match
-    for (const [alias, schemeId] of Object.entries(SCHEME_ALIASES)) {
-        if (normalizedInput.includes(alias)) {
+    const aliases = Object.entries(SCHEME_ALIASES).sort(([a], [b]) => b.length - a.length);
+    const query = ' ' + normalizedInput.replace(/[-_.,?!:;()]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    for (const [alias, schemeId] of aliases) {
+        if (query.includes(' ' + alias.replace(/[-_]/g, ' ') + ' ')) {
             return VERIFIED_SCHEMES[schemeId];
         }
     }
