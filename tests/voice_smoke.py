@@ -7,7 +7,11 @@ BASE = os.getenv("JANMITRA_TEST_URL", "http://127.0.0.1:5500/")
 BOOT = """
 Object.defineProperty(window, 'speechSynthesis', {value: {
     getVoices: () => window.testVoices,
-    speak: utterance => window.testSpoken.push({lang:utterance.lang, voice:utterance.voice?.lang}),
+    speak: utterance => {
+        window.testUtterances.push(utterance);
+        window.testSpoken.push({lang:utterance.lang, voice:utterance.voice?.lang, text:utterance.text});
+        if (window.testPlaybackStarts) utterance.onstart?.();
+    },
     cancel: () => {},
 }});
 window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
@@ -15,6 +19,8 @@ window.testVoices = [
     {lang:'en-IN',name:'English'}, {lang:'ta-IN',name:'Tamil'}, {lang:'hi-IN',name:'Hindi'}
 ];
 window.testSpoken = [];
+window.testUtterances = [];
+window.testPlaybackStarts = true;
 window.testCapture = [];
 window.testVoiceResult = {};
 window.SpeechRecognition = class {
@@ -126,6 +132,40 @@ def main():
         page.close()
         print("PASS: field microphone writes only to the selected field")
 
+        page = setup(browser)
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.evaluate("""() => speakText(("A long explanation should not freeze while reading. ").repeat(12), "en")""")
+        assert page.locator("#speech-status").inner_text() == "Reading aloud…"
+        assert page.evaluate("testSpoken.length") == 1
+        page.evaluate("testUtterances.at(-1).onend()")
+        page.wait_for_function("testSpoken.length === 2")
+        assert page.evaluate("testSpoken.every(entry => entry.text.length <= 115)")
+        page.locator("#speech-stop").click()
+        page.evaluate("testUtterances.at(-1).onend()")
+        assert not page.locator("#speech-playback").is_visible()
+        assert page.evaluate("testSpoken.length") == 2
+        print("PASS: long speech advances by end events; Stop ignores stale callbacks on mobile layout")
+
+        page.evaluate("window.testPlaybackStarts = false")
+        page.evaluate('speakText("The driver did not start.", "en")')
+        page.get_by_text("Read-aloud stopped. You can still read the text.", exact=True).wait_for(timeout=6500)
+        assert not page.locator("#speech-stop").is_visible()
+        page.evaluate('window.testVoices = []')
+        page.evaluate('speakText("தமிழில் வாசி", "ta")')
+        assert "உரையைப் படிக்கலாம்" in page.locator("#speech-status").inner_text()
+        assert page.evaluate("testSpoken.length") == 3
+        print("PASS: silent audio times out; empty voice list never falls back to English for Tamil")
+
+        page.evaluate("window.testPlaybackStarts = true; window.testVoices = [{lang:'en-IN'}]")
+        page.locator("#chatbot-fab").click()
+        page.locator("#chatbot-input").fill("PM-KISAN")
+        page.locator("#chatbot-send").click()
+        page.locator(".chatbot-msg-bot").last.get_by_role("button", name="Read aloud").click()
+        assert page.evaluate("testSpoken.at(-1).text.includes('Kisan')")
+        page.locator("#chatbot-fab").click()
+        assert not page.locator("#speech-playback").is_visible()
+        page.close()
+        print("PASS: user-tapped replay reads a bot reply and close stops audio")
         browser.close()
 
 

@@ -3685,3 +3685,29 @@ body {
     align-items: center;
     justify-content: center;
 }
+
+/* Voice controls stay visible on phones even when the reader is below the fold. */
+#speech-playback {
+    position: fixed;
+    z-index: 10000;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 1rem;
+    max-width: min(22rem, calc(100% - 6rem));
+    color: #fff;
+    background: #16263d;
+    padding: .65rem .8rem;
+    border-radius: .65rem;
+    box-shadow: 0 2px 12px #0004;
+    font-size: .95rem;
+}
+#speech-stop, .chatbot-replay {
+    margin: .25rem;
+    padding: .4rem .65rem;
+    border: 1px solid currentColor;
+    border-radius: .4rem;
+    background: #fff;
+    color: #16263d;
+    cursor: pointer;
+}
+.chatbot-msg-bot { flex-direction: column; align-items: flex-start; }
+.official-scheme-link { display: inline-block; margin: .5rem 0; text-decoration: underline; }

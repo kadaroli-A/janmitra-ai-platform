@@ -45,6 +45,11 @@
         </div>
     </header>
 
+    <div id="speech-playback" class="hidden">
+        <span id="speech-status" role="status" aria-live="polite"></span>
+        <button id="speech-stop" type="button" class="hidden">Stop audio</button>
+    </div>
+
     <!-- Main Content -->
     <main class="app-main" id="app-main">
 
@@ -134,6 +139,7 @@
                         <polyline points="12 5 19 12 12 19" />
                     </svg>
                 </button>
+                <div id="home-official-scheme"></div>
             </div>
         </section>
 
@@ -597,7 +603,7 @@
     <script src="schemes.js"></script>
     <script src="eligibility.js"></script>
     <script src="i18n.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=voice-flow-1"></script>
 </body>
 
 </html>

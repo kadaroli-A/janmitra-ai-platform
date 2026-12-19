@@ -103,14 +103,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initVoiceGuidanceForInputFields();
     // Apply default language translations on page load
     applyLanguage(currentLang);
-    // Play welcome voice after first user interaction (browsers block auto-play)
-    const playWelcomeOnce = () => {
-        speakText(t('voiceWelcome', currentLang), currentLang);
-        document.removeEventListener('click', playWelcomeOnce);
-        document.removeEventListener('touchstart', playWelcomeOnce);
-    };
-    document.addEventListener('click', playWelcomeOnce, { once: true });
-    document.addEventListener('touchstart', playWelcomeOnce, { once: true });
+    updateOfficialSchemeLink(currentLang);
+    document.getElementById('speech-stop').addEventListener('click', stopSpeech);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { cancelVoiceCapture(); stopSpeech(); }
+    });
 });
 
 // ---- Voice Loading ----
@@ -166,32 +163,102 @@ function setVoiceNotice(key, lang = currentLang) {
     notice.classList.toggle('hidden', !key);
 }
 
-function speakText(text, lang) {
-    const speechAvailable = synthesis && typeof window.SpeechSynthesisUtterance === 'function';
-    if (activeVoiceCapture || !text || !speechAvailable) return;
-    const selectedVoice = findVoiceForLang(lang);
-    if (!selectedVoice && availableVoices.length > 0) {
-        setVoiceNotice('noVoice', lang);
-        return;
+let activeSpeech = null;
+
+const PLAYBACK_LABELS = {
+    en: { starting: 'Starting audio…', playing: 'Reading aloud…', stopped: 'Read-aloud stopped. You can still read the text.', stop: 'Stop audio', replay: 'Read aloud' },
+    ta: { starting: 'குரல் தொடங்குகிறது…', playing: 'வாசிக்கிறது…', stopped: 'குரல் நின்றுவிட்டது. உரையைப் படிக்கலாம்.', stop: 'குரலை நிறுத்து', replay: 'வாசித்துக் காட்டு' },
+    hi: { starting: 'ऑडियो शुरू हो रहा है…', playing: 'पढ़ रहा है…', stopped: 'ऑडियो रुक गया। आप टेक्स्ट पढ़ सकते हैं।', stop: 'ऑडियो रोकें', replay: 'सुनें' }
+};
+
+function showPlaybackStatus(status, lang) {
+    const panel = document.getElementById('speech-playback');
+    const stop = document.getElementById('speech-stop');
+    const label = document.getElementById('speech-status');
+    const copy = PLAYBACK_LABELS[lang] || PLAYBACK_LABELS.en;
+    const running = status === 'starting' || status === 'playing';
+    label.textContent = status === 'noVoice' ? voiceMessage('noVoice', lang) : copy[status] || '';
+    stop.textContent = copy.stop;
+    stop.classList.toggle('hidden', !running);
+    panel.classList.toggle('hidden', !status);
+}
+
+function speechChunks(text, max = 115) {
+    const chunks = [];
+    const phrases = text.replace(/https?:\/\/[^\s]+/g, ' ').match(/[^.!?।\n]+[.!?।]?/gu) || [];
+    for (const phrase of phrases) {
+        let chunk = '';
+        for (const word of phrase.trim().split(/\s+/)) {
+            if (!word) continue;
+            if (chunk && chunk.length + word.length + 1 > max) {
+                chunks.push(chunk);
+                chunk = '';
+            }
+            chunk += (chunk ? ' ' : '') + word;
+        }
+        if (chunk) chunks.push(chunk);
     }
+    return chunks;
+}
+
+function speakText(text, lang) {
+    if (activeVoiceCapture || !text) return;
     stopSpeech();
-    const utterance = new SpeechSynthesisUtterance(prepareSpeechText(text));
-    utterance.lang = VOICE_LOCALES[lang] || VOICE_LOCALES.en;
-    if (selectedVoice) utterance.voice = selectedVoice;
-    utterance.rate = { en: 0.9, hi: 0.85, ta: 0.8 }[lang] || 0.9;
-    utterance.onerror = event => {
-        if (!['interrupted', 'canceled'].includes(event.error)) setVoiceNotice('noVoice', lang);
+    const voice = synthesis && typeof window.SpeechSynthesisUtterance === 'function' && findVoiceForLang(lang);
+    if (!voice) { showPlaybackStatus('noVoice', lang); return; }
+    const chunks = speechChunks(prepareSpeechText(text));
+    if (!chunks.length) return;
+    const session = { timer: null, next: 0, utterance: null };
+    activeSpeech = session;
+    const fail = () => {
+        if (activeSpeech !== session) return;
+        stopSpeech();
+        showPlaybackStatus('stopped', lang);
     };
-    try { synthesis.speak(utterance); }
-    catch (_) { setVoiceNotice('noVoice', lang); }
+    const next = () => {
+        if (activeSpeech !== session) return;
+        if (session.next === chunks.length) { stopSpeech(); return; }
+        try {
+            const utterance = new SpeechSynthesisUtterance(chunks[session.next++]);
+            session.utterance = utterance;
+            const isCurrent = () => activeSpeech === session && session.utterance === utterance;
+            utterance.lang = VOICE_LOCALES[lang] || VOICE_LOCALES.en;
+            utterance.voice = voice;
+            utterance.rate = { en: 0.95, hi: 0.9, ta: 0.85 }[lang] || 0.95;
+            utterance.onstart = () => {
+                if (!isCurrent()) return;
+                clearTimeout(session.timer);
+                session.timer = setTimeout(fail, 25000);
+                showPlaybackStatus('playing', lang);
+            };
+            utterance.onend = () => {
+                if (!isCurrent()) return;
+                clearTimeout(session.timer);
+                session.utterance = null;
+                session.timer = setTimeout(next, 0);
+            };
+            utterance.onerror = () => { if (isCurrent()) fail(); };
+            showPlaybackStatus('starting', lang);
+            session.timer = setTimeout(fail, 4500);
+            synthesis.speak(utterance);
+        } catch (_) { fail(); }
+    };
+    next();
 }
 
 function stopSpeech() {
-    try { synthesis?.cancel(); } catch (_) {}
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
+    const session = activeSpeech;
+    activeSpeech = null;
+    if (session) {
+        clearTimeout(session.timer);
+        try { synthesis?.cancel(); } catch (_) {}
     }
+    if (currentAudio) {
+        const audio = currentAudio;
+        currentAudio = null;
+        audio.pause();
+    }
+    showPlaybackStatus(null, currentLang);
 }
 
 function cancelVoiceCapture() {
@@ -256,7 +323,7 @@ function captureVoice({ onTranscript, onFailure, onFinish = () => {} }) {
 function initSpeechRecognition() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) return;
-    recognition = new SR();
+    try { recognition = new SR(); } catch (_) { return; }
     recognition.continuous = false;
     recognition.interimResults = true;
     recognition.onstart = () => { isListening = true; updateMicUI(true); };
@@ -322,19 +389,13 @@ function selectLanguage(lang) {
         card.classList.toggle('active', card.dataset.lang === lang);
     });
     applyLanguage(lang);
+    updateOfficialSchemeLink(lang);
     
     // Update example text on Page 2 if it's visible
     updateExampleText(lang);
     
     // Step 1: Voice explanation in selected language
-    const welcomeMessage = t('voiceWelcome', lang);
-    speakText(welcomeMessage, lang);
-    
-    // Step 2: Voice instruction after explanation completes
-    setTimeout(() => {
-        const instructionMessage = t('voiceLangSelected', lang);
-        speakText(instructionMessage, lang);
-    }, getEstimatedSpeechDuration(welcomeMessage) + 500);
+    speakText(t('voiceLangSelected', lang), lang);
     
     showToast('🌐', getLanguageName(lang));
 }
@@ -349,18 +410,12 @@ function getLanguageName(lang) {
     return { en: 'English', hi: 'हिन्दी', ta: 'தமிழ்' }[lang] || 'English';
 }
 
-// Estimate speech duration for timing (rough estimate: 150 words per minute)
-function getEstimatedSpeechDuration(text) {
-    const words = text.split(/\s+/).length;
-    const wordsPerMinute = 150;
-    return (words / wordsPerMinute) * 60 * 1000; // Convert to milliseconds
-}
-
 // ============================================
 //  PAGE NAVIGATION
 // ============================================
 function navigateToPage(pageNum) {
     cancelVoiceCapture();
+    stopSpeech();
     for (let i = 1; i <= 5; i++) {
         const page = document.getElementById(`page-${i}`);
         if (page) { page.classList.add('hidden'); page.classList.remove('active'); }
@@ -383,29 +438,13 @@ function updateProgress(pageNum) {
 function playIntroVoice() {
     const introText = document.getElementById('ai-intro-text').textContent;
     speakText(introText, currentLang);
-    const btn = document.getElementById('intro-voice-btn');
-    btn.querySelector('span').textContent = currentLang === 'hi' ? 'सुन रहे हैं...' : currentLang === 'ta' ? 'கேட்கிறீர்கள்...' : 'Playing...';
-    setTimeout(() => { btn.querySelector('span').textContent = t('introVoiceBtn', currentLang); }, 5000);
+
 }
 
 function startAnalysis() {
-    // Voice feedback when button is clicked
-    speakText(t('voiceButtonContinue', currentLang), currentLang);
-    
-    setTimeout(() => {
-        navigateToPage(2);
-        // Initialize input mode on Page 2
-        initializeInputMode();
-        // Update example text with current language
-        updateExampleText(currentLang);
-        setTimeout(() => { 
-            if (currentInputMode === 'voice') {
-                speakVoiceInstructions();
-            } else {
-                speakText(t('voicePage2', currentLang), currentLang); 
-            }
-        }, 500);
-    }, 800);
+    navigateToPage(2);
+    initializeInputMode();
+    updateExampleText(currentLang);
 }
 
 // ============================================
@@ -413,6 +452,7 @@ function startAnalysis() {
 // ============================================
 function selectInputMode(mode, announce = true) {
     cancelVoiceCapture();
+    stopSpeech();
     currentInputMode = mode;
     
     // Update button states
@@ -862,6 +902,23 @@ function demoDisclaimer(lang) {
         'These are demo matches, not confirmed eligibility. Check the official scheme website.';
 }
 
+function updateOfficialSchemeLink(lang) {
+    const destination = document.getElementById('home-official-scheme');
+    if (destination) destination.replaceChildren(makeOfficialSchemeLink(lang, 'official-scheme-search-home'));
+}
+
+function makeOfficialSchemeLink(lang, id = 'official-scheme-search') {
+    const link = document.createElement('a');
+    link.id = id;
+    link.className = 'official-scheme-link';
+    link.href = 'https://www.myscheme.gov.in/search';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = lang === 'ta' ? 'அதிகாரப்பூர்வ myScheme தளத்தில் திட்டங்களைத் தேடுங்கள்' :
+        lang === 'hi' ? 'आधिकारिक myScheme पर योजनाएँ खोजें' : 'Browse government schemes on official myScheme';
+    return link;
+}
+
 function matchLabel(lang) {
     return lang === 'hi' ? 'डेमो मिलान' : lang === 'ta' ? 'மாதிரிப் பொருத்தம்' : 'Demo match';
 }
@@ -888,21 +945,8 @@ function renderResults(eligible, notEligible, lang) {
 }
 
 function speakSchemeDetails(schemeId) {
-    if (!analysisResults) return;
-    const found = analysisResults.eligible.find(e => e.id === schemeId);
-    if (found) {
-        // Set assistant to speaking state
-        setAssistantState('speaking');
-        setFloatingAssistantState('robotSpeaking');
-        
-        speakText(t('voiceSchemeSelected', currentLang) + ' ' + found.result.explanation, currentLang);
-        
-        // Reset to idle after speech duration (estimate)
-        const speechDuration = getEstimatedSpeechDuration(found.result.explanation);
-        setTimeout(() => {
-            resetAssistantState();
-        }, speechDuration + 500);
-    }
+    const found = analysisResults?.eligible.find(entry => entry.id === schemeId);
+    if (found) speakText(found.result.explanation, currentLang);
 }
 
 function navigateToSchemeDetails(schemeId) {
@@ -940,6 +984,7 @@ function goToExplanations() {
     disclaimer.className = 'page-desc';
     disclaimer.textContent = demoDisclaimer(lang);
     container.appendChild(disclaimer);
+    container.appendChild(makeOfficialSchemeLink(lang));
     if (analysisResults.needsInfo.length) {
         const missing = document.createElement('p');
         missing.id = 'eligibility-missing-info';
@@ -996,7 +1041,7 @@ function goToExplanations() {
     document.getElementById('scam-input').placeholder = t('scamPlaceholder', lang);
     document.getElementById('scam-verify-btn').textContent = t('scamVerifyBtn', lang);
     document.getElementById('guide-btn-text').textContent = t('guideBtn', lang);
-    setTimeout(() => { speakText(demoDisclaimer(lang), lang); }, 600);
+    // Results are readable immediately. Speak only when a user requests a result.
 }
 
 // Render scheme cards on Page 4
@@ -1127,8 +1172,7 @@ function goToGuide() {
     switchGuideScheme(index);
     buildJsonOutput();
     document.getElementById('restart-btn-text').textContent = t('restartBtn', lang);
-    speakText(t('voicePage5', lang), lang);
-    setTimeout(() => { speakText(t('voiceChatbotReminder', lang), lang); }, 10000);
+
 }
 
 function switchGuideScheme(index) {
@@ -1334,6 +1378,8 @@ function toggleChatbot() {
     } else {
         panel.classList.add('hidden');
         fab.classList.remove('active');
+        cancelVoiceCapture();
+        stopSpeech();
     }
 }
 
@@ -1345,6 +1391,15 @@ function addChatbotMessage(text, sender, readAloud = true) {
     bubble.className = 'chatbot-msg-bubble';
     bubble.textContent = text;
     div.appendChild(bubble);
+    if (sender === 'bot') {
+        const lang = currentLang;
+        const replay = document.createElement('button');
+        replay.type = 'button';
+        replay.className = 'chatbot-replay';
+        replay.textContent = (PLAYBACK_LABELS[lang] || PLAYBACK_LABELS.en).replay;
+        replay.addEventListener('click', () => speakText(text, lang));
+        div.appendChild(replay);
+    }
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
     if (sender === 'bot' && readAloud) speakText(text, currentLang);
@@ -1403,9 +1458,13 @@ async function sendChatbotMessage() {
         addChatbotMessage(data.response, 'bot', !hasAudio);
         if (hasAudio) {
             stopSpeech();
-            if (currentAudio) currentAudio.pause();
-            currentAudio = new Audio(base + '/audio/' + encodeURIComponent(data.audio));
-            currentAudio.play().catch(() => speakText(data.response, lang));
+            const audio = new Audio(base + '/audio/' + encodeURIComponent(data.audio));
+            currentAudio = audio;
+            const fallbackAudio = () => { if (currentAudio === audio) speakText(data.response, lang); };
+            audio.onended = () => { if (currentAudio === audio) stopSpeech(); };
+            audio.onerror = fallbackAudio;
+            showPlaybackStatus('playing', lang);
+            audio.play().catch(fallbackAudio);
         }
     } catch (_) {
         fallback();
@@ -1466,7 +1525,7 @@ function restartFlow() {
     if (preview) preview.classList.add('hidden');
     navigateToPage(1);
     // No progress indicator to hide
-    setTimeout(() => { speakText(t('voiceWelcome', currentLang), currentLang); }, 500);
+
 }
 
 // ============================================

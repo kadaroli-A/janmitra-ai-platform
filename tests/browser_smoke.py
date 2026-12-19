@@ -28,6 +28,7 @@ with sync_playwright() as p:
     page.locator("#applicant-form button[type=submit]").click()
     page.locator("#eligible-title-page4").wait_for(timeout=12000)
     page.get_by_text("These are demo matches, not confirmed eligibility.", exact=False).first.wait_for()
+    assert page.locator("#official-scheme-search").get_attribute("href") == "https://www.myscheme.gov.in/search"
     assert "gender" in page.locator("#eligibility-missing-info").inner_text()
     assert "laptop" not in page.locator("#eligible-cards-page4").inner_text().lower()
     assert not page.locator("#eligibility-verify-official").get_by_text("Tamil Nadu Free Laptop Scheme", exact=True).count()
