@@ -822,8 +822,8 @@ function getReasoningSteps(profile, lang) {
     if (profile.age) steps.push({ icon: '🎂', text: lang === 'hi' ? `<strong>उम्र विश्लेषण:</strong> ${profile.age} वर्ष — उम्र-आधारित फ़िल्टर लागू किए जा रहे हैं।` : lang === 'ta' ? `<strong>வயது பகுப்பாய்வு:</strong> ${profile.age} வயது — வயது சார்ந்த வடிகட்டிகள் பயன்படுத்தப்படுகின்றன.` : `<strong>Age analysis:</strong> ${profile.age} years — applying age-based eligibility filters.`, status: 'success' });
     if (profile.occupation) { const occLabel = getOccupationLabel(profile.occupation, lang); steps.push({ icon: '💼', text: lang === 'hi' ? `<strong>व्यवसाय विश्लेषण:</strong> ${occLabel} — व्यवसाय-विशिष्ट योजनाओं की जांच हो रही है।` : lang === 'ta' ? `<strong>தொழில் பகுப்பாய்வு:</strong> ${occLabel} — தொழில் சார்ந்த திட்டங்கள் சரிபார்க்கப்படுகின்றன.` : `<strong>Occupation analysis:</strong> ${occLabel} — checking occupation-specific schemes.`, status: 'success' }); }
     if (profile.gender) steps.push({ icon: '👤', text: lang === 'hi' ? `<strong>लिंग जांच:</strong> ${profile.gender === 'female' ? 'महिला' : profile.gender === 'male' ? 'पुरुष' : 'अन्य / नहीं बताया'} — लिंग-विशिष्ट योजनाएं शामिल की जा रही हैं।` : lang === 'ta' ? `<strong>பாலின சரிபார்ப்பு:</strong> ${profile.gender === 'female' ? 'பெண்' : profile.gender === 'male' ? 'ஆண்' : 'மற்றவை / கூறவில்லை'} — பாலின-குறிப்பிட்ட திட்டங்கள் சேர்க்கப்படுகின்றன.` : `<strong>Gender check:</strong> ${profile.gender === 'female' ? 'Female' : profile.gender === 'male' ? 'Male' : 'Other / not specified'} — including gender-specific schemes.`, status: 'success' });
-    steps.push({ icon: '🔍', text: lang === 'hi' ? `<strong>डेटाबेस मिलान:</strong> ${Object.keys(VERIFIED_SCHEMES).length} सत्यापित सरकारी योजनाओं के खिलाफ मिलान किया जा रहा है...` : lang === 'ta' ? `<strong>தரவுத்தள ஒப்பீடு:</strong> ${Object.keys(VERIFIED_SCHEMES).length} சரிபார்க்கப்பட்ட அரசுத் திட்டங்களுடன் ஒப்பிடப்படுகிறது...` : `<strong>Database matching:</strong> Matching against ${Object.keys(VERIFIED_SCHEMES).length} verified government schemes...`, status: 'processing' });
-    steps.push({ icon: '⚙️', text: lang === 'hi' ? '<strong>पात्रता गणना:</strong> नियम-आधारित तर्क इंजन चल रहा है — AI एजेंट निर्णय ले रहा है।' : lang === 'ta' ? '<strong>தகுதி கணக்கீடு:</strong> விதி அடிப்படையிலான தர்க்க இயந்திரம் இயங்குகிறது — AI முகவர் முடிவெடுக்கிறது.' : '<strong>Eligibility computation:</strong> Rule-based reasoning engine running — AI agent is making decisions.', status: 'processing' });
+    steps.push({ icon: '🔍', text: lang === 'hi' ? `<strong>डेटाबेस मिलान:</strong> ${Object.keys(VERIFIED_SCHEMES).length} नमूना योजनाओं से मिलान किया जा रहा है...` : lang === 'ta' ? `<strong>தரவுத்தள ஒப்பீடு:</strong> ${Object.keys(VERIFIED_SCHEMES).length} மாதிரித் திட்டங்களுடன் ஒப்பிடப்படுகிறது...` : `<strong>Database matching:</strong> Matching against ${Object.keys(VERIFIED_SCHEMES).length} sample catalog entries...`, status: 'processing' });
+    steps.push({ icon: '⚙️', text: lang === 'hi' ? '<strong>पात्रता गणना:</strong> नियम-आधारित तर्क इंजन चल रहा है।' : lang === 'ta' ? '<strong>தகுதி கணக்கீடு:</strong> விதி அடிப்படையிலான தர்க்க இயந்திரம் இயங்குகிறது.' : '<strong>Eligibility computation:</strong> Rule-based reasoning engine running.', status: 'processing' });
     steps.push({ icon: '✅', text: lang === 'hi' ? '<strong>विश्लेषण पूरा!</strong> परिणाम तैयार हैं।' : lang === 'ta' ? '<strong>பகுப்பாய்வு முடிந்தது!</strong> முடிவுகள் தயார்.' : '<strong>Analysis complete!</strong> Results are ready.', status: 'success' });
     return steps;
 }
@@ -841,14 +841,14 @@ function addReasoningStep(step) {
 }
 
 function evaluateDemoSchemes(profile, lang) {
-    const eligible = [], notEligible = [], needsInfo = [];
+    const eligible = [], notEligible = [], needsInfo = [], verifyOfficial = [];
     for (const [id, scheme] of Object.entries(VERIFIED_SCHEMES)) {
         const result = checkEligibility(profile, scheme, lang);
         const bucket = result.status === 'need_more_info' ? needsInfo :
-            result.eligible ? eligible : notEligible;
+            result.status === 'verify_official' ? verifyOfficial : result.eligible ? eligible : notEligible;
         bucket.push({ scheme, result, id });
     }
-    return { eligible, notEligible, needsInfo, profile };
+    return { eligible, notEligible, needsInfo, verifyOfficial, profile };
 }
 
 function computeAndShowResults(profile, lang) {
@@ -949,6 +949,30 @@ function goToExplanations() {
         container.appendChild(missing);
     }
 
+    if (analysisResults.verifyOfficial.length) {
+        const section = document.createElement('section');
+        section.id = 'eligibility-verify-official';
+        section.className = 'schemes-section';
+        const heading = document.createElement('h3');
+        heading.textContent = lang === 'ta' ? 'அதிகாரப்பூர்வமாகச் சரிபார்க்க வேண்டிய திட்டங்கள்' :
+            lang === 'hi' ? 'आधिकारिक तौर पर जाँचने वाली योजनाएँ' : 'Schemes to verify officially';
+        section.appendChild(heading);
+        for (const { scheme, result } of analysisResults.verifyOfficial) {
+            const card = document.createElement('div');
+            card.className = 'explanation-card';
+            const link = document.createElement('a');
+            link.href = scheme.officialUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = scheme.name[lang];
+            const note = document.createElement('p');
+            note.textContent = result.explanation;
+            card.append(link, note);
+            section.appendChild(card);
+        }
+        container.appendChild(section);
+    }
+
     // Add scheme cards section before explanations
     const schemeCardsSection = document.createElement('div');
     schemeCardsSection.className = 'schemes-section';
@@ -982,8 +1006,7 @@ function renderImprovedSchemeCardsPage4(eligible, lang) {
     
     eligibleContainer.innerHTML = '';
     
-    // Limit to maximum 4 schemes
-    const schemesToShow = eligible.slice(0, 4);
+    const schemesToShow = eligible;
     
     schemesToShow.forEach(({ scheme, result, id }, idx) => {
         const card = document.createElement('div');
@@ -1570,7 +1593,7 @@ function renderImprovedSchemeCards(eligible, lang) {
     eligibleContainer.innerHTML = '';
     
     // Limit to maximum 4 schemes as specified
-    const schemesToShow = eligible.slice(0, 4);
+    const schemesToShow = eligible;
     console.log('[Render Cards] Showing first', schemesToShow.length, 'schemes');
     
     schemesToShow.forEach(({ scheme, result, id }, idx) => {

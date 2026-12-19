@@ -2,7 +2,7 @@
 
 A browser-based welfare-scheme navigation prototype with English, Tamil, and Hindi interfaces. It offers manual intake and optional browser speech, shows matches against a bundled sample catalog, and links to scheme websites.
 
-**Not a government service.** A demo match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other evidence required by real programs. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo.
+**Not a government service.** A demo match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other evidence required by real programs. When the intake matches the basic filters but a scheme has known checks that the form cannot perform, it appears under **Schemes to verify officially**, with the outstanding checks and a link. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo.
 
 ## Run the demo
 

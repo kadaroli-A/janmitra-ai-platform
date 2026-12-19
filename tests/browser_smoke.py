@@ -30,6 +30,7 @@ with sync_playwright() as p:
     page.get_by_text("These are demo matches, not confirmed eligibility.", exact=False).first.wait_for()
     assert "gender" in page.locator("#eligibility-missing-info").inner_text()
     assert "laptop" not in page.locator("#eligible-cards-page4").inner_text().lower()
+    assert not page.locator("#eligibility-verify-official").get_by_text("Tamil Nadu Free Laptop Scheme", exact=True).count()
     page.locator("#scam-input").fill("PM-KISAN")
     page.locator("#scam-verify-btn").click()
     assert "does not verify the message" in page.locator("#scam-result").inner_text()
@@ -58,11 +59,15 @@ with sync_playwright() as p:
     page.locator("#applicant-form button[type=submit]").click()
     page.locator("#eligible-title-page4").wait_for(timeout=12000)
     assert "மாதிரி" in page.locator("#eligible-title-page4").inner_text()
-    assert 'தமிழ்நாடு இலவச லேப்டாப் திட்டம்' in page.locator(".exp-name").all_text_contents()
+    official_checks = page.locator("#eligibility-verify-official")
+    laptop = official_checks.get_by_role("link", name="தமிழ்நாடு இலவச லேப்டாப் திட்டம்")
+    assert laptop.get_attribute("href") == "https://elcotlaptop.tn.gov.in/"
+    assert "கல்வி நிறுவனம்" in official_checks.inner_text()
+    assert not page.locator("#eligible-cards-page4").get_by_text("தமிழ்நாடு இலவச லேப்டாப் திட்டம்", exact=True).count()
+    assert page.locator("#eligible-cards-page4 .scheme-card-realistic").count() == page.locator(".exp-name").count()
     page.locator("#guide-btn").click()
-    page.locator(".guide-scheme-tab").get_by_text("தமிழ்நாடு இலவச லேப்டாப் திட்டம்", exact=True).click()
-    assert page.locator(".guide-scheme-tab.active").inner_text() == "தமிழ்நாடு இலவச லேப்டாப் திட்டம்"
-    page.locator("#guide-how-to-apply-content").get_by_role("link", name="https://www.tn.gov.in/scheme/data_view/6934",exact=True).wait_for()
-    print("PASS: Tamil manual flow, Tamil Nadu match, clickable application guide")
+    page.locator(".guide-scheme-tab.active").wait_for()
+    assert page.locator("#guide-how-to-apply-content").get_by_role("link").count()
+    print("PASS: Tamil manual flow, official-only laptop check, clickable guide for demo matches")
     assert not errors, errors
     browser.close()

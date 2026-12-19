@@ -207,6 +207,17 @@ function missingEligibilityMessage(fields, lang) {
         'More information is needed for this demo check: ' + list + '.';
 }
 
+function officialCheckMessage(fields, lang) {
+    const labels = {
+        en: { income: 'household income and housing conditions', household: 'household eligibility', exclusions: 'exclusion rules', land: 'land records', institution: 'institution and beneficiary list' },
+        ta: { income: 'குடும்ப வருமானம் மற்றும் வீட்டுவசதி நிபந்தனைகள்', household: 'குடும்பத் தகுதி', exclusions: 'விலக்கு விதிகள்', land: 'நில ஆவணங்கள்', institution: 'கல்வி நிறுவனம் மற்றும் பயனாளர் பட்டியல்' },
+        hi: { income: 'पारिवारिक आय और आवास की शर्तें', household: 'परिवार की पात्रता', exclusions: 'अपवर्जन नियम', land: 'भूमि के रिकॉर्ड', institution: 'संस्थान और लाभार्थी सूची' }
+    };
+    const list = fields.map(field => (labels[lang] || labels.en)[field]).join(', ');
+    return lang === 'ta' ? 'அதிகாரப்பூர்வமாகச் சரிபார்க்க வேண்டியவை: ' + list :
+        lang === 'hi' ? 'आधिकारिक तौर पर जाँचें: ' + list : 'Verify on the official site: ' + list + '.';
+}
+
 function checkEligibility(profile, scheme, lang) {
     const criteria = scheme.criteria;
     const reasons = [];
@@ -258,18 +269,28 @@ function checkEligibility(profile, scheme, lang) {
         check('state', !!state, matches, matches ? null : message[lang] || message.en);
     }
 
-    const status = failed ? 'not_eligible' : missingFields.length ? 'need_more_info' : 'eligible';
+    // The form cannot verify these rules. Keep the scheme discoverable without
+    // claiming a match, and ask the user to confirm on the official site.
+    const unchecked = [];
+    if (criteria.incomeLimit) unchecked.push('income');
+    if (criteria.bpl) unchecked.push('household');
+    if (criteria.exclusions?.length) unchecked.push('exclusions');
+    if (['pm-kisan', 'pm-kisan-maandhan'].includes(scheme.id)) unchecked.push('land');
+    if (scheme.id === 'tn-free-laptop') unchecked.push('institution');
+    const status = failed ? 'not_eligible' : missingFields.length ? 'need_more_info' :
+        unchecked.length ? 'verify_official' : 'eligible';
     const eligible = status === 'eligible';
     const confidence = eligible ? 0.95 : Math.round((checks ? passed / checks : 0) * 100) / 100;
     const explanation = status === 'need_more_info' ? missingEligibilityMessage(missingFields, lang) :
-        buildExplanation(eligible, reasons, scheme, lang, profile);
+        status === 'verify_official' ? officialCheckMessage(unchecked, lang) : buildExplanation(eligible, reasons, scheme, lang, profile);
     const missingDocuments = getMissingDocuments(profile, scheme, lang);
-    const nextSteps = status === 'need_more_info' ? [] : getNextSteps(eligible, scheme, lang);
+    const nextSteps = status === 'need_more_info' || status === 'verify_official' ? [] : getNextSteps(eligible, scheme, lang);
 
     return {
         eligible,
         status,
         missing_fields: missingFields,
+        unchecked_fields: unchecked,
         explanation,
         confidence,
         scheme_name: scheme.name[lang],

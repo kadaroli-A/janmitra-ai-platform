@@ -33,8 +33,8 @@ test('state rule distinguishes missing data, mismatch and matching localized inp
         JSON.stringify(state) + '}, VERIFIED_SCHEMES["tn-free-laptop"], "en").status');
     assert.equal(classify(null), 'need_more_info');
     assert.equal(classify('Kerala'), 'not_eligible');
-    assert.equal(classify('Tamil Nadu'), 'eligible');
-    assert.equal(classify('தமிழ் நாடு'), 'eligible');
+    assert.equal(classify('Tamil Nadu'), 'verify_official');
+    assert.equal(classify('தமிழ் நாடு'), 'verify_official');
 });
 
 test('manual and free-text occupation labels share the same rules', () => {
@@ -52,4 +52,15 @@ test('other gender is not treated as a known male or female value', () => {
     const result = read('checkEligibility({age:24,gender:"other"}, VERIFIED_SCHEMES.ujjwala, "ta")');
     assert.equal(result.status, 'need_more_info');
     assert.match(result.application_summary.gender, /மற்றவை/);
+});
+
+
+test('known uncollected checks never produce a demo match', () => {
+    for (const [id, field] of [['pm-kisan', 'land'], ['pm-kisan-maandhan', 'land'], ['pmay', 'income'], ['ujjwala', 'household'], ['ayushman-bharat', 'household'], ['tn-free-laptop', 'institution']]) {
+        const result = read(`checkEligibility({age:23,gender:"female",occupation:"${id === 'tn-free-laptop' ? 'student' : 'farmer'}",state:"Tamil Nadu"}, VERIFIED_SCHEMES[${JSON.stringify(id)}], "en")`);
+        assert.equal(result.status, 'verify_official', id);
+        assert.equal(result.eligible, false);
+        assert.ok(result.unchecked_fields.includes(field), id);
+        assert.equal(result.next_steps.length, 0);
+    }
 });

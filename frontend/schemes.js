@@ -72,9 +72,9 @@ const VERIFIED_SCHEMES = {
     "pmay": {
         id: "pmay",
         name: {
-            en: "Pradhan Mantri Awas Yojana (PMAY)",
-            hi: "प्रधानमंत्री आवास योजना (PMAY)",
-            ta: "பிரதான மந்திரி ஆவாஸ் யோஜனா (PMAY)"
+            en: "Pradhan Mantri Awas Yojana – Urban 2.0",
+            hi: "प्रधानमंत्री आवास योजना – शहरी 2.0",
+            ta: "பிரதான மந்திரி ஆவாஸ் யோஜனா – நகர்ப்புறம் 2.0"
         },
         description: {
             en: "Affordable housing for economically weaker sections and lower-income groups.",
@@ -82,12 +82,11 @@ const VERIFIED_SCHEMES = {
             ta: "பொருளாதாரத்தில் பின்தங்கிய மற்றும் குறைந்த வருமானம் கொண்ட பிரிவினருக்கு மலிவுக் குடியிருப்பு."
         },
         criteria: {
-            minAge: 35,
             occupation: ["any"],
             gender: "any",
             incomeLimit: true
         },
-        officialUrl: "https://pmaymis.gov.in",
+        officialUrl: "https://pmay-urban.gov.in/pmay-u-2.0-guidelines",
         image: "https://tse3.mm.bing.net/th/id/OIP.H52nbdEk0AFXYV-9MhIp4QAAAA?pid=ImgDet&w=177&h=175&c=7&o=7&rm=3"
     },
 
@@ -348,23 +347,17 @@ const VERIFIED_SCHEMES = {
             ta: "தமிழ்நாடு இலவச லேப்டாப் திட்டம்"
         },
         description: {
-            en: "Tamil Nadu government scheme providing free laptops to students studying in government and government-aided schools to improve digital learning.",
-            hi: "तमिलनाडु सरकार की योजना जिसमें सरकारी और सहायता प्राप्त स्कूलों के छात्रों को डिजिटल शिक्षा के लिए मुफ्त लैपटॉप दिए जाते हैं।",
-            ta: "அரசு மற்றும் அரசு உதவி பெறும் பள்ளிகளில் படிக்கும் மாணவர்களுக்கு டிஜிட்டல் கல்விக்காக இலவச லேப்டாப் வழங்கும் தமிழ்நாடு அரசு திட்டம்."
+            en: "Tamil Nadu’s “The World in Your Hands” programme distributes laptops to students in higher education. Check with your institution about coverage and distribution.",
+            hi: "तमिलनाडु की “द वर्ल्ड इन योर हैंड्स” योजना उच्च शिक्षा के छात्रों को लैपटॉप देती है। अपने संस्थान से पात्रता और वितरण की जानकारी लें।",
+            ta: "தமிழ்நாட்டின் “உலகம் உங்கள் கையில்” திட்டம் உயர்கல்வி மாணவர்களுக்கு மடிக்கணினி வழங்குகிறது. உங்கள் கல்வி நிறுவனத்தில் பயனாளர் பட்டியல் மற்றும் விநியோகம் பற்றி விசாரிக்கவும்."
         },
         criteria: {
-            minAge: 14,
-            maxAge: 22,
             occupation: ["student"],
             gender: "any",
             state: "tamil_nadu"
         },
-        requiredDocuments: {
-            en: ["School ID Card", "Aadhaar Card", "Student Enrollment Certificate", "Passport Size Photographs"],
-            hi: ["स्कूल आईडी कार्ड", "आधार कार्ड", "छात्र नामांकन प्रमाण पत्र", "पासपोर्ट साइज फोटो"],
-            ta: ["பள்ளி அடையாள அட்டை", "ஆதார் அட்டை", "மாணவர் சேர்க்கை சான்றிதழ்", "பாஸ்போர்ட் அளவு புகைப்படங்கள்"]
-        },
-        officialUrl: "https://www.tn.gov.in/scheme/data_view/6934",
+        requiredDocuments: { en: [], hi: [], ta: [] },
+        officialUrl: "https://elcotlaptop.tn.gov.in/",
         image: "https://elcotlaptop.tn.gov.in/public/dist/img/CM_banner_new.png"
     }
 };
