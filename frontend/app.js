@@ -507,7 +507,6 @@ function startFullVoiceInput() {
     
     fullVoiceRecognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
-        console.log('Voice transcript:', transcript);
         
         // Show processing state
         showProcessingState();
@@ -593,8 +592,7 @@ function processVoiceTranscript(transcript) {
         age: parsed.age,
         gender: parsed.gender,
         occupation: parsed.occupation,
-        state: parsed.state,
-        mobile: extractMobile(transcript)
+        state: parsed.state
     };
     
     // Display detected details
@@ -670,7 +668,6 @@ function displayDetectedDetails(data) {
         { key: 'gender', label: lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender', value: data.gender ? (lang === 'hi' ? (data.gender === 'female' ? 'महिला' : 'पुरुष') : lang === 'ta' ? (data.gender === 'female' ? 'பெண்' : 'ஆண்') : data.gender) : '—' },
         { key: 'occupation', label: lang === 'hi' ? 'व्यवसाय' : lang === 'ta' ? 'தொழில்' : 'Occupation', value: data.occupation ? getOccupationLabel(data.occupation, lang) : '—' },
         { key: 'state', label: lang === 'hi' ? 'राज्य' : lang === 'ta' ? 'மாநிலம்' : 'State', value: data.state || '—' },
-        { key: 'mobile', label: lang === 'hi' ? 'मोबाइल' : lang === 'ta' ? 'மொபைல்' : 'Mobile', value: data.mobile || '—' }
     ];
     
     fields.forEach(field => {
@@ -678,7 +675,7 @@ function displayDetectedDetails(data) {
         div.className = 'detected-field';
         div.innerHTML = `
             <span class="detected-label">${field.label}</span>
-            <span class="detected-value">${field.value}</span>
+            <span class="detected-value">${escapeHtml(String(field.value))}</span>
         `;
         grid.appendChild(div);
     });
@@ -782,8 +779,18 @@ function autoFillForm(data) {
     if (data.name) document.getElementById('input-name').value = data.name;
     if (data.age) document.getElementById('input-age').value = data.age;
     if (data.gender) document.getElementById('input-gender').value = data.gender;
-    if (data.occupation) document.getElementById('input-occupation').value = data.occupation;
-    if (data.state) document.getElementById('input-state').value = data.state;
+    if (data.occupation) {
+        const field = document.getElementById('input-occupation');
+        const option = [...field.options].find(choice =>
+            choice.value && normalizeOccupation(choice.value) === normalizeOccupation(data.occupation));
+        field.value = option?.value || '';
+    }
+    if (data.state) {
+        const field = document.getElementById('input-state');
+        const option = [...field.options].find(choice =>
+            normalizeEligibilityState(choice.value) === normalizeEligibilityState(data.state));
+        field.value = option?.value || '';
+    }
     
     // Update collectedProfile
     collectedProfile.age = data.age;
@@ -832,7 +839,7 @@ function showProfilePreview(profile) {
     const occEl = document.getElementById('pv-occ-val'); const occItem = document.getElementById('pv-occ');
     if (profile.occupation) { occEl.textContent = getOccupationLabel(profile.occupation, lang); occItem.classList.add('detected'); } else { occEl.textContent = '—'; occItem.classList.remove('detected'); }
     const genEl = document.getElementById('pv-gen-val'); const genItem = document.getElementById('pv-gen');
-    if (profile.gender) { genEl.textContent = lang === 'hi' ? (profile.gender === 'female' ? 'महिला' : 'पुरुष') : lang === 'ta' ? (profile.gender === 'female' ? 'பெண்' : 'ஆண்') : profile.gender === 'female' ? 'Female' : 'Male'; genItem.classList.add('detected'); } else { genEl.textContent = '—'; genItem.classList.remove('detected'); }
+    if (profile.gender) { genEl.textContent = lang === 'hi' ? (profile.gender === 'female' ? 'महिला' : profile.gender === 'male' ? 'पुरुष' : 'अन्य / नहीं बताया') : lang === 'ta' ? (profile.gender === 'female' ? 'பெண்' : profile.gender === 'male' ? 'ஆண்' : 'மற்றவை / கூறவில்லை') : profile.gender === 'female' ? 'Female' : profile.gender === 'male' ? 'Male' : 'Other / not specified'; genItem.classList.add('detected'); } else { genEl.textContent = '—'; genItem.classList.remove('detected'); }
     const stateEl = document.getElementById('pv-state-val'); const stateItem = document.getElementById('pv-state');
     if (profile.state) { stateEl.textContent = profile.state.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); stateItem.classList.add('detected'); } else { stateEl.textContent = '—'; stateItem.classList.remove('detected'); }
     document.querySelector('#pv-age .pv-label').textContent = lang === 'hi' ? 'उम्र' : lang === 'ta' ? 'வயது' : 'Age';
@@ -913,35 +920,8 @@ function runAgentAnalysis() {
             lastStep.innerHTML = '✓ ' + lastStep.textContent.replace('⏳ ', '').replace('✓ ', '');
         }
         
-        // Run actual analysis
-        const eligible = [], notEligible = [];
-        console.log('[Eligibility Analysis] Starting analysis for all schemes...');
-        console.log('[Eligibility Analysis] Total schemes in database:', Object.keys(VERIFIED_SCHEMES).length);
-        
-        for (const [id, scheme] of Object.entries(VERIFIED_SCHEMES)) {
-            const result = checkEligibility(profile, scheme, lang);
-            // Only include schemes that are eligible AND have confidence >= 70%
-            if (result.eligible && result.confidence >= 0.70) {
-                eligible.push({ scheme, result, id });
-                console.log(`[Eligibility Analysis] ✓ ELIGIBLE: ${scheme.name.en} (${id}) - Confidence: ${Math.round(result.confidence * 100)}%`);
-            } else {
-                notEligible.push({ scheme, result, id });
-                if (result.eligible && result.confidence < 0.70) {
-                    console.log(`[Eligibility Analysis] ⚠ Eligible but low confidence: ${scheme.name.en} (${id}) - ${Math.round(result.confidence * 100)}%`);
-                } else {
-                    console.log(`[Eligibility Analysis] ✗ Not eligible: ${scheme.name.en} (${id})`);
-                }
-            }
-        }
-        eligible.sort((a, b) => b.result.confidence - a.result.confidence);
-        
-        console.log('[Eligibility Analysis] Analysis complete!');
-        console.log('[Eligibility Analysis] Eligible schemes:', eligible.length);
-        console.log('[Eligibility Analysis] Not eligible schemes:', notEligible.length);
-        console.log('[Eligibility Analysis] Eligible scheme IDs:', eligible.map(e => e.id));
-        
-        analysisResults = { eligible, notEligible, profile };
-        
+        analysisResults = evaluateDemoSchemes(profile, lang);
+
         // Hide analyzing container
         if (analyzingContainer) analyzingContainer.classList.add('hidden');
         
@@ -957,7 +937,7 @@ function getReasoningSteps(profile, lang) {
     steps.push({ icon: '📥', text: lang === 'hi' ? '<strong>प्रोफ़ाइल लोड हो रहा है...</strong> आपकी जानकारी प्राप्त हुई।' : lang === 'ta' ? '<strong>சுயவிவரம் ஏற்றப்படுகிறது...</strong> உங்கள் தகவல் பெறப்பட்டது.' : '<strong>Loading profile...</strong> Your information has been received.', status: 'success' });
     if (profile.age) steps.push({ icon: '🎂', text: lang === 'hi' ? `<strong>उम्र विश्लेषण:</strong> ${profile.age} वर्ष — उम्र-आधारित फ़िल्टर लागू किए जा रहे हैं।` : lang === 'ta' ? `<strong>வயது பகுப்பாய்வு:</strong> ${profile.age} வயது — வயது சார்ந்த வடிகட்டிகள் பயன்படுத்தப்படுகின்றன.` : `<strong>Age analysis:</strong> ${profile.age} years — applying age-based eligibility filters.`, status: 'success' });
     if (profile.occupation) { const occLabel = getOccupationLabel(profile.occupation, lang); steps.push({ icon: '💼', text: lang === 'hi' ? `<strong>व्यवसाय विश्लेषण:</strong> ${occLabel} — व्यवसाय-विशिष्ट योजनाओं की जांच हो रही है।` : lang === 'ta' ? `<strong>தொழில் பகுப்பாய்வு:</strong> ${occLabel} — தொழில் சார்ந்த திட்டங்கள் சரிபார்க்கப்படுகின்றன.` : `<strong>Occupation analysis:</strong> ${occLabel} — checking occupation-specific schemes.`, status: 'success' }); }
-    if (profile.gender) steps.push({ icon: '👤', text: lang === 'hi' ? `<strong>लिंग जांच:</strong> ${profile.gender === 'female' ? 'महिला' : 'पुरुष'} — लिंग-विशिष्ट योजनाएं शामिल की जा रही हैं।` : lang === 'ta' ? `<strong>பாலின சரிபார்ப்பு:</strong> ${profile.gender === 'female' ? 'பெண்' : 'ஆண்'} — பாலின-குறிப்பிட்ட திட்டங்கள் சேர்க்கப்படுகின்றன.` : `<strong>Gender check:</strong> ${profile.gender === 'female' ? 'Female' : 'Male'} — including gender-specific schemes.`, status: 'success' });
+    if (profile.gender) steps.push({ icon: '👤', text: lang === 'hi' ? `<strong>लिंग जांच:</strong> ${profile.gender === 'female' ? 'महिला' : profile.gender === 'male' ? 'पुरुष' : 'अन्य / नहीं बताया'} — लिंग-विशिष्ट योजनाएं शामिल की जा रही हैं।` : lang === 'ta' ? `<strong>பாலின சரிபார்ப்பு:</strong> ${profile.gender === 'female' ? 'பெண்' : profile.gender === 'male' ? 'ஆண்' : 'மற்றவை / கூறவில்லை'} — பாலின-குறிப்பிட்ட திட்டங்கள் சேர்க்கப்படுகின்றன.` : `<strong>Gender check:</strong> ${profile.gender === 'female' ? 'Female' : profile.gender === 'male' ? 'Male' : 'Other / not specified'} — including gender-specific schemes.`, status: 'success' });
     steps.push({ icon: '🔍', text: lang === 'hi' ? `<strong>डेटाबेस मिलान:</strong> ${Object.keys(VERIFIED_SCHEMES).length} सत्यापित सरकारी योजनाओं के खिलाफ मिलान किया जा रहा है...` : lang === 'ta' ? `<strong>தரவுத்தள ஒப்பீடு:</strong> ${Object.keys(VERIFIED_SCHEMES).length} சரிபார்க்கப்பட்ட அரசுத் திட்டங்களுடன் ஒப்பிடப்படுகிறது...` : `<strong>Database matching:</strong> Matching against ${Object.keys(VERIFIED_SCHEMES).length} verified government schemes...`, status: 'processing' });
     steps.push({ icon: '⚙️', text: lang === 'hi' ? '<strong>पात्रता गणना:</strong> नियम-आधारित तर्क इंजन चल रहा है — AI एजेंट निर्णय ले रहा है।' : lang === 'ta' ? '<strong>தகுதி கணக்கீடு:</strong> விதி அடிப்படையிலான தர்க்க இயந்திரம் இயங்குகிறது — AI முகவர் முடிவெடுக்கிறது.' : '<strong>Eligibility computation:</strong> Rule-based reasoning engine running — AI agent is making decisions.', status: 'processing' });
     steps.push({ icon: '✅', text: lang === 'hi' ? '<strong>विश्लेषण पूरा!</strong> परिणाम तैयार हैं।' : lang === 'ta' ? '<strong>பகுப்பாய்வு முடிந்தது!</strong> முடிவுகள் தயார்.' : '<strong>Analysis complete!</strong> Results are ready.', status: 'success' });
@@ -976,20 +956,30 @@ function addReasoningStep(step) {
     }
 }
 
-function computeAndShowResults(profile, lang) {
-    const eligible = [], notEligible = [];
+function evaluateDemoSchemes(profile, lang) {
+    const eligible = [], notEligible = [], needsInfo = [];
     for (const [id, scheme] of Object.entries(VERIFIED_SCHEMES)) {
         const result = checkEligibility(profile, scheme, lang);
-        // Only include schemes that are eligible AND have confidence >= 70%
-        if (result.eligible && result.confidence >= 0.70) {
-            eligible.push({ scheme, result, id });
-        } else {
-            notEligible.push({ scheme, result, id });
-        }
+        const bucket = result.status === 'need_more_info' ? needsInfo :
+            result.eligible ? eligible : notEligible;
+        bucket.push({ scheme, result, id });
     }
-    eligible.sort((a, b) => b.result.confidence - a.result.confidence);
-    analysisResults = { eligible, notEligible, profile };
-    renderResults(eligible, notEligible, lang);
+    return { eligible, notEligible, needsInfo, profile };
+}
+
+function computeAndShowResults(profile, lang) {
+    analysisResults = evaluateDemoSchemes(profile, lang);
+    renderResults(analysisResults.eligible, analysisResults.notEligible, lang);
+}
+
+function demoDisclaimer(lang) {
+    return lang === 'hi' ? 'ये केवल डेमो सुझाव हैं। पात्रता की पुष्टि आधिकारिक योजना वेबसाइट पर करें।' :
+        lang === 'ta' ? 'இவை மாதிரிப் பரிந்துரைகள் மட்டுமே. தகுதியைத் திட்டத்தின் அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்.' :
+        'These are demo matches, not confirmed eligibility. Check the official scheme website.';
+}
+
+function matchLabel(lang) {
+    return lang === 'hi' ? 'डेमो मिलान' : lang === 'ta' ? 'மாதிரிப் பொருத்தம்' : 'Demo match';
 }
 
 // Scheme icon mapping
@@ -1000,21 +990,16 @@ function getSchemeIcon(schemeId) {
 
 function renderResults(eligible, notEligible, lang) {
     const summary = document.getElementById('results-summary');
-    document.getElementById('results-title').textContent = lang === 'hi' ? 'आपके लिए पात्र योजनाएं' : lang === 'ta' ? 'உங்களுக்கான தகுதியான திட்டங்கள்' : 'Eligible Schemes for You';
+    document.getElementById('results-title').textContent = matchLabel(lang);
     document.getElementById('results-subtitle').textContent = lang === 'hi' ? `${eligible.length} योजनाएं मिलीं` : lang === 'ta' ? `${eligible.length} திட்டங்கள் கிடைத்தன` : `${eligible.length} schemes found for you`;
-    document.getElementById('eligible-title').textContent = lang === 'hi' ? `✅ पात्र योजनाएं (${eligible.length})` : lang === 'ta' ? `✅ தகுதியான திட்டங்கள் (${eligible.length})` : `✅ Eligible Schemes (${eligible.length})`;
+    document.getElementById('eligible-title').textContent = `${matchLabel(lang)} (${eligible.length})`;
 
     // Render improved scheme cards with numbering
     renderImprovedSchemeCards(eligible, lang);
 
     summary.classList.remove('hidden');
     // Speak results + chatbot hint
-    const speakMsg = lang === 'hi' 
-        ? `विश्लेषण पूरा। आप ${eligible.length} सरकारी योजनाओं के लिए पात्र हैं।`
-        : lang === 'ta'
-        ? `பகுப்பாய்வு முடிந்தது. நீங்கள் ${eligible.length} அரசுத் திட்டங்களுக்கு தகுதியானவர்.`
-        : `Analysis complete. You are eligible for ${eligible.length} government schemes.`;
-    speakText(speakMsg, lang);
+    speakText(demoDisclaimer(lang), lang);
     document.getElementById('explain-btn-text').textContent = t('explainBtn', lang);
 }
 
@@ -1067,12 +1052,24 @@ function goToExplanations() {
     // Render scheme cards at the top of Page 4
     const container = document.getElementById('explanation-cards');
     container.innerHTML = '';
-    
+    const disclaimer = document.createElement('p');
+    disclaimer.className = 'page-desc';
+    disclaimer.textContent = demoDisclaimer(lang);
+    container.appendChild(disclaimer);
+    if (analysisResults.needsInfo.length) {
+        const missing = document.createElement('p');
+        missing.id = 'eligibility-missing-info';
+        missing.className = 'page-desc';
+        const fields = [...new Set(analysisResults.needsInfo.flatMap(({ result }) => result.missing_fields))];
+        missing.textContent = missingEligibilityMessage(fields, lang);
+        container.appendChild(missing);
+    }
+
     // Add scheme cards section before explanations
     const schemeCardsSection = document.createElement('div');
     schemeCardsSection.className = 'schemes-section';
     schemeCardsSection.innerHTML = `
-        <h3 class="schemes-section-title eligible-title" id="eligible-title-page4">✅ ${lang === 'hi' ? `पात्र योजनाएं (${analysisResults.eligible.length})` : lang === 'ta' ? `தகுதியான திட்டங்கள் (${analysisResults.eligible.length})` : `Eligible Schemes (${analysisResults.eligible.length})`}</h3>
+        <h3 class="schemes-section-title eligible-title" id="eligible-title-page4">✅ ${matchLabel(lang)} (${analysisResults.eligible.length})</h3>
         <div class="scheme-cards-grid" id="eligible-cards-page4"></div>
     `;
     container.appendChild(schemeCardsSection);
@@ -1087,11 +1084,11 @@ function goToExplanations() {
     });
     
     document.getElementById('scam-title').textContent = lang === 'hi' ? 'धोखाधड़ी जांच' : lang === 'ta' ? 'மோசடி சரிபார்ப்பு' : 'Scam Alert Check';
-    document.getElementById('scam-desc').textContent = lang === 'hi' ? 'WhatsApp पर किसी योजना के बारे में सुना? मैं इसे सत्यापित करूंगा।' : lang === 'ta' ? 'WhatsApp-ல் ஒரு திட்டத்தைப் பற்றி கேள்விப்பட்டீர்களா? நான் சரிபார்க்கிறேன்.' : 'Heard about a scheme on WhatsApp? Let me verify it for you.';
+    document.getElementById('scam-desc').textContent = lang === 'hi' ? 'डेमो सूची में योजना का नाम देखें। संदेश की सत्यता की पुष्टि नहीं होती।' : lang === 'ta' ? 'மாதிரிப் பட்டியலில் திட்டப் பெயரைத் தேடலாம். செய்தியின் உண்மைத்தன்மையை இது உறுதி செய்யாது.' : 'Check a scheme name against the demo catalog, not whether a message is genuine.';
     document.getElementById('scam-input').placeholder = t('scamPlaceholder', lang);
     document.getElementById('scam-verify-btn').textContent = t('scamVerifyBtn', lang);
     document.getElementById('guide-btn-text').textContent = t('guideBtn', lang);
-    setTimeout(() => { speakText(t('voicePage4', lang), lang); }, 600);
+    setTimeout(() => { speakText(demoDisclaimer(lang), lang); }, 600);
 }
 
 // Render scheme cards on Page 4
@@ -1111,8 +1108,7 @@ function renderImprovedSchemeCardsPage4(eligible, lang) {
         
         const docs = result.missing_documents || [];
         const docsPreview = docs.slice(0, 3).join(', ');
-        const eligibilityPercent = Math.round(result.confidence * 100);
-        
+
         // Get realistic image for the scheme
         const schemeImage = getRealisticSchemeImage(id);
         console.log(`[Page4] Rendering card ${idx + 1}: id="${id}", scheme="${scheme.name[lang]}", image="${schemeImage.url}"`);
@@ -1122,7 +1118,7 @@ function renderImprovedSchemeCardsPage4(eligible, lang) {
             <div class="scheme-image-container">
                 <img src="${schemeImage.url}" alt="${schemeImage.alt}" class="scheme-realistic-image" loading="lazy">
                 <div class="scheme-eligibility-overlay">
-                    <span class="eligibility-percentage">${eligibilityPercent}%</span>
+                    <span class="eligibility-percentage">${matchLabel(lang)}</span>
                 </div>
             </div>
             <div class="scheme-card-content">
@@ -1156,22 +1152,17 @@ function createExplanationCard(scheme, result, statusIcon, index, lang) {
     const card = document.createElement('div');
     card.className = 'explanation-card';
     card.style.animationDelay = `${index * 0.1}s`;
-    const confPercent = Math.round(result.confidence * 100);
     card.innerHTML = `
         <div class="exp-header"><span class="exp-status">${statusIcon}</span><span class="exp-name">${scheme.name[lang]}</span></div>
         <div class="exp-body">
             <p class="exp-text">${escapeHtml(result.explanation)}</p>
-            <button class="exp-voice-btn" onclick="speakText(\`${escapeForAttr(result.explanation)}\`, '${lang}')">
+            <button class="exp-voice-btn" type="button">
                 <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 ${t('listenBtn', lang)}
             </button>
-            <div class="exp-confidence">
-                <span class="exp-conf-label">${lang === 'hi' ? 'विश्वास' : lang === 'ta' ? 'நம்பகம்' : 'Confidence'}</span>
-                <div class="exp-conf-bar"><div class="exp-conf-fill" style="width: ${confPercent}%"></div></div>
-                <span class="exp-conf-value">${confPercent}%</span>
-            </div>
         </div>
     `;
+    card.querySelector('.exp-voice-btn').addEventListener('click', () => speakText(result.explanation, lang));
     return card;
 }
 
@@ -1185,15 +1176,23 @@ function verifyScheme() {
     const resultDiv = document.getElementById('scam-result');
     const lang = currentLang;
     const scheme = findSchemeByName(text);
+    resultDiv.className = 'scam-result unverified';
     if (scheme) {
-        resultDiv.className = 'scam-result verified';
-        resultDiv.innerHTML = `✅ <strong>${scheme.name[lang]}</strong> ${lang === 'hi' ? 'एक सत्यापित सरकारी योजना है।' : lang === 'ta' ? 'ஒரு சரிபார்க்கப்பட்ட அரசுத் திட்டம்.' : 'is a verified government scheme.'}<br>Official: <a href="${scheme.officialUrl}" target="_blank" style="color: var(--success-light)">${scheme.officialUrl}</a>`;
-        speakText(scheme.name[lang] + (lang === 'hi' ? ' एक सत्यापित सरकारी योजना है।' : lang === 'ta' ? ' ஒரு சரிபார்க்கப்பட்ட அரசுத் திட்டம்.' : ' is a verified government scheme.'), lang);
+        resultDiv.textContent = lang === 'hi' ? 'डेमो सूची में नाम मिला। इससे संदेश असली साबित नहीं होता। आधिकारिक साइट पर जाँचें।' :
+            lang === 'ta' ? 'மாதிரிப் பட்டியலில் பெயர் உள்ளது. அதனால் அந்தச் செய்தி உண்மை என நிரூபிக்க முடியாது. அதிகாரப்பூர்வ தளத்தில் பாருங்கள்.' :
+            'A name matches the demo catalog. This does not verify the message. Check the official scheme website.';
+        const link = document.createElement('a');
+        link.href = scheme.officialUrl;
+        link.textContent = scheme.name[lang];
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        resultDiv.append(' ', link);
     } else {
-        resultDiv.className = 'scam-result unverified';
-        resultDiv.innerHTML = `🚨 <strong>"${escapeHtml(text)}"</strong> ${lang === 'hi' ? 'सरकारी रिकॉर्ड में नहीं मिला।' : lang === 'ta' ? 'அரசாங்க பதிவுகளில் கிடைக்கவில்லை.' : 'was not found in official government records.'}<br><br>⚠️ ${lang === 'hi' ? 'सावधानी: कभी भी अज्ञात व्यक्तियों को पैसे न दें।' : lang === 'ta' ? 'எச்சரிக்கை: யாரிடமும் பணம் கொடுக்காதீர்கள்.' : 'Caution: Never share money with unknown persons.'}`;
-        speakText(lang === 'hi' ? `${text} सरकारी रिकॉर्ड में नहीं मिला। कृपया सावधानी बरतें।` : lang === 'ta' ? `${text} அரசாங்க பதிவுகளில் கிடைக்கவில்லை. எச்சரிக்கையாக இருங்கள்.` : `${text} was not found in official government records. Please be cautious.`, lang);
+        resultDiv.textContent = lang === 'hi' ? 'डेमो सूची में नहीं मिला। यह धोखाधड़ी का प्रमाण नहीं है।' :
+            lang === 'ta' ? 'மாதிரிப் பட்டியலில் இல்லை. இதனால் மட்டும் இது மோசடி என்று சொல்ல முடியாது.' :
+            'Not in the demo catalog. This is not proof of a scam.';
     }
+    speakText(resultDiv.textContent, lang);
     resultDiv.classList.remove('hidden');
 }
 
@@ -1201,25 +1200,26 @@ function verifyScheme() {
 //  PAGE 5: Guided Application + How to Apply
 // ============================================
 function goToGuide() {
-    navigateToPage(5);
     if (!analysisResults || analysisResults.eligible.length === 0) {
-        document.getElementById('guide-container').innerHTML = `<div class="human-loop-card"><div class="hloop-icon">ℹ️</div><h4>${currentLang === 'hi' ? 'कोई पात्र योजना नहीं मिली' : currentLang === 'ta' ? 'தகுதியான திட்டம் இல்லை' : 'No Eligible Schemes Found'}</h4><p>${currentLang === 'hi' ? 'कृपया अन्य जानकारी के साथ पुनः प्रयास करें।' : currentLang === 'ta' ? 'வேறு தகவல்களுடன் மீண்டும் முயற்சிக்கவும்.' : 'Please try again with different details.'}</p></div>`;
+        showToast('ℹ️', currentLang === 'hi' ? 'कोई डेमो मिलान नहीं।' :
+            currentLang === 'ta' ? 'மாதிரிப் பொருத்தம் எதுவும் இல்லை.' : 'No demo matches to show.');
         return;
     }
+    const index = Math.min(activeGuideSchemeIndex, analysisResults.eligible.length - 1);
+    navigateToPage(5);
     const lang = currentLang;
     const tabContainer = document.getElementById('guide-scheme-selector');
     tabContainer.innerHTML = '';
     analysisResults.eligible.forEach(({ scheme }, index) => {
         const tab = document.createElement('button');
-        tab.className = `guide-scheme-tab${index === 0 ? ' active' : ''}`;
+        tab.className = 'guide-scheme-tab';
         tab.textContent = scheme.name[lang];
         tab.onclick = () => switchGuideScheme(index);
         tabContainer.appendChild(tab);
     });
-    switchGuideScheme(0);
+    switchGuideScheme(index);
     buildJsonOutput();
     document.getElementById('restart-btn-text').textContent = t('restartBtn', lang);
-    const firstScheme = analysisResults.eligible[0].scheme.name[lang];
     speakText(t('voicePage5', lang), lang);
     setTimeout(() => { speakText(t('voiceChatbotReminder', lang), lang); }, 10000);
 }
@@ -1232,69 +1232,16 @@ function switchGuideScheme(index) {
 }
 
 function getHowToApplySteps(scheme, lang) {
-    const steps = {
-        en: { online: [], offline: [] }, hi: { online: [], offline: [] }, ta: { online: [], offline: [] }
-    };
     const url = scheme.officialUrl;
-    
-    // Extract domain name from URL for display
-    const displayUrl = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-    const clickableLink = `<a href="${url}" target="_blank" rel="noopener noreferrer" class="scheme-link">${displayUrl}</a>`;
-    
-    // English steps with improved formatting
-    steps.en.online = [
-        `<strong>Visit the official website:</strong><br>${clickableLink}`,
-        '<strong>Register</strong> using Aadhaar and mobile number',
-        '<strong>Fill the application form</strong> with your details',
-        '<strong>Upload required documents</strong> (PDF/JPG)',
-        '<strong>Submit the application</strong>',
-        '<strong>Save your reference number</strong> to track status'
-    ];
-    steps.en.offline = [
-        '<strong>Visit the nearest Common Service Centre (CSC)</strong>',
-        '<strong>Carry original documents</strong> and photocopies',
-        '<strong>Ask the CSC operator</strong> to fill the application form',
-        '<strong>Pay processing fee</strong> if required',
-        '<strong>Collect acknowledgement receipt</strong>',
-        '<strong>Check status</strong> after 15–30 days'
-    ];
-    
-    // Hindi steps with improved formatting
-    steps.hi.online = [
-        `<strong>आधिकारिक वेबसाइट पर जाएं:</strong><br>${clickableLink}`,
-        '<strong>पंजीकरण करें</strong> आधार और मोबाइल नंबर से',
-        '<strong>आवेदन पत्र भरें</strong> अपनी जानकारी के साथ',
-        '<strong>दस्तावेज़ अपलोड करें</strong> (PDF/JPG)',
-        '<strong>आवेदन जमा करें</strong>',
-        '<strong>संदर्भ संख्या सहेजें</strong> स्थिति ट्रैक करने के लिए'
-    ];
-    steps.hi.offline = [
-        '<strong>नजदीकी जन सेवा केंद्र (CSC) पर जाएं</strong>',
-        '<strong>मूल दस्तावेज़ ले जाएं</strong> और फोटोकॉपी',
-        '<strong>CSC ऑपरेटर से कहें</strong> आवेदन पत्र भरने के लिए',
-        '<strong>प्रोसेसिंग शुल्क दें</strong> यदि आवश्यक हो',
-        '<strong>पावती रसीद लें</strong>',
-        '<strong>स्थिति जांचें</strong> 15-30 दिनों के बाद'
-    ];
-    
-    // Tamil steps with improved formatting
-    steps.ta.online = [
-        `<strong>அதிகாரப்பூர்வ இணையதளத்தைப் பார்வையிடவும்:</strong><br>${clickableLink}`,
-        '<strong>பதிவு செய்யவும்</strong> ஆதார் மற்றும் மொபைல் எண் மூலம்',
-        '<strong>விண்ணப்பப் படிவத்தை நிரப்பவும்</strong> உங்கள் விவரங்களுடன்',
-        '<strong>ஆவணங்களை பதிவேற்றவும்</strong> (PDF/JPG)',
-        '<strong>விண்ணப்பத்தைச் சமர்ப்பிக்கவும்</strong>',
-        '<strong>குறிப்பு எண்ணை சேமிக்கவும்</strong> நிலையைக் கண்காணிக்க'
-    ];
-    steps.ta.offline = [
-        '<strong>அருகிலுள்ள பொது சேவை மையத்திற்கு (CSC) செல்லவும்</strong>',
-        '<strong>அசல் ஆவணங்களை எடுத்துச் செல்லவும்</strong> மற்றும் நகல்கள்',
-        '<strong>CSC ஆபரேட்டரிடம் கேளுங்கள்</strong> விண்ணப்பப் படிவத்தை நிரப்ப',
-        '<strong>செயலாக்கக் கட்டணத்தைச் செலுத்தவும்</strong> தேவைப்பட்டால்',
-        '<strong>ஒப்புகை ரசீதை பெறவும்</strong>',
-        '<strong>நிலையை சரிபார்க்கவும்</strong> 15-30 நாட்களுக்குப் பிறகு'
-    ];
-    
+    const link = '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="scheme-link">' + url + '</a>';
+    const steps = {
+        en: { online: [link, 'Check current eligibility, documents and how to apply on the scheme website.'],
+            offline: ['If an in-person route exists, use the address or helpline published on the scheme website.'] },
+        hi: { online: [link, 'पात्रता, दस्तावेज़ और आवेदन का तरीका योजना की वेबसाइट पर देखें।'],
+            offline: ['यदि ऑफ़लाइन विकल्प है, तो योजना की वेबसाइट पर दिए पते या हेल्पलाइन का उपयोग करें।'] },
+        ta: { online: [link, 'தகுதி, ஆவணங்கள், விண்ணப்பிக்கும் முறை ஆகியவற்றைத் திட்டத்தின் இணையதளத்தில் பாருங்கள்.'],
+            offline: ['நேரில் விண்ணப்பிக்கும் வழி இருந்தால், திட்டத் தளத்தில் கொடுக்கப்பட்ட முகவரி அல்லது உதவி எண்ணைப் பயன்படுத்துங்கள்.'] }
+    };
     return steps[lang] || steps.en;
 }
 
@@ -1328,7 +1275,7 @@ function renderGuideContent(scheme, result, profile, lang) {
     const videoEmbedUrl = `https://www.youtube.com/embed/${videoId}`;
     
     // Check if video ID is still a placeholder
-    const isPlaceholder = videoId.startsWith('VIDEO_ID_');
+    const isPlaceholder = !/^[A-Za-z0-9_-]{11}$/.test(videoId);
     
     videoSection.innerHTML = `
         <div class="guide-section-header">
@@ -1368,38 +1315,23 @@ function renderGuideContent(scheme, result, profile, lang) {
     // Insert video section before profile section
     guideContainer.insertBefore(videoSection, profileSection);
     
-    // Eligibility percentage display
-    const eligibilityPercent = Math.round(result.confidence * 100);
     const eligibilitySection = document.createElement('div');
     eligibilitySection.className = 'eligibility-display';
-    eligibilitySection.innerHTML = `
-        <div class="eligibility-badge">
-            <span class="eligibility-percent">${eligibilityPercent}%</span>
-            <span class="eligibility-label">${lang === 'hi' ? 'पात्रता मिलान' : lang === 'ta' ? 'தகுதி பொருத்தம்' : 'Eligibility Match'}</span>
-        </div>
-    `;
+    eligibilitySection.textContent = demoDisclaimer(lang);
     guideContainer.insertBefore(eligibilitySection, profileSection);
-    
-    // Voice explanation when page opens
-    const voiceExplanation = lang === 'hi' 
-        ? `आप इस योजना के लिए ${eligibilityPercent} प्रतिशत पात्र हैं। यहां आवश्यक दस्तावेज़ और आवेदन प्रक्रिया है।`
-        : lang === 'ta'
-        ? `நீங்கள் இந்த திட்டத்திற்கு ${eligibilityPercent} சதவீதம் தகுதியானவர். இங்கே தேவையான ஆவணங்கள் மற்றும் விண்ணப்ப செயல்முறை உள்ளது.`
-        : `You are ${eligibilityPercent} percent eligible for this scheme. Here are the required documents and application process.`;
-    
-    speakText(voiceExplanation, lang);
-    
+    speakText(demoDisclaimer(lang), lang);
+
     // Profile Section
     const profileGrid = document.getElementById('guide-profile-grid');
     profileGrid.innerHTML = '';
     [{ label: lang === 'hi' ? 'उम्र' : lang === 'ta' ? 'வயது' : 'Age', value: profile.age || '—' },
     { label: lang === 'hi' ? 'व्यवसाय' : lang === 'ta' ? 'தொழில்' : 'Occupation', value: profile.occupation ? getOccupationLabel(profile.occupation, lang) : '—' },
-    { label: lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender', value: profile.gender ? (lang === 'hi' ? (profile.gender === 'female' ? 'महिला' : 'पुरुष') : lang === 'ta' ? (profile.gender === 'female' ? 'பெண்' : 'ஆண்') : profile.gender) : '—' },
+    { label: lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender', value: profile.gender ? (lang === 'hi' ? (profile.gender === 'female' ? 'महिला' : profile.gender === 'male' ? 'पुरुष' : 'अन्य / नहीं बताया') : lang === 'ta' ? (profile.gender === 'female' ? 'பெண்' : profile.gender === 'male' ? 'ஆண்' : 'மற்றவை / கூறவில்லை') : profile.gender) : '—' },
     { label: lang === 'hi' ? 'राज्य' : lang === 'ta' ? 'மாநிலம்' : 'State', value: profile.state || '—' }
     ].forEach(item => {
         const div = document.createElement('div');
         div.className = 'guide-profile-item';
-        div.innerHTML = `<span class="gp-label">${item.label}</span><span class="gp-value">${item.value}</span>`;
+        div.innerHTML = `<span class="gp-label">${item.label}</span><span class="gp-value">${escapeHtml(String(item.value))}</span>`;
         profileGrid.appendChild(div);
     });
 
@@ -1464,7 +1396,8 @@ function buildJsonOutput() {
         agent: "JanMitra AI", language: lang,
         profile: { age: analysisResults.profile.age, occupation: analysisResults.profile.occupation, gender: analysisResults.profile.gender, state: analysisResults.profile.state },
         eligible_schemes: analysisResults.eligible.map(({ scheme, result }) => ({ scheme_name: scheme.name[lang], eligible: true, confidence: result.confidence, explanation: result.explanation.substring(0, 200) + '...', documents_required: result.missing_documents, next_steps: result.next_steps, official_url: scheme.officialUrl })),
-        disclaimer: "This is AI-assisted guidance only.", timestamp: new Date().toISOString()
+        needs_more_information: analysisResults.needsInfo.map(({ scheme, result }) => ({ scheme_name: scheme.name[lang], missing_fields: result.missing_fields })),
+        disclaimer: demoDisclaimer(lang), timestamp: new Date().toISOString()
     };
     document.getElementById('json-panel').textContent = JSON.stringify(output, null, 2);
 }
@@ -1497,62 +1430,99 @@ function toggleChatbot() {
     }
 }
 
-function addChatbotMessage(text, sender) {
+function addChatbotMessage(text, sender, readAloud = true) {
     const msgs = document.getElementById('chatbot-messages');
     const div = document.createElement('div');
     div.className = `chatbot-msg chatbot-msg-${sender}`;
-    div.innerHTML = `<div class="chatbot-msg-bubble">${text}</div>`;
+    const bubble = document.createElement('div');
+    bubble.className = 'chatbot-msg-bubble';
+    bubble.textContent = text;
+    div.appendChild(bubble);
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
-    if (sender === 'bot') speakText(text, currentLang);
+    if (sender === 'bot' && readAloud) speakText(text, currentLang);
 }
 
-function sendChatbotMessage() {
+function getJanmitraApiBase() {
+    const configured = window.JANMITRA_API_BASE_URL;
+    if (configured === '/') return window.location.origin;
+    if (configured) {
+        try {
+            const url = new URL(configured);
+            if (url.protocol === 'https:' ||
+                (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))) {
+                return url.origin;
+            }
+        } catch (_) { /* fall back to the local scheme catalog */ }
+        return '';
+    }
+    return ['localhost', '127.0.0.1'].includes(window.location.hostname)
+        ? 'http://127.0.0.1:8000' : '';
+}
+
+async function sendChatbotMessage() {
     const input = document.getElementById('chatbot-input');
+    const button = document.getElementById('chatbot-send');
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || aiRequestRunning) return;
     input.value = '';
     addChatbotMessage(text, 'user');
-    // Process query
-   setTimeout(async () => {
-
-    const response = await fetch("http://127.0.0.1:8000/ask-ai", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            transcript: text,
-            language: currentLang,
-            input: {
-                question: text
-            }
-        })
-    });
-
-    const data = await response.json();
-
-    addChatbotMessage(data.response, 'bot');
-
-    const audio = new Audio("http://127.0.0.1:8000/audio/" + data.audio);
-    audio.play();
-
-}, 500);
+    const lang = currentLang;
+    const fallback = () => addChatbotMessage(processChatbotQuery(text, lang), 'bot');
+    const base = getJanmitraApiBase();
+    // Named schemes and demo profile questions use local text and never need the cloud.
+    if (!base || findSchemeByName(text) ||
+        (analysisResults && /eligib|पात्र|தகுதி/i.test(text))) {
+        fallback();
+        return;
+    }
+    aiRequestRunning = true;
+    if (button) button.disabled = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+        const response = await fetch(base + '/ask-ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ language: lang, input: { question: text } }),
+            signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('Assistant unavailable');
+        const data = await response.json();
+        if (typeof data.response !== 'string' || !data.response.trim()) {
+            throw new Error('Empty assistant response');
+        }
+        const hasAudio = typeof data.audio === 'string' && /^speech_[a-f0-9]{32}\.mp3$/.test(data.audio);
+        addChatbotMessage(data.response, 'bot', !hasAudio);
+        if (hasAudio) {
+            stopSpeech();
+            if (currentAudio) currentAudio.pause();
+            currentAudio = new Audio(base + '/audio/' + encodeURIComponent(data.audio));
+            currentAudio.play().catch(() => speakText(data.response, lang));
+        }
+    } catch (_) {
+        fallback();
+    } finally {
+        clearTimeout(timer);
+        aiRequestRunning = false;
+        if (button) button.disabled = false;
+    }
 }
 
 function processChatbotQuery(query, lang) {
-    const lower = query.toLowerCase();
-    // Check if it's about a specific scheme
-    const scheme = findSchemeByName(lower);
+    const scheme = findSchemeByName(query);
     if (scheme) {
-        return `<strong>${scheme.name[lang]}</strong><br>${scheme.description[lang]}<br><br>🔗 ${lang === 'hi' ? 'आधिकारिक साइट' : lang === 'ta' ? 'அதிகாரப்பூர்வ தளம்' : 'Official site'}: ${scheme.officialUrl}`;
+        const official = lang === 'hi' ? 'आधिकारिक वेबसाइट' : lang === 'ta' ? 'அதிகாரப்பூர்வ தளம்' : 'Official site';
+        return [scheme.name[lang], scheme.description[lang], official + ': ' + scheme.officialUrl,
+            demoDisclaimer(lang)].join('\n\n');
     }
-    // Check if asking about eligibility
-    if (analysisResults && (lower.includes('eligib') || lower.includes('पात्र') || lower.includes('தகுதி') || lower.includes('scheme') || lower.includes('योजना') || lower.includes('திட்ட'))) {
-        const eligibleNames = analysisResults.eligible.map(e => e.scheme.name[lang]).join(', ');
-        return lang === 'hi' ? `आप इन योजनाओं के लिए पात्र हैं: ${eligibleNames}` : lang === 'ta' ? `நீங்கள் இந்த திட்டங்களுக்கு தகுதியானவர்: ${eligibleNames}` : `You are eligible for: ${eligibleNames}`;
+    if (analysisResults && /eligib|पात्र|தகுதி/i.test(query)) {
+        const names = analysisResults.eligible.map(e => e.scheme.name[lang]).join(', ');
+        return [names ? matchLabel(lang) + ': ' + names : '', demoDisclaimer(lang)].filter(Boolean).join('\n');
     }
-    return t('chatbotOnlySchemes', lang);
+    return lang === 'hi' ? 'स्थानीय डेमो में योजना का नाम पूछें, जैसे PM-KISAN।' :
+        lang === 'ta' ? 'இந்த மாதிரியில் PM-KISAN போன்ற திட்டத்தின் பெயரைக் கேட்டுப் பாருங்கள்.' :
+        'In this demo, try asking for a scheme by name, such as PM-KISAN.';
 }
 
 function toggleChatbotMic() {
@@ -1612,7 +1582,7 @@ function escapeForAttr(text) { return text.replace(/`/g, '\\`').replace(/\\/g, '
 // ============================================
 function submitApplicantForm() {
     const name = document.getElementById('input-name')?.value.trim();
-    const age = parseInt(document.getElementById('input-age')?.value);
+    const age = Number(document.getElementById('input-age')?.value);
     const gender = document.getElementById('input-gender')?.value;
     const occupation = document.getElementById('input-occupation')?.value;
     const state = document.getElementById('input-state')?.value;
@@ -1623,7 +1593,7 @@ function submitApplicantForm() {
         return;
     }
     
-    if (age < 1 || age > 120) {
+    if (!Number.isInteger(age) || age < 1 || age > 120) {
         showToast('⚠️', currentLang === 'hi' ? 'कृपया मान्य उम्र दर्ज करें' : currentLang === 'ta' ? 'சரியான வயதை உள்ளிடவும்' : 'Please enter a valid age');
         return;
     }
@@ -1631,7 +1601,7 @@ function submitApplicantForm() {
     // Update collected profile
     collectedProfile.age = age;
     collectedProfile.gender = gender;
-    collectedProfile.occupation = occupation;
+    collectedProfile.occupation = normalizeOccupation(occupation);
     collectedProfile.state = state;
     
     // Voice confirmation
@@ -1717,8 +1687,7 @@ function renderImprovedSchemeCards(eligible, lang) {
         
         const docs = result.missing_documents || [];
         const docsPreview = docs.slice(0, 3).join(', ');
-        const eligibilityPercent = Math.round(result.confidence * 100);
-        
+
         // Get realistic image for the scheme
         const schemeImage = getRealisticSchemeImage(id);
         console.log(`[Cards] Rendering card ${idx + 1}: id="${id}", scheme="${scheme.name[lang]}", image="${schemeImage.url}"`);
@@ -1728,7 +1697,7 @@ function renderImprovedSchemeCards(eligible, lang) {
             <div class="scheme-image-container">
                 <img src="${schemeImage.url}" alt="${schemeImage.alt}" class="scheme-realistic-image" loading="lazy">
                 <div class="scheme-eligibility-overlay">
-                    <span class="eligibility-percentage">${eligibilityPercent}%</span>
+                    <span class="eligibility-percentage">${matchLabel(lang)}</span>
                 </div>
             </div>
             <div class="scheme-card-content">
@@ -1852,7 +1821,6 @@ function startVoiceInput(fieldType) {
     
     fieldVoiceRecognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript.trim();
-        console.log('Voice input result:', transcript);
         
         // Process comprehensive voice input - extract ALL information
         processComprehensiveVoiceInput(transcript);
@@ -1888,7 +1856,6 @@ function startVoiceInput(fieldType) {
 }
 
 function processComprehensiveVoiceInput(transcript) {
-    console.log('Processing comprehensive voice input:', transcript);
     
     // Extract ALL possible information from the voice input
     const extractedData = extractAllInformationFromSpeech(transcript);
@@ -1942,54 +1909,12 @@ function extractAllInformationFromSpeech(transcript) {
     // Extract Occupation
     extractedData.occupation = extractOccupationFromSpeech(transcript);
     
-    // Extract Mobile (if mentioned)
-    extractedData.mobile = extractMobileFromSpeech(transcript);
     
     return extractedData;
 }
 
 function extractGenderFromSpeech(transcript) {
-    const lowerTranscript = transcript.toLowerCase();
-    
-    // Gender detection patterns
-    const femalePatterns = [
-        'female', 'woman', 'lady', 'girl', 'she', 'her',
-        'महिला', 'औरत', 'लड़की', 'स्त्री',
-        'பெண்', 'பெண்மணி', 'பெண்ணே'
-    ];
-    
-    const malePatterns = [
-        'male', 'man', 'boy', 'gentleman', 'he', 'his', 'him',
-        'पुरुष', 'आदमी', 'लड़का', 'मर्द',
-        'ஆண்', 'ஆண்மகன்', 'பையன்'
-    ];
-    
-    // Check for female indicators
-    for (const pattern of femalePatterns) {
-        if (lowerTranscript.includes(pattern)) {
-            return 'female';
-        }
-    }
-    
-    // Check for male indicators
-    for (const pattern of malePatterns) {
-        if (lowerTranscript.includes(pattern)) {
-            return 'male';
-        }
-    }
-    
-    // Try to infer from name patterns (common Indian names)
-    const name = extractNameFromSpeech(transcript);
-    if (name) {
-        const femaleNames = ['priya', 'sharmila', 'sunita', 'kavita', 'meera', 'sita', 'gita', 'rita', 'anita', 'nita'];
-        const maleNames = ['ravi', 'raj', 'ram', 'krishna', 'arjun', 'vikash', 'suresh', 'mahesh', 'dinesh'];
-        
-        const lowerName = name.toLowerCase();
-        if (femaleNames.some(fn => lowerName.includes(fn))) return 'female';
-        if (maleNames.some(mn => lowerName.includes(mn))) return 'male';
-    }
-    
-    return null;
+    return parseUserInput(transcript, currentLang).gender;
 }
 
 function checkForMissingInformation(extractedData, originalTranscript) {
@@ -2056,33 +1981,7 @@ function extractNameFromSpeech(transcript) {
 }
 
 function extractAgeFromSpeech(transcript) {
-    // Extract numbers from speech
-    const numberWords = {
-        'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
-        'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20,
-        'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90,
-        'एक': 1, 'दो': 2, 'तीन': 3, 'चार': 4, 'पांच': 5, 'छह': 6, 'सात': 7, 'आठ': 8, 'नौ': 9, 'दस': 10,
-        'बीस': 20, 'तीस': 30, 'चालीस': 40, 'पचास': 50, 'साठ': 60, 'सत्तर': 70, 'अस्सी': 80, 'नब्बे': 90
-    };
-    
-    // First try to find direct numbers
-    const numberMatch = transcript.match(/\d+/);
-    if (numberMatch) {
-        const age = parseInt(numberMatch[0]);
-        if (age >= 1 && age <= 120) {
-            return age;
-        }
-    }
-    
-    // Try to find word numbers
-    const lowerTranscript = transcript.toLowerCase();
-    for (const [word, number] of Object.entries(numberWords)) {
-        if (lowerTranscript.includes(word)) {
-            return number;
-        }
-    }
-    
-    return null;
+    return parseUserInput(transcript, currentLang).age;
 }
 
 function extractOccupationFromSpeech(transcript) {
@@ -2296,50 +2195,3 @@ navigateToPage = function(pageNum) {
 // ============================================
 
 let aiRequestRunning = false;
-async function askBackendAI(question, lang) {
-
-    if (aiRequestRunning) return;
-    aiRequestRunning = true;
-
-    try {
-
-        const response = await fetch("http://127.0.0.1:8000/ask-ai", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                transcript: question,
-                language: lang,
-                input: {
-                    question: question
-                }
-            })
-        });
-
-        const data = await response.json();
-
-        console.log("Backend response:", data);
-
-        if (data.audio) {
-
-    // stop browser speech
-    window.speechSynthesis.cancel();
-
-    // stop previous audio if playing
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-    }
-
-    currentAudio = new Audio("http://127.0.0.1:8000/audio/" + data.audio);
-    currentAudio.play();
-}
-
-  } catch (error) {
-    console.error("Backend error:", error);
-} finally {
-    aiRequestRunning = false;
-}
-
-}

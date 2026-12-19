@@ -1,44 +1,56 @@
-# JanMitra AI Platform 🇮🇳
-### Voice-First Public Service Navigation Infrastructure for Bharat
+# JanMitra AI
 
----
+A browser-based welfare-scheme navigation prototype with English, Tamil, and Hindi interfaces. It offers manual intake and optional browser speech, shows matches against a bundled sample catalog, and links to scheme websites.
 
-## 📖 Overview
+**Not a government service.** A demo match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other evidence required by real programs. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo.
 
-**JanMitra AI Platform** is a voice-first AI system designed to help rural and low-literacy citizens access government welfare schemes.
+## Run the demo
 
-Traditional portals require reading skills, form-filling ability, and digital literacy. JanMitra AI instead enables users to interact through natural voice conversation in their local language. The system gathers user details, retrieves verified scheme rules, performs eligibility reasoning, and provides structured outputs to support application processes.
+From the repository root:
 
-**Mission:** Move from passive information display to active system navigation.
+```bash
+python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+```
 
----
+Open [http://127.0.0.1:5500](http://127.0.0.1:5500/), choose a language, then choose **Enter Details Manually**. Try a synthetic profile, such as an 18-year-old student in Tamil Nadu. When a field required by a bundled rule is missing, that rule reports **More information needed**, not a match. The assistant answers named catalog queries such as “What is PM-KISAN?” without a backend.
 
-## 🏗️ Technical Architecture
+Microphone input and read-aloud availability depend on the browser, device and installed voices. Voice input is optional; manual entry works without microphone permission. This demo does not submit applications or authenticate messages about schemes.
 
-JanMitra AI follows a **tool-augmented AI agent architecture** designed for reliable decision support.
+## Optional explanation API
 
-**Architecture Diagram (Conceptual)**  
-*(You may add an architecture image in the assets folder if available)*
+The FastAPI backend is separate from the browser’s rule checks. The API starts without AWS access and serves a clear demo response when cloud explanations are off.
 
-### 🚀 System Layers
+```bash
+python -m venv .venv
+# Activate the environment, then:
+python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
 
-| Component | Role |
-|-----------|------|
-| **Voice Interface Layer** | Converts regional language speech into text input |
-| **AI Reasoning Layer** | Interprets user context and performs multi-step eligibility reasoning |
-| **Knowledge Retrieval Layer (RAG)** | Retrieves verified government scheme rules from structured sources |
-| **Verification Layer** | Cross-checks outputs against source data to improve reliability |
-| **Structured Output Layer** | Generates privacy-safe, application-ready structured formats |
+- `GET /health` checks whether the API is running.
+- `POST /ask-ai` takes `{"language":"en","input":{"question":"Your question"}}` and returns text plus an optional audio filename. It does not calculate eligibility.
+- To opt in to Bedrock locally, use your own configured AWS credentials and access to the model, then set `JANMITRA_BEDROCK_ENABLED=1`. `AWS_REGION` and `JANMITRA_MODEL_ID` override the defaults. This integration expects the Meta Llama prompt/response format. Cloud calls may cost money; nothing is sent by the static demo unless an explanation service is configured and used.
+- Optional English Polly audio: `JANMITRA_POLLY_ENABLED=1`. Tamil and Hindi may use browser speech when supported. Text is retained when audio fails.
+- For a hosted frontend, leave the optional API unset for a local-catalog-only site. To explicitly enable a hosted API, set `window.JANMITRA_API_BASE_URL` in `frontend/config.js` to its HTTPS origin (or `/` for same-origin), and set `JANMITRA_ALLOWED_ORIGINS` on the API to the approved frontend origins. Do not expose the optional service publicly without authentication, rate limits, and an audio-retention policy. Never commit credentials.
 
----
+The checked-in demo does not include live WhatsApp, vector retrieval, or a public AWS endpoint.
 
-## ⚡ Key Features
+## Offline tests
 
-* 🎤 **Voice-First Interaction** — Supports multiple Indic languages  
-* 🧠 **Eligibility Reasoning** — Determines scheme eligibility based on user context  
-* 🛡️ **Transparent Outputs** — Provides eligibility explanation and confidence indicators  
-* 📶 **Low-Bandwidth Optimized** — Designed for use in rural network conditions  
+```bash
+node --test tests/eligibility.test.cjs
+python -m pip install httpx
+python -m unittest discover -s tests -v
+```
 
----
+The API tests mock the cloud providers; they do not spend AWS credits.
 
-## 📂 Repository Structure
+For the optional browser smoke test, start the static server on port 5500, then run:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser_smoke.py
+```
+
+The smoke test blocks external traffic and uses synthetic profiles. Set `JANMITRA_TEST_CHROMIUM` to test with an existing headless Chromium binary instead.

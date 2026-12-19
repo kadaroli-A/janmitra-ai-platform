@@ -3664,3 +3664,9 @@ body {
         font-size: 1.2rem;
     }
 }
+
+/* Chat content is plain text so user-entered markup is never interpreted. */
+.chatbot-msg-bubble {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

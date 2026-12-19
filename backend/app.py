@@ -1,190 +1,144 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from fastapi.responses import FileResponse
-import boto3
+"""Optional JanMitra explanation API. Static intake needs no AWS credentials."""
+
 import json
-import uuid
+import logging
 import os
+import re
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+from uuid import uuid4
 
-app = FastAPI()
+import boto3
+from botocore.config import Config
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field, field_validator
 
+log = logging.getLogger(__name__)
+app = FastAPI(title="JanMitra AI prototype")
+origins = os.getenv(
+    "JANMITRA_ALLOWED_ORIGINS", "http://127.0.0.1:5500,http://localhost:5500"
+)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
+AUDIO_DIR = Path(__file__).resolve().parent / "audio"
+AUDIO_NAME = re.compile(r"speech_[a-f0-9]{32}\.mp3")
 
-# -----------------------------
-# AWS Clients
-# -----------------------------
-
-bedrock = boto3.client(
-    service_name="bedrock-runtime",
-    region_name="us-east-1"
-)
-
-polly = boto3.client(
-    service_name="polly",
-    region_name="us-east-1"
-)
-
-# -----------------------------
-# Request Model
-# -----------------------------
 
 class InputData(BaseModel):
-    question: str
+    question: str = Field(max_length=2000)
+
+    @field_validator("question")
+    @classmethod
+    def normalize_question(cls, question: str) -> str:
+        question = question.strip()
+        if not question:
+            raise ValueError("Question must not be blank")
+        return question
+
 
 class Query(BaseModel):
-    transcript: str
-    language: str
+    language: Literal["en", "hi", "ta"]
     input: InputData
 
 
-# -----------------------------
-# Government Scheme Dataset
-# -----------------------------
+class Answer(BaseModel):
+    response: str
+    audio: str | None
 
-SCHEMES = {
-    "pm kisan": "PM Kisan Samman Nidhi is a government scheme that provides ₹6000 per year to small and marginal farmers in three installments.",
-    "pm awas": "Pradhan Mantri Awas Yojana provides affordable housing for urban and rural poor families.",
-    "ayushman bharat": "Ayushman Bharat provides health insurance coverage up to ₹5 lakh per family per year.",
-    "mudra loan": "Pradhan Mantri Mudra Yojana provides loans to small businesses and entrepreneurs.",
-    "startup india": "Startup India supports innovation and startups with funding and tax benefits."
+
+LANGUAGES = {"en": "English", "hi": "Hindi", "ta": "Tamil"}
+NOT_CONFIGURED = {
+    "en": "Cloud explanations are not enabled in this demo. Ask for a scheme by name to use the local catalog.",
+    "hi": "इस डेमो में क्लाउड सेवा चालू नहीं है। स्थानीय सूची के लिए योजना का नाम पूछें।",
+    "ta": "இந்த மாதிரியில் கிளவுட் சேவை இயக்கப்படவில்லை. உள்ளூர் பட்டியலைப் பயன்படுத்த திட்டத்தின் பெயரைக் கேளுங்கள்.",
 }
 
 
-# -----------------------------
-# Detect Scheme from Question
-# -----------------------------
-
-def detect_scheme(question):
-
-    q = question.lower()
-
-    for scheme in SCHEMES:
-        if scheme in q:
-            return scheme
-
-    return None
+@lru_cache
+def aws_client(service: str):
+    return boto3.client(
+        service,
+        region_name=os.getenv("AWS_REGION", "us-east-1"),
+        config=Config(connect_timeout=3, read_timeout=5, retries={"total_max_attempts": 1}),
+    )
 
 
-# -----------------------------
-# Bedrock AI Explanation
-# -----------------------------
-
-def ask_bedrock(question, language):
-
-    scheme = detect_scheme(question)
-
-    if scheme:
-        scheme_info = SCHEMES[scheme]
-    else:
-        scheme_info = "Explain Indian government welfare schemes."
-
-    prompt = f"""
-<s>[INST]
-You are JanMitra AI, an assistant that explains Indian government schemes.
-
-Explain the following scheme in {language} language in a clear and simple way for rural citizens.
-
-Scheme Information:
-{scheme_info}
-
-User Question:
-{question}
-
-Give a clear explanation.
-[/INST]
-"""
-
-    body = {
-        "prompt": prompt,
-        "max_gen_len": 300,
-        "temperature": 0.5,
-        "top_p": 0.9
-    }
-
-    response = bedrock.invoke_model(
-        modelId="meta.llama3-8b-instruct-v1:0",
-        body=json.dumps(body),
+def ask_bedrock(question: str, language: str) -> str:
+    prompt = (
+        "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n"
+        "You explain Indian government welfare schemes for a prototype. "
+        "Do not decide personal eligibility, invent facts, or request identity numbers. "
+        "When uncertain, say so and refer to the official scheme website. "
+        f"Answer briefly in {LANGUAGES[language]}."
+        "<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n"
+        + json.dumps({"question": question}, ensure_ascii=False)
+        + "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+    )
+    result = aws_client("bedrock-runtime").invoke_model(
+        modelId=os.getenv("JANMITRA_MODEL_ID", "meta.llama3-8b-instruct-v1:0"),
+        body=json.dumps({"prompt": prompt, "max_gen_len": 300, "temperature": 0.2, "top_p": 0.9}),
         contentType="application/json",
-        accept="application/json"
+        accept="application/json",
     )
+    with result["body"] as stream:
+        answer = json.loads(stream.read()).get("generation")
+    if not isinstance(answer, str) or not answer.strip():
+        raise ValueError("Provider returned no usable explanation")
+    return answer.strip()
 
-    response_body = json.loads(response["body"].read())
 
-    return response_body["generation"]
-
-
-# -----------------------------
-# Generate Speech (Polly)
-# -----------------------------
-
-def generate_voice(text, language):
-
-    if language == "en":
-        text = text.replace("AI", "A I")
-    elif language == "hi":
-        text = text.replace("AI", "ए आई")
-    elif language == "ta":
-        text = text.replace("AI", "ஏ ஐ")
-
-    response = polly.synthesize_speech(
-        Text=text,
-        VoiceId="Joanna",
-        OutputFormat="mp3"
+def generate_voice(text: str) -> str:
+    result = aws_client("polly").synthesize_speech(
+        Text=text, VoiceId="Joanna", OutputFormat="mp3"
     )
+    with result["AudioStream"] as stream:
+        audio = stream.read()
+    if not audio:
+        raise ValueError("Provider returned no audio")
+    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+    name = f"speech_{uuid4().hex}.mp3"
+    (AUDIO_DIR / name).write_bytes(audio)
+    return name
 
-    file_name = f"speech_{uuid.uuid4()}.mp3"
-    file_path = os.path.join("audio", file_name)
 
-    with open(file_path, "wb") as f:
-        f.write(response["AudioStream"].read())
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
-    return file_name
 
-# -----------------------------
-# AI Endpoint
-# -----------------------------
-
-@app.post("/ask-ai")
+@app.post("/ask-ai", response_model=Answer)
 def ask_ai(data: Query):
+    if os.getenv("JANMITRA_BEDROCK_ENABLED") != "1":
+        return Answer(response=NOT_CONFIGURED[data.language], audio=None)
+    if re.search(r"<\|[a-z_]+\|>", data.input.question, re.IGNORECASE):
+        raise HTTPException(status_code=422, detail="Please enter a plain-text question.")
+    try:
+        answer = ask_bedrock(data.input.question, data.language)
+    except Exception as exc:
+        log.warning("Explanation provider unavailable (%s)", type(exc).__name__)
+        raise HTTPException(status_code=503, detail="Explanation service temporarily unavailable.") from None
 
-    answer = ask_bedrock(data.input.question, data.language)
+    audio = None
+    if data.language == "en" and os.getenv("JANMITRA_POLLY_ENABLED") == "1":
+        try:
+            audio = generate_voice(answer)
+        except Exception as exc:
+            log.warning("Voice provider unavailable (%s)", type(exc).__name__)
+    return Answer(response=answer, audio=audio)
 
-    audio_file = generate_voice(answer, data.language)
-
-    return {
-        "response": answer,
-        "audio": audio_file
-    }
-
-
-# -----------------------------
-# Serve Audio File
-# -----------------------------
 
 @app.get("/audio/{file_name}")
 def get_audio(file_name: str):
-
-    file_path = os.path.join("audio", file_name)
-
-    if not os.path.exists(file_path):
-        return {"error": "Audio file not found"}
-
-    return FileResponse(
-        path=file_path,
-        media_type="audio/mpeg",
-        filename=file_name
-    )
-
-
-
-
-
-
-
+    if not AUDIO_NAME.fullmatch(file_name):
+        raise HTTPException(status_code=404, detail="Audio not found")
+    path = AUDIO_DIR / file_name
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Audio not found")
+    return FileResponse(path, media_type="audio/mpeg")
