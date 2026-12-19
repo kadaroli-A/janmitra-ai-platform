@@ -29,6 +29,17 @@ with sync_playwright() as p:
     page.locator("#eligible-title-page4").wait_for(timeout=12000)
     page.get_by_text("These are demo matches, not confirmed eligibility.", exact=False).first.wait_for()
     assert page.locator("#official-scheme-search").get_attribute("href") == "https://www.myscheme.gov.in/search"
+    catalog = page.locator("#local-scheme-catalog")
+    assert catalog.get_by_role("link", name="Tamil Nadu Special Scholarship for Tribal Students").count() == 1
+    assert catalog.get_by_role("link", name="PM Surya Ghar: Muft Bijli Yojana").count() == 1
+    assert page.locator("#eligibility-verify-official").get_by_role("link", name="PM Surya Ghar: Muft Bijli Yojana").count() == 0
+    for section in [catalog, page.locator("#eligibility-verify-official"), page.locator("#eligible-cards-page4")]:
+        assert section.locator(".scheme-thumb").count() > 0
+        assert section.locator("img").count() == 0
+        assert section.locator(".scheme-thumb").first.is_visible()
+    catalog.get_by_role("searchbox").fill("sukanya")
+    assert catalog.get_by_role("link").count() == 1
+    assert "Sukanya" in catalog.get_by_role("link").first.inner_text()
     assert "gender" in page.locator("#eligibility-missing-info").inner_text()
     assert "laptop" not in page.locator("#eligible-cards-page4").inner_text().lower()
     assert not page.locator("#eligibility-verify-official").get_by_text("Tamil Nadu Free Laptop Scheme", exact=True).count()
@@ -64,6 +75,10 @@ with sync_playwright() as p:
     laptop = official_checks.get_by_role("link", name="தமிழ்நாடு இலவச லேப்டாப் திட்டம்")
     assert laptop.get_attribute("href") == "https://elcotlaptop.tn.gov.in/"
     assert "கல்வி நிறுவனம்" in official_checks.inner_text()
+    assert official_checks.get_by_role("link", name="புதுமைப் பெண்", exact=True).count() == 1
+    catalog = page.locator("#local-scheme-catalog")
+    catalog.get_by_role("searchbox").fill("தமிழ் புதல்வன்")
+    assert catalog.get_by_role("link", name="தமிழ் புதல்வன்", exact=True).count() == 1
     assert not page.locator("#eligible-cards-page4").get_by_text("தமிழ்நாடு இலவச லேப்டாப் திட்டம்", exact=True).count()
     assert page.locator("#eligible-cards-page4 .scheme-card-realistic").count() == page.locator(".exp-name").count()
     page.locator("#guide-btn").click()

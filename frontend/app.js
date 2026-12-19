@@ -883,6 +883,7 @@ function addReasoningStep(step) {
 function evaluateDemoSchemes(profile, lang) {
     const eligible = [], notEligible = [], needsInfo = [], verifyOfficial = [];
     for (const [id, scheme] of Object.entries(VERIFIED_SCHEMES)) {
+        if (scheme.browseOnly) continue;
         const result = checkEligibility(profile, scheme, lang);
         const bucket = result.status === 'need_more_info' ? needsInfo :
             result.status === 'verify_official' ? verifyOfficial : result.eligible ? eligible : notEligible;
@@ -923,10 +924,86 @@ function matchLabel(lang) {
     return lang === 'hi' ? 'डेमो मिलान' : lang === 'ta' ? 'மாதிரிப் பொருத்தம்' : 'Demo match';
 }
 
-// Scheme icon mapping
-function getSchemeIcon(schemeId) {
-    const icons = { 'pm-kisan': '🌾', 'pm-kisan-maandhan': '👴', 'pmay': '🏠', 'pmjdy': '🏦', 'pmjjby': '🛡️', 'pmsby': '🔒', 'mudra': '💰', 'ujjwala': '🔥', 'scholarship-nsp': '🎓', 'ayushman-bharat': '🏥', 'pmkvy': '📚', 'sukanya-samriddhi': '👧', 'atal-pension': '💼', 'stand-up-india': '🚀' };
-    return icons[schemeId] || '📋';
+const SCHEME_THUMBNAILS = {
+    'pm-kisan': ['agriculture', '🌾'], 'pm-kisan-maandhan': ['agriculture', '🌾'],
+    pmay: ['home', '🏠'], 'pm-surya-ghar': ['home', '☀️'], ujjwala: ['home', '🔥'],
+    pmjdy: ['finance', '🏦'], pmjjby: ['finance', '🛡️'], pmsby: ['finance', '🛡️'],
+    mudra: ['finance', '💼'], 'atal-pension': ['finance', '💼'],
+    'sukanya-samriddhi': ['finance', '💰'], 'stand-up-india': ['finance', '💼'],
+    'ayushman-bharat': ['health', '✚'], 'tn-free-laptop': ['education', '💻'],
+    'scholarship-nsp': ['education', '🎓'], 'tn-tribal-scholarship': ['education', '🎓'],
+    'tamil-pudhalvan': ['education', '🎓'], 'pudhumai-penn': ['education', '🎓'],
+    pmkvy: ['education', '📚'], 'pm-viksit-bharat-rozgar': ['finance', '💼']
+};
+
+function getSchemeIcon(id) { return SCHEME_THUMBNAILS[id]?.[1] || '▤'; }
+
+// These decorative illustrations never fetch an image or imply official endorsement.
+function schemeThumbnail(id) {
+    const tile = document.createElement('span');
+    tile.className = 'scheme-thumb thumb-' + (SCHEME_THUMBNAILS[id]?.[0] || 'general');
+    tile.setAttribute('aria-hidden', 'true');
+    tile.textContent = getSchemeIcon(id);
+    return tile;
+}
+
+function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
+    const card = document.createElement('article');
+    card.className = 'explanation-card catalog-card';
+    card.appendChild(schemeThumbnail(scheme.id));
+    const body = document.createElement('div');
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = scheme.name[lang] || scheme.name.en;
+    const text = document.createElement('p');
+    text.textContent = note;
+    body.append(link, text);
+    if (scheme.sourceDate) {
+        const source = document.createElement('small');
+        source.textContent = (lang === 'ta' ? 'அதிகாரப்பூர்வ ஆவணத் தேதி: ' :
+            lang === 'hi' ? 'आधिकारिक स्रोत की तारीख: ' : 'Official source date: ') + scheme.sourceDate;
+        body.appendChild(source);
+    }
+    card.appendChild(body);
+    return card;
+}
+
+function makeSchemeCatalog(lang) {
+    const region = document.createElement('section');
+    region.id = 'local-scheme-catalog';
+    const title = document.createElement('h3');
+    title.textContent = lang === 'ta' ? 'புதிதாகச் சேர்த்த மற்றும் புதுப்பித்த திட்டங்கள்' :
+        lang === 'hi' ? 'नए जोड़े गए और अपडेट किए गए कार्यक्रम' : 'New and updated in this catalog';
+    const hint = document.createElement('p');
+    hint.textContent = lang === 'ta' ? 'இவை தகுதி முடிவுகள் அல்ல. திட்டத்தைக் கிளிக் செய்து அதிகாரப்பூர்வ விதிகளைப் பாருங்கள்.' :
+        lang === 'hi' ? 'यह पात्रता का निर्णय नहीं है। आधिकारिक नियम देखने के लिए योजना खोलें।' :
+        'Browse these additions without an eligibility verdict. Select a scheme to read its official source.';
+    const input = document.createElement('input');
+    input.type = 'search';
+    input.className = 'scheme-catalog-search';
+    input.placeholder = lang === 'ta' ? 'உள்ளூர் பட்டியலில் திட்டத்தைத் தேடுங்கள்' :
+        lang === 'hi' ? 'स्थानीय सूची में योजना खोजें' : 'Search this sample catalog';
+    input.setAttribute('aria-label', input.placeholder);
+    const results = document.createElement('div');
+    results.className = 'scheme-catalog-grid';
+    const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+    const update = () => {
+        const q = normalize(input.value);
+        const all = Object.values(VERIFIED_SCHEMES);
+        const options = q ? all.filter(scheme =>
+            q.split(' ').every(word => normalize([scheme.id, ...Object.values(scheme.name), ...(scheme.aliases || [])].join(' ')).includes(word))) :
+            all.filter(scheme => scheme.catalogAdded).sort((a, b) => (b.sourceDate || '').localeCompare(a.sourceDate || ''));
+        results.replaceChildren(...options.map(scheme => makeCatalogCard(scheme, lang, scheme.description[lang] || scheme.description.en)));
+        if (!options.length) results.textContent = lang === 'ta' ? 'மாதிரிப் பட்டியலில் இல்லை. அதிகாரப்பூர்வ myScheme-ல் தேடுங்கள்.' :
+            lang === 'hi' ? 'स्थानीय सूची में नहीं मिला। आधिकारिक myScheme पर खोजें।' :
+            'Not in this sample catalog. Try official myScheme above.';
+    };
+    input.addEventListener('input', update);
+    region.append(title, hint, input, results);
+    update();
+    return region;
 }
 
 function renderResults(eligible, notEligible, lang) {
@@ -985,6 +1062,7 @@ function goToExplanations() {
     disclaimer.textContent = demoDisclaimer(lang);
     container.appendChild(disclaimer);
     container.appendChild(makeOfficialSchemeLink(lang));
+    container.appendChild(makeSchemeCatalog(lang));
     if (analysisResults.needsInfo.length) {
         const missing = document.createElement('p');
         missing.id = 'eligibility-missing-info';
@@ -1003,17 +1081,8 @@ function goToExplanations() {
             lang === 'hi' ? 'आधिकारिक तौर पर जाँचने वाली योजनाएँ' : 'Schemes to verify officially';
         section.appendChild(heading);
         for (const { scheme, result } of analysisResults.verifyOfficial) {
-            const card = document.createElement('div');
-            card.className = 'explanation-card';
-            const link = document.createElement('a');
-            link.href = scheme.officialUrl;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.textContent = scheme.name[lang];
-            const note = document.createElement('p');
-            note.textContent = result.explanation;
-            card.append(link, note);
-            section.appendChild(card);
+            section.appendChild(makeCatalogCard(scheme, lang, result.explanation,
+                result.unchecked_fields.includes('seniorPmjay') ? 'https://beneficiary.nha.gov.in/' : scheme.officialUrl));
         }
         container.appendChild(section);
     }
@@ -1061,14 +1130,11 @@ function renderImprovedSchemeCardsPage4(eligible, lang) {
         const docs = result.missing_documents || [];
         const docsPreview = docs.slice(0, 3).join(', ');
 
-        // Get realistic image for the scheme
-        const schemeImage = getRealisticSchemeImage(id);
-        console.log(`[Page4] Rendering card ${idx + 1}: id="${id}", scheme="${scheme.name[lang]}", image="${schemeImage.url}"`);
         
         card.innerHTML = `
             <div class="scheme-number-badge">${idx + 1}</div>
             <div class="scheme-image-container">
-                <img src="${schemeImage.url}" alt="${schemeImage.alt}" class="scheme-realistic-image" loading="lazy">
+                <span class="scheme-thumb-slot"></span>
                 <div class="scheme-eligibility-overlay">
                     <span class="eligibility-percentage">${matchLabel(lang)}</span>
                 </div>
@@ -1096,6 +1162,7 @@ function renderImprovedSchemeCardsPage4(eligible, lang) {
             }
         };
         
+        card.querySelector('.scheme-thumb-slot')?.replaceWith(schemeThumbnail(id));
         eligibleContainer.appendChild(card);
     });
 }
@@ -1663,14 +1730,11 @@ function renderImprovedSchemeCards(eligible, lang) {
         const docs = result.missing_documents || [];
         const docsPreview = docs.slice(0, 3).join(', ');
 
-        // Get realistic image for the scheme
-        const schemeImage = getRealisticSchemeImage(id);
-        console.log(`[Cards] Rendering card ${idx + 1}: id="${id}", scheme="${scheme.name[lang]}", image="${schemeImage.url}"`);
         
         card.innerHTML = `
             <div class="scheme-number-badge">${idx + 1}</div>
             <div class="scheme-image-container">
-                <img src="${schemeImage.url}" alt="${schemeImage.alt}" class="scheme-realistic-image" loading="lazy">
+                <span class="scheme-thumb-slot"></span>
                 <div class="scheme-eligibility-overlay">
                     <span class="eligibility-percentage">${matchLabel(lang)}</span>
                 </div>
@@ -1698,48 +1762,9 @@ function renderImprovedSchemeCards(eligible, lang) {
             }
         };
         
+        card.querySelector('.scheme-thumb-slot')?.replaceWith(schemeThumbnail(id));
         eligibleContainer.appendChild(card);
     });
-}
-
-// Get realistic images for schemes (using official government logos)
-// This function maps scheme IDs to their corresponding images
-function getRealisticSchemeImage(schemeId) {
-    // Fallback image - Emblem of India (used when scheme image is not available)
-    const fallbackImage = 'https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg';
-    
-    // Debug logging
-    console.log('getRealisticSchemeImage called with schemeId:', schemeId);
-    
-    // Look up scheme from database using scheme ID (not index)
-    const scheme = VERIFIED_SCHEMES[schemeId];
-    
-    if (!scheme) {
-        console.warn('Scheme not found in VERIFIED_SCHEMES:', schemeId);
-        return {
-            url: fallbackImage,
-            alt: 'Government of India Scheme'
-        };
-    }
-    
-    console.log('Scheme found:', scheme.name?.en, 'Image:', scheme.image);
-    
-    // If scheme has an image property, use it
-    // This ensures each scheme always gets its correct image based on scheme ID
-    if (scheme.image) {
-        return {
-            url: scheme.image,
-            alt: scheme.name[currentLang] || scheme.name.en || 'Government Scheme'
-        };
-    }
-    
-    console.warn('Scheme has no image property:', schemeId);
-    
-    // Fallback to Emblem of India if no image is defined
-    return {
-        url: fallbackImage,
-        alt: 'Government of India Scheme'
-    };
 }
 
 // ============================================

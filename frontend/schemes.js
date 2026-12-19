@@ -43,8 +43,7 @@ const VERIFIED_SCHEMES = {
             hi: ["आधार कार्ड", "भूमि स्वामित्व प्रमाण", "बैंक खाता पासबुक", "पासपोर्ट साइज फोटो"],
             ta: ["ஆதார் அட்டை", "நில உரிமை ஆவணம்", "வங்கிக் கணக்கு பாஸ்புக்", "பாஸ்போர்ட் அளவு புகைப்படங்கள்"]
         },
-        officialUrl: "https://pmkisan.gov.in",
-        image: "https://tse2.mm.bing.net/th/id/OIP.bTdGkZa2d9hxM7Xo0QI3EQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
+        officialUrl: "https://pmkisan.gov.in"
     },
 
     "pm-kisan-maandhan": {
@@ -65,8 +64,7 @@ const VERIFIED_SCHEMES = {
             occupation: ["farmer"],
             gender: "any"
         },
-        officialUrl: "https://maandhan.in",
-        image: "https://media.assettype.com/freepressjournal/2025-06-09/lyfq04o1/pm-kisan.jpg"
+        officialUrl: "https://maandhan.in"
     },
 
     "pmay": {
@@ -86,8 +84,7 @@ const VERIFIED_SCHEMES = {
             gender: "any",
             incomeLimit: true
         },
-        officialUrl: "https://pmay-urban.gov.in/pmay-u-2.0-guidelines",
-        image: "https://tse3.mm.bing.net/th/id/OIP.H52nbdEk0AFXYV-9MhIp4QAAAA?pid=ImgDet&w=177&h=175&c=7&o=7&rm=3"
+        officialUrl: "https://pmay-urban.gov.in/pmay-u-2.0-guidelines"
     },
 
     "pmjdy": {
@@ -107,8 +104,7 @@ const VERIFIED_SCHEMES = {
             occupation: ["any"],
             gender: "any"
         },
-        officialUrl: "https://pmjdy.gov.in",
-        image: "https://tse4.mm.bing.net/th/id/OIP.N0-KcIjFNtgv07sQSFemxwHaDt?rs=1&pid=ImgDetMain&o=7&rm=3"
+        officialUrl: "https://pmjdy.gov.in"
     },
 
     "pmjjby": {
@@ -129,8 +125,7 @@ const VERIFIED_SCHEMES = {
             occupation: ["any"],
             gender: "any"
         },
-        officialUrl: "https://jansuraksha.gov.in",
-        image: "https://www.mapsofindia.com/ci-moi-images/my-india/2016/05/Jeevan-Jyoti-Bima-Yojana.jpg"
+        officialUrl: "https://jansuraksha.gov.in"
     },
 
     "pmsby": {
@@ -151,8 +146,7 @@ const VERIFIED_SCHEMES = {
             occupation: ["any"],
             gender: "any"
         },
-        officialUrl: "https://jansuraksha.gov.in",
-        image: "https://sarkariyojnagyan.com/wp-content/uploads/2022/07/pradhan-mantri-shuraksha-bima-yojana-pmsby-cover.jpg"
+        officialUrl: "https://jansuraksha.gov.in"
     },
 
     "mudra": {
@@ -172,8 +166,7 @@ const VERIFIED_SCHEMES = {
             occupation: ["business", "entrepreneur", "self_employed", "worker"],
             gender: "any"
         },
-        officialUrl: "https://mudra.org.in",
-        image: "https://shardaassociates.in/wp-content/uploads/2021/12/2-3.jpg"
+        officialUrl: "https://mudra.org.in"
     },
 
     "ujjwala": {
@@ -199,8 +192,7 @@ const VERIFIED_SCHEMES = {
             hi: ["आधार कार्ड", "बीपीएल प्रमाण पत्र", "बैंक खाता पासबुक", "पता प्रमाण", "पासपोर्ट साइज फोटो"],
             ta: ["ஆதார் அட்டை", "BPL சான்றிதழ்", "வங்கிக் கணக்கு பாஸ்புக்", "முகவரி சான்று", "பாஸ்போர்ட் அளவு புகைப்படங்கள்"]
         },
-        officialUrl: "https://pmuy.gov.in",
-        image: "https://tse2.mm.bing.net/th/id/OIP.KDKCEpmli485JQq70jQPHAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
+        officialUrl: "https://pmuy.gov.in"
     },
 
     "scholarship-nsp": {
@@ -216,8 +208,6 @@ const VERIFIED_SCHEMES = {
             ta: "தகுதி மற்றும் பொருளாதார பின்னணியின் அடிப்படையில் முன்-மெட்ரிக் முதல் முனைவர் பட்ட நிலை வரை மாணவர்களுக்கான பல்வேறு உதவித்தொகைகள்."
         },
         criteria: {
-            minAge: 5,
-            maxAge: 35,
             occupation: ["student"],
             gender: "any"
         },
@@ -226,8 +216,8 @@ const VERIFIED_SCHEMES = {
             hi: ["आधार कार्ड", "स्कूल/कॉलेज नामांकन प्रमाण पत्र", "आय प्रमाण पत्र", "बैंक खाता पासबुक", "जाति प्रमाण पत्र (यदि लागू हो)", "पासपोर्ट साइज फोटो"],
             ta: ["ஆதார் அட்டை", "பள்ளி/கல்லூரி சேர்க்கை சான்றிதழ்", "வருமானச் சான்றிதழ்", "வங்கிக் கணக்கு பாஸ்புக்", "சாதிச் சான்றிதழ் (பொருந்தினால்)", "பாஸ்போர்ட் அளவு புகைப்படங்கள்"]
         },
-        officialUrl: "https://scholarships.gov.in",
-        image: "https://img.jagranjosh.com/images/2025/06/26/article/image/NSP-Scholarship-2025-1750926015369.webp"
+        verify: ["scholarship"],
+        officialUrl: "https://scholarships.gov.in"
     },
 
     "ayushman-bharat": {
@@ -243,13 +233,12 @@ const VERIFIED_SCHEMES = {
             ta: "இரண்டாம் நிலை மற்றும் மூன்றாம் நிலை மருத்துவமனை சிகிச்சைக்கு ஒவ்வொரு குடும்பத்திற்கும் ஆண்டுக்கு ₹5 லட்சம் வரை மருத்துவக் காப்பீடு."
         },
         criteria: {
-            minAge: 0,
             occupation: ["any"],
             gender: "any",
             bpl: true
         },
-        officialUrl: "https://pmjay.gov.in",
-        image: "https://www.probusinsurance.com/wp-content/uploads/2023/04/Ayushman-Bharat-Yojana-PMJAY.jpg"
+        verify: ["pmjay"],
+        officialUrl: "https://pmjay.gov.in"
     },
 
     "pmkvy": {
@@ -270,8 +259,7 @@ const VERIFIED_SCHEMES = {
             occupation: ["student", "unemployed", "worker", "any"],
             gender: "any"
         },
-        officialUrl: "https://pmkvyofficial.org",
-        image: "https://thestoryindia.com/wp-content/uploads/2021/12/PMKVY.jpg"
+        officialUrl: "https://pmkvyofficial.org"
     },
 
     "sukanya-samriddhi": {
@@ -286,14 +274,10 @@ const VERIFIED_SCHEMES = {
             hi: "आकर्षक ब्याज दर और कर लाभ के साथ बालिकाओं के लिए बचत योजना। 10 वर्ष से कम उम्र की बालिकाओं के लिए खाता खोला जा सकता है।",
             ta: "கவர்ச்சிகரமான வட்டி விகிதங்கள் மற்றும் வரிச் சலுகைகளுடன் பெண் குழந்தைக்கான சேமிப்புத் திட்டம். 10 வயதுக்குட்பட்ட பெண்களுக்கு கணக்கு தொடங்கலாம்."
         },
-        criteria: {
-            minAge: 0,
-            maxAge: 10,
-            occupation: ["any"],
-            gender: "female"
-        },
-        officialUrl: "https://www.india.gov.in/sukanya-samriddhi-yojna",
-        image: "https://www.timesbull.com/wp-content/uploads/2024/09/Sukanya-Samriddhi-Yojana-2025-1-1-jpeg.webp"
+        criteria: {},
+        browseOnly: true,
+        verify: ["childAccount"],
+        officialUrl: "https://www.indiapost.gov.in/VAS/Pages/News/IP_24102024_Ebook_SB_English.pdf#page=22"
     },
 
     "atal-pension": {
@@ -314,8 +298,7 @@ const VERIFIED_SCHEMES = {
             occupation: ["worker", "self_employed", "any"],
             gender: "any"
         },
-        officialUrl: "https://npscra.nsdl.co.in/scheme-details.php",
-        image: "https://www.digitalindiagov.in/wp-content/uploads/2023/12/image-2023-12-21T103755.287-768x432.jpg"
+        officialUrl: "https://npscra.nsdl.co.in/scheme-details.php"
     },
 
     "stand-up-india": {
@@ -335,8 +318,10 @@ const VERIFIED_SCHEMES = {
             occupation: ["entrepreneur", "business", "self_employed"],
             gender: "any"
         },
-        officialUrl: "https://standupmitra.in",
-        image: "https://st.adda247.com/https://wpassets.adda247.com/wp-content/uploads/multisite/sites/5/2022/04/06075725/Stand-Up-India-Scheme-2.jpg"
+        verify: ["enterprise"],
+        sourceDate: "2026-11-11",
+        catalogAdded: true,
+        officialUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3"
     },
 
     "tn-free-laptop": {
@@ -357,9 +342,150 @@ const VERIFIED_SCHEMES = {
             state: "tamil_nadu"
         },
         requiredDocuments: { en: [], hi: [], ta: [] },
-        officialUrl: "https://elcotlaptop.tn.gov.in/",
-        image: "https://elcotlaptop.tn.gov.in/public/dist/img/CM_banner_new.png"
+        officialUrl: "https://elcotlaptop.tn.gov.in/"
+    },
+    "tn-tribal-scholarship": {
+        "name": {
+            "en": "Tamil Nadu Special Scholarship for Tribal Students",
+            "ta": "பழங்குடியினருக்கான சிறப்புக் கல்வி உதவித்தொகை",
+            "hi": "तमिलनाडु जनजातीय विद्यार्थियों के लिए विशेष छात्रवृत्ति"
+        },
+        "description": {
+            "en": "Tamil Nadu issued a new government order on this special scholarship on 16 October 2026. Check covered courses, requirements and the application route with Tribal Welfare.",
+            "ta": "இந்தச் சிறப்புக் கல்வி உதவித்தொகைக்கான அரசாணை 16 அக்டோபர் 2026 அன்று வெளியானது. எந்தப் படிப்புகளுக்குப் பொருந்தும், எப்படி விண்ணப்பிப்பது என்பதைப் பழங்குடியினர் நலத்துறையிடம் சரிபார்க்கவும்.",
+            "hi": "इस विशेष छात्रवृत्ति पर तमिलनाडु ने 16 अक्टूबर 2026 को सरकारी आदेश जारी किया। पाठ्यक्रम, शर्तें और आवेदन प्रक्रिया जनजातीय कल्याण विभाग से जाँचें।"
+        },
+        "criteria": {
+            "occupation": [
+                "student"
+            ],
+            "state": "tamil_nadu"
+        },
+        "verify": [
+            "tribalStudy"
+        ],
+        "aliases": [
+            "tribal scholarship",
+            "special tribal scholarship",
+            "பழங்குடியினர் உதவித்தொகை"
+        ],
+        "officialUrl": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf",
+        "sourceDate": "2026-10-16",
+        "id": "tn-tribal-scholarship",
+        "catalogAdded": true
+    },
+    "tamil-pudhalvan": {
+        "name": {
+            "en": "Tamil Pudhalvan",
+            "ta": "தமிழ் புதல்வன்",
+            "hi": "तमिल पुधलवन"
+        },
+        "description": {
+            "en": "Tamil Nadu higher-education support for eligible students. Check school history, course and institution requirements on the department site.",
+            "ta": "தகுதியுள்ள மாணவர்களுக்கு தமிழ்நாடு அரசின் உயர்கல்வி உதவித்தொகை. பள்ளிப் படிப்பு, பாடநெறி, கல்வி நிறுவன நிபந்தனைகளைத் துறை தளத்தில் பாருங்கள்.",
+            "hi": "पात्र विद्यार्थियों के लिए तमिलनाडु की उच्च शिक्षा सहायता। स्कूल, पाठ्यक्रम और संस्था की शर्तें विभाग की वेबसाइट पर देखें।"
+        },
+        "criteria": {
+            "occupation": [
+                "student"
+            ],
+            "state": "tamil_nadu"
+        },
+        "verify": [
+            "schoolHistory"
+        ],
+        "aliases": [
+            "tamil pudhalvan",
+            "tamil puthalvan",
+            "தமிழ்ப்புதல்வன்"
+        ],
+        "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/ta/node/6710",
+        "id": "tamil-pudhalvan",
+        "catalogAdded": true
+    },
+    "pudhumai-penn": {
+        "name": {
+            "en": "Pudhumai Penn",
+            "ta": "புதுமைப் பெண்",
+            "hi": "पुधुमै पेण"
+        },
+        "description": {
+            "en": "Tamil Nadu higher-education assistance for eligible women students. Check school history and course requirements on the department site.",
+            "ta": "தகுதியுள்ள மாணவிகளுக்கான தமிழ்நாடு அரசின் உயர்கல்வி உதவி. பள்ளிப் படிப்பு, பாடநெறி நிபந்தனைகளைத் துறை தளத்தில் பாருங்கள்.",
+            "hi": "पात्र छात्राओं के लिए तमिलनाडु की उच्च शिक्षा सहायता। स्कूल और पाठ्यक्रम की शर्तें विभाग की वेबसाइट पर देखें।"
+        },
+        "criteria": {
+            "occupation": [
+                "student"
+            ],
+            "state": "tamil_nadu",
+            "gender": "female"
+        },
+        "verify": [
+            "schoolHistory"
+        ],
+        "aliases": [
+            "pudhumai penn",
+            "puthumai pen",
+            "புதுமை பெண்"
+        ],
+        "officialUrl": "https://tnsocialwelfare.tn.gov.in/en/node/6675",
+        "id": "pudhumai-penn",
+        "catalogAdded": true
+    },
+    "pm-surya-ghar": {
+        "name": {
+            "en": "PM Surya Ghar: Muft Bijli Yojana",
+            "ta": "பிஎம் சூர்யா கர் மின் திட்டம்",
+            "hi": "पीएम सूर्य घर: मुफ्त बिजली योजना"
+        },
+        "description": {
+            "en": "Central assistance for rooftop solar installations for eligible households. The linked Ministry update explains the scheme; the demo does not check your electricity account or roof.",
+            "ta": "தகுதியுள்ள வீடுகளில் மேற்கூரை சூரிய மின் அமைப்புக்கான ஒன்றிய அரசு உதவி. மின் இணைப்பு மற்றும் மேற்கூரைத் தகுதியை இந்த மாதிரி சரிபார்க்காது.",
+            "hi": "पात्र घरों में छत पर सौर पैनल लगाने के लिए केंद्रीय सहायता। यह डेमो बिजली कनेक्शन या छत की पात्रता नहीं जाँचता।"
+        },
+        "criteria": {},
+        "verify": [
+            "solarHome"
+        ],
+        "aliases": [
+            "pm surya ghar",
+            "surya ghar",
+            "rooftop solar",
+            "சூர்யா கர்"
+        ],
+        "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419&lang=1&reg=3",
+        "sourceDate": "2026-12-18",
+        "id": "pm-surya-ghar",
+        "catalogAdded": true,
+        "browseOnly": true
+    },
+    "pm-viksit-bharat-rozgar": {
+        "name": {
+            "en": "PM Viksit Bharat Rozgar Yojana",
+            "ta": "பிஎம் விக்சித் பாரத் வேலைவாய்ப்புத் திட்டம்",
+            "hi": "पीएम विकसित भारत रोजगार योजना"
+        },
+        "description": {
+            "en": "EPFO employment incentives, including a route for qualifying first-time employees. Check official joining dates, wages and EPF contributions.",
+            "ta": "முதல்முறை வேலைக்குச் சேரும் தகுதியுள்ள ஊழியர்களுக்கும் உதவி வழங்கும் EPFO திட்டம். சேர்ந்த தேதி, ஊதியம், EPF பங்களிப்பைப் பற்றிய அதிகாரப்பூர்வ விதிகளைப் பாருங்கள்.",
+            "hi": "ईपीएफओ रोजगार प्रोत्साहन, जिसमें पात्र पहली बार नौकरी करने वाले कर्मचारी शामिल हैं। नौकरी की तारीख, वेतन और ईपीएफ अंशदान की शर्तें देखें।"
+        },
+        "criteria": {},
+        "verify": [
+            "epf"
+        ],
+        "aliases": [
+            "pmvbry",
+            "viksit bharat rozgar",
+            "विकसित भारत रोजगार"
+        ],
+        "officialUrl": "https://pmvbry.epfindia.gov.in/",
+        "id": "pm-viksit-bharat-rozgar",
+        "catalogAdded": true,
+        "browseOnly": true
     }
+
 };
 
 // Scheme name aliases for fuzzy matching
@@ -417,7 +543,28 @@ const SCHEME_ALIASES = {
     "tamil nadu laptop": "tn-free-laptop",
     "tn laptop": "tn-free-laptop",
     "free laptop": "tn-free-laptop",
-    "laptop scheme": "tn-free-laptop"
+    "laptop scheme": "tn-free-laptop",
+    "tn-tribal-scholarship": "tn-tribal-scholarship",
+    "tribal scholarship": "tn-tribal-scholarship",
+    "special tribal scholarship": "tn-tribal-scholarship",
+    "பழங்குடியினர் உதவித்தொகை": "tn-tribal-scholarship",
+    "tamil-pudhalvan": "tamil-pudhalvan",
+    "tamil pudhalvan": "tamil-pudhalvan",
+    "tamil puthalvan": "tamil-pudhalvan",
+    "தமிழ்ப்புதல்வன்": "tamil-pudhalvan",
+    "pudhumai-penn": "pudhumai-penn",
+    "pudhumai penn": "pudhumai-penn",
+    "puthumai pen": "pudhumai-penn",
+    "புதுமை பெண்": "pudhumai-penn",
+    "pm-surya-ghar": "pm-surya-ghar",
+    "pm surya ghar": "pm-surya-ghar",
+    "surya ghar": "pm-surya-ghar",
+    "rooftop solar": "pm-surya-ghar",
+    "சூர்யா கர்": "pm-surya-ghar",
+    "pm-viksit-bharat-rozgar": "pm-viksit-bharat-rozgar",
+    "pmvbry": "pm-viksit-bharat-rozgar",
+    "viksit bharat rozgar": "pm-viksit-bharat-rozgar",
+    "विकसित भारत रोजगार": "pm-viksit-bharat-rozgar"
 };
 
 /**
@@ -432,13 +579,15 @@ function findSchemeByName(input) {
         return VERIFIED_SCHEMES[normalizedInput];
     }
 
-    // Alias match
-    const aliases = Object.entries(SCHEME_ALIASES).sort(([a], [b]) => b.length - a.length);
-    const query = ' ' + normalizedInput.replace(/[-_.,?!:;()]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    const normalize = value => value.normalize('NFKC').toLowerCase()
+        .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+    const aliases = Object.entries(SCHEME_ALIASES).concat(
+        Object.entries(VERIFIED_SCHEMES).flatMap(([id, scheme]) =>
+            Object.values(scheme.name).map(name => [name, id]))
+    ).map(([name, id]) => [normalize(name), id]).sort(([a], [b]) => b.length - a.length);
+    const query = ' ' + normalize(normalizedInput) + ' ';
     for (const [alias, schemeId] of aliases) {
-        if (query.includes(' ' + alias.replace(/[-_]/g, ' ') + ' ')) {
-            return VERIFIED_SCHEMES[schemeId];
-        }
+        if (query.includes(' ' + alias + ' ')) return VERIFIED_SCHEMES[schemeId];
     }
 
     return null;
@@ -474,6 +623,7 @@ function getRelevantSchemes(userProfile) {
     const relevant = [];
     
     for (const [id, scheme] of Object.entries(VERIFIED_SCHEMES)) {
+        if (scheme.browseOnly) continue;
         const criteria = scheme.criteria;
         let score = 0;
         let isMatch = true;

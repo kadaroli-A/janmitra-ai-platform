@@ -209,9 +209,9 @@ function missingEligibilityMessage(fields, lang) {
 
 function officialCheckMessage(fields, lang) {
     const labels = {
-        en: { income: 'household income and housing conditions', household: 'household eligibility', exclusions: 'exclusion rules', land: 'land records', institution: 'institution and beneficiary list' },
-        ta: { income: 'குடும்ப வருமானம் மற்றும் வீட்டுவசதி நிபந்தனைகள்', household: 'குடும்பத் தகுதி', exclusions: 'விலக்கு விதிகள்', land: 'நில ஆவணங்கள்', institution: 'கல்வி நிறுவனம் மற்றும் பயனாளர் பட்டியல்' },
-        hi: { income: 'पारिवारिक आय और आवास की शर्तें', household: 'परिवार की पात्रता', exclusions: 'अपवर्जन नियम', land: 'भूमि के रिकॉर्ड', institution: 'संस्थान और लाभार्थी सूची' }
+        en: { income: 'household income and housing conditions', household: 'household eligibility', exclusions: 'exclusion rules', land: 'land records', institution: 'institution and beneficiary list', childAccount: "the girl child’s age and parent or guardian requirements", scholarship: "the individual scholarship’s rules and application window", enterprise: "women or SC/ST eligibility, a new enterprise and lender requirements", pmjay: "the PM-JAY beneficiary list and coverage route", seniorPmjay: "the 70+ Ayushman Vay Vandana route, regardless of income", tribalStudy: "community, covered studies and the application route in the government order", schoolHistory: "school history, course and institution requirements", solarHome: "residential electricity connection, roof and installation requirements", epf: "first-time employee status, EPFO wages, dates and contributions" },
+        ta: { income: 'குடும்ப வருமானம் மற்றும் வீட்டுவசதி நிபந்தனைகள்', household: 'குடும்பத் தகுதி', exclusions: 'விலக்கு விதிகள்', land: 'நில ஆவணங்கள்', institution: 'கல்வி நிறுவனம் மற்றும் பயனாளர் பட்டியல்', childAccount: "பெண் குழந்தையின் வயது மற்றும் பாதுகாவலர் நிபந்தனைகள்", scholarship: "ஒவ்வொரு உதவித்தொகையின் விதிகள் மற்றும் விண்ணப்பக் காலம்", enterprise: "மகளிர் அல்லது SC/ST தகுதி, புதிய தொழில் மற்றும் வங்கி நிபந்தனைகள்", pmjay: "பிஎம்-ஜேஏஒய் பயனாளர் பட்டியல் மற்றும் காப்பீட்டு வழி", seniorPmjay: "வருமான வரம்பில்லாத 70+ ஆயுஷ்மான் வய் வந்தனா வழி", tribalStudy: "சமுதாயத் தகுதி, பொருந்தும் படிப்புகள் மற்றும் அரசாணையில் உள்ள விண்ணப்ப வழி", schoolHistory: "பள்ளிப் படிப்பு, பாடநெறி மற்றும் கல்வி நிறுவன நிபந்தனைகள்", solarHome: "வீட்டு மின் இணைப்பு, மேற்கூரை மற்றும் நிறுவல் நிபந்தனைகள்", epf: "முதல்முறை ஊழியர் நிலை, EPFO ஊதியம், தேதிகள் மற்றும் பங்களிப்பு" },
+        hi: { income: 'पारिवारिक आय और आवास की शर्तें', household: 'परिवार की पात्रता', exclusions: 'अपवर्जन नियम', land: 'भूमि के रिकॉर्ड', institution: 'संस्थान और लाभार्थी सूची', childAccount: "बालिका की आयु और अभिभावक की शर्तें", scholarship: "छात्रवृत्ति की अलग शर्तें और आवेदन अवधि", enterprise: "महिला या SC/ST पात्रता, नया उद्यम और बैंक की शर्तें", pmjay: "पीएम-जय लाभार्थी सूची और कवरेज का विकल्प", seniorPmjay: "आय सीमा के बिना 70+ आयुष्मान वय वंदना विकल्प", tribalStudy: "सरकारी आदेश में समुदाय, पाठ्यक्रम और आवेदन की शर्तें", schoolHistory: "स्कूल, पाठ्यक्रम और संस्था की शर्तें", solarHome: "घरेलू बिजली कनेक्शन, छत और स्थापना की शर्तें", epf: "पहली नौकरी, ईपीएफओ वेतन, तारीखें और अंशदान" }
     };
     const list = fields.map(field => (labels[lang] || labels.en)[field]).join(', ');
     return lang === 'ta' ? 'அதிகாரப்பூர்வமாகச் சரிபார்க்க வேண்டியவை: ' + list :
@@ -271,20 +271,23 @@ function checkEligibility(profile, scheme, lang) {
 
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
-    const unchecked = [];
+    const unchecked = [...(scheme.verify || [])];
+    if (scheme.id === 'ayushman-bharat' && Number.isInteger(profile.age) && profile.age >= 70) {
+        unchecked.splice(0, unchecked.length, 'seniorPmjay');
+    }
     if (criteria.incomeLimit) unchecked.push('income');
-    if (criteria.bpl) unchecked.push('household');
+    if (criteria.bpl && scheme.id !== 'ayushman-bharat') unchecked.push('household');
     if (criteria.exclusions?.length) unchecked.push('exclusions');
     if (['pm-kisan', 'pm-kisan-maandhan'].includes(scheme.id)) unchecked.push('land');
     if (scheme.id === 'tn-free-laptop') unchecked.push('institution');
-    const status = failed ? 'not_eligible' : missingFields.length ? 'need_more_info' :
+    const status = scheme.browseOnly ? 'catalog_only' : failed ? 'not_eligible' : missingFields.length ? 'need_more_info' :
         unchecked.length ? 'verify_official' : 'eligible';
     const eligible = status === 'eligible';
     const confidence = eligible ? 0.95 : Math.round((checks ? passed / checks : 0) * 100) / 100;
     const explanation = status === 'need_more_info' ? missingEligibilityMessage(missingFields, lang) :
-        status === 'verify_official' ? officialCheckMessage(unchecked, lang) : buildExplanation(eligible, reasons, scheme, lang, profile);
+        ['catalog_only', 'verify_official'].includes(status) ? officialCheckMessage(unchecked, lang) : buildExplanation(eligible, reasons, scheme, lang, profile);
     const missingDocuments = getMissingDocuments(profile, scheme, lang);
-    const nextSteps = status === 'need_more_info' || status === 'verify_official' ? [] : getNextSteps(eligible, scheme, lang);
+    const nextSteps = ['need_more_info', 'verify_official', 'catalog_only'].includes(status) ? [] : getNextSteps(eligible, scheme, lang);
 
     return {
         eligible,

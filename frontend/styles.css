@@ -3711,3 +3711,18 @@ body {
 }
 .chatbot-msg-bot { flex-direction: column; align-items: flex-start; }
 .official-scheme-link { display: inline-block; margin: .5rem 0; text-decoration: underline; }
+
+/* Branded-neutral scheme tiles work without third-party requests. */
+.scheme-thumb { display: grid; place-items: center; background: #e5ecf4; color: #203955; font-size: 2rem; line-height: 1; }
+.thumb-agriculture { background: #e2f3cf; color: #2c5230; }
+.thumb-home { background: #fff2cb; color: #744625; }
+.thumb-finance { background: #e1ebff; color: #264779; }
+.thumb-education { background: #eee6ff; color: #53358d; }
+.thumb-health { background: #d7f2ed; color: #006451; }
+.scheme-image-container > .scheme-thumb { width: 100%; height: 100%; font-size: 3.25rem; }
+.catalog-card { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .65rem; margin-block: .55rem; }
+.catalog-card .scheme-thumb { min-height: 3rem; border-radius: .55rem; align-self: start; }
+.catalog-card small { display: block; margin-top: .3rem; }
+.scheme-catalog-search { width: min(100%, 32rem); padding: .55rem; margin: .5rem 0; }
+#local-scheme-catalog { margin-block: 1rem; }
+.catalog-card a { text-decoration: underline; }

@@ -56,11 +56,39 @@ test('other gender is not treated as a known male or female value', () => {
 
 
 test('known uncollected checks never produce a demo match', () => {
-    for (const [id, field] of [['pm-kisan', 'land'], ['pm-kisan-maandhan', 'land'], ['pmay', 'income'], ['ujjwala', 'household'], ['ayushman-bharat', 'household'], ['tn-free-laptop', 'institution']]) {
+    for (const [id, field] of [['pm-kisan', 'land'], ['pm-kisan-maandhan', 'land'], ['pmay', 'income'], ['ujjwala', 'household'], ['ayushman-bharat', 'pmjay'], ['tn-free-laptop', 'institution']]) {
         const result = read(`checkEligibility({age:23,gender:"female",occupation:"${id === 'tn-free-laptop' ? 'student' : 'farmer'}",state:"Tamil Nadu"}, VERIFIED_SCHEMES[${JSON.stringify(id)}], "en")`);
         assert.equal(result.status, 'verify_official', id);
         assert.equal(result.eligible, false);
         assert.ok(result.unchecked_fields.includes(field), id);
         assert.equal(result.next_steps.length, 0);
     }
+});
+
+
+test('guardian is not graded using the child age or gender', () => {
+    const result = read('checkEligibility({age:32,gender:"male"}, VERIFIED_SCHEMES["sukanya-samriddhi"], "en")');
+    assert.equal(result.status, 'catalog_only');
+    assert.ok(result.unchecked_fields.includes('childAccount'));
+});
+
+test('Ayushman age 70 routes to the senior policy without an income requirement', () => {
+    const age = value => read(`checkEligibility({age:${value}}, VERIFIED_SCHEMES["ayushman-bharat"], "en")`);
+    assert.equal(age(69).unchecked_fields[0], 'pmjay');
+    assert.equal(age(70).unchecked_fields[0], 'seniorPmjay');
+    assert.match(age(70).explanation, /regardless of income/);
+});
+
+test('latest entries have a source, localized names and no automatic eligibility verdict', () => {
+    const ids = ['tn-tribal-scholarship', 'tamil-pudhalvan', 'pudhumai-penn', 'pm-surya-ghar', 'pm-viksit-bharat-rozgar'];
+    for (const id of ids) {
+        const scheme = read(`VERIFIED_SCHEMES[${JSON.stringify(id)}]`);
+        assert.match(scheme.officialUrl, /^https:/);
+        for (const lang of ['en','ta','hi']) assert.ok(scheme.name[lang] && scheme.description[lang]);
+        const answer = read(`checkEligibility({age:22,occupation:"student",state:"Tamil Nadu",gender:"female"}, VERIFIED_SCHEMES[${JSON.stringify(id)}], "ta")`);
+        assert.equal(answer.eligible, false);
+        assert.ok(['catalog_only','verify_official'].includes(answer.status));
+    }
+    assert.equal(read('findSchemeByName("தமிழ் புதல்வன் பற்றி சொல்லுங்கள்").id'), 'tamil-pudhalvan');
+    assert.equal(read('findSchemeByName("What is PM Surya Ghar?").id'), 'pm-surya-ghar');
 });
