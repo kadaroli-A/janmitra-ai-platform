@@ -1013,35 +1013,69 @@ function makeOfficialSchemeLink(lang, id = 'official-scheme-search') {
 
 function matchLabel(lang) { return resultCopy(lang).matches; }
 
-const SCHEME_THUMBNAILS = {
-    'pm-kisan': ['agriculture', '🌾'], 'pm-kisan-maandhan': ['agriculture', '🌾'],
-    pmay: ['home', '🏠'], 'pm-surya-ghar': ['home', '☀️'], ujjwala: ['home', '🔥'],
-    pmjdy: ['finance', '🏦'], pmjjby: ['finance', '🛡️'], pmsby: ['finance', '🛡️'],
-    mudra: ['finance', '💼'], 'atal-pension': ['finance', '💼'],
-    'sukanya-samriddhi': ['finance', '💰'], 'stand-up-india': ['finance', '💼'],
-    'ayushman-bharat': ['health', '✚'], 'tn-free-laptop': ['education', '💻'],
-    'scholarship-nsp': ['education', '🎓'], 'tn-tribal-scholarship': ['education', '🎓'],
-    'tamil-pudhalvan': ['education', '🎓'], 'pudhumai-penn': ['education', '🎓'],
-    'vetri-laptop': ['education', '💻'], 'magalir-urimai': ['finance', '₹'],
-    'tn-first-graduate': ['education', '🎓'], 'tn-postmatric-adw': ['education', '📚'],
-    'thozhi-hostel': ['home', '🏠'], 'vidiyal-payanam': ['general', '🚌'],
-    'vetri-magalir-goats': ['agriculture', '🐐'], 'tn-free-milch-cow': ['agriculture', '🐄'],
-    pmkvy: ['education', '📚'], 'pm-viksit-bharat-rozgar': ['finance', '💼'],
-    'tn-uyegp': ['finance', '💼'], 'tg-mahalaxmi-bus': ['general', '🚌'],
-    'ka-shakti': ['general', '🚌'], 'od-subhadra': ['finance', '₹'],
-    'wb-kanyashree': ['education', '🎓'], 'od-cm-kisan': ['agriculture', '🌾'],
-    'od-krishi-vidya': ['education', '🎓'], 'kl-kasp': ['health', '✚']
+// Legacy catalog records predate the explicit category field in the expansion.
+const LEGACY_SCHEME_CATEGORIES = {
+    'pm-kisan': 'agriculture', 'pm-kisan-maandhan': 'agriculture',
+    pmay: 'housing', 'pm-surya-ghar': 'housing', ujjwala: 'women',
+    pmjdy: 'finance', pmjjby: 'finance', pmsby: 'finance',
+    mudra: 'business', 'atal-pension': 'finance', 'sukanya-samriddhi': 'women',
+    'stand-up-india': 'business', 'ayushman-bharat': 'health', 'tn-free-laptop': 'education',
+    'scholarship-nsp': 'education', 'tn-tribal-scholarship': 'education',
+    'tamil-pudhalvan': 'education', 'pudhumai-penn': 'education',
+    'vetri-laptop': 'education', 'magalir-urimai': 'women',
+    'tn-first-graduate': 'education', 'tn-postmatric-adw': 'education',
+    'thozhi-hostel': 'women', 'vidiyal-payanam': 'transport',
+    'vetri-magalir-goats': 'agriculture', 'tn-free-milch-cow': 'agriculture',
+    pmkvy: 'employment', 'pm-viksit-bharat-rozgar': 'employment'
 };
 
-function getSchemeIcon(id) { return SCHEME_THUMBNAILS[id]?.[1] || '▤'; }
+function makeSchemeImage(scheme, lang) {
+    const asset = typeof SCHEME_IMAGES !== 'undefined' && Object.hasOwn(SCHEME_IMAGES, scheme.id)
+        ? SCHEME_IMAGES[scheme.id] : null;
+    // Only reviewed files on this site may load automatically.
+    const filePattern = /^assets\/scheme-images\/[a-z0-9][a-z0-9._-]*\.(?:webp|jpe?g|png|avif)$/i;
+    if (!asset || typeof asset.credit !== 'string' || !asset.credit.trim()) return null;
+    if (asset.file && !filePattern.test(asset.file)) return null;
+    let source;
+    try {
+        source = new URL(asset.source);
+        if (source.protocol !== 'https:' || source.username || source.password) return null;
+    } catch {
+        return null;
+    }
 
-// These decorative illustrations never fetch an image or imply official endorsement.
-function schemeThumbnail(id) {
-    const tile = document.createElement('span');
-    tile.className = 'scheme-thumb thumb-' + (SCHEME_THUMBNAILS[id]?.[0] || 'general');
-    tile.setAttribute('aria-hidden', 'true');
-    tile.textContent = getSchemeIcon(id);
-    return tile;
+    if (!asset.file) {
+        const link = document.createElement('a');
+        link.className = 'scheme-official-banner-link';
+        link.href = source.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = (lang === 'ta' ? 'அரசு பேனரைப் பார்க்க' :
+            lang === 'hi' ? 'सरकारी बैनर देखें' : 'View official banner') + ' · ' + asset.credit;
+        return link;
+    }
+
+    const figure = document.createElement('figure');
+    figure.className = 'scheme-official-figure';
+    const image = document.createElement('img');
+    image.className = 'scheme-official-image';
+    const label = lang === 'ta' ? 'பட ஆதாரம்' : lang === 'hi' ? 'चित्र का स्रोत' : 'Image source';
+    const alt = lang === 'ta' ? 'அரசுத் திட்டப் படம்' : lang === 'hi' ? 'सरकारी योजना का चित्र' : 'Official scheme image';
+    image.alt = (scheme.name[lang] || scheme.name.en) + ' · ' + alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const caption = document.createElement('figcaption');
+    const link = document.createElement('a');
+    link.href = source.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label + ': ' + asset.credit;
+    caption.appendChild(link);
+    figure.append(image, caption);
+    image.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });
+    image.addEventListener('error', () => figure.remove(), { once: true });
+    image.src = asset.file;
+    return figure;
 }
 
 function makeDocumentSource(guide, lang) {
@@ -1070,7 +1104,8 @@ function makeStatusSource(scheme, lang) {
 function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
     const card = document.createElement('article');
     card.className = 'explanation-card catalog-card';
-    card.appendChild(schemeThumbnail(scheme.id));
+    const image = makeSchemeImage(scheme, lang);
+    if (image) card.appendChild(image);
     const body = document.createElement('div');
     const link = document.createElement('a');
     link.href = url;
@@ -1153,14 +1188,7 @@ function makeSchemeCatalog(lang) {
     const stateKey = scheme => scheme.criteria?.state || 'central';
     const categoryKey = scheme => {
         if (Object.hasOwn(SCHEME_DIRECTORY_CATEGORIES, scheme.category)) return scheme.category;
-        const specific = {
-            'magalir-urimai': 'women', 'pudhumai-penn': 'education',
-            'thozhi-hostel': 'women', 'sukanya-samriddhi': 'women', ujjwala: 'women',
-            'vidiyal-payanam': 'transport', pmkvy: 'employment', 'pm-viksit-bharat-rozgar': 'employment',
-            mudra: 'business', 'stand-up-india': 'business'
-        }[scheme.id];
-        const visual = SCHEME_THUMBNAILS[scheme.id]?.[0];
-        return specific || (visual === 'home' ? 'housing' : Object.hasOwn(SCHEME_DIRECTORY_CATEGORIES, visual) ? visual : 'other');
+        return LEGACY_SCHEME_CATEGORIES[scheme.id] || 'other';
     };
     const stateKeys = [...new Set(all.map(stateKey))];
     const categoryKeys = [...new Set(all.map(categoryKey))];
@@ -1281,7 +1309,9 @@ function fillPersonalizedCards(el, entries, lang) {
         listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
         actions.append(guide, listen);
         body.append(title, badge, description, actions);
-        card.append(schemeThumbnail(id), body);
+        const image = makeSchemeImage(scheme, lang);
+        if (image) card.appendChild(image);
+        card.appendChild(body);
         // Clicking the card opens the guide; the real button also supports Enter and Space.
         card.addEventListener('click', event => {
             if (!event.target.closest('button, a')) guide.click();

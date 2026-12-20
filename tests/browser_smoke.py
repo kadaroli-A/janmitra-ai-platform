@@ -66,8 +66,10 @@ with sync_playwright() as p:
     assert any("புதுமைப் பெண்" in name for name in names), names
     assert not any("தமிழ் புதல்வன்" in name for name in names), names
     assert not any("தமிழ்நாடு இலவச லேப்டாப்" in name for name in names), names
-    assert cards.locator(".scheme-thumb").count() == len(names)
-    assert cards.locator("img").count() == 0
+    assert cards.locator(".scheme-thumb").count() == 0
+    for image in cards.locator(".scheme-official-image").all():
+        assert image.get_attribute("src").startswith("assets/scheme-images/")
+        assert image.get_attribute("alt")
     laptop = cards.get_by_role("button", name="விண்ணப்ப வழிகாட்டியைப் பாருங்கள்: வெற்றி மடிக்கணினித் திட்டம் (2026–27)")
     laptop.press("Enter")
     assert "வெற்றி மடிக்கணினி" in page.locator("#page5-title").inner_text()

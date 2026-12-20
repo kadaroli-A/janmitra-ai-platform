@@ -3712,16 +3712,25 @@ body {
 .chatbot-msg-bot { flex-direction: column; align-items: flex-start; }
 .official-scheme-link { display: inline-block; margin: .5rem 0; text-decoration: underline; }
 
-/* Branded-neutral scheme tiles work without third-party requests. */
-.scheme-thumb { display: grid; place-items: center; background: #e5ecf4; color: #203955; font-size: 2rem; line-height: 1; }
-.thumb-agriculture { background: #e2f3cf; color: #2c5230; }
-.thumb-home { background: #fff2cb; color: #744625; }
-.thumb-finance { background: #e1ebff; color: #264779; }
-.thumb-education { background: #eee6ff; color: #53358d; }
-.thumb-health { background: #d7f2ed; color: #006451; }
-.scheme-image-container > .scheme-thumb { width: 100%; height: 100%; font-size: 3.25rem; }
-.catalog-card { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .65rem; margin-block: .55rem; }
-.catalog-card .scheme-thumb { min-height: 3rem; border-radius: .55rem; align-self: start; }
+/* Scheme photos are individually sourced. Text-only cards need no image slot. */
+.scheme-official-figure { margin: 0; min-inline-size: 0; }
+.scheme-official-image {
+    display: block;
+    width: 100%;
+    max-height: 13rem;
+    aspect-ratio: 3 / 1;
+    object-fit: contain;
+    object-position: center;
+    border-radius: .5rem;
+}
+.scheme-official-figure:not(.is-loaded) { visibility: hidden; }
+.scheme-official-figure figcaption { margin-block: .3rem; font-size: .8rem; overflow-wrap: anywhere; }
+.scheme-official-figure figcaption a, .scheme-official-banner-link { text-decoration: underline; }
+.scheme-official-banner-link { display: inline-block; margin-block: .25rem .5rem; font-size: .85rem; overflow-wrap: anywhere; }
+.personalized-scheme-card > .scheme-official-banner-link { margin: .7rem .75rem 0; }
+.personalized-scheme-card > .scheme-official-figure { padding: .75rem .75rem 0; }
+.catalog-card { display: block; margin-block: .55rem; }
+.catalog-card > .scheme-official-figure { margin-bottom: .65rem; }
 .catalog-card small { display: block; margin-top: .3rem; }
 .scheme-catalog-search { width: min(100%, 32rem); padding: .55rem; margin: .5rem 0; }
 #local-scheme-catalog { margin-block: 1rem; }

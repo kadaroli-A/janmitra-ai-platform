@@ -1,6 +1,6 @@
 # JanMitra AI
 
-A browser-based welfare-scheme navigation prototype with English, Tamil, and Hindi interfaces. It offers manual intake and optional browser speech, shows matches against a bundled sample catalog, and links to scheme websites. Results show schemes with meaningful matches to the provided profile; the home page has a separate searchable catalog. Cards use local decorative category thumbnails rather than third-party images.
+A browser-based welfare-scheme navigation prototype with English, Tamil, and Hindi interfaces. It offers manual intake and optional browser speech, shows matches against a bundled sample catalog, and links to scheme websites. Results show schemes with meaningful matches to the provided profile; the home page has a separate searchable catalog. Where an attributable official photo or graphic can be reused, scheme cards show the publisher’s image with a linked source. Other cards use text, not emoji or generic artwork.
 
 **Not a government service.** A profile match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other real-world records. Every result opens its own guide with a summary, outstanding eligibility checks, official application route, and known document requirements. Where a checklist is not available, the guide says where to confirm it rather than guessing. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo.
 
@@ -27,6 +27,10 @@ A browser-based welfare-scheme navigation prototype with English, Tamil, and Hin
 | Odisha | Krishi Vidya Nidhi | [Scheme guideline](https://agri.odisha.gov.in/en/schemes-agriculture/agriculture/cm-kisan), [official application workflow](https://scholarship.odisha.gov.in/website/how-to-apply). Cycle-specific intake and document checklist need confirmation. |
 | West Bengal | Kanyashree K1/K2 | [Programme portal](https://kanyashree.wb.gov.in/), [district application and document guidance](https://purbamedinipur.gov.in/kanyashree/). |
 | Kerala | KASP | [State Health Agency](https://sha.kerala.gov.in/?lang=en), [beneficiary verification schedule](https://sha.kerala.gov.in/wp-content/uploads/2023/03/vol3_schedule.pdf#page=10). Browse-only without verified family records. |
+
+### Scheme images
+
+The [image registry](frontend/scheme-images.js) records the exact official source, publisher and, where embedded, the reuse policy. Any locally hosted graphic is presented as a dated source illustration, not current eligibility or evidence of government endorsement. PIB-sourced assets use its [copyright policy](https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6); never assume that everything on a government domain or material credited to third parties can be reused. Some official imagery (e.g., the [ELCOT Vetri Laptop banner](https://elcotlaptop.tn.gov.in/home)) is linked in the card rather than republished. No government asset is loaded in the background from a third-party origin. If an image is not available, the application guide remains usable without a graphic.
 
 ## Run the demo
 
