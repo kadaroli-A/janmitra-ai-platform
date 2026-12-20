@@ -949,6 +949,25 @@ const VERIFIED_SCHEMES = {
 };
 
 // Scheme name aliases for fuzzy matching
+// New records share one source for display, assessment, and guides.
+for (const item of SCHEME_EXPANSION) {
+    if (Object.hasOwn(VERIFIED_SCHEMES, item.id)) throw new Error('Duplicate scheme: ' + item.id);
+    VERIFIED_SCHEMES[item.id] = {
+        id: item.id,
+        name: item.name,
+        description: item.description,
+        category: item.category,
+        criteria: { ...item.criteria, ...(item.state === 'central' ? {} : { state: item.state }) },
+        browseOnly: item.browseOnly,
+        verify: ['sourceRules'],
+        verification: item.verification,
+        aliases: item.aliases,
+        officialUrl: item.officialUrl,
+        statusSourceUrl: item.statusSourceUrl,
+        verifiedOn: item.verifiedOn
+    };
+}
+
 const SCHEME_ALIASES = {
     "pm kisan": "pm-kisan",
     "pmkisan": "pm-kisan",

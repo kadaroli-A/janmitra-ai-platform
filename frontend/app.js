@@ -940,6 +940,7 @@ const SCHEME_DIRECTORY_CATEGORIES = {
     other: ['Other', 'மற்றவை', 'अन्य']
 };
 const DIRECTORY_STATE_NAMES = {
+    ...SCHEME_STATE_LABELS,
     tamil_nadu: ['Tamil Nadu', 'தமிழ்நாடு', 'तमिलनाडु'],
     delhi: ['Delhi', 'டெல்லி', 'दिल्ली'],
     karnataka: ['Karnataka', 'கர்நாடகா', 'कर्नाटक'],
@@ -1043,6 +1044,29 @@ function schemeThumbnail(id) {
     return tile;
 }
 
+function makeDocumentSource(guide, lang) {
+    if (!/^https:\/\//i.test(guide?.documentsSourceUrl || '')) return null;
+    const source = document.createElement('a');
+    source.href = guide.documentsSourceUrl;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = lang === 'ta' ? 'அரசின் ஆவணப் பட்டியல்' :
+        lang === 'hi' ? 'सरकारी दस्तावेज़ सूची' : 'Government document checklist';
+    return source;
+}
+
+function makeStatusSource(scheme, lang) {
+    if (!/^https:\/\//i.test(scheme.statusSourceUrl || '') || scheme.statusSourceUrl === scheme.officialUrl) return null;
+    const source = document.createElement('a');
+    source.href = scheme.statusSourceUrl;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.className = 'official-scheme-link';
+    source.textContent = lang === 'ta' ? 'அரசு ஆதாரத்தைப் பாருங்கள்' :
+        lang === 'hi' ? 'सरकारी स्रोत देखें' : 'Government source for this scheme';
+    return source;
+}
+
 function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
     const card = document.createElement('article');
     card.className = 'explanation-card catalog-card';
@@ -1086,6 +1110,10 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
             source.textContent = copy.source;
             detail.appendChild(source);
         }
+        const statusSource = makeStatusSource(scheme, lang);
+        if (statusSource) detail.appendChild(statusSource);
+        const docSource = makeDocumentSource(guide, lang);
+        if (docSource) detail.appendChild(docSource);
         body.appendChild(detail);
     }
     if (scheme.verifiedOn || scheme.sourceDate) {
@@ -1108,9 +1136,9 @@ function makeSchemeCatalog(lang) {
     title.textContent = lang === 'ta' ? 'திட்டங்களின் முழுப் பட்டியல்' :
         lang === 'hi' ? 'योजना सूची' : 'Browse this catalog';
     const hint = document.createElement('p');
-    hint.textContent = lang === 'ta' ? 'இவை தகுதி முடிவுகள் அல்ல. திட்டத்தைக் கிளிக் செய்து அதிகாரப்பூர்வ விதிகளைப் பாருங்கள்.' :
-        lang === 'hi' ? 'यह पात्रता का निर्णय नहीं है। आधिकारिक नियम देखने के लिए योजना खोलें।' :
-        'Browse the catalog without an eligibility verdict. Select a scheme to read its official source.';
+    hint.textContent = lang === 'ta' ? 'மாநிலம் அல்லது திட்டப் பிரிவு வாரியாகத் தேடலாம். இங்கு பட்டியலிடப்பட்டது என்பதால் தகுதி உறுதியாகாது; புதிய விண்ணப்பம் திறந்துள்ளது என்றும் பொருளல்ல.' :
+        lang === 'hi' ? 'राज्य या श्रेणी से खोजें। सूची में होना पात्रता या नए आवेदन खुलने की पुष्टि नहीं है।' :
+        'Browse by state or category. Listing here does not mean you are eligible or that new applications are open.';
     const input = document.createElement('input');
     input.type = 'search';
     input.className = 'scheme-catalog-search';
@@ -1118,7 +1146,7 @@ function makeSchemeCatalog(lang) {
         lang === 'hi' ? 'स्थानीय सूची में योजना खोजें' : 'Search this sample catalog';
     input.setAttribute('aria-label', input.placeholder);
     const results = document.createElement('div');
-    results.className = 'scheme-catalog-grid';
+    results.className = 'scheme-catalog-groups';
     const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
     const all = Object.values(VERIFIED_SCHEMES);
     const copy = SCHEME_DIRECTORY_COPY[lang] || SCHEME_DIRECTORY_COPY.en;
@@ -1157,14 +1185,50 @@ function makeSchemeCatalog(lang) {
     const category = makeFilter(copy.category, copy.anyCategory, categoryKeys.map(key => [
         key, directoryLabel(SCHEME_DIRECTORY_CATEGORIES[key], lang)
     ]), 'catalog-category');
+    const grouping = document.createElement('select');
+    grouping.id = 'catalog-grouping';
+    const groupLabel = document.createElement('label');
+    const [groupTitle, byState, byCategory, schemesLabel] = lang === 'ta' ?
+        ['பட்டியலைத் தொகுக்க', 'மாநிலம் / ஒன்றியப் பகுதி', 'திட்டப் பிரிவு', 'JanMitra திட்டங்கள்'] :
+        lang === 'hi' ? ['सूची का समूह', 'राज्य / केंद्र प्रदेश', 'श्रेणी', 'JanMitra योजनाएँ'] :
+        ['Group results by', 'State / UT', 'Category', 'JanMitra schemes'];
+    grouping.add(new Option(byState, 'state'));
+    grouping.add(new Option(byCategory, 'category'));
+    groupLabel.append(groupTitle, grouping);
+    filters.appendChild(groupLabel);
+    const count = document.createElement('p');
+    count.className = 'scheme-catalog-count';
+    count.setAttribute('role', 'status');
+    const stateName = key => key === 'central' ? copy.central :
+        (DIRECTORY_STATE_NAMES[key] ? directoryLabel(DIRECTORY_STATE_NAMES[key], lang) : key.replaceAll('_', ' '));
     const update = () => {
         const q = normalize(input.value);
         const options = all.filter(scheme =>
             (!state.value || stateKey(scheme) === state.value) &&
             (!category.value || categoryKey(scheme) === category.value) &&
             (!q || q.split(' ').every(word => normalize([scheme.id, ...Object.values(scheme.name), ...(scheme.aliases || [])].join(' ')).includes(word))))
-            .sort((a, b) => (b.sourceDate || '').localeCompare(a.sourceDate || ''));
-        results.replaceChildren(...options.map(scheme => makeCatalogCard(scheme, lang, scheme.description[lang] || scheme.description.en)));
+            .sort((a, b) => (b.verifiedOn || b.sourceDate || '').localeCompare(a.verifiedOn || a.sourceDate || ''));
+        const grouped = new Map();
+        const useCategory = grouping.value === 'category';
+        for (const scheme of options) {
+            const key = useCategory ? categoryKey(scheme) : stateKey(scheme);
+            if (!grouped.has(key)) grouped.set(key, []);
+            grouped.get(key).push(scheme);
+        }
+        const nameFor = key => useCategory ? directoryLabel(SCHEME_DIRECTORY_CATEGORIES[key], lang) : stateName(key);
+        const sortedGroups = [...grouped.entries()].sort(([a], [b]) => nameFor(a).localeCompare(nameFor(b), lang));
+        count.textContent = options.length + ' ' + schemesLabel + ' / ' + all.length;
+        results.replaceChildren(...sortedGroups.map(([key, list]) => {
+            const section = document.createElement('section');
+            section.className = 'scheme-catalog-group';
+            const heading = document.createElement('h4');
+            heading.textContent = nameFor(key) + ' · ' + list.length;
+            const cards = document.createElement('div');
+            cards.className = 'scheme-catalog-grid';
+            cards.append(...list.map(scheme => makeCatalogCard(scheme, lang, scheme.description[lang] || scheme.description.en)));
+            section.append(heading, cards);
+            return section;
+        }));
         if (!options.length) results.textContent = lang === 'ta' ? 'மாதிரிப் பட்டியலில் இல்லை. அதிகாரப்பூர்வ myScheme-ல் தேடுங்கள்.' :
             lang === 'hi' ? 'स्थानीय सूची में नहीं मिला। आधिकारिक myScheme पर खोजें।' :
             'Not in this sample catalog. Try official myScheme above.';
@@ -1172,7 +1236,8 @@ function makeSchemeCatalog(lang) {
     input.addEventListener('input', update);
     state.addEventListener('change', update);
     category.addEventListener('change', update);
-    region.append(title, hint, input, filters, results);
+    grouping.addEventListener('change', update);
+    region.append(title, hint, input, filters, count, results);
     update();
     return region;
 }
@@ -1435,8 +1500,13 @@ function renderGuideContent(scheme, result, profile, lang) {
     listening.className = 'scheme-listen-btn';
     listening.textContent = t('listenBtn', lang);
     listening.onclick = () => speakText([title.textContent, summary, verification, copy.apply, ...apply, copy.documents, ...docs].filter(Boolean).join('. '), lang);
-    document.getElementById('guide-doc-list').replaceChildren(list(docs, 'ul'));
+    const docContainer = document.getElementById('guide-doc-list');
+    docContainer.replaceChildren(list(docs, 'ul'));
+    const docSource = makeDocumentSource(data, lang);
+    if (docSource) docContainer.appendChild(docSource);
     how.replaceChildren(list(apply, 'ol'), source, listening);
+    const statusSource = makeStatusSource(scheme, lang);
+    if (statusSource) how.insertBefore(statusSource, listening);
     title.focus();
 }
 

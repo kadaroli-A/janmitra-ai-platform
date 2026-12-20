@@ -41,6 +41,19 @@ with sync_playwright() as p:
     page.locator("#home-official-scheme > details > summary").tap()
     catalog = page.locator("#local-scheme-catalog")
     assert catalog.is_visible()
+    assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
+    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 58')
+    catalog.locator('#catalog-grouping').select_option('category')
+    assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='கல்வி').count() == 1
+    assert not catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count()
+    catalog.locator('#catalog-state').select_option('puducherry')
+    catalog.locator('#catalog-category').select_option('education')
+    assert catalog.locator('.catalog-card').count() == 1
+    assert 'மாற்றுத்திறனாளி' in catalog.locator('.catalog-card').inner_text()
+    catalog.locator('.catalog-application-guide summary').tap()
+    assert catalog.locator('.catalog-application-guide ul li').first.is_visible()
+    catalog.locator('#catalog-grouping').select_option('state')
+    assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
     catalog.locator("#catalog-state").select_option("tamil_nadu")
     catalog.locator("#catalog-category").select_option("education")
     assert catalog.get_by_role("link", name="வெற்றி மடிக்கணினித் திட்டம் (2026–27)").count() == 1

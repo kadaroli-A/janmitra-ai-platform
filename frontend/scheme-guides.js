@@ -727,3 +727,12 @@ SCHEME_GUIDES["tn-tribal-scholarship"] = {
     hi: ["जमा करने से पहले छात्रवृत्ति कार्यालय से समुदाय और पाठ्यक्रम में प्रवेश के प्रमाण तथा पूरी दस्तावेज़ सूची की पुष्टि करें।"]
   }
 };
+
+for (const item of SCHEME_EXPANSION) {
+    SCHEME_GUIDES[item.id] = {
+        sourceUrl: item.officialUrl,
+        apply: item.apply,
+        documents: item.documents,
+        documentsSourceUrl: item.documentsSourceUrl
+    };
+}

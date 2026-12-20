@@ -6,10 +6,14 @@ A browser-based welfare-scheme navigation prototype with English, Tamil, and Hin
 
 ## Scheme coverage
 
-- **JanMitra catalog:** 36 bundled records. Home lets visitors combine state, category, and scheme-name filters. Supported entries include localized application and document guidance. Results are separate and never infer eligibility from a portal listing or from a visitor’s preferred state alone when key data is unavailable.
+- **JanMitra catalog:** 58 bundled records with local schemes from 21 states and UTs plus central schemes. Home groups entries by state/UT or category, with combined filters and a scheme-name search. Supported entries include localized application and document guidance. Results are separate and never infer eligibility from a portal listing or from a visitor’s preferred state alone when key data is unavailable.
 - **Official directory:** Home links to [myScheme’s states and UTs](https://www.myscheme.gov.in/search/state/all-states) and [category search](https://www.myscheme.gov.in/search). These open official pages in a new tab. JanMitra sends no profile to myScheme and does not import its listings into recommendations.
 - **Verification:** A published listing or operational scheme does not mean new applications are open. A dated official document, a currently running programme, and an open application window are separate facts. Do not use unknown as eligible. If evidence for an application window or a specific checklist is missing, say where to verify instead.
 - **Expansion:** Review new rules and guides in English, Tamil and Hindi before inclusion. Prefer the administering department’s latest rules over older summaries. No automated extraction from myScheme; a bulk integration requires official access, such as publisher-authorized [myScheme on API Setu](https://directory.apisetu.gov.in/api-collection/myscheme), and separate validation before making recommendations.
+
+### Nationwide expansion (20 December 2026)
+
+[The reviewed expansion records](frontend/scheme-expansion.js) retain each programme’s official service link, government evidence, review date, language-specific application steps and document guidance. These 22 entries span 15 new states/UTs and three central programmes. A scheme can be in operation even when fresh registration is between cycles. Where core relevance fields are not collected (such as disability, widowhood, pregnancy or a child’s care category), the scheme is searchable in the catalog but stays out of profile results.
 
 ### Official source checks: 20 December 2026
 

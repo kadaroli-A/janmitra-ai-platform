@@ -4,7 +4,7 @@ const path = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 const context = vm.createContext({});
-for (const name of ['schemes', 'eligibility', 'scheme-guides']) {
+for (const name of ['scheme-expansion', 'schemes', 'eligibility', 'scheme-guides']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'frontend', name + '.js'), 'utf8'), context);
 }
 const read = expression => vm.runInContext(expression, context);
@@ -201,4 +201,34 @@ test('multi-state profile intake recognizes common Tamil and Hindi state names',
         assert.equal(read(`normalizeEligibilityState(parseUserInput(${JSON.stringify(utterance)}, "ta").state)`), canonical);
     }
     assert.match(read('generateScamAlert("Not in the registry", "en").explanation'), /does not mean it is fake/);
+});
+
+test('expanded state and central programs are source-backed, unique, and not automatic verdicts', () => {
+    const rows = read('SCHEME_EXPANSION');
+    assert.ok(rows.length >= 22);
+    assert.equal(new Set(rows.map(r => r.id)).size, rows.length);
+    assert.ok(new Set(rows.map(r => r.state)).size >= 16);
+    for (const r of rows) {
+        for (const url of [r.officialUrl, r.statusSourceUrl, ...(r.documentsSourceUrl ? [r.documentsSourceUrl] : [])]) {
+            const parsed = new URL(url);
+            assert.equal(parsed.protocol, 'https:');
+            assert.match(parsed.hostname, /\.(gov|nic)\.in$/);
+        }
+        const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
+            checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
+        assert.equal(scheme.verifiedOn, '2026-12-20', r.id);
+        assert.equal(assessed.eligible,false,r.id);
+        assert.ok(!r.browseOnly || !assessed.profile_match,r.id);
+        for (const language of ['en','ta','hi']) {
+            assert.ok(scheme.name[language] && guide.apply[language].length && guide.documents[language].length, r.id);
+        }
+    }
+    assert.equal(read('normalizeEligibilityState(parseUserInput("புதுச்சேரி விவசாயி", "ta").state)'), 'puducherry');
+});
+
+test('disability and widow benefit browsing does not imply eligibility from age, state, gender or student status', () => {
+    assert.equal(read('checkEligibility({state:"Puducherry", age:19, gender:"female",occupation:"student"}, VERIFIED_SCHEMES["py-disability-scholarship"],"ta").profile_match'),false);
+    assert.equal(read('checkEligibility({state:"Gujarat", age:50, gender:"female"}, VERIFIED_SCHEMES["gj-ganga-swarupa"],"ta").profile_match'),false);
+    assert.equal(read('checkEligibility({state:"Bihar", age:65}, VERIFIED_SCHEMES["bihar-mvpy"],"en").status'),'verify_official');
+    assert.equal(read('checkEligibility({state:"Assam", age:65}, VERIFIED_SCHEMES["bihar-mvpy"],"en").profile_match'),false);
 });

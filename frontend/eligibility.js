@@ -137,7 +137,8 @@ function parseUserInput(text, lang) {
         "महाराष्ट्र", "राजस्थान", "दिल्ली", "गुजरात"
     ];
 
-    for (const state of indianStates) {
+    const expandedStateNames = Object.values(SCHEME_STATE_LABELS).flat().map(name => name.toLowerCase());
+    for (const state of [...indianStates, ...expandedStateNames]) {
         if (lower.includes(state)) {
             profile.state = state;
             break;
@@ -193,6 +194,11 @@ function normalizeEligibilityState(state) {
     const key = String(state || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
     const aliases = {"tamilnadu": ["தமிழ்நாடு", "तमिलनाडु"], "kerala": ["கேரளா", "केरल"], "karnataka": ["கர்நாடகா", "கர்நாடகம்", "कर्नाटक"], "telangana": ["தெலங்கானா", "தெலுங்கானா", "तेलंगाना"], "odisha": ["ஒடிசா", "ओडिशा", "orissa"], "westbengal": ["மேற்குவங்கம்", "மேற்குவங்காளம்", "पश्चिमबंगाल"], "maharashtra": ["महाराष्ट्र", "மகாராஷ்டிரா"], "rajasthan": ["राजस्थान"], "delhi": ["दिल्ली"], "gujarat": ["गुजरात"], "uttarpradesh": ["उत्तरप्रदेश"], "bihar": ["बिहार"]};
     for (const [canonical, names] of Object.entries(aliases)) if (names.includes(key)) return canonical;
+    for (const [stateKey, names] of Object.entries(SCHEME_STATE_LABELS)) {
+        if (names.some(name => name.toLowerCase().replace(/[\s_-]+/g, '') === key)) {
+            return stateKey.replace(/_/g, '');
+        }
+    }
     return ['other', 'unknown', 'n/a', ''].includes(key) ? '' : key;
 }
 
@@ -208,13 +214,14 @@ function missingEligibilityMessage(fields, lang) {
         'Some schemes need more information: ' + list + '.';
 }
 
-function officialCheckMessage(fields, lang) {
+function officialCheckMessage(fields, lang, verification) {
     const labels = {
         en: { uyegp: "age by category, at least Class 8, family income, local residence and business requirements", residency: "state residence and the bus operator’s current proof requirements", subhadra: "age on the official qualifying date, household income/card and all exclusions", kanyashree: "the K1/K2 age band, unmarried status, enrollment and current programme rules", farmerRecord: "the eligible farmer category, AgriStack ID, land or landless status, and exclusions", farmerScholarship: "the parent’s CM-KISAN beneficiary status, covered course and current application window", kasp: "the Kerala KASP beneficiary list and hospital coverage", businessLoan: "your enterprise activity, loan category and lender requirements", income: 'household income and housing conditions', household: 'household eligibility', exclusions: 'exclusion rules', land: 'land records', institution: 'institution and beneficiary list', childAccount: "the girl child’s age and parent or guardian requirements", scholarship: "the individual scholarship’s rules and application window", enterprise: "women or SC/ST eligibility, a new enterprise and lender requirements", pmjay: "the PM-JAY beneficiary list and coverage route", seniorPmjay: "the 70+ Ayushman Vay Vandana route, regardless of income", tribalStudy: "community, covered studies and the application route in the government order", schoolHistory: "school history, course and institution requirements", solarHome: "residential electricity connection, roof and installation requirements", epf: "first-time employee status, EPFO wages, dates and contributions" },
         ta: { uyegp: "பிரிவுக்கான வயது, குறைந்தது எட்டாம் வகுப்பு, குடும்ப வருமானம், வசிப்பிடம் மற்றும் தொழில் நிபந்தனைகள்", residency: "மாநில வசிப்பிடம் மற்றும் போக்குவரத்துக் கழகம் தற்போது ஏற்கும் சான்றுகள்", subhadra: "அரசு நிர்ணயித்த தேதியிலான வயது, குடும்ப வருமானம்/அட்டை மற்றும் விலக்கு விதிகள்", kanyashree: "K1/K2 வயது வரம்பு, திருமண நிலை, படிப்புச் சேர்க்கை மற்றும் நடப்பு விதிகள்", farmerRecord: "தகுதியான விவசாயப் பிரிவு, AgriStack ID, நிலம் அல்லது நிலமற்ற நிலை மற்றும் விலக்கு விதிகள்", farmerScholarship: "பெற்றோரின் CM-KISAN பயனாளி நிலை, பொருந்தும் படிப்பு மற்றும் நடப்பு விண்ணப்ப காலம்", kasp: "கேரள KASP பயனாளர் பட்டியல் மற்றும் மருத்துவமனைச் சிகிச்சைப் பாதுகாப்பு", businessLoan: "தொழில் வகை, கடன் பிரிவு மற்றும் கடன் வழங்கும் நிறுவனத்தின் விதிகள்", income: 'குடும்ப வருமானம் மற்றும் வீட்டுவசதி நிபந்தனைகள்', household: 'குடும்பத் தகுதி', exclusions: 'விலக்கு விதிகள்', land: 'நில ஆவணங்கள்', institution: 'கல்வி நிறுவனம் மற்றும் பயனாளர் பட்டியல்', childAccount: "பெண் குழந்தையின் வயது மற்றும் பாதுகாவலர் நிபந்தனைகள்", scholarship: "ஒவ்வொரு உதவித்தொகையின் விதிகள் மற்றும் விண்ணப்பக் காலம்", enterprise: "மகளிர் அல்லது SC/ST தகுதி, புதிய தொழில் மற்றும் வங்கி நிபந்தனைகள்", pmjay: "பிஎம்-ஜேஏஒய் பயனாளர் பட்டியல் மற்றும் காப்பீட்டு வழி", seniorPmjay: "வருமான வரம்பில்லாத 70+ ஆயுஷ்மான் வய் வந்தனா வழி", tribalStudy: "சமுதாயத் தகுதி, பொருந்தும் படிப்புகள் மற்றும் அரசாணையில் உள்ள விண்ணப்ப வழி", schoolHistory: "பள்ளிப் படிப்பு, பாடநெறி மற்றும் கல்வி நிறுவன நிபந்தனைகள்", solarHome: "வீட்டு மின் இணைப்பு, மேற்கூரை மற்றும் நிறுவல் நிபந்தனைகள்", epf: "முதல்முறை ஊழியர் நிலை, EPFO ஊதியம், தேதிகள் மற்றும் பங்களிப்பு" },
         hi: { uyegp: "श्रेणी की आयु, कम से कम आठवीं कक्षा, पारिवारिक आय, स्थानीय निवास और व्यवसाय की शर्तें", residency: "राज्य का निवास और बस निगम के मौजूदा प्रमाण नियम", subhadra: "आधिकारिक कटऑफ पर आयु, परिवार की आय/कार्ड और अपवर्जन", kanyashree: "K1/K2 की आयु सीमा, अविवाहित स्थिति, नामांकन और मौजूदा नियम", farmerRecord: "पात्र किसान श्रेणी, एग्रीस्टैक आईडी, भूमि/भूमिहीन स्थिति और अपवर्जन", farmerScholarship: "माता-पिता की सीएम-किसान लाभार्थी स्थिति, तय पाठ्यक्रम और आवेदन अवधि", kasp: "केरल KASP की लाभार्थी सूची और अस्पताल कवरेज", businessLoan: "उद्यम गतिविधि, ऋण श्रेणी और ऋणदाता की शर्तें", income: 'पारिवारिक आय और आवास की शर्तें', household: 'परिवार की पात्रता', exclusions: 'अपवर्जन नियम', land: 'भूमि के रिकॉर्ड', institution: 'संस्थान और लाभार्थी सूची', childAccount: "बालिका की आयु और अभिभावक की शर्तें", scholarship: "छात्रवृत्ति की अलग शर्तें और आवेदन अवधि", enterprise: "महिला या SC/ST पात्रता, नया उद्यम और बैंक की शर्तें", pmjay: "पीएम-जय लाभार्थी सूची और कवरेज का विकल्प", seniorPmjay: "आय सीमा के बिना 70+ आयुष्मान वय वंदना विकल्प", tribalStudy: "सरकारी आदेश में समुदाय, पाठ्यक्रम और आवेदन की शर्तें", schoolHistory: "स्कूल, पाठ्यक्रम और संस्था की शर्तें", solarHome: "घरेलू बिजली कनेक्शन, छत और स्थापना की शर्तें", epf: "पहली नौकरी, ईपीएफओ वेतन, तारीखें और अंशदान" }
     };
-    const list = fields.map(field => (labels[lang] || labels.en)[field]).join(', ');
+    const list = fields.map(field => field === 'sourceRules' ?
+        (verification?.[lang] || verification?.en) : (labels[lang] || labels.en)[field]).filter(Boolean).join(', ');
     return lang === 'ta' ? 'அதிகாரப்பூர்வமாகச் சரிபார்க்க வேண்டியவை: ' + list :
         lang === 'hi' ? 'आधिकारिक तौर पर जाँचें: ' + list : 'Verify on the official site: ' + list + '.';
 }
@@ -291,7 +298,7 @@ function checkEligibility(profile, scheme, lang) {
     const eligible = status === 'eligible';
     const confidence = eligible ? 0.95 : Math.round((checks ? passed / checks : 0) * 100) / 100;
     const explanation = status === 'need_more_info' ? missingEligibilityMessage(missingFields, lang) :
-        ['catalog_only', 'verify_official'].includes(status) ? officialCheckMessage(unchecked, lang) : buildExplanation(eligible, reasons, scheme, lang, profile);
+        ['catalog_only', 'verify_official'].includes(status) ? officialCheckMessage(unchecked, lang, scheme.verification) : buildExplanation(eligible, reasons, scheme, lang, profile);
     const missingDocuments = getMissingDocuments(profile, scheme, lang);
     const nextSteps = ['need_more_info', 'verify_official', 'catalog_only'].includes(status) ? [] : getNextSteps(eligible, scheme, lang);
 
