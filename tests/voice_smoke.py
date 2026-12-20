@@ -16,7 +16,8 @@ Object.defineProperty(window, 'speechSynthesis', {value: {
 }});
 window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
 window.testVoices = [
-    {lang:'en-IN',name:'English'}, {lang:'ta-IN',name:'Tamil'}, {lang:'hi-IN',name:'Hindi'}
+    {lang:'en-IN',name:'English'}, {lang:'ta-IN',name:'Tamil'}, {lang:'hi-IN',name:'Hindi'},
+    {lang:'ta-LK',name:'Tamil Premium (Sri Lanka)'}, {lang:'ta-IN',name:'Tamil Enhanced'}
 ];
 window.testSpoken = [];
 window.testUtterances = [];
@@ -74,6 +75,7 @@ def main():
         assert page.locator("#input-state").input_value() == "Tamil Nadu"
         assert page.evaluate("window.testCapture.at(-1)") == "ta-IN"
         assert page.evaluate("window.testSpoken.some(x => x.voice === 'ta-IN' && x.lang === 'ta-IN')")
+        assert page.evaluate("window.testUtterances.some(x => x.voice.name === 'Tamil Enhanced' && x.rate === .92 && x.pitch === 1.04)")
         page.locator("#input-age").fill("19")
         page.locator("#confirm-detected-btn").click()
         page.locator("#eligible-title-page4").wait_for()

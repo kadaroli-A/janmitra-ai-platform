@@ -79,6 +79,14 @@ with sync_playwright() as p:
     catalog = page.locator("#local-scheme-catalog")
     catalog.get_by_role("searchbox").fill("தமிழ் புதல்வன்")
     assert catalog.get_by_role("link", name="தமிழ் புதல்வன்", exact=True).count() == 1
+    catalog.get_by_role("searchbox").fill("வெற்றி மடிக்கணினி")
+    assert catalog.get_by_role("link", name="வெற்றி மடிக்கணினித் திட்டம் (2026–27)", exact=True).count() == 1
+    assert catalog.locator(".scheme-thumb").count() == 1
+    catalog.get_by_role("searchbox").fill("மகளிர் உதவித்தொகை")
+    assert catalog.get_by_role("link", name="கலைஞர் மகளிர் உரிமைத் தொகை", exact=True).count() == 1
+    assert catalog.locator(".scheme-thumb").count() == 1
+    assert official_checks.get_by_role("link", name="வெற்றி மடிக்கணினித் திட்டம் (2026–27)", exact=True).count() == 1
+    assert official_checks.get_by_role("link", name="கலைஞர் மகளிர் உரிமைத் தொகை", exact=True).count() == 1
     assert not page.locator("#eligible-cards-page4").get_by_text("தமிழ்நாடு இலவச லேப்டாப் திட்டம்", exact=True).count()
     assert page.locator("#eligible-cards-page4 .scheme-card-realistic").count() == page.locator(".exp-name").count()
     page.locator("#guide-btn").click()

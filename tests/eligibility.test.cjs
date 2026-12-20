@@ -92,3 +92,29 @@ test('latest entries have a source, localized names and no automatic eligibility
     assert.equal(read('findSchemeByName("தமிழ் புதல்வன் பற்றி சொல்லுங்கள்").id'), 'tamil-pudhalvan');
     assert.equal(read('findSchemeByName("What is PM Surya Ghar?").id'), 'pm-surya-ghar');
 });
+
+test('Tamil Nadu additions have localized cards, official sources, and no automatic verdict', () => {
+    const ids = ['vetri-laptop', 'magalir-urimai', 'tn-first-graduate', 'tn-postmatric-adw',
+        'thozhi-hostel', 'vidiyal-payanam', 'vetri-magalir-goats', 'tn-free-milch-cow'];
+    for (const id of ids) {
+        const record = read('VERIFIED_SCHEMES[' + JSON.stringify(id) + ']');
+        assert.equal(record.id, id);
+        assert.match(record.officialUrl, /^https:\/\/[^/]*\.tn\.gov\.in\//);
+        assert.equal(record.catalogAdded, true);
+        for (const lang of ['en','ta','hi']) assert.ok(record.name[lang] && record.description[lang]);
+        assert.equal(read('checkEligibility({age:22,occupation:"student",state:"Tamil Nadu",gender:"female"}, VERIFIED_SCHEMES[' + JSON.stringify(id) + '], "ta").eligible'), false);
+    }
+});
+
+test('Vetri and Magalir are reachable from Tamil and Tanglish without overclaiming', () => {
+    for (const [query, id] of [
+        ['வெற்றி மடிக்கணினி பற்றி சொல்லுங்க', 'vetri-laptop'],
+        ['vetri madikanini thittam details', 'vetri-laptop'],
+        ['மகளிர் உதவித்தொகை எப்படி கிடைக்கும்', 'magalir-urimai'],
+        ['magalir uthavithogai', 'magalir-urimai'],
+        ['வெற்றி மகளிர் ஆடு வளர்ப்பு', 'vetri-magalir-goats']
+    ]) assert.equal(read('findSchemeByName(' + JSON.stringify(query) + ').id'), id);
+    assert.equal(read('checkEligibility({age:22,occupation:"student",state:"Kerala"}, VERIFIED_SCHEMES["vetri-laptop"], "ta").status'), 'not_eligible');
+    assert.equal(read('checkEligibility({age:25,gender:"female",state:"Tamil Nadu"}, VERIFIED_SCHEMES["magalir-urimai"], "ta").status'), 'verify_official');
+    assert.match(read('VERIFIED_SCHEMES["vetri-laptop"].description.en'), /third- and fourth-year.*2025–26/);
+});

@@ -150,8 +150,13 @@ function findVoiceForLang(lang) {
     const target = (VOICE_LOCALES[lang] || VOICE_LOCALES.en).toLowerCase();
     const prefix = target.split('-')[0];
     const languageOf = voice => (voice.lang || '').toLowerCase().replaceAll('_', '-');
-    return availableVoices.find(v => languageOf(v) === target)
-        || availableVoices.find(v => languageOf(v).split('-')[0] === prefix)
+    const matching = availableVoices.filter(v => languageOf(v).split('-')[0] === prefix);
+    const exact = matching.filter(v => languageOf(v) === target);
+    const candidates = exact.length ? exact : matching;
+    if (lang !== 'ta') return candidates[0] || null;
+    return candidates.find(v => /\b(enhanced|premium|natural|neural)\b/i.test(v.name || ''))
+        || candidates.find(v => v.default)
+        || candidates[0]
         || null;
 }
 
@@ -224,7 +229,9 @@ function speakText(text, lang) {
             const isCurrent = () => activeSpeech === session && session.utterance === utterance;
             utterance.lang = VOICE_LOCALES[lang] || VOICE_LOCALES.en;
             utterance.voice = voice;
-            utterance.rate = { en: 0.95, hi: 0.9, ta: 0.85 }[lang] || 0.95;
+            // Keep Tamil clear but less drawn-out; exact timbre depends on the device voice.
+            utterance.rate = { en: 0.95, hi: 0.9, ta: 0.92 }[lang] || 0.95;
+            if (lang === 'ta') utterance.pitch = 1.04;
             utterance.onstart = () => {
                 if (!isCurrent()) return;
                 clearTimeout(session.timer);
@@ -933,6 +940,10 @@ const SCHEME_THUMBNAILS = {
     'ayushman-bharat': ['health', '✚'], 'tn-free-laptop': ['education', '💻'],
     'scholarship-nsp': ['education', '🎓'], 'tn-tribal-scholarship': ['education', '🎓'],
     'tamil-pudhalvan': ['education', '🎓'], 'pudhumai-penn': ['education', '🎓'],
+    'vetri-laptop': ['education', '💻'], 'magalir-urimai': ['finance', '₹'],
+    'tn-first-graduate': ['education', '🎓'], 'tn-postmatric-adw': ['education', '📚'],
+    'thozhi-hostel': ['home', '🏠'], 'vidiyal-payanam': ['general', '🚌'],
+    'vetri-magalir-goats': ['agriculture', '🐐'], 'tn-free-milch-cow': ['agriculture', '🐄'],
     pmkvy: ['education', '📚'], 'pm-viksit-bharat-rozgar': ['finance', '💼']
 };
 

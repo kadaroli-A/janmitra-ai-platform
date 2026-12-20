@@ -1,25 +1,241 @@
-/* ============================================
-   JanMitra AI — Government Schemes Database
-   
-   IMAGE MAPPING SYSTEM:
-   Each scheme has an 'image' property that maps to its official logo/banner.
-   Images are looked up by scheme ID (not by array index) to ensure correct matching.
-   
-   When adding a new scheme:
-   1. Assign a unique 'id' (e.g., "pm-kisan")
-   2. Add an 'image' property with the URL to the scheme's official image
-   3. The system will automatically display the correct image for that scheme
-   
-   Example:
-   "scheme-id": {
-       id: "scheme-id",
-       name: { en: "Scheme Name", hi: "योजना नाम", ta: "திட்ட பெயர்" },
-       image: "https://example.com/scheme-image.jpg",
-       ...
-   }
-   ============================================ */
+/* JanMitra AI: sample directory of government schemes.
+   Use an official source and localized summary for each scheme.
+   Cards use local decorative icons by ID, not external images.
+   Where the form cannot check a requirement, direct users to the official source. */
 
 const VERIFIED_SCHEMES = {
+    "vetri-laptop": {
+        "id": "vetri-laptop",
+        "name": {
+            "en": "Vetri Laptop Scheme (2026–27)",
+            "ta": "வெற்றி மடிக்கணினித் திட்டம் (2026–27)",
+            "hi": "वेट्री लैपटॉप योजना (2026–27)"
+        },
+        "description": {
+            "en": "The announced 2026–27 rollout covers first- and second-year students in specified courses at government and government-aided institutions. It also includes third- and fourth-year students in professional courses at those institutions who did not benefit in 2025–26. Ask your college about coverage and distribution; the announcement does not open student applications.",
+            "ta": "2026–27 அறிவிப்பு குறிப்பிட்ட படிப்புகளில் அரசு மற்றும் அரசு உதவி பெறும் கல்வி நிறுவனங்களின் முதலாம், இரண்டாம் ஆண்டு மாணவர்களை உள்ளடக்குகிறது. 2025–26ல் மடிக்கணினி பெறாத அதே வகை நிறுவனங்களின் மூன்றாம், நான்காம் ஆண்டு தொழில்முறைப் படிப்பு மாணவர்களும் இதில் இடம்பெறுகிறார்கள். உங்கள் கல்லூரியிடம் தகுதியையும் விநியோக நிலவரத்தையும் கேளுங்கள்; இது விண்ணப்ப அறிவிப்பு அல்ல.",
+            "hi": "2026–27 की घोषणा में तय पाठ्यक्रमों के सरकारी और सरकारी सहायता प्राप्त संस्थानों के पहले और दूसरे वर्ष के विद्यार्थी शामिल हैं। उन संस्थानों के व्यावसायिक पाठ्यक्रमों के तीसरे और चौथे वर्ष के विद्यार्थी भी शामिल हैं, यदि उन्हें 2025–26 में लाभ नहीं मिला। कवरेज और वितरण अपने कॉलेज से पूछें; यह आवेदन की सूचना नहीं है।"
+        },
+        "criteria": {
+            "state": "tamil_nadu",
+            "occupation": [
+                "student"
+            ]
+        },
+        "verify": [
+            "institution"
+        ],
+        "aliases": [
+            "vetri laptop",
+            "vettri laptop",
+            "vetri madikanini thittam",
+            "வெற்றி மடிக்கணினி",
+            "வெற்றி மடிக்கணினி திட்டம்"
+        ],
+        "officialUrl": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf",
+        "catalogAdded": true,
+        "sourceDate": "2026-11-07"
+    },
+    "magalir-urimai": {
+        "id": "magalir-urimai",
+        "name": {
+            "en": "Kalaignar Magalir Urimai Thogai",
+            "ta": "கலைஞர் மகளிர் உரிமைத் தொகை",
+            "hi": "कलैञर मगलिर उरिमै तोगै"
+        },
+        "description": {
+            "en": "Tamil Nadu income support for eligible women heads of households. Being a woman alone does not establish eligibility. Verify household rules and the current application window with an official channel.",
+            "ta": "தகுதியுள்ள குடும்பத் தலைவிகளுக்கான தமிழ்நாட்டின் நிதியுதவி. பெண் என்பதால் மட்டும் தகுதி உறுதியாகாது. குடும்ப விதிகளையும் தற்போதைய விண்ணப்ப காலத்தையும் அரசு வழியில் சரிபார்க்கவும்.",
+            "hi": "पात्र महिला परिवार प्रमुखों के लिए तमिलनाडु की आर्थिक सहायता। सिर्फ महिला होना पात्रता की पुष्टि नहीं करता। परिवार की शर्तें और मौजूदा आवेदन अवधि आधिकारिक माध्यम से जाँचें।"
+        },
+        "criteria": {
+            "state": "tamil_nadu",
+            "gender": "female"
+        },
+        "verify": [
+            "household",
+            "exclusions"
+        ],
+        "aliases": [
+            "magalir uthavithogai",
+            "magalir urimai thogai",
+            "magalir udhavi thogai",
+            "magalir uthavi thogai",
+            "kmut",
+            "மகளிர் உதவித்தொகை",
+            "மகளிர் உரிமைத்தொகை",
+            "மகளிர் உரிமை தொகை",
+            "மகளிர் உரிமைத் தொகை"
+        ],
+        "officialUrl": "https://www.tnbudget.tn.gov.in/tnweb_files/BS_2025_26_ENG_FINAL.pdf#page=24",
+        "catalogAdded": true
+    },
+    "tn-first-graduate": {
+        "id": "tn-first-graduate",
+        "name": {
+            "en": "Tamil Nadu First Graduate Tuition Fee Concession",
+            "ta": "முதல் பட்டதாரி கல்விக் கட்டணச் சலுகை",
+            "hi": "तमिलनाडु प्रथम स्नातक शिक्षण शुल्क रियायत"
+        },
+        "description": {
+            "en": "A tuition fee concession for qualifying first-generation students admitted to covered professional courses through single-window counselling. Check the admission route and documents with DOTE or your college.",
+            "ta": "ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் பொருந்தும் தொழில்முறைப் படிப்பில் சேர்ந்த தகுதியுள்ள முதல் தலைமுறை மாணவர்களுக்கான கல்விக் கட்டணச் சலுகை. சேர்க்கை முறையையும் ஆவணங்களையும் கல்லூரியில் உறுதிசெய்யுங்கள்.",
+            "hi": "एकल-खिड़की काउंसलिंग से मान्य व्यावसायिक पाठ्यक्रमों में दाखिला लेने वाले पात्र प्रथम-पीढ़ी के विद्यार्थियों की शिक्षण शुल्क रियायत। दाखिले और दस्तावेज़ों की पुष्टि कॉलेज से करें।"
+        },
+        "criteria": {
+            "state": "tamil_nadu",
+            "occupation": [
+                "student"
+            ]
+        },
+        "verify": [
+            "institution"
+        ],
+        "aliases": [
+            "first graduate",
+            "first graduate concession",
+            "முதல் பட்டதாரி"
+        ],
+        "officialUrl": "https://www.dte.tn.gov.in/schemes-engineering-students",
+        "catalogAdded": true
+    },
+    "tn-postmatric-adw": {
+        "id": "tn-postmatric-adw",
+        "name": {
+            "en": "Tamil Nadu Adi Dravidar Welfare Post-Matric Scholarships",
+            "ta": "ஆதிதிராவிடர் நலப் பள்ளிப்படிப்புக்குப் பிந்தைய உதவித்தொகை",
+            "hi": "तमिलनाडु आदि द्रविड़ कल्याण पोस्ट-मैट्रिक छात्रवृत्तियाँ"
+        },
+        "description": {
+            "en": "The department lists post-matric scholarship tracks. Confirm your community, course, income rules and the application route for the specific track.",
+            "ta": "பள்ளிப்படிப்புக்குப் பிந்தைய உதவித்தொகை வகைகளைத் துறை பட்டியலிடுகிறது. பொருந்தும் திட்டத்தின் சமுதாயம், படிப்பு, வருமான விதிகளையும் விண்ணப்ப முறையையும் உறுதிசெய்யுங்கள்.",
+            "hi": "विभाग पोस्ट-मैट्रिक छात्रवृत्तियों के विकल्प बताता है। संबंधित विकल्प में समुदाय, पाठ्यक्रम, आय और आवेदन की शर्तें जाँचें।"
+        },
+        "criteria": {
+            "state": "tamil_nadu",
+            "occupation": [
+                "student"
+            ]
+        },
+        "verify": [
+            "scholarship"
+        ],
+        "aliases": [
+            "adw scholarship",
+            "post matric scholarship",
+            "ஆதிதிராவிடர் உதவித்தொகை"
+        ],
+        "officialUrl": "https://tnadw.tn.gov.in/scholarships",
+        "catalogAdded": true
+    },
+    "thozhi-hostel": {
+        "id": "thozhi-hostel",
+        "name": {
+            "en": "Thozhi Working Women’s Hostels",
+            "ta": "தோழி பணிபுரியும் மகளிர் விடுதி",
+            "hi": "तोज़ी कामकाजी महिला छात्रावास"
+        },
+        "description": {
+            "en": "Accommodation for working women. Check the Thozhi booking portal for locations, current terms and room availability.",
+            "ta": "பணிபுரியும் மகளிருக்கான தங்குமிடம். இடங்கள், தற்போதைய விதிகள் மற்றும் அறை இருப்பைத் தோழி முன்பதிவுத் தளத்தில் பாருங்கள்.",
+            "hi": "कामकाजी महिलाओं के लिए आवास। स्थान, मौजूदा शर्तों और कमरों की उपलब्धता के लिए तोज़ी बुकिंग पोर्टल देखें।"
+        },
+        "criteria": {
+            "state": "tamil_nadu",
+            "gender": "female"
+        },
+        "verify": [
+            "institution"
+        ],
+        "aliases": [
+            "thozhi",
+            "thozhi hostel",
+            "தோழி விடுதி"
+        ],
+        "officialUrl": "https://tnsocialwelfare.tn.gov.in/en/state-resource-centre-for-women/working-women-hostels",
+        "catalogAdded": true
+    },
+    "vidiyal-payanam": {
+        "id": "vidiyal-payanam",
+        "name": {
+            "en": "Magalir Vidiyal Payanam",
+            "ta": "மகளிர் விடியல் பயணம்",
+            "hi": "मगलिर विडियल पयनम"
+        },
+        "description": {
+            "en": "Free travel for women on covered ordinary-fare town buses. It does not cover every bus; ask the conductor whether the service is included.",
+            "ta": "திட்டத்தில் உள்ள சாதாரணக் கட்டண நகரப் பேருந்துகளில் மகளிருக்குக் கட்டணமில்லாப் பயணம். எல்லாப் பேருந்துகளுக்கும் பொருந்தாது; நடத்துநரிடம் கேளுங்கள்.",
+            "hi": "शामिल साधारण किराये वाली शहरी बसों में महिलाओं के लिए निःशुल्क यात्रा। यह हर बस पर लागू नहीं है; कंडक्टर से पूछें।"
+        },
+        "criteria": {
+            "state": "tamil_nadu",
+            "gender": "female"
+        },
+        "verify": [],
+        "aliases": [
+            "vidiyal payanam",
+            "விடியல் பயணம்",
+            "women free bus"
+        ],
+        "officialUrl": "https://www.tnbudget.tn.gov.in/tnweb_files/BS_2025_26_ENG_FINAL.pdf#page=24",
+        "catalogAdded": true,
+        "browseOnly": true
+    },
+    "vetri-magalir-goats": {
+        "id": "vetri-magalir-goats",
+        "name": {
+            "en": "Vetri Magalir Goat Rearing Scheme",
+            "ta": "வெற்றி மகளிர் ஆடு வளர்ப்புத் திட்டம்",
+            "hi": "वेट्री मगलिर बकरी पालन योजना"
+        },
+        "description": {
+            "en": "Support for eligible rural applicants in specified groups, including destitute widows, deserted women, transgender persons and persons with disabilities. Check the Animal Husbandry portal for complete rules.",
+            "ta": "கிராமப்புறங்களில் உள்ள ஆதரவற்ற விதவைகள், கைவிடப்பட்ட பெண்கள், திருநங்கைகள் மற்றும் மாற்றுத்திறனாளிகள் உள்ளிட்ட குறிப்பிட்ட பிரிவினருக்கான உதவி. முழு விதிகளையும் கால்நடைப் பராமரிப்புத் துறை தளத்தில் பாருங்கள்.",
+            "hi": "ग्रामीण क्षेत्रों में पात्र समूहों के लिए सहायता, जिनमें निराश्रित विधवाएँ, परित्यक्त महिलाएँ, ट्रांसजेंडर व्यक्ति और दिव्यांग व्यक्ति शामिल हैं। पूरी शर्तें पशुपालन पोर्टल पर देखें।"
+        },
+        "criteria": {
+            "state": "tamil_nadu"
+        },
+        "verify": [
+            "household"
+        ],
+        "aliases": [
+            "vetri magalir goat",
+            "goat rearing",
+            "வெற்றி மகளிர் ஆடு",
+            "ஆடு வளர்ப்பு"
+        ],
+        "officialUrl": "https://tnahschemes.tn.gov.in/",
+        "catalogAdded": true,
+        "browseOnly": true
+    },
+    "tn-free-milch-cow": {
+        "id": "tn-free-milch-cow",
+        "name": {
+            "en": "Free Milch Cow Scheme for Rural Women",
+            "ta": "கிராமப்புற மகளிருக்கான இலவச கறவை மாடு திட்டம்",
+            "hi": "ग्रामीण महिलाओं के लिए निःशुल्क दुधारू गाय योजना"
+        },
+        "description": {
+            "en": "Eligible rural women can check the state Animal Husbandry portal. Priority groups include BPL, SC/ST and women-headed households; priority is not a guarantee.",
+            "ta": "கிராமப்புற மகளிர் கால்நடைப் பராமரிப்புத் துறை தளத்தில் தகுதியைச் சரிபார்க்கலாம். வறுமைக் கோட்டுக்குக் கீழ் உள்ளோர், SC/ST மற்றும் பெண் தலைமை குடும்பங்களுக்கு முன்னுரிமை உண்டு; அது உறுதியான ஒதுக்கீடு அல்ல.",
+            "hi": "ग्रामीण महिलाएँ राज्य पशुपालन पोर्टल पर पात्रता की शर्तें देखें। बीपीएल, एससी/एसटी और महिला-प्रधान परिवारों को प्राथमिकता है; यह चयन की गारंटी नहीं है।"
+        },
+        "criteria": {
+            "state": "tamil_nadu",
+            "gender": "female"
+        },
+        "verify": [
+            "household"
+        ],
+        "aliases": [
+            "free milch cow",
+            "free cow rural women",
+            "இலவச கறவை மாடு"
+        ],
+        "officialUrl": "https://tnahschemes.tn.gov.in/",
+        "catalogAdded": true
+    },
     "pm-kisan": {
         id: "pm-kisan",
         name: {
@@ -583,7 +799,7 @@ function findSchemeByName(input) {
         .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
     const aliases = Object.entries(SCHEME_ALIASES).concat(
         Object.entries(VERIFIED_SCHEMES).flatMap(([id, scheme]) =>
-            Object.values(scheme.name).map(name => [name, id]))
+            [...Object.values(scheme.name), ...(scheme.aliases || [])].map(name => [name, id]))
     ).map(([name, id]) => [normalize(name), id]).sort(([a], [b]) => b.length - a.length);
     const query = ' ' + normalize(normalizedInput) + ' ';
     for (const [alias, schemeId] of aliases) {
