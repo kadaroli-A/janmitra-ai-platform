@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img">
+<title>College graduation cap and a tuition document</title>
+<defs>
+<linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0d3939"/><stop offset="1" stop-color="#19585d"/></linearGradient>
+<linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff4d4"/><stop offset="1" stop-color="#bce5d7"/></linearGradient>
+<pattern id="points" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.5" fill="#d1f5e8" opacity=".32"/></pattern>
+</defs>
+<rect width="900" height="300" rx="22" fill="url(#background)"/>
+<circle cx="450" cy="150" r="132" fill="#76a98b" opacity=".22"/>
+<circle cx="450" cy="150" r="123" fill="none" stroke="#a9e4c5" opacity=".35"/>
+<path d="M0 244q122-55 239-5t233 1q98-24 201 1t227-51v110H0z" fill="#0b2b33" opacity=".72"/>
+<rect x="86" y="48" width="177" height="107" fill="url(#points)"/><rect x="649" y="71" width="149" height="94" fill="url(#points)"/>
+<ellipse cx="452" cy="260" rx="312" ry="12" fill="#062329" opacity=".6"/>
+<g transform="translate(162 116)">
+<path d="m0 32 74-47 74 47zM10 104h128m-115-57v57m29-57v57m43-57v57m29-57v57" fill="none" stroke="#9dd4c2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+<circle cx="74" cy="15" r="5" fill="#f9c77f"/></g>
+<g transform="translate(508 44) rotate(11 70 91)">
+<rect x="9" y="10" width="135" height="184" rx="12" fill="#082a2d" opacity=".59"/><rect width="135" height="184" rx="12" fill="url(#paper)"/>
+<rect x="15" y="18" width="70" height="11" rx="4" fill="#267268"/><path d="M18 48h101M18 64h88M18 80h96M18 96h58M18 110h74" stroke="#558b82" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+<circle cx="101" cy="143" r="22" fill="#27786f"/><path d="m90 143 8 8 14-17" fill="none" stroke="#e4fbdf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(315 102)">
+<path d="M32 99h155l20 12-17 15H28l-14-13z" fill="#b7e4d8"/><rect y="116" width="187" height="18" rx="8" fill="#76b0a6"/><path d="M16 127h155" stroke="#d7f1e8" stroke-width="4" stroke-linecap="round"/>
+<path d="M49 58h111v37q-51 27-111 0z" fill="#162d49" stroke="#8eb5c9" stroke-width="2"/>
+<path d="M0 41 107 3l107 38-107 41z" fill="#253957" stroke="#a6c8cd" stroke-width="3" stroke-linejoin="round"/>
+<path d="m107 42 77 27v23" fill="none" stroke="#ffca80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="107" cy="42" r="5" fill="#ffca80"/>
+<path d="m184 88-8 20h16z" fill="#ffc97f"/>
+</g>
+<g stroke="#b6efd6" stroke-width="2" stroke-linecap="round" fill="none"><path d="M294 65v24m-12-12h24M685 66v22m-11-11h22M767 150v16m-8-8h16" opacity=".82"/></g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img">
+<title>Woman managing a household passbook</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#3c1751"/><stop offset="1" stop-color="#77364c"/></linearGradient>
+<linearGradient id="accent" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffc987"/><stop offset="1" stop-color="#ee8d92"/></linearGradient>
+<pattern id="star" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M9 5v8M5 9h8" stroke="#faafd0" opacity=".32" stroke-width="1"/></pattern>
+</defs>
+<rect width="900" height="300" rx="22" fill="url(#bg)"/>
+<path d="M0 232q110-65 221-3t240 20q107-27 214-1t225-28v80H0z" fill="#240f31" opacity=".6"/>
+<circle cx="448" cy="145" r="135" fill="#e37994" opacity=".24"/><circle cx="448" cy="145" r="102" fill="#e78f98" opacity=".2"/>
+<rect x="96" y="43" width="159" height="108" fill="url(#star)"/><rect x="657" y="59" width="145" height="111" fill="url(#star)"/>
+<path d="M171 157V97l79-49 79 49v64h-18V105l-61-37-61 37v52z" fill="#ffe3bb" opacity=".8"/>
+<path d="M205 124h33v36h-33zm55 0h34v36h-34z" fill="#f7c78f" opacity=".64"/>
+<ellipse cx="448" cy="266" rx="323" ry="13" fill="#200d30" opacity=".56"/>
+<g>
+<path d="M403 116q-22-58 12-79 28-17 57-4 35 16 24 53-4 17-3 40l9 39-110 2q6-25 11-51z" fill="#271832"/>
+<path d="M412 76q34-7 56-26 22 9 22 37 0 44-37 51-30-8-35-33l-6-4q-8-3-6-13 1-7 6-12z" fill="#c17c60"/>
+<path d="M432 118q14 12 30 7l1 28-32 2z" fill="#b46758"/><path d="M436 105q7 6 16 3" fill="none" stroke="#733145" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M425 81h8m23 1h8" stroke="#39243d" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M444 84q-4 7-3 12l5 1" fill="none" stroke="#9b514d" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="415" cy="110" r="5" fill="#ffd18a"/><circle cx="486" cy="108" r="5" fill="#ffd18a"/>
+<path d="M370 255q9-66 26-90 15-15 35-18 24 9 37-4 35 11 52 49l18 62z" fill="#c74d71"/>
+<path d="M413 149q23 46 106 72l8-20q-73-31-77-54z" fill="url(#accent)"/>
+<path d="M384 202q-7 25 4 39l51 4m68-48 14 38-50 11" fill="none" stroke="#9e375b" stroke-width="6" stroke-linecap="round"/>
+<path d="M417 218q21-11 44-2l28 16-12 15-30-6-23 6z" fill="#c17c60"/>
+<path d="M419 206l43-10 39 14-5 36-41-17-40 11z" fill="#fbefcf" stroke="#f4b989" stroke-width="3" stroke-linejoin="round"/>
+<path d="m460 200-4 28m-26-15 19-5m-20 13 18-4m21-9 18 6m-18 2 17 5" stroke="#9c6281" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g transform="translate(579 110) rotate(7 61 37)"><rect width="121" height="74" rx="13" fill="#19122f" opacity=".42" transform="translate(7 10)"/>
+<rect width="121" height="74" rx="13" fill="#ffdeae"/><rect y="12" width="121" height="14" fill="#e8aa83"/>
+<rect x="12" y="38" width="40" height="8" rx="4" fill="#84527b"/><rect x="12" y="54" width="28" height="6" rx="3" fill="#ba7690"/>
+<circle cx="93" cy="47" r="15" fill="#713e74"/><path d="m87 47 4 4 9-10" fill="none" stroke="#ffe4b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M764 106v22m-11-11h22M328 65v22m-11-11h22M116 173v16m-8-8h16" fill="none" stroke="#ffe2ab" stroke-width="2" stroke-linecap="round" opacity=".83"/>
+</svg>

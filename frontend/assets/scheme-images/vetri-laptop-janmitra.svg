@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img">
+<title>Student laptop on a study desk</title>
+<defs>
+<linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#10274c"/><stop offset="1" stop-color="#354b82"/></linearGradient>
+<linearGradient id="screen" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#514ad7"/><stop offset="1" stop-color="#85ddfa"/></linearGradient>
+<linearGradient id="base" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f2f8ff"/><stop offset="1" stop-color="#9cb3d3"/></linearGradient>
+<pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.35" fill="#b7d9fb" opacity=".45"/></pattern>
+</defs>
+<rect width="900" height="300" rx="22" fill="url(#sky)"/>
+<circle cx="454" cy="140" r="141" fill="#586fc0" opacity=".37"/><circle cx="454" cy="140" r="139" fill="none" stroke="#91c9ff" opacity=".4"/>
+<path d="M12 191C110 148 185 172 249 205s115 63 207 21 154-32 215-17 151 6 229-27v118H0z" fill="#0b1b37" opacity=".6"/>
+<rect x="96" y="43" width="160" height="88" fill="url(#dots)"/><rect x="645" y="86" width="151" height="94" fill="url(#dots)"/>
+<ellipse cx="454" cy="255" rx="331" ry="14" fill="#06142c" opacity=".55"/>
+<g transform="translate(155 179) rotate(-6 56 23)"><rect width="105" height="13" rx="5" fill="#a9caff"/><rect x="8" y="10" width="102" height="13" rx="5" fill="#e8efff"/><rect x="-2" y="22" width="101" height="14" rx="5" fill="#b4aafb"/><path d="M26 29h51" stroke="#5646a6" opacity=".5"/></g>
+<g transform="translate(653 180) rotate(10 47 32)">
+<rect width="91" height="60" rx="7" fill="#0c1c39" opacity=".6" transform="translate(5 7)"/><rect width="91" height="60" rx="7" fill="#e1efff"/>
+<rect width="9" height="60" rx="4" fill="#7097c9"/><path d="M22 16h51M22 27h47M22 38h47M22 49h36" stroke="#7c98bd" opacity=".58" stroke-width="2"/>
+<path d="M39 61 97 20" stroke="#f7bb68" stroke-width="6" stroke-linecap="round"/></g>
+<rect x="305" y="49" width="298" height="185" rx="15" fill="#0b162f" stroke="#8490c2" stroke-width="3"/>
+<circle cx="454" cy="56" r="1.8" fill="#92a5c8"/>
+<rect x="318" y="63" width="272" height="147" rx="6" fill="url(#screen)"/>
+<path d="M319 179 376 126l43 32 49-54 42 36 80-47v110q0 7-7 7H325q-7 0-7-7z" fill="#bcf3fb" opacity=".4"/>
+<path d="M320 200l63-29 58 14 51-42 95 26v31q0 8-8 8H325q-5 0-5-8z" fill="#313389" opacity=".53"/>
+<rect x="358" y="86" width="103" height="70" rx="8" fill="#fbfbff" opacity=".93"/>
+<rect x="371" y="98" width="47" height="6" rx="3" fill="#6154d2"/><path d="M372 117h75M372 128h63M372 140h46" stroke="#8493c5" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<rect x="478" y="95" width="61" height="40" rx="7" fill="#d1f2ff" opacity=".9"/><path d="m488 121 8-9 9 9 15-15 8 8" fill="none" stroke="#5a56c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M305 220h298l44 20q4 6-8 10H269q-16-3-9-10z" fill="url(#base)"/><path d="M421 227h66l14 7h-90z" fill="#7b91b9"/>
+<path d="M269 247h370" stroke="#edf4ff" opacity=".75" stroke-width="3" stroke-linecap="round"/>
+<g fill="none" stroke="#a8dbff" stroke-width="2" stroke-linecap="round"><path d="M270 91v22m-11-11h22M643 56v26m-13-13h26M768 140v14m-7-7h14M126 139v14m-7-7h14" opacity=".77"/></g>
+</svg>

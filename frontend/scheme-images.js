@@ -1,4 +1,4 @@
-// Official scheme media. Missing {file} is a link to the publisher, not permission to hotlink.
+// Scheme artwork and official source links. Missing {file} is a link to the publisher, not permission to hotlink.
 const SCHEME_IMAGES = {
     "pm-kisan": {
         "file": "assets/scheme-images/pm-kisan.webp",
@@ -92,7 +92,9 @@ const SCHEME_IMAGES = {
         "source": "https://elcotlaptop.tn.gov.in/home",
         "credit": "ELCOT",
         "officialImage": "https://elcotlaptop.tn.gov.in/public/dist/img/CM_banner_new.jpeg",
-        "note": "Official page links to the supplied banner; no copy in this repository."
+        "note": "Original JanMitra illustration. Linked ELCOT banner shown only on its official site; not republished.",
+        "kind": "janmitra",
+        "file": "assets/scheme-images/vetri-laptop-janmitra.svg"
     },
     "pudhumai-penn": {
         "source": "https://tnsocialwelfare.tn.gov.in/website-345/en",
@@ -111,5 +113,15 @@ const SCHEME_IMAGES = {
     "tn-free-milch-cow": {
         "source": "https://tnahschemes.tn.gov.in/",
         "credit": "Tamil Nadu Animal Husbandry Department"
+    },
+    "magalir-urimai": {
+        "kind": "janmitra",
+        "file": "assets/scheme-images/magalir-urimai-janmitra.svg",
+        "note": "Original JanMitra illustration, not an official scheme photo."
+    },
+    "tn-first-graduate": {
+        "kind": "janmitra",
+        "file": "assets/scheme-images/tn-first-graduate-janmitra.svg",
+        "note": "Original JanMitra illustration, not an official scheme photo."
     }
 };

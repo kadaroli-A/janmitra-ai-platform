@@ -1032,6 +1032,7 @@ const LEGACY_SCHEME_CATEGORIES = {
 function makeSchemeImage(scheme, lang) {
     const asset = typeof SCHEME_IMAGES !== 'undefined' && Object.hasOwn(SCHEME_IMAGES, scheme.id)
         ? SCHEME_IMAGES[scheme.id] : null;
+    if (asset?.kind === 'janmitra') return makeJanMitraIllustration(scheme, lang, asset);
     // Only reviewed files on this site may load automatically.
     const filePattern = /^assets\/scheme-images\/[a-z0-9][a-z0-9._-]*\.(?:webp|jpe?g|png|avif)$/i;
     if (!asset || typeof asset.credit !== 'string' || !asset.credit.trim()) return null;
@@ -1076,6 +1077,49 @@ function makeSchemeImage(scheme, lang) {
     image.addEventListener('error', () => figure.remove(), { once: true });
     image.src = asset.file;
     return figure;
+}
+
+// Original, local art is labeled independently of all government source links.
+function makeJanMitraIllustration(scheme, lang, asset) {
+    if (!/^assets\/scheme-images\/[a-z0-9][a-z0-9_-]*\.svg$/i.test(asset.file || '')) return null;
+    const label = lang === 'ta' ? 'JanMitra விளக்கப்படம் · அரசு புகைப்படம் அல்ல' :
+        lang === 'hi' ? 'JanMitra का चित्रण · सरकारी फ़ोटो नहीं' : 'JanMitra illustration · Not an official photo';
+    const fragment = document.createDocumentFragment();
+    const figure = document.createElement('figure');
+    figure.className = 'scheme-official-figure scheme-janmitra-figure';
+    const image = document.createElement('img');
+    image.className = 'scheme-official-image scheme-janmitra-image';
+    image.alt = (scheme.name[lang] || scheme.name.en) + ' · ' + label;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const caption = document.createElement('figcaption');
+    caption.textContent = label;
+    figure.append(image, caption);
+    image.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });
+    image.addEventListener('error', () => figure.remove(), { once: true });
+    image.src = asset.file;
+    fragment.appendChild(figure);
+
+    // This is a link to the publisher's material, not credit for this illustration.
+    if (asset.source) {
+        try {
+            const source = new URL(asset.source);
+            if (source.protocol === 'https:' && !source.username && !source.password) {
+                const link = document.createElement('a');
+                link.className = 'scheme-official-banner-link';
+                link.href = source.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = (lang === 'ta' ? 'அரசு பேனரைப் பார்க்க' :
+                    lang === 'hi' ? 'सरकारी बैनर देखें' : 'View official banner') +
+                    (typeof asset.credit === 'string' && asset.credit.trim() ? ' · ' + asset.credit.trim() : '');
+                fragment.appendChild(link);
+            }
+        } catch {
+            // A malformed optional source cannot change illustration provenance.
+        }
+    }
+    return fragment;
 }
 
 function makeDocumentSource(guide, lang) {
