@@ -141,6 +141,7 @@ const VERIFIED_SCHEMES = {
             "hi": "कामकाजी महिलाओं के लिए आवास। स्थान, मौजूदा शर्तों और कमरों की उपलब्धता के लिए तोज़ी बुकिंग पोर्टल देखें।"
         },
         "criteria": {
+            "minAge": 18,
             "state": "tamil_nadu",
             "gender": "female"
         },
@@ -379,9 +380,10 @@ const VERIFIED_SCHEMES = {
         },
         criteria: {
             minAge: 18,
-            occupation: ["business", "entrepreneur", "self_employed", "worker"],
+            occupation: ["business", "entrepreneur", "self_employed"],
             gender: "any"
         },
+        verify: ["businessLoan"],
         officialUrl: "https://mudra.org.in"
     },
 
@@ -558,6 +560,7 @@ const VERIFIED_SCHEMES = {
             state: "tamil_nadu"
         },
         requiredDocuments: { en: [], hi: [], ta: [] },
+        discoveryOnly: true, // Previous laptop program; the 2026–27 Vetri rollout appears in personalized results.
         officialUrl: "https://elcotlaptop.tn.gov.in/"
     },
     "tn-tribal-scholarship": {
@@ -605,7 +608,7 @@ const VERIFIED_SCHEMES = {
             "occupation": [
                 "student"
             ],
-            "state": "tamil_nadu"
+            "state": "tamil_nadu", "gender": "male"
         },
         "verify": [
             "schoolHistory"

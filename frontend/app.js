@@ -899,20 +899,36 @@ function evaluateDemoSchemes(profile, lang) {
     return { eligible, notEligible, needsInfo, verifyOfficial, profile };
 }
 
-function computeAndShowResults(profile, lang) {
-    analysisResults = evaluateDemoSchemes(profile, lang);
-    renderResults(analysisResults.eligible, analysisResults.notEligible, lang);
+const RESULT_COPY = {
+    en: { matches: 'Schemes for your profile', disclaimer: 'Based on the details you provided. Confirm final eligibility with the official scheme authority.', empty: 'No schemes in our catalog match these details. Check your profile for missing or incorrect details, or search myScheme.', details: 'View application guide', verify: 'Check official criteria', match: 'Matches your details', back: 'Back to your results', source: 'Open official scheme information', documents: 'Documents to prepare', apply: 'How to apply', docsUnknown: 'The document list is not verified here. Confirm it with the official scheme authority.', applyUnknown: 'The application steps are not verified here. Use the official source to check how to apply.', edit: 'Edit your details', results: 'See your matched schemes' },
+    ta: { matches: 'உங்கள் விவரங்களுக்குப் பொருந்தும் திட்டங்கள்', disclaimer: 'நீங்கள் கொடுத்த விவரங்களின் அடிப்படையில் காட்டப்படுகிறது. இறுதித் தகுதியை அதிகாரப்பூர்வமாக உறுதிசெய்யுங்கள்.', empty: 'இந்த விவரங்களுக்குப் பொருந்தும் திட்டம் எங்கள் பட்டியலில் இல்லை. விவரங்களைச் சரிபாருங்கள் அல்லது myScheme தளத்தில் தேடுங்கள்.', details: 'விண்ணப்ப வழிகாட்டியைப் பாருங்கள்', verify: 'அதிகாரப்பூர்வ விதிகளைச் சரிபாருங்கள்', match: 'உங்கள் விவரங்களுக்குப் பொருந்துகிறது', back: 'முடிவுகளுக்குத் திரும்பு', source: 'அதிகாரப்பூர்வ திட்டத் தகவலைத் திற', documents: 'தயார் செய்ய வேண்டிய ஆவணங்கள்', apply: 'விண்ணப்பிப்பது எப்படி', docsUnknown: 'ஆவணப் பட்டியல் இங்கு உறுதிசெய்யப்படவில்லை. திட்டத்தின் அதிகாரப்பூர்வ தளத்தில் சரிபாருங்கள்.', applyUnknown: 'விண்ணப்ப வழிமுறை இங்கு உறுதிசெய்யப்படவில்லை. அதிகாரப்பூர்வ தளத்தில் சரிபாருங்கள்.', edit: 'உங்கள் விவரங்களைத் திருத்துங்கள்', results: 'பொருந்தும் திட்டங்களைப் பாருங்கள்' },
+    hi: { matches: 'आपकी जानकारी से मेल खाने वाली योजनाएँ', disclaimer: 'ये सुझाव आपकी दी गई जानकारी पर आधारित हैं। अंतिम पात्रता की पुष्टि आधिकारिक योजना प्राधिकरण से करें।', empty: 'हमारी सूची में इन विवरणों से मेल खाने वाली योजना नहीं मिली। अपने विवरण जाँचें या myScheme पर खोजें।', details: 'आवेदन गाइड देखें', verify: 'आधिकारिक नियम जाँचें', match: 'आपकी जानकारी से मेल', back: 'नतीजों पर वापस जाएँ', source: 'योजना की आधिकारिक जानकारी खोलें', documents: 'तैयार रखने वाले दस्तावेज़', apply: 'आवेदन कैसे करें', docsUnknown: 'दस्तावेज़ों की सूची यहाँ सत्यापित नहीं है। योजना प्राधिकरण से पुष्टि करें।', applyUnknown: 'आवेदन के चरण यहाँ सत्यापित नहीं हैं। आधिकारिक स्रोत देखें।', edit: 'अपने विवरण बदलें', results: 'मेल खाने वाली योजनाएँ देखें' }
+};
+const resultCopy = lang => RESULT_COPY[lang] || RESULT_COPY.en;
+
+function personalizedSchemes() {
+    if (!analysisResults) return [];
+    return [...analysisResults.eligible, ...analysisResults.verifyOfficial]
+        .filter(({ result }) => result.profile_match === true);
 }
 
-function demoDisclaimer(lang) {
-    return lang === 'hi' ? 'ये केवल डेमो सुझाव हैं। पात्रता की पुष्टि आधिकारिक योजना वेबसाइट पर करें।' :
-        lang === 'ta' ? 'இவை மாதிரிப் பரிந்துரைகள் மட்டுமே. தகுதியைத் திட்டத்தின் அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யுங்கள்.' :
-        'These are demo matches, not confirmed eligibility. Check the official scheme website.';
+function computeAndShowResults(profile, lang) {
+    analysisResults = evaluateDemoSchemes(profile, lang);
+    activeGuideSchemeIndex = 0;
+    renderResults(personalizedSchemes(), analysisResults.notEligible, lang);
 }
+
+function demoDisclaimer(lang) { return resultCopy(lang).disclaimer; }
 
 function updateOfficialSchemeLink(lang) {
     const destination = document.getElementById('home-official-scheme');
-    if (destination) destination.replaceChildren(makeOfficialSchemeLink(lang, 'official-scheme-search-home'));
+    if (!destination) return;
+    const details = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = lang === 'ta' ? 'அனைத்துத் திட்டங்களையும் தேடுங்கள்' :
+        lang === 'hi' ? 'सभी योजनाएँ खोजें' : 'Explore all schemes in this catalog';
+    details.append(label, makeSchemeCatalog(lang));
+    destination.replaceChildren(makeOfficialSchemeLink(lang, 'official-scheme-search-home'), details);
 }
 
 function makeOfficialSchemeLink(lang, id = 'official-scheme-search') {
@@ -927,9 +943,7 @@ function makeOfficialSchemeLink(lang, id = 'official-scheme-search') {
     return link;
 }
 
-function matchLabel(lang) {
-    return lang === 'hi' ? 'डेमो मिलान' : lang === 'ta' ? 'மாதிரிப் பொருத்தம்' : 'Demo match';
-}
+function matchLabel(lang) { return resultCopy(lang).matches; }
 
 const SCHEME_THUMBNAILS = {
     'pm-kisan': ['agriculture', '🌾'], 'pm-kisan-maandhan': ['agriculture', '🌾'],
@@ -981,16 +995,39 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
     return card;
 }
 
+function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
+    const card = document.createElement('article');
+    card.className = 'explanation-card catalog-card';
+    card.appendChild(schemeThumbnail(scheme.id));
+    const body = document.createElement('div');
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = scheme.name[lang] || scheme.name.en;
+    const text = document.createElement('p');
+    text.textContent = note;
+    body.append(link, text);
+    if (scheme.sourceDate) {
+        const source = document.createElement('small');
+        source.textContent = (lang === 'ta' ? 'அதிகாரப்பூர்வ ஆவணத் தேதி: ' :
+            lang === 'hi' ? 'आधिकारिक स्रोत की तारीख: ' : 'Official source date: ') + scheme.sourceDate;
+        body.appendChild(source);
+    }
+    card.appendChild(body);
+    return card;
+}
+
 function makeSchemeCatalog(lang) {
     const region = document.createElement('section');
     region.id = 'local-scheme-catalog';
     const title = document.createElement('h3');
-    title.textContent = lang === 'ta' ? 'புதிதாகச் சேர்த்த மற்றும் புதுப்பித்த திட்டங்கள்' :
-        lang === 'hi' ? 'नए जोड़े गए और अपडेट किए गए कार्यक्रम' : 'New and updated in this catalog';
+    title.textContent = lang === 'ta' ? 'திட்டங்களின் முழுப் பட்டியல்' :
+        lang === 'hi' ? 'योजना सूची' : 'Browse this catalog';
     const hint = document.createElement('p');
     hint.textContent = lang === 'ta' ? 'இவை தகுதி முடிவுகள் அல்ல. திட்டத்தைக் கிளிக் செய்து அதிகாரப்பூர்வ விதிகளைப் பாருங்கள்.' :
         lang === 'hi' ? 'यह पात्रता का निर्णय नहीं है। आधिकारिक नियम देखने के लिए योजना खोलें।' :
-        'Browse these additions without an eligibility verdict. Select a scheme to read its official source.';
+        'Browse the catalog without an eligibility verdict. Select a scheme to read its official source.';
     const input = document.createElement('input');
     input.type = 'search';
     input.className = 'scheme-catalog-search';
@@ -1005,7 +1042,7 @@ function makeSchemeCatalog(lang) {
         const all = Object.values(VERIFIED_SCHEMES);
         const options = q ? all.filter(scheme =>
             q.split(' ').every(word => normalize([scheme.id, ...Object.values(scheme.name), ...(scheme.aliases || [])].join(' ')).includes(word))) :
-            all.filter(scheme => scheme.catalogAdded).sort((a, b) => (b.sourceDate || '').localeCompare(a.sourceDate || ''));
+            [...all].sort((a, b) => (b.sourceDate || '').localeCompare(a.sourceDate || ''));
         results.replaceChildren(...options.map(scheme => makeCatalogCard(scheme, lang, scheme.description[lang] || scheme.description.en)));
         if (!options.length) results.textContent = lang === 'ta' ? 'மாதிரிப் பட்டியலில் இல்லை. அதிகாரப்பூர்வ myScheme-ல் தேடுங்கள்.' :
             lang === 'hi' ? 'स्थानीय सूची में नहीं मिला। आधिकारिक myScheme पर खोजें।' :
@@ -1017,33 +1054,71 @@ function makeSchemeCatalog(lang) {
     return region;
 }
 
-function renderResults(eligible, notEligible, lang) {
+
+function fillPersonalizedCards(el, entries, lang) {
+    const copy = resultCopy(lang);
+    el.replaceChildren();
+    if (!entries.length) {
+        const empty = document.createElement('p');
+        empty.className = 'page-desc';
+        empty.textContent = copy.empty;
+        el.appendChild(empty);
+    }
+    for (const { id, scheme, result } of entries) {
+        const card = document.createElement('article');
+        card.className = 'scheme-card-realistic personalized-scheme-card';
+        const body = document.createElement('div');
+        body.className = 'scheme-card-content';
+        const title = document.createElement('h3');
+        title.className = 'scheme-card-name';
+        title.textContent = scheme.name[lang] || scheme.name.en;
+        const badge = document.createElement('p');
+        badge.className = 'scheme-card-description';
+        badge.textContent = result.status === 'eligible' ? copy.match : copy.verify;
+        const description = document.createElement('p');
+        description.className = 'scheme-card-description';
+        description.textContent = scheme.description[lang] || scheme.description.en;
+        const actions = document.createElement('div');
+        actions.className = 'scheme-card-actions';
+        const guide = document.createElement('button');
+        guide.type = 'button';
+        guide.className = 'scheme-listen-btn scheme-guide-button';
+        guide.textContent = copy.details;
+        guide.setAttribute('aria-label', copy.details + ': ' + title.textContent);
+        guide.onclick = () => navigateToSchemeDetails(id);
+        const listen = document.createElement('button');
+        listen.type = 'button';
+        listen.className = 'scheme-listen-btn';
+        listen.textContent = t('listenBtn', lang);
+        listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
+        actions.append(guide, listen);
+        body.append(title, badge, description, actions);
+        card.append(schemeThumbnail(id), body);
+        // Clicking the card opens the guide; the real button also supports Enter and Space.
+        card.addEventListener('click', event => {
+            if (!event.target.closest('button, a')) guide.click();
+        });
+        el.appendChild(card);
+    }
+}
+
+function renderResults(entries, notEligible, lang) {
     const summary = document.getElementById('results-summary');
     document.getElementById('results-title').textContent = matchLabel(lang);
-    document.getElementById('results-subtitle').textContent = lang === 'hi' ? `${eligible.length} योजनाएं मिलीं` : lang === 'ta' ? `${eligible.length} திட்டங்கள் கிடைத்தன` : `${eligible.length} schemes found for you`;
-    document.getElementById('eligible-title').textContent = `${matchLabel(lang)} (${eligible.length})`;
-
-    // Render improved scheme cards with numbering
-    renderImprovedSchemeCards(eligible, lang);
-
+    document.getElementById('results-subtitle').textContent = demoDisclaimer(lang);
+    document.getElementById('eligible-title').textContent = String(entries.length) + ' · ' + matchLabel(lang);
+    fillPersonalizedCards(document.getElementById('eligible-cards'), entries, lang);
     summary.classList.remove('hidden');
-    // Speak results + chatbot hint
-    speakText(demoDisclaimer(lang), lang);
-    document.getElementById('explain-btn-text').textContent = t('explainBtn', lang);
+    document.getElementById('explain-btn-text').textContent = resultCopy(lang).results;
 }
 
-function speakSchemeDetails(schemeId) {
-    const found = analysisResults?.eligible.find(entry => entry.id === schemeId);
-    if (found) speakText(found.result.explanation, currentLang);
-}
+let guideReturnPage = 4;
+let guideReturnFocus = null;
 
 function navigateToSchemeDetails(schemeId) {
-    if (!analysisResults) return;
-    const schemeIndex = analysisResults.eligible.findIndex(e => e.id === schemeId);
-    if (schemeIndex === -1) return;
-    
-    // Set active scheme and navigate to Page 5 (guide page)
-    activeGuideSchemeIndex = schemeIndex;
+    const index = personalizedSchemes().findIndex(e => e.id === schemeId);
+    if (index < 0) return;
+    activeGuideSchemeIndex = index;
     goToGuide();
 }
 
@@ -1064,118 +1139,42 @@ function goToExplanations() {
     navigateToPage(4);
     if (!analysisResults) return;
     const lang = currentLang;
-    
-    // Render scheme cards at the top of Page 4
+    const copy = resultCopy(lang);
     const container = document.getElementById('explanation-cards');
-    container.innerHTML = '';
-    const disclaimer = document.createElement('p');
-    disclaimer.className = 'page-desc';
-    disclaimer.textContent = demoDisclaimer(lang);
-    container.appendChild(disclaimer);
-    container.appendChild(makeOfficialSchemeLink(lang));
-    container.appendChild(makeSchemeCatalog(lang));
+    container.replaceChildren();
+    const title = document.createElement('h3');
+    title.className = 'schemes-section-title eligible-title';
+    title.id = 'eligible-title-page4';
+    title.tabIndex = -1;
+    const entries = personalizedSchemes();
+    title.textContent = copy.matches + ' (' + entries.length + ')';
+    const notice = document.createElement('p');
+    notice.className = 'page-desc';
+    notice.textContent = copy.disclaimer;
+    const cards = document.createElement('div');
+    cards.className = 'scheme-cards-grid';
+    cards.id = 'eligible-cards-page4';
+    fillPersonalizedCards(cards, entries, lang);
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'scheme-listen-btn';
+    edit.textContent = copy.edit;
+    edit.onclick = () => { navigateToPage(2); selectInputMode('manual', false); document.getElementById('input-age')?.focus(); };
+    container.append(title, notice, cards, edit, makeOfficialSchemeLink(lang));
     if (analysisResults.needsInfo.length) {
         const missing = document.createElement('p');
         missing.id = 'eligibility-missing-info';
         missing.className = 'page-desc';
         const fields = [...new Set(analysisResults.needsInfo.flatMap(({ result }) => result.missing_fields))];
         missing.textContent = missingEligibilityMessage(fields, lang);
-        container.appendChild(missing);
+        notice.after(missing);
     }
-
-    if (analysisResults.verifyOfficial.length) {
-        const section = document.createElement('section');
-        section.id = 'eligibility-verify-official';
-        section.className = 'schemes-section';
-        const heading = document.createElement('h3');
-        heading.textContent = lang === 'ta' ? 'அதிகாரப்பூர்வமாகச் சரிபார்க்க வேண்டிய திட்டங்கள்' :
-            lang === 'hi' ? 'आधिकारिक तौर पर जाँचने वाली योजनाएँ' : 'Schemes to verify officially';
-        section.appendChild(heading);
-        for (const { scheme, result } of analysisResults.verifyOfficial) {
-            section.appendChild(makeCatalogCard(scheme, lang, result.explanation,
-                result.unchecked_fields.includes('seniorPmjay') ? 'https://beneficiary.nha.gov.in/' : scheme.officialUrl));
-        }
-        container.appendChild(section);
-    }
-
-    // Add scheme cards section before explanations
-    const schemeCardsSection = document.createElement('div');
-    schemeCardsSection.className = 'schemes-section';
-    schemeCardsSection.innerHTML = `
-        <h3 class="schemes-section-title eligible-title" id="eligible-title-page4">✅ ${matchLabel(lang)} (${analysisResults.eligible.length})</h3>
-        <div class="scheme-cards-grid" id="eligible-cards-page4"></div>
-    `;
-    container.appendChild(schemeCardsSection);
-    
-    // Render improved scheme cards
-    renderImprovedSchemeCardsPage4(analysisResults.eligible, lang);
-    
-    // Only eligible schemes explanations
-    analysisResults.eligible.forEach(({ scheme, result }, index) => {
-        const card = createExplanationCard(scheme, result, '✅', index, lang);
-        container.appendChild(card);
-    });
-    
+    document.getElementById('guide-btn').classList.add('hidden');
     document.getElementById('scam-title').textContent = lang === 'hi' ? 'धोखाधड़ी जांच' : lang === 'ta' ? 'மோசடி சரிபார்ப்பு' : 'Scam Alert Check';
-    document.getElementById('scam-desc').textContent = lang === 'hi' ? 'डेमो सूची में योजना का नाम देखें। संदेश की सत्यता की पुष्टि नहीं होती।' : lang === 'ta' ? 'மாதிரிப் பட்டியலில் திட்டப் பெயரைத் தேடலாம். செய்தியின் உண்மைத்தன்மையை இது உறுதி செய்யாது.' : 'Check a scheme name against the demo catalog, not whether a message is genuine.';
+    document.getElementById('scam-desc').textContent = lang === 'hi' ? 'योजना का नाम सूची में देखें। इससे संदेश की सत्यता की पुष्टि नहीं होती।' : lang === 'ta' ? 'பட்டியலில் திட்டப் பெயரைத் தேடலாம். செய்தியின் உண்மைத்தன்மையை இது உறுதி செய்யாது.' : 'Look up a scheme name. This does not verify that a received message is genuine.';
     document.getElementById('scam-input').placeholder = t('scamPlaceholder', lang);
     document.getElementById('scam-verify-btn').textContent = t('scamVerifyBtn', lang);
-    document.getElementById('guide-btn-text').textContent = t('guideBtn', lang);
-    // Results are readable immediately. Speak only when a user requests a result.
-}
-
-// Render scheme cards on Page 4
-function renderImprovedSchemeCardsPage4(eligible, lang) {
-    const eligibleContainer = document.getElementById('eligible-cards-page4');
-    if (!eligibleContainer) return;
-    
-    eligibleContainer.innerHTML = '';
-    
-    const schemesToShow = eligible;
-    
-    schemesToShow.forEach(({ scheme, result, id }, idx) => {
-        const card = document.createElement('div');
-        card.className = 'scheme-card-realistic';
-        card.style.animationDelay = `${idx * 0.1}s`;
-        
-        const docs = result.missing_documents || [];
-        const docsPreview = docs.slice(0, 3).join(', ');
-
-        
-        card.innerHTML = `
-            <div class="scheme-number-badge">${idx + 1}</div>
-            <div class="scheme-image-container">
-                <span class="scheme-thumb-slot"></span>
-                <div class="scheme-eligibility-overlay">
-                    <span class="eligibility-percentage">${matchLabel(lang)}</span>
-                </div>
-            </div>
-            <div class="scheme-card-content">
-                <h3 class="scheme-card-name">${scheme.name[lang]}</h3>
-                <p class="scheme-card-description">${scheme.description[lang]}</p>
-                <div class="scheme-required-docs">
-                    <strong>${t('requiredDocs', lang)}:</strong> ${docsPreview}${docs.length > 3 ? '...' : ''}
-                </div>
-                <div class="scheme-card-actions">
-                    <button class="scheme-listen-btn" onclick="speakSchemeDetails('${id}'); event.stopPropagation();">
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-                            <polygon points="5 3 19 12 5 21 5 3"/>
-                        </svg>
-                        ${t('listenBtn', lang)}
-                    </button>
-                </div>
-            </div>
-        `;
-        
-        card.onclick = (e) => {
-            if (!e.target.closest('.scheme-listen-btn')) {
-                navigateToSchemeDetails(id);
-            }
-        };
-        
-        card.querySelector('.scheme-thumb-slot')?.replaceWith(schemeThumbnail(id));
-        eligibleContainer.appendChild(card);
-    });
+    title.focus();
 }
 
 function createExplanationCard(scheme, result, statusIcon, index, lang) {
@@ -1230,192 +1229,92 @@ function verifyScheme() {
 //  PAGE 5: Guided Application + How to Apply
 // ============================================
 function goToGuide() {
-    if (!analysisResults || analysisResults.eligible.length === 0) {
-        showToast('ℹ️', currentLang === 'hi' ? 'कोई डेमो मिलान नहीं।' :
-            currentLang === 'ta' ? 'மாதிரிப் பொருத்தம் எதுவும் இல்லை.' : 'No demo matches to show.');
-        return;
-    }
-    const index = Math.min(activeGuideSchemeIndex, analysisResults.eligible.length - 1);
+    const entries = personalizedSchemes();
+    if (!entries.length) return;
+    guideReturnPage = document.getElementById('page-4').classList.contains('hidden') ? 3 : 4;
+    guideReturnFocus = document.activeElement;
     navigateToPage(5);
-    const lang = currentLang;
     const tabContainer = document.getElementById('guide-scheme-selector');
-    tabContainer.innerHTML = '';
-    analysisResults.eligible.forEach(({ scheme }, index) => {
+    tabContainer.replaceChildren();
+    entries.forEach(({ scheme }, index) => {
         const tab = document.createElement('button');
+        tab.type = 'button';
         tab.className = 'guide-scheme-tab';
-        tab.textContent = scheme.name[lang];
+        tab.textContent = scheme.name[currentLang] || scheme.name.en;
         tab.onclick = () => switchGuideScheme(index);
         tabContainer.appendChild(tab);
     });
-    switchGuideScheme(index);
-    buildJsonOutput();
+    const lang = currentLang;
     document.getElementById('restart-btn-text').textContent = t('restartBtn', lang);
-
+    const back = document.getElementById('guide-back');
+    back.textContent = resultCopy(lang).back;
+    back.onclick = () => {
+        navigateToPage(guideReturnPage);
+        if (guideReturnFocus?.matches('button, a')) guideReturnFocus.focus();
+        else document.querySelector((guideReturnPage === 4 ? '#eligible-cards-page4' : '#eligible-cards') + ' .scheme-guide-button')?.focus();
+    };
+    switchGuideScheme(Math.min(activeGuideSchemeIndex, entries.length - 1));
 }
 
 function switchGuideScheme(index) {
+    const entry = personalizedSchemes()[index];
+    if (!entry) return;
+    stopSpeech();
     activeGuideSchemeIndex = index;
-    document.querySelectorAll('.guide-scheme-tab').forEach((tab, i) => tab.classList.toggle('active', i === index));
-    const { scheme, result } = analysisResults.eligible[index];
-    renderGuideContent(scheme, result, analysisResults.profile, currentLang);
-}
-
-function getHowToApplySteps(scheme, lang) {
-    const url = scheme.officialUrl;
-    const link = '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="scheme-link">' + url + '</a>';
-    const steps = {
-        en: { online: [link, 'Check current eligibility, documents and how to apply on the scheme website.'],
-            offline: ['If an in-person route exists, use the address or helpline published on the scheme website.'] },
-        hi: { online: [link, 'पात्रता, दस्तावेज़ और आवेदन का तरीका योजना की वेबसाइट पर देखें।'],
-            offline: ['यदि ऑफ़लाइन विकल्प है, तो योजना की वेबसाइट पर दिए पते या हेल्पलाइन का उपयोग करें।'] },
-        ta: { online: [link, 'தகுதி, ஆவணங்கள், விண்ணப்பிக்கும் முறை ஆகியவற்றைத் திட்டத்தின் இணையதளத்தில் பாருங்கள்.'],
-            offline: ['நேரில் விண்ணப்பிக்கும் வழி இருந்தால், திட்டத் தளத்தில் கொடுக்கப்பட்ட முகவரி அல்லது உதவி எண்ணைப் பயன்படுத்துங்கள்.'] }
-    };
-    return steps[lang] || steps.en;
+    document.querySelectorAll('.guide-scheme-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === index);
+        tab.setAttribute('aria-pressed', String(i === index));
+    });
+    renderGuideContent(entry.scheme, entry.result, analysisResults.profile, currentLang);
 }
 
 function renderGuideContent(scheme, result, profile, lang) {
-    const guideContainer = document.getElementById('guide-container');
-    const profileSection = document.getElementById('guide-profile');
-    
-    if (!guideContainer || !profileSection) return;
-    
-    // Remove ALL existing video and eligibility sections to prevent duplicates
-    // Use querySelectorAll to catch all instances
-    guideContainer.querySelectorAll('.video-section').forEach(el => el.remove());
-    guideContainer.querySelectorAll('.eligibility-display').forEach(el => el.remove());
-    
-    // Video Section - Add at the top
-    const videoSection = document.createElement('div');
-    videoSection.className = 'guide-section video-section';
-    
-    // Fixed video mapping - Replace these VIDEO_ID placeholders with actual YouTube video IDs
-    // To get the video ID: If your YouTube URL is https://www.youtube.com/watch?v=ABC123XYZ
-    // Then the video ID is: ABC123XYZ
-    // Or edit config.js file to set video IDs
-    const videoMap = {
-        en: typeof VIDEO_CONFIG !== 'undefined' ? VIDEO_CONFIG.ENGLISH_VIDEO_ID : "VIDEO_ID_ENGLISH",
-        hi: typeof VIDEO_CONFIG !== 'undefined' ? VIDEO_CONFIG.HINDI_VIDEO_ID : "VIDEO_ID_HINDI",
-        ta: typeof VIDEO_CONFIG !== 'undefined' ? VIDEO_CONFIG.TAMIL_VIDEO_ID : "VIDEO_ID_TAMIL"
+    const copy = resultCopy(lang);
+    const baseGuide = typeof SCHEME_GUIDES === 'undefined' ? null : SCHEME_GUIDES[scheme.id];
+    const senior = result.unchecked_fields?.includes('seniorPmjay');
+    const data = senior ? baseGuide?.variants?.seniorPmjay : baseGuide;
+    const localized = (group, fallback) =>
+        Array.isArray(group?.[lang]) && group[lang].length ? group[lang] : [fallback];
+    const docs = localized(data?.documents, copy.docsUnknown);
+    const apply = localized(data?.apply, copy.applyUnknown);
+    const summary = scheme.description[lang] || scheme.description.en;
+    const title = document.getElementById('page5-title');
+    title.textContent = scheme.name[lang] || scheme.name.en;
+    title.tabIndex = -1;
+    const verification = result.status === 'verify_official' ? result.explanation : '';
+    document.getElementById('page5-desc').textContent = [summary, verification].filter(Boolean).join(' ');
+    document.getElementById('guide-profile').classList.add('hidden');
+    document.getElementById('guide-steps').classList.add('hidden');
+    document.getElementById('human-loop-card').classList.add('hidden');
+    document.getElementById('json-panel').closest('.json-section').classList.add('hidden');
+    document.getElementById('guide-docs-title').textContent = copy.documents;
+    document.getElementById('guide-how-to-apply-title').textContent = copy.apply;
+    const list = (items, tag) => {
+        const ul = document.createElement(tag);
+        ul.className = 'hta-steps-list';
+        for (const text of items) {
+            const li = document.createElement('li');
+            li.textContent = text;
+            ul.appendChild(li);
+        }
+        return ul;
     };
-    
-    // Get the video ID for the selected language
-    const videoId = videoMap[lang] || videoMap.en;
-    const videoEmbedUrl = `https://www.youtube.com/embed/${videoId}`;
-    
-    // Check if video ID is still a placeholder
-    const isPlaceholder = !/^[A-Za-z0-9_-]{11}$/.test(videoId);
-    
-    videoSection.innerHTML = `
-        <div class="guide-section-header">
-            <span class="guide-section-icon">🎥</span>
-            <h4>${lang === 'hi' ? 'आवेदन वीडियो गाइड' : lang === 'ta' ? 'விண்ணப்ப வீடியோ வழிகாட்டி' : 'Application Video Guide'}</h4>
-        </div>
-        ${isPlaceholder ? `
-            <div class="video-container">
-                <div class="video-placeholder">
-                    <div class="video-icon">🎥</div>
-                    <p class="video-text">${lang === 'hi' ? 'वीडियो गाइड उपलब्ध नहीं है। कृपया आधिकारिक सरकारी पोर्टल देखें।' : lang === 'ta' ? 'வீடியோ வழிகாட்டி கிடைக்கவில்லை. தயவுசெய்து அதிகாரப்பூர்வ அரசு போர்டலைப் பார்க்கவும்.' : 'Video guide unavailable. Please check the official government portal.'}</p>
-                </div>
-            </div>
-        ` : `
-            <div class="video-container">
-                <iframe 
-                    class="video-player" 
-                    width="100%"
-                    height="400"
-                    src="${videoEmbedUrl}" 
-                    title="${lang === 'hi' ? 'आवेदन वीडियो गाइड' : lang === 'ta' ? 'விண்ணப்ப வீடியோ வழிகாட்டி' : 'Application Video Guide'}"
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    allowfullscreen>
-                </iframe>
-            </div>
-        `}
-        <div class="video-info">
-            <p class="video-description">${lang === 'hi' ? 'सरकारी योजनाओं के लिए आवेदन कैसे करें - चरण-दर-चरण गाइड' : lang === 'ta' ? 'அரசு திட்டங்களுக்கு எவ்வாறு விண்ணப்பிப்பது - படிப்படியான வழிகாட்டி' : 'How to Apply for Government Schemes – Step-by-Step Guide'}</p>
-            <p class="video-note">${lang === 'hi' ? 'वीडियो आपकी चयनित भाषा में उपलब्ध है' : lang === 'ta' ? 'வீடியோ உங்கள் தேர்ந்தெடுக்கப்பட்ட மொழியில் கிடைக்கும்' : 'Video available in your selected language'}</p>
-            <button class="listen-guide-btn" onclick="speakText('${lang === 'hi' ? 'सरकारी योजनाओं के लिए आवेदन प्रक्रिया सुनें' : lang === 'ta' ? 'அரசு திட்டங்களுக்கான விண்ணப்ப செயல்முறையைக் கேளுங்கள்' : 'Listen to the application process guide'}', '${lang}')">
-                🔊 ${lang === 'hi' ? 'गाइड सुनें' : lang === 'ta' ? 'வழிகாட்டியைக் கேளுங்கள்' : 'Listen Guide'}
-            </button>
-        </div>
-    `;
-    
-    // Insert video section before profile section
-    guideContainer.insertBefore(videoSection, profileSection);
-    
-    const eligibilitySection = document.createElement('div');
-    eligibilitySection.className = 'eligibility-display';
-    eligibilitySection.textContent = demoDisclaimer(lang);
-    guideContainer.insertBefore(eligibilitySection, profileSection);
-    speakText(demoDisclaimer(lang), lang);
-
-    // Profile Section
-    const profileGrid = document.getElementById('guide-profile-grid');
-    profileGrid.innerHTML = '';
-    [{ label: lang === 'hi' ? 'उम्र' : lang === 'ta' ? 'வயது' : 'Age', value: profile.age || '—' },
-    { label: lang === 'hi' ? 'व्यवसाय' : lang === 'ta' ? 'தொழில்' : 'Occupation', value: profile.occupation ? getOccupationLabel(profile.occupation, lang) : '—' },
-    { label: lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender', value: profile.gender ? (lang === 'hi' ? (profile.gender === 'female' ? 'महिला' : profile.gender === 'male' ? 'पुरुष' : 'अन्य / नहीं बताया') : lang === 'ta' ? (profile.gender === 'female' ? 'பெண்' : profile.gender === 'male' ? 'ஆண்' : 'மற்றவை / கூறவில்லை') : profile.gender) : '—' },
-    { label: lang === 'hi' ? 'राज्य' : lang === 'ta' ? 'மாநிலம்' : 'State', value: profile.state || '—' }
-    ].forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'guide-profile-item';
-        div.innerHTML = `<span class="gp-label">${item.label}</span><span class="gp-value">${escapeHtml(String(item.value))}</span>`;
-        profileGrid.appendChild(div);
-    });
-
-    // Documents Section with voice guidance
-    const docList = document.getElementById('guide-doc-list');
-    docList.innerHTML = '';
-    (result.missing_documents || []).forEach(doc => {
-        const item = document.createElement('div');
-        item.className = 'doc-check-item';
-        item.onclick = () => item.classList.toggle('checked');
-        item.innerHTML = `<div class="doc-checkbox-btn">✓</div><span class="doc-check-label">${doc}</span>`;
-        docList.appendChild(item);
-    });
-    
-    // Voice guidance for documents section
-    setTimeout(() => {
-        const docsVoice = lang === 'hi'
-            ? 'ये दस्तावेज़ इस योजना के लिए आवेदन करने के लिए आवश्यक हैं।'
-            : lang === 'ta'
-            ? 'இந்த ஆவணங்கள் இந்த திட்டத்திற்கு விண்ணப்பிக்க தேவை.'
-            : 'These are the documents required to apply for this scheme.';
-        speakText(docsVoice, lang);
-    }, 5000);
-
-    // How to Apply Section
-    const howToApplyContent = document.getElementById('guide-how-to-apply-content');
-    const howToApplySteps = getHowToApplySteps(scheme, lang);
-    howToApplyContent.innerHTML = `
-        <div class="hta-method">
-            <h5 class="hta-method-title">🌐 ${t('howToApplyOnline', lang)}</h5>
-            <ol class="hta-steps-list">${howToApplySteps.online.map(s => `<li>${s}</li>`).join('')}</ol>
-        </div>
-        <div class="hta-method">
-            <h5 class="hta-method-title">🏢 ${t('howToApplyOffline', lang)}</h5>
-            <ol class="hta-steps-list">${howToApplySteps.offline.map(s => `<li>${s}</li>`).join('')}</ol>
-        </div>
-    `;
-    document.getElementById('guide-how-to-apply-title').textContent = t('howToApplyTitle', lang);
-
-    // Steps Section
-    const stepsList = document.getElementById('guide-steps-list');
-    stepsList.innerHTML = '';
-    (result.next_steps || []).forEach((step, i) => {
-        const div = document.createElement('div');
-        div.className = 'timeline-step';
-        div.innerHTML = `<div class="timeline-number">${i + 1}</div><div class="timeline-content"><div class="ts-title">${step}</div></div>`;
-        stepsList.appendChild(div);
-    });
-
-    // Section titles
-    document.getElementById('guide-profile-title').textContent = lang === 'hi' ? 'आपकी जानकारी' : lang === 'ta' ? 'உங்கள் தகவல்' : 'Your Profile';
-    document.getElementById('guide-docs-title').textContent = t('requiredDocs', lang);
-    document.getElementById('guide-steps-title').textContent = lang === 'hi' ? 'आवेदन प्रक्रिया' : lang === 'ta' ? 'விண்ணப்ப செயல்முறை' : 'Application Steps';
-    document.getElementById('hloop-title').textContent = lang === 'hi' ? 'मानव-इन-द-लूप' : lang === 'ta' ? 'மனித-இன்-தி-லூப்' : 'Human-in-the-Loop';
-    document.getElementById('hloop-text').textContent = lang === 'hi' ? 'अंतिम आवेदन आपको आधिकारिक पोर्टल या जन सेवा केंद्र (CSC) पर स्वयं जमा करना होगा।' : lang === 'ta' ? 'இறுதி விண்ணப்பத்தை நீங்கள் அதிகாரப்பூர்வ போர்டலில் அல்லது பொது சேவை மையத்தில் (CSC) சமர்ப்பிக்க வேண்டும்.' : 'Final submission must be done by you at the official portal or Common Service Centre (CSC).';
+    const how = document.getElementById('guide-how-to-apply-content');
+    const source = document.createElement('a');
+    source.className = 'official-scheme-link';
+    source.href = result.unchecked_fields?.includes('seniorPmjay') ? 'https://beneficiary.nha.gov.in/' :
+        (/^https:\/\//i.test(data?.sourceUrl || '') ? data.sourceUrl : scheme.officialUrl);
+    source.rel = 'noopener noreferrer';
+    source.target = '_blank';
+    source.textContent = copy.source;
+    const listening = document.createElement('button');
+    listening.type = 'button';
+    listening.className = 'scheme-listen-btn';
+    listening.textContent = t('listenBtn', lang);
+    listening.onclick = () => speakText([title.textContent, summary, verification, copy.apply, ...apply, copy.documents, ...docs].filter(Boolean).join('. '), lang);
+    document.getElementById('guide-doc-list').replaceChildren(list(docs, 'ul'));
+    how.replaceChildren(list(apply, 'ol'), source, listening);
+    title.focus();
 }
 
 function buildJsonOutput() {
@@ -1561,7 +1460,7 @@ function processChatbotQuery(query, lang) {
             demoDisclaimer(lang)].join('\n\n');
     }
     if (analysisResults && /eligib|पात्र|தகுதி/i.test(query)) {
-        const names = analysisResults.eligible.map(e => e.scheme.name[lang]).join(', ');
+        const names = personalizedSchemes().map(e => e.scheme.name[lang]).join(', ');
         return [names ? matchLabel(lang) + ': ' + names : '', demoDisclaimer(lang)].filter(Boolean).join('\n');
     }
     return lang === 'hi' ? 'स्थानीय डेमो में योजना का नाम पूछें, जैसे PM-KISAN।' :
@@ -1719,69 +1618,6 @@ function getRealisticSchemeIcon(schemeId) {
 }
 
 // Render improved scheme cards with realistic images and numbering
-function renderImprovedSchemeCards(eligible, lang) {
-    const eligibleContainer = document.getElementById('eligible-cards');
-    if (!eligibleContainer) return;
-    
-    console.log('[Render Cards] Starting to render scheme cards...');
-    console.log('[Render Cards] Number of eligible schemes to render:', eligible.length);
-    console.log('[Render Cards] Scheme IDs to render:', eligible.map(e => e.id));
-    
-    eligibleContainer.innerHTML = '';
-    
-    // Limit to maximum 4 schemes as specified
-    const schemesToShow = eligible;
-    console.log('[Render Cards] Showing first', schemesToShow.length, 'schemes');
-    
-    schemesToShow.forEach(({ scheme, result, id }, idx) => {
-        const card = document.createElement('div');
-        card.className = 'scheme-card-realistic';
-        card.style.animationDelay = `${idx * 0.1}s`;
-        
-        const docs = result.missing_documents || [];
-        const docsPreview = docs.slice(0, 3).join(', ');
-
-        
-        card.innerHTML = `
-            <div class="scheme-number-badge">${idx + 1}</div>
-            <div class="scheme-image-container">
-                <span class="scheme-thumb-slot"></span>
-                <div class="scheme-eligibility-overlay">
-                    <span class="eligibility-percentage">${matchLabel(lang)}</span>
-                </div>
-            </div>
-            <div class="scheme-card-content">
-                <h3 class="scheme-card-name">${scheme.name[lang]}</h3>
-                <p class="scheme-card-description">${scheme.description[lang]}</p>
-                <div class="scheme-required-docs">
-                    <strong>${t('requiredDocs', lang)}:</strong> ${docsPreview}${docs.length > 3 ? '...' : ''}
-                </div>
-                <div class="scheme-card-actions">
-                    <button class="scheme-listen-btn" onclick="speakSchemeDetails('${id}'); event.stopPropagation();">
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-                            <polygon points="5 3 19 12 5 21 5 3"/>
-                        </svg>
-                        ${t('listenBtn', lang)}
-                    </button>
-                </div>
-            </div>
-        `;
-        
-        card.onclick = (e) => {
-            if (!e.target.closest('.scheme-listen-btn')) {
-                navigateToSchemeDetails(id);
-            }
-        };
-        
-        card.querySelector('.scheme-thumb-slot')?.replaceWith(schemeThumbnail(id));
-        eligibleContainer.appendChild(card);
-    });
-}
-
-// ============================================
-//  ENHANCED VOICE INPUT FOR COMPREHENSIVE PARSING
-// ============================================
-
 function startVoiceInput(fieldType) {
     if (activeVoiceCapture) { cancelVoiceCapture(); return; }
     const field = document.getElementById('input-' + fieldType);

@@ -1,8 +1,8 @@
 # JanMitra AI
 
-A browser-based welfare-scheme navigation prototype with English, Tamil, and Hindi interfaces. It offers manual intake and optional browser speech, shows matches against a bundled sample catalog, and links to scheme websites. The results screen includes a searchable selection of recent additions and official updates. Cards use local decorative category thumbnails rather than third-party images.
+A browser-based welfare-scheme navigation prototype with English, Tamil, and Hindi interfaces. It offers manual intake and optional browser speech, shows matches against a bundled sample catalog, and links to scheme websites. Results show schemes with meaningful matches to the provided profile; the home page has a separate searchable catalog. Cards use local decorative category thumbnails rather than third-party images.
 
-**Not a government service.** A demo match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other evidence required by real programs. When the intake matches the basic filters but a scheme has known checks that the form cannot perform, it appears under **Schemes to verify officially**, with the outstanding checks and a link. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo.
+**Not a government service.** A profile match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other real-world records. Every result opens its own guide with a summary, outstanding eligibility checks, official application route, and known document requirements. Where a checklist is not available, the guide says where to confirm it rather than guessing. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo.
 
 ## Run the demo
 

@@ -4,7 +4,7 @@ const path = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 const context = vm.createContext({});
-for (const name of ['schemes', 'eligibility']) {
+for (const name of ['schemes', 'eligibility', 'scheme-guides']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'frontend', name + '.js'), 'utf8'), context);
 }
 const read = expression => vm.runInContext(expression, context);
@@ -38,8 +38,8 @@ test('state rule distinguishes missing data, mismatch and matching localized inp
 });
 
 test('manual and free-text occupation labels share the same rules', () => {
-    const result = read('checkEligibility({age:30,occupation:"daily-wage-worker"}, VERIFIED_SCHEMES.mudra, "en")');
-    assert.equal(result.eligible, true);
+    assert.equal(read('normalizeOccupation("daily-wage-worker")'), "worker");
+    assert.equal(read('checkEligibility({age:30,occupation:"daily-wage-worker"}, VERIFIED_SCHEMES.mudra, "en").profile_match'), false);
 });
 
 test('named pension scheme is not confused with the base scheme', () => {
@@ -85,7 +85,8 @@ test('latest entries have a source, localized names and no automatic eligibility
         const scheme = read(`VERIFIED_SCHEMES[${JSON.stringify(id)}]`);
         assert.match(scheme.officialUrl, /^https:/);
         for (const lang of ['en','ta','hi']) assert.ok(scheme.name[lang] && scheme.description[lang]);
-        const answer = read(`checkEligibility({age:22,occupation:"student",state:"Tamil Nadu",gender:"female"}, VERIFIED_SCHEMES[${JSON.stringify(id)}], "ta")`);
+        const gender = id === "tamil-pudhalvan" ? "male" : "female";
+        const answer = read(`checkEligibility({age:22,occupation:"student",state:"Tamil Nadu",gender:"${gender}"}, VERIFIED_SCHEMES[${JSON.stringify(id)}], "ta")`);
         assert.equal(answer.eligible, false);
         assert.ok(['catalog_only','verify_official'].includes(answer.status));
     }
@@ -117,4 +118,44 @@ test('Vetri and Magalir are reachable from Tamil and Tanglish without overclaimi
     assert.equal(read('checkEligibility({age:22,occupation:"student",state:"Kerala"}, VERIFIED_SCHEMES["vetri-laptop"], "ta").status'), 'not_eligible');
     assert.equal(read('checkEligibility({age:25,gender:"female",state:"Tamil Nadu"}, VERIFIED_SCHEMES["magalir-urimai"], "ta").status'), 'verify_official');
     assert.match(read('VERIFIED_SCHEMES["vetri-laptop"].description.en'), /third- and fourth-year.*2025–26/);
+});
+
+test('student results require actual profile relevance and keep verification separate from approval', () => {
+    const eligibleIds = profile => read(`Object.keys(VERIFIED_SCHEMES).filter(id => checkEligibility(${JSON.stringify(profile)}, VERIFIED_SCHEMES[id], 'en').profile_match)`);
+    const profile = { age:21, gender:'female', occupation:'student', state:'Tamil Nadu' };
+    const ids = eligibleIds(profile);
+    for (const id of ['vetri-laptop', 'magalir-urimai', 'pudhumai-penn', 'tn-first-graduate']) assert.ok(ids.includes(id), id);
+    for (const id of ['tamil-pudhalvan', 'tn-free-laptop', 'pmay', 'pmjdy', 'pmjjby', 'pm-kisan', 'pm-surya-ghar']) assert.ok(!ids.includes(id), id);
+    assert.ok(eligibleIds({...profile, gender:'male'}).includes('tamil-pudhalvan'));
+    assert.ok(!eligibleIds({...profile, state:'Kerala'}).includes('vetri-laptop'));
+    assert.ok(!eligibleIds({...profile, gender:'other'}).includes('magalir-urimai'));
+    assert.deepEqual(Array.from(eligibleIds({age:21})), []);
+    assert.ok(!eligibleIds({...profile, age:69}).includes('ayushman-bharat'));
+    assert.ok(eligibleIds({...profile, age:70}).includes('ayushman-bharat'));
+});
+
+test('every personalized result has a localized source-backed guide, including Ayushman 70+', () => {
+    const ids = read(`(() => {
+        const resultIds = new Set();
+        for (const age of [15, 18, 22, 40, 65, 70, 89])
+        for (const gender of ['female','male','other'])
+        for (const occupation of ['student','farmer','business','entrepreneur','self_employed','unemployed','worker','retired','other'])
+        for (const state of ['Tamil Nadu','Kerala']) {
+            for (const scheme of Object.values(VERIFIED_SCHEMES)) {
+                if (checkEligibility({age,gender,occupation,state},scheme,'en').profile_match) resultIds.add(scheme.id);
+            }
+        }
+        return [...resultIds];
+    })()`);
+    assert.ok(ids.length >= 15);
+    for (const id of [...ids, 'seniorPmjay']) {
+        const guide = id === 'seniorPmjay' ? read('SCHEME_GUIDES["ayushman-bharat"].variants.seniorPmjay') :
+            read('SCHEME_GUIDES[' + JSON.stringify(id) + ']');
+        assert.ok(guide, id);
+        assert.match(guide.sourceUrl, /^https:\/\//, id);
+        for (const lang of ['en', 'ta', 'hi']) {
+            assert.ok(guide.apply[lang]?.length, id + ' application ' + lang);
+            assert.ok(guide.documents[lang]?.length, id + ' documents ' + lang);
+        }
+    }
 });

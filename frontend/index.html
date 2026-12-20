@@ -148,7 +148,7 @@
             <div class="page-content">
                 <div class="page-header">
                     <h2 class="page-title" id="page2-title">Applicant Details</h2>
-                    <p class="page-desc" id="page2-desc">Please enter your details so I can analyze the schemes you are eligible for.</p>
+                    <p class="page-desc" id="page2-desc">Enter your details to find schemes that may fit your profile.</p>
                 </div>
 
                 <!-- INPUT MODE SELECTOR -->
@@ -403,7 +403,7 @@
 
                     <!-- Eligible Schemes ONLY -->
                     <div class="scheme-results" id="eligible-schemes">
-                        <h4 class="schemes-section-title eligible-title" id="eligible-title">✅ Eligible Schemes</h4>
+                        <h4 class="schemes-section-title eligible-title" id="eligible-title">Schemes for your profile</h4>
                         <div class="scheme-cards-grid" id="eligible-cards">
                             <!-- Dynamic scheme cards -->
                         </div>
@@ -538,6 +538,7 @@
                 </div>
 
                 <div class="guide-actions">
+                    <button class="cta-btn secondary" type="button" id="guide-back">Back to your results</button>
                     <button class="cta-btn secondary" id="restart-btn" onclick="restartFlow()">
                         <span id="restart-btn-text">Check for Another Person</span>
                     </button>
@@ -600,10 +601,11 @@
     </div>
 
     <script src="config.js"></script>
-    <script src="schemes.js?v=4"></script>
-    <script src="eligibility.js?v=3"></script>
+    <script src="schemes.js?v=5"></script>
+    <script src="eligibility.js?v=4"></script>
+    <script src="scheme-guides.js?v=1"></script>
     <script src="i18n.js"></script>
-    <script src="app.js?v=tn-catalog-voice-4"></script>
+    <script src="app.js?v=personal-guides-1"></script>
 </body>
 
 </html>
