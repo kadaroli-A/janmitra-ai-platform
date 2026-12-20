@@ -159,3 +159,46 @@ test('every personalized result has a localized source-backed guide, including A
         }
     }
 });
+
+test('new state programs have official links and localized application/document guides', () => {
+    for (const id of ['tn-uyegp', 'tg-mahalaxmi-bus', 'ka-shakti', 'od-subhadra', 'wb-kanyashree',
+        'od-cm-kisan', 'od-krishi-vidya', 'kl-kasp']) {
+        const [scheme, guide] = read(`[VERIFIED_SCHEMES['${id}'], SCHEME_GUIDES['${id}']]`);
+        assert.ok(scheme.criteria.state && scheme.category, id);
+        assert.equal(scheme.verifiedOn, '2026-12-20');
+        assert.match(scheme.officialUrl, /^https:\/\/[^/]+\.gov\.in\//, id);
+        assert.match(guide.sourceUrl, /^https:\/\/[^/]+\.gov\.in\//, id);
+        for (const lang of ['en', 'ta', 'hi']) {
+            assert.ok(scheme.description[lang] && guide.apply[lang][0] && guide.documents[lang][0], id + ':' + lang);
+        }
+    }
+});
+
+test('state checks prevent cross-state results and chatbot suggestions', () => {
+    const profile = {age: 28, occupation: 'farmer', gender: 'female', state: 'Odisha'};
+    const check = (id, p = profile) => read(`checkEligibility(${JSON.stringify(p)}, VERIFIED_SCHEMES['${id}'], 'en')`);
+    assert.equal(check('od-cm-kisan').status, 'verify_official');
+    assert.equal(check('od-cm-kisan', {...profile, occupation: 'private-employee'}).profile_match, false);
+    assert.equal(check('od-subhadra').profile_match, true);
+    assert.equal(check('od-subhadra', {...profile, age: 19}).profile_match, false);
+    assert.equal(check('od-subhadra', {...profile, gender: 'male'}).profile_match, false);
+    assert.equal(check('ka-shakti').profile_match, false);
+    assert.equal(check('tg-mahalaxmi-bus').profile_match, false);
+    assert.equal(check('kl-kasp', {...profile, state:'Kerala'}).profile_match, false);
+    const suggestions = read(`getRelevantSchemes(${JSON.stringify(profile)}).map(scheme => scheme.id)`);
+    assert.ok(suggestions.includes('od-cm-kisan'));
+    assert.ok(suggestions.includes('od-subhadra'));
+    assert.ok(!suggestions.includes('ka-shakti'));
+    assert.equal(read('findSchemeByName("CM-KISAN").id'), 'od-cm-kisan');
+});
+
+test('multi-state profile intake recognizes common Tamil and Hindi state names', () => {
+    for (const [utterance, canonical] of [
+        ['வயது 22 தெலங்கானா பெண்', 'telangana'], ['வயது 40 ஒடிசா விவசாயி', 'odisha'],
+        ['வயது 14 மேற்கு வங்கம் மாணவி', 'westbengal'], ['உதவி கர்நாடகா', 'karnataka'],
+        ['मैं केरल में रहती हूँ', 'kerala'],
+    ]) {
+        assert.equal(read(`normalizeEligibilityState(parseUserInput(${JSON.stringify(utterance)}, "ta").state)`), canonical);
+    }
+    assert.match(read('generateScamAlert("Not in the registry", "en").explanation'), /does not mean it is fake/);
+});

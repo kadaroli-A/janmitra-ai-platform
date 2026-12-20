@@ -920,15 +920,82 @@ function computeAndShowResults(profile, lang) {
 
 function demoDisclaimer(lang) { return resultCopy(lang).disclaimer; }
 
+const SCHEME_DIRECTORY_COPY = {
+    en: { title: 'Official government scheme directory', intro: 'Opens myScheme, separate from JanMitra’s catalog and results. Check current eligibility and application dates there. No profile details are shared.', allStates: 'All states and union territories', allTopics: 'All categories on myScheme', local: 'Browse JanMitra’s curated catalog', state: 'Filter catalog by state', anyState: 'All states and central schemes', central: 'Central / no specific state', category: 'Filter catalog by category', anyCategory: 'All categories' },
+    ta: { title: 'அதிகாரப்பூர்வ அரசு திட்டத் தேடல்', intro: 'இது JanMitra பட்டியல் மற்றும் முடிவுகளிலிருந்து தனியான myScheme தளத்தைத் திறக்கும். தற்போதைய தகுதி மற்றும் விண்ணப்பத் தேதியை அங்கே சரிபாருங்கள். உங்கள் விவரங்கள் பகிரப்படாது.', allStates: 'எல்லா மாநிலங்கள் மற்றும் ஒன்றியப் பிரதேசங்கள்', allTopics: 'myScheme-ல் அனைத்துப் பிரிவுகளும்', local: 'JanMitra தொகுத்த திட்டப் பட்டியலைப் பாருங்கள்', state: 'திட்டங்களை மாநிலத்தால் வடிகட்டு', anyState: 'அனைத்து மாநிலங்களும் மத்திய திட்டங்களும்', central: 'மத்திய / குறிப்பிட்ட மாநிலம் இல்லை', category: 'திட்டங்களைப் பிரிவால் வடிகட்டு', anyCategory: 'அனைத்துப் பிரிவுகள்' },
+    hi: { title: 'सरकारी योजनाओं की आधिकारिक निर्देशिका', intro: 'यह JanMitra की सूची और परिणामों से अलग myScheme खोलता है। वर्तमान पात्रता और आवेदन की तारीख वहीं जाँचें। आपकी प्रोफ़ाइल साझा नहीं की जाती।', allStates: 'सभी राज्य और केंद्रशासित प्रदेश', allTopics: 'myScheme पर सभी श्रेणियाँ', local: 'JanMitra की क्यूरेटेड योजना सूची देखें', state: 'राज्य के अनुसार योजनाएँ', anyState: 'सभी राज्य और केंद्रीय योजनाएँ', central: 'केंद्रीय / राज्य निर्दिष्ट नहीं', category: 'श्रेणी के अनुसार योजनाएँ', anyCategory: 'सभी श्रेणियाँ' }
+};
+
+const SCHEME_DIRECTORY_CATEGORIES = {
+    agriculture: ['Agriculture', 'விவசாயம்', 'कृषि'],
+    business: ['Business', 'தொழில் முனைவு', 'व्यवसाय'],
+    education: ['Education', 'கல்வி', 'शिक्षा'],
+    employment: ['Skills and employment', 'திறன் மற்றும் வேலைவாய்ப்பு', 'कौशल और रोज़गार'],
+    finance: ['Finance and insurance', 'நிதி மற்றும் காப்பீடு', 'वित्त और बीमा'],
+    health: ['Health', 'சுகாதாரம்', 'स्वास्थ्य'],
+    housing: ['Housing and utilities', 'வீடு மற்றும் அடிப்படை வசதிகள்', 'आवास और सुविधाएँ'],
+    social: ['Social welfare', 'சமூக நலன்', 'सामाजिक कल्याण'],
+    transport: ['Transport', 'போக்குவரத்து', 'परिवहन'],
+    women: ['Women and children', 'பெண்கள் மற்றும் குழந்தைகள்', 'महिला और बाल विकास'],
+    other: ['Other', 'மற்றவை', 'अन्य']
+};
+const DIRECTORY_STATE_NAMES = {
+    tamil_nadu: ['Tamil Nadu', 'தமிழ்நாடு', 'तमिलनाडु'],
+    delhi: ['Delhi', 'டெல்லி', 'दिल्ली'],
+    karnataka: ['Karnataka', 'கர்நாடகா', 'कर्नाटक'],
+    kerala: ['Kerala', 'கேரளா', 'केरल'],
+    odisha: ['Odisha', 'ஒடிசா', 'ओडिशा'],
+    telangana: ['Telangana', 'தெலங்கானா', 'तेलंगाना'],
+    west_bengal: ['West Bengal', 'மேற்கு வங்காளம்', 'पश्चिम बंगाल']
+};
+
+function directoryLabel(labels, lang) {
+    return labels[lang === 'ta' ? 1 : lang === 'hi' ? 2 : 0];
+}
+
+function makeOfficialDirectory(lang) {
+    const copy = SCHEME_DIRECTORY_COPY[lang] || SCHEME_DIRECTORY_COPY.en;
+    const section = document.createElement('section');
+    section.id = 'official-scheme-directory';
+    section.setAttribute('aria-labelledby', 'official-scheme-directory-title');
+    const title = document.createElement('h3');
+    title.id = 'official-scheme-directory-title';
+    title.textContent = copy.title;
+    const info = document.createElement('p');
+    info.textContent = copy.intro;
+    const nav = document.createElement('ul');
+    const links = [
+        [copy.allStates, '/search/state/all-states'],
+        [directoryLabel(DIRECTORY_STATE_NAMES.tamil_nadu, lang), '/search/state/Tamil%20Nadu'],
+        [directoryLabel(DIRECTORY_STATE_NAMES.delhi, lang), '/search/state/Delhi'],
+        [copy.allTopics, '/search'],
+        [directoryLabel(SCHEME_DIRECTORY_CATEGORIES.education, lang), '/search/category/Education%20%26%20Learning'],
+        [directoryLabel(SCHEME_DIRECTORY_CATEGORIES.women, lang), '/search/category/Women%20and%20Child'],
+        [directoryLabel(SCHEME_DIRECTORY_CATEGORIES.employment, lang), '/search/category/Skills%20%26%20Employment']
+    ];
+    for (const [name, path] of links) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        if (path === '/search') link.id = 'official-scheme-search-home';
+        link.textContent = name;
+        link.href = 'https://www.myscheme.gov.in' + path;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.appendChild(link);
+        nav.appendChild(item);
+    }
+    section.append(title, info, nav);
+    return section;
+}
+
 function updateOfficialSchemeLink(lang) {
     const destination = document.getElementById('home-official-scheme');
     if (!destination) return;
     const details = document.createElement('details');
     const label = document.createElement('summary');
-    label.textContent = lang === 'ta' ? 'அனைத்துத் திட்டங்களையும் தேடுங்கள்' :
-        lang === 'hi' ? 'सभी योजनाएँ खोजें' : 'Explore all schemes in this catalog';
+    label.textContent = (SCHEME_DIRECTORY_COPY[lang] || SCHEME_DIRECTORY_COPY.en).local;
     details.append(label, makeSchemeCatalog(lang));
-    destination.replaceChildren(makeOfficialSchemeLink(lang, 'official-scheme-search-home'), details);
+    destination.replaceChildren(makeOfficialDirectory(lang), details);
 }
 
 function makeOfficialSchemeLink(lang, id = 'official-scheme-search') {
@@ -958,7 +1025,11 @@ const SCHEME_THUMBNAILS = {
     'tn-first-graduate': ['education', '🎓'], 'tn-postmatric-adw': ['education', '📚'],
     'thozhi-hostel': ['home', '🏠'], 'vidiyal-payanam': ['general', '🚌'],
     'vetri-magalir-goats': ['agriculture', '🐐'], 'tn-free-milch-cow': ['agriculture', '🐄'],
-    pmkvy: ['education', '📚'], 'pm-viksit-bharat-rozgar': ['finance', '💼']
+    pmkvy: ['education', '📚'], 'pm-viksit-bharat-rozgar': ['finance', '💼'],
+    'tn-uyegp': ['finance', '💼'], 'tg-mahalaxmi-bus': ['general', '🚌'],
+    'ka-shakti': ['general', '🚌'], 'od-subhadra': ['finance', '₹'],
+    'wb-kanyashree': ['education', '🎓'], 'od-cm-kisan': ['agriculture', '🌾'],
+    'od-krishi-vidya': ['education', '🎓'], 'kl-kasp': ['health', '✚']
 };
 
 function getSchemeIcon(id) { return SCHEME_THUMBNAILS[id]?.[1] || '▤'; }
@@ -985,33 +1056,45 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
     const text = document.createElement('p');
     text.textContent = note;
     body.append(link, text);
-    if (scheme.sourceDate) {
-        const source = document.createElement('small');
-        source.textContent = (lang === 'ta' ? 'அதிகாரப்பூர்வ ஆவணத் தேதி: ' :
-            lang === 'hi' ? 'आधिकारिक स्रोत की तारीख: ' : 'Official source date: ') + scheme.sourceDate;
-        body.appendChild(source);
+    const guide = typeof SCHEME_GUIDES === 'undefined' ? null : SCHEME_GUIDES[scheme.id];
+    if (guide) {
+        const copy = resultCopy(lang);
+        const detail = document.createElement('details');
+        detail.className = 'catalog-application-guide';
+        const summary = document.createElement('summary');
+        summary.textContent = copy.details;
+        detail.appendChild(summary);
+        for (const [title, items, fallback, tag] of [
+            [copy.apply, guide.apply?.[lang], copy.applyUnknown, 'ol'],
+            [copy.documents, guide.documents?.[lang], copy.docsUnknown, 'ul']
+        ]) {
+            const heading = document.createElement('h4');
+            heading.textContent = title;
+            const list = document.createElement(tag);
+            for (const item of items?.length ? items : [fallback]) {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            }
+            detail.append(heading, list);
+        }
+        if (guide.sourceUrl?.startsWith('https://') && guide.sourceUrl !== url) {
+            const source = document.createElement('a');
+            source.href = guide.sourceUrl;
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+            source.textContent = copy.source;
+            detail.appendChild(source);
+        }
+        body.appendChild(detail);
     }
-    card.appendChild(body);
-    return card;
-}
-
-function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
-    const card = document.createElement('article');
-    card.className = 'explanation-card catalog-card';
-    card.appendChild(schemeThumbnail(scheme.id));
-    const body = document.createElement('div');
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = scheme.name[lang] || scheme.name.en;
-    const text = document.createElement('p');
-    text.textContent = note;
-    body.append(link, text);
-    if (scheme.sourceDate) {
+    if (scheme.verifiedOn || scheme.sourceDate) {
         const source = document.createElement('small');
-        source.textContent = (lang === 'ta' ? 'அதிகாரப்பூர்வ ஆவணத் தேதி: ' :
-            lang === 'hi' ? 'आधिकारिक स्रोत की तारीख: ' : 'Official source date: ') + scheme.sourceDate;
+        source.textContent = scheme.verifiedOn ?
+            (lang === 'ta' ? 'அரசு ஆதாரம் பார்த்த தேதி: ' :
+                lang === 'hi' ? 'आधिकारिक स्रोत जाँचा गया: ' : 'Official source checked: ') + scheme.verifiedOn :
+            (lang === 'ta' ? 'அதிகாரப்பூர்வ ஆவணத் தேதி: ' :
+                lang === 'hi' ? 'आधिकारिक स्रोत की तारीख: ' : 'Official source date: ') + scheme.sourceDate;
         body.appendChild(source);
     }
     card.appendChild(body);
@@ -1037,19 +1120,59 @@ function makeSchemeCatalog(lang) {
     const results = document.createElement('div');
     results.className = 'scheme-catalog-grid';
     const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+    const all = Object.values(VERIFIED_SCHEMES);
+    const copy = SCHEME_DIRECTORY_COPY[lang] || SCHEME_DIRECTORY_COPY.en;
+    const stateKey = scheme => scheme.criteria?.state || 'central';
+    const categoryKey = scheme => {
+        if (Object.hasOwn(SCHEME_DIRECTORY_CATEGORIES, scheme.category)) return scheme.category;
+        const specific = {
+            'magalir-urimai': 'women', 'pudhumai-penn': 'education',
+            'thozhi-hostel': 'women', 'sukanya-samriddhi': 'women', ujjwala: 'women',
+            'vidiyal-payanam': 'transport', pmkvy: 'employment', 'pm-viksit-bharat-rozgar': 'employment',
+            mudra: 'business', 'stand-up-india': 'business'
+        }[scheme.id];
+        const visual = SCHEME_THUMBNAILS[scheme.id]?.[0];
+        return specific || (visual === 'home' ? 'housing' : Object.hasOwn(SCHEME_DIRECTORY_CATEGORIES, visual) ? visual : 'other');
+    };
+    const stateKeys = [...new Set(all.map(stateKey))];
+    const categoryKeys = [...new Set(all.map(categoryKey))];
+    const filters = document.createElement('div');
+    filters.className = 'scheme-catalog-filters';
+    function makeFilter(labelText, anyText, options, id) {
+        const label = document.createElement('label');
+        const select = document.createElement('select');
+        select.id = id;
+        label.append(labelText, select);
+        select.add(new Option(anyText, ''));
+        for (const [key, name] of options.slice().sort((a, b) => a[1].localeCompare(b[1], lang))) {
+            select.add(new Option(name, key));
+        }
+        filters.appendChild(label);
+        return select;
+    }
+    const state = makeFilter(copy.state, copy.anyState, stateKeys.map(key => [
+        key, key === 'central' ? copy.central : DIRECTORY_STATE_NAMES[key] ?
+            directoryLabel(DIRECTORY_STATE_NAMES[key], lang) : key.replaceAll('_', ' ')
+    ]), 'catalog-state');
+    const category = makeFilter(copy.category, copy.anyCategory, categoryKeys.map(key => [
+        key, directoryLabel(SCHEME_DIRECTORY_CATEGORIES[key], lang)
+    ]), 'catalog-category');
     const update = () => {
         const q = normalize(input.value);
-        const all = Object.values(VERIFIED_SCHEMES);
-        const options = q ? all.filter(scheme =>
-            q.split(' ').every(word => normalize([scheme.id, ...Object.values(scheme.name), ...(scheme.aliases || [])].join(' ')).includes(word))) :
-            [...all].sort((a, b) => (b.sourceDate || '').localeCompare(a.sourceDate || ''));
+        const options = all.filter(scheme =>
+            (!state.value || stateKey(scheme) === state.value) &&
+            (!category.value || categoryKey(scheme) === category.value) &&
+            (!q || q.split(' ').every(word => normalize([scheme.id, ...Object.values(scheme.name), ...(scheme.aliases || [])].join(' ')).includes(word))))
+            .sort((a, b) => (b.sourceDate || '').localeCompare(a.sourceDate || ''));
         results.replaceChildren(...options.map(scheme => makeCatalogCard(scheme, lang, scheme.description[lang] || scheme.description.en)));
         if (!options.length) results.textContent = lang === 'ta' ? 'மாதிரிப் பட்டியலில் இல்லை. அதிகாரப்பூர்வ myScheme-ல் தேடுங்கள்.' :
             lang === 'hi' ? 'स्थानीय सूची में नहीं मिला। आधिकारिक myScheme पर खोजें।' :
             'Not in this sample catalog. Try official myScheme above.';
     };
     input.addEventListener('input', update);
-    region.append(title, hint, input, results);
+    state.addEventListener('change', update);
+    category.addEventListener('change', update);
+    region.append(title, hint, input, filters, results);
     update();
     return region;
 }

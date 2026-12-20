@@ -4,6 +4,26 @@ A browser-based welfare-scheme navigation prototype with English, Tamil, and Hin
 
 **Not a government service.** A profile match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other real-world records. Every result opens its own guide with a summary, outstanding eligibility checks, official application route, and known document requirements. Where a checklist is not available, the guide says where to confirm it rather than guessing. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo.
 
+## Scheme coverage
+
+- **JanMitra catalog:** 36 bundled records. Home lets visitors combine state, category, and scheme-name filters. Supported entries include localized application and document guidance. Results are separate and never infer eligibility from a portal listing or from a visitor’s preferred state alone when key data is unavailable.
+- **Official directory:** Home links to [myScheme’s states and UTs](https://www.myscheme.gov.in/search/state/all-states) and [category search](https://www.myscheme.gov.in/search). These open official pages in a new tab. JanMitra sends no profile to myScheme and does not import its listings into recommendations.
+- **Verification:** A published listing or operational scheme does not mean new applications are open. A dated official document, a currently running programme, and an open application window are separate facts. Do not use unknown as eligible. If evidence for an application window or a specific checklist is missing, say where to verify instead.
+- **Expansion:** Review new rules and guides in English, Tamil and Hindi before inclusion. Prefer the administering department’s latest rules over older summaries. No automated extraction from myScheme; a bulk integration requires official access, such as publisher-authorized [myScheme on API Setu](https://directory.apisetu.gov.in/api-collection/myscheme), and separate validation before making recommendations.
+
+### Official source checks: 20 December 2026
+
+| State | Scheme | Official evidence |
+| --- | --- | --- |
+| Tamil Nadu | UYEGP | [Current-year dashboard](https://msmeonline.tn.gov.in/uyegp/), [current portal eligibility page](https://msmeonline.tn.gov.in/uyegp/check_your_eligibility.php), [enclosures](https://msmeonline.tn.gov.in/uyegp/pdf/enclos.pdf). Follow the eligibility page rather than copying historical FAQ thresholds. |
+| Telangana | Mahalaxmi free bus travel | [Mulugu district: benefits and ticket process](https://mulugu.telangana.gov.in/schemes/) and [district programme scope](https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/). The guide is for buses, not LPG. |
+| Karnataka | Shakti bus travel | [KSRTC guidelines hosted by NITI for States](https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/SSSNAR000324.pdf), [2026–27 programme context](https://varthe.karnataka.gov.in/newsdetails/69cb6e1b64391620c8052e7a). Confirm current accepted proof with the operator. |
+| Odisha | SUBHADRA | [Department guidelines and SOP](https://wcd.odisha.gov.in/en/notification/circular-%26-guidelines), [official fifth instalment release](https://cm.odisha.gov.in/en/latest-news/launch-fifth-instalment-subhadra-raksha-purnima-womens-empowerment-ultimate-goal). New intake not independently established. |
+| Odisha | CM-KISAN | [Registration and AgriStack requirement](https://cmkisan.odisha.gov.in/), [programme rules](https://cmkisan.odisha.gov.in/pdf/CM-KISAN-Guideline.pdf). |
+| Odisha | Krishi Vidya Nidhi | [Scheme guideline](https://agri.odisha.gov.in/en/schemes-agriculture/agriculture/cm-kisan), [official application workflow](https://scholarship.odisha.gov.in/website/how-to-apply). Cycle-specific intake and document checklist need confirmation. |
+| West Bengal | Kanyashree K1/K2 | [Programme portal](https://kanyashree.wb.gov.in/), [district application and document guidance](https://purbamedinipur.gov.in/kanyashree/). |
+| Kerala | KASP | [State Health Agency](https://sha.kerala.gov.in/?lang=en), [beneficiary verification schedule](https://sha.kerala.gov.in/wp-content/uploads/2023/03/vol3_schedule.pdf#page=10). Browse-only without verified family records. |
+
 ## Run the demo
 
 From the repository root:

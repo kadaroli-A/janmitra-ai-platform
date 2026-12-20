@@ -83,9 +83,9 @@ with sync_playwright() as p:
     print("PASS: personalized Tamil results, Vetri/KMUT guides, keyboard and back focus")
 
     page.goto(BASE, wait_until="domcontentloaded")
-    page.locator("#home-official-scheme summary").click()
+    page.locator("#home-official-scheme > details > summary").click()
     catalog = page.locator("#local-scheme-catalog")
     catalog.get_by_role("searchbox").fill("sukanya")
-    assert catalog.get_by_role("link").count() == 1
+    assert catalog.locator(".catalog-card").count() == 1
     assert "Sukanya" in catalog.get_by_role("link").first.inner_text()
     print("PASS: optional catalog remains searchable outside personalized results")

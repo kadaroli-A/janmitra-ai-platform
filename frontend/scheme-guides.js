@@ -1,5 +1,205 @@
 // Official-source application and documentation guidance. Never collect documents in JanMitra.
 const SCHEME_GUIDES = {
+        "tn-uyegp": {
+            "sourceUrl": "https://msmeonline.tn.gov.in/uyegp/",
+            "apply": {
+                "en": [
+                    "Open Check your Eligibility on the state MSME portal, then choose New Application and upload the documents. The District Industries Centre handles local guidance."
+                ],
+                "ta": [
+                    "அரசு MSME தளத்தில் தகுதியைச் சரிபார்த்து, புதிய விண்ணப்பத்தைத் தேர்வு செய்து ஆவணங்களைப் பதிவேற்றுங்கள். மாவட்டத் தொழில் மையத்திடம் உதவி கேட்கலாம்."
+                ],
+                "hi": [
+                    "राज्य MSME पोर्टल पर पात्रता जाँचें, फिर New Application चुनकर दस्तावेज़ अपलोड करें। मार्गदर्शन के लिए जिला उद्योग केंद्र से संपर्क करें।"
+                ]
+            },
+            "documents": {
+                "en": [
+                    "School/college transfer certificate or record sheet, residence evidence, project report, GST quotation and applicable category proof. Follow the portal checklist for copies and bank-stage documents."
+                ],
+                "ta": [
+                    "பள்ளி/கல்லூரி மாற்றுச் சான்று அல்லது பதிவேடு, இருப்பிடச் சான்று, திட்ட அறிக்கை, GST கொட்டேஷன் மற்றும் பொருந்தும் பிரிவுச் சான்று. நகல் மற்றும் வங்கி ஆவணங்களுக்கு அரசு பட்டியலைப் பாருங்கள்."
+                ],
+                "hi": [
+                    "स्कूल/कॉलेज का स्थानांतरण प्रमाणपत्र या रिकॉर्ड, निवास प्रमाण, परियोजना रिपोर्ट, GST कोटेशन और लागू श्रेणी प्रमाण। प्रतियों और बैंक के दस्तावेज़ों के लिए पोर्टल सूची देखें।"
+                ]
+            }
+        },
+        "tg-mahalaxmi-bus": {
+            "sourceUrl": "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
+            "apply": {
+                "en": [
+                    "No separate form for the bus benefit. Board an eligible Palle Velugu or Express service and ask the conductor for a zero-fare ticket."
+                ],
+                "ta": [
+                    "பேருந்துப் பயனுக்குத் தனி விண்ணப்பம் இல்லை. தகுதியான பல்லெ வெலுகு அல்லது எக்ஸ்பிரஸ் பேருந்தில் நடத்துநரிடம் கட்டணமில்லா சீட்டைக் கேளுங்கள்."
+                ],
+                "hi": [
+                    "बस लाभ के लिए अलग आवेदन नहीं है। पात्र पल्ले वेलुगु या एक्सप्रेस बस में कंडक्टर से शून्य किराए का टिकट लें।"
+                ]
+            },
+            "documents": {
+                "en": [
+                    "The district guidance says to show Aadhaar to the conductor to establish residence for the zero-fare ticket. Use the official guidance for any accepted alternative."
+                ],
+                "ta": [
+                    "கட்டணமில்லா சீட்டுக்கு இருப்பிடத்தை உறுதி செய்ய நடத்துநரிடம் ஆதாரைக் காட்டுமாறு மாவட்ட வழிகாட்டி கூறுகிறது. மாற்று ஆவணம் ஏற்கப்படுமா என்பதை அதிகாரப்பூர்வ வழிகாட்டியில் பாருங்கள்."
+                ],
+                "hi": [
+                    "शून्य किराए के टिकट के लिए जिला दिशानिर्देश कंडक्टर को आधार दिखाने को कहते हैं। वैकल्पिक प्रमाण के लिए आधिकारिक निर्देश देखें।"
+                ]
+            }
+        },
+        "ka-shakti": {
+            "sourceUrl": "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/SSSNAR000324.pdf#page=1",
+            "apply": {
+                "en": [
+                    "Ask the conductor for a Shakti ticket on a covered service. Check the operator's current proof or smart-card procedure before travelling."
+                ],
+                "ta": [
+                    "திட்டத்தில் உள்ள பேருந்தில் நடத்துநரிடம் சக்தி சீட்டைக் கேளுங்கள். பயணத்துக்கு முன் அடையாளச் சான்று அல்லது ஸ்மார்ட் கார்டுக்கான தற்போதைய நடைமுறையைப் போக்குவரத்துக் கழகத்திடம் உறுதி செய்யுங்கள்."
+                ],
+                "hi": [
+                    "पात्र बस में कंडक्टर से शक्ति टिकट लें। यात्रा से पहले परिवहन निगम से पहचान प्रमाण या स्मार्ट कार्ड की वर्तमान प्रक्रिया जाँचें।"
+                ]
+            },
+            "documents": {
+                "en": [
+                    "Carry an accepted government photo ID showing Karnataka residence, such as Aadhaar or voter ID, subject to the operator’s current instructions."
+                ],
+                "ta": [
+                    "போக்குவரத்துக் கழகத்தின் தற்போதைய விதிப்படி, கர்நாடக வசிப்பிடத்தைக் காட்டும் ஆதார் அல்லது வாக்காளர் அட்டை போன்ற ஏற்றுக்கொள்ளப்பட்ட அரசு புகைப்பட அடையாளத்தை எடுத்துச் செல்லுங்கள்."
+                ],
+                "hi": [
+                    "निगम के मौजूदा नियमों के अनुसार कर्नाटक निवास दिखाने वाला मान्य सरकारी फोटो पहचान प्रमाण, जैसे आधार या मतदाता पहचान पत्र, साथ रखें।"
+                ]
+            }
+        },
+        "od-subhadra": {
+            "sourceUrl": "https://wcd.odisha.gov.in/node/184943",
+            "apply": {
+                "en": [
+                    "Check fresh intake on the official portal or with a Mo Seba Kendra/CSC. If accepting applications, submit through the official route and complete e-KYC."
+                ],
+                "ta": [
+                    "புதிய விண்ணப்பங்கள் ஏற்கப்படுகிறதா என்று அரசு தளத்திலோ மோ சேபா மையம்/CSC-லோ உறுதி செய்யுங்கள். ஏற்றால் அரசு வழியில் சமர்ப்பித்து e-KYC முடிக்கவும்."
+                ],
+                "hi": [
+                    "आधिकारिक पोर्टल या मो सेवा केंद्र/CSC से पूछें कि नए आवेदन लिए जा रहे हैं या नहीं। आवेदन खुले हों तो आधिकारिक माध्यम से जमा करें और ई-केवाईसी पूरी करें।"
+                ]
+            },
+            "documents": {
+                "en": [
+                    "Own Aadhaar, an Aadhaar-linked mobile number and a single-holder bank account enabled for Aadhaar and DBT. Ask the centre about declarations and household records for your case."
+                ],
+                "ta": [
+                    "சொந்த ஆதார், அதனுடன் இணைந்த மொபைல் எண், ஆதார் மற்றும் DBT வசதியுள்ள தனிநபர் வங்கிக் கணக்கு. உங்கள் குடும்ப ஆவணங்கள், உறுதிமொழிகள் பற்றி மையத்திடம் கேளுங்கள்."
+                ],
+                "hi": [
+                    "अपने नाम का आधार, उससे जुड़ा मोबाइल नंबर और आधार तथा DBT सक्षम एकल बैंक खाता। अपने मामले में घोषणाओं और परिवार के रिकॉर्ड के बारे में केंद्र से पूछें।"
+                ]
+            }
+        },
+        "wb-kanyashree": {
+            "sourceUrl": "https://purbamedinipur.gov.in/kanyashree/",
+            "apply": {
+                "en": [
+                    "Ask your school or institution for the correct K1/K2 form and current dates. Submit it with the required evidence to the institution and keep the acknowledgement."
+                ],
+                "ta": [
+                    "உங்கள் பள்ளி அல்லது கல்வி நிறுவனத்தில் சரியான K1/K2 படிவம், தற்போதைய தேதிகளைக் கேளுங்கள். உரிய ஆவணங்களுடன் அங்கேயே சமர்ப்பித்து ஒப்புகையை வைத்துக்கொள்ளுங்கள்."
+                ],
+                "hi": [
+                    "स्कूल या संस्था से सही K1/K2 फॉर्म और मौजूदा तारीखें पूछें। प्रमाणों के साथ संस्था में जमा करें और पावती रखें।"
+                ]
+            },
+            "documents": {
+                "en": [
+                    "Birth certificate copy, unmarried-status declaration and the applicant's bank passbook copy. Ask the institution about enrollment evidence and any other documents for the applicable form."
+                ],
+                "ta": [
+                    "பிறப்புச் சான்று நகல், திருமணமாகவில்லை என்ற உறுதிமொழி, மாணவியின் வங்கிப் புத்தக நகல். சேர்க்கைச் சான்று மற்றும் படிவத்துக்கான பிற ஆவணங்களை நிறுவனத்திடம் கேளுங்கள்."
+                ],
+                "hi": [
+                    "जन्म प्रमाणपत्र की प्रति, अविवाहित होने की घोषणा और आवेदक की बैंक पासबुक की प्रति। प्रवेश का प्रमाण और अन्य दस्तावेज़ों के बारे में संस्था से पूछें।"
+                ]
+            }
+        },
+        "od-cm-kisan": {
+            "sourceUrl": "https://cmkisan.odisha.gov.in/",
+            "apply": {
+                "en": [
+                    "Check current registration on the CM-KISAN portal, then choose farmer registration. The portal says an AgriStack Farmer ID is mandatory for registration."
+                ],
+                "ta": [
+                    "CM-KISAN தளத்தில் பதிவு நிலவரத்தைப் பார்த்து விவசாயி பதிவைத் தேர்ந்தெடுங்கள். பதிவு செய்ய AgriStack விவசாயி ID கட்டாயம் எனத் தளம் சொல்கிறது."
+                ],
+                "hi": [
+                    "सीएम-किसान पोर्टल पर पंजीकरण की स्थिति देखकर किसान पंजीकरण चुनें। पोर्टल के अनुसार एग्रीस्टैक किसान आईडी आवश्यक है।"
+                ]
+            },
+            "documents": {
+                "en": [
+                    "Prepare the AgriStack Farmer ID and valid ration card; use the portal's category checklist for land/landless status, identity and bank records before submission."
+                ],
+                "ta": [
+                    "AgriStack விவசாயி ID மற்றும் செல்லுபடியாகும் குடும்ப அட்டையைத் தயாராக வையுங்கள். நிலம்/நிலமற்ற நிலை, அடையாளம், வங்கி ஆவணங்களுக்கு உங்கள் பிரிவுக்கான அரசு பட்டியலைப் பாருங்கள்."
+                ],
+                "hi": [
+                    "एग्रीस्टैक किसान आईडी और वैध राशन कार्ड तैयार रखें। भूमि/भूमिहीन स्थिति, पहचान और बैंक रिकॉर्ड के लिए पोर्टल पर अपनी श्रेणी की सूची देखें।"
+                ]
+            }
+        },
+        "od-krishi-vidya": {
+            "sourceUrl": "https://agri.odisha.gov.in/en/schemes-agriculture/agriculture/cm-kisan",
+            "apply": {
+                "en": [
+                    "Read the scheme guideline on the Agriculture Department page. Check the current application window and choose the scheme on Odisha's State Scholarship Portal only when it is accepting applications."
+                ],
+                "ta": [
+                    "வேளாண்மைத் துறை தளத்தில் திட்ட வழிகாட்டியைப் படியுங்கள். ஒடிசா மாநில உதவித்தொகைத் தளத்தில் தற்போதைய விண்ணப்ப காலத்தைப் பார்த்து, திறந்திருந்தால் மட்டுமே திட்டத்தைத் தேர்வு செய்யுங்கள்."
+                ],
+                "hi": [
+                    "कृषि विभाग के पेज पर योजना के दिशानिर्देश पढ़ें। ओडिशा छात्रवृत्ति पोर्टल पर वर्तमान आवेदन अवधि देखें और आवेदन खुले हों तभी इस योजना को चुनें।"
+                ]
+            },
+            "documents": {
+                "en": [
+                    "The scholarship portal asks for student, academic, eligibility and bank information. Use the current scheme checklist for exact proof of a parent's CM-KISAN status and course enrollment."
+                ],
+                "ta": [
+                    "மாணவர், படிப்பு, தகுதி மற்றும் வங்கித் தகவல்களை உதவித்தொகைத் தளம் கேட்கிறது. பெற்றோரின் CM-KISAN நிலை, படிப்புச் சேர்க்கைக்கான சரியான சான்றுகளை நடப்பு பட்டியலில் பாருங்கள்."
+                ],
+                "hi": [
+                    "छात्रवृत्ति पोर्टल छात्र, पढ़ाई, पात्रता और बैंक की जानकारी माँगता है। माता-पिता की सीएम-किसान स्थिति और पाठ्यक्रम में प्रवेश का सही प्रमाण वर्तमान सूची में देखें।"
+                ]
+            }
+        },
+        "kl-kasp": {
+            "sourceUrl": "https://sha.kerala.gov.in/?lang=en",
+            "apply": {
+                "en": [
+                    "Contact the KASP counter at a listed hospital to check your family record and covered treatment. The State Health Agency links to participating hospitals."
+                ],
+                "ta": [
+                    "பட்டியலிடப்பட்ட மருத்துவமனையின் KASP உதவி மேசையில் குடும்பப் பதிவு மற்றும் சிகிச்சைப் பாதுகாப்பைச் சரிபார்க்கவும். அரசு சுகாதார முகமை பங்கேற்கும் மருத்துவமனைகளைப் பட்டியலிடுகிறது."
+                ],
+                "hi": [
+                    "सूचीबद्ध अस्पताल के KASP काउंटर पर परिवार का रिकॉर्ड और कवर होने वाला उपचार जाँचें। राज्य स्वास्थ्य एजेंसी शामिल अस्पतालों की सूची देती है।"
+                ]
+            },
+            "documents": {
+                "en": [
+                    "For verification, the guidelines list Aadhaar or accepted government ID, and ration card or accepted family ID. Ask the hospital about alternatives for your situation."
+                ],
+                "ta": [
+                    "ஆதார் அல்லது ஏற்கப்படும் அரசு அடையாளம், குடும்ப அட்டை அல்லது ஏற்கப்படும் குடும்ப அடையாளத்தை வழிகாட்டி குறிப்பிடுகிறது. உங்களுக்கான மாற்று சான்றுகளை மருத்துவமனையிடம் கேளுங்கள்."
+                ],
+                "hi": [
+                    "सत्यापन के लिए दिशानिर्देश आधार या मान्य सरकारी पहचान, और राशन कार्ड या मान्य पारिवारिक पहचान बताते हैं। अपने मामले में विकल्प अस्पताल से पूछें।"
+                ]
+            }
+        },
   "vetri-laptop": {
     "sourceUrl": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf",
     "apply": {

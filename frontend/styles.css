@@ -3730,3 +3730,17 @@ body {
 /* Status text never intercepts taps on the form behind it. */
 #speech-playback { pointer-events: none; }
 #speech-stop { pointer-events: auto; }
+
+/* Official discovery opens the government site, separate from profile results. */
+#official-scheme-directory { padding: 1rem; margin-block: 1rem; border: 1px solid currentColor; border-radius: .75rem; width: 100%; }
+#official-scheme-directory h3 { margin-bottom: .4rem; }
+#official-scheme-directory p { margin-bottom: .65rem; }
+#official-scheme-directory ul { display: flex; flex-wrap: wrap; gap: .25rem .9rem; list-style: none; padding: 0; }
+#official-scheme-directory a { display: inline-block; padding: .35rem 0; font-weight: 600; text-decoration: underline; }
+.scheme-catalog-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .6rem; margin-block: .7rem; }
+.scheme-catalog-filters label { display: grid; gap: .25rem; min-width: 0; text-align: start; }
+.scheme-catalog-filters select { width: 100%; min-height: 2.75rem; padding: .35rem; font: inherit; }
+.catalog-application-guide { margin-block: .5rem; }
+.catalog-application-guide summary { cursor: pointer; font-weight: 600; }
+.catalog-application-guide h4 { margin-top: .5rem; }
+.catalog-application-guide ol, .catalog-application-guide ul { padding-inline-start: 1.2rem; }

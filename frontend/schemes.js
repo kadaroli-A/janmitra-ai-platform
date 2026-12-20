@@ -4,6 +4,247 @@
    Where the form cannot check a requirement, direct users to the official source. */
 
 const VERIFIED_SCHEMES = {
+        "tn-uyegp": {
+            "id": "tn-uyegp",
+            "name": {
+                "en": "Unemployed Youth Employment Generation Programme (UYEGP)",
+                "ta": "வேலையில்லா இளைஞர் வேலைவாய்ப்பு உருவாக்கும் திட்டம்",
+                "hi": "बेरोजगार युवा रोजगार सृजन कार्यक्रम (UYEGP)"
+            },
+            "description": {
+                "en": "Tamil Nadu's bank-linked programme helps eligible unemployed people start a business. Rules include education, category-specific age, family income and local residence.",
+                "ta": "தகுதியுள்ள வேலையில்லாதவர்கள் தொழில் தொடங்க வங்கிக் கடனுடன் இணைந்த தமிழ்நாடு திட்டம். கல்வி, பிரிவுக்கு ஏற்ற வயது, குடும்ப வருமானம், வசிப்பிடம் ஆகிய நிபந்தனைகள் உண்டு.",
+                "hi": "तमिलनाडु की बैंक ऋण से जुड़ी योजना पात्र बेरोजगार लोगों को व्यवसाय शुरू करने में मदद करती है। शिक्षा, श्रेणी के अनुसार आयु, आय और निवास की शर्तें हैं।"
+            },
+            "criteria": {
+                "state": "tamil_nadu",
+                "minAge": 18,
+                "maxAge": 55,
+                "occupation": [
+                    "unemployed"
+                ]
+            },
+            "category": "employment",
+            "verify": [
+                "uyegp"
+            ],
+            "aliases": [
+                "uyegp",
+                "வேலையில்லா இளைஞர்"
+            ],
+            "officialUrl": "https://msmeonline.tn.gov.in/uyegp/",
+            "verifiedOn": "2026-12-20"
+        },
+        "tg-mahalaxmi-bus": {
+            "id": "tg-mahalaxmi-bus",
+            "name": {
+                "en": "Mahalaxmi free bus travel (Telangana)",
+                "ta": "மகாலட்சுமி இலவசப் பேருந்துப் பயணம் (தெலங்கானா)",
+                "hi": "महालक्ष्मी निःशुल्क बस यात्रा (तेलंगाना)"
+            },
+            "description": {
+                "en": "Free travel on specified state-run bus services within Telangana for Telangana-resident women, girls and transgender people. This guide covers bus travel, not the separate LPG benefit.",
+                "ta": "தெலங்கானாவைச் சேர்ந்த பெண்கள், சிறுமிகள் மற்றும் திருநங்கைகளுக்கு மாநிலத்துக்குள் குறிப்பிட்ட அரசுப் பேருந்துகளில் இலவசப் பயணம். இது பேருந்துக்கான வழிகாட்டி; சமையல் எரிவாயுச் சலுகைக்கானது அல்ல.",
+                "hi": "तेलंगाना निवासी महिलाओं, लड़कियों और ट्रांसजेंडर लोगों के लिए तय सरकारी बसों में राज्य के भीतर निःशुल्क यात्रा। यह गाइड केवल बस यात्रा के लिए है, LPG लाभ के लिए नहीं।"
+            },
+            "criteria": {
+                "state": "telangana",
+                "gender": "female"
+            },
+            "category": "transport",
+            "verify": [
+                "residency"
+            ],
+            "aliases": [
+                "telangana free bus",
+                "mahalaxmi free bus",
+                "maha lakshmi bus",
+                "மகாலட்சுமி பேருந்து"
+            ],
+            "officialUrl": "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
+            "verifiedOn": "2026-12-20"
+        },
+        "ka-shakti": {
+            "id": "ka-shakti",
+            "name": {
+                "en": "Shakti free bus travel (Karnataka)",
+                "ta": "சக்தி இலவசப் பேருந்துப் பயணம் (கர்நாடகா)",
+                "hi": "शक्ति निःशुल्क बस यात्रा (कर्नाटक)"
+            },
+            "description": {
+                "en": "Karnataka offers free travel to eligible state residents on covered government buses in the state. Luxury services are excluded; the rules also cover eligible transgender residents.",
+                "ta": "கர்நாடகாவில் தகுதியுள்ள மாநிலக் குடியிருப்போருக்குக் குறிப்பிட்ட அரசுப் பேருந்துகளில் இலவசப் பயணம். சொகுசுப் பேருந்துகள் சேராது; தகுதியுள்ள திருநங்கைகளும் திட்டத்தில் உள்ளனர்.",
+                "hi": "कर्नाटक में पात्र राज्य निवासियों को चुनी हुई सरकारी बसों में निःशुल्क यात्रा मिलती है। लग्जरी बसें शामिल नहीं हैं; पात्र ट्रांसजेंडर निवासी भी शामिल हैं।"
+            },
+            "criteria": {
+                "state": "karnataka",
+                "gender": "female"
+            },
+            "category": "transport",
+            "verify": [
+                "residency"
+            ],
+            "aliases": [
+                "shakti free bus",
+                "karnataka free bus",
+                "சக்தி பேருந்து"
+            ],
+            "officialUrl": "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/SSSNAR000324.pdf",
+            "verifiedOn": "2026-12-20"
+        },
+        "od-subhadra": {
+            "id": "od-subhadra",
+            "name": {
+                "en": "SUBHADRA (Odisha)",
+                "ta": "சுபத்ரா மகளிர் நிதியுதவி (ஒடிசா)",
+                "hi": "सुभद्रा (ओडिशा)"
+            },
+            "description": {
+                "en": "Odisha direct financial support for women who meet the scheme's age, economic and exclusion rules. The qualifying date and application intake must be checked officially.",
+                "ta": "வயது, பொருளாதாரத் தகுதி மற்றும் விலக்கு விதிகளைப் பூர்த்தி செய்யும் பெண்களுக்கு ஒடிசா நிதியுதவி. வயது கணக்கிடப்படும் தேதியையும் விண்ணப்ப நிலவரத்தையும் அரசு வழியில் உறுதிப்படுத்துங்கள்.",
+                "hi": "योजना की आयु, आर्थिक और अपवर्जन शर्तें पूरी करने वाली महिलाओं के लिए ओडिशा की आर्थिक सहायता। आयु की कटऑफ तारीख और आवेदन की स्थिति आधिकारिक तौर पर जाँचें।"
+            },
+            "criteria": {
+                "state": "odisha",
+                "gender": "female",
+                "minAge": 21,
+                "maxAge": 59
+            },
+            "category": "women",
+            "verify": [
+                "subhadra"
+            ],
+            "aliases": [
+                "subhadra",
+                "சுபத்ரா",
+                "सुभद्रा"
+            ],
+            "officialUrl": "https://wcd.odisha.gov.in/node/184943",
+            "verifiedOn": "2026-12-20"
+        },
+        "wb-kanyashree": {
+            "id": "wb-kanyashree",
+            "name": {
+                "en": "Kanyashree Prakalpa (K1/K2)",
+                "ta": "கன்யாஸ்ரீ கல்வி உதவி (மேற்கு வங்கம்)",
+                "hi": "कन्याश्री प्रकल्प (K1/K2)"
+            },
+            "description": {
+                "en": "West Bengal education support for eligible unmarried girls. K1 and K2 have different age bands; the institution checks age, schooling, unmarried status and other applicable rules.",
+                "ta": "மேற்கு வங்கத்தில் தகுதியுள்ள திருமணமாகாத மாணவிகளுக்கான கல்வி உதவி. K1, K2 வயது வரம்புகள் வேறு; வயது, படிப்பு, திருமண நிலை மற்றும் மற்ற விதிகளைக் கல்வி நிறுவனம் சரிபார்க்கும்.",
+                "hi": "पश्चिम बंगाल की पात्र अविवाहित छात्राओं के लिए शिक्षा सहायता। K1 और K2 की आयु सीमाएँ अलग हैं। संस्था आयु, पढ़ाई, वैवाहिक स्थिति और अन्य नियमों की जाँच करती है।"
+            },
+            "criteria": {
+                "state": "west_bengal",
+                "minAge": 13,
+                "maxAge": 18,
+                "occupation": [
+                    "student"
+                ],
+                "gender": "female"
+            },
+            "category": "education",
+            "verify": [
+                "kanyashree"
+            ],
+            "aliases": [
+                "kanyashree",
+                "கன்யாஸ்ரீ",
+                "कन्याश्री"
+            ],
+            "officialUrl": "https://purbamedinipur.gov.in/kanyashree/",
+            "verifiedOn": "2026-12-20"
+        },
+        "od-cm-kisan": {
+            "id": "od-cm-kisan",
+            "name": {
+                "en": "CM-KISAN (Odisha)",
+                "ta": "முதலமைச்சர் கிசான் (ஒடிசா)",
+                "hi": "सीएम-किसान (ओडिशा)"
+            },
+            "description": {
+                "en": "Odisha's programme supports eligible small and marginal farmers and certain landless agricultural households. It is separate from the central PM-KISAN programme.",
+                "ta": "ஒடிசாவில் தகுதியுள்ள சிறு, குறு விவசாயிகளுக்கும் குறிப்பிட்ட நிலமற்ற விவசாயக் குடும்பங்களுக்கும் உதவும் திட்டம். மத்திய PM-KISAN திட்டம் வேறு.",
+                "hi": "ओडिशा की योजना पात्र छोटे और सीमांत किसानों तथा कुछ भूमिहीन कृषि परिवारों को सहायता देती है। यह केंद्र की पीएम-किसान योजना से अलग है।"
+            },
+            "criteria": {
+                "state": "odisha",
+                "occupation": [
+                    "farmer"
+                ]
+            },
+            "category": "agriculture",
+            "verify": [
+                "farmerRecord"
+            ],
+            "aliases": [
+                "odisha cm kisan",
+                "cm-kisan odisha",
+                "ஒடிசா கிசான்",
+                "cm kisan",
+                "cm-kisan"
+            ],
+            "officialUrl": "https://cmkisan.odisha.gov.in/",
+            "verifiedOn": "2026-12-20"
+        },
+        "od-krishi-vidya": {
+            "id": "od-krishi-vidya",
+            "name": {
+                "en": "Krishi Vidya Nidhi Scholarship (Odisha)",
+                "ta": "கிருஷி வித்யா நிதி கல்வி உதவி (ஒடிசா)",
+                "hi": "कृषि विद्या निधि छात्रवृत्ति (ओडिशा)"
+            },
+            "description": {
+                "en": "Scholarship route for children of eligible CM-KISAN beneficiaries studying in covered courses. Being an Odisha student alone is not enough.",
+                "ta": "CM-KISAN திட்டத்தின் தகுதியுள்ள பயனாளிகளின் பிள்ளைகள் அங்கீகரிக்கப்பட்ட படிப்புகளில் பயிலும்போது உதவும் திட்டம். ஒடிசாவில் மாணவராக இருப்பது மட்டும் போதாது.",
+                "hi": "पात्र सीएम-किसान लाभार्थियों के बच्चों के लिए तय पाठ्यक्रमों की छात्रवृत्ति। केवल ओडिशा का छात्र होना पर्याप्त नहीं है।"
+            },
+            "criteria": {
+                "state": "odisha",
+                "occupation": [
+                    "student"
+                ]
+            },
+            "category": "education",
+            "verify": [
+                "farmerScholarship"
+            ],
+            "aliases": [
+                "krishi vidya nidhi",
+                "கிருஷி வித்யா நிதி"
+            ],
+            "officialUrl": "https://agri.odisha.gov.in/en/schemes-agriculture/agriculture/cm-kisan",
+            "verifiedOn": "2026-12-20"
+        },
+        "kl-kasp": {
+            "id": "kl-kasp",
+            "name": {
+                "en": "Karunya Arogya Suraksha Padhathi (KASP)",
+                "ta": "காருண்யா மருத்துவப் பாதுகாப்புத் திட்டம் (கேரளா)",
+                "hi": "कारुण्य आरोग्य सुरक्षा पद्धति (केरल)"
+            },
+            "description": {
+                "en": "Kerala's hospitalisation coverage for eligible families. This listing is for browsing: living in Kerala does not confirm the family is on the beneficiary list.",
+                "ta": "தகுதியுள்ள குடும்பங்களுக்கான கேரள மருத்துவமனைச் சிகிச்சைப் பாதுகாப்பு. இது பொதுத் தேடலுக்கான பதிவு; கேரளாவில் வசிப்பதால் மட்டும் குடும்பத் தகுதி உறுதியாகாது.",
+                "hi": "पात्र परिवारों के लिए केरल की अस्पताल उपचार योजना। यह खोज के लिए है; केवल केरल में रहने से लाभार्थी सूची में नाम की पुष्टि नहीं होती।"
+            },
+            "criteria": {
+                "state": "kerala"
+            },
+            "category": "health",
+            "verify": [
+                "kasp"
+            ],
+            "aliases": [
+                "kerala kasp",
+                "karunya arogya",
+                "காருண்யா"
+            ],
+            "officialUrl": "https://sha.kerala.gov.in/?lang=en",
+            "verifiedOn": "2026-12-20",
+            "discoveryOnly": true,
+            "browseOnly": true
+        },
     "vetri-laptop": {
         "id": "vetri-laptop",
         "name": {
@@ -839,44 +1080,10 @@ function isPotentialScam(input) {
  * Get relevant schemes based on user profile
  */
 function getRelevantSchemes(userProfile) {
-    const relevant = [];
-    
-    for (const [id, scheme] of Object.entries(VERIFIED_SCHEMES)) {
-        if (scheme.browseOnly) continue;
-        const criteria = scheme.criteria;
-        let score = 0;
-        let isMatch = true;
-
-        // Age check
-        if (userProfile.age !== null) {
-            if (criteria.minAge !== undefined && userProfile.age < criteria.minAge) isMatch = false;
-            if (criteria.maxAge !== undefined && userProfile.age > criteria.maxAge) isMatch = false;
-            if (isMatch) score += 2;
-        }
-
-        // Occupation check
-        if (userProfile.occupation && criteria.occupation) {
-            if (!criteria.occupation.includes("any") && !criteria.occupation.includes(userProfile.occupation)) {
-                isMatch = false;
-            } else {
-                score += 3;
-            }
-        }
-
-        // Gender check
-        if (criteria.gender !== "any" && userProfile.gender) {
-            if (criteria.gender !== userProfile.gender) {
-                isMatch = false;
-            } else {
-                score += 2;
-            }
-        }
-
-        if (isMatch) {
-            relevant.push({ ...scheme, score });
-        }
-    }
-
-    relevant.sort((a, b) => b.score - a.score);
-    return relevant.slice(0, 5);
+    return Object.values(VERIFIED_SCHEMES)
+        .map(scheme => ({ scheme, assessment: checkEligibility(userProfile, scheme, 'en') }))
+        .filter(({ assessment }) => assessment.profile_match)
+        .sort((a, b) => b.assessment.match_fields.length - a.assessment.match_fields.length)
+        .slice(0, 5)
+        .map(({ scheme }) => scheme);
 }
