@@ -95,10 +95,11 @@ const SCHEME_IMAGES = {
         "note": "Official ELCOT banner available via linked site; not republished."
     },
     "pudhumai-penn": {
-        "source": "https://tnsocialwelfare.tn.gov.in/website-345/en",
-        "credit": "Tamil Nadu Social Welfare Department",
-        "officialImage": "https://tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2026-10/27.8.26_social_0.png",
-        "note": "Source identifies the programme; local image retrieval was unavailable."
+        "file": "assets/scheme-images/pudhumai-penn.jpg",
+        "source": "https://www.tnsocialwelfare.tn.gov.in/en",
+        "credit": "Tamil Nadu Social Welfare & Women Empowerment Department",
+        "policy": "https://tnsocialwelfare.tn.gov.in/en/copyright-policy",
+        "original": "https://www.tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2026-10/27.8.26_social_0.png"
     },
     "thozhi-hostel": {
         "source": "https://www.tnwwhcl.in/ta/gallery",
@@ -119,5 +120,12 @@ const SCHEME_IMAGES = {
     "tn-first-graduate": {
         "source": "https://www.dte.tn.gov.in/schemes-engineering-students",
         "credit": "Tamil Nadu Directorate of Technical Education"
+    },
+    "tn-girl-child-protection": {
+        "file": "assets/scheme-images/tn-girl-child-protection.jpg",
+        "source": "https://www.tnsocialwelfare.tn.gov.in/en",
+        "credit": "Tamil Nadu Social Welfare & Women Empowerment Department",
+        "policy": "https://tnsocialwelfare.tn.gov.in/en/copyright-policy",
+        "original": "https://www.tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/girl_child_protection.jpg"
     }
 };
