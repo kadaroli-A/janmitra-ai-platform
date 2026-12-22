@@ -42,7 +42,7 @@ with sync_playwright() as p:
     catalog = page.locator("#local-scheme-catalog")
     assert catalog.is_visible()
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
-    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 74')
+    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 92')
     catalog.locator('#catalog-grouping').select_option('category')
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='கல்வி').count() == 1
     assert not catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count()

@@ -294,3 +294,17 @@ test('known student and family land facts exclude incompatible schemes without a
     assert.equal(check('tn-tribal-scholarship',{}).profile_match,false);
     assert.equal(check('pm-kisan',{occupation:'farmer',familyLand:'no'}).profile_match,false);
 });
+
+test('Tamil Nadu pensions and other new records require specific recipient facts', () => {
+    const assess=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+    const elder={age:70,occupation:'retired',gender:'female',state:'Tamil Nadu'};
+    assert.equal(assess('tn-ignoaps',elder).status,'verify_official');
+    assert.equal(assess('tn-ignoaps',{...elder,state:'Kerala'}).profile_match,false);
+    assert.equal(assess('tn-ignoaps',{...elder,age:50}).profile_match,false);
+    for(const id of ['tn-ignwps','tn-igndaps','tn-disability-pension','tn-destitute-widow-pension','tn-uzhavar-old-age-pension','tn-deserted-women-pension','tn-unmarried-women-pension','tn-jssk']) assert.equal(assess(id,elder).profile_match,false,id);
+    const unemployed={age:22,occupation:'unemployed',state:'Tamil Nadu',annualFamilyIncome:70000};
+    assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
+    assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
+    assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),92);
+});

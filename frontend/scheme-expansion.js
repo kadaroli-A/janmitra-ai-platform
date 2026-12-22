@@ -2181,5 +2181,945 @@ const SCHEME_EXPANSION = [
     "hi": "समुदाय, सिलाई ज्ञान, आय और पूर्व मशीन लाभ"
   },
   "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-ignoaps",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 60
+  },
+  "browseOnly": false,
+  "officialUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [
+    "old age pension",
+    "முதியோர் உதவித்தொகை",
+    "முதியோர் ஓய்வூதியம்"
+  ],
+  "name": {
+    "en": "Indira Gandhi National Old Age Pension (Tamil Nadu)",
+    "ta": "இந்திரா காந்தி தேசிய முதியோர் ஓய்வூதியம் (தமிழ்நாடு)",
+    "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन (तमिलनाडु)"
+  },
+  "description": {
+    "en": "Tamil Nadu administers ₹1,200/month pension for destitute BPL residents aged 60 and above.",
+    "ta": "வறுமைக்கோட்டிற்கு கீழுள்ள ஆதரவற்ற 60 வயது மற்றும் அதற்கு மேற்பட்ட தமிழக குடியிருப்பாளர்களுக்கு மாதம் ₹1,200 ஓய்வூதியம்.",
+    "hi": "तमिलनाडु में 60 वर्ष या अधिक के निराश्रित BPL निवासियों के लिए ₹1,200 मासिक पेंशन."
+  },
+  "apply": {
+    "en": [
+      "Ask an authorized e-Sevai centre for IGNOAPS. Apply under the correct pension category with supporting documents. Keep the acknowledgment; Revenue officials verify the claim and the Special Tahsildar (Social Security) decides."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட இ-சேவை மையத்தில் இந்திரா காந்தி தேசிய முதியோர் ஓய்வூதியம் (தமிழ்நாடு) விண்ணப்பத்தை கேளுங்கள். பொருந்தும் ஆவணங்களுடன் பதிவு செய்து ஒப்புகை எண்ணைப் பாதுகாக்கவும். வருவாய்த்துறை சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியர் முடிவு செய்வார்."
+    ],
+    "hi": [
+      "अधिकृत ई-सेवई केंद्र पर IGNOAPS की सही श्रेणी में आवेदन और दस्तावेज़ दें। पावती रखें; राजस्व सत्यापन के बाद विशेष तहसीलदार (सामाजिक सुरक्षा) निर्णय लेते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Photograph, ration card/address proof, self-declaration, specified identity and account proof for the official application. Confirm accepted age and BPL/destitution proof with the centre."
+    ],
+    "ta": [
+      "புகைப்படம், குடும்ப அட்டை/முகவரி, உறுதிமொழி, அதிகாரப்பூர்வ விண்ணப்பத்திற்கான உரிய அடையாள/வங்கிச் சான்று. வயது, வறுமைக்கோடு/ஆதரவற்ற நிலை சான்றை மையத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "फोटो, राशन कार्ड/पता, स्वघोषणा, आधिकारिक आवेदन हेतु निर्दिष्ट पहचान और खाता प्रमाण। आयु, BPL और निराश्रित स्थिति का स्वीकार्य प्रमाण केंद्र से पूछें."
+    ]
+  },
+  "verification": {
+    "en": "age, destitution, BPL status and local verification",
+    "ta": "வயது, ஆதரவற்ற நிலை, வறுமைக்கோடு, உள்ளூர் சரிபார்ப்பு",
+    "hi": "आयु, निराश्रित स्थिति, BPL और स्थानीय सत्यापन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-ignwps",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 40,
+    "gender": "female"
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Indira Gandhi National Widow Pension (Tamil Nadu)",
+    "ta": "இந்திரா காந்தி தேசிய விதவை ஓய்வூதியம்",
+    "hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन (तमिलनाडु)"
+  },
+  "description": {
+    "en": "₹1,200/month for eligible destitute BPL widows aged 40 and above.",
+    "ta": "40 வயது மேற்பட்ட வறுமைக்கோட்டிற்கு கீழுள்ள தகுதியான ஆதரவற்ற விதவைகளுக்கு மாதம் ₹1,200.",
+    "hi": "40 वर्ष या अधिक की पात्र निराश्रित BPL विधवाओं को ₹1,200 प्रतिमाह."
+  },
+  "apply": {
+    "en": [
+      "Ask an authorized e-Sevai centre for IGNWPS. Apply under the correct pension category with supporting documents. Keep the acknowledgment; Revenue officials verify the claim and the Special Tahsildar (Social Security) decides."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட இ-சேவை மையத்தில் இந்திரா காந்தி தேசிய விதவை ஓய்வூதியம் விண்ணப்பத்தை கேளுங்கள். பொருந்தும் ஆவணங்களுடன் பதிவு செய்து ஒப்புகை எண்ணைப் பாதுகாக்கவும். வருவாய்த்துறை சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியர் முடிவு செய்வார்."
+    ],
+    "hi": [
+      "अधिकृत ई-सेवई केंद्र पर IGNWPS की सही श्रेणी में आवेदन और दस्तावेज़ दें। पावती रखें; राजस्व सत्यापन के बाद विशेष तहसीलदार (सामाजिक सुरक्षा) निर्णय लेते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Photograph, ration card/address proof, self-declaration, specified identity and account proof for the official application. Confirm accepted widowhood, death and BPL/destitution evidence with the social-security office."
+    ],
+    "ta": [
+      "புகைப்படம், குடும்ப அட்டை/முகவரி, உறுதிமொழி, அதிகாரப்பூர்வ விண்ணப்பத்திற்கான உரிய அடையாள/வங்கிச் சான்று. விதவை நிலை, இறப்பு மற்றும் வறுமைக்கோடு/ஆதரவற்ற நிலையைக் காட்டும் சான்றுகளைக் கேளுங்கள்."
+    ],
+    "hi": [
+      "फोटो, राशन कार्ड/पता, स्वघोषणा, आधिकारिक आवेदन हेतु निर्दिष्ट पहचान और खाता प्रमाण। विधवा, मृत्यु तथा BPL/निराश्रित प्रमाण की सूची कार्यालय से लें."
+    ]
+  },
+  "verification": {
+    "en": "widow status, destitution and BPL",
+    "ta": "விதவை, ஆதரவற்ற நிலை, வறுமைக்கோடு",
+    "hi": "विधवा स्थिति, निराश्रित एवं BPL"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-igndaps",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 18
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Indira Gandhi National Disability Pension (Tamil Nadu)",
+    "ta": "இந்திரா காந்தி தேசிய மாற்றுத்திறனாளி ஓய்வூதியம்",
+    "hi": "इंदिरा गांधी राष्ट्रीय दिव्यांग पेंशन (तमिलनाडु)"
+  },
+  "description": {
+    "en": "Eligible BPL persons aged 18+ with disability of at least 80% receive ₹1,500/month in Tamil Nadu.",
+    "ta": "18 வயது மேற்பட்ட வறுமைக்கோட்டிற்கு கீழுள்ள 80% அல்லது அதற்கு மேற்பட்ட மாற்றுத்திறனாளிகளுக்கு மாதம் ₹1,500.",
+    "hi": "18+ BPL व्यक्ति जिनकी दिव्यांगता कम से कम 80% है, तमिलनाडु में ₹1,500 प्रतिमाह."
+  },
+  "apply": {
+    "en": [
+      "Ask an authorized e-Sevai centre for IGNDAPS. Apply under the correct pension category with supporting documents. Keep the acknowledgment; Revenue officials verify the claim and the Special Tahsildar (Social Security) decides."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட இ-சேவை மையத்தில் இந்திரா காந்தி தேசிய மாற்றுத்திறனாளி ஓய்வூதியம் விண்ணப்பத்தை கேளுங்கள். பொருந்தும் ஆவணங்களுடன் பதிவு செய்து ஒப்புகை எண்ணைப் பாதுகாக்கவும். வருவாய்த்துறை சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியர் முடிவு செய்வார்."
+    ],
+    "hi": [
+      "अधिकृत ई-सेवई केंद्र पर IGNDAPS की सही श्रेणी में आवेदन और दस्तावेज़ दें। पावती रखें; राजस्व सत्यापन के बाद विशेष तहसीलदार (सामाजिक सुरक्षा) निर्णय लेते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Photograph, ration card/address proof, self-declaration, specified identity and account proof for the official application. Confirm the accepted disability certificate/ID and BPL evidence for this national pension."
+    ],
+    "ta": [
+      "புகைப்படம், குடும்ப அட்டை/முகவரி, உறுதிமொழி, அதிகாரப்பூர்வ விண்ணப்பத்திற்கான உரிய அடையாள/வங்கிச் சான்று. இத்திட்டத்திற்கு ஏற்ற மாற்றுத்திறன் சான்று/அட்டை மற்றும் வறுமைக்கோடு ஆதாரத்தை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "फोटो, राशन कार्ड/पता, स्वघोषणा, आधिकारिक आवेदन हेतु निर्दिष्ट पहचान और खाता प्रमाण। इस राष्ट्रीय पेंशन के लिए दिव्यांग प्रमाण/आईडी तथा BPL प्रमाण जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "certified disability percentage and BPL",
+    "ta": "மாற்றுத்திறன் சதவீதம் மற்றும் வறுமைக்கோடு",
+    "hi": "प्रमाणित दिव्यांगता प्रतिशत एवं BPL"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-disability-pension",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 18
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Tamil Nadu Differently Abled Pension",
+    "ta": "தமிழ்நாடு மாற்றுத்திறனாளிகள் ஓய்வூதியம்",
+    "hi": "तमिलनाडु दिव्यांग पेंशन"
+  },
+  "description": {
+    "en": "State pension ₹1,500/month; age 18+, certified disability ≥40%, unemployed or private/self-employed with annual income up to ₹3 lakh as per CRA rules.",
+    "ta": "மாதம் ₹1,500; 18 வயது மேல், 40% அல்லது மேற்பட்ட மாற்றுத்திறன். வேலையற்றவர் அல்லது தனியார்/சுய தொழிலில் ஆண்டு வருமானம் ₹3 லட்சம் வரை.",
+    "hi": "राज्य पेंशन ₹1,500/माह; 18+, प्रमाणित दिव्यांगता ≥40%; बेरोजगार या निजी/स्वरोजगार में वार्षिक आय ₹3 लाख तक."
+  },
+  "apply": {
+    "en": [
+      "Ask an authorized e-Sevai centre for Differently Abled Pension. Apply under the correct pension category with supporting documents. Keep the acknowledgment; Revenue officials verify the claim and the Special Tahsildar (Social Security) decides."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட இ-சேவை மையத்தில் தமிழ்நாடு மாற்றுத்திறனாளிகள் ஓய்வூதியம் விண்ணப்பத்தை கேளுங்கள். பொருந்தும் ஆவணங்களுடன் பதிவு செய்து ஒப்புகை எண்ணைப் பாதுகாக்கவும். வருவாய்த்துறை சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியர் முடிவு செய்வார்."
+    ],
+    "hi": [
+      "अधिकृत ई-सेवई केंद्र पर Differently Abled Pension की सही श्रेणी में आवेदन और दस्तावेज़ दें। पावती रखें; राजस्व सत्यापन के बाद विशेष तहसीलदार (सामाजिक सुरक्षा) निर्णय लेते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Photograph, ration card/address proof, self-declaration, specified identity and account proof for the official application. Disability identity card and employment/income evidence as applicable."
+    ],
+    "ta": [
+      "புகைப்படம், குடும்ப அட்டை/முகவரி, உறுதிமொழி, அதிகாரப்பூர்வ விண்ணப்பத்திற்கான உரிய அடையாள/வங்கிச் சான்று. மாற்றுத்திறனாளர் அடையாள அட்டை, பொருந்தும் வேலை/வருமான ஆதாரம்."
+    ],
+    "hi": [
+      "फोटो, राशन कार्ड/पता, स्वघोषणा, आधिकारिक आवेदन हेतु निर्दिष्ट पहचान और खाता प्रमाण। दिव्यांग पहचान कार्ड और लागू रोजगार/आय प्रमाण."
+    ]
+  },
+  "verification": {
+    "en": "disability, employment and applicable income rule",
+    "ta": "மாற்றுத்திறன், வேலை மற்றும் வருமான விதி",
+    "hi": "दिव्यांगता, रोजगार तथा आय नियम"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-destitute-widow-pension",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 18,
+    "gender": "female"
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Destitute Widow Pension",
+    "ta": "ஆதரவற்ற விதவை ஓய்வூதியம்",
+    "hi": "निराश्रित विधवा पेंशन"
+  },
+  "description": {
+    "en": "₹1,200/month state pension for destitute widows aged 18+, with immovable assets not above ₹1 lakh under CRA rules; government-allotted free housing is excluded from this asset test.",
+    "ta": "ஆதரவற்ற விதவை 18 வயது மேல்; அசையாச் சொத்து ₹1 லட்சத்துக்கு மிகாமல் இருந்தால் மாதம் ₹1,200. அரசு இலவச வீடு சொத்து கணக்கில் இல்லை.",
+    "hi": "18+ निराश्रित विधवा, अचल संपत्ति ₹1 लाख तक; राज्य पेंशन ₹1,200/माह। सरकारी निःशुल्क आवास संपत्ति गणना में शामिल नहीं."
+  },
+  "apply": {
+    "en": [
+      "Ask an authorized e-Sevai centre for DWPS. Apply under the correct pension category with supporting documents. Keep the acknowledgment; Revenue officials verify the claim and the Special Tahsildar (Social Security) decides."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட இ-சேவை மையத்தில் ஆதரவற்ற விதவை ஓய்வூதியம் விண்ணப்பத்தை கேளுங்கள். பொருந்தும் ஆவணங்களுடன் பதிவு செய்து ஒப்புகை எண்ணைப் பாதுகாக்கவும். வருவாய்த்துறை சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியர் முடிவு செய்வார்."
+    ],
+    "hi": [
+      "अधिकृत ई-सेवई केंद्र पर DWPS की सही श्रेणी में आवेदन और दस्तावेज़ दें। पावती रखें; राजस्व सत्यापन के बाद विशेष तहसीलदार (सामाजिक सुरक्षा) निर्णय लेते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Photograph, ration card/address proof, self-declaration, specified identity and account proof for the official application. Death/widow certificate and evidence of destitution and assets as prescribed."
+    ],
+    "ta": [
+      "புகைப்படம், குடும்ப அட்டை/முகவரி, உறுதிமொழி, அதிகாரப்பூர்வ விண்ணப்பத்திற்கான உரிய அடையாள/வங்கிச் சான்று. மரண/விதவைச் சான்று, ஆதரவற்ற நிலை மற்றும் சொத்துச் சான்றுகள்."
+    ],
+    "hi": [
+      "फोटो, राशन कार्ड/पता, स्वघोषणा, आधिकारिक आवेदन हेतु निर्दिष्ट पहचान और खाता प्रमाण। मृत्यु/विधवा प्रमाण तथा निराश्रित स्थिति और संपत्ति के प्रमाण."
+    ]
+  },
+  "verification": {
+    "en": "widow status, destitution and assets",
+    "ta": "விதவை, ஆதரவற்ற நிலை, சொத்து",
+    "hi": "विधवा स्थिति, निराश्रित और संपत्ति"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-uzhavar-old-age-pension",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 60
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Chief Minister’s Uzhavar Protection Old Age Pension",
+    "ta": "முதலமைச்சரின் உழவர் பாதுகாப்பு முதியோர் ஓய்வூதியம்",
+    "hi": "मुख्यमंत्री उझावर सुरक्षा वृद्धावस्था पेंशन"
+  },
+  "description": {
+    "en": "State pension ₹1,200/month for eligible destitute landless agricultural labourers aged 60+, immovable assets up to ₹1 lakh under CRA rules.",
+    "ta": "60 வயது மேற்பட்ட ஆதரவற்ற நிலமற்ற விவசாயத் தொழிலாளர்கள்; அசையாச் சொத்து ₹1 லட்சம் வரை; மாதம் ₹1,200.",
+    "hi": "60+ निराश्रित भूमिहीन कृषि मजदूर, अचल संपत्ति ₹1 लाख तक; ₹1,200/माह राज्य पेंशन."
+  },
+  "apply": {
+    "en": [
+      "Ask an authorized e-Sevai centre for CMUPT OAP. Apply under the correct pension category with supporting documents. Keep the acknowledgment; Revenue officials verify the claim and the Special Tahsildar (Social Security) decides."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட இ-சேவை மையத்தில் முதலமைச்சரின் உழவர் பாதுகாப்பு முதியோர் ஓய்வூதியம் விண்ணப்பத்தை கேளுங்கள். பொருந்தும் ஆவணங்களுடன் பதிவு செய்து ஒப்புகை எண்ணைப் பாதுகாக்கவும். வருவாய்த்துறை சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியர் முடிவு செய்வார்."
+    ],
+    "hi": [
+      "अधिकृत ई-सेवई केंद्र पर CMUPT OAP की सही श्रेणी में आवेदन और दस्तावेज़ दें। पावती रखें; राजस्व सत्यापन के बाद विशेष तहसीलदार (सामाजिक सुरक्षा) निर्णय लेते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Photograph, ration card/address proof, self-declaration, specified identity and account proof for the official application. Uzhavar Protection membership card and proof of landless labourer status, destitution and assets."
+    ],
+    "ta": [
+      "புகைப்படம், குடும்ப அட்டை/முகவரி, உறுதிமொழி, அதிகாரப்பூர்வ விண்ணப்பத்திற்கான உரிய அடையாள/வங்கிச் சான்று. உழவர் பாதுகாப்பு உறுப்பினர் அட்டை, நிலமற்ற தொழிலாளர்/ஆதரவற்ற நிலை/சொத்து ஆதாரம்."
+    ],
+    "hi": [
+      "फोटो, राशन कार्ड/पता, स्वघोषणा, आधिकारिक आवेदन हेतु निर्दिष्ट पहचान और खाता प्रमाण। उझावर सुरक्षा सदस्यता कार्ड, भूमिहीन मजदूर, निराश्रित और संपत्ति प्रमाण."
+    ]
+  },
+  "verification": {
+    "en": "membership, landless labour status, age and assets",
+    "ta": "உறுப்பினர், நிலமற்ற தொழிலாளர், வயது, சொத்து",
+    "hi": "सदस्यता, भूमिहीन मजदूर, आयु और संपत्ति"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-deserted-women-pension",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 30,
+    "gender": "female"
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Destitute Deserted Women Pension",
+    "ta": "ஆதரவற்ற கணவரால் கைவிடப்பட்ட பெண்கள் ஓய்வூதியம்",
+    "hi": "निराश्रित परित्यक्ता महिला पेंशन"
+  },
+  "description": {
+    "en": "₹1,200/month for destitute women aged 30+, legally divorced, deserted for at least five years or legally separated through court; immovable assets ≤₹1 lakh, excluding government-allotted free housing.",
+    "ta": "30 வயது மேல், சட்டப்பூர்வ விவாகரத்து அல்லது குறைந்தது 5 ஆண்டுகள் கைவிடப்பட்டவர் அல்லது நீதிமன்றப் பிரிவுச் சான்று உடைய ஆதரவற்ற பெண்கள்; அசையாச் சொத்து ₹1 லட்சம் வரை, மாதம் ₹1,200.",
+    "hi": "30+ निराश्रित महिला, कानूनी तलाक/कम से कम 5 वर्ष परित्याग/अदालती पृथक्करण; अचल संपत्ति ₹1 लाख तक, ₹1,200/माह."
+  },
+  "apply": {
+    "en": [
+      "Ask an authorized e-Sevai centre for DDWPS. Apply under the correct pension category with supporting documents. Keep the acknowledgment; Revenue officials verify the claim and the Special Tahsildar (Social Security) decides."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட இ-சேவை மையத்தில் ஆதரவற்ற கணவரால் கைவிடப்பட்ட பெண்கள் ஓய்வூதியம் விண்ணப்பத்தை கேளுங்கள். பொருந்தும் ஆவணங்களுடன் பதிவு செய்து ஒப்புகை எண்ணைப் பாதுகாக்கவும். வருவாய்த்துறை சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியர் முடிவு செய்வார்."
+    ],
+    "hi": [
+      "अधिकृत ई-सेवई केंद्र पर DDWPS की सही श्रेणी में आवेदन और दस्तावेज़ दें। पावती रखें; राजस्व सत्यापन के बाद विशेष तहसीलदार (सामाजिक सुरक्षा) निर्णय लेते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Photograph, ration card/address proof, self-declaration, specified identity and account proof for the official application. Court order/separation or accepted desertion evidence, and prescribed asset/destitution proof."
+    ],
+    "ta": [
+      "புகைப்படம், குடும்ப அட்டை/முகவரி, உறுதிமொழி, அதிகாரப்பூர்வ விண்ணப்பத்திற்கான உரிய அடையாள/வங்கிச் சான்று. நீதிமன்ற உத்தரவு/பிரிவு அல்லது கைவிடப்பட்ட நிலை ஆதாரம்; சொத்து/ஆதரவற்ற நிலை சான்று."
+    ],
+    "hi": [
+      "फोटो, राशन कार्ड/पता, स्वघोषणा, आधिकारिक आवेदन हेतु निर्दिष्ट पहचान और खाता प्रमाण। अदालत आदेश/पृथक्करण या स्वीकार्य परित्याग प्रमाण, संपत्ति/निराश्रित प्रमाण."
+    ]
+  },
+  "verification": {
+    "en": "marital circumstances and duration, assets and destitution",
+    "ta": "திருமண நிலை/காலம், சொத்து, ஆதரவற்ற நிலை",
+    "hi": "वैवाहिक स्थिति/अवधि, संपत्ति और निराश्रित स्थिति"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-unmarried-women-pension",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 50,
+    "gender": "female"
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/about_schemes_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Destitute Unmarried Women Pension",
+    "ta": "ஆதரவற்ற திருமணமாகாத பெண்கள் ஓய்வூதியம்",
+    "hi": "निराश्रित अविवाहित महिला पेंशन"
+  },
+  "description": {
+    "en": "₹1,200/month state pension for destitute never-married women aged 50+, with immovable assets not above ₹1 lakh under CRA rules.",
+    "ta": "50 வயது மேற்பட்ட ஆதரவற்ற திருமணமாகாத பெண்கள்; அசையாச் சொத்து ₹1 லட்சம் வரை; மாதம் ₹1,200.",
+    "hi": "50+ निराश्रित अविवाहित महिला, अचल संपत्ति ₹1 लाख तक; राज्य पेंशन ₹1,200/माह."
+  },
+  "apply": {
+    "en": [
+      "Ask an authorized e-Sevai centre for UWPS. Apply under the correct pension category with supporting documents. Keep the acknowledgment; Revenue officials verify the claim and the Special Tahsildar (Social Security) decides."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட இ-சேவை மையத்தில் ஆதரவற்ற திருமணமாகாத பெண்கள் ஓய்வூதியம் விண்ணப்பத்தை கேளுங்கள். பொருந்தும் ஆவணங்களுடன் பதிவு செய்து ஒப்புகை எண்ணைப் பாதுகாக்கவும். வருவாய்த்துறை சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியர் முடிவு செய்வார்."
+    ],
+    "hi": [
+      "अधिकृत ई-सेवई केंद्र पर UWPS की सही श्रेणी में आवेदन और दस्तावेज़ दें। पावती रखें; राजस्व सत्यापन के बाद विशेष तहसीलदार (सामाजिक सुरक्षा) निर्णय लेते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Photograph, ration card/address proof, self-declaration, specified identity and account proof for the official application. Confirm proof of never-married and destitute status and immovable assets with the district social-security office."
+    ],
+    "ta": [
+      "புகைப்படம், குடும்ப அட்டை/முகவரி, உறுதிமொழி, அதிகாரப்பூர்வ விண்ணப்பத்திற்கான உரிய அடையாள/வங்கிச் சான்று. திருமணமாகாத/ஆதரவற்ற நிலை மற்றும் சொத்து சான்றுப் பட்டியலை மாவட்ட அலுவலகத்தில் உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "फोटो, राशन कार्ड/पता, स्वघोषणा, आधिकारिक आवेदन हेतु निर्दिष्ट पहचान और खाता प्रमाण। अविवाहित/निराश्रित स्थिति और अचल संपत्ति प्रमाण जिला कार्यालय से जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "never married, age, destitution and assets",
+    "ta": "திருமணமாகாத நிலை, வயது, ஆதரவற்ற நிலை, சொத்து",
+    "hi": "अविवाहित, आयु, निराश्रित और संपत्ति"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-unemployment-assistance",
+  "state": "tamil_nadu",
+  "category": "employment",
+  "criteria": {
+    "occupation": [
+      "unemployed"
+    ],
+    "maxAge": 45,
+    "maxAnnualIncome": 72000
+  },
+  "browseOnly": false,
+  "officialUrl": "https://www.employmentexchange.tn.gov.in/pdf/FAQ.pdf",
+  "statusSourceUrl": "https://labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2025_26.pdf",
+  "documentsSourceUrl": "https://www.employmentexchange.tn.gov.in/pdf/FAQ.pdf",
+  "aliases": [],
+  "name": {
+    "en": "Tamil Nadu Unemployment Assistance",
+    "ta": "தமிழ்நாடு வேலையின்மை உதவித்தொகை",
+    "hi": "तमिलनाडु बेरोजगारी सहायता"
+  },
+  "description": {
+    "en": "Educated unemployed people on the live District Employment register for at least five years; family income up to ₹72,000, age up to 40 (45 for SC/ST). Monthly ₹200–₹600 depending on qualification, paid quarterly for up to three years.",
+    "ta": "மாவட்ட வேலைவாய்ப்பு பதிவில் குறைந்தது 5 ஆண்டுகள் உள்ள கல்வியறிவு பெற்ற வேலையற்றோர்; குடும்ப வருமானம் ₹72,000 வரை, வயது 40 வரை (SC/ST 45). கல்வித் தகுதிக்கு ஏற்ப மாதம் ₹200–₹600, காலாண்டு வழங்கல், அதிகபட்சம் 3 ஆண்டுகள்.",
+    "hi": "जिला रोजगार पंजी में कम से कम पाँच वर्ष के शिक्षित बेरोजगार; पारिवारिक आय ₹72,000 तक, आयु 40 (SC/ST 45) तक। योग्यता के अनुसार ₹200–₹600/माह, त्रैमासिक भुगतान, अधिकतम 3 वर्ष."
+  },
+  "apply": {
+    "en": [
+      "Obtain the free prescribed form and enclosures from your District Employment and Career Guidance Centre. Verify live registration, age and income; submit there. Renew with the required annual self-declaration in years two and three."
+    ],
+    "ta": [
+      "மாவட்ட வேலைவாய்ப்பு மற்றும் தொழில்நெறி வழிகாட்டும் மையத்திலிருந்து இலவச படிவம், இணைப்புகள் பெற்று பதிவு/வயது/வருமானம் சரிபார்த்து சமர்ப்பிக்கவும். 2,3வது ஆண்டில் ஆண்டு உறுதிமொழியைப் புதுப்பிக்கவும்."
+    ],
+    "hi": [
+      "जिला रोजगार और करियर मार्गदर्शन केंद्र से निःशुल्क फॉर्म और संलग्नक लें। लाइव पंजीकरण, आयु और आय जाँचकर वहाँ जमा करें। दूसरे/तीसरे वर्ष वार्षिक स्वघोषणा नवीनीकरण करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Live employment registration, qualification and family income proof; confirm the prescribed form’s current enclosures and age-relaxation proof if applicable."
+    ],
+    "ta": [
+      "நடப்பு வேலைவாய்ப்பு பதிவு, கல்வி/வருமானச் சான்று; பொருந்தும் வயது சலுகை ஆவணம், நடப்பு இணைப்புகள் கேளுங்கள்."
+    ],
+    "hi": [
+      "लाइव रोजगार पंजीकरण, शिक्षा और आय प्रमाण; वर्तमान संलग्नक और लागू आयु छूट प्रमाण पूछें."
+    ]
+  },
+  "verification": {
+    "en": "five-year live register, education, age by category and income certificate",
+    "ta": "5 ஆண்டு பதிவு, கல்வித் தகுதி, வகை வாரி வயது, வருமானச் சான்று",
+    "hi": "पाँच वर्षीय लाइव पंजीकरण, शिक्षा, श्रेणीवार आयु और आय प्रमाण"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-disability-unemployment-assistance",
+  "state": "tamil_nadu",
+  "category": "employment",
+  "criteria": {
+    "occupation": [
+      "unemployed"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.employmentexchange.tn.gov.in/pdf/FAQ.pdf",
+  "statusSourceUrl": "https://labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2025_26.pdf",
+  "documentsSourceUrl": "https://www.employmentexchange.tn.gov.in/pdf/FAQ.pdf",
+  "aliases": [],
+  "name": {
+    "en": "Unemployment Assistance for Differently Abled Persons",
+    "ta": "மாற்றுத்திறனாளிகளுக்கான வேலையின்மை உதவித்தொகை",
+    "hi": "दिव्यांग व्यक्तियों के लिए बेरोजगारी सहायता"
+  },
+  "description": {
+    "en": "Eligible differently abled registrants waiting at least one year; no age or income ceiling in the FAQ. ₹600/month for illiterate/SSLC, ₹750 HSC and ₹1,000 degree, up to ten years.",
+    "ta": "வேலைவாய்ப்புப் பதிவில் ஓர் ஆண்டு காத்திருக்கும் தகுதியான மாற்றுத்திறனாளிகள்; FAQப்படி வயது/வருமான உச்சவரம்பில்லை. கல்விக்கேற்ப மாதம் ₹600, ₹750 அல்லது ₹1,000; 10 ஆண்டுகள் வரை.",
+    "hi": "कम से कम एक वर्ष प्रतीक्षारत पात्र दिव्यांग पंजीकृत व्यक्ति; FAQ में आयु/आय सीमा नहीं। शिक्षा के अनुसार ₹600, ₹750 या ₹1,000/माह, अधिकतम दस वर्ष."
+  },
+  "apply": {
+    "en": [
+      "Contact District Employment Centre for the disability-specific allowance form; verify one-year registration and disability status, then submit required enclosures there."
+    ],
+    "ta": [
+      "மாவட்ட வேலைவாய்ப்பு மையத்தில் மாற்றுத்திறனாளர் சிறப்பு உதவிப் படிவம் கேட்டு ஒரு ஆண்டு பதிவு மற்றும் மாற்றுத்திறன் ஆதாரத்துடன் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "जिला रोजगार केंद्र से दिव्यांग भत्ता फॉर्म लें; एक वर्ष का पंजीकरण और दिव्यांगता सत्यापित करके संलग्नक जमा करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Disability identity card, live employment registration card and qualification proof; confirm the current form checklist."
+    ],
+    "ta": [
+      "மாற்றுத்திறனாளர் அட்டை, வேலைவாய்ப்பு பதிவு அட்டை, கல்விச் சான்று; படிவப் பட்டியல் கேளுங்கள்."
+    ],
+    "hi": [
+      "दिव्यांग पहचान कार्ड, लाइव रोजगार पंजीकरण और योग्यता प्रमाण; वर्तमान सूची जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "disability, one-year registration and qualification",
+    "ta": "மாற்றுத்திறன், ஓர் ஆண்டு பதிவு, கல்வித் தகுதி",
+    "hi": "दिव्यांगता, एक वर्ष पंजीकरण और योग्यता"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-free-bicycle",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/schools",
+  "documentsSourceUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+  "aliases": [],
+  "name": {
+    "en": "Free Bicycle for Class XI Students",
+    "ta": "11ஆம் வகுப்பு மாணவர்களுக்கு விலையில்லா மிதிவண்டி",
+    "hi": "कक्षा XI के छात्रों को निःशुल्क साइकिल"
+  },
+  "description": {
+    "en": "Free bicycle for class XI students at government/aided/partly aided schools regardless of community or income, subject to school verification. School-premises hostel/residential students excluded.",
+    "ta": "அரசு/அரசு உதவிபெறும்/பகுதி உதவிபெறும் பள்ளி 11ஆம் வகுப்பு மாணவர்களுக்கு சமூக/வருமான வேறுபாடு இன்றி மிதிவண்டி; பள்ளி வளாக விடுதி/உறைவிட மாணவர்கள் விலக்கு.",
+    "hi": "सरकारी/सहायता प्राप्त/आंशिक सहायता स्कूल के कक्षा XI छात्रों को समुदाय या आय के बिना निःशुल्क साइकिल; स्कूल परिसर के छात्रावास/आवासीय छात्र अपवर्जित."
+  },
+  "apply": {
+    "en": [
+      "Ask your school headmaster about the current class XI beneficiary list and distribution. The school verifies enrolment and eligible category; no universal direct online application is established."
+    ],
+    "ta": [
+      "பள்ளித் தலைமையாசிரியரிடம் நடப்பு 11ஆம் வகுப்பு பயனாளிப் பட்டியல் மற்றும் விநியோகத்தை விசாரிக்கவும். பள்ளி சேர்க்கை/தகுதி சரிபார்க்கப்படும். நேரடி இணைய விண்ணப்பம் உறுதியாக இல்லை."
+    ],
+    "hi": [
+      "प्रधानाध्यापक से वर्तमान कक्षा XI लाभार्थी सूची और वितरण पूछें। स्कूल नामांकन/श्रेणी जाँचता है; सार्वभौमिक सीधा ऑनलाइन आवेदन स्थापित नहीं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "School enrolment/class XI record; ask the headmaster what current records are required."
+    ],
+    "ta": [
+      "11ஆம் வகுப்பு பள்ளிப் பதிவு; தற்போதைய ஆவணங்களைத் தலைமையாசிரியரிடம் கேளுங்கள்."
+    ],
+    "hi": [
+      "कक्षा XI नामांकन रिकॉर्ड; प्रधानाध्यापक से वर्तमान दस्तावेज़ पूछें."
+    ]
+  },
+  "verification": {
+    "en": "class XI, school type and residential/hostel exclusion",
+    "ta": "11ஆம் வகுப்பு, பள்ளி வகை, விடுதி விலக்கு",
+    "hi": "कक्षा XI, स्कूल प्रकार और आवासीय/छात्रावास अपवर्जन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-rural-girls-incentive",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "gender": "female",
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+  "statusSourceUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+  "documentsSourceUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+  "aliases": [],
+  "name": {
+    "en": "Rural Girls Education Incentive (MBC/DNC)",
+    "ta": "கிராமப்புற MBC/DNC பெண் குழந்தைகள் கல்வி ஊக்கத்தொகை",
+    "hi": "ग्रामीण MBC/DNC बालिका शिक्षा प्रोत्साहन"
+  },
+  "description": {
+    "en": "MBC/DNC girls in classes 3–5 ₹500/year and class 6 ₹1,000/year; government/aided rural schools outside Chennai, parental income up to ₹1 lakh; special priority for widow/destitute households.",
+    "ta": "MBC/DNC பெண் குழந்தைகள் 3–5 வகுப்பு ₹500/ஆண்டு, 6ஆம் வகுப்பு ₹1,000/ஆண்டு; சென்னை தவிர கிராமப்புற அரசு/உதவிபெறும் பள்ளி, பெற்றோர் வருமானம் ₹1 லட்சம் வரை.",
+    "hi": "MBC/DNC लड़कियाँ कक्षा 3–5 ₹500/वर्ष और कक्षा 6 ₹1,000/वर्ष; चेन्नई के बाहर ग्रामीण सरकारी/सहायता स्कूल, अभिभावक आय ₹1 लाख तक."
+  },
+  "apply": {
+    "en": [
+      "A parent/guardian should ask the school headmaster about the current incentive cycle, verify school location and class, and complete the school’s submission process."
+    ],
+    "ta": [
+      "பெற்றோர்/பாதுகாவலர் தலைமையாசிரியரிடம் நடப்பு ஆண்டு ஊக்கத்தொகை, பள்ளி இடம்/வகுப்பு சரிபார்த்து பள்ளி வழி சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "अभिभावक प्रधानाध्यापक से वर्तमान प्रोत्साहन अवधि पूछें, स्कूल स्थान/कक्षा जाँचें और स्कूल की जमा प्रक्रिया पूरी करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Ask school for the applicable community, income and enrolment certificates; exact current checklist must be verified."
+    ],
+    "ta": [
+      "பொருந்தும் சமூகப் பிரிவு, வருமானம், பள்ளிப் பதிவுச் சான்றுகள் பற்றி பள்ளியிடம் கேளுங்கள்."
+    ],
+    "hi": [
+      "लागू समुदाय, आय और नामांकन प्रमाण की वर्तमान सूची स्कूल से लें."
+    ]
+  },
+  "verification": {
+    "en": "child’s class, community, income and eligible rural school",
+    "ta": "குழந்தையின் வகுப்பு, சமூகப் பிரிவு, வருமானம், கிராமப்புறப் பள்ளி",
+    "hi": "बालिका की कक्षा, समुदाय, आय और ग्रामीण स्कूल"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-mtc-free-student-pass",
+  "state": "tamil_nadu",
+  "category": "transport",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://mtcbus.tn.gov.in//Home/students/14",
+  "statusSourceUrl": "https://mtcbus.tn.gov.in//Home/students/14",
+  "documentsSourceUrl": "https://mtcbus.tn.gov.in//Home/students/14",
+  "aliases": [],
+  "name": {
+    "en": "MTC Chennai Free Student Bus Pass",
+    "ta": "சென்னை MTC மாணவர் இலவச பேருந்து அட்டை",
+    "hi": "चेन्नई MTC निःशुल्क छात्र बस पास"
+  },
+  "description": {
+    "en": "Classes I–XII in government-recognized schools, government ITI, arts/science college and polytechnic students may travel between home and institution free on ordinary, express and deluxe MTC buses (not night/AC). Issue season June 15–November 30; validity through April 30.",
+    "ta": "அங்கீகரிக்கப்பட்ட பள்ளி 1–12 வகுப்பு, அரசு ITI, கலை/அறிவியல் கல்லூரி மற்றும் பாலிடெக்னிக் மாணவர்களுக்கு வீடு–நிறுவனம் இலவச MTC பயணம் (இரவு/AC இல்லை). வழங்கல் ஜூன் 15–நவம்பர் 30; செல்லுபடி ஏப்ரல் 30 வரை.",
+    "hi": "मान्यता प्राप्त स्कूल कक्षा I–XII, सरकारी ITI, कला/विज्ञान कॉलेज और पॉलिटेक्निक के छात्रों हेतु घर–संस्थान MTC यात्रा (रात्रि/AC नहीं)। जारी 15 जून–30 नवंबर; वैधता 30 अप्रैल तक."
+  },
+  "apply": {
+    "en": [
+      "Ask the institution pass-in-charge when the next issue cycle opens. School obtains MTC forms and the designated agency takes photographs and issues passes on campus. December 22 is outside the annual issue period listed by MTC."
+    ],
+    "ta": [
+      "அடுத்த வழங்கல் காலத்தை நிறுவன பேருந்து அட்டை பொறுப்பாளரிடம் கேளுங்கள். பள்ளி MTC படிவம் பெற்று முகமை பள்ளியிலேயே புகைப்படம் எடுத்து அட்டை வழங்கும். டிசம்பர் 22 அறிவிக்கப்பட்ட வழங்கல் காலத்துக்கு வெளியே உள்ளது."
+    ],
+    "hi": [
+      "अगली जारी अवधि संस्थान के पास प्रभारी से पूछें। स्कूल MTC फॉर्म लेता है और एजेंसी कैंपस में फोटो लेकर पास देती है। 22 दिसंबर सूचीबद्ध वार्षिक जारी अवधि के बाहर है."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Current institution application and residence-to-institution route, photo as arranged by the issuing agency. Confirm current school checklist."
+    ],
+    "ta": [
+      "நிறுவன விண்ணப்பம், வீடு–நிறுவன வழி, முகமை எடுக்கும் புகைப்படம்; நடப்பு பட்டியல் பள்ளியில் உறுதி செய்யவும்."
+    ],
+    "hi": [
+      "संस्थान आवेदन, घर–संस्थान मार्ग और एजेंसी द्वारा फोटो; वर्तमान स्कूल सूची जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "Chennai MTC route, eligible institution type and annual pass issuance period",
+    "ta": "சென்னை MTC வழி, கல்வி நிறுவன வகை, ஆண்டு வழங்கல் காலம்",
+    "hi": "चेन्नई MTC मार्ग, पात्र संस्थान और वार्षिक जारी अवधि"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-mtc-college-concession",
+  "state": "tamil_nadu",
+  "category": "transport",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://mtcbus.tn.gov.in//Home/students/14",
+  "statusSourceUrl": "https://mtcbus.tn.gov.in//Home/students/14",
+  "documentsSourceUrl": "https://mtcbus.tn.gov.in//Home/students/14",
+  "aliases": [],
+  "name": {
+    "en": "MTC Chennai 50% College Bus Concession",
+    "ta": "சென்னை MTC கல்லூரி மாணவர் 50% பேருந்துச் சலுகை",
+    "hi": "चेन्नई MTC 50% कॉलेज बस रियायत"
+  },
+  "description": {
+    "en": "50% student point-to-point concession card for eligible colleges. Tickets issued monthly 1st–13th and valid 11th through the 10th of the next month according to MTC.",
+    "ta": "தகுதியான கல்லூரி மாணவர்களுக்கு 50% பயணச் சலுகை அட்டை. ஒவ்வொரு மாதமும் 1–13 வழங்கல்; 11 முதல் அடுத்த மாதம் 10 வரை செல்லுபடி.",
+    "hi": "पात्र कॉलेज छात्रों के लिए 50% पॉइंट-टू-पॉइंट रियायत कार्ड। हर माह 1–13 जारी; 11 से अगले माह की 10 तक वैध."
+  },
+  "apply": {
+    "en": [
+      "Obtain the first-month application and registration through the educational institution. Renew subsequent point-to-point cards directly at MTC sales counters on the dates shown on your student ID card."
+    ],
+    "ta": [
+      "முதல் மாத விண்ணப்பம்/பதிவை கல்வி நிறுவனம் மூலம் பெறுங்கள். மாணவர் அடையாள அட்டையில் உள்ள தேதிப்படி அடுத்தடுத்த மாத MTC விற்பனை மையத்தில் புதுப்பிக்கவும்."
+    ],
+    "hi": [
+      "पहले माह का आवेदन/पंजीकरण संस्थान से लें। बाद के कार्ड MTC बिक्री काउंटर पर छात्र आईडी में दी गई तारीखों पर नवीनीकृत करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Institution pass registration and student ID; confirm the current institution form and eligible route."
+    ],
+    "ta": [
+      "நிறுவன அட்டை பதிவு, மாணவர் அடையாள அட்டை; நடப்பு படிவம், வழியை உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "संस्थान पास पंजीकरण व छात्र आईडी; वर्तमान फॉर्म और मार्ग जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "eligible college, MTC route and monthly registration",
+    "ta": "தகுதியான கல்லூரி, MTC வழி, மாதப் பதிவு",
+    "hi": "पात्र कॉलेज, MTC मार्ग और मासिक पंजीकरण"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-govt-polytechnic-waiver",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+  "statusSourceUrl": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+  "documentsSourceUrl": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+  "aliases": [],
+  "name": {
+    "en": "Government Polytechnic Tuition Fee Waiver and Free Bus Pass",
+    "ta": "அரசு பாலிடெக்னிக் கல்விக் கட்டண விலக்கு மற்றும் இலவச பேருந்து அட்டை",
+    "hi": "सरकारी पॉलिटेक्निक शुल्क माफी और निःशुल्क बस पास"
+  },
+  "description": {
+    "en": "Directorate of Technical Education lists ₹2,500/year tuition fee waiver and free bus pass for all students in Tamil Nadu Government Polytechnic Colleges.",
+    "ta": "தமிழக அரசு பாலிடெக்னிக் கல்லூரி அனைத்து மாணவர்களுக்கும் ஆண்டுக்கு ₹2,500 கல்விக் கட்டண விலக்கு மற்றும் இலவச பேருந்து அட்டை என DOTE குறிப்பிடுகிறது.",
+    "hi": "DOTE तमिलनाडु सरकारी पॉलिटेक्निक के सभी छात्रों के लिए ₹2,500/वर्ष शुल्क माफी और निःशुल्क बस पास बताता है."
+  },
+  "apply": {
+    "en": [
+      "Contact your government polytechnic accounts/student welfare office to confirm the waiver on your fee assessment and register for the institution’s bus pass procedure."
+    ],
+    "ta": [
+      "அரசு பாலிடெக்னிக் கணக்கு/மாணவர் நல அலுவலகத்தில் கட்டண விலக்கை உறுதி செய்து கல்லூரி வழி பேருந்து அட்டைக்குப் பதிவு செய்யவும்."
+    ],
+    "hi": [
+      "सरकारी पॉलिटेक्निक के लेखा/छात्र कल्याण कार्यालय से शुल्क माफी पुष्टि करें और संस्थान बस पास प्रक्रिया में पंजीकरण कराएँ."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Government polytechnic enrolment and student ID; ask institution for pass-related evidence. The DOTE page does not publish a universal checklist."
+    ],
+    "ta": [
+      "அரசு பாலிடெக்னிக் சேர்க்கை மற்றும் மாணவர் அடையாள அட்டை; பேருந்து அட்டைக்கான ஆவணம் கல்லூரியில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सरकारी पॉलिटेक्निक नामांकन और छात्र आईडी; बस पास प्रमाण संस्थान से पूछें."
+    ]
+  },
+  "verification": {
+    "en": "government polytechnic enrolment",
+    "ta": "அரசு பாலிடெக்னிக் படிப்பு",
+    "hi": "सरकारी पॉलिटेक्निक नामांकन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-janani-suraksha",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {
+    "gender": "female"
+  },
+  "browseOnly": true,
+  "officialUrl": "https://nhm.tn.gov.in/jsy/",
+  "statusSourceUrl": "https://nhm.tn.gov.in/jsy/",
+  "documentsSourceUrl": "https://nhm.tn.gov.in/jsy/",
+  "aliases": [],
+  "name": {
+    "en": "Janani Suraksha Yojana (Tamil Nadu)",
+    "ta": "ஜனனி சுரக்ஷா யோஜனா (தமிழ்நாடு)",
+    "hi": "जननी सुरक्षा योजना (तमिलनाडु)"
+  },
+  "description": {
+    "en": "Eligible BPL/SC/ST pregnant women in Tamil Nadu: institutional delivery at a public/accredited facility ₹700 rural or ₹600 urban; eligibility for the separately listed ₹500 home-delivery benefit should be verified with the health worker, not taken as advice to deliver at home.",
+    "ta": "தகுதியான BPL/SC/ST கர்ப்பிணிகளுக்கு அரசு/அங்கீகரிக்கப்பட்ட மருத்துவமனைப் பிரசவ உதவி கிராமம் ₹700, நகரம் ₹600. வீட்டுப் பிரசவத்திற்கான தனி ₹500 விதியை சுகாதாரப் பணியாளரிடம் உறுதி செய்யவும்; வீட்டுப் பிரசவத்திற்கான பரிந்துரை அல்ல.",
+    "hi": "पात्र BPL/SC/ST गर्भवती महिलाओं को सरकारी/मान्य संस्थागत प्रसव पर ग्रामीण ₹700, शहरी ₹600। अलग ₹500 गृह-प्रसव लाभ की पात्रता स्वास्थ्यकर्मी से जाँचें; यह घर पर प्रसव की सलाह नहीं."
+  },
+  "apply": {
+    "en": [
+      "Register pregnancy with the health worker/PHC, attend antenatal care and use the recommended delivery facility. Ask the facility JSY contact to verify eligibility and payment steps after delivery."
+    ],
+    "ta": [
+      "சுகாதாரப் பணியாளர்/ஆரம்ப சுகாதார நிலையத்தில் கர்ப்பப் பதிவு செய்து கர்ப்பகால பரிசோதனை மற்றும் பரிந்துரைத்த மருத்துவமனைப் பிரசவத்தைப் பின்பற்றுங்கள். தகுதி மற்றும் பணம் வழங்கும் முறையை JSY பொறுப்பாளரிடம் கேளுங்கள்."
+    ],
+    "hi": [
+      "स्वास्थ्यकर्मी/PHC में गर्भ पंजीकरण करें, प्रसवपूर्व देखभाल लें और अनुशंसित संस्थान में प्रसव कराएँ। JSY संपर्क से पात्रता और भुगतान प्रक्रिया पूछें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Ask the health worker for pregnancy, category/BPL and delivery records needed on the current route; scheme page does not list a full document checklist."
+    ],
+    "ta": [
+      "கர்ப்பப் பதிவு, சமூகப் பிரிவு/BPL, பிரசவப் பதிவு உள்ளிட்ட நடப்பு ஆவணப் பட்டியலைப் பணியாளரிடம் கேளுங்கள்."
+    ],
+    "hi": [
+      "गर्भ पंजीकरण, श्रेणी/BPL और प्रसव रिकॉर्ड की वर्तमान सूची स्वास्थ्यकर्मी से पूछें."
+    ]
+  },
+  "verification": {
+    "en": "pregnancy, beneficiary category and delivery verification",
+    "ta": "கர்ப்பம், பயனாளர் வகை, பிரசவ சரிபார்ப்பு",
+    "hi": "गर्भावस्था, लाभार्थी श्रेणी और प्रसव सत्यापन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-jssk",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://nhm.tn.gov.in/maternal-health/",
+  "statusSourceUrl": "https://nhm.tn.gov.in/maternal-health/",
+  "documentsSourceUrl": "https://nhm.tn.gov.in/wp-content/uploads/2026/Guidelines/RMNCH/1.SUMAN%20Framework_14.11.2019.pdf",
+  "aliases": [],
+  "name": {
+    "en": "Janani Shishu Suraksha Karyakram (JSSK)",
+    "ta": "ஜனனி சிசு சுரக்ஷா திட்டம் (JSSK)",
+    "hi": "जननी शिशु सुरक्षा कार्यक्रम (JSSK)"
+  },
+  "description": {
+    "en": "Free public-facility delivery including C-section, medicines, tests, blood, diet and transport for eligible pregnant women; covers ill newborns/infants under applicable rules. Not a cash grant.",
+    "ta": "தகுதியான கர்ப்பிணிகளுக்கு அரசு மருத்துவமனையில் இலவச பிரசவம்/அறுவைச் சிகிச்சை, மருந்து, பரிசோதனை, இரத்தம், உணவு, போக்குவரத்து. பொருந்தும் விதிப்படி நோயுற்ற குழந்தைகளுக்கும் சேவை; பண உதவி அல்ல.",
+    "hi": "पात्र गर्भवती महिलाओं हेतु सरकारी संस्थान में निःशुल्क प्रसव/सी-सेक्शन, दवा, जाँच, रक्त, आहार, परिवहन; नियमानुसार बीमार नवजात/शिशु। नकद अनुदान नहीं."
+  },
+  "apply": {
+    "en": [
+      "Contact a government maternity facility or PHC to access the covered services and official transport route; ask the staff how to obtain the applicable newborn/infant care."
+    ],
+    "ta": [
+      "அரசு மகப்பேறு மருத்துவமனை/ஆரம்ப சுகாதார நிலையத்தை அணுகி சேவைகள், அதிகாரப்பூர்வ போக்குவரத்து மற்றும் குழந்தை சிகிச்சை வழியை கேளுங்கள்."
+    ],
+    "hi": [
+      "सरकारी प्रसूति संस्थान या PHC से कवर सेवाएँ और आधिकारिक परिवहन मार्ग लें; शिशु देखभाल प्रक्रिया कर्मचारियों से पूछें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Confirm medical/registration records needed with the facility; no universal applicant document checklist is published."
+    ],
+    "ta": [
+      "தேவையான மருத்துவ/பதிவு ஆவணங்களை மருத்துவமனையில் உறுதிசெய்யவும்; பொதுவான முழு பட்டியல் இல்லை."
+    ],
+    "hi": [
+      "संस्थान से जरूरी चिकित्सा/पंजीकरण रिकॉर्ड जाँचें; सार्वभौमिक दस्तावेज़ सूची प्रकाशित नहीं."
+    ]
+  },
+  "verification": {
+    "en": "pregnancy or eligible infant and covered public facility",
+    "ta": "கர்ப்பம் அல்லது தகுதியான குழந்தை, அரசு மருத்துவமனை",
+    "hi": "गर्भावस्था या पात्र शिशु तथा कवर सरकारी संस्थान"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-vetri-illatharasi-home-garden",
+  "state": "tamil_nadu",
+  "category": "agriculture",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://tnhorticulture.tn.gov.in/kit/public/",
+  "statusSourceUrl": "https://tnhorticulture.tn.gov.in/kit/public/page/about?lang=en",
+  "documentsSourceUrl": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=139",
+  "aliases": [],
+  "name": {
+    "en": "Vetri Illatharasi Home Garden",
+    "ta": "வெற்றி இல்லத்தரசி வீட்டுத்தோட்டம்",
+    "hi": "वेट्री इलथरसी गृह बागवानी"
+  },
+  "description": {
+    "en": "Tamil Nadu home garden kit programme for urban apartments and rural home spaces, growing vegetables, fruit and medicinal plants. The 2026–27 charter lists 50% subsidy for roof garden kit (₹750 per kit, max two per person); confirm stock and other kit terms on the official portal.",
+    "ta": "நகர அடுக்குமாடி மற்றும் கிராமப்புற வீட்டு இடங்களில் காய்கறி, பழம், மூலிகை வளர்க்க தோட்டத் தொகுப்பு. 2026–27 குடிமக்கள் சாசனத்தில் மாடித்தோட்ட கிட்டுக்கு 50% மானியம் ₹750, நபருக்கு அதிகபட்சம் இரண்டு. இருப்பு மற்றும் பிற விதிகளைத் தளத்தில் சரிபார்க்கவும்.",
+    "hi": "शहरी अपार्टमेंट और ग्रामीण घरों में सब्ज़ी, फल व औषधीय पौधे हेतु गृह बागवानी किट। 2026–27 चार्टर में छत किट पर 50% सब्सिडी ₹750, अधिकतम दो प्रति व्यक्ति; स्टॉक/अन्य शर्तें पोर्टल पर जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Open the official kit portal, select the available kit, check subsidy and contribution, fill its official beneficiary/address details, review and pay the listed contribution only if eligible. Save the reference and await block horticulture approval and collection instructions."
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ கிட் தளத்தில் கிடைக்கும் தொகுப்பைத் தேர்வு செய்து மானியம்/பங்களிப்பு பார்த்து பயனாளர், முகவரி விவரம் நிரப்புங்கள். தகுதி இருந்தால் மட்டுமே அதிகாரப்பூர்வப் பங்களிப்பைச் செலுத்தி குறிப்பு எண்ணைப் பாதுகாத்து வட்டாரத் தோட்டக்கலை ஒப்புதல்/பெறுதல் வழியை எதிர்பார்க்கவும்."
+    ],
+    "hi": [
+      "आधिकारिक किट पोर्टल पर उपलब्ध किट चुनें, सब्सिडी/अंशदान देखें, लाभार्थी-पता विवरण भरें। पात्र होने पर ही सूचीबद्ध अंशदान दें; संदर्भ रखें और ब्लॉक बागवानी अनुमोदन/वितरण निर्देश की प्रतीक्षा करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Official portal may request Aadhaar and contact/address information; enter them only on the official website, never into JanMitra. Confirm available kit and current district requirements."
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ தளம் ஆதார், தொடர்பு மற்றும் முகவரி கேட்கலாம்; அரசு தளத்திலேயே மட்டும் உள்ளிடுங்கள். JanMitra-வில் வேண்டாம். மாவட்டத் தேவைகள்/இருப்பை உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "आधिकारिक पोर्टल आधार, संपर्क/पता माँग सकता है; उन्हें वहीं दें, JanMitra में नहीं। जिले की आवश्यकता और स्टॉक जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "stock, district coverage, kit contribution and current eligibility",
+    "ta": "இருப்பு, மாவட்டம், கிட் பங்களிப்பு, நடப்பு தகுதி",
+    "hi": "स्टॉक, जिला कवरेज, किट अंशदान और पात्रता"
+  },
+  "verifiedOn": "2026-12-22"
 }
 ];
