@@ -1,4 +1,4 @@
-"""The owner rejected substitute illustrations. Verify truthful official links on mobile."""
+"""Verify the exact five official-source images, not generic JanMitra artwork, on mobile."""
 import os
 from playwright.sync_api import sync_playwright
 
@@ -15,14 +15,21 @@ with sync_playwright() as p:
     page.locator('#lang-card-ta').tap()
     page.locator('#home-official-scheme > details > summary').tap()
     catalog = page.locator('#local-scheme-catalog')
-    for query, source in [
-        ('Vetri Laptop','https://elcotlaptop.tn.gov.in/home'),
-        ('Magalir Urimai','https://kmut.tn.gov.in/'),
-        ('First Graduate','https://www.dte.tn.gov.in/schemes-engineering-students')
+    for query, file, source in [
+        ('Vetri Laptop','vetri-laptop.webp','https://elcotlaptop.tn.gov.in/home'),
+        ('Magalir Urimai','magalir-urimai.webp','https://ranipet.nic.in/kalaignar-magalir-urimai-thittam-kmut-2nd-phase-12-12-2025/'),
+        ('First Graduate','tn-first-graduate.webp','https://static.tneaonline.org/docs/11_FG_PMSS_2026.pdf?t=1781437580208#page=3'),
+        ('Thozhi','thozhi-hostel.webp','https://www.tnwwhcl.in/ta/gallery'),
+        ('Free Milch Cow','tn-free-milch-cow.webp','https://tnahschemes.tn.gov.in/')
     ]:
         catalog.get_by_role('searchbox').fill(query)
-        assert catalog.locator('.scheme-janmitra-figure').count() == 0
-        assert catalog.locator(f'a.scheme-official-banner-link[href="{source}"]').count() >= 1
+        img=catalog.locator(f'img[src$="{file}"]')
+        img.scroll_into_view_if_needed()
+        page.wait_for_function('(file)=>Array.from(document.images).some(i=>i.src.endsWith(file)&&i.naturalWidth>0)',arg=file)
+        card=img.locator('xpath=ancestor::article')
+        assert img.bounding_box()['y'] < card.locator('div > a').first.bounding_box()['y']
+        assert card.locator(f'figcaption a[href="{source}"]').count() == 1
+        assert card.locator('.scheme-janmitra-figure').count() == 0
     page.locator('#home-official-scheme > details > summary').tap()
     page.locator('#start-btn').tap()
     page.locator('#manual-mode-btn').tap()
@@ -47,7 +54,12 @@ with sync_playwright() as p:
     cards=page.locator('#eligible-cards-page4')
     cards.locator('article').first.wait_for(timeout=15000)
     assert cards.locator('.scheme-janmitra-figure').count() == 0
-    assert cards.locator('a.scheme-official-banner-link[href="https://elcotlaptop.tn.gov.in/home"]').count() == 1
+    for file in ['vetri-laptop.webp','tn-first-graduate.webp','magalir-urimai.webp']:
+        img=cards.locator(f'img[src$="{file}"]')
+        img.scroll_into_view_if_needed()
+        page.wait_for_function('(file)=>Array.from(document.images).some(i=>i.src.endsWith(file)&&i.naturalWidth>0)',arg=file)
+        assert img.bounding_box()['y'] < img.locator('xpath=ancestor::article').locator('h3').bounding_box()['y']
+        page.screenshot(path='/tmp/jan-five-'+file+'.png')
     assert page.evaluate('analysisResults.profile.annualFamilyIncome') == 150000
     assert page.evaluate('analysisResults.profile.district') == 'Villupuram'
     assert page.evaluate('analysisResults.profile.residence') == 'rural'
@@ -59,4 +71,4 @@ with sync_playwright() as p:
     assert verify['x']+verify['width'] <= 391, verify
     assert not errors,errors
     browser.close()
-    print('PASS: no substitute illustration, official links, optional income and residence reach analysis')
+    print('PASS: all five official-source assets decode above titles; three actual personalized photos displayed; income and residence reach analysis')

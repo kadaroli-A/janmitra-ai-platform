@@ -89,10 +89,16 @@ const SCHEME_IMAGES = {
         "original": "https://static.pib.gov.in/WriteReadData/Infographics/2025/Jun/I202506042703.JPG"
     },
     "vetri-laptop": {
+        "file": "assets/scheme-images/vetri-laptop.webp",
         "source": "https://elcotlaptop.tn.gov.in/home",
-        "credit": "ELCOT",
-        "officialImage": "https://elcotlaptop.tn.gov.in/public/dist/img/CM_banner_new.jpeg",
-        "note": "Official ELCOT banner available via linked site; not republished."
+        "credit": "ELCOT, Government of Tamil Nadu",
+        "original": "https://elcotlaptop.tn.gov.in/public/dist/img/CM_banner_new.jpeg",
+        "caption": {
+            "en": "Official Vetri Laptop scheme banner",
+            "ta": "வெற்றி மடிக்கணினித் திட்டத்தின் அரசு பேனர்",
+            "hi": "वेत्री लैपटॉप योजना का आधिकारिक बैनर"
+        },
+        "reuseNote": "Public official banner; reuse permission not independently verified."
     },
     "pudhumai-penn": {
         "file": "assets/scheme-images/pudhumai-penn.jpg",
@@ -107,24 +113,56 @@ const SCHEME_IMAGES = {
         }
     },
     "thozhi-hostel": {
+        "file": "assets/scheme-images/thozhi-hostel.webp",
         "source": "https://www.tnwwhcl.in/ta/gallery",
-        "credit": "Tamil Nadu Working Women’s Hostels Corporation"
+        "credit": "Tamil Nadu Working Women’s Hostels Corporation",
+        "original": "https://api.tnwwhcl.in/api/v1/public/hostels/154834000000427065/images/154834000000555017",
+        "caption": {
+            "en": "Actual Thozhi Hostel, Adyar",
+            "ta": "தோழி விடுதி, அடையாறு",
+            "hi": "वास्तविक तोझी छात्रावास, अड्यार"
+        },
+        "reuseNote": "Public official gallery photo; reuse permission not independently verified."
     },
     "vetri-magalir-goats": {
         "source": "https://tnahschemes.tn.gov.in/",
         "credit": "Tamil Nadu Animal Husbandry Department"
     },
     "tn-free-milch-cow": {
+        "file": "assets/scheme-images/tn-free-milch-cow.webp",
         "source": "https://tnahschemes.tn.gov.in/",
-        "credit": "Tamil Nadu Animal Husbandry Department"
+        "credit": "Tamil Nadu Department of Animal Husbandry",
+        "original": "https://tnahschemes.tn.gov.in/assets/cow_scheme-jbEy3ith.jpeg",
+        "caption": {
+            "en": "Illustration published on the official Milch Cow scheme page",
+            "ta": "அரசின் கறவை மாடு திட்டப் பக்கத்தில் வெளியிட்ட விளக்கப்படம்",
+            "hi": "दुधारू गाय योजना के आधिकारिक पृष्ठ पर प्रकाशित चित्रण"
+        },
+        "reuseNote": "Public official scheme illustration; reuse permission not independently verified."
     },
     "magalir-urimai": {
-        "source": "https://kmut.tn.gov.in/",
-        "credit": "Tamil Nadu Government"
+        "file": "assets/scheme-images/magalir-urimai.webp",
+        "source": "https://ranipet.nic.in/kalaignar-magalir-urimai-thittam-kmut-2nd-phase-12-12-2025/",
+        "credit": "Ranipet District Administration, Government of Tamil Nadu",
+        "original": "https://cdn.s3waas.gov.in/s32723d092b63885e0d7c260cc007e8b9d/uploads/2025/12/17656238962168.jpeg",
+        "caption": {
+            "en": "KMUT second phase event, 12 December 2025",
+            "ta": "மகளிர் உரிமைத் திட்ட இரண்டாம் கட்ட நிகழ்வு, 12 டிசம்பர் 2025",
+            "hi": "KMUT द्वितीय चरण कार्यक्रम, 12 दिसंबर 2025"
+        },
+        "reuseNote": "Public official event photograph; reuse permission not independently verified."
     },
     "tn-first-graduate": {
-        "source": "https://www.dte.tn.gov.in/schemes-engineering-students",
-        "credit": "Tamil Nadu Directorate of Technical Education"
+        "file": "assets/scheme-images/tn-first-graduate.webp",
+        "source": "https://static.tneaonline.org/docs/11_FG_PMSS_2026.pdf?t=1781437580208#page=3",
+        "credit": "Tamil Nadu Engineering Admissions (TNEA)",
+        "original": "https://static.tneaonline.org/docs/11_FG_PMSS_2026.pdf?t=1781437580208#page=3",
+        "caption": {
+            "en": "Official blank First Graduate joint declaration form (excerpt)",
+            "ta": "அதிகாரப்பூர்வ முதல் பட்டதாரி கூட்டுப் பிரகடனப் படிவத்தின் பகுதி",
+            "hi": "आधिकारिक प्रथम स्नातक संयुक्त घोषणा का अंश"
+        },
+        "reuseNote": "Excerpt from publicly available blank official form; no personal data."
     },
     "tn-girl-child-protection": {
         "file": "assets/scheme-images/tn-girl-child-protection.jpg",
