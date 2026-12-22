@@ -3758,3 +3758,36 @@ body {
 .scheme-catalog-group h4 { margin-block: 0 .5rem; color: var(--text-primary); overflow-wrap: anywhere; }
 .scheme-catalog-count { margin-block: .75rem; }
 .catalog-application-guide a + a { margin-inline-start: .75rem; }
+
+/* Showcase accessibility: optional fields are not marked required, and
+   controls remain legible inside dark mobile cards. */
+.form-label::after { content: none; }
+.form-row:has(input[required], select[required]) > .form-label::after {
+    content: '*'; color: var(--danger);
+}
+.optional-profile-heading {
+    font-size: 1rem; font-weight: 700; color: var(--text-primary);
+    margin: 1rem 0 .4rem;
+}
+#student-extra-fields, #farmer-extra-fields {
+    border-top: 1px solid rgba(255,255,255,.15); margin-top: .75rem;
+}
+.scheme-listen-btn, .scam-verify-btn {
+    background: #e9dece; color: #202b3e; min-height: 2.5rem;
+}
+.scheme-listen-btn:hover, .scam-verify-btn:hover {
+    background: #f5ead9; color: #142135;
+}
+.scheme-card-actions { flex-wrap: wrap; gap: .5rem; }
+.scheme-application-status { color: #d3def0; font-size: .9rem; line-height: 1.45; margin-block: .45rem; }
+.catalog-card a, .scheme-official-figure figcaption a, .scheme-official-banner-link,
+.official-scheme-link, #official-scheme-directory a, #scam-result a {
+    color: #a4d0ff; text-decoration: underline; overflow-wrap:anywhere;
+}
+.scam-input { min-width: 0; width: 100%; }
+.scam-input-row { flex-wrap: wrap; }
+@media (max-width: 480px) {
+    .scam-input-row { flex-direction: column; }
+    .scam-verify-btn { align-self: stretch; width: 100%; }
+    .scheme-card-actions .scheme-listen-btn { flex: 1 1 auto; justify-content:center; }
+}

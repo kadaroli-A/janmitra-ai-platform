@@ -16,7 +16,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=official-images-1">
+    <link rel="stylesheet" href="styles.css?v=20261222d">
 </head>
 
 <body>
@@ -363,6 +363,7 @@
                             </select><button type="button" class="voice-input-btn" onclick="startVoiceInput('residence')" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></button></div>
                         </div>
                         <div id="student-extra-fields" class="hidden">
+                            <h3 id="student-details-heading" class="optional-profile-heading">Student details (optional)</h3>
                             <div class="form-row">
                                 <label class="form-label" for="input-course" id="label-course">Course type (optional)</label>
                                 <select id="input-course" class="form-select">
@@ -389,6 +390,7 @@
                             </div>
                         </div>
                         <div id="farmer-extra-fields" class="hidden">
+                            <h3 id="farmer-details-heading" class="optional-profile-heading">Farmer details (optional)</h3>
                             <div class="form-row">
                                 <label class="form-label" for="input-familyland" id="label-familyland">Does your family have registered cultivable land? (optional)</label>
                                 <select id="input-familyland" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select>
@@ -663,7 +665,7 @@
     <script src="scheme-guides.js?v=20261222c"></script>
     <script src="i18n.js?v=20261222c"></script>
     <script src="scheme-images.js?v=20261222c"></script>
-    <script src="app.js?v=20261222c"></script>
+    <script src="app.js?v=20261222d"></script>
 </body>
 
 </html>

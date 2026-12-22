@@ -31,6 +31,8 @@ with sync_playwright() as p:
     page.locator('#input-gender').select_option('female')
     page.locator('#input-occupation').select_option('student')
     assert page.locator('#student-extra-fields').is_visible()
+    assert page.locator('#label-income').evaluate("el => getComputedStyle(el,'::after').content") == 'none'
+    assert page.locator('#label-name').evaluate("el => getComputedStyle(el,'::after').content").strip('"') == '*'
     assert not page.locator('#farmer-extra-fields').is_visible()
     page.locator('#input-course').select_option('engineering')
     page.locator('#input-institution').select_option('government')
@@ -53,6 +55,8 @@ with sync_playwright() as p:
     assert page.evaluate('analysisResults.profile.firstGraduate') == 'yes'
     assert page.evaluate('personalizedSchemes().some(x=>x.scheme.id === "tn-govt-school-75-fee-waiver")')
     assert not page.evaluate('personalizedSchemes().some(x=>x.scheme.id === "tn-aicte-tfw")')
+    verify=page.locator('#scam-verify-btn').bounding_box()
+    assert verify['x']+verify['width'] <= 391, verify
     assert not errors,errors
     browser.close()
     print('PASS: no substitute illustration, official links, optional income and residence reach analysis')

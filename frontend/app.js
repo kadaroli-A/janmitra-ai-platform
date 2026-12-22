@@ -1943,6 +1943,8 @@ function updateFormLabels(lang) {
         hi: ['वार्षिक पारिवारिक आय रुपये में (वैकल्पिक)', 'जिला (वैकल्पिक)', 'ग्रामीण या शहरी (वैकल्पिक)', 'ग्रामीण', 'शहरी', 'वैकल्पिक जानकारी योजनाओं को सीमित करने में मदद करती है। अज्ञात जानकारी खाली छोड़ें। आधार, बैंक विवरण या पहचान संख्या न डालें।']
     }[lang] || [];
     ['label-income','label-district','label-residence','opt-rural','opt-urban','optional-profile-note'].forEach((id,i)=>{ if(optionalLabels[i]) setText(id,optionalLabels[i]); });
+    setText('student-details-heading',({en:'Student details (optional)',ta:'மாணவர் விவரங்கள் (விருப்பம்)',hi:'छात्र विवरण (वैकल्पिक)'})[lang]);
+    setText('farmer-details-heading',({en:'Farmer details (optional)',ta:'விவசாயி விவரங்கள் (விருப்பம்)',hi:'किसान विवरण (वैकल्पिक)'})[lang]);
     const additionalLabels = {
         en: ['Course type (optional)','Institution type (optional)','Current year of study (optional)','First graduate in your family? (optional)','Studied classes 6–12 in government schools? (optional)','Does your family have registered cultivable land? (optional)'],
         ta: ['படிப்பு வகை (விருப்பம்)','கல்வி நிறுவன வகை (விருப்பம்)','படிக்கும் ஆண்டு (விருப்பம்)','குடும்பத்தில் முதல் பட்டதாரியா? (விருப்பம்)','6–12 வகுப்புகள் அரசுப் பள்ளியிலா? (விருப்பம்)','குடும்பத்துக்கு பதிவுசெய்யப்பட்ட விவசாய நிலம் உள்ளதா? (விருப்பம்)'],
@@ -2164,7 +2166,13 @@ function initVoiceGuidanceForInputFields() {
         { id: 'input-state', key: 'voiceGuidanceState' },
         { id: 'input-income', key: 'label-income' },
         { id: 'input-district', key: 'label-district' },
-        { id: 'input-residence', key: 'label-residence' }
+        { id: 'input-residence', key: 'label-residence' },
+        { id: 'input-course', key: 'label-course' },
+        { id: 'input-institution', key: 'label-institution' },
+        { id: 'input-year', key: 'label-year' },
+        { id: 'input-firstgraduate', key: 'label-firstgraduate' },
+        { id: 'input-govtschool', key: 'label-govtschool' },
+        { id: 'input-familyland', key: 'label-familyland' }
     ];
     const form = document.getElementById('applicant-form');
     form?.addEventListener('change', () => {
