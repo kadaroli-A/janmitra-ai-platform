@@ -1091,6 +1091,12 @@ function makeSchemeImage(scheme, lang) {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = label + ': ' + asset.credit;
+    if (asset.caption && typeof (asset.caption[lang] || asset.caption.en) === "string") {
+        const context = document.createElement("span");
+        context.className = "scheme-photo-context";
+        context.textContent = (asset.caption[lang] || asset.caption.en) + " · ";
+        caption.appendChild(context);
+    }
     caption.appendChild(link);
     figure.append(image, caption);
     image.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });

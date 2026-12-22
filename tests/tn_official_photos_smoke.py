@@ -12,14 +12,14 @@ with sync_playwright() as p:
     page.locator('#lang-card-ta').tap()
     page.locator('#home-official-scheme > details > summary').tap()
     catalog=page.locator('#local-scheme-catalog')
-    for query,filename in [('Pudhumai Penn','pudhumai-penn.jpg'),('Girl Child Protection','tn-girl-child-protection.jpg')]:
+    for query,filename in [('Pudhumai Penn','pudhumai-penn.jpg'),('Girl Child Protection','tn-girl-child-protection.jpg'),('National Scholarship Portal','scholarship-nsp.jpg')]:
         catalog.get_by_role('searchbox').fill(query)
         img=catalog.locator(f'img[src$="{filename}"]')
         img.scroll_into_view_if_needed()
         page.wait_for_function("(file) => Array.from(document.images).some(i=>i.src.endsWith(file)&&i.naturalWidth>0)",arg=filename)
         card=img.locator('xpath=ancestor::*[contains(@class,"catalog-card")]')
         assert img.bounding_box()['y'] < card.locator('div > a').first.bounding_box()['y']
-        assert 'Tamil Nadu Social Welfare' in card.locator('figcaption').inner_text()
+        assert ('Press Information Bureau' if filename=='scholarship-nsp.jpg' else 'Tamil Nadu Social Welfare') in card.locator('figcaption').inner_text()
     page.locator('#home-official-scheme > details > summary').tap()
     page.locator('#start-btn').tap()
     page.locator('#manual-mode-btn').tap()
@@ -35,6 +35,10 @@ with sync_playwright() as p:
     page.wait_for_function("Array.from(document.images).some(i=>i.src.endsWith('pudhumai-penn.jpg')&&i.naturalWidth>0)")
     card=img.locator('xpath=ancestor::article')
     assert img.bounding_box()['y'] < card.locator("h3").bounding_box()['y']
-    page.screenshot(path='/tmp/jan-tn-result.png')
+    nsp=page.locator('#eligible-cards-page4 img[src$="scholarship-nsp.jpg"]')
+    nsp.scroll_into_view_if_needed()
+    page.wait_for_function("Array.from(document.images).some(i=>i.src.endsWith('scholarship-nsp.jpg')&&i.naturalWidth>0)")
+    assert nsp.bounding_box()['y'] < nsp.locator('xpath=ancestor::article').locator('h3').bounding_box()['y']
+    page.screenshot(path='/tmp/jan-nsp-result.png')
     browser.close()
-    print('PASS: 2 official TN image files decode; image above titles in mobile catalog and personalized results')
+    print('PASS: 3 official image files decode; image above titles in mobile catalog and personalized results')

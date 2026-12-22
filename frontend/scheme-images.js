@@ -96,10 +96,15 @@ const SCHEME_IMAGES = {
     },
     "pudhumai-penn": {
         "file": "assets/scheme-images/pudhumai-penn.jpg",
-        "source": "https://www.tnsocialwelfare.tn.gov.in/en",
+        "source": "https://tnsocialwelfare.tn.gov.in/en/node/6675",
         "credit": "Tamil Nadu Social Welfare & Women Empowerment Department",
         "policy": "https://tnsocialwelfare.tn.gov.in/en/copyright-policy",
-        "original": "https://www.tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2026-10/27.8.26_social_0.png"
+        "original": "https://www.tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2026-10/27.8.26_social_0.png",
+        "caption": {
+            "en": "Department review meeting photo, published on the Pudhumai Penn page",
+            "ta": "புதுமைப் பெண் பக்கத்தில் வெளியிடப்பட்ட துறை ஆய்வுக் கூட்டப் படம்",
+            "hi": "पुधुमई पेण पृष्ठ पर प्रकाशित विभागीय समीक्षा बैठक का चित्र"
+        }
     },
     "thozhi-hostel": {
         "source": "https://www.tnwwhcl.in/ta/gallery",
@@ -127,5 +132,17 @@ const SCHEME_IMAGES = {
         "credit": "Tamil Nadu Social Welfare & Women Empowerment Department",
         "policy": "https://tnsocialwelfare.tn.gov.in/en/copyright-policy",
         "original": "https://www.tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/girl_child_protection.jpg"
+    },
+    "scholarship-nsp": {
+        "file": "assets/scheme-images/scholarship-nsp.jpg",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2297476&lang=2&reg=48",
+        "credit": "Press Information Bureau, Govt. of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image001JZQ0.gif",
+        "caption": {
+            "en": "NSP–DBT launch for agricultural scholarships, August 2026",
+            "ta": "வேளாண் மாணவர் உதவித்தொகைக்கான NSP–DBT தொடக்கம், ஆகஸ்ட் 2026",
+            "hi": "कृषि छात्रवृत्ति के लिए NSP–DBT का शुभारंभ, अगस्त 2026"
+        }
     }
 };
