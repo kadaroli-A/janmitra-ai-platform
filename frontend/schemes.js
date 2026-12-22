@@ -367,7 +367,8 @@ const VERIFIED_SCHEMES = {
             "ஆதிதிராவிடர் உதவித்தொகை"
         ],
         "officialUrl": "https://tnadw.tn.gov.in/scholarships",
-        "catalogAdded": true
+        "catalogAdded": true,
+        "browseOnly": true
     },
     "thozhi-hostel": {
         "id": "thozhi-hostel",
@@ -832,7 +833,8 @@ const VERIFIED_SCHEMES = {
         "officialUrl": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf",
         "sourceDate": "2026-10-16",
         "id": "tn-tribal-scholarship",
-        "catalogAdded": true
+        "catalogAdded": true,
+        "browseOnly": true
     },
     "tamil-pudhalvan": {
         "name": {

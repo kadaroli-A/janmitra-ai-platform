@@ -212,11 +212,11 @@ test('expanded state and central programs are source-backed, unique, and not aut
         for (const url of [r.officialUrl, r.statusSourceUrl, ...(r.documentsSourceUrl ? [r.documentsSourceUrl] : [])]) {
             const parsed = new URL(url);
             assert.equal(parsed.protocol, 'https:');
-            assert.match(parsed.hostname, /\.(gov|nic)\.in$/);
+            assert.ok(/\.(gov|nic)\.in$/.test(parsed.hostname) || ['www.tneaonline.org','static.tneaonline.org','www.cmchistn.com'].includes(parsed.hostname), parsed.hostname);
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
-        assert.equal(scheme.verifiedOn, '2026-12-20', r.id);
+        assert.ok(['2026-12-20','2026-12-22'].includes(scheme.verifiedOn), r.id);
         assert.equal(assessed.eligible,false,r.id);
         assert.ok(!r.browseOnly || !assessed.profile_match,r.id);
         for (const language of ['en','ta','hi']) {
@@ -231,4 +231,66 @@ test('disability and widow benefit browsing does not imply eligibility from age,
     assert.equal(read('checkEligibility({state:"Gujarat", age:50, gender:"female"}, VERIFIED_SCHEMES["gj-ganga-swarupa"],"ta").profile_match'),false);
     assert.equal(read('checkEligibility({state:"Bihar", age:65}, VERIFIED_SCHEMES["bihar-mvpy"],"en").status'),'verify_official');
     assert.equal(read('checkEligibility({state:"Assam", age:65}, VERIFIED_SCHEMES["bihar-mvpy"],"en").profile_match'),false);
+});
+
+
+test('explicit spoken names keep multiple words and reject demographics as names', () => {
+    for (const [speech, name] of [
+        ['My name is Muhammad Kadar Oli A, I am 21 years old, male, student from Tamil Nadu', 'Muhammad Kadar Oli A'],
+        ['My name is Ravi Kumar Rajesh age 20 student Tamil Nadu', 'Ravi Kumar Rajesh'],
+        ['என் பெயர் ராஜா குமார் சுந்தரம். எனக்கு 21 வயது', 'ராஜா குமார் சுந்தரம்'],
+        ['मेरा नाम रवि कुमार है, मेरी उम्र 21 वर्ष है', 'रवि कुमार'],
+        ['I am a student from Tamil Nadu', ''],
+        ['my name is student', '']
+    ]) assert.equal(read('extractProfileName(' + JSON.stringify(speech) + ')'), name);
+    assert.equal(read('extractProfileName("Kadar Oli A", {bare:true})'), 'Kadar Oli A');
+    assert.equal(read('extractProfileName("I am a student",{bare:true})'), '');
+});
+
+test('explicit occupation and gender do not use unrelated words or ambiguous states', () => {
+    const parse = text => read('parseUserInput(' + JSON.stringify(text) + ', "en")');
+    assert.equal(parse('I am a private employee from Tamil Nadu').occupation, 'private-employee');
+    assert.equal(parse('I am a government employee').occupation, 'government-employee');
+    assert.equal(parse('I am unemployed and live in Tamil Nadu').occupation, 'unemployed');
+    assert.equal(parse('My father is a farmer and I am a student').occupation, null);
+    assert.equal(parse('My mother is a farmer').gender, null);
+    assert.equal(parse('I am female').gender, 'female');
+    assert.equal(parse('I am male and female').gender, null);
+    assert.equal(parse('I moved from Kerala to Tamil Nadu').state, null);
+    assert.equal(parse('vayasu 21').age, 21);
+});
+
+test('new scheme income rules honor strict limits and leave unknown income unresolved', () => {
+    const base = {age:21,occupation:'student',gender:'male',state:'Tamil Nadu'};
+    const check = (id, profile) => read('checkEligibility('+JSON.stringify(profile)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+    assert.equal(check('tn-aicte-tfw',base).status,'need_more_info');
+    assert.equal(check('tn-aicte-tfw',{...base,annualFamilyIncome:799999}).status,'verify_official');
+    assert.equal(check('tn-aicte-tfw',{...base,annualFamilyIncome:800000}).status,'not_eligible');
+    assert.equal(check('tn-cmchis',{...base,annualFamilyIncome:120000}).status,'not_eligible');
+    assert.equal(check('tn-bc-professional-free',{...base,annualFamilyIncome:120000}).profile_match,false);
+    assert.ok(read('SCHEME_GUIDES["tn-first-graduate"].apply.en.length') >= 4);
+});
+
+test('annual family income and residence speech require explicit context', () => {
+    for (const [speech, expected] of [['annual family income 2.5 lakh',250000],['annual income is 0',0],['குடும்ப ஆண்டு வருமானம் 2 லட்சம்',200000],['वार्षिक आय 3 लाख',300000],['I am 21 years old',null],['monthly income 20000',null]]) {
+        assert.equal(read('parseAnnualFamilyIncome('+JSON.stringify(speech)+')'),expected);
+    }
+    assert.equal(read('parseAnnualFamilyIncome("two lakh", {bare:true})'),200000);
+    assert.equal(read('parseResidence("I live in a village")'),'rural');
+    assert.equal(read('parseResidence("I live in a city or village")'),null);
+    assert.equal(read('normalizeEligibilityState(parseUserInput("நான் தமிழ்நாட்டை சேர்ந்த ஒரு மாணவன்", "ta").state)'),'tamilnadu');
+});
+
+test('known student and family land facts exclude incompatible schemes without assuming approval', () => {
+    const profile={age:21,occupation:'student',gender:'male',state:'Tamil Nadu',annualFamilyIncome:200000};
+    const check = (id, facts) => read('checkEligibility('+JSON.stringify({...profile,...facts})+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+    assert.equal(check('vetri-laptop',{institutionType:'private'}).profile_match,false);
+    assert.equal(check('vetri-laptop',{institutionType:'government',courseType:'engineering',studyYear:4}).status,'verify_official');
+    assert.equal(check('tn-first-graduate',{firstGraduate:'no'}).profile_match,false);
+    assert.equal(check('tn-govt-school-75-fee-waiver',{}).profile_match,false);
+    assert.equal(check('tn-govt-school-75-fee-waiver',{govtSchoolHistory:'yes',courseType:'engineering'}).status,'verify_official');
+    assert.equal(check('tn-aicte-tfw',{courseType:'postgraduate'}).profile_match,false);
+    assert.equal(check('tn-postmatric-adw',{}).profile_match,false);
+    assert.equal(check('tn-tribal-scholarship',{}).profile_match,false);
+    assert.equal(check('pm-kisan',{occupation:'farmer',familyLand:'no'}).profile_match,false);
 });

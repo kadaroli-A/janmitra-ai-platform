@@ -26,6 +26,59 @@ function resetConversationState() {
     conversationStep = 'idle';
 }
 
+/** Extract self-introduction names without interpreting demographics as a name. */
+function extractProfileName(text, { bare = false } = {}) {
+    const clean = String(text || '').trim();
+    const prefix = /(?:\b(?:my name is|name is|name\s*:|myself)\s*|(?:என் பெயர்|எனது பெயர்|பெயர்|मेरा नाम|नाम)\s*[:：]?\s*|\b(?:en peru|en peyar|ennoda peru|mera naam)\s*[:：]?\s*)/iu;
+    const explicit = prefix.exec(clean);
+    let rest = explicit ? clean.slice(explicit.index + explicit[0].length) : '';
+    if (!explicit && bare) rest = clean;
+    if (!rest) return '';
+    // Speech transcripts often omit commas; explicit field markers delimit the name.
+    const marker = /\s+(?:my age|age\b|aged\b|annual family income|annual income|family income|district\b|residence\b|i am\b|i'm\b|and i\b|i live\b|i study\b|i work\b|from\b|gender\b|occupation\b|state\b|வயது|எனக்கு|நான்|ஆண்|பெண்|மாணவர்|மாணவி|தமிழ்நாடு|தமிழ் நாடு|उम्र|आयु|मैं|लिंग|राज्य|साल|vayasu\b|vayathu\b|naan\b|state\b)/iu;
+    rest = rest.split(/[,;!?।\n]/u)[0].split(marker)[0].replace(/\s+(?:is|है)$/iu, '').trim().replace(/\.+$/u,'').trim();
+    if (!/^[\p{L}\p{M}][\p{L}\p{M} .'-]{0,79}$/u.test(rest)) return '';
+    // A bare mic answer must not swallow a second profile assertion.
+    if (/^(?:i am|i'm|a |an |from |student\b|farmer\b|worker\b|male\b|female\b|unemployed\b|நான்|மாணவர்|மாணவி|விவசாயி|मैं|छात्र|किसान)/iu.test(rest)) return '';
+    return rest;
+}
+
+function hasProfileKeyword(text, word) {
+    if (/^[a-z][a-z\s-]*$/i.test(word.trim())) {
+        const escaped = word.trim().replace(/[.*+?^$\{\}()|[\]\\]/g, '\\$&');
+        return new RegExp('(?:^|[^a-z])' + escaped + '(?:$|[^a-z])', 'i').test(text);
+    }
+    return text.includes(word);
+}
+
+// Only explicit annual/family income, never infer from age or monthly salary.
+function parseAnnualFamilyIncome(text, {bare = false} = {}) {
+    let value = String(text || '').toLowerCase().trim().replace(/[௦-௯०-९]/g, digit =>
+        String(digit.codePointAt(0) - (digit >= '௦' ? '௦' : '०').codePointAt(0)));
+    const marker = /(?:annual family income|family annual income|annual household income|annual income|family income|குடும்ப ஆண்டு வருமானம்|ஆண்டு வருமானம்|varusha varumanam|annual varumanam|वार्षिक पारिवारिक आय|वार्षिक आय|पारिवारिक आय)\s*(?:is\b|of\b|:|=|है)?\s*/iu;
+    const match = marker.exec(value);
+    if (match) value = value.slice(match.index + match[0].length);
+    else if (!bare) return null;
+    const amount = /^(?:₹\s*|rs\.?\s*|rupees?\s*)?([0-9][0-9,]*(?:\.[0-9]+)?|one|two|three|four|five|six|seven|eight|nine|ten)\s*(lakhs?\b|lacs?\b|crores?\b|thousand\b|லட்சம்|லக்ஷம்|லட்ச|கோடி|ஆயிரம்|लाख|करोड़|हज़ार|हजार)?(?=$|\s|[,;.!?।])/iu.exec(value);
+    if (!amount || (/\b(?:monthly|per month)\b|மாதம்|महीने/iu.test(value.slice(0,amount[0].length+25)))) return null;
+    const words = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+    const number = words[amount[1]] || Number(amount[1].replaceAll(',',''));
+    const unit = amount[2] || '';
+    const multiplier = /lakh|lac|லட்ச|லக்ஷ|लाख/i.test(unit) ? 100000 :
+        /crore|கோடி|करोड़/i.test(unit) ? 10000000 : /thousand|ஆயிரம்|ह[ज़ज]ार/i.test(unit) ? 1000 : 1;
+    const rupees = number * multiplier;
+    return Number.isSafeInteger(rupees) && rupees >= 0 && rupees <= 1000000000 ? rupees : null;
+}
+
+function parseResidence(text, {bare=false}={}) {
+    const input = String(text || '').toLowerCase().trim();
+    const rural = /(?:\brural\b|\bvillage\b|கிராமம்|கிராமத்தில்|गाँव|गांव|ग्रामीण)/iu.test(input);
+    const urban = /(?:\burban\b|\bcity\b|நகரம்|நகரத்தில்|शहर|शहरी)/iu.test(input);
+    if (rural === urban) return null;
+    if (!bare && !/(?:live|reside|residence|from|வசிக்க|ஊர்|இருக்கிறேன்|रहता|रहती|निवास)/iu.test(input)) return null;
+    return rural ? 'rural' : 'urban';
+}
+
 /**
  * Parse user input to extract profile information
  */
@@ -36,6 +89,8 @@ function parseUserInput(text, lang) {
         gender: null,
         state: null,
         schemeName: null,
+        annualFamilyIncome: parseAnnualFamilyIncome(text),
+        residence: parseResidence(text),
         rawText: text
     };
 
@@ -46,7 +101,7 @@ function parseUserInput(text, lang) {
     const agePatterns = [
         /\b(?:my age is|age|aged)\s*[:=]?\s*(\d{1,3})(?!\d|[.,]\d)/i,
         /(?:^|[^\d.,])(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|வயது|साल|वर्ष)/i,
-        /(?:வயது|उम्र|आयु)\s*:?\s*(\d{1,3})(?!\d|[.,]\d)/i,
+        /(?:வயது|உமர்|vayasu|vayathu|உம்ர்|उम्र|आयु)\s*:?\s*(\d{1,3})(?!\d|[.,]\d)/i,
         /^(?:i am|i'm|am)\s+(\d{1,3})(?:\s*[.,;]\s*|\s+(?:and|from|a|an)\b.*)?$/i,
         /^(\d{1,3})$/
     ];
@@ -62,12 +117,15 @@ function parseUserInput(text, lang) {
 
     // --- Occupation Extraction ---
     const occupationMap = {
+        "government-employee": ["government employee", "government job", "government officer", "அரசு ஊழியர்", "सरकारी कर्मचारी"],
+        "private-employee": ["private employee", "private company", "private job", "company employee", "தனியார் ஊழியர்", "निजी कर्मचारी"],
+        self_employed: ["self employed", "self-employed", "own business", "freelance", "சுய தொழில்", "स्वरोजगार"],
         farmer: [
-            "farmer", "farming", "agriculture", "kisan", "kisaan",
+            "farmer", "farming", "agriculture", "kisan", "kisaan", "vivasayi",
             "விவசாயி", "விவசாயம்", "किसान", "खेती", "कृषक", "कृषि"
         ],
         student: [
-            "student", "studying", "college", "school", "university",
+            "student", "studying", "college", "school", "university", "padikiran", "padikkiren",
             "மாணவர்", "மாணவி", "படிக்கிறேன்", "छात्र", "छात्रा", "विद्यार्थी", "पढ़", "स्कूल", "कॉलेज"
         ],
         worker: [
@@ -81,10 +139,6 @@ function parseUserInput(text, lang) {
         entrepreneur: [
             "entrepreneur", "startup", "self-employed", "freelance",
             "தொழில்முனைவோர்", "उद्यमी", "स्वरोजगार"
-        ],
-        self_employed: [
-            "self employed", "self-employed", "own business",
-            "சுய தொழில்", "स्वरोजगार"
         ],
         unemployed: [
             "unemployed", "jobless", "no job", "no work",
@@ -100,28 +154,28 @@ function parseUserInput(text, lang) {
         ]
     };
 
-    for (const [occ, keywords] of Object.entries(occupationMap)) {
-        if (keywords.some(k => lower.includes(k))) {
-            profile.occupation = occ;
-            break;
-        }
-    }
+    let occupationMatches = Object.entries(occupationMap)
+        .filter(([, keywords]) => keywords.some(k => hasProfileKeyword(lower, k))).map(([occ])=>occ);
+    // Specific employment terms outrank broad overlapping descriptions. If a
+    // transcript mentions unrelated roles, ask for the user's role rather than
+    // assuming the first word describes the speaker.
+    if (occupationMatches.includes('self_employed')) occupationMatches = occupationMatches.filter(x=>!['entrepreneur','business'].includes(x));
+    if (occupationMatches.includes('government-employee') || occupationMatches.includes('private-employee')) occupationMatches = occupationMatches.filter(x=>x!=='worker');
+    if (occupationMatches.length === 1) profile.occupation = occupationMatches[0];
 
-    // --- Gender Extraction ---
-    // IMPORTANT: Check female FIRST because "female" contains "male" as substring
-    const femaleKeywords = [
-        "female", "woman", "girl", "she ", "her ", "daughter", "wife", "mother",
-        "மாணவி", "பெண்", "महिला", "लड़की", "औरत", "बेटी", "पत्नी", "छात्रा"
-    ];
-    const maleKeywords = [
-        " male", "\\bmale\\b", " man ", "man ", " boy", "son ",
-        "ஆண்", "மாணவன்", "पुरुष", "लड़का", "आदमी", "छात्र"
-    ];
-
-    if (femaleKeywords.some(k => lower.includes(k))) {
-        profile.gender = 'female';
-    } else if (maleKeywords.some(k => lower.includes(k)) || /\bmale\b/.test(lower)) {
-        profile.gender = 'male';
+    // Explicit gender/identity terms only, not references to a spouse or child.
+    const genders = {
+        female: ["female", "woman", "girl", "மாணவி", "பெண்", "pen", "महिला", "लड़की", "औरत", "छात्रा"],
+        male: ["male", "man", "boy", "ஆண்", "மாணவன்", "aan", "पुरुष", "लड़का", "आदमी", "छात्र"],
+        other: ["nonbinary", "non-binary", "transgender", "other gender", "மூன்றாம் பாலினம்", "अन्य लिंग"]
+    };
+    if (/^\s*(other|மற்றவை|अन्य)\s*[.!?।]?\s*$/iu.test(lower)) profile.gender = 'other';
+    else {
+        const matches = Object.entries(genders).filter(([key, words]) =>
+            words.some(word => hasProfileKeyword(lower, word))).map(([key]) => key);
+        if (matches.length === 1) profile.gender = matches[0];
+        // Hindi छात्रा contains छात्र: use the complete explicitly stated feminine term.
+        if (matches.length === 2 && /छात्रा/u.test(lower) && !/छात्र(?!ा)/u.test(lower)) profile.gender = 'female';
     }
 
     // --- State Extraction ---
@@ -133,17 +187,18 @@ function parseUserInput(text, lang) {
         "himachal pradesh", "goa", "tripura", "meghalaya", "manipur",
         "nagaland", "mizoram", "arunachal pradesh", "sikkim", "delhi",
         "jammu", "kashmir", "ladakh",
-        "தமிழ்நாடு", "தமிழ் நாடு", "கேரளா", "கர்நாடகா", "கர்நாடகம்", "தெலங்கானா", "தெலுங்கானா", "ஒடிசா", "மேற்கு வங்கம்", "மேற்கு வங்காளம்", "மகாராஷ்டிரா", "केरल", "तेलंगाना", "ओडिशा", "पश्चिम बंगाल", "कर्नाटक", "उत्तर प्रदेश", "बिहार",
+        "தமிழ்நாடு", "தமிழ் நாடு", "தமிழ்நாட்டை", "தமிழ்நாட்டில்", "கேரளா", "கர்நாடகா", "கர்நாடகம்", "தெலங்கானா", "தெலுங்கானா", "ஒடிசா", "மேற்கு வங்கம்", "மேற்கு வங்காளம்", "மகாராஷ்டிரா", "केरल", "तेलंगाना", "ओडिशा", "पश्चिम बंगाल", "कर्नाटक", "उत्तर प्रदेश", "बिहार",
         "महाराष्ट्र", "राजस्थान", "दिल्ली", "गुजरात"
     ];
 
     const expandedStateNames = Object.values(SCHEME_STATE_LABELS).flat().map(name => name.toLowerCase());
+    const states = new Map();
     for (const state of [...indianStates, ...expandedStateNames]) {
-        if (lower.includes(state)) {
-            profile.state = state;
-            break;
-        }
+        if (hasProfileKeyword(lower, state)) states.set(normalizeEligibilityState(state), state);
     }
+    // Short aliases for Jammu/Kashmir can overlap a longer canonical label.
+    if (states.has('jammuandkashmir')) { states.delete('jammu'); states.delete('kashmir'); }
+    if (states.size === 1) profile.state = states.values().next().value;
 
     // --- Scheme Name Extraction ---
     const scheme = findSchemeByName(lower);
@@ -192,7 +247,7 @@ function normalizeOccupation(occupation) {
 
 function normalizeEligibilityState(state) {
     const key = String(state || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
-    const aliases = {"tamilnadu": ["தமிழ்நாடு", "तमिलनाडु"], "kerala": ["கேரளா", "केरल"], "karnataka": ["கர்நாடகா", "கர்நாடகம்", "कर्नाटक"], "telangana": ["தெலங்கானா", "தெலுங்கானா", "तेलंगाना"], "odisha": ["ஒடிசா", "ओडिशा", "orissa"], "westbengal": ["மேற்குவங்கம்", "மேற்குவங்காளம்", "पश्चिमबंगाल"], "maharashtra": ["महाराष्ट्र", "மகாராஷ்டிரா"], "rajasthan": ["राजस्थान"], "delhi": ["दिल्ली"], "gujarat": ["गुजरात"], "uttarpradesh": ["उत्तरप्रदेश"], "bihar": ["बिहार"]};
+    const aliases = {"tamilnadu": ["தமிழ்நாடு", "தமிழ்நாட்டை", "தமிழ்நாட்டில்", "तमिलनाडु"], "kerala": ["கேரளா", "केरल"], "karnataka": ["கர்நாடகா", "கர்நாடகம்", "कर्नाटक"], "telangana": ["தெலங்கானா", "தெலுங்கானா", "तेलंगाना"], "odisha": ["ஒடிசா", "ओडिशा", "orissa"], "westbengal": ["மேற்குவங்கம்", "மேற்குவங்காளம்", "पश्चिमबंगाल"], "maharashtra": ["महाराष्ट्र", "மகாராஷ்டிரா"], "rajasthan": ["राजस्थान"], "delhi": ["दिल्ली"], "gujarat": ["गुजरात"], "uttarpradesh": ["उत्तरप्रदेश"], "bihar": ["बिहार"]};
     for (const [canonical, names] of Object.entries(aliases)) if (names.includes(key)) return canonical;
     for (const [stateKey, names] of Object.entries(SCHEME_STATE_LABELS)) {
         if (names.some(name => name.toLowerCase().replace(/[\s_-]+/g, '') === key)) {
@@ -204,9 +259,9 @@ function normalizeEligibilityState(state) {
 
 function missingEligibilityMessage(fields, lang) {
     const labels = {
-        en: { age: 'age', occupation: 'occupation', gender: 'gender', state: 'state' },
-        hi: { age: 'उम्र', occupation: 'व्यवसाय', gender: 'लिंग', state: 'राज्य' },
-        ta: { age: 'வயது', occupation: 'தொழில்', gender: 'பாலினம்', state: 'மாநிலம்' }
+        en: { age: 'age', occupation: 'occupation', gender: 'gender', state: 'state', income: 'annual family income', govtSchoolHistory:'government-school history' },
+        hi: { age: 'उम्र', occupation: 'व्यवसाय', gender: 'लिंग', state: 'राज्य', income: 'वार्षिक पारिवारिक आय', govtSchoolHistory:'सरकारी स्कूल का इतिहास' },
+        ta: { age: 'வயது', occupation: 'தொழில்', gender: 'பாலினம்', state: 'மாநிலம்', income: 'குடும்ப ஆண்டு வருமானம்', govtSchoolHistory:'அரசுப் பள்ளிப் படிப்பு' }
     };
     const list = fields.map(field => (labels[lang] || labels.en)[field]).join(', ');
     return lang === 'hi' ? 'कुछ योजनाओं के लिए और जानकारी चाहिए: ' + list :
@@ -281,6 +336,38 @@ function checkEligibility(profile, scheme, lang) {
         check('state', !!state, matches, matches ? null : message[lang] || message.en);
     }
 
+    // Only reject a known incompatible self-reported field; missing optional facts
+    // stay as official checks, except an explicitly gated scheme like the 7.5% route.
+    const detailMismatch = {en:'One of your additional details does not match the current scheme rule.', ta:'உங்கள் கூடுதல் விவரங்களில் ஒன்று திட்ட விதியுடன் பொருந்தவில்லை.', hi:'आपकी अतिरिक्त जानकारी वर्तमान योजना नियम से मेल नहीं खाती।'};
+    const knownCheck = (field, value, matches) => {if (value != null && value !== '') check(field,true,matches, matches ? null : detailMismatch[lang] || detailMismatch.en);};
+    const professional = ['engineering','professional'].includes(profile.courseType);
+    if (scheme.id === 'vetri-laptop') {
+        knownCheck('institution',profile.institutionType,['government','aided'].includes(profile.institutionType));
+        if (profile.studyYear && profile.studyYear > 2 && profile.courseType) knownCheck('courseType',profile.courseType,professional && profile.studyYear <= 4);
+    }
+    if (scheme.id === 'tn-first-graduate') {
+        knownCheck('firstGraduate', profile.firstGraduate, profile.firstGraduate === 'yes');
+        if (profile.courseType && profile.courseType !== 'other') knownCheck('courseType',profile.courseType,professional);
+    }
+    if (scheme.id === 'tn-aicte-tfw') {
+        if (profile.courseType && profile.courseType !== 'other') knownCheck('courseType',profile.courseType,profile.courseType === 'engineering');
+        if (profile.institutionType && profile.institutionType !== 'other') knownCheck('institution',profile.institutionType,profile.institutionType !== 'government');
+    }
+    if (scheme.id === 'tn-govt-school-75-fee-waiver') {
+        check('govtSchoolHistory',!!profile.govtSchoolHistory,profile.govtSchoolHistory === 'yes',null);
+        if (profile.courseType && profile.courseType !== 'other') knownCheck('courseType',profile.courseType,profile.courseType === 'engineering');
+    }
+    if (['pm-kisan','pm-kisan-maandhan'].includes(scheme.id)) {
+        knownCheck('familyLand',profile.familyLand,profile.familyLand === 'yes');
+    }
+    if (Number.isFinite(criteria.maxAnnualIncome)) {
+        const income = profile.annualFamilyIncome;
+        const known = Number.isSafeInteger(income) && income >= 0;
+        const matches = known && (criteria.incomeStrict ? income < criteria.maxAnnualIncome : income <= criteria.maxAnnualIncome);
+        const messages = { en: 'Check the annual family income limit and income certificate on the official page.', ta: 'குடும்ப ஆண்டு வருமான வரம்பையும் வருமானச் சான்றையும் அதிகாரப்பூர்வ தளத்தில் சரிபாருங்கள்.', hi: 'वार्षिक पारिवारिक आय सीमा और आय प्रमाणपत्र आधिकारिक पृष्ठ पर जाँचें।' };
+        check('income', known, matches, messages[lang] || messages.en);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];
@@ -330,9 +417,9 @@ function checkEligibility(profile, scheme, lang) {
  */
 function getOccupationLabel(occupation, lang) {
     const labels = {
-        en: { farmer: "Farmer", student: "Student", worker: "Worker", business: "Business Owner", entrepreneur: "Entrepreneur", self_employed: "Self-Employed", unemployed: "Unemployed", homemaker: "Homemaker", senior_citizen: "Senior Citizen" },
-        hi: { farmer: "किसान", student: "छात्र", worker: "श्रमिक", business: "व्यापारी", entrepreneur: "उद्यमी", self_employed: "स्वरोजगारी", unemployed: "बेरोजगार", homemaker: "गृहिणी", senior_citizen: "वरिष्ठ नागरिक" },
-        ta: { farmer: "விவசாயி", student: "மாணவர்", worker: "தொழிலாளி", business: "வியாபாரி", entrepreneur: "தொழில்முனைவோர்", self_employed: "சுய தொழில்", unemployed: "வேலையில்லாதவர்", homemaker: "இல்லத்தரசி", senior_citizen: "மூத்த குடிமகன்" }
+        en: { "private-employee":"Private Employee", "government-employee":"Government Employee", other:"Other", farmer: "Farmer", student: "Student", worker: "Worker", business: "Business Owner", entrepreneur: "Entrepreneur", self_employed: "Self-Employed", unemployed: "Unemployed", homemaker: "Homemaker", senior_citizen: "Senior Citizen" },
+        hi: { "private-employee":"निजी कर्मचारी", "government-employee":"सरकारी कर्मचारी", other:"अन्य", farmer: "किसान", student: "छात्र", worker: "श्रमिक", business: "व्यापारी", entrepreneur: "उद्यमी", self_employed: "स्वरोजगारी", unemployed: "बेरोजगार", homemaker: "गृहिणी", senior_citizen: "वरिष्ठ नागरिक" },
+        ta: { "private-employee":"தனியார் ஊழியர்", "government-employee":"அரசு ஊழியர்", other:"மற்றவை", farmer: "விவசாயி", student: "மாணவர்", worker: "தொழிலாளி", business: "வியாபாரி", entrepreneur: "தொழில்முனைவோர்", self_employed: "சுய தொழில்", unemployed: "வேலையில்லாதவர்", homemaker: "இல்லத்தரசி", senior_citizen: "மூத்த குடிமகன்" }
     };
     return (labels[lang] && labels[lang][occupation]) || occupation;
 }

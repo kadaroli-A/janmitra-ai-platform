@@ -251,33 +251,40 @@ const SCHEME_GUIDES = {
     }
   },
   "tn-first-graduate": {
-    "sourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1777964683603#page=11",
+    "sourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023#page=11",
+    "documentsSourceUrl": "https://tnesevai.tn.gov.in/Pages/ServiceList.aspx",
     "apply": {
       "en": [
-        "For TNEA engineering counselling, select the First Graduate fee concession and upload the prescribed records. It can apply through counselling at government, government-aided and self-financing colleges. Ask the college or TNEA help desk which rules apply to your admission year.",
-        "If a brother or sister has already used this concession for a professional course, this route does not apply."
+        "Check that no family member holds a degree and no sibling has already used this concession for a professional course. Check your admission-year TNEA rules.",
+        "Visit an authorized Tamil Nadu e-Sevai centre for First Graduate Certificate (REV-104). Ask for the current checklist and service charge; complete the application and provide the prescribed records, including parent declarations. The official service list quotes ₹60.",
+        "Obtain the digitally signed First Graduate e-certificate from the Headquarters Deputy Tahsildar. Complete the prescribed candidate–parent/guardian joint declaration.",
+        "Register at https://www.tneaonline.org/, select the First Graduate concession and upload the certificate and joint declaration. Complete verification, counselling and college reporting. Tuition is waived under the rules; other fees may apply."
       ],
       "ta": [
-        "TNEA பொறியியல் கலந்தாய்வில் முதல் பட்டதாரி கட்டணச் சலுகையைத் தேர்வு செய்து உரிய ஆவணங்களைப் பதிவேற்றுங்கள். கலந்தாய்வு வழிச் சேர்க்கையில் அரசு, அரசு உதவிபெறும் மற்றும் சுயநிதிக் கல்லூரிகளுக்கும் இது பொருந்தலாம். உங்கள் சேர்க்கை ஆண்டுக்கான விதிகளைக் கல்லூரி அல்லது TNEA உதவி மையத்தில் உறுதிசெய்யுங்கள்.",
-        "சகோதரர் அல்லது சகோதரி ஏற்கெனவே தொழில்முறைப் படிப்புக்கு இந்தச் சலுகையைப் பெற்றிருந்தால், இந்தச் சலுகை பொருந்தாது."
+        "குடும்பத்தில் பட்டதாரி இல்லை என்பதையும் சகோதரர்/சகோதரி ஏற்கெனவே தொழில்முறைப் படிப்புக்கான இச்சலுகையைப் பெறவில்லை என்பதையும் உறுதிசெய்யுங்கள். சேர்க்கை ஆண்டுக்கான TNEA விதியைப் பாருங்கள்.",
+        "அங்கீகரிக்கப்பட்ட தமிழக இ-சேவை மையத்தில் முதல் பட்டதாரி சான்றிதழ் (REV-104) விண்ணப்பத்தைக் கேளுங்கள். தற்போதைய ஆவணப் பட்டியல், கட்டணம் ஆகியவற்றைச் சரிபார்த்து பெற்றோர் உறுதிமொழி உள்ளிட்ட ஆவணங்களுடன் விண்ணப்பியுங்கள். அரசு சேவைப் பட்டியலில் ₹60 உள்ளது.",
+        "தலைமையிட துணை வட்டாட்சியர் வழங்கும் மின்னணுக் கையொப்பமிட்ட சான்றிதழைப் பெறுங்கள். மாணவர் மற்றும் பெற்றோர்/பாதுகாவலர் கூட்டு உறுதிமொழியை நிரப்புங்கள்.",
+        "https://www.tneaonline.org/ தளத்தில் பதிவு செய்து முதல் பட்டதாரி சலுகையைத் தேர்வுசெய்து சான்றிதழ், கூட்டு உறுதிமொழியைப் பதிவேற்றுங்கள். சரிபார்ப்பு, கலந்தாய்வு, கல்லூரிச் சேர்க்கையை முடிக்கவும். கல்விக் கட்டணம் மட்டும் விதிப்படி விலக்கு; பிற கட்டணங்கள் இருக்கலாம்."
       ],
       "hi": [
-        "TNEA इंजीनियरिंग काउंसलिंग में प्रथम स्नातक शुल्क रियायत चुनें और निर्धारित दस्तावेज़ अपलोड करें। काउंसलिंग में सरकारी, सहायता प्राप्त और स्ववित्तपोषित कॉलेज शामिल हो सकते हैं। अपने प्रवेश वर्ष के नियम कॉलेज या TNEA सहायता केंद्र से जाँचें।",
-        "अगर भाई या बहन ने व्यावसायिक पाठ्यक्रम के लिए यह रियायत पहले ली है, तो यह रियायत लागू नहीं होती।"
+        "जाँचें कि परिवार में कोई स्नातक नहीं और भाई/बहन ने व्यावसायिक पाठ्यक्रम के लिए यह रियायत पहले नहीं ली है। प्रवेश वर्ष के TNEA नियम देखें।",
+        "अधिकृत तमिलनाडु ई-सेवई केंद्र पर प्रथम स्नातक प्रमाणपत्र (REV-104) का आवेदन पूछें। वर्तमान दस्तावेज़ सूची और शुल्क जाँचें; अभिभावक घोषणा व निर्धारित प्रमाण दें। आधिकारिक सूची में ₹60 शुल्क है।",
+        "मुख्यालय उप तहसीलदार से डिजिटल हस्ताक्षरित प्रथम स्नातक ई-प्रमाणपत्र प्राप्त करें और छात्र-पालक संयुक्त घोषणा भरें।",
+        "https://www.tneaonline.org/ पर पंजीकरण करके प्रथम स्नातक रियायत चुनें, प्रमाणपत्र और घोषणा अपलोड करें। सत्यापन, काउंसलिंग और कॉलेज रिपोर्टिंग पूरी करें। नियमों के अनुसार शिक्षण शुल्क छूट है; अन्य शुल्क लागू हो सकते हैं।"
       ]
     },
     "documents": {
       "en": [
-        "Digitally signed First Graduate e-certificate from the Head Quarters Deputy Tahsildar in the prescribed format.",
-        "Joint declaration signed by the candidate and a parent or guardian in the prescribed format."
+        "For e-Sevai REV-104: photograph, address proof, applicant transfer certificate (TC), both parents’ declarations and TCs, family/smart card, applicant self-declaration and current academic-year certificates. Confirm the current centre checklist.",
+        "For TNEA: digitally signed First Graduate e-certificate and prescribed joint declaration signed by the candidate and parent/guardian."
       ],
       "ta": [
-        "தலைமையிடத் துணை வட்டாட்சியர் வழங்கும், நிர்ணயிக்கப்பட்ட வடிவிலான மின்னணுக் கையொப்பமிட்ட முதல் பட்டதாரி மின் சான்றிதழ்.",
-        "மாணவரும் பெற்றோர் அல்லது பாதுகாவலரும் கையொப்பமிட்ட, நிர்ணயிக்கப்பட்ட வடிவிலான கூட்டு உறுதிமொழி."
+        "இ-சேவை REV-104: புகைப்படம், முகவரிச் சான்று, விண்ணப்பதாரர் மாற்றுச் சான்று (TC), பெற்றோர் இருவரின் உறுதிமொழி மற்றும் TC, குடும்ப/ஸ்மார்ட் அட்டை, விண்ணப்பதாரர் உறுதிமொழி, நடப்பு கல்வியாண்டுச் சான்றுகள். மையத்தில் பட்டியலை உறுதிசெய்யுங்கள்.",
+        "TNEA: மின்னணுக் கையொப்பமிட்ட முதல் பட்டதாரி மின் சான்றிதழ் மற்றும் மாணவர், பெற்றோர்/பாதுகாவலர் கையொப்பமிட்ட நிர்ணயிக்கப்பட்ட கூட்டு உறுதிமொழி."
       ],
       "hi": [
-        "मुख्यालय उप तहसीलदार द्वारा निर्धारित प्रारूप में जारी डिजिटल हस्ताक्षरित प्रथम स्नातक ई-प्रमाणपत्र।",
-        "उम्मीदवार और माता-पिता में से किसी एक या अभिभावक द्वारा हस्ताक्षरित निर्धारित प्रारूप की संयुक्त घोषणा।"
+        "ई-सेवई REV-104: फोटो, पता प्रमाण, आवेदक का स्थानांतरण प्रमाणपत्र (TC), दोनों अभिभावकों की घोषणाएँ और TC, परिवार/स्मार्ट कार्ड, आवेदक की स्वघोषणा और वर्तमान शैक्षणिक वर्ष के प्रमाण। केंद्र से सूची जाँचें।",
+        "TNEA: डिजिटल हस्ताक्षरित प्रथम स्नातक ई-प्रमाणपत्र और उम्मीदवार व अभिभावक की निर्धारित संयुक्त घोषणा।"
       ]
     }
   },

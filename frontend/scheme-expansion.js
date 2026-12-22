@@ -1330,5 +1330,856 @@ const SCHEME_EXPANSION = [
     ],
     "browseOnly": false,
     "verifiedOn": "2026-12-20"
-  }
+  },
+{
+  "id": "tn-bc-ug-free",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://umis.tn.gov.in/",
+  "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "aliases": [],
+  "name": {
+    "en": "BC/MBC/DNC free education – three-year UG",
+    "ta": "பிற்படுத்தப்பட்டோர் இலவசக் கல்வி – மூன்று ஆண்டு பட்டப்படிப்பு",
+    "hi": "BC/MBC/DNC निःशुल्क शिक्षा – तीन वर्षीय स्नातक"
+  },
+  "description": {
+    "en": "Notified fees for BC/MBC/DNC students in three-year undergraduate courses in government or aided colleges. The department states no income or first-graduate ceiling for this category.",
+    "ta": "அரசு/அரசு உதவிபெறும் கல்லூரிகளில் மூன்று ஆண்டு பட்டப்படிப்பில் BC/MBC/DNC மாணவர்களுக்கான அறிவிக்கப்பட்ட கட்டண உதவி. இப்பிரிவிற்கு வருமானம் அல்லது முதல் பட்டதாரி கட்டுப்பாடு இல்லை.",
+    "hi": "सरकारी या सहायता प्राप्त कॉलेज के तीन वर्षीय स्नातक पाठ्यक्रम में BC/MBC/DNC छात्रों के निर्धारित शुल्क; इस श्रेणी में आय या प्रथम स्नातक की सीमा नहीं है."
+  },
+  "apply": {
+    "en": [
+      "Confirm the current course and category with the institution scholarship officer. Use your UMIS ID on the official USSP, complete the scholarship details and request institutional verification. Check the current cycle before submitting."
+    ],
+    "ta": [
+      "கல்லூரி உதவித்தொகை அலுவலரிடம் படிப்பு மற்றும் பிரிவை உறுதிசெய்யுங்கள். UMIS எண்ணுடன் அதிகாரப்பூர்வ USSP தளத்தில் விவரங்களை நிரப்பி கல்லூரி சரிபார்ப்பைப் பெறுங்கள். தற்போதைய விண்ணப்ப காலத்தைச் சரிபாருங்கள்."
+    ],
+    "hi": [
+      "संस्थान के छात्रवृत्ति अधिकारी से पाठ्यक्रम और श्रेणी जाँचें। UMIS आईडी से आधिकारिक USSP पर विवरण भरें और संस्थान से सत्यापन कराएँ। वर्तमान आवेदन अवधि जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Prepare applicable community and course/enrolment records, UMIS ID and an Aadhaar-seeded bank account for the official scholarship portal; where income or first-graduate status is a rule, ask the institution for the certificate checklist."
+    ],
+    "ta": [
+      "பொருந்தும் சமூகப் பிரிவு மற்றும் படிப்புச் சான்றுகள், UMIS எண், அதிகாரப்பூர்வ தளத்திற்கான ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்கு ஆகியவற்றைத் தயார் செய்யுங்கள். வருமானம் அல்லது முதல் பட்டதாரி விதி இருந்தால் சான்றிதழ் பட்டியலைக் கல்லூரியில் கேளுங்கள்."
+    ],
+    "hi": [
+      "लागू समुदाय और पाठ्यक्रम प्रमाण, UMIS आईडी तथा आधिकारिक पोर्टल के लिए आधार-युक्त बैंक खाता तैयार रखें। आय या प्रथम स्नातक नियम होने पर प्रमाणपत्र सूची संस्थान से पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "community, three-year undergraduate course and eligible institution",
+    "ta": "சமூகப் பிரிவு, மூன்று ஆண்டு பட்டப்படிப்பு, தகுதியான நிறுவனம்",
+    "hi": "समुदाय, तीन वर्षीय स्नातक और पात्र संस्थान"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-bc-polytechnic-free",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "maxAnnualIncome": 250000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://umis.tn.gov.in/",
+  "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "aliases": [],
+  "name": {
+    "en": "BC/MBC/DNC free education – polytechnic",
+    "ta": "பிற்படுத்தப்பட்டோர் இலவசக் கல்வி – பாலிடெக்னிக்",
+    "hi": "BC/MBC/DNC निःशुल्क शिक्षा – पॉलिटेक्निक"
+  },
+  "description": {
+    "en": "For eligible BC/MBC/DNC students in three-year diploma programmes at government/aided polytechnics; parental income up to ₹2.5 lakh and first graduate/diploma family condition apply.",
+    "ta": "அரசு/உதவிபெறும் பாலிடெக்னிக்கில் மூன்று ஆண்டு பட்டயப் படிப்பு; பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை, குடும்பத்தில் முதல் பட்டதாரி/பட்டய விதி பொருந்தும்.",
+    "hi": "सरकारी/सहायता प्राप्त पॉलिटेक्निक का तीन वर्षीय डिप्लोमा; अभिभावक आय ₹2.5 लाख तक और परिवार में प्रथम स्नातक/डिप्लोमा नियम लागू."
+  },
+  "apply": {
+    "en": [
+      "Confirm the current course and category with the institution scholarship officer. Use your UMIS ID on the official USSP, complete the scholarship details and request institutional verification. Check the current cycle before submitting."
+    ],
+    "ta": [
+      "கல்லூரி உதவித்தொகை அலுவலரிடம் படிப்பு மற்றும் பிரிவை உறுதிசெய்யுங்கள். UMIS எண்ணுடன் அதிகாரப்பூர்வ USSP தளத்தில் விவரங்களை நிரப்பி கல்லூரி சரிபார்ப்பைப் பெறுங்கள். தற்போதைய விண்ணப்ப காலத்தைச் சரிபாருங்கள்."
+    ],
+    "hi": [
+      "संस्थान के छात्रवृत्ति अधिकारी से पाठ्यक्रम और श्रेणी जाँचें। UMIS आईडी से आधिकारिक USSP पर विवरण भरें और संस्थान से सत्यापन कराएँ। वर्तमान आवेदन अवधि जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Prepare applicable community and course/enrolment records, UMIS ID and an Aadhaar-seeded bank account for the official scholarship portal; where income or first-graduate status is a rule, ask the institution for the certificate checklist."
+    ],
+    "ta": [
+      "பொருந்தும் சமூகப் பிரிவு மற்றும் படிப்புச் சான்றுகள், UMIS எண், அதிகாரப்பூர்வ தளத்திற்கான ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்கு ஆகியவற்றைத் தயார் செய்யுங்கள். வருமானம் அல்லது முதல் பட்டதாரி விதி இருந்தால் சான்றிதழ் பட்டியலைக் கல்லூரியில் கேளுங்கள்."
+    ],
+    "hi": [
+      "लागू समुदाय और पाठ्यक्रम प्रमाण, UMIS आईडी तथा आधिकारिक पोर्टल के लिए आधार-युक्त बैंक खाता तैयार रखें। आय या प्रथम स्नातक नियम होने पर प्रमाणपत्र सूची संस्थान से पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "community, income certificate, first graduate/diploma and institution",
+    "ta": "சமூகப் பிரிவு, வருமானச் சான்று, முதல் பட்டதாரி/பட்டயம் மற்றும் நிறுவனம்",
+    "hi": "समुदाय, आय प्रमाण, प्रथम स्नातक/डिप्लोमा और संस्थान"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-bc-professional-free",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "maxAnnualIncome": 250000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://umis.tn.gov.in/",
+  "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "aliases": [],
+  "name": {
+    "en": "BC/MBC/DNC free education – professional UG",
+    "ta": "பிற்படுத்தப்பட்டோர் இலவசக் கல்வி – தொழில்முறை பட்டப்படிப்பு",
+    "hi": "BC/MBC/DNC निःशुल्क शिक्षा – व्यावसायिक स्नातक"
+  },
+  "description": {
+    "en": "Eligible four-year professional undergraduate courses in government/aided colleges or government-quota self-financing seats; income up to ₹2.5 lakh and first-graduate family condition.",
+    "ta": "அரசு/உதவிபெறும் கல்லூரி அல்லது சுயநிதி கல்லூரி அரசு ஒதுக்கீட்டில் நான்கு ஆண்டு தொழில்முறைப் படிப்பு; வருமானம் ₹2.5 லட்சம் வரை மற்றும் முதல் பட்டதாரி விதி.",
+    "hi": "सरकारी/सहायता प्राप्त कॉलेज या स्ववित्तपोषित कॉलेज की सरकारी कोटा सीट में चार वर्षीय व्यावसायिक स्नातक; आय ₹2.5 लाख तक तथा प्रथम स्नातक नियम."
+  },
+  "apply": {
+    "en": [
+      "Confirm the current course and category with the institution scholarship officer. Use your UMIS ID on the official USSP, complete the scholarship details and request institutional verification. Check the current cycle before submitting."
+    ],
+    "ta": [
+      "கல்லூரி உதவித்தொகை அலுவலரிடம் படிப்பு மற்றும் பிரிவை உறுதிசெய்யுங்கள். UMIS எண்ணுடன் அதிகாரப்பூர்வ USSP தளத்தில் விவரங்களை நிரப்பி கல்லூரி சரிபார்ப்பைப் பெறுங்கள். தற்போதைய விண்ணப்ப காலத்தைச் சரிபாருங்கள்."
+    ],
+    "hi": [
+      "संस्थान के छात्रवृत्ति अधिकारी से पाठ्यक्रम और श्रेणी जाँचें। UMIS आईडी से आधिकारिक USSP पर विवरण भरें और संस्थान से सत्यापन कराएँ। वर्तमान आवेदन अवधि जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Prepare applicable community and course/enrolment records, UMIS ID and an Aadhaar-seeded bank account for the official scholarship portal; where income or first-graduate status is a rule, ask the institution for the certificate checklist."
+    ],
+    "ta": [
+      "பொருந்தும் சமூகப் பிரிவு மற்றும் படிப்புச் சான்றுகள், UMIS எண், அதிகாரப்பூர்வ தளத்திற்கான ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்கு ஆகியவற்றைத் தயார் செய்யுங்கள். வருமானம் அல்லது முதல் பட்டதாரி விதி இருந்தால் சான்றிதழ் பட்டியலைக் கல்லூரியில் கேளுங்கள்."
+    ],
+    "hi": [
+      "लागू समुदाय और पाठ्यक्रम प्रमाण, UMIS आईडी तथा आधिकारिक पोर्टल के लिए आधार-युक्त बैंक खाता तैयार रखें। आय या प्रथम स्नातक नियम होने पर प्रमाणपत्र सूची संस्थान से पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "community, income, first graduate, professional course, institution/quota",
+    "ta": "சமூகப் பிரிவு, வருமானம், முதல் பட்டதாரி, தொழில்முறை படிப்பு, நிறுவனம்/ஒதுக்கீடு",
+    "hi": "समुदाय, आय, प्रथम स्नातक, व्यावसायिक पाठ्यक्रम, संस्थान/कोटा"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-bc-postmatric",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "maxAnnualIncome": 250000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://umis.tn.gov.in/",
+  "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "aliases": [],
+  "name": {
+    "en": "BC/MBC/DNC post-matric scholarship",
+    "ta": "பிற்படுத்தப்பட்டோர் பள்ளிக்குப் பிந்தைய உதவித்தொகை",
+    "hi": "BC/MBC/DNC पोस्ट मैट्रिक छात्रवृत्ति"
+  },
+  "description": {
+    "en": "Post-matric fee assistance for specified other courses and eligible institutions. The department lists an annual parental income ceiling of ₹2.5 lakh and distinguishes non-first-graduate categories.",
+    "ta": "குறிப்பிட்ட பள்ளிக்குப் பிந்தைய படிப்புகள் மற்றும் தகுதியான நிறுவனங்களுக்கான கட்டண உதவி. பெற்றோர் ஆண்டு வருமானம் ₹2.5 லட்சம் வரை; முதல் பட்டதாரி அல்லாத பிரிவு விதிகளும் உள்ளன.",
+    "hi": "निर्धारित पोस्ट मैट्रिक पाठ्यक्रमों और पात्र संस्थानों के लिए शुल्क सहायता; अभिभावक आय ₹2.5 लाख तक तथा गैर-प्रथम स्नातक वर्ग के नियम."
+  },
+  "apply": {
+    "en": [
+      "Confirm the current course and category with the institution scholarship officer. Use your UMIS ID on the official USSP, complete the scholarship details and request institutional verification. Check the current cycle before submitting."
+    ],
+    "ta": [
+      "கல்லூரி உதவித்தொகை அலுவலரிடம் படிப்பு மற்றும் பிரிவை உறுதிசெய்யுங்கள். UMIS எண்ணுடன் அதிகாரப்பூர்வ USSP தளத்தில் விவரங்களை நிரப்பி கல்லூரி சரிபார்ப்பைப் பெறுங்கள். தற்போதைய விண்ணப்ப காலத்தைச் சரிபாருங்கள்."
+    ],
+    "hi": [
+      "संस्थान के छात्रवृत्ति अधिकारी से पाठ्यक्रम और श्रेणी जाँचें। UMIS आईडी से आधिकारिक USSP पर विवरण भरें और संस्थान से सत्यापन कराएँ। वर्तमान आवेदन अवधि जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Prepare applicable community and course/enrolment records, UMIS ID and an Aadhaar-seeded bank account for the official scholarship portal; where income or first-graduate status is a rule, ask the institution for the certificate checklist."
+    ],
+    "ta": [
+      "பொருந்தும் சமூகப் பிரிவு மற்றும் படிப்புச் சான்றுகள், UMIS எண், அதிகாரப்பூர்வ தளத்திற்கான ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்கு ஆகியவற்றைத் தயார் செய்யுங்கள். வருமானம் அல்லது முதல் பட்டதாரி விதி இருந்தால் சான்றிதழ் பட்டியலைக் கல்லூரியில் கேளுங்கள்."
+    ],
+    "hi": [
+      "लागू समुदाय और पाठ्यक्रम प्रमाण, UMIS आईडी तथा आधिकारिक पोर्टल के लिए आधार-युक्त बैंक खाता तैयार रखें। आय या प्रथम स्नातक नियम होने पर प्रमाणपत्र सूची संस्थान से पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "community, exact course/category, institution and income",
+    "ta": "சமூகப் பிரிவு, படிப்பு/வகை, நிறுவனம், வருமானம்",
+    "hi": "समुदाय, पाठ्यक्रम/श्रेणी, संस्थान और आय"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-bc-premier-institution",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "maxAnnualIncome": 250000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "aliases": [],
+  "name": {
+    "en": "BC/MBC/DNC scholarship at premier institutions",
+    "ta": "மத்திய உயர்கல்வி நிறுவனங்களில் BC/MBC/DNC உதவித்தொகை",
+    "hi": "प्रमुख संस्थानों में BC/MBC/DNC छात्रवृत्ति"
+  },
+  "description": {
+    "en": "Tamil Nadu native BC/MBC/DNC UG/PG students at IIT, IIM, IIIT, NIT or central universities with family income up to ₹2.5 lakh; assistance is actual fees or ₹2 lakh/year, whichever is lower.",
+    "ta": "IIT, IIM, IIIT, NIT அல்லது மத்திய பல்கலைக்கழகங்களில் படிக்கும் தமிழக BC/MBC/DNC மாணவர்கள்; குடும்ப வருமானம் ₹2.5 லட்சம் வரை. உண்மையான கட்டணம் அல்லது ஆண்டுக்கு ₹2 லட்சம், இதில் குறைவானது.",
+    "hi": "IIT, IIM, IIIT, NIT या केंद्रीय विश्वविद्यालय में तमिलनाडु के BC/MBC/DNC स्नातक/परास्नातक छात्र; आय ₹2.5 लाख तक; वास्तविक शुल्क या ₹2 लाख/वर्ष में जो कम हो."
+  },
+  "apply": {
+    "en": [
+      "Download the prescribed form from the BC Welfare department, complete it through the institution with principal concurrence and submit enclosures to the Commissioner of BC Welfare, Chennai; confirm this cycle."
+    ],
+    "ta": [
+      "பிற்படுத்தப்பட்டோர் நலத்துறை படிவத்தைப் பெற்று நிறுவனத் தலைவர் ஒப்புதலுடன் நிரப்பி இணைப்புகளுடன் சென்னை ஆணையரிடம் சமர்ப்பியுங்கள். நடப்பு ஆண்டை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "BC कल्याण विभाग का निर्धारित फॉर्म लें, संस्थान प्रमुख की सहमति से भरें और संलग्नक चेन्नई के आयुक्त को भेजें; वर्तमान अवधि जाँचें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Ask the institution for the prescribed enclosures; verify native/community, admission, fee and income proof requirements."
+    ],
+    "ta": [
+      "நிறுவனத்திடம் இணைப்பு ஆவணப் பட்டியல் கேளுங்கள்; பூர்வீகம், சமூகம், சேர்க்கை, கட்டணம், வருமான ஆதாரம் உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "निर्धारित संलग्नक सूची, मूल निवास, समुदाय, प्रवेश, शुल्क और आय प्रमाण संस्थान से जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "native residence, community, eligible institution/course and income",
+    "ta": "பூர்வீகம், சமூகப் பிரிவு, நிறுவனம்/படிப்பு, வருமானம்",
+    "hi": "मूल निवास, समुदाय, संस्थान/पाठ्यक्रम और आय"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-aicte-tfw",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "maxAnnualIncome": 800000,
+    "incomeStrict": true
+  },
+  "browseOnly": false,
+  "officialUrl": "https://www.tneaonline.org/",
+  "statusSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023",
+  "documentsSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023",
+  "aliases": [],
+  "name": {
+    "en": "AICTE Tuition Fee Waiver (TNEA)",
+    "ta": "AICTE கல்விக் கட்டண விலக்கு (TNEA)",
+    "hi": "AICTE शिक्षण शुल्क माफी (TNEA)"
+  },
+  "description": {
+    "en": "Eligible engineering seats in self-financing colleges or self-supporting courses at aided colleges; parental income below ₹8 lakh. Tuition only is waived, not other fees. Seats are limited.",
+    "ta": "சுயநிதி அல்லது உதவிபெறும் கல்லூரியின் சுயநிதி பொறியியல் படிப்புகள்; பெற்றோர் வருமானம் ₹8 லட்சத்திற்குக் கீழ். கல்விக் கட்டணம் மட்டும் விலக்கு; இருக்கைகள் வரையறுக்கப்பட்டவை.",
+    "hi": "स्ववित्तपोषित कॉलेज या सहायता प्राप्त कॉलेज के स्वसमर्थित इंजीनियरिंग पाठ्यक्रम; अभिभावक आय ₹8 लाख से कम। केवल शिक्षण शुल्क माफ, सीटें सीमित."
+  },
+  "apply": {
+    "en": [
+      "Follow the admission-year TNEA brochure, choose a TFW seat during counselling and submit the required income certificate. Confirm availability with TNEA and the institution; no course/institution change under this route."
+    ],
+    "ta": [
+      "சேர்க்கை ஆண்டின் TNEA கையேட்டை பார்த்து கலந்தாய்வில் TFW இருக்கையைத் தேர்வு செய்து வருமானச் சான்றை சமர்ப்பியுங்கள். TNEA மற்றும் கல்லூரியில் இருக்கையை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "प्रवेश वर्ष की TNEA पुस्तिका पढ़ें, काउंसलिंग में TFW सीट चुनें और आय प्रमाणपत्र दें। सीट की उपलब्धता जाँचें; इस मार्ग में पाठ्यक्रम/संस्थान परिवर्तन नहीं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Income certificate and the admission-year TNEA documents; verify the current upload checklist."
+    ],
+    "ta": [
+      "வருமானச் சான்று மற்றும் சேர்க்கை ஆண்டின் TNEA ஆவணங்கள்; பதிவேற்றப் பட்டியலை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "आय प्रमाणपत्र और प्रवेश वर्ष के TNEA दस्तावेज़; वर्तमान अपलोड सूची जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "eligible counselling seat, parental income certificate, institution and intake year",
+    "ta": "கலந்தாய்வு இருக்கை, பெற்றோர் வருமானச் சான்று, நிறுவனம், சேர்க்கை ஆண்டு",
+    "hi": "पात्र काउंसलिंग सीट, अभिभावक आय प्रमाण, संस्थान और प्रवेश वर्ष"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-govt-school-75-fee-waiver",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://www.tneaonline.org/",
+  "statusSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023",
+  "documentsSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023",
+  "aliases": [],
+  "name": {
+    "en": "7.5% government-school reservation fee support",
+    "ta": "அரசுப் பள்ளி 7.5% இடஒதுக்கீடு கட்டண உதவி",
+    "hi": "सरकारी स्कूल 7.5% आरक्षण शुल्क सहायता"
+  },
+  "description": {
+    "en": "Students admitted through the 7.5% government-school reservation may receive tuition, hostel and development fee support under the applicable counselling rules.",
+    "ta": "அரசுப் பள்ளி 7.5% இடஒதுக்கீட்டில் சேர்ந்த மாணவர்களுக்கு கலந்தாய்வு விதிகளின்படி கல்வி, விடுதி, மேம்பாட்டுக் கட்டண உதவி.",
+    "hi": "सरकारी स्कूल 7.5% आरक्षण से प्रवेश लेने वाले छात्रों को नियमों के अनुसार शिक्षण, हॉस्टल और विकास शुल्क सहायता."
+  },
+  "apply": {
+    "en": [
+      "Select the 7.5% government-school reservation in TNEA registration. Upload school history, complete verification and counselling, then report to the allotted college."
+    ],
+    "ta": [
+      "TNEA பதிவில் அரசுப் பள்ளி 7.5% இடஒதுக்கீட்டைத் தேர்வு செய்து பள்ளிப் படிப்புப் பதிவேற்றி சரிபார்ப்பு/கலந்தாய்வை முடித்து ஒதுக்கிய கல்லூரியில் சேருங்கள்."
+    ],
+    "hi": [
+      "TNEA पंजीकरण में सरकारी स्कूल 7.5% आरक्षण चुनें, स्कूल इतिहास अपलोड करें, सत्यापन/काउंसलिंग पूरी कर आवंटित कॉलेज जाएँ."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Proof of classes 6–12 in eligible government schools and current admission-year TNEA forms; confirm with the help desk."
+    ],
+    "ta": [
+      "6–12 வகுப்பு தகுதியான அரசுப் பள்ளிப் படிப்புச் சான்று மற்றும் நடப்பு TNEA படிவங்கள்; உதவி மையத்தில் சரிபார்க்கவும்."
+    ],
+    "hi": [
+      "कक्षा 6–12 के पात्र सरकारी स्कूल का प्रमाण और वर्तमान TNEA फॉर्म; हेल्प डेस्क से जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "government-school history and reserved admission seat",
+    "ta": "அரசுப் பள்ளிப் படிப்பு வரலாறு, இடஒதுக்கீட்டு சேர்க்கை",
+    "hi": "सरकारी स्कूल इतिहास और आरक्षित प्रवेश सीट"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-adw-higher-special",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "maxAnnualIncome": 250000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+  "aliases": [],
+  "name": {
+    "en": "ADW Higher Education Special Scholarship",
+    "ta": "ஆதிதிராவிடர் நல உயர்கல்வி சிறப்பு உதவித்தொகை",
+    "hi": "ADW उच्च शिक्षा विशेष छात्रवृत्ति"
+  },
+  "description": {
+    "en": "Eligible AD/ST/Christian AD higher-education students in paid institutional hostels at government/aided institutions; parental income up to ₹2.5 lakh. Degree/polytechnic ₹7,500 and PG/professional ₹8,000 annually.",
+    "ta": "அரசு/உதவிபெறும் நிறுவன கட்டண விடுதியில் தங்கும் தகுதியான AD/ST/கிறிஸ்தவ AD மாணவர்கள்; வருமானம் ₹2.5 லட்சம் வரை. பட்டம்/பாலிடெக்னிக் ₹7,500; PG/தொழில்முறை ₹8,000 ஆண்டுக்கு.",
+    "hi": "सरकारी/सहायता प्राप्त संस्थान के सशुल्क छात्रावास में पात्र AD/ST/ईसाई AD छात्र; आय ₹2.5 लाख तक। डिग्री/पॉलिटेक्निक ₹7,500 और PG/व्यावसायिक ₹8,000 सालाना."
+  },
+  "apply": {
+    "en": [
+      "Use the post-matric portal linked from the ADW scheme page, select the higher education special scholarship, submit required details and obtain institution verification."
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ திட்டப் பக்கத்தைத் திறந்து இணைக்கப்பட்ட விண்ணப்பத் தளத்தில் உரிய பிரிவைத் தேர்வு செய்யுங்கள். உங்கள் கல்லூரி உதவித்தொகை அலுவலரிடம் நடப்பு காலம் மற்றும் நிறுவன சரிபார்ப்பை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "आधिकारिक योजना पृष्ठ खोलकर जुड़े आवेदन पोर्टल में संबंधित श्रेणी चुनें। संस्थान के छात्रवृत्ति अधिकारी से वर्तमान अवधि और सत्यापन जाँचें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Community, hostel residence, bonafide, income certificate and account proof for official portal."
+    ],
+    "ta": [
+      "சமூகப் பிரிவு, விடுதி வசிப்பு, பயிலும் சான்று, வருமானச் சான்று, அதிகாரப்பூர்வ தளத்திற்கான வங்கிச் சான்று."
+    ],
+    "hi": [
+      "समुदाय, छात्रावास निवास, बोनाफाइड, आय प्रमाण और आधिकारिक पोर्टल के लिए खाता प्रमाण."
+    ]
+  },
+  "verification": {
+    "en": "community, eligible hostel/institution and income",
+    "ta": "சமூகப் பிரிவு, விடுதி/நிறுவனம், வருமானம்",
+    "hi": "समुदाय, छात्रावास/संस्थान और आय"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-adw-law-internship",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnadw.tn.gov.in/scholarships/law-internship",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/scholarships/law-internship",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/scholarships/law-internship",
+  "aliases": [],
+  "name": {
+    "en": "ADW Law Internship Stipend",
+    "ta": "ஆதிதிராவிடர் நல சட்டப் பயிற்சி உதவித்தொகை",
+    "hi": "ADW विधि इंटर्नशिप वजीफा"
+  },
+  "description": {
+    "en": "Eligible AD/ST final-year government law college students: ₹10,000/year and additional ₹10,000 for 15 selected High Court interns.",
+    "ta": "தகுதியான AD/ST அரசு சட்டக் கல்லூரி இறுதியாண்டு மாணவர்களுக்கு ₹10,000/ஆண்டு; தேர்ந்தெடுக்கப்பட்ட 15 உயர் நீதிமன்றப் பயிற்சியாளர்களுக்கு கூடுதல் ₹10,000.",
+    "hi": "पात्र AD/ST सरकारी विधि कॉलेज के अंतिम वर्ष छात्रों को ₹10,000/वर्ष; 15 चयनित उच्च न्यायालय इंटर्न को अतिरिक्त ₹10,000."
+  },
+  "apply": {
+    "en": [
+      "Use the ADW page’s linked post-matric portal and submit the law-internship details through the government law college."
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ திட்டப் பக்கத்தைத் திறந்து இணைக்கப்பட்ட விண்ணப்பத் தளத்தில் உரிய பிரிவைத் தேர்வு செய்யுங்கள். உங்கள் கல்லூரி உதவித்தொகை அலுவலரிடம் நடப்பு காலம் மற்றும் நிறுவன சரிபார்ப்பை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "आधिकारिक योजना पृष्ठ खोलकर जुड़े आवेदन पोर्टल में संबंधित श्रेणी चुनें। संस्थान के छात्रवृत्ति अधिकारी से वर्तमान अवधि और सत्यापन जाँचें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Community certificate, bonafide, internship joining evidence and account proof."
+    ],
+    "ta": [
+      "சமூகச் சான்று, பயிலும் சான்று, பயிற்சியில் சேர்ந்த ஆதாரம், வங்கிச் சான்று."
+    ],
+    "hi": [
+      "समुदाय प्रमाणपत्र, बोनाफाइड, इंटर्नशिप जॉइनिंग और खाता प्रमाण."
+    ]
+  },
+  "verification": {
+    "en": "community, final-year government law course and internship selection",
+    "ta": "சமூகம், இறுதியாண்டு அரசு சட்டப் படிப்பு, பயிற்சித் தேர்வு",
+    "hi": "समुदाय, अंतिम वर्ष सरकारी विधि और इंटर्नशिप चयन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-adw-skill-voucher",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+  "aliases": [],
+  "name": {
+    "en": "ADW Skill Training Vouchers",
+    "ta": "ஆதிதிராவிடர் நல திறன் பயிற்சி வவுச்சர்",
+    "hi": "ADW कौशल प्रशिक्षण वाउचर"
+  },
+  "description": {
+    "en": "Eligible AD/ST/Christian AD prior post-matric beneficiaries who passed UG/PG/technical studies with at least 60%; voucher amounts ₹12,000, ₹15,000 or ₹25,000 according to category.",
+    "ta": "UG/PG/தொழில்நுட்பப் படிப்பில் குறைந்தது 60% பெற்று தேர்ச்சி பெற்ற AD/ST/கிறிஸ்தவ AD முந்தைய போஸ்ட் மெட்ரிக் பயனாளிகள்; வகைக்கு ஏற்ப ₹12,000/₹15,000/₹25,000 பயிற்சி வவுச்சர்.",
+    "hi": "AD/ST/ईसाई AD पूर्व पोस्ट मैट्रिक लाभार्थी जिन्होंने UG/PG/तकनीकी शिक्षा कम से कम 60% से उत्तीर्ण की; श्रेणी के अनुसार ₹12/15/25 हजार वाउचर."
+  },
+  "apply": {
+    "en": [
+      "Use the training voucher application route linked on the ADW page; confirm course eligibility and completion proof with the department."
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ திட்டப் பக்கத்தைத் திறந்து இணைக்கப்பட்ட விண்ணப்பத் தளத்தில் உரிய பிரிவைத் தேர்வு செய்யுங்கள். உங்கள் கல்லூரி உதவித்தொகை அலுவலரிடம் நடப்பு காலம் மற்றும் நிறுவன சரிபார்ப்பை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "आधिकारिक योजना पृष्ठ खोलकर जुड़े आवेदन पोर्टल में संबंधित श्रेणी चुनें। संस्थान के छात्रवृत्ति अधिकारी से वर्तमान अवधि और सत्यापन जाँचें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Community, final marks/degree, post-matric beneficiary proof and bank proof."
+    ],
+    "ta": [
+      "சமூகச் சான்று, இறுதி மதிப்பெண்/பட்டம், முந்தைய உதவித்தொகை ஆதாரம், வங்கிச் சான்று."
+    ],
+    "hi": [
+      "समुदाय, अंतिम अंक/डिग्री, पूर्व छात्रवृत्ति लाभार्थी और बैंक प्रमाण."
+    ]
+  },
+  "verification": {
+    "en": "community, completed course, marks and prior scholarship",
+    "ta": "சமூகம், முடித்த படிப்பு, மதிப்பெண்கள், முந்தைய உதவித்தொகை",
+    "hi": "समुदाय, पूर्ण पाठ्यक्रम, अंक और पूर्व छात्रवृत्ति"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-adw-phd",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "maxAnnualIncome": 800000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnadw.tn.gov.in/scholarships/phd",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/scholarships/phd",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/scholarships/phd",
+  "aliases": [],
+  "name": {
+    "en": "ADW Full-time PhD Incentive",
+    "ta": "ஆதிதிராவிடர் நல முழுநேர முனைவர் உதவித்தொகை",
+    "hi": "ADW पूर्णकालिक पीएचडी प्रोत्साहन"
+  },
+  "description": {
+    "en": "Full-time PhD in a recognized Tamil Nadu university for eligible AD/ST/Christian AD scholars, parental income up to ₹8 lakh; ₹1 lakh per year for 2,000 beneficiaries.",
+    "ta": "அங்கீகரிக்கப்பட்ட தமிழக பல்கலைக்கழக முழுநேர முனைவர் படிப்பில் தகுதியான AD/ST/கிறிஸ்தவ AD ஆய்வாளர்கள்; வருமானம் ₹8 லட்சம் வரை, 2,000 பயனாளிகளுக்கு ஆண்டுக்கு ₹1 லட்சம்.",
+    "hi": "मान्यता प्राप्त तमिलनाडु विश्वविद्यालय में पूर्णकालिक पीएचडी करने वाले पात्र AD/ST/ईसाई AD शोधार्थी; आय ₹8 लाख तक, 2,000 लाभार्थियों को ₹1 लाख प्रति वर्ष."
+  },
+  "apply": {
+    "en": [
+      "Open the PhD application portal linked by the ADW department, complete registration with supervisor/institution verification and submit only during the announced intake."
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ திட்டப் பக்கத்தைத் திறந்து இணைக்கப்பட்ட விண்ணப்பத் தளத்தில் உரிய பிரிவைத் தேர்வு செய்யுங்கள். உங்கள் கல்லூரி உதவித்தொகை அலுவலரிடம் நடப்பு காலம் மற்றும் நிறுவன சரிபார்ப்பை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "आधिकारिक योजना पृष्ठ खोलकर जुड़े आवेदन पोर्टल में संबंधित श्रेणी चुनें। संस्थान के छात्रवृत्ति अधिकारी से वर्तमान अवधि और सत्यापन जाँचें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "PhD registration, community certificate, supervisor recommendation, income certificate and official ID/account proof."
+    ],
+    "ta": [
+      "முனைவர் பதிவு, சமூகச் சான்று, வழிகாட்டி பரிந்துரை, வருமானச் சான்று, அதிகாரப்பூர்வ அடையாள/கணக்குச் சான்று."
+    ],
+    "hi": [
+      "पीएचडी पंजीकरण, समुदाय प्रमाणपत्र, पर्यवेक्षक अनुशंसा, आय प्रमाण और आधिकारिक पहचान/खाता प्रमाण."
+    ]
+  },
+  "verification": {
+    "en": "community, recognized full-time PhD, income and award selection",
+    "ta": "சமூகம், அங்கீகரிக்கப்பட்ட முழுநேர முனைவர் படிப்பு, வருமானம், தேர்வு",
+    "hi": "समुदाय, मान्यता प्राप्त पूर्णकालिक पीएचडी, आय और चयन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-cmchis",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {
+    "maxAnnualIncome": 120000,
+    "incomeStrict": true
+  },
+  "browseOnly": false,
+  "officialUrl": "https://www.cmchistn.com/eligibility",
+  "statusSourceUrl": "https://www.cmchistn.com/salient-features",
+  "documentsSourceUrl": "https://www.cmchistn.com/eligibility",
+  "aliases": [],
+  "name": {
+    "en": "Chief Minister’s Comprehensive Health Insurance Scheme",
+    "ta": "முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம்",
+    "hi": "मुख्यमंत्री व्यापक स्वास्थ्य बीमा योजना"
+  },
+  "description": {
+    "en": "Eligible Tamil Nadu families with annual family income below ₹1.2 lakh can receive approved treatment at empanelled hospitals, up to ₹5 lakh per family per year. Special categories have separate rules.",
+    "ta": "ஆண்டு குடும்ப வருமானம் ₹1.2 லட்சத்திற்குக் கீழுள்ள தகுதியான தமிழகக் குடும்பங்கள் அங்கீகரிக்கப்பட்ட மருத்துவமனைகளில் ஆண்டுக்கு குடும்பத்திற்கு ₹5 லட்சம் வரை அங்கீகரிக்கப்பட்ட சிகிச்சை பெறலாம். சிறப்புப் பிரிவுகளுக்கு தனி விதிகள்.",
+    "hi": "₹1.2 लाख से कम वार्षिक पारिवारिक आय वाले पात्र तमिलनाडु परिवारों को सूचीबद्ध अस्पतालों में प्रति परिवार ₹5 लाख/वर्ष तक अनुमोदित उपचार। विशेष वर्गों के अलग नियम."
+  },
+  "apply": {
+    "en": [
+      "Obtain income proof from the VAO, check the family ration card details, and visit the district Collectorate CMCHIS card centre for eligibility/enrolment. Use the official hospital list to check coverage."
+    ],
+    "ta": [
+      "VAO மூலம் வருமானச் சான்று பெற்று குடும்ப அட்டை விவரங்களைச் சரிபார்த்து மாவட்ட ஆட்சியர் அலுவலக CMCHIS அட்டை மையத்தில் பதிவு/தகுதி கேளுங்கள். அதிகாரப்பூர்வ மருத்துவமனை பட்டியலைப் பாருங்கள்."
+    ],
+    "hi": [
+      "VAO से आय प्रमाण लें, परिवार राशन कार्ड विवरण जाँचें और जिला कलेक्ट्रेट के CMCHIS कार्ड केंद्र पर पात्रता/नामांकन कराएँ। आधिकारिक अस्पताल सूची में कवरेज देखें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Income certificate, family ration card listing family members and Aadhaar as prescribed on the official portal; never enter identity numbers here."
+    ],
+    "ta": [
+      "வருமானச் சான்று, அனைத்து குடும்ப உறுப்பினர்களும் உள்ள குடும்ப அட்டை, அதிகாரப்பூர்வ தளத்தின்படி ஆதார்; இங்கு அடையாள எண்ணை உள்ளிட வேண்டாம்."
+    ],
+    "hi": [
+      "आय प्रमाणपत्र, परिवार सदस्यों वाला राशन कार्ड और आधिकारिक पोर्टल के अनुसार आधार; यहाँ पहचान संख्या न डालें."
+    ]
+  },
+  "verification": {
+    "en": "family ration card, official income proof, enrolment and special-category exemptions",
+    "ta": "குடும்ப அட்டை, வருமானச் சான்று, பதிவு, சிறப்புப் பிரிவு விதிகள்",
+    "hi": "परिवार राशन कार्ड, आय प्रमाण, नामांकन और विशेष श्रेणी छूट"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-tholkudi-fellowship",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ],
+    "maxAnnualIncome": 800000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+  "statusSourceUrl": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+  "documentsSourceUrl": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+  "aliases": [],
+  "name": {
+    "en": "Tholkudi Research Fellowship",
+    "ta": "தொல்குடி ஆராய்ச்சி உதவித்தொகை",
+    "hi": "थोलकुडी शोध फेलोशिप"
+  },
+  "description": {
+    "en": "UG/PG, PhD or postdoctoral researchers pursuing tribal-related subjects, subject to family income up to ₹8 lakh. The department describes ₹10,000/month for UG/PG for 6 months and ₹25,000/month for doctoral/postdoctoral for 3 years.",
+    "ta": "பழங்குடியினர் தொடர்புடைய படிப்பு/ஆராய்ச்சியில் UG/PG, PhD அல்லது முனைவர் பிந்தைய ஆய்வு; குடும்ப வருமானம் ₹8 லட்சம் வரை. UG/PGக்கு 6 மாதம் ₹10,000/மாதம், முனைவர்/பிந்தைய ஆய்வுக்கு 3 ஆண்டுகள் ₹25,000/மாதம் என துறை குறிப்பிடுகிறது.",
+    "hi": "जनजातीय विषयों पर UG/PG, पीएचडी या पोस्टडॉक शोध; आय ₹8 लाख तक। UG/PG को 6 माह ₹10,000/माह और डॉक्टरेट/पोस्टडॉक को 3 वर्ष ₹25,000/माह बताया गया है."
+  },
+  "apply": {
+    "en": [
+      "Check the currently announced fellowship intake with the Tribal Welfare Directorate or district ADTW office, confirm the eligible research topic and ask for the official form and submission procedure."
+    ],
+    "ta": [
+      "பழங்குடியினர் நல இயக்குநரகம் அல்லது மாவட்ட அலுவலரிடம் நடப்பு விண்ணப்ப காலம், தகுதியான ஆய்வுத் தலைப்பு மற்றும் படிவம்/சமர்ப்பிக்கும் முறையை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "जनजातीय कल्याण निदेशालय या जिला अधिकारी से वर्तमान आवेदन अवधि, पात्र शोध विषय, आधिकारिक फॉर्म और जमा करने की प्रक्रिया जाँचें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "The scheme page does not establish a current full checklist. Ask for course/research and income proof requirements before applying."
+    ],
+    "ta": [
+      "தற்போதைய முழு ஆவணப் பட்டியல் உறுதியாக இல்லை. படிப்பு/ஆய்வு மற்றும் வருமான ஆதாரம் பற்றி அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "वर्तमान पूर्ण दस्तावेज़ सूची स्पष्ट नहीं। पाठ्यक्रम/शोध और आय प्रमाण की जरूरत कार्यालय से पूछें."
+    ]
+  },
+  "verification": {
+    "en": "research topic, course, income and open intake",
+    "ta": "ஆய்வுத் தலைப்பு, படிப்பு, வருமானம், விண்ணப்ப காலம்",
+    "hi": "शोध विषय, पाठ्यक्रम, आय और आवेदन अवधि"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-twees",
+  "state": "tamil_nadu",
+  "category": "business",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 55
+  },
+  "browseOnly": true,
+  "officialUrl": "https://msmeonline.tn.gov.in/twees/",
+  "statusSourceUrl": "https://msmeonline.tn.gov.in/twees/pdf/twees_faqs.pdf",
+  "documentsSourceUrl": "https://msmeonline.tn.gov.in/twees/pdf/twees_flow.pdf",
+  "aliases": [],
+  "name": {
+    "en": "Tamil Nadu Women Entrepreneurs Empowerment Scheme (TWEES)",
+    "ta": "தமிழ்நாடு மகளிர் தொழில்முனைவோர் மேம்பாட்டுத் திட்டம் (TWEES)",
+    "hi": "तमिलनाडु महिला उद्यमी सशक्तिकरण योजना (TWEES)"
+  },
+  "description": {
+    "en": "Women and transgender women aged 18–55 domiciled in Tamil Nadu starting a qualifying new enterprise. Project cost up to ₹10 lakh; 5% own contribution, bank finance with 25% subsidy, subject to scheme rules. No income ceiling or minimum education in the FAQ.",
+    "ta": "தமிழகத்தைச் சேர்ந்த 18–55 வயது பெண்கள் மற்றும் திருநங்கை பெண்கள் தகுதியான புதிய தொழில் தொடங்கும் திட்டம். திட்டச் செலவு ₹10 லட்சம் வரை; 5% சொந்த பங்கு, வங்கி நிதியில் 25% மானியம். FAQ படி வருமான/கல்வி குறைந்தபட்ச வரம்பில்லை.",
+    "hi": "तमिलनाडु की 18–55 वर्ष की महिला तथा ट्रांसजेंडर महिला का पात्र नया उद्यम। परियोजना लागत ₹10 लाख तक; 5% स्वयं योगदान, बैंक वित्त में 25% सब्सिडी। FAQ में आय/न्यूनतम शिक्षा सीमा नहीं."
+  },
+  "apply": {
+    "en": [
+      "Register at the official TWEES portal and prepare your new enterprise project report. District Industries Centre interview → bank appraisal → mandatory EDP training → bank disbursement → subsidy, subject to approval. Confirm negative-list and previous subsidy rules before choosing activity."
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ TWEES தளத்தில் பதிவு செய்து புதிய தொழில் திட்ட அறிக்கை தயாரிக்கவும். மாவட்ட தொழில் மைய நேர்காணல், வங்கி மதிப்பீடு, கட்டாய தொழில்முனைவோர் பயிற்சி, வங்கி நிதி, மானியம் என்ற வரிசை; தடைப்பட்ட தொழில் மற்றும் முன் மானிய விதியை சரிபார்க்கவும்."
+    ],
+    "hi": [
+      "आधिकारिक TWEES पोर्टल पर पंजीकरण और परियोजना रिपोर्ट दें। जिला उद्योग केंद्र साक्षात्कार, बैंक समीक्षा, अनिवार्य EDP प्रशिक्षण, बैंक वितरण और सब्सिडी क्रम है; गतिविधि की निषिद्ध सूची और पूर्व सब्सिडी नियम जाँचें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Project report, vendor GST quotation, ration card, ID, photo, affidavit, bank proof and applicable category certificates as requested by official portal. Do not enter these identifiers into JanMitra."
+    ],
+    "ta": [
+      "திட்ட அறிக்கை, GST விலைப்புள்ளி, குடும்ப அட்டை, அடையாளச் சான்று, புகைப்படம், உறுதிமொழி, வங்கிச் சான்று மற்றும் பொருந்தும் பிரிவுச் சான்றுகள். இங்கு அடையாள எண்களைப் பதிய வேண்டாம்."
+    ],
+    "hi": [
+      "परियोजना रिपोर्ट, GST कोटेशन, राशन कार्ड, पहचान, फोटो, शपथपत्र, बैंक प्रमाण और लागू श्रेणी प्रमाण। यहाँ पहचान संख्या न डालें."
+    ]
+  },
+  "verification": {
+    "en": "domicile, gender identity, new enterprise activities and subsidy exclusions",
+    "ta": "பூர்வீகம், பாலின அடையாளம், புதிய தொழில், மானிய விலக்கு விதிகள்",
+    "hi": "निवास, लिंग पहचान, नया उद्यम और सब्सिडी अपवर्जन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-girl-child-protection",
+  "state": "tamil_nadu",
+  "category": "women",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationschild-welfare/chief-ministers-girl-child-protection-scheme",
+  "statusSourceUrl": "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationschild-welfare/chief-ministers-girl-child-protection-scheme",
+  "documentsSourceUrl": "https://tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Chief Minister’s Girl Child Protection Scheme",
+    "ta": "முதலமைச்சரின் பெண் குழந்தை பாதுகாப்புத் திட்டம்",
+    "hi": "मुख्यमंत्री बालिका संरक्षण योजना"
+  },
+  "description": {
+    "en": "Eligible girl-only families: ₹50,000 deposit for a single girl or ₹25,000 per girl in two-girl families; income ceiling ₹1.2 lakh, parental sterilization and other conditions apply. This is a guardian route, not an adult applicant match.",
+    "ta": "தகுதியான பெண் குழந்தை மட்டும் உள்ள குடும்பங்கள்: ஒரு பெண் குழந்தைக்கு ₹50,000 அல்லது இரண்டு பெண் குழந்தைகள் எனில் தலா ₹25,000 வைப்பு. வருமானம் ₹1.2 லட்சம் வரை, பெற்றோர் கருத்தடை உள்ளிட்ட விதிகள் பொருந்தும். பெற்றோர்/பாதுகாவலர் வழி.",
+    "hi": "पात्र केवल-बालिका परिवार: एक लड़की के लिए ₹50,000 जमा, दो लड़कियों पर ₹25,000 प्रत्येक; आय ₹1.2 लाख तक तथा माता-पिता नसबंदी आदि शर्तें। अभिभावक का आवेदन मार्ग."
+  },
+  "apply": {
+    "en": [
+      "Ask the District Social Welfare Officer or e-Sevai centre for SWL-102/103, choose the correct one- or two-girl category, confirm current intake and prescribed certificate requirements; then submit through the official service."
+    ],
+    "ta": [
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-102/103 சேவையை கேட்டு ஒன்று/இரண்டு பெண் குழந்தை பிரிவைத் தேர்வு செய்து நடப்பு காலம் மற்றும் சான்றுப் பட்டியலை உறுதிசெய்து விண்ணப்பியுங்கள்."
+    ],
+    "hi": [
+      "जिला समाज कल्याण अधिकारी या ई-सेवई केंद्र से SWL-102/103 पूछें, एक/दो बालिका श्रेणी चुनें, वर्तमान अवधि और प्रमाणपत्र सूची जाँचकर आधिकारिक सेवा से आवेदन करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Ask the district office for the current one/two-girl checklist, including family, income, child age and sterilization evidence."
+    ],
+    "ta": [
+      "குடும்பம், வருமானம், குழந்தை வயது, கருத்தடை ஆதாரம் உள்ளிட்ட தற்போதைய ஆவணப் பட்டியலை மாவட்ட அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "परिवार, आय, बालिका आयु, नसबंदी आदि के वर्तमान प्रमाणों की सूची जिला कार्यालय से लें."
+    ]
+  },
+  "verification": {
+    "en": "guardian, girls-only family rules, child age, income and sterilization conditions",
+    "ta": "பாதுகாவலர், பெண் குழந்தை குடும்ப விதி, வயது, வருமானம், கருத்தடை",
+    "hi": "अभिभावक, केवल बालिका परिवार, आयु, आय और नसबंदी नियम"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-bc-sewing-machine",
+  "state": "tamil_nadu",
+  "category": "employment",
+  "criteria": {
+    "minAge": 20,
+    "maxAge": 45,
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://bcw.tn.gov.in/sub_page/51",
+  "statusSourceUrl": "https://bcw.tn.gov.in/sub_page/51",
+  "documentsSourceUrl": "https://bcw.tn.gov.in/sub_page/51",
+  "aliases": [],
+  "name": {
+    "en": "BC/MBC/DNC free sewing machine assistance",
+    "ta": "BC/MBC/DNC இலவச தையல் இயந்திர உதவி",
+    "hi": "BC/MBC/DNC निःशुल्क सिलाई मशीन सहायता"
+  },
+  "description": {
+    "en": "Free motorized sewing machine for eligible BC/MBC/DNC applicants aged 20–45, annual parental income up to ₹1 lakh, tailoring knowledge and applicable previous-benefit rules; open to men and women.",
+    "ta": "தகுதியான BC/MBC/DNC 20–45 வயதினர், பெற்றோர் ஆண்டு வருமானம் ₹1 லட்சம் வரை, தையல் அறிவு மற்றும் முந்தைய உதவி விதிப்படி இலவச மோட்டார் தையல் இயந்திரம். ஆண்/பெண் இருவருக்கும்.",
+    "hi": "पात्र BC/MBC/DNC 20–45 वर्ष, अभिभावक आय ₹1 लाख तक, सिलाई ज्ञान और पूर्व लाभ नियम के अनुसार निःशुल्क मोटर सिलाई मशीन; पुरुष और महिला दोनों."
+  },
+  "apply": {
+    "en": [
+      "Contact the District BC/MBC Welfare Officer for the prescribed application, current selection/intake, proof of tailoring knowledge and prior-machine history; submit only through the official channel."
+    ],
+    "ta": [
+      "மாவட்ட பிற்படுத்தப்பட்டோர்/மிகவும் பிற்படுத்தப்பட்டோர் நல அலுவலரிடம் படிவம், நடப்பு தேர்வு, தையல் அறிவுச் சான்று, முன்பு இயந்திரம் பெற்ற விவரம் ஆகியவற்றை உறுதிசெய்து விண்ணப்பியுங்கள்."
+    ],
+    "hi": [
+      "जिला BC/MBC कल्याण अधिकारी से फॉर्म, वर्तमान चयन, सिलाई ज्ञान और पूर्व मशीन लाभ के प्रमाण पूछें; केवल आधिकारिक माध्यम से आवेदन करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Ask district officer for the current certificate checklist for age, income, community, tailoring skill and previous-benefit status."
+    ],
+    "ta": [
+      "வயது, வருமானம், சமூகம், தையல் திறன், முன் உதவி நிலைக்கான ஆவணங்களை மாவட்ட அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "आयु, आय, समुदाय, सिलाई कौशल और पूर्व लाभ के वर्तमान प्रमाण जिला अधिकारी से पूछें."
+    ]
+  },
+  "verification": {
+    "en": "community, tailoring knowledge, income and prior machine benefit",
+    "ta": "சமூகம், தையல் அறிவு, வருமானம், முன் இயந்திர உதவி",
+    "hi": "समुदाय, सिलाई ज्ञान, आय और पूर्व मशीन लाभ"
+  },
+  "verifiedOn": "2026-12-22"
+}
 ];

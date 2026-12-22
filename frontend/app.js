@@ -101,6 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (synthesis) { synthesis.onvoiceschanged = loadVoices; }
     // Initialize voice guidance for input fields
     initVoiceGuidanceForInputFields();
+    document.getElementById('input-occupation')?.addEventListener('change', updateConditionalFields);
+    updateConditionalFields();
     // Apply default language translations on page load
     applyLanguage(currentLang);
     updateOfficialSchemeLink(currentLang);
@@ -153,7 +155,6 @@ function findVoiceForLang(lang) {
     const matching = availableVoices.filter(v => languageOf(v).split('-')[0] === prefix);
     const exact = matching.filter(v => languageOf(v) === target);
     const candidates = exact.length ? exact : matching;
-    if (lang !== 'ta') return candidates[0] || null;
     return candidates.find(v => /\b(enhanced|premium|natural|neural)\b/i.test(v.name || ''))
         || candidates.find(v => v.default)
         || candidates[0]
@@ -206,7 +207,7 @@ function speechChunks(text, max = 115) {
     return chunks;
 }
 
-function speakText(text, lang) {
+function speakText(text, lang, onComplete = null) {
     if (activeVoiceCapture || !text) return;
     stopSpeech();
     const voice = synthesis && typeof window.SpeechSynthesisUtterance === 'function' && findVoiceForLang(lang);
@@ -222,7 +223,7 @@ function speakText(text, lang) {
     };
     const next = () => {
         if (activeSpeech !== session) return;
-        if (session.next === chunks.length) { stopSpeech(); return; }
+        if (session.next === chunks.length) { stopSpeech(); onComplete?.(); return; }
         try {
             const utterance = new SpeechSynthesisUtterance(chunks[session.next++]);
             session.utterance = utterance;
@@ -308,7 +309,7 @@ function captureVoice({ onTranscript, onFailure, onFinish = () => {} }) {
     activeVoiceCapture = capture;
     const fail = reason => { if (capture.finish()) onFailure(reason); };
     recognizer.onresult = event => {
-        const transcript = event.results?.[event.resultIndex ?? 0]?.[0]?.transcript?.trim();
+        const transcript = Array.from(event.results || []).filter(result => result.isFinal !== false).map(result => result[0]?.transcript?.trim()).filter(Boolean).join(' ');
         if (!transcript) { fail('retry'); return; }
         if (capture.finish()) onTranscript(transcript);
     };
@@ -545,13 +546,17 @@ function processVoiceTranscript(transcript) {
         age: parsed.age,
         gender: parsed.gender,
         occupation: parsed.occupation,
-        state: parsed.state || extractStateFromSpeech(transcript)
+        state: parsed.state,
+        annualFamilyIncome: parsed.annualFamilyIncome,
+        residence: parsed.residence
     };
     
+    // New full transcript is a fresh profile, never silently retain previous values.
+    document.getElementById('applicant-form')?.reset();
     // Display detected details
     selectInputMode('manual', false);
-    displayDetectedDetails(detectedData);
     autoFillForm(detectedData);
+    refreshVoiceReview();
     
     // Voice confirmation
     const confirmMsg = lang === 'hi' 
@@ -560,39 +565,15 @@ function processVoiceTranscript(transcript) {
         ? 'உங்கள் தகவல்களை புரிந்துகொண்டேன். தயவுசெய்து சரிபார்த்து தொடரவும்.'
         : 'I have understood your details. Please review and proceed.';
     
-    speakText(confirmMsg, lang);
+    if (missingVoiceFields().length) promptMissingVoiceField();
+    else speakText(confirmMsg, lang);
 }
 
 function extractName(text, lang) {
-    // Enhanced name extraction - look for various patterns
-    const patterns = {
-        en: [
-            /(?:my name is|i am|i'm|name is)\s+([a-z]+(?:\s+[a-z]+)?)/i,
-            /^([a-z]+(?:\s+[a-z]+)?),/i  // Name at start followed by comma
-        ],
-        hi: [
-            /(?:मेरा नाम|मैं)\s+([^\s,]+(?:\s+[^\s,]+)?)/i,
-            /^([^\s,]+(?:\s+[^\s,]+)?),/i
-        ],
-        ta: [
-            /(?:என் பெயர்|நான்)\s+([^\s,]+(?:\s+[^\s,]+)?)/i,
-            /^([^\s,]+(?:\s+[^\s,]+)?),/i
-        ]
-    };
-    
-    const langPatterns = patterns[lang] || patterns.en;
-    
-    for (const pattern of langPatterns) {
-        const match = text.match(pattern);
-        if (match && match[1]) {
-            return match[1].trim();
-        }
-    }
-    
-    return '';
+    return extractProfileName(text);
 }
 
-function displayDetectedDetails(data) {
+function displayDetectedDetails(data, scroll = true) {
     const card = document.getElementById('ai-detected-card');
     const grid = document.getElementById('detected-grid');
     const lang = currentLang;
@@ -611,10 +592,16 @@ function displayDetectedDetails(data) {
     const fields = [
         { key: 'name', label: lang === 'hi' ? 'नाम' : lang === 'ta' ? 'பெயர்' : 'Name', value: data.name || '—' },
         { key: 'age', label: lang === 'hi' ? 'उम्र' : lang === 'ta' ? 'வயது' : 'Age', value: data.age || '—' },
-        { key: 'gender', label: lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender', value: data.gender ? (lang === 'hi' ? (data.gender === 'female' ? 'महिला' : 'पुरुष') : lang === 'ta' ? (data.gender === 'female' ? 'பெண்' : 'ஆண்') : data.gender) : '—' },
+        { key: 'gender', label: lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender', value: data.gender ? (lang === 'hi' ? (data.gender === 'female' ? 'महिला' : data.gender === 'male' ? 'पुरुष' : 'अन्य') : lang === 'ta' ? (data.gender === 'female' ? 'பெண்' : data.gender === 'male' ? 'ஆண்' : 'மற்றவை') : data.gender) : '—' },
         { key: 'occupation', label: lang === 'hi' ? 'व्यवसाय' : lang === 'ta' ? 'தொழில்' : 'Occupation', value: data.occupation ? getOccupationLabel(data.occupation, lang) : '—' },
         { key: 'state', label: lang === 'hi' ? 'राज्य' : lang === 'ta' ? 'மாநிலம்' : 'State', value: data.state || '—' },
     ];
+    if (data.annualFamilyIncome != null && data.annualFamilyIncome !== '') fields.push({
+        key:'income',label:({en:'Annual family income',ta:'குடும்ப ஆண்டு வருமானம்',hi:'वार्षिक पारिवारिक आय'})[lang],
+        value:'₹' + data.annualFamilyIncome
+    });
+    if (data.residence) fields.push({key:'residence',label:({en:'Residence type',ta:'வசிப்பிடம்',hi:'निवास प्रकार'})[lang],
+        value:({en:{rural:'Rural',urban:'Urban'},ta:{rural:'கிராமம்',urban:'நகரம்'},hi:{rural:'ग्रामीण',urban:'शहरी'}})[lang]?.[data.residence] || data.residence});
     
     fields.forEach(field => {
         const div = document.createElement('div');
@@ -683,21 +670,49 @@ function displayDetectedDetails(data) {
     
     card.classList.remove('hidden');
     
-    // Scroll to card
-    setTimeout(() => {
+    // Scroll only on first recognition, not every manual correction.
+    if (scroll) setTimeout(() => {
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 200);
 }
 
-function confirmDetectedDetails() {
-    // Submit the form as it looks now, not the old transcript snapshot.
-    const before = document.getElementById('applicant-form');
-    const missing = ['name', 'age', 'gender', 'occupation', 'state'].filter(key => !document.getElementById('input-' + key)?.value);
-    if (missing.length) {
-        askFollowUpQuestion(missing);
-        document.getElementById('input-' + missing[0])?.focus();
-        return;
+const VOICE_PROFILE_FIELDS = ['name', 'age', 'gender', 'occupation', 'state'];
+function missingVoiceFields() {
+    return VOICE_PROFILE_FIELDS.filter(key => !document.getElementById('input-' + key)?.value);
+}
+function refreshVoiceReview(scroll = true) {
+    detectedData = Object.fromEntries(VOICE_PROFILE_FIELDS.map(key => [key, document.getElementById('input-' + key)?.value || null]));
+    detectedData.annualFamilyIncome = document.getElementById('input-income')?.value ?? null;
+    detectedData.residence = document.getElementById('input-residence')?.value || null;
+    displayDetectedDetails(detectedData, scroll);
+    const retry = document.getElementById('voice-followup-btn');
+    if (retry) {
+        const key = missingVoiceFields()[0];
+        retry.classList.toggle('hidden', !key);
+        if (key) {
+            const label = document.getElementById('label-' + key)?.textContent || key;
+            retry.textContent = ({en:'Answer by voice',ta:'குரலில் பதிலளிக்கவும்',hi:'आवाज़ से जवाब दें'})[currentLang] + ': ' + label;
+        }
     }
+}
+function promptMissingVoiceField() {
+    const key = missingVoiceFields()[0];
+    if (!key) return;
+    const lang = currentLang;
+    const keyMap = {name:'voiceGuidanceName',age:'voiceGuidanceAge',gender:'voiceGuidanceGender',occupation:'voiceGuidanceOccupation',state:'voiceGuidanceState'};
+    const question = t(keyMap[key], lang);
+    const retry = document.getElementById('voice-followup-btn');
+    retry.textContent = ({en:'Answer by voice',ta:'குரலில் பதிலளிக்கவும்',hi:'आवाज़ से जवाब दें'})[lang] + ': ' + question;
+    retry.classList.remove('hidden');
+    // Keep a manual fallback; autostart only after the voice prompt actually completes.
+    speakText(question, lang, () => {
+        if (currentPage === 2 && !document.getElementById('ai-detected-card').classList.contains('hidden')
+            && missingVoiceFields()[0] === key && !activeVoiceCapture) startVoiceInput(key, true);
+    });
+}
+function confirmDetectedDetails() {
+    const before = document.getElementById('applicant-form');
+    if (missingVoiceFields().length) { promptMissingVoiceField(); return; }
     if (before.reportValidity()) submitApplicantForm();
 }
 
@@ -710,6 +725,8 @@ function autoFillForm(data) {
     if (data.name) document.getElementById('input-name').value = data.name;
     if (data.age) document.getElementById('input-age').value = data.age;
     if (data.gender) document.getElementById('input-gender').value = data.gender;
+    if (data.annualFamilyIncome !== null && data.annualFamilyIncome !== undefined) document.getElementById('input-income').value = String(data.annualFamilyIncome);
+    if (data.residence) document.getElementById('input-residence').value = data.residence;
     if (data.occupation) {
         const field = document.getElementById('input-occupation');
         const option = [...field.options].find(choice =>
@@ -723,6 +740,7 @@ function autoFillForm(data) {
         field.value = option?.value || '';
     }
     
+    updateConditionalFields();
     // Update collectedProfile
     collectedProfile.age = data.age;
     collectedProfile.gender = data.gender;
@@ -921,9 +939,9 @@ function computeAndShowResults(profile, lang) {
 function demoDisclaimer(lang) { return resultCopy(lang).disclaimer; }
 
 const SCHEME_DIRECTORY_COPY = {
-    en: { title: 'Official government scheme directory', intro: 'Opens myScheme, separate from JanMitra’s catalog and results. Check current eligibility and application dates there. No profile details are shared.', allStates: 'All states and union territories', allTopics: 'All categories on myScheme', local: 'Browse JanMitra’s curated catalog', state: 'Filter catalog by state', anyState: 'All states and central schemes', central: 'Central / no specific state', category: 'Filter catalog by category', anyCategory: 'All categories' },
-    ta: { title: 'அதிகாரப்பூர்வ அரசு திட்டத் தேடல்', intro: 'இது JanMitra பட்டியல் மற்றும் முடிவுகளிலிருந்து தனியான myScheme தளத்தைத் திறக்கும். தற்போதைய தகுதி மற்றும் விண்ணப்பத் தேதியை அங்கே சரிபாருங்கள். உங்கள் விவரங்கள் பகிரப்படாது.', allStates: 'எல்லா மாநிலங்கள் மற்றும் ஒன்றியப் பிரதேசங்கள்', allTopics: 'myScheme-ல் அனைத்துப் பிரிவுகளும்', local: 'JanMitra தொகுத்த திட்டப் பட்டியலைப் பாருங்கள்', state: 'திட்டங்களை மாநிலத்தால் வடிகட்டு', anyState: 'அனைத்து மாநிலங்களும் மத்திய திட்டங்களும்', central: 'மத்திய / குறிப்பிட்ட மாநிலம் இல்லை', category: 'திட்டங்களைப் பிரிவால் வடிகட்டு', anyCategory: 'அனைத்துப் பிரிவுகள்' },
-    hi: { title: 'सरकारी योजनाओं की आधिकारिक निर्देशिका', intro: 'यह JanMitra की सूची और परिणामों से अलग myScheme खोलता है। वर्तमान पात्रता और आवेदन की तारीख वहीं जाँचें। आपकी प्रोफ़ाइल साझा नहीं की जाती।', allStates: 'सभी राज्य और केंद्रशासित प्रदेश', allTopics: 'myScheme पर सभी श्रेणियाँ', local: 'JanMitra की क्यूरेटेड योजना सूची देखें', state: 'राज्य के अनुसार योजनाएँ', anyState: 'सभी राज्य और केंद्रीय योजनाएँ', central: 'केंद्रीय / राज्य निर्दिष्ट नहीं', category: 'श्रेणी के अनुसार योजनाएँ', anyCategory: 'सभी श्रेणियाँ' }
+    en: { title: 'Official government scheme directory', intro: 'Looking for a scheme not listed in JanMitra? Search the Government of India’s official myScheme directory. No profile details are shared.', allStates: 'All states and union territories', allTopics: 'All categories on myScheme', local: 'Browse JanMitra’s curated catalog', state: 'Filter catalog by state', anyState: 'All states and central schemes', central: 'Central / no specific state', category: 'Filter catalog by category', anyCategory: 'All categories' },
+    ta: { title: 'அதிகாரப்பூர்வ அரசு திட்டத் தேடல்', intro: 'JanMitra-வில் இல்லாத திட்டத்தைத் தேடுகிறீர்களா? இந்திய அரசின் அதிகாரப்பூர்வ myScheme தளத்தில் தேடுங்கள். உங்கள் விவரங்கள் பகிரப்படாது.', allStates: 'எல்லா மாநிலங்கள் மற்றும் ஒன்றியப் பிரதேசங்கள்', allTopics: 'myScheme-ல் அனைத்துப் பிரிவுகளும்', local: 'JanMitra தொகுத்த திட்டப் பட்டியலைப் பாருங்கள்', state: 'திட்டங்களை மாநிலத்தால் வடிகட்டு', anyState: 'அனைத்து மாநிலங்களும் மத்திய திட்டங்களும்', central: 'மத்திய / குறிப்பிட்ட மாநிலம் இல்லை', category: 'திட்டங்களைப் பிரிவால் வடிகட்டு', anyCategory: 'அனைத்துப் பிரிவுகள்' },
+    hi: { title: 'सरकारी योजनाओं की आधिकारिक निर्देशिका', intro: 'JanMitra में कोई योजना नहीं मिली? भारत सरकार की आधिकारिक myScheme निर्देशिका में खोजें। आपकी जानकारी साझा नहीं की जाती।', allStates: 'सभी राज्य और केंद्रशासित प्रदेश', allTopics: 'myScheme पर सभी श्रेणियाँ', local: 'JanMitra की क्यूरेटेड योजना सूची देखें', state: 'राज्य के अनुसार योजनाएँ', anyState: 'सभी राज्य और केंद्रीय योजनाएँ', central: 'केंद्रीय / राज्य निर्दिष्ट नहीं', category: 'श्रेणी के अनुसार योजनाएँ', anyCategory: 'सभी श्रेणियाँ' }
 };
 
 const SCHEME_DIRECTORY_CATEGORIES = {
@@ -1032,7 +1050,7 @@ const LEGACY_SCHEME_CATEGORIES = {
 function makeSchemeImage(scheme, lang) {
     const asset = typeof SCHEME_IMAGES !== 'undefined' && Object.hasOwn(SCHEME_IMAGES, scheme.id)
         ? SCHEME_IMAGES[scheme.id] : null;
-    if (asset?.kind === 'janmitra') return makeJanMitraIllustration(scheme, lang, asset);
+    if (asset?.kind === 'janmitra') return null;
     // Only reviewed files on this site may load automatically.
     const filePattern = /^assets\/scheme-images\/[a-z0-9][a-z0-9._-]*\.(?:webp|jpe?g|png|avif)$/i;
     if (!asset || typeof asset.credit !== 'string' || !asset.credit.trim()) return null;
@@ -1051,8 +1069,10 @@ function makeSchemeImage(scheme, lang) {
         link.href = source.href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = (lang === 'ta' ? 'அரசு பேனரைப் பார்க்க' :
-            lang === 'hi' ? 'सरकारी बैनर देखें' : 'View official banner') + ' · ' + asset.credit;
+        const label = asset.officialImage ?
+            ({en:'View official banner',ta:'அரசு பேனரைப் பார்க்க',hi:'सरकारी बैनर देखें'}) :
+            ({en:'View official source',ta:'அதிகாரப்பூர்வ ஆதாரத்தைப் பார்க்க',hi:'आधिकारिक स्रोत देखें'});
+        link.textContent = (label[lang] || label.en) + ' · ' + asset.credit;
         return link;
     }
 
@@ -1757,6 +1777,7 @@ function restartFlow() {
     cancelVoiceCapture();
     stopSpeech();
     document.getElementById('applicant-form')?.reset();
+    updateConditionalFields();
     document.getElementById('ai-detected-card')?.classList.add('hidden');
     setVoiceNotice(null);
     resetConversationState();
@@ -1794,12 +1815,27 @@ function escapeForAttr(text) { return text.replace(/`/g, '\\`').replace(/\\/g, '
 // ============================================
 //  FORM SUBMISSION (Page 2)
 // ============================================
+function updateConditionalFields() {
+    const job = normalizeOccupation(document.getElementById('input-occupation')?.value);
+    const student = document.getElementById('student-extra-fields');
+    const farmer = document.getElementById('farmer-extra-fields');
+    for (const [panel, show] of [[student, job === 'student'], [farmer, job === 'farmer']]) {
+        if (!panel) continue;
+        panel.classList.toggle('hidden', !show);
+        panel.querySelectorAll('select').forEach(field => {field.disabled = !show;});
+    }
+}
+
 function submitApplicantForm() {
     const name = document.getElementById('input-name')?.value.trim();
     const age = Number(document.getElementById('input-age')?.value);
     const gender = document.getElementById('input-gender')?.value;
     const occupation = document.getElementById('input-occupation')?.value;
     const state = document.getElementById('input-state')?.value;
+    const incomeRaw = document.getElementById('input-income')?.value;
+    const income = incomeRaw === '' || incomeRaw == null ? null : Number(incomeRaw);
+    const district = document.getElementById('input-district')?.value.trim() || null;
+    const residence = document.getElementById('input-residence')?.value || null;
     
     // Validation
     if (!name || !age || !gender || !occupation || !state) {
@@ -1812,7 +1848,25 @@ function submitApplicantForm() {
         return;
     }
     
+    if (income !== null && (!Number.isSafeInteger(income) || income < 0 || income > 1000000000)) {
+        document.getElementById('input-income')?.reportValidity();
+        return;
+    }
     // Update collected profile
+    collectedProfile.annualFamilyIncome = income;
+    collectedProfile.district = district;
+    collectedProfile.residence = residence;
+    const readConditional = id => {
+        const element = document.getElementById(id);
+        return element && !element.disabled ? element.value || null : null;
+    };
+    collectedProfile.courseType = readConditional('input-course');
+    collectedProfile.institutionType = readConditional('input-institution');
+    const year = readConditional('input-year');
+    collectedProfile.studyYear = year ? Number(year) : null;
+    collectedProfile.firstGraduate = readConditional('input-firstgraduate');
+    collectedProfile.govtSchoolHistory = readConditional('input-govtschool');
+    collectedProfile.familyLand = readConditional('input-familyland');
     collectedProfile.age = age;
     collectedProfile.gender = gender;
     collectedProfile.occupation = normalizeOccupation(occupation);
@@ -1856,7 +1910,31 @@ function updateFormLabels(lang) {
     if (optOther) optOther.textContent = getFormLabel('genderOther', lang);
     
     if (submitText) submitText.textContent = getFormLabel('submitForm', lang);
-    for (const field of ['name', 'age', 'occupation', 'state']) {
+    setText('voice-capture-stop', ({en:'Stop listening',ta:'கேட்பதை நிறுத்து',hi:'सुनना बंद करें'})[lang] || 'Stop listening');
+    const optionalLabels = {
+        en: ['Annual family income in rupees (optional)', 'District (optional)', 'Rural or urban (optional)', 'Rural', 'Urban', 'Optional details help narrow schemes. Leave unknown fields blank. Do not enter Aadhaar, bank details or identity numbers.'],
+        ta: ['குடும்ப ஆண்டு வருமானம் ரூபாயில் (விருப்பம்)', 'மாவட்டம் (விருப்பம்)', 'கிராமம் அல்லது நகரம் (விருப்பம்)', 'கிராமம்', 'நகரம்', 'விருப்ப விவரங்கள் திட்டங்களைத் தேர்வு செய்ய உதவும். தெரியாத விவரங்களை காலியாக விடுங்கள். ஆதார், வங்கி விவரங்கள் அல்லது அடையாள எண்களை உள்ளிட வேண்டாம்.'],
+        hi: ['वार्षिक पारिवारिक आय रुपये में (वैकल्पिक)', 'जिला (वैकल्पिक)', 'ग्रामीण या शहरी (वैकल्पिक)', 'ग्रामीण', 'शहरी', 'वैकल्पिक जानकारी योजनाओं को सीमित करने में मदद करती है। अज्ञात जानकारी खाली छोड़ें। आधार, बैंक विवरण या पहचान संख्या न डालें।']
+    }[lang] || [];
+    ['label-income','label-district','label-residence','opt-rural','opt-urban','optional-profile-note'].forEach((id,i)=>{ if(optionalLabels[i]) setText(id,optionalLabels[i]); });
+    const additionalLabels = {
+        en: ['Course type (optional)','Institution type (optional)','Current year of study (optional)','First graduate in your family? (optional)','Studied classes 6–12 in government schools? (optional)','Does your family have registered cultivable land? (optional)'],
+        ta: ['படிப்பு வகை (விருப்பம்)','கல்வி நிறுவன வகை (விருப்பம்)','படிக்கும் ஆண்டு (விருப்பம்)','குடும்பத்தில் முதல் பட்டதாரியா? (விருப்பம்)','6–12 வகுப்புகள் அரசுப் பள்ளியிலா? (விருப்பம்)','குடும்பத்துக்கு பதிவுசெய்யப்பட்ட விவசாய நிலம் உள்ளதா? (விருப்பம்)'],
+        hi: ['पाठ्यक्रम प्रकार (वैकल्पिक)','संस्थान प्रकार (वैकल्पिक)','अध्ययन वर्ष (वैकल्पिक)','परिवार में प्रथम स्नातक? (वैकल्पिक)','कक्षा 6–12 सरकारी स्कूल में पढ़े? (वैकल्पिक)','परिवार की पंजीकृत कृषि भूमि है? (वैकल्पिक)']
+    }[lang];
+    ['course','institution','year','firstgraduate','govtschool','familyland'].forEach((key,i)=>setText('label-'+key,additionalLabels[i]));
+    const choiceLabels = {
+        en:{engineering:'B.E./B.Tech.',professional:'Other professional degree',undergraduate:'Other undergraduate degree',diploma:'Diploma/ITI',postgraduate:'Postgraduate/PhD',school:'School',government:'Government',aided:'Government-aided',private:'Private/self-financing',other:'Other',yes:'Yes',no:'No','':'Not sure / prefer not to say'},
+        ta:{engineering:'B.E./B.Tech.',professional:'பிற தொழில்முறை பட்டப்படிப்பு',undergraduate:'பிற பட்டப்படிப்பு',diploma:'பட்டயம்/ITI',postgraduate:'முதுகலை/PhD',school:'பள்ளி',government:'அரசு',aided:'அரசு உதவிபெறும்',private:'தனியார்/சுயநிதி',other:'மற்றவை',yes:'ஆம்',no:'இல்லை','':'தெரியவில்லை / சொல்ல விரும்பவில்லை'},
+        hi:{engineering:'B.E./B.Tech.',professional:'अन्य व्यावसायिक डिग्री',undergraduate:'अन्य स्नातक',diploma:'डिप्लोमा/ITI',postgraduate:'परास्नातक/PhD',school:'स्कूल',government:'सरकारी',aided:'सरकारी सहायता प्राप्त',private:'निजी/स्ववित्तपोषित',other:'अन्य',yes:'हाँ',no:'नहीं','':'पता नहीं / नहीं बताना'}
+    }[lang];
+    ['course','institution','firstgraduate','govtschool','familyland'].forEach(id=>{
+        for(const option of document.getElementById('input-'+id)?.options || []) if(Object.hasOwn(choiceLabels,option.value)) option.textContent = choiceLabels[option.value];
+    });
+    for (const option of document.getElementById('input-occupation')?.options || []) {
+        if (option.value) option.textContent = getOccupationLabel(normalizeOccupation(option.value), lang);
+    }
+    for (const field of ['name', 'age', 'gender', 'occupation', 'state', 'income', 'residence']) {
         const label = document.getElementById('label-' + field)?.textContent;
         const button = document.getElementById('input-' + field)?.parentElement.querySelector('.voice-input-btn');
         if (button && label) button.setAttribute('aria-label', label + ' · 🎤');
@@ -1885,8 +1963,9 @@ function getRealisticSchemeIcon(schemeId) {
 }
 
 // Render improved scheme cards with realistic images and numbering
-function startVoiceInput(fieldType) {
+function startVoiceInput(fieldType, followUp = false) {
     if (activeVoiceCapture) { cancelVoiceCapture(); return; }
+    if (!fieldType) return;
     const field = document.getElementById('input-' + fieldType);
     const status = document.getElementById('voice-status');
     if (!field || !status) return;
@@ -1896,20 +1975,34 @@ function startVoiceInput(fieldType) {
             const parsed = parseUserInput(transcript, currentLang);
             let value;
             if (fieldType === 'name') {
-                const bareName = transcript.replace(/[.!?।]+$/, '');
-                value = extractName(transcript, currentLang) ||
-                    (/^[\p{L}\p{M}][\p{L}\p{M} .'-]{0,59}$/u.test(bareName) ? bareName : null);
+                value = extractProfileName(transcript, {bare:true});
             } else if (fieldType === 'age') {
                 value = parsed.age;
+            } else if (fieldType === 'gender') {
+                value = parsed.gender;
+            } else if (fieldType === 'income') {
+                value = parseAnnualFamilyIncome(transcript, {bare:true});
+            } else if (fieldType === 'residence') {
+                value = parseResidence(transcript, {bare:true});
             } else if (fieldType === 'state') {
-                const key = normalizeEligibilityState(parsed.state || extractStateFromSpeech(transcript) || transcript);
+                const key = normalizeEligibilityState(parsed.state || (/^(?:up|mp)$/i.test(transcript.trim()) ? extractStateFromSpeech(transcript) : transcript));
                 value = [...field.options].find(option => key && normalizeEligibilityState(option.value) === key)?.value;
             } else if (fieldType === 'occupation') {
                 const key = normalizeOccupation(parsed.occupation || transcript.toLowerCase());
                 value = [...field.options].find(option => key && normalizeOccupation(option.value) === key)?.value;
             }
-            if (value) field.value = value;
-            else showToast('🎤', voiceMessage('field'));
+            if (value !== null && value !== undefined && value !== '') {
+                field.value = value;
+                if (fieldType === 'occupation') updateConditionalFields();
+                if (followUp) {
+                    refreshVoiceReview();
+                    if (missingVoiceFields().length) promptMissingVoiceField();
+                    else speakText(({en:'Thank you. Please review and confirm your details.',ta:'நன்றி. உங்கள் விவரங்களை சரிபார்த்து உறுதிப்படுத்துங்கள்.',hi:'धन्यवाद। अपनी जानकारी जाँचकर पुष्टि करें।'})[currentLang], currentLang);
+                }
+            } else {
+                showToast('🎤', voiceMessage('field'));
+                if (followUp) speakText(voiceMessage('field'), currentLang);
+            }
         },
         onFailure: reason => showToast('🎤', voiceMessage(reason)),
         onFinish: () => status.classList.add('hidden')
@@ -2034,59 +2127,45 @@ if (!document.getElementById('voice-status-css')) {
 //  VOICE GUIDANCE FOR INPUT FIELDS
 // ============================================
 
-// Track which fields have already been focused to avoid repeated voice guidance
-let focusedFields = new Set();
-
+// Deduplicate only the focus+click pair from one interaction, never later taps.
+let lastGuidanceFocus = null;
 function initVoiceGuidanceForInputFields() {
-    // Add onFocus event listeners to all form input fields
     const inputFields = [
         { id: 'input-name', key: 'voiceGuidanceName' },
         { id: 'input-age', key: 'voiceGuidanceAge' },
         { id: 'input-gender', key: 'voiceGuidanceGender' },
         { id: 'input-occupation', key: 'voiceGuidanceOccupation' },
-        { id: 'input-state', key: 'voiceGuidanceState' }
+        { id: 'input-state', key: 'voiceGuidanceState' },
+        { id: 'input-income', key: 'label-income' },
+        { id: 'input-district', key: 'label-district' },
+        { id: 'input-residence', key: 'label-residence' }
     ];
-    
-    inputFields.forEach(field => {
-        const element = document.getElementById(field.id);
-        if (element) {
-            element.addEventListener('focus', () => {
-                triggerVoiceInstruction(field.key, currentLang);
-            });
-            
-            // Also add click event for better mobile support
-            element.addEventListener('click', () => {
-                triggerVoiceInstruction(field.key, currentLang);
-            });
+    const form = document.getElementById('applicant-form');
+    form?.addEventListener('change', () => {
+        if (!document.getElementById('ai-detected-card')?.classList.contains('hidden')) {
+            stopSpeech();
+            refreshVoiceReview(false);
         }
     });
+    inputFields.forEach(field => {
+        const element = document.getElementById(field.id);
+        if (!element) return;
+        element.addEventListener('focus', () => {
+            lastGuidanceFocus = {key:field.key, time:performance.now()};
+            triggerVoiceInstruction(field.key, currentLang);
+        });
+        element.addEventListener('click', () => {
+            const sameInteraction = lastGuidanceFocus?.key === field.key && performance.now() - lastGuidanceFocus.time < 400;
+            lastGuidanceFocus = null;
+            if (!sameInteraction) triggerVoiceInstruction(field.key, currentLang);
+        });
+    });
 }
-
 function triggerVoiceInstruction(fieldKey, selectedLanguage) {
-    // Only play voice guidance once per focus interaction
-    const fieldId = `${fieldKey}_${selectedLanguage}`;
-    
-    if (focusedFields.has(fieldId)) {
-        return; // Already played for this field in this session
-    }
-    
-    focusedFields.add(fieldId);
-    
-    // Get the voice guidance text from i18n
-    const voiceText = t(fieldKey, selectedLanguage);
-    
-    if (voiceText && voiceText !== fieldKey) {
-        // Small delay to ensure field is focused
-        setTimeout(() => {
-            speakText(voiceText, selectedLanguage);
-        }, 200);
-    }
+    const voiceText = fieldKey.startsWith('label-') ? document.getElementById(fieldKey)?.textContent : t(fieldKey, selectedLanguage);
+    if (voiceText && voiceText !== fieldKey) speakText(voiceText, selectedLanguage);
 }
-
-// Reset focused fields when navigating to a new page or restarting
-function resetVoiceGuidanceState() {
-    focusedFields.clear();
-}
+function resetVoiceGuidanceState() { lastGuidanceFocus = null; }
 
 // Update the restart function to reset voice guidance state
 const originalRestartFlow = restartFlow;

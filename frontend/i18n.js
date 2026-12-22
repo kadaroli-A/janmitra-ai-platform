@@ -18,7 +18,7 @@ const I18N = {
         introVoiceBtn: "Listen",
         // Voice guidance - Page 1
         voiceWelcome: "Welcome to JanMitra AI.  This system helps you discover government welfare schemes . ",
-        voiceLangSelected: "You have selected English. Click the Start Analysis button to begin. ",
+        voiceLangSelected: "Hello, welcome to JanMitra AI! Let me help you find government schemes that may suit you. Tap Start Analysis to begin.",
         voiceButtonContinue: "Starting eligibility analysis.",
         // Page 2
         page2Title: "Applicant Details",
@@ -114,7 +114,7 @@ const I18N = {
         introVoiceBtn: "सुनें",
         // Voice guidance - Page 1
         voiceWelcome: "जनमित्र AI में आपका स्वागत है। यह प्रणाली आपको उन सरकारी कल्याण योजनाओं की खोज करने में मदद करती है जिनके लिए आप पात्र हैं।",
-        voiceLangSelected: "आपने हिन्दी भाषा चुनी है। शुरू करने के लिए स्टार्ट एनालिसिस बटन पर क्लिक करें।",
+        voiceLangSelected: "नमस्ते! जनमित्र ए आई में आपका स्वागत है। आइए आपके लिए उपयोगी सरकारी योजनाएँ खोजें। शुरू करने के लिए स्टार्ट एनालिसिस दबाएँ।",
         voiceButtonContinue: "पात्रता विश्लेषण शुरू हो रहा है।",
         // Page 2
         page2Title: "आवेदक विवरण",
@@ -210,7 +210,7 @@ const I18N = {
         introVoiceBtn: "கேளுங்கள்",
         // Voice guidance - Page 1
         voiceWelcome: "ஜன்மித்ரா A I-க்கு வரவேற்கிறோம். இந்த அமைப்பு நீங்கள் தகுதியுடைய அரசு நலத் திட்டங்களைக் கண்டறிய உதவுகிறது. ",
-        voiceLangSelected: "நீங்கள் தமிழ் மொழியைத் தேர்ந்தெடுத்துள்ளீர்கள்.  தொடங்க ஸ்டார்ட் அனாலிசிஸ் பட்டனைக் கிளிக் செய்யவும்.",
+        voiceLangSelected: "வணக்கம்! ஜனமித்ரா ஏ ஐ உங்களை வரவேற்கிறது. உங்களுக்குப் பொருத்தமான அரசுத் திட்டங்களைக் கண்டுபிடிக்க உதவுகிறேன். தொடங்க, பகுப்பாய்வு பட்டனைத் தொடுங்கள்.",
         voiceButtonContinue: "தகுதி பகுப்பாய்வு தொடங்குகிறது.",
         // Page 2
         page2Title: "விண்ணப்பதாரர் விவரங்கள்",

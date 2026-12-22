@@ -89,5 +89,5 @@ with sync_playwright() as p:
     catalog = page.locator("#local-scheme-catalog")
     catalog.get_by_role("searchbox").fill("sukanya")
     assert catalog.locator(".catalog-card").count() == 1
-    assert "Sukanya" in catalog.get_by_role("link").first.inner_text()
+    assert catalog.get_by_role("link", name="Sukanya Samriddhi Yojana", exact=False).count() == 1
     print("PASS: optional catalog remains searchable outside personalized results")

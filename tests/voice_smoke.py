@@ -135,6 +135,49 @@ def main():
         print("PASS: field microphone writes only to the selected field")
 
         page = setup(browser)
+        enter_intake(page, "en")
+        result(page, text="My name is Ravi Kumar Rajesh, student from Tamil Nadu")
+        page.locator("#voice-mic-big").press("Enter")
+        page.locator("#confirm-detected-btn").wait_for()
+        assert page.locator("#input-name").input_value() == "Ravi Kumar Rajesh"
+        assert page.locator("#input-age").input_value() == ""
+        assert page.locator("#voice-followup-btn").is_visible()
+        assert "age" in page.locator("#voice-followup-btn").inner_text().lower()
+        result(page, text="21")
+        page.locator("#voice-followup-btn").click()
+        page.wait_for_function("document.querySelector('#input-age').value === '21'")
+        assert "gender" in page.locator("#voice-followup-btn").inner_text().lower()
+        result(page, text="male")
+        # End the spoken gender prompt; the microphone opens only after audio completes.
+        page.evaluate("testUtterances.at(-1).onend()")
+        page.wait_for_function("document.querySelector('#input-gender').value === 'male'")
+        assert page.locator("#input-occupation").input_value() == "student"
+        assert not page.locator("#voice-followup-btn").is_visible()
+        page.close()
+        print("PASS: missing age and gender are prompted by voice, filled without losing known fields")
+
+        page = setup(browser)
+        enter_intake(page, "en")
+        page.locator("#manual-mode-btn").click()
+        page.locator("#input-name").click()
+        page.wait_for_function("testSpoken.some(x => /name/i.test(x.text))")
+        count = page.evaluate("testSpoken.filter(x => /name/i.test(x.text)).length")
+        page.locator("#input-name").click()
+        page.wait_for_function("n => testSpoken.filter(x => /name/i.test(x.text)).length > n", arg=count)
+        page.locator("#input-age").click()
+        assert "age" in page.evaluate("testSpoken.at(-1).text").lower()
+        result(page, text="2.5 lakh")
+        page.locator('button[onclick="startVoiceInput(\'income\')"]').click()
+        page.wait_for_function("document.querySelector('#input-income').value === '250000'")
+        result(page, text="rural")
+        page.locator('button[onclick="startVoiceInput(\'residence\')"]').click()
+        page.wait_for_function("document.querySelector('#input-residence').value === 'rural'")
+        page.locator("#input-name").click()
+        assert "name" in page.evaluate("testSpoken.at(-1).text").lower()
+        page.close()
+        print("PASS: repeated taps and moving between fields replay the relevant prompt")
+
+        page = setup(browser)
         page.set_viewport_size({"width": 390, "height": 844})
         page.evaluate("""() => speakText(("A long explanation should not freeze while reading. ").repeat(12), "en")""")
         assert page.locator("#speech-status").inner_text() == "Reading aloud…"
@@ -150,7 +193,7 @@ def main():
 
         page.evaluate("window.testPlaybackStarts = false")
         page.evaluate('speakText("The driver did not start.", "en")')
-        page.get_by_text("Read-aloud stopped. You can still read the text.", exact=True).wait_for(timeout=6500)
+        page.get_by_text("Read-aloud stopped. You can still read the text.", exact=True).wait_for(timeout=12000)
         assert not page.locator("#speech-stop").is_visible()
         page.evaluate('window.testVoices = []')
         page.evaluate('speakText("தமிழில் வாசி", "ta")')

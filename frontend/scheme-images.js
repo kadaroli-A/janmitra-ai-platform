@@ -92,9 +92,7 @@ const SCHEME_IMAGES = {
         "source": "https://elcotlaptop.tn.gov.in/home",
         "credit": "ELCOT",
         "officialImage": "https://elcotlaptop.tn.gov.in/public/dist/img/CM_banner_new.jpeg",
-        "note": "Original JanMitra illustration. Linked ELCOT banner shown only on its official site; not republished.",
-        "kind": "janmitra",
-        "file": "assets/scheme-images/vetri-laptop-janmitra.svg"
+        "note": "Official ELCOT banner available via linked site; not republished."
     },
     "pudhumai-penn": {
         "source": "https://tnsocialwelfare.tn.gov.in/website-345/en",
@@ -115,13 +113,11 @@ const SCHEME_IMAGES = {
         "credit": "Tamil Nadu Animal Husbandry Department"
     },
     "magalir-urimai": {
-        "kind": "janmitra",
-        "file": "assets/scheme-images/magalir-urimai-janmitra.svg",
-        "note": "Original JanMitra illustration, not an official scheme photo."
+        "source": "https://kmut.tn.gov.in/",
+        "credit": "Tamil Nadu Government"
     },
     "tn-first-graduate": {
-        "kind": "janmitra",
-        "file": "assets/scheme-images/tn-first-graduate-janmitra.svg",
-        "note": "Original JanMitra illustration, not an official scheme photo."
+        "source": "https://www.dte.tn.gov.in/schemes-engineering-students",
+        "credit": "Tamil Nadu Directorate of Technical Education"
     }
 };

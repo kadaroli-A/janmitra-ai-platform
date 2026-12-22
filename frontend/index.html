@@ -208,6 +208,7 @@
                         <div class="detected-grid" id="detected-grid">
                             <!-- Dynamic detected fields will be inserted here -->
                         </div>
+                        <button type="button" class="edit-detected-btn hidden" id="voice-followup-btn" onclick="startVoiceInput(missingVoiceFields()[0], true)">Answer by voice</button>
                         <button class="edit-detected-btn" id="edit-detected-btn" onclick="editDetectedDetails()">
                             <span id="edit-detected-text">Edit Details</span>
                         </button>
@@ -221,7 +222,7 @@
                         <div class="form-row">
                             <label class="form-label" id="label-name">Enter your Name</label>
                             <div class="form-input-wrapper">
-                                <input type="text" class="form-input" id="input-name" required onfocus="triggerVoiceInstruction('voiceGuidanceName', currentLang)">
+                                <input type="text" class="form-input" id="input-name" required>
                                 <button type="button" class="voice-input-btn" onclick="startVoiceInput('name')" title="Voice input">
                                     <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
                                         <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
@@ -237,7 +238,7 @@
                         <div class="form-row">
                             <label class="form-label" id="label-age">Enter your Age</label>
                             <div class="form-input-wrapper">
-                                <input type="number" class="form-input" id="input-age" min="1" max="120" required onfocus="triggerVoiceInstruction('voiceGuidanceAge', currentLang)">
+                                <input type="number" class="form-input" id="input-age" min="1" max="120" required>
                                 <button type="button" class="voice-input-btn" onclick="startVoiceInput('age')" title="Voice input">
                                     <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
                                         <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
@@ -252,24 +253,29 @@
                         <!-- Gender Field -->
                         <div class="form-row">
                             <label class="form-label" id="label-gender">Select Gender</label>
-                            <select class="form-select" id="input-gender" required onfocus="triggerVoiceInstruction('voiceGuidanceGender', currentLang)">
+                            <div class="form-input-wrapper">
+                            <select class="form-select" id="input-gender" required>
                                 <option value="">Choose...</option>
                                 <option value="male" id="opt-male">Male</option>
                                 <option value="female" id="opt-female">Female</option>
                                 <option value="other" id="opt-other">Other</option>
                             </select>
+                            <button type="button" class="voice-input-btn" onclick="startVoiceInput('gender')" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></button>
+                            </div>
                         </div>
 
                         <!-- Occupation Field -->
                         <div class="form-row">
                             <label class="form-label" id="label-occupation">Select Occupation</label>
                             <div class="form-input-wrapper">
-                                <select class="form-select" id="input-occupation" required onfocus="triggerVoiceInstruction('voiceGuidanceOccupation', currentLang)">
+                                <select class="form-select" id="input-occupation" required>
                                     <option value="">Choose...</option>
                                     <option value="farmer">Farmer</option>
                                     <option value="student">Student</option>
                                     <option value="unemployed">Unemployed</option>
                                     <option value="self-employed">Self-employed</option>
+                                    <option value="business">Business owner</option>
+                                    <option value="entrepreneur">Entrepreneur</option>
                                     <option value="private-employee">Private Employee</option>
                                     <option value="government-employee">Government Employee</option>
                                     <option value="daily-wage-worker">Daily Wage Worker</option>
@@ -292,7 +298,7 @@
                         <div class="form-row">
                             <label class="form-label" id="label-state">Select State</label>
                             <div class="form-input-wrapper">
-                                <select class="form-select" id="input-state" required onfocus="triggerVoiceInstruction('voiceGuidanceState', currentLang)">
+                                <select class="form-select" id="input-state" required>
                                     <option value="">Choose...</option>
                                     <option value="Andhra Pradesh">Andhra Pradesh</option>
                                     <option value="Arunachal Pradesh">Arunachal Pradesh</option>
@@ -342,6 +348,55 @@
                             </div>
                         </div>
 
+                        <div class="form-row">
+                            <label class="form-label" for="input-income" id="label-income">Annual family income (₹, optional)</label>
+                            <div class="form-input-wrapper"><input type="number" class="form-input" id="input-income" min="0" max="1000000000" step="1" inputmode="numeric"><button type="button" class="voice-input-btn" onclick="startVoiceInput('income')" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></button></div>
+                        </div>
+                        <div class="form-row">
+                            <label class="form-label" for="input-district" id="label-district">District (optional)</label>
+                            <input type="text" class="form-input" id="input-district" maxlength="80">
+                        </div>
+                        <div class="form-row">
+                            <label class="form-label" for="input-residence" id="label-residence">Rural or urban (optional)</label>
+                            <div class="form-input-wrapper"><select class="form-select" id="input-residence">
+                                <option value="">Choose...</option><option value="rural" id="opt-rural">Rural</option><option value="urban" id="opt-urban">Urban</option>
+                            </select><button type="button" class="voice-input-btn" onclick="startVoiceInput('residence')" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></button></div>
+                        </div>
+                        <div id="student-extra-fields" class="hidden">
+                            <div class="form-row">
+                                <label class="form-label" for="input-course" id="label-course">Course type (optional)</label>
+                                <select id="input-course" class="form-select">
+                                    <option value="">Choose...</option><option value="engineering">B.E./B.Tech.</option><option value="professional">Other professional degree</option><option value="undergraduate">Other undergraduate degree</option><option value="diploma">Diploma/ITI</option><option value="postgraduate">Postgraduate/PhD</option><option value="school">School</option><option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-label" for="input-institution" id="label-institution">Institution type (optional)</label>
+                                <select id="input-institution" class="form-select">
+                                    <option value="">Choose...</option><option value="government">Government</option><option value="aided">Government-aided</option><option value="private">Private/self-financing</option><option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-label" for="input-year" id="label-year">Current year of study (optional)</label>
+                                <select id="input-year" class="form-select"><option value="">Choose...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option></select>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-label" for="input-firstgraduate" id="label-firstgraduate">First graduate in your family? (optional)</label>
+                                <select id="input-firstgraduate" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-label" for="input-govtschool" id="label-govtschool">Studied classes 6–12 in government schools? (optional)</label>
+                                <select id="input-govtschool" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select>
+                            </div>
+                        </div>
+                        <div id="farmer-extra-fields" class="hidden">
+                            <div class="form-row">
+                                <label class="form-label" for="input-familyland" id="label-familyland">Does your family have registered cultivable land? (optional)</label>
+                                <select id="input-familyland" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select>
+                            </div>
+                        </div>
+
+                        <p id="optional-profile-note" class="form-label">Optional details help narrow schemes. Leave unknown fields blank. Do not enter Aadhaar, bank details or identity numbers.</p>
+
                         <!-- Submit Button -->
                         <button type="submit" class="form-submit-btn" id="form-submit-btn">
                             <span id="form-submit-text">Analyze Eligibility</span>
@@ -355,6 +410,7 @@
                         <span></span><span></span><span></span><span></span><span></span>
                     </div>
                     <p id="voice-status-text">Listening...</p>
+                    <button type="button" class="edit-detected-btn" id="voice-capture-stop" onclick="cancelVoiceCapture()">Stop listening</button>
                 </div>
             </div>
         </section>
@@ -601,13 +657,13 @@
     </div>
 
     <script src="config.js"></script>
-    <script src="scheme-expansion.js?v=1"></script>
-    <script src="schemes.js?v=state-groups-2"></script>
-    <script src="eligibility.js?v=state-groups-2"></script>
-    <script src="scheme-guides.js?v=state-groups-2"></script>
-    <script src="i18n.js"></script>
-    <script src="scheme-images.js?v=janmitra-illustrations-1"></script>
-    <script src="app.js?v=scheme-illustrations-1"></script>
+    <script src="scheme-expansion.js?v=20261222a"></script>
+    <script src="schemes.js?v=20261222a"></script>
+    <script src="eligibility.js?v=20261222a"></script>
+    <script src="scheme-guides.js?v=20261222a"></script>
+    <script src="i18n.js?v=20261222a"></script>
+    <script src="scheme-images.js?v=20261222a"></script>
+    <script src="app.js?v=20261222a"></script>
 </body>
 
 </html>

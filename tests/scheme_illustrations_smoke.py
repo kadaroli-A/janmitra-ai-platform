@@ -1,87 +1,58 @@
-"""Exercise JanMitra illustrations on the home catalogue and personalized results."""
-import json
+"""The owner rejected substitute illustrations. Verify truthful official links on mobile."""
 import os
-from urllib.parse import urlsplit
-
 from playwright.sync_api import sync_playwright
 
 BASE = os.getenv('JANMITRA_TEST_URL', 'http://127.0.0.1:5500/')
 CHROMIUM = os.getenv('JANMITRA_TEST_CHROMIUM')
-REAL_ART = os.getenv('JANMITRA_VERIFY_REAL_ART') == '1'
-IDS = ('vetri-laptop', 'magalir-urimai', 'tn-first-graduate')
-FIXTURES = {id: {'kind': 'janmitra', 'file': 'assets/scheme-images/fixture-' + id + '.svg'} for id in IDS}
-FIXTURES['vetri-laptop'].update(source='https://elcotlaptop.tn.gov.in/home', credit='ELCOT')
-# A local SVG that is not declared as JanMitra art must stay out of the UI.
-FIXTURES['pudhumai-penn'] = {
-    'file': 'assets/scheme-images/not-curated.svg',
-    'source': 'https://example.gov.in/gallery',
-    'credit': 'Fixture department',
-}
-SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200"><rect width="600" height="200" fill="#594cbc"/></svg>'
-TA_LABEL = 'JanMitra விளக்கப்படம் · அரசு புகைப்படம் அல்ல'
-
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROMIUM, args=['--no-sandbox', '--disable-gpu'])
-    context = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
+    context = browser.new_context(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
+    context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(BASE) else route.abort())
     page = context.new_page()
-    page.set_default_timeout(12000)
     errors = []
-    page.on('pageerror', lambda error: errors.append(str(error)))
-
-    def route_request(route):
-        url = route.request.url
-        name = urlsplit(url).path.rsplit('/', 1)[-1]
-        if not url.startswith(BASE):
-            route.abort()
-        elif not REAL_ART and name == 'scheme-images.js':
-            route.fulfill(content_type='application/javascript', body='const SCHEME_IMAGES = ' + json.dumps(FIXTURES) + ';')
-        elif not REAL_ART and name in {'fixture-' + id + '.svg' for id in IDS}:
-            route.fulfill(content_type='image/svg+xml', body=SVG)
-        else:
-            route.continue_()
-
-    context.route('**/*', route_request)
-
-    def assert_above(card, title):
-        fig = card.locator('.scheme-janmitra-figure')
-        fig.scroll_into_view_if_needed()
-        fig.locator('img').evaluate('node => node.decode()')
-        fig.locator('figcaption').wait_for(state='visible')
-        assert fig.locator('figcaption').inner_text() == TA_LABEL
-        assert fig.locator('figcaption a').count() == 0
-        pic_box = fig.locator('img').bounding_box()
-        title_box = title.bounding_box()
-        assert pic_box['y'] + pic_box['height'] <= title_box['y'] + 1, (pic_box, title_box)
-
-    page.goto(BASE, wait_until='domcontentloaded')
+    page.on('pageerror',lambda err:errors.append(str(err)))
+    page.goto(BASE,wait_until='domcontentloaded')
     page.locator('#lang-card-ta').tap()
     page.locator('#home-official-scheme > details > summary').tap()
     catalog = page.locator('#local-scheme-catalog')
-    for query in ('Vetri Laptop', 'Magalir Urimai', 'First Graduate'):
+    for query, source in [
+        ('Vetri Laptop','https://elcotlaptop.tn.gov.in/home'),
+        ('Magalir Urimai','https://kmut.tn.gov.in/'),
+        ('First Graduate','https://www.dte.tn.gov.in/schemes-engineering-students')
+    ]:
         catalog.get_by_role('searchbox').fill(query)
-        card = catalog.locator('.catalog-card').filter(has=page.locator('.scheme-janmitra-figure'))
-        assert_above(card, card.locator('div > a').first)
-    catalog.get_by_role('searchbox').fill('Vetri Laptop')
-    assert catalog.locator('.scheme-official-banner-link').get_attribute('href') == 'https://elcotlaptop.tn.gov.in/home'
-
+        assert catalog.locator('.scheme-janmitra-figure').count() == 0
+        assert catalog.locator(f'a.scheme-official-banner-link[href="{source}"]').count() >= 1
     page.locator('#home-official-scheme > details > summary').tap()
-    page.locator('#start-btn').click()
-    page.locator('#manual-mode-btn').click()
-    page.locator('#input-name').fill('மாதிரி')
+    page.locator('#start-btn').tap()
+    page.locator('#manual-mode-btn').tap()
+    page.locator('#input-name').fill('Test Citizen')
     page.locator('#input-age').fill('21')
     page.locator('#input-gender').select_option('female')
     page.locator('#input-occupation').select_option('student')
+    assert page.locator('#student-extra-fields').is_visible()
+    assert not page.locator('#farmer-extra-fields').is_visible()
+    page.locator('#input-course').select_option('engineering')
+    page.locator('#input-institution').select_option('government')
+    page.locator('#input-year').select_option('2')
+    page.locator('#input-firstgraduate').select_option('yes')
+    page.locator('#input-govtschool').select_option('yes')
     page.locator('#input-state').select_option('Tamil Nadu')
+    page.locator('#input-income').fill('150000')
+    page.locator('#input-district').fill('Villupuram')
+    page.locator('#input-residence').select_option('rural')
     page.locator('#applicant-form button[type=submit]').tap()
-    cards = page.locator('#eligible-cards-page4')
-    for id in IDS:
-        file_name = f'{id}-janmitra.svg' if REAL_ART else f'fixture-{id}.svg'
-        card = cards.locator('article').filter(has=page.locator(f'img[src$="{file_name}"]'))
-        assert_above(card, card.locator('.scheme-card-name'))
-        if os.getenv('JANMITRA_DEBUG_CARD_RENDER'):
-            card.screenshot(path=f'/tmp/jm-card-{id}.png', animations='disabled')
-    assert cards.locator('img[src$="not-curated.svg"]').count() == 0
-    assert cards.locator('.scheme-official-banner-link[href="https://elcotlaptop.tn.gov.in/home"]').get_attribute('href') == 'https://elcotlaptop.tn.gov.in/home'
-    assert not errors, errors
+    cards=page.locator('#eligible-cards-page4')
+    cards.locator('article').first.wait_for(timeout=15000)
+    assert cards.locator('.scheme-janmitra-figure').count() == 0
+    assert cards.locator('a.scheme-official-banner-link[href="https://elcotlaptop.tn.gov.in/home"]').count() == 1
+    assert page.evaluate('analysisResults.profile.annualFamilyIncome') == 150000
+    assert page.evaluate('analysisResults.profile.district') == 'Villupuram'
+    assert page.evaluate('analysisResults.profile.residence') == 'rural'
+    assert page.evaluate('analysisResults.profile.courseType') == 'engineering'
+    assert page.evaluate('analysisResults.profile.firstGraduate') == 'yes'
+    assert page.evaluate('personalizedSchemes().some(x=>x.scheme.id === "tn-govt-school-75-fee-waiver")')
+    assert not page.evaluate('personalizedSchemes().some(x=>x.scheme.id === "tn-aicte-tfw")')
+    assert not errors,errors
     browser.close()
-    print('PASS: three original SVGs above title in Tamil catalogue and results, truthful provenance, separate ELCOT link')
+    print('PASS: no substitute illustration, official links, optional income and residence reach analysis')
