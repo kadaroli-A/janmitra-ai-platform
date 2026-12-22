@@ -42,7 +42,7 @@ with sync_playwright() as p:
     catalog = page.locator("#local-scheme-catalog")
     assert catalog.is_visible()
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
-    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 92')
+    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 103')
     catalog.locator('#catalog-grouping').select_option('category')
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='கல்வி').count() == 1
     assert not catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count()
@@ -72,6 +72,12 @@ with sync_playwright() as p:
     catalog.locator(".catalog-application-guide summary").tap()
     assert "AgriStack" in catalog.locator(".catalog-application-guide ol").inner_text()
     assert "AgriStack" in catalog.locator(".catalog-application-guide ul").inner_text()
+    catalog.locator("#catalog-state").select_option("tamil_nadu")
+    catalog.locator("#catalog-category").select_option("education")
+    catalog.get_by_role("searchbox").fill("State Scholarship for Students with Disabilities")
+    assert catalog.locator(".catalog-card").count() == 1
+    status = catalog.locator(".scheme-application-status").inner_text()
+    assert "கடலூர்" in status and "31 ஜனவரி 2027" in status
     page.locator("#start-btn").tap()
     page.locator("#manual-mode-btn").tap()
     page.locator("#input-name").fill("மாதிரி")

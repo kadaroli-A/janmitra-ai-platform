@@ -306,5 +306,14 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),92);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),103);
+});
+
+test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
+    const p={age:70,occupation:'retired',gender:'female',state:'Tamil Nadu',annualFamilyIncome:50000};
+    const assess=(id,profile)=>read('checkEligibility('+JSON.stringify(profile)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+    for(const id of ['tn-disability-maintenance','tn-high-support-caregiver','tn-air-bed-support','tn-innuyir-kaappom-48','tn-makkalai-thedi-maruthuvam','tn-padham-paadhukappom','tn-fishing-ban-relief','tn-uzhavar-incapacity']) assert.equal(assess(id,p).profile_match,false,id);
+    for(const id of ['tn-disability-student-scholarship','tn-visual-reader-allowance','tn-uzhavar-dependent-education']) assert.equal(assess(id,{...p,age:21,occupation:'student'}).profile_match,false,id);
+    assert.match(read('VERIFIED_SCHEMES["tn-disability-student-scholarship"].description.en'),/Cuddalore.*31 Jan 2027/);
+    assert.match(read('VERIFIED_SCHEMES["tn-fishing-ban-relief"].description.en'),/₹8,000/);
 });

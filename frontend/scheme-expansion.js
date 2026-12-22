@@ -3121,5 +3121,559 @@ const SCHEME_EXPANSION = [
     "hi": "स्टॉक, जिला कवरेज, किट अंशदान और पात्रता"
   },
   "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-disability-maintenance",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "statusSourceUrl": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=63",
+  "documentsSourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "aliases": [],
+  "name": {
+    "en": "Tamil Nadu Disability Maintenance Allowance",
+    "ta": "தமிழ்நாடு மாற்றுத்திறனாளி பராமரிப்பு உதவித்தொகை",
+    "hi": "तमिलनाडु दिव्यांग रखरखाव भत्ता"
+  },
+  "description": {
+    "en": "State 2025–26 policy confirms ₹2,000/month, no income ceiling, for eligible certified categories; intellectual disability/autism/muscular dystrophy/leprosy/Parkinson/spinal injury/MS at applicable ≥40% category thresholds or severe disability ≥75%. Confirm exact certification and overlap rules with district office.",
+    "ta": "2025–26 மாநிலக் கொள்கைப்படி தகுதியான சான்றளிக்கப்பட்ட மாற்றுத்திறன் வகைகளுக்கு மாதம் ₹2,000, வருமான உச்சவரம்பில்லை. குறிப்பிட்ட 40% அல்லது 75% வரம்புகள் வகைப்படி பொருந்தும்; மாவட்ட அலுவலகத்தில் சான்று மற்றும் இரட்டைப் பயன் விதிகளை உறுதிசெய்யுங்கள்.",
+    "hi": "2025–26 राज्य नीति के अनुसार पात्र प्रमाणित दिव्यांग श्रेणियों को ₹2,000/माह, आय सीमा नहीं। लागू श्रेणी में ≥40% या गंभीर दिव्यांगता में ≥75% सीमा; जिला कार्यालय से प्रमाणन व दोहरे लाभ नियम जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Apply through e-Sevai for the appropriate maintenance-allowance category; District Differently Abled Welfare Officer scrutinizes documents and confirms DBT, including whether a revenue disability allowance can be combined."
+    ],
+    "ta": [
+      "பொருந்தும் பராமரிப்பு உதவித்தொகை வகையில் இ-சேவை மூலம் விண்ணப்பிக்கவும். மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலர் ஆவணங்களைச் சரிபார்த்து பணப்பரிமாற்றம் மற்றும் வருவாய்த்துறை உதவி இரட்டைப் பயன் விதிகளை உறுதிசெய்வார்."
+    ],
+    "hi": [
+      "ई-सेवई में उचित रखरखाव भत्ता श्रेणी में आवेदन करें। जिला दिव्यांग कल्याण अधिकारी दस्तावेज़ों और DBT तथा राजस्व दिव्यांग भत्ते के साथ लाभ नियमों की समीक्षा करते हैं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Certified disability identity/assessment, photograph, ration card, prescribed official Aadhaar and bank proof; ask district about current form and overlap rule. Never enter IDs here."
+    ],
+    "ta": [
+      "மாற்றுத்திறன் அடையாள/மதிப்பீட்டுச் சான்று, புகைப்படம், குடும்ப அட்டை, அரசு விண்ணப்பத்திற்கான ஆதார்/வங்கிச் சான்று; நடப்பு படிவம் மாவட்டத்தில் கேளுங்கள். இங்கு அடையாள எண்கள் வேண்டாம்."
+    ],
+    "hi": [
+      "दिव्यांग पहचान/मूल्यांकन, फोटो, राशन कार्ड, आधिकारिक आधार व बैंक प्रमाण; जिला से वर्तमान फॉर्म और दोहरे लाभ नियम पूछें। यहाँ आईडी न डालें."
+    ]
+  },
+  "verification": {
+    "en": "certified category/percentage and whether other allowances overlap",
+    "ta": "சான்றளிக்கப்பட்ட மாற்றுத்திறன் வகை/சதவீதம், பிற உதவி விதிகள்",
+    "hi": "प्रमाणित दिव्यांग श्रेणी/प्रतिशत और अन्य भत्ते"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-high-support-caregiver",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "statusSourceUrl": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=63",
+  "documentsSourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "aliases": [],
+  "name": {
+    "en": "High Support Needs Caregiver Allowance",
+    "ta": "உயர் உதவி தேவைப்படும் மாற்றுத்திறனாளி பராமரிப்பாளர் உதவி",
+    "hi": "उच्च सहायता आवश्यकता देखभालकर्ता भत्ता"
+  },
+  "description": {
+    "en": "₹1,000/month assistance for eligible high-support-needs persons requiring daily support, subject to an authorized assessment board recommendation and district rules.",
+    "ta": "தினசரி உதவி தேவைப்படும் தகுதியான உயர் உதவித் தேவையுள்ள மாற்றுத்திறனாளிகளுக்கு மாதம் ₹1,000; அங்கீகரிக்கப்பட்ட மதிப்பீட்டுக் குழு பரிந்துரை, மாவட்ட விதிகள்.",
+    "hi": "रोज़मर्रा की सहायता की जरूरत वाले पात्र उच्च सहायता आवश्यकता व्यक्तियों को ₹1,000/माह; अधिकृत बोर्ड आकलन और जिला नियम."
+  },
+  "apply": {
+    "en": [
+      "Contact District Differently Abled Welfare Officer offline. Obtain certified assessment and ask if maintenance allowance proof is required in your district; submit prescribed form and supporting evidence."
+    ],
+    "ta": [
+      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தை நேரில் அணுகி அங்கீகரிக்கப்பட்ட மதிப்பீடு மற்றும் மாவட்டத்தில் பராமரிப்பு உதவிச் சான்று தேவையா கேட்டு படிவத்துடன் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "जिला दिव्यांग कल्याण अधिकारी से ऑफ़लाइन मिलें। प्रमाणित आकलन और आपके जिले में रखरखाव भत्ता प्रमाण की आवश्यकता जाँचें, फिर फॉर्म दें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Assessment board recommendation, disability ID/UDID, photo, ration card, prescribed official identity/account proof and maintenance receipt where required."
+    ],
+    "ta": [
+      "மதிப்பீட்டுக் குழு பரிந்துரை, மாற்றுத்திறன்/UDID அட்டை, புகைப்படம், குடும்ப அட்டை, அரசு அடையாள/வங்கிச் சான்று, தேவையெனில் பராமரிப்பு ரசீது."
+    ],
+    "hi": [
+      "आकलन बोर्ड अनुशंसा, दिव्यांग ID/UDID, फोटो, राशन कार्ड, आधिकारिक पहचान/खाता प्रमाण और जहाँ जरूरी रखरखाव रसीद."
+    ]
+  },
+  "verification": {
+    "en": "high support assessment, care needs and district verification",
+    "ta": "உயர் உதவி தேவை மதிப்பீடு, பராமரிப்பு, மாவட்ட சரிபார்ப்பு",
+    "hi": "उच्च सहायता आकलन, देखभाल की जरूरत और जिला सत्यापन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-air-bed-support",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "statusSourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "documentsSourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "aliases": [],
+  "name": {
+    "en": "Air Bed Assistance for Bedridden Spinal Cord Injury",
+    "ta": "படுத்த படுக்கையான முதுகுத் தண்டு காயமுற்றோருக்கு ஏர் பெட் உதவி",
+    "hi": "बिस्तर पर निर्भर रीढ़ की चोट के लिए एयर बेड सहायता"
+  },
+  "description": {
+    "en": "District disability welfare guidance lists ₹6,000 assistance for eligible bedridden persons with spinal cord injury, valid UDID and disability welfare board membership.",
+    "ta": "படுத்த படுக்கையான தகுதியான முதுகுத் தண்டு காயமுற்றவர்களுக்கு ₹6,000 உதவி; செல்லுபடியாகும் UDID மற்றும் மாற்றுத்திறனாளர் நல வாரிய உறுப்பினர் பதிவு தேவை.",
+    "hi": "जिला दिव्यांग कल्याण मार्गदर्शन में बिस्तर पर निर्भर पात्र रीढ़ की चोट वाले व्यक्ति को ₹6,000 सहायता; वैध UDID और कल्याण बोर्ड सदस्यता."
+  },
+  "apply": {
+    "en": [
+      "Ask the District Differently Abled Welfare Officer in person or through an authorized caregiver for the air bed application and latest district allocation. Submit evidence and wait for official decision."
+    ],
+    "ta": [
+      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலரிடம் நேரில் அல்லது அங்கீகரிக்கப்பட்ட பராமரிப்பாளர் மூலம் ஏர் பெட் படிவம், ஒதுக்கீடு கேட்டு ஆவணத்துடன் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "जिला दिव्यांग कल्याण अधिकारी से स्वयं या अधिकृत देखभालकर्ता के माध्यम से एयर बेड फॉर्म और जिला आवंटन पूछें; प्रमाण जमा करके निर्णय की प्रतीक्षा करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "UDID, disability welfare board membership card, family card and official Aadhaar proof as applicable. Confirm the clinical evidence checklist with the district officer."
+    ],
+    "ta": [
+      "UDID, நல வாரிய உறுப்பினர் அட்டை, குடும்ப அட்டை, அரசு ஆதார் சான்று; மருத்துவ ஆவணப் பட்டியலை மாவட்ட அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "UDID, कल्याण बोर्ड सदस्यता कार्ड, परिवार कार्ड और लागू आधिकारिक आधार प्रमाण; चिकित्सा प्रमाण की सूची जिला कार्यालय से लें."
+    ]
+  },
+  "verification": {
+    "en": "bedridden status, spinal cord injury, UDID and membership",
+    "ta": "படுக்கை நிலை, முதுகுத் தண்டு காயம், UDID, உறுப்பினர்",
+    "hi": "बिस्तर पर निर्भरता, रीढ़ की चोट, UDID और सदस्यता"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-innuyir-kaappom-48",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.cmchistn.com/services/nk48-article",
+  "statusSourceUrl": "https://tiruppur.nic.in/innuyir-kappom-nammai-kakkum-48-thittam/",
+  "documentsSourceUrl": "https://www.cmchistn.com/circular/G.O%20%28MS%29%20No.419%20Nammai%20Kakkum%2048-%20To%20increase%20ceiling%20limit%20for%20cashless%20Treatment.pdf",
+  "aliases": [],
+  "name": {
+    "en": "Innuyir Kaappom – Nammai Kaakkum 48",
+    "ta": "இன்னுயிர் காப்போம் – நம்மைக் காக்கும் 48",
+    "hi": "इन्नुयिर काप्पोम – नम्मै काक्कुम 48"
+  },
+  "description": {
+    "en": "For persons injured in road accidents within Tamil Nadu, the first 48 hours of approved cashless emergency treatment at participating hospitals up to ₹2 lakh under the revised ceiling. Not restricted by domicile/nationality.",
+    "ta": "தமிழகத்தில் சாலை விபத்தில் காயமுற்றோருக்கு இணைந்த மருத்துவமனையில் முதல் 48 மணி நேர அங்கீகரிக்கப்பட்ட அவசர சிகிச்சை ₹2 லட்சம் வரை பணமில்லா சிகிச்சை; பூர்வீகம்/நாட்டவர் நிலைக் கட்டுப்பாடு இல்லை.",
+    "hi": "तमिलनाडु में सड़क दुर्घटना घायलों को सहभागी अस्पताल में पहले 48 घंटे का अनुमोदित कैशलेस आपात उपचार संशोधित ₹2 लाख तक; निवास/राष्ट्रीयता से सीमित नहीं."
+  },
+  "apply": {
+    "en": [
+      "In an emergency call 108 or seek immediate emergency care; do not delay for an application or documents. Ask the empanelled hospital’s scheme desk to process eligible treatment under the official scheme."
+    ],
+    "ta": [
+      "அவசரநிலையில் 108 அழைக்கவும் அல்லது உடனடி அவசர சிகிச்சையை நாடுங்கள்; ஆவணம்/விண்ணப்பத்திற்காக தாமதிக்க வேண்டாம். இணைந்த மருத்துவமனை திட்ட மையத்தில் உதவி உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "आपात स्थिति में 108 पर कॉल करें या तत्काल आपात देखभाल लें; फॉर्म या दस्तावेज़ के लिए देरी न करें। सूचीबद्ध अस्पताल के योजना डेस्क से पात्र उपचार प्रक्रिया करवाएँ."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Do not delay emergency treatment. No universal application checklist verified; hospital handles scheme verification and may request available records after care begins."
+    ],
+    "ta": [
+      "அவசர சிகிச்சையைத் தாமதிக்க வேண்டாம். பொதுவான ஆவணப் பட்டியல் உறுதி செய்யப்படவில்லை; மருத்துவமனை சிகிச்சைக்குப் பிறகு தேவையான பதிவுகளைக் கேட்கலாம்."
+    ],
+    "hi": [
+      "आपात उपचार में देरी न करें। सार्वभौमिक आवेदन सूची सत्यापित नहीं; अस्पताल उपचार के बाद उपलब्ध रिकॉर्ड माँग सकता है."
+    ]
+  },
+  "verification": {
+    "en": "road accident in Tamil Nadu, participating facility and treatment coverage",
+    "ta": "தமிழக சாலை விபத்து, இணைந்த மருத்துவமனை, சிகிச்சை வரம்பு",
+    "hi": "तमिलनाडु सड़क दुर्घटना, सहभागी अस्पताल और उपचार कवरेज"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-makkalai-thedi-maruthuvam",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+  "statusSourceUrl": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+  "documentsSourceUrl": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+  "aliases": [
+    "makkal thedi",
+    "மக்கள் தேடி மருத்துவம்"
+  ],
+  "name": {
+    "en": "Makkalai Thedi Maruthuvam",
+    "ta": "மக்களைத் தேடி மருத்துவம்",
+    "hi": "मक्कलाई थेडी मरुथुवम"
+  },
+  "description": {
+    "en": "Doorstep health programme. Eligible hypertension/diabetes patients aged 45+ can receive medicine delivery; healthcare-team assessment determines home physiotherapy, palliative or CAPD services.",
+    "ta": "வீட்டுக்கே மருத்துவச் சேவை. தகுதியான 45 வயது மேற்பட்ட ரத்த அழுத்தம்/சர்க்கரை நோயாளிகளுக்கு மருந்து வழங்கல்; வீட்டு இயற்பயிற்சி, நோய்த்தணிப்பு அல்லது CAPD சேவை மருத்துவக் குழு மதிப்பீட்டின்படி.",
+    "hi": "घर तक स्वास्थ्य कार्यक्रम। पात्र 45+ उच्च रक्तचाप/मधुमेह रोगियों को दवा आपूर्ति; फिजियोथेरेपी, पैलिएटिव या CAPD के लिए स्वास्थ्य दल आकलन करता है."
+  },
+  "apply": {
+    "en": [
+      "Contact your local PHC or health volunteer and ask for an assessment under the programme. A healthcare professional determines appropriate services; age alone does not establish eligibility."
+    ],
+    "ta": [
+      "அருகிலுள்ள ஆரம்ப சுகாதார நிலையம் அல்லது சுகாதார தன்னார்வலரை அணுகி இத்திட்ட மதிப்பீட்டைக் கேளுங்கள். மருத்துவ நிபுணர் தகுதியான சேவையைத் தீர்மானிப்பார்; வயது மட்டும் தகுதி அல்ல."
+    ],
+    "hi": [
+      "स्थानीय PHC या स्वास्थ्य स्वयंसेवक से कार्यक्रम के अंतर्गत आकलन माँगें। स्वास्थ्य पेशेवर उचित सेवा तय करते हैं; केवल आयु पात्रता नहीं."
+    ]
+  },
+  "documents": {
+    "en": [
+      "No prescribed universal application checklist verified. Existing medical records may help the healthcare team; ask the PHC what is required."
+    ],
+    "ta": [
+      "பொதுவான விண்ணப்பப் பட்டியல் உறுதி செய்யப்படவில்லை. தற்போதைய மருத்துவப் பதிவுகள் உதவலாம்; PHCயில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सार्वभौमिक आवेदन सूची सत्यापित नहीं। मौजूदा चिकित्सा रिकॉर्ड मदद कर सकते हैं; PHC से पूछें."
+    ]
+  },
+  "verification": {
+    "en": "clinical condition, age where relevant, locality and professional assessment",
+    "ta": "மருத்துவ நிலை, பொருந்தும் வயது, பகுதி, நிபுணர் மதிப்பீடு",
+    "hi": "चिकित्सीय स्थिति, लागू आयु, स्थान और पेशेवर आकलन"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-padham-paadhukappom",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+  "statusSourceUrl": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+  "documentsSourceUrl": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+  "aliases": [],
+  "name": {
+    "en": "Padham Paadhukappom Thittam",
+    "ta": "பாதம் பாதுகாப்போம் திட்டம்",
+    "hi": "पाधम पाधुकाप्पोम योजना"
+  },
+  "description": {
+    "en": "Diabetic foot screening, referral and clinical care for people with diabetes. NHM lists specialist referral and tertiary government hospital treatment pathways; not a blanket cash subsidy.",
+    "ta": "சர்க்கரை நோயாளிகளுக்கு பாத பரிசோதனை, பரிந்துரை மற்றும் சிகிச்சை. NHM சிறப்பு மருத்துவப் பரிந்துரை, அரசு உயர் மருத்துவமனை சிகிச்சையை விவரிக்கிறது; பொதுவான பண உதவியல்ல.",
+    "hi": "मधुमेह रोगियों के लिए पैर स्क्रीनिंग, रेफरल और क्लिनिकल देखभाल। NHM विशेषज्ञ रेफरल व सरकारी उच्च अस्पताल उपचार का मार्ग बताता है; सार्वभौमिक नकद सहायता नहीं."
+  },
+  "apply": {
+    "en": [
+      "Ask your PHC or diabetes clinic for foot screening and referral under the programme. Follow clinician assessment; if urgent symptoms are present, seek timely medical care rather than waiting for scheme paperwork."
+    ],
+    "ta": [
+      "உங்கள் PHC அல்லது சர்க்கரை நோய் மருத்துவமனையில் பாதப் பரிசோதனை மற்றும் பரிந்துரை கேளுங்கள். மருத்துவ ஆலோசனையைப் பின்பற்றுங்கள்; அவசர அறிகுறி இருந்தால் திட்ட ஆவணத்திற்காக காத்திருக்காமல் சிகிச்சை பெறுங்கள்."
+    ],
+    "hi": [
+      "PHC या मधुमेह क्लिनिक में पैर स्क्रीनिंग और रेफरल पूछें। चिकित्सकीय आकलन का पालन करें; आपात लक्षण में कागज़ी कार्रवाई की प्रतीक्षा न करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "No official universal checklist located. Existing prescriptions and medical records may assist clinician; confirm at facility."
+    ],
+    "ta": [
+      "பொதுவான அதிகாரப்பூர்வ ஆவணப் பட்டியல் உறுதியாக இல்லை. மருத்துவப் பதிவு/மருந்துச் சீட்டு உதவலாம்; மருத்துவமனையில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सार्वभौमिक आधिकारिक सूची नहीं मिली। मौजूदा चिकित्सा रिकॉर्ड/प्रिस्क्रिप्शन सहायक हो सकते हैं; संस्थान से पूछें."
+    ]
+  },
+  "verification": {
+    "en": "diabetes, clinical screening and referral",
+    "ta": "சர்க்கரை நோய், மருத்துவப் பரிசோதனை, பரிந்துரை",
+    "hi": "मधुमेह, क्लिनिकल स्क्रीनिंग और रेफरल"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-fishing-ban-relief",
+  "state": "tamil_nadu",
+  "category": "agriculture",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://kanniyakumari.nic.in/welfare-assistance-schemes-for-fishermen-p-r-no-32/",
+  "statusSourceUrl": "https://kanniyakumari.nic.in/welfare-assistance-schemes-for-fishermen-p-r-no-32/",
+  "documentsSourceUrl": "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+  "aliases": [],
+  "name": {
+    "en": "Tamil Nadu Fishing Ban Relief",
+    "ta": "தமிழ்நாடு மீன்பிடித் தடைக்கால நிவாரணம்",
+    "hi": "तमिलनाडु मछली पकड़ने पर प्रतिबंध राहत"
+  },
+  "description": {
+    "en": "2026 Kanniyakumari district disbursement confirms ₹8,000 per eligible marine fishing family. Seasonal east coast ban April 15–June 14; west coast June 1–July 31. December is outside that seasonal period; confirm upcoming cycle and eligibility.",
+    "ta": "2026 கன்னியாகுமரி மாவட்ட வழங்கல் தகுதியான கடல் மீனவர் குடும்பத்திற்கு ₹8,000 என உறுதிப்படுத்துகிறது. கிழக்கு கரை ஏப்ரல் 15–ஜூன் 14; மேற்கு கரை ஜூன் 1–ஜூலை 31. அடுத்த காலம்/தகுதியை உறுதிசெய்யுங்கள்.",
+    "hi": "2026 कन्याकुमारी जिला वितरण पात्र समुद्री मछुआरा परिवार को ₹8,000 पुष्टि करता है। पूर्वी तट 15 अप्रैल–14 जून, पश्चिमी तट 1 जून–31 जुलाई; अगली अवधि और पात्रता जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Contact the local fisheries cooperative and Assistant Director of Fisheries. Verify active marine fishing/membership records and current seasonal registration; use e-Sevai ADF-203 if directed."
+    ],
+    "ta": [
+      "உள்ளூர் மீனவர் கூட்டுறவு மற்றும் மீன்வள உதவி இயக்குநரை அணுகி கடல் மீன்பிடி/உறுப்பினர் பதிவு, நடப்பு காலப் பதிவை சரிபார்க்கவும்; அறிவுறுத்தப்பட்டால் இ-சேவை ADF-203."
+    ],
+    "hi": [
+      "स्थानीय मछुआरा सहकारी और सहायक मत्स्य निदेशक से सक्रिय समुद्री मत्स्य/सदस्यता और वर्तमान मौसमी पंजीकरण जाँचें; निर्देश मिलने पर ई-सेवई ADF-203."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Official e-Sevai list includes photo, smart ration card, first bank passbook page, cooperative passbook with photo, voter card, biometric ID, Aadhaar and differing address proof. Confirm current fee and checklist. Never enter IDs here."
+    ],
+    "ta": [
+      "இ-சேவை பட்டியலில் புகைப்படம், ஸ்மார்ட் குடும்ப அட்டை, வங்கி முதல் பக்கம், புகைப்படத்துடன் கூட்டுறவு புத்தகம், வாக்காளர்/பயோமெட்ரிக் அட்டை, ஆதார், மாறுபட்ட முகவரிச் சான்று. நடப்பு கட்டணம்/பட்டியல் கேளுங்கள்; இங்கு அடையாள எண்கள் வேண்டாம்."
+    ],
+    "hi": [
+      "ई-सेवई सूची में फोटो, स्मार्ट राशन कार्ड, बैंक पासबुक प्रथम पृष्ठ, फोटोयुक्त सहकारी पासबुक, मतदाता/बायोमेट्रिक ID, आधार, अलग पता प्रमाण। वर्तमान शुल्क और सूची जाँचें; यहाँ ID न डालें."
+    ]
+  },
+  "verification": {
+    "en": "active marine fisher, cooperative membership and season",
+    "ta": "செயலில் உள்ள கடல் மீனவர், கூட்டுறவு உறுப்பினர், தடைக்காலம்",
+    "hi": "सक्रिय समुद्री मछुआरा, सहकारी सदस्यता और मौसम"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-uzhavar-incapacity",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/CM_UPT_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/CM_UPT_t.php",
+  "documentsSourceUrl": "https://cra.tn.gov.in/CM_UPT_t.php",
+  "aliases": [],
+  "name": {
+    "en": "CM Uzhavar Protection Temporary Incapacity Assistance",
+    "ta": "முதலமைச்சரின் உழவர் பாதுகாப்பு தற்காலிக இயலாமை உதவி",
+    "hi": "मुख्यमंत्री उझावर सुरक्षा अस्थायी अक्षमता सहायता"
+  },
+  "description": {
+    "en": "Registered eligible agricultural/allied labourers or qualified small cultivators temporarily unable to work due to a covered documented condition may receive ₹1,000/month; confirm membership, incapacity and relevant rules.",
+    "ta": "பதிவுசெய்யப்பட்ட தகுதியான விவசாய/சார்ந்த தொழிலாளர்கள் அல்லது தகுதி சிறு விவசாயிகள் அங்கீகரிக்கப்பட்ட மருத்துவ காரணமாக தற்காலிகமாக வேலை செய்ய முடியாவிட்டால் மாதம் ₹1,000; உறுப்பினர்/இயலாமை விதிகள் பொருந்தும்.",
+    "hi": "पंजीकृत पात्र कृषि/संबद्ध मजदूर या पात्र छोटे कृषक, कवर प्रमाणित रोग/चोट से अस्थायी रूप से काम न कर पाने पर ₹1,000/माह; सदस्यता और अक्षमता नियम जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Contact your Village Administrative Officer or local Social Security Tahsildar to verify Uzhavar Protection membership, covered temporary incapacity and prescribed application. Do not use the department’s internal login."
+    ],
+    "ta": [
+      "கிராம நிர்வாக அலுவலர் அல்லது சமூகப் பாதுகாப்பு வட்டாட்சியரை அணுகி உழவர் பாதுகாப்பு உறுப்பினர், தற்காலிக இயலாமை விதி மற்றும் படிவத்தை உறுதிசெய்யுங்கள்; துறையின் உள் நுழைவைப் பயன்படுத்த வேண்டாம்."
+    ],
+    "hi": [
+      "ग्राम प्रशासन अधिकारी या स्थानीय सामाजिक सुरक्षा तहसीलदार से उझावर सदस्यता, कवर अस्थायी अक्षमता और निर्धारित आवेदन जाँचें; आंतरिक विभाग लॉगिन का उपयोग न करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Membership evidence and medical records showing covered incapacity may be required; official complete checklist not published, ask the office."
+    ],
+    "ta": [
+      "உறுப்பினர் ஆதாரம், தகுதியான இயலாமை மருத்துவப் பதிவுகள் தேவைப்படலாம்; முழு பட்டியலை அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सदस्यता और कवर अक्षमता के मेडिकल रिकॉर्ड जरूरी हो सकते हैं; पूर्ण आधिकारिक सूची कार्यालय से पूछें."
+    ]
+  },
+  "verification": {
+    "en": "registered main member, occupation/cultivation and documented temporary incapacity",
+    "ta": "பதிவு உறுப்பினர், தொழில்/பயிரிடுதல், மருத்துவ இயலாமை",
+    "hi": "पंजीकृत सदस्य, पेशा/खेती और प्रमाणित अस्थायी अक्षमता"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-uzhavar-dependent-education",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cra.tn.gov.in/CM_UPT_t.php",
+  "statusSourceUrl": "https://cra.tn.gov.in/CM_UPT_t.php",
+  "documentsSourceUrl": "https://cra.tn.gov.in/CM_UPT_t.php",
+  "aliases": [],
+  "name": {
+    "en": "CM Uzhavar Protection Dependent Education Assistance",
+    "ta": "முதலமைச்சரின் உழவர் பாதுகாப்பு சார்பாளர் கல்வி உதவி",
+    "hi": "मुख्यमंत्री उझावर सुरक्षा आश्रित शिक्षा सहायता"
+  },
+  "description": {
+    "en": "Eligible registered dependants of Uzhavar Protection members in ITI/polytechnic through PG professional studies may receive course-specific assistance of ₹1,250–₹6,750/year. Department rules allow assistance even with other scholarships.",
+    "ta": "உழவர் பாதுகாப்பு உறுப்பினர்களின் பதிவு சார்பாளர்கள் ITI/பாலிடெக்னிக் முதல் தொழில்முறை முதுகலை வரை படிப்புக்கு ஏற்ப ஆண்டுக்கு ₹1,250–₹6,750 உதவி; பிற உதவித்தொகை பெற்றாலும் விதிப்படி கிடைக்கலாம்.",
+    "hi": "उझावर सुरक्षा सदस्यों के पंजीकृत पात्र आश्रितों को ITI/पॉलिटेक्निक से PG व्यावसायिक शिक्षा तक पाठ्यक्रम अनुसार ₹1,250–₹6,750/वर्ष; अन्य छात्रवृत्ति होने पर भी विभागीय नियमों के तहत सहायता संभव."
+  },
+  "apply": {
+    "en": [
+      "Ask the VAO or Social Security Tahsildar to confirm family membership/dependent registration and eligible course. Obtain the correct prescribed education-assistance form and submit through the verified district channel."
+    ],
+    "ta": [
+      "VAO அல்லது சமூகப் பாதுகாப்பு வட்டாட்சியரிடம் குடும்ப உறுப்பினர்/சார்பாளர் பதிவு, தகுதியான படிப்பை உறுதிசெய்து உரிய கல்வி உதவிப் படிவத்தைப் பெற்று மாவட்ட வழியில் சமர்ப்பியுங்கள்."
+    ],
+    "hi": [
+      "VAO या सामाजिक सुरक्षा तहसीलदार से परिवार सदस्यता/आश्रित पंजीकरण और पात्र पाठ्यक्रम सत्यापित करें। निर्धारित शिक्षा सहायता फॉर्म लेकर जिला मार्ग से जमा करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Dependent course proof and member registration evidence may be needed; ask the VAO for the current prescribed checklist."
+    ],
+    "ta": [
+      "சார்பாளர் படிப்புச் சான்று, உறுப்பினர் பதிவு ஆதாரம் தேவைப்படலாம்; VAOவிடம் நடப்பு பட்டியல் கேளுங்கள்."
+    ],
+    "hi": [
+      "आश्रित पाठ्यक्रम और सदस्य पंजीकरण प्रमाण जरूरी हो सकते हैं; VAO से वर्तमान सूची पूछें."
+    ]
+  },
+  "verification": {
+    "en": "Uzhavar registered member and dependent relationship/course",
+    "ta": "உழவர் பதிவு உறுப்பினர், சார்பாளர் உறவு/படிப்பு",
+    "hi": "उझावर पंजीकृत सदस्य और आश्रित संबंध/पाठ्यक्रम"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-disability-student-scholarship",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+  "statusSourceUrl": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=49",
+  "documentsSourceUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+  "aliases": [],
+  "name": {
+    "en": "Tamil Nadu State Scholarship for Students with Disabilities",
+    "ta": "மாற்றுத்திறனாளி மாணவர்களுக்கான மாநில கல்வி உதவித்தொகை",
+    "hi": "तमिलनाडु दिव्यांग छात्र राज्य छात्रवृत्ति"
+  },
+  "description": {
+    "en": "Eligible certified students receive annual class-based scholarship: ₹2,000 classes 1–5, ₹6,000 classes 6–8, ₹8,000 classes 9–12, ₹12,000 UG, ₹14,000 PG/professional. Cuddalore district notice specifically gives 31 Jan 2027 deadline; other districts need verification.",
+    "ta": "தகுதியான சான்றளிக்கப்பட்ட மாணவர்களுக்கு ஆண்டு உதவித்தொகை: 1–5 ரூ.2,000, 6–8 ரூ.6,000, 9–12 ரூ.8,000, UG ரூ.12,000, PG/தொழில்முறை ரூ.14,000. கடலூர் மாவட்ட இறுதி நாள் 31 ஜனவரி 2027; பிற மாவட்டங்கள் உறுதிசெய்யப்பட வேண்டும்.",
+    "hi": "पात्र प्रमाणित छात्र की वार्षिक छात्रवृत्ति: कक्षा 1–5 ₹2,000, 6–8 ₹6,000, 9–12 ₹8,000, UG ₹12,000, PG/व्यावसायिक ₹14,000। कुड्डालोर की अंतिम तिथि 31 जनवरी 2027; अन्य जिलों की जाँच आवश्यक."
+  },
+  "apply": {
+    "en": [
+      "Ask your district Differently Abled Welfare Office about the academic-year intake. Apply through the official e-Sevai route with institutional proof and disability documentation; district officer verifies. For Cuddalore, check the district notice and its 31 Jan deadline."
+    ],
+    "ta": [
+      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் நடப்பு கல்வியாண்டு விண்ணப்பம் கேட்டு இ-சேவை வழி கல்வி மற்றும் மாற்றுத்திறன் ஆவணங்களுடன் விண்ணப்பியுங்கள். கடலூருக்கு ஜனவரி 31 அறிவிப்பைப் பாருங்கள்."
+    ],
+    "hi": [
+      "जिला दिव्यांग कल्याण कार्यालय से शैक्षणिक वर्ष की अवधि पूछें। आधिकारिक ई-सेवई में संस्थान और दिव्यांग प्रमाण जमा करें; जिला सत्यापन करता है। कुड्डालोर के लिए 31 जनवरी की सूचना देखें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Disability ID/UDID, current-year bonafide, previous marksheet where applicable, and prescribed identity/ration/bank proof for the official portal. Verify exact district checklist."
+    ],
+    "ta": [
+      "மாற்றுத்திறன் ID/UDID, நடப்பு ஆண்டுப் பயிலும் சான்று, பொருந்தும் முந்தைய மதிப்பெண், அரசு அடையாள/குடும்ப அட்டை/வங்கி ஆதாரம். மாவட்டப் பட்டியல் உறுதி செய்யவும்."
+    ],
+    "hi": [
+      "दिव्यांग ID/UDID, वर्तमान वर्ष बोनाफाइड, लागू पिछली अंकतालिका, आधिकारिक पहचान/राशन/बैंक प्रमाण; जिले की सूची जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "certified disability, class/course, district and current application period",
+    "ta": "மாற்றுத்திறன், வகுப்பு/படிப்பு, மாவட்டம், நடப்பு விண்ணப்ப காலம்",
+    "hi": "प्रमाणित दिव्यांगता, कक्षा/पाठ्यक्रम, जिला एवं आवेदन अवधि"
+  },
+  "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-visual-reader-allowance",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+  "statusSourceUrl": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=49",
+  "documentsSourceUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+  "aliases": [],
+  "name": {
+    "en": "Reader Allowance for Students with Visual Impairment",
+    "ta": "பார்வை மாற்றுத்திறனாளி மாணவர் வாசிப்பாளர் உதவித்தொகை",
+    "hi": "दृष्टिबाधित छात्रों के लिए रीडर भत्ता"
+  },
+  "description": {
+    "en": "Eligible visually impaired students in class 9–12 ₹3,000/year, UG ₹5,000, PG/professional ₹6,000. Cuddalore district reader scholarship intake ends Jan 31, 2027; verify your own district.",
+    "ta": "பார்வை மாற்றுத்திறனாளி தகுதியான 9–12 வகுப்பு மாணவர்களுக்கு ₹3,000/ஆண்டு, UG ₹5,000, PG/தொழில்முறை ₹6,000. கடலூர் மாவட்ட விண்ணப்பம் 31 ஜனவரி 2027 வரை; உங்கள் மாவட்டத்தை உறுதிசெய்யுங்கள்.",
+    "hi": "पात्र दृष्टिबाधित कक्षा 9–12 छात्र ₹3,000/वर्ष, UG ₹5,000, PG/व्यावसायिक ₹6,000। कुड्डालोर आवेदन 31 जनवरी 2027 तक; अपने जिले की पुष्टि करें."
+  },
+  "apply": {
+    "en": [
+      "Ask the district Differently Abled Welfare Office for the reader allowance form and academic-year eligibility. Use the official e-Sevai route and submit institution and visual impairment certificates for district verification."
+    ],
+    "ta": [
+      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் வாசிப்பாளர் உதவித்தொகைப் படிவம்/கல்வியாண்டு தகுதி கேட்டு இ-சேவை வழி கல்வி மற்றும் பார்வை சான்றுகளுடன் விண்ணப்பியுங்கள்."
+    ],
+    "hi": [
+      "जिला दिव्यांग कल्याण कार्यालय से रीडर भत्ता फॉर्म और शैक्षणिक वर्ष पात्रता पूछें। आधिकारिक ई-सेवई में संस्थान और दृष्टिबाधिता प्रमाण देकर जिला सत्यापन कराएँ."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Visual disability certificate/ID, current institution enrolment, applicable prior marks and official supporting records; confirm reader-specific current checklist with district office."
+    ],
+    "ta": [
+      "பார்வை மாற்றுத்திறன் சான்று/அட்டை, நடப்பு கல்விப் பதிவு, பொருந்தும் மதிப்பெண், அரசு ஆதாரங்கள்; வாசிப்பாளர் சிறப்புப் பட்டியலை மாவட்டத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "दृष्टि दिव्यांग प्रमाण/ID, संस्थान नामांकन, लागू अंक और आधिकारिक सहायक रिकॉर्ड; रीडर भत्ता की वर्तमान सूची जिला कार्यालय से जाँचें."
+    ]
+  },
+  "verification": {
+    "en": "visual disability, class/course and district application cycle",
+    "ta": "பார்வை மாற்றுத்திறன், படிப்பு, மாவட்ட விண்ணப்ப காலம்",
+    "hi": "दृष्टिबाधिता, कक्षा/पाठ्यक्रम और जिला आवेदन अवधि"
+  },
+  "verifiedOn": "2026-12-22"
 }
 ];

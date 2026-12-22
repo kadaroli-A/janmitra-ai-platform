@@ -1165,6 +1165,32 @@ function makeStatusSource(scheme, lang) {
     return source;
 }
 
+function applicationStatusText(scheme, lang) {
+    const status = {
+        vetri: {en:'Institution-led distribution; a fresh student application window was not announced.',ta:'கல்வி நிறுவனம் மூலம் விநியோகம்; புதிய மாணவர் விண்ணப்ப காலம் அறிவிக்கப்படவில்லை.',hi:'संस्थान द्वारा वितरण; नया छात्र आवेदन काल घोषित नहीं है।'},
+        closed: {en:'The verified application window ended 17 Dec 2026. Check the next official notice.',ta:'சரிபார்க்கப்பட்ட விண்ணப்ப காலம் 17 டிசம்பர் 2026 முடிந்தது. அடுத்த அரசு அறிவிப்பைப் பாருங்கள்.',hi:'सत्यापित आवेदन अवधि 17 दिसंबर 2026 को समाप्त हुई। अगली आधिकारिक सूचना देखें।'},
+        studentPass: {en:'Annual issue window: 15 June–30 November; ask the institution about the next cycle.',ta:'ஆண்டு வழங்கல் காலம் ஜூன் 15–நவம்பர் 30; அடுத்த காலத்தை நிறுவனத்தில் கேளுங்கள்.',hi:'वार्षिक जारी अवधि 15 जून–30 नवंबर; अगली अवधि संस्थान से पूछें।'},
+        fish: {en:'2026 seasonal disbursement verified; ask Fisheries about the next registration cycle.',ta:'2026 தடைக்காலத் தொகை வழங்கல் உறுதி; அடுத்த பதிவுக் காலத்தை மீன்வளத்துறையில் கேளுங்கள்.',hi:'2026 मौसमी वितरण सत्यापित; अगले पंजीकरण की अवधि मत्स्य विभाग से पूछें।'},
+        cuddalore: {en:'Cuddalore district notice: applications through 31 January 2027. Other districts: confirm locally.',ta:'கடலூர் மாவட்ட அறிவிப்பு: 31 ஜனவரி 2027 வரை விண்ணப்பம். பிற மாவட்டங்களில் உறுதிசெய்யுங்கள்.',hi:'कुड्डालोर जिला सूचना: 31 जनवरी 2027 तक आवेदन। अन्य जिलों में स्थानीय पुष्टि करें।'},
+        service: {en:'Service access through the official health facility; not a general application window.',ta:'அதிகாரப்பூர்வ மருத்துவ நிலையத்தில் சேவை; பொதுவான விண்ணப்ப காலம் அல்ல.',hi:'आधिकारिक स्वास्थ्य संस्थान से सेवा; सामान्य आवेदन अवधि नहीं।'},
+        unknown: {en:'Current application window not independently confirmed; check the official source.',ta:'நடப்பு விண்ணப்ப காலம் தனியாக உறுதிசெய்யப்படவில்லை; அதிகாரப்பூர்வ ஆதாரத்தைப் பாருங்கள்.',hi:'वर्तमान आवेदन अवधि स्वतंत्र रूप से पुष्ट नहीं; आधिकारिक स्रोत देखें।'}
+    };
+    const key = ({
+        'vetri-laptop':'vetri','vetri-magalir-goats':'closed','tn-free-milch-cow':'closed',
+        'tn-mtc-free-student-pass':'studentPass','tn-fishing-ban-relief':'fish',
+        'tn-disability-student-scholarship':'cuddalore','tn-visual-reader-allowance':'cuddalore',
+        'tn-makkalai-thedi-maruthuvam':'service','tn-padham-paadhukappom':'service','tn-innuyir-kaappom-48':'service','tn-jssk':'service'
+    })[scheme.id] || 'unknown';
+    return status[key][lang] || status[key].en;
+}
+function makeApplicationStatus(scheme, lang) {
+    const el = document.createElement('p');
+    el.className = 'scheme-application-status';
+    const label = ({en:'Application status: ',ta:'விண்ணப்ப நிலை: ',hi:'आवेदन स्थिति: '})[lang] || 'Application status: ';
+    el.textContent = label + applicationStatusText(scheme, lang);
+    return el;
+}
+
 function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
     const card = document.createElement('article');
     card.className = 'explanation-card catalog-card';
@@ -1178,7 +1204,7 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
     link.textContent = scheme.name[lang] || scheme.name.en;
     const text = document.createElement('p');
     text.textContent = note;
-    body.append(link, text);
+    body.append(link, text, makeApplicationStatus(scheme,lang));
     const guide = typeof SCHEME_GUIDES === 'undefined' ? null : SCHEME_GUIDES[scheme.id];
     if (guide) {
         const copy = resultCopy(lang);
@@ -1372,7 +1398,7 @@ function fillPersonalizedCards(el, entries, lang) {
         listen.textContent = t('listenBtn', lang);
         listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
         actions.append(guide, listen);
-        body.append(title, badge, description, actions);
+        body.append(title, badge, description, makeApplicationStatus(scheme,lang), actions);
         const image = makeSchemeImage(scheme, lang);
         if (image) card.appendChild(image);
         card.appendChild(body);
@@ -1564,7 +1590,7 @@ function renderGuideContent(scheme, result, profile, lang) {
     title.textContent = scheme.name[lang] || scheme.name.en;
     title.tabIndex = -1;
     const verification = result.status === 'verify_official' ? result.explanation : '';
-    document.getElementById('page5-desc').textContent = [summary, verification].filter(Boolean).join(' ');
+    document.getElementById('page5-desc').textContent = [summary, verification, applicationStatusText(scheme,lang)].filter(Boolean).join(' ');
     document.getElementById('guide-profile').classList.add('hidden');
     document.getElementById('guide-steps').classList.add('hidden');
     document.getElementById('human-loop-card').classList.add('hidden');
@@ -1593,7 +1619,7 @@ function renderGuideContent(scheme, result, profile, lang) {
     listening.type = 'button';
     listening.className = 'scheme-listen-btn';
     listening.textContent = t('listenBtn', lang);
-    listening.onclick = () => speakText([title.textContent, summary, verification, copy.apply, ...apply, copy.documents, ...docs].filter(Boolean).join('. '), lang);
+    listening.onclick = () => speakText([title.textContent, summary, verification, applicationStatusText(scheme,lang), copy.apply, ...apply, copy.documents, ...docs].filter(Boolean).join('. '), lang);
     const docContainer = document.getElementById('guide-doc-list');
     docContainer.replaceChildren(list(docs, 'ul'));
     const docSource = makeDocumentSource(data, lang);
