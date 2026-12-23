@@ -216,7 +216,7 @@ test('expanded state and central programs are source-backed, unique, and not aut
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
-        assert.ok(['2026-12-20','2026-12-22'].includes(scheme.verifiedOn), r.id);
+        assert.ok(['2026-12-20','2026-12-22','2026-12-23'].includes(scheme.verifiedOn), r.id);
         assert.equal(assessed.eligible,false,r.id);
         assert.ok(!r.browseOnly || !assessed.profile_match,r.id);
         for (const language of ['en','ta','hi']) {
@@ -306,7 +306,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),103);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),112);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -327,4 +327,22 @@ test('criterion breakdown distinguishes match, mismatch, missing and unverified 
     const mismatch = read('checkEligibility({age:21,occupation:"student",state:"Kerala"}, VERIFIED_SCHEMES["tn-first-graduate"], "en")');
     assert.equal(mismatch.status,'not_eligible');
     assert.ok(mismatch.criterion_results.some(c=>c.field==='state' && c.status==='not_matched'));
+});
+
+test('new housing, fisheries and board claims stay discoverable without inferring sensitive membership or circumstances', () => {
+    const ids=['tn-samathuva-vettu-manai','tn-iniya-illam','tn-fisher-savings','tn-fisherwomen-savings','tn-fishing-lean-relief','tn-uwwb-higher-education','tn-uwwb-maternity','tn-uwwb-spectacles','tn-uwwb-pension'];
+    const p={state:'Tamil Nadu',age:21,occupation:'student',gender:'female',annualFamilyIncome:50000};
+    for(const id of ids) {
+        const result=read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+        assert.equal(result.status,'catalog_only',id);
+        assert.equal(result.profile_match,false,id);
+        assert.equal(result.eligible,false,id);
+        const guide=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+        for(const language of ['en','ta','hi']) assert.ok(guide.apply[language].length >= 2,id);
+    }
+    assert.match(read('SCHEME_GUIDES["tn-fisher-savings"].apply.en[0]'),/ADF-201/);
+    assert.match(read('SCHEME_GUIDES["tn-fisherwomen-savings"].apply.en[0]'),/ADF-202/);
+    assert.match(read('SCHEME_GUIDES["tn-fishing-lean-relief"].apply.en[0]'),/ADF-204/);
+    assert.match(read('SCHEME_GUIDES["tn-iniya-illam"].documents.en.join(" ")'),/E-patta/);
+    assert.match(read('SCHEME_GUIDES["tn-uwwb-higher-education"].apply.en.join(" ")'),/Form EE/);
 });

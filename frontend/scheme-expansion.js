@@ -3675,5 +3675,575 @@ const SCHEME_EXPANSION = [
     "hi": "दृष्टिबाधिता, कक्षा/पाठ्यक्रम और जिला आवेदन अवधि"
   },
   "verifiedOn": "2026-12-22"
+},
+{
+  "id": "tn-samathuva-vettu-manai",
+  "state": "tamil_nadu",
+  "category": "housing",
+  "criteria": {
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+  "aliases": [
+    "samathuva house site",
+    "free house site patta"
+  ],
+  "name": {
+    "en": "Samathuva Vettu Manai Thittam",
+    "ta": "சமத்துவ வீட்டு மனைத் திட்டம்",
+    "hi": "समत्व आवासीय भूमि योजना"
+  },
+  "description": {
+    "en": "Free house-site pattas for landless and homeless Adi Dravidar and Scheduled Tribe families; income ceiling ₹1 lakh. The 2026–27 first phase has administrative sanction. No prior free site or house; confirm intake locally.",
+    "ta": "நிலம் மற்றும் வீடற்ற ஆதிதிராவிடர், பழங்குடியினர் குடும்பங்களுக்கு இலவச வீட்டுமனைப் பட்டா; ஆண்டு வருமானம் ₹1 லட்சம் வரை. 2026–27 முதல் கட்ட அனுமதி உள்ளது. ஏற்கெனவே இலவச மனை அல்லது வீடு இருக்கக் கூடாது; விண்ணப்ப காலம் கேளுங்கள்.",
+    "hi": "भूमिहीन और बेघर आदि द्रविड़ तथा अनुसूचित जनजाति परिवारों को मुफ्त आवासीय पट्टा; आय सीमा ₹1 लाख। 2026–27 का पहला चरण स्वीकृत है। पूर्व मुफ्त भूखंड या घर नहीं; आवेदन अवधि जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Open the department scheme page; confirm the current district application route.",
+      "Register your family on the official portal, submit community and income evidence, select free house-site application."
+    ],
+    "ta": [
+      "துறைத் திட்டப் பக்கத்தைத் திறந்து மாவட்ட விண்ணப்ப வழியை உறுதிப்படுத்தவும்.",
+      "அரசு தளத்தில் குடும்பத்தைப் பதிவு செய்து சமூக மற்றும் வருமானச் சான்றுகளை வழங்கி இலவச வீட்டுமனைக்கு விண்ணப்பிக்கவும்."
+    ],
+    "hi": [
+      "विभाग की योजना खोलकर जिले की वर्तमान आवेदन प्रक्रिया पूछें।",
+      "सरकारी पोर्टल पर परिवार पंजीकृत करें, समुदाय और आय प्रमाण देकर मुफ्त भूखंड का आवेदन करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Family ration card",
+      "Community certificate",
+      "Income certificate",
+      "Family head identity details for official portal only"
+    ],
+    "ta": [
+      "குடும்ப அட்டை",
+      "சமூகச் சான்று",
+      "வருமானச் சான்று",
+      "அரசு தளத்திற்கான குடும்பத் தலைவர் அடையாள விவரம்"
+    ],
+    "hi": [
+      "राशन कार्ड",
+      "समुदाय प्रमाणपत्र",
+      "आय प्रमाणपत्र",
+      "केवल सरकारी पोर्टल हेतु परिवार प्रमुख की पहचान"
+    ]
+  },
+  "verification": {
+    "en": "SC/ST community, landless and homeless status, no earlier free plot, district intake",
+    "ta": "ஆதிதிராவிடர்/பழங்குடியினர் பிரிவு, வீடு/நிலம் இல்லாமை, முன் இலவச மனை பெறாதது, மாவட்ட விண்ணப்பம்",
+    "hi": "SC/ST समुदाय, बेघर व भूमिहीन स्थिति, पूर्व मुफ्त भूखंड नहीं, जिला आवेदन"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-iniya-illam",
+  "state": "tamil_nadu",
+  "category": "housing",
+  "criteria": {
+    "maxAnnualIncome": 300000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+  "aliases": [
+    "iniya illam"
+  ],
+  "name": {
+    "en": "Iniya Illam – Adi Dravidar Housing",
+    "ta": "இனிய இல்லம் – ஆதிதிராவிடர் வீட்டு வசதி",
+    "hi": "इनिया इल्लम – आदि द्रविड़ आवास"
+  },
+  "description": {
+    "en": "2026–27 target of 5,000 concrete homes for eligible homeless Adi Dravidar families. E-patta, income up to ₹3 lakh and no benefit from another house-construction scheme required; not a guarantee of allotment.",
+    "ta": "2026–27ல் தகுதியான வீடற்ற ஆதிதிராவிடர் குடும்பங்களுக்கு 5,000 கான்கிரீட் வீடுகள் இலக்கு. மின் பட்டா, ₹3 லட்சம் வரை ஆண்டு வருமானம், வேறு வீடு கட்டும் திட்டத்தில் பயன் பெறாதது தேவை; ஒதுக்கீடு உறுதியல்ல.",
+    "hi": "2026–27 में पात्र बेघर आदि द्रविड़ परिवारों हेतु 5,000 पक्के घरों का लक्ष्य। ई-पट्टा, ₹3 लाख तक वार्षिक आय और अन्य आवास निर्माण लाभ न लेना जरूरी; आवंटन निश्चित नहीं।"
+  },
+  "apply": {
+    "en": [
+      "Confirm district intake on the department page.",
+      "Register family on the official scheme portal; submit community certificate, income certificate and e-patta details for housing consideration."
+    ],
+    "ta": [
+      "துறைத் தளத்தில் மாவட்ட விண்ணப்ப நிலை கேளுங்கள்.",
+      "அரசுத் திட்டத் தளத்தில் குடும்பத்தைப் பதிவு செய்து சமூக, வருமானச் சான்று மற்றும் மின் பட்டா விவரங்களைச் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "विभाग पृष्ठ पर जिले का आवेदन समय जाँचें।",
+      "आधिकारिक पोर्टल पर परिवार पंजीकरण करें, समुदाय, आय प्रमाण और ई-पट्टा विवरण जमा करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Community certificate",
+      "Family income certificate",
+      "E-patta details",
+      "Official family registration and identity information"
+    ],
+    "ta": [
+      "சமூகச் சான்று",
+      "குடும்ப வருமானச் சான்று",
+      "மின் பட்டா விவரம்",
+      "அரசுக்கான குடும்பப் பதிவு மற்றும் அடையாள விவரம்"
+    ],
+    "hi": [
+      "समुदाय प्रमाणपत्र",
+      "पारिवारिक आय प्रमाण",
+      "ई-पट्टा विवरण",
+      "सरकारी परिवार पंजीकरण और पहचान"
+    ]
+  },
+  "verification": {
+    "en": "Adi Dravidar community, homelessness, e-patta, no prior housing benefit, district selection",
+    "ta": "ஆதிதிராவிடர் பிரிவு, வீடற்ற நிலை, மின் பட்டா, முந்தைய வீட்டுத் திட்டப் பயன் இல்லை, மாவட்டத் தேர்வு",
+    "hi": "आदि द्रविड़ समुदाय, बेघर स्थिति, ई-पट्टा, पूर्व आवास लाभ नहीं, जिला चयन"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-fisher-savings",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 60
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+  "statusSourceUrl": "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+  "aliases": [
+    "fishermen savings"
+  ],
+  "name": {
+    "en": "National Fishermen Savings-cum-Relief",
+    "ta": "தேசிய மீனவர் சேமிப்பு நிவாரணத் திட்டம்",
+    "hi": "राष्ट्रीय मछुआरा बचत-सह-राहत"
+  },
+  "description": {
+    "en": "Seasonal savings and relief for active low-income marine fishers aged 18–60 with recognized cooperative membership. Confirm current contribution and payout with the district fisheries office.",
+    "ta": "18–60 வயது குறைந்த வருமானமுள்ள கடல் மீனவர்களுக்கு அங்கீகரிக்கப்பட்ட கூட்டுறவு உறுப்பினர் அடிப்படையில் சேமிப்பு மற்றும் பருவ நிவாரணம். தற்போதைய பங்கு, உதவித்தொகையை மீன்வள அலுவலகத்தில் கேளுங்கள்.",
+    "hi": "18–60 वर्ष के सक्रिय कम आय वाले समुद्री मछुआरों के लिए सहकारी सदस्यता आधारित मौसमी बचत और राहत। वर्तमान योगदान और भुगतान जिला मत्स्य कार्यालय से जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Confirm the appropriate seasonal registration with the cooperative and Assistant Director of Fisheries. Request e-Sevai service ADF-201.",
+      "Submit the official application and confirm the current payment schedule with the fisheries office."
+    ],
+    "ta": [
+      "கூட்டுறவு மற்றும் மீன்வள உதவி இயக்குநரிடம் பருவப் பதிவை உறுதி செய்து இ-சேவை ADF-201 கேளுங்கள்.",
+      "அரசு விண்ணப்பத்தைச் சமர்ப்பித்து நடப்பு பணம் வழங்கும் காலத்தை மீன்வள அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सहकारी व सहायक मत्स्य निदेशक से मौसमी पंजीकरण पूछें; ई-सेवई सेवा ADF-201 माँगें।",
+      "सरकारी आवेदन देकर वर्तमान भुगतान समय कार्यालय से जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Cooperative membership/passbook and photo",
+      "Smart ration card and address/identity proof",
+      "Bank passbook for official transfer; ask the fisheries office for the current checklist"
+    ],
+    "ta": [
+      "கூட்டுறவு உறுப்பினர் புத்தகம் மற்றும் படம்",
+      "ஸ்மார்ட் குடும்ப அட்டை மற்றும் முகவரி/அடையாளச் சான்று",
+      "அரசு பணப்பரிமாற்றத்துக்கான வங்கிப் புத்தகம்; நடப்பு பட்டியலை மீன்வள அலுவலகத்தில் கேளுங்கள்"
+    ],
+    "hi": [
+      "सहकारी सदस्यता पुस्तिका और फोटो",
+      "स्मार्ट राशन कार्ड एवं पता/पहचान प्रमाण",
+      "सरकारी भुगतान के लिए बैंक पासबुक; वर्तमान सूची मत्स्य कार्यालय से जाँचें"
+    ]
+  },
+  "verification": {
+    "en": "active marine fishing, BPL, cooperative membership, savings contribution and seasonal intake",
+    "ta": "கடல் மீன்பிடி, வறுமைக்கோட்டுக்கீழ் நிலை, கூட்டுறவு உறுப்பினர், சேமிப்பு பங்கு, காலப் பதிவு",
+    "hi": "सक्रिय समुद्री मत्स्य कार्य, BPL, सहकारी सदस्यता, बचत अंश व अवधि"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-fisherwomen-savings",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 60,
+    "gender": "female"
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+  "statusSourceUrl": "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+  "aliases": [
+    "fisherwomen savings"
+  ],
+  "name": {
+    "en": "Tamil Nadu Marine Fisherwomen Savings-cum-Relief",
+    "ta": "தமிழ்நாடு கடல் மீனவ மகளிர் சேமிப்பு நிவாரணம்",
+    "hi": "तमिलनाडु समुद्री मछुआरा महिला बचत-राहत"
+  },
+  "description": {
+    "en": "State seasonal savings-relief for active marine fisherwomen aged 18–60, BPL and registered fisher body membership. Ask for the current contribution and relief cycle; not fishing-ban assistance.",
+    "ta": "18–60 வயது கடல் மீனவ மகளிருக்கு வறுமைக்கோட்டுக்கீழ் நிலை மற்றும் மீனவர் சங்க உறுப்பினர் அடிப்படையிலான மாநில சேமிப்பு நிவாரணம். நடப்பு பங்கு, நிவாரண காலத்தைக் கேளுங்கள்; மீன்பிடித் தடைக்கால உதவி அல்ல.",
+    "hi": "18–60 वर्ष की सक्रिय BPL समुद्री मछुआरा महिलाओं के लिए राज्य बचत-राहत, पंजीकृत मछुआरा निकाय सदस्यता जरूरी। वर्तमान योगदान और राहत चक्र पूछें; प्रतिबंध राहत से अलग."
+  },
+  "apply": {
+    "en": [
+      "Confirm the appropriate seasonal registration with the cooperative and Assistant Director of Fisheries. Request e-Sevai service ADF-202.",
+      "Submit the official application and confirm the current payment schedule with the fisheries office."
+    ],
+    "ta": [
+      "கூட்டுறவு மற்றும் மீன்வள உதவி இயக்குநரிடம் பருவப் பதிவை உறுதி செய்து இ-சேவை ADF-202 கேளுங்கள்.",
+      "அரசு விண்ணப்பத்தைச் சமர்ப்பித்து நடப்பு பணம் வழங்கும் காலத்தை மீன்வள அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सहकारी व सहायक मत्स्य निदेशक से मौसमी पंजीकरण पूछें; ई-सेवई सेवा ADF-202 माँगें।",
+      "सरकारी आवेदन देकर वर्तमान भुगतान समय कार्यालय से जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Cooperative membership/passbook and photo",
+      "Smart ration card and address/identity proof",
+      "Bank passbook for official transfer; ask the fisheries office for the current checklist"
+    ],
+    "ta": [
+      "கூட்டுறவு உறுப்பினர் புத்தகம் மற்றும் படம்",
+      "ஸ்மார்ட் குடும்ப அட்டை மற்றும் முகவரி/அடையாளச் சான்று",
+      "அரசு பணப்பரிமாற்றத்துக்கான வங்கிப் புத்தகம்; நடப்பு பட்டியலை மீன்வள அலுவலகத்தில் கேளுங்கள்"
+    ],
+    "hi": [
+      "सहकारी सदस्यता पुस्तिका और फोटो",
+      "स्मार्ट राशन कार्ड एवं पता/पहचान प्रमाण",
+      "सरकारी भुगतान के लिए बैंक पासबुक; वर्तमान सूची मत्स्य कार्यालय से जाँचें"
+    ]
+  },
+  "verification": {
+    "en": "female marine fisher, BPL, cooperative membership, savings and cycle",
+    "ta": "கடல் மீனவ மகளிர், வறுமைக்கோட்டுக்கீழ் நிலை, கூட்டுறவு, சேமிப்பு மற்றும் காலம்",
+    "hi": "समुद्री मछुआरा महिला, BPL, सदस्यता, बचत व अवधि"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-fishing-lean-relief",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 60
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+  "statusSourceUrl": "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+  "aliases": [
+    "fishing lean period"
+  ],
+  "name": {
+    "en": "Marine Fishing Lean Period Special Allowance",
+    "ta": "கடல் மீன்பிடி குறைவு கால சிறப்பு நிவாரணம்",
+    "hi": "समुद्री मत्स्य मंद अवधि विशेष सहायता"
+  },
+  "description": {
+    "en": "Separate seasonal allowance for active marine fishing families. The department lists BPL status, age 18–60 and cooperative membership; the season and payment depend on district and current rules.",
+    "ta": "செயலில் உள்ள கடல் மீனவர் குடும்பங்களுக்கு தனி பருவ உதவி. துறை வழிகாட்டியில் வறுமைக்கோட்டுக்கீழ் நிலை, 18–60 வயது மற்றும் கூட்டுறவு உறுப்பினர் தேவை; காலமும் தொகையும் மாவட்டம் மற்றும் நடப்பு விதிகள்படி.",
+    "hi": "सक्रिय समुद्री मछुआरा परिवारों हेतु अलग मौसमी भत्ता। विभाग के अनुसार BPL, 18–60 उम्र और सहकारी सदस्यता; अवधि व राशि जिले और वर्तमान नियम पर निर्भर."
+  },
+  "apply": {
+    "en": [
+      "Confirm the appropriate seasonal registration with the cooperative and Assistant Director of Fisheries. Request e-Sevai service ADF-204.",
+      "Submit the official application and confirm the current payment schedule with the fisheries office."
+    ],
+    "ta": [
+      "கூட்டுறவு மற்றும் மீன்வள உதவி இயக்குநரிடம் பருவப் பதிவை உறுதி செய்து இ-சேவை ADF-204 கேளுங்கள்.",
+      "அரசு விண்ணப்பத்தைச் சமர்ப்பித்து நடப்பு பணம் வழங்கும் காலத்தை மீன்வள அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सहकारी व सहायक मत्स्य निदेशक से मौसमी पंजीकरण पूछें; ई-सेवई सेवा ADF-204 माँगें।",
+      "सरकारी आवेदन देकर वर्तमान भुगतान समय कार्यालय से जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Cooperative membership/passbook and photo",
+      "Smart ration card and address/identity proof",
+      "Bank passbook for official transfer; ask the fisheries office for the current checklist"
+    ],
+    "ta": [
+      "கூட்டுறவு உறுப்பினர் புத்தகம் மற்றும் படம்",
+      "ஸ்மார்ட் குடும்ப அட்டை மற்றும் முகவரி/அடையாளச் சான்று",
+      "அரசு பணப்பரிமாற்றத்துக்கான வங்கிப் புத்தகம்; நடப்பு பட்டியலை மீன்வள அலுவலகத்தில் கேளுங்கள்"
+    ],
+    "hi": [
+      "सहकारी सदस्यता पुस्तिका और फोटो",
+      "स्मार्ट राशन कार्ड एवं पता/पहचान प्रमाण",
+      "सरकारी भुगतान के लिए बैंक पासबुक; वर्तमान सूची मत्स्य कार्यालय से जाँचें"
+    ]
+  },
+  "verification": {
+    "en": "active marine fishery, BPL, cooperative membership, district lean season",
+    "ta": "கடல் மீன்பிடி, வறுமைக்கோட்டுக்கீழ் நிலை, கூட்டுறவு, மாவட்ட மீன்பிடி குறைவு காலம்",
+    "hi": "सक्रिय मत्स्य कार्य, BPL, सहकारी सदस्यता, जिला मंद अवधि"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-uwwb-higher-education",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "statusSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "aliases": [
+    "worker higher education",
+    "labour scholarship"
+  ],
+  "name": {
+    "en": "Unorganised Workers Board Higher Education Assistance",
+    "ta": "அமைப்புசாரா தொழிலாளர் வாரிய உயர் கல்வி உதவி",
+    "hi": "असंगठित श्रमिक बोर्ड उच्च शिक्षा सहायता"
+  },
+  "description": {
+    "en": "Higher-education help for children of registered welfare-board members. At most two children; claim during the academic year. Amount depends on the course and board; parent membership must be verified.",
+    "ta": "பதிவு பெற்ற நலவாரிய உறுப்பினர்களின் குழந்தைகளுக்கு உயர் கல்வி உதவி. அதிகபட்சம் இரு குழந்தைகள்; கல்வியாண்டுக்குள் கோர வேண்டும். தொகை படிப்பு, வாரியத்தைப் பொறுத்தது; பெற்றோர் பதிவு உறுதிசெய்யவும்.",
+    "hi": "पंजीकृत कल्याण बोर्ड सदस्यों के बच्चों के लिए उच्च शिक्षा सहायता। अधिकतम दो बच्चे; शैक्षणिक वर्ष में आवेदन। राशि पाठ्यक्रम व बोर्ड पर निर्भर, अभिभावक सदस्यता जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Registered parent logs into the official claims portal.",
+      "Select higher education assistance: construction Form EE, drivers XIII, other manual workers XII. Submit before the academic year ends."
+    ],
+    "ta": [
+      "பதிவுபெற்ற பெற்றோர் அரசு கோரிக்கை தளத்தில் உள்நுழையவும்.",
+      "உயர்கல்வி உதவி தேர்வு: கட்டுமானம் EE, ஓட்டுநர் XIII, பிற உடலுழைப்பு XII. கல்வியாண்டு முடிவதற்குள் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "पंजीकृत अभिभावक सरकारी दावा पोर्टल में प्रवेश करें।",
+      "उच्च शिक्षा सहायता चुनें: निर्माण EE, चालक XIII, अन्य श्रमिक XII। शैक्षणिक वर्ष समाप्त होने से पहले जमा करें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Current-year college bonafide with course and duration",
+      "Hostel certificate if applicable",
+      "Student ID evidence for official portal",
+      "Worker employment verification"
+    ],
+    "ta": [
+      "நடப்பு ஆண்டு படிப்பு/காலத்துடன் கல்விச் சான்று",
+      "பொருந்தினால் விடுதிச் சான்று",
+      "அரசுத் தளத்திற்கான மாணவர் அடையாளச் சான்று",
+      "தொழிலாளர் பணிச் சரிபார்ப்புச் சான்று"
+    ],
+    "hi": [
+      "वर्तमान वर्ष का पाठ्यक्रम-अवधि सहित बोनाफाइड",
+      "लागू हो तो छात्रावास प्रमाण",
+      "सरकारी पोर्टल हेतु छात्र पहचान",
+      "श्रमिक रोजगार सत्यापन"
+    ]
+  },
+  "verification": {
+    "en": "registered parent, course, board, number of children, academic-year deadline",
+    "ta": "பதிவுபெற்ற பெற்றோர், படிப்பு, வாரியம், குழந்தைகள் எண்ணிக்கை, கல்வியாண்டு கடைசி நாள்",
+    "hi": "पंजीकृत अभिभावक, पाठ्यक्रम, बोर्ड, बच्चों की संख्या, शैक्षणिक अवधि"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-uwwb-maternity",
+  "state": "tamil_nadu",
+  "category": "women",
+  "criteria": {
+    "gender": "female"
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "statusSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "aliases": [
+    "worker maternity"
+  ],
+  "name": {
+    "en": "Unorganised Workers Board Maternity Assistance",
+    "ta": "அமைப்புசாரா தொழிலாளர் வாரிய மகப்பேறு உதவி",
+    "hi": "असंगठित श्रमिक बोर्ड मातृत्व सहायता"
+  },
+  "description": {
+    "en": "For registered women workers, subject to pregnancy and child-number rules. The claims portal describes first and second instalment application periods. Confirm current amount and eligibility with the board.",
+    "ta": "பதிவு பெற்ற பெண் தொழிலாளர்களுக்கு கர்ப்பம் மற்றும் குழந்தை எண்ணிக்கை விதிகளின்படி மகப்பேறு உதவி. முதல், இரண்டாம் தவணை விண்ணப்ப காலங்கள் உள்ளன. தற்போதைய தொகை மற்றும் தகுதியை வாரியத்தில் கேளுங்கள்.",
+    "hi": "पंजीकृत महिला श्रमिकों के लिए गर्भावस्था और बच्चों की संख्या के नियमों के अनुसार मातृत्व सहायता। पोर्टल पर दो किस्तों की दावा अवधि है। वर्तमान राशि और पात्रता बोर्ड से पूछें."
+  },
+  "apply": {
+    "en": [
+      "Log in to the official board claims portal and choose maternity.",
+      "First claim during months 7–9 of pregnancy; second 2–5 months after birth. Use form G (construction), XV (drivers) or XIV (other manual workers)."
+    ],
+    "ta": [
+      "அரசு வாரிய கோரிக்கை தளத்தில் மகப்பேறு உதவியைத் தேர்வு செய்யவும்.",
+      "கர்ப்பத்தின் 7–9 மாதங்களில் முதல் கோரிக்கை; பிறப்புக்குப் பின் 2–5 மாதங்களில் இரண்டாம் கோரிக்கை. கட்டுமானம் G, ஓட்டுநர் XV, மற்றவை XIV."
+    ],
+    "hi": [
+      "सरकारी बोर्ड दावा पोर्टल में मातृत्व चुनें।",
+      "गर्भावस्था के 7–9 महीने में पहला, जन्म के 2–5 महीने बाद दूसरा दावा; निर्माण G, चालक XV, अन्य XIV."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Government doctor pregnancy certificate for first claim",
+      "Birth certificate for second claim",
+      "Employment verification",
+      "If applicable, government doctor certificate for pregnancy loss"
+    ],
+    "ta": [
+      "முதல் கோரிக்கைக்கு அரசு மருத்துவர் கர்ப்பச் சான்று",
+      "இரண்டாம் கோரிக்கைக்கு பிறப்புச் சான்று",
+      "பணிச் சரிபார்ப்புச் சான்று",
+      "பொருந்தினால் கர்ப்ப இழப்புக்கான அரசு மருத்துவர் சான்று"
+    ],
+    "hi": [
+      "पहले दावे हेतु सरकारी डॉक्टर गर्भ प्रमाण",
+      "दूसरे हेतु जन्म प्रमाण",
+      "रोजगार सत्यापन",
+      "लागू हो तो गर्भ हानि का सरकारी चिकित्सा प्रमाण"
+    ]
+  },
+  "verification": {
+    "en": "registered woman worker, maternity circumstances and child-number condition",
+    "ta": "பதிவு பெற்ற பெண் தொழிலாளர், மகப்பேறு நிலை, குழந்தை எண்ணிக்கை",
+    "hi": "पंजीकृत महिला श्रमिक, मातृत्व स्थिति और बच्चे की संख्या"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-uwwb-spectacles",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "statusSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "aliases": [
+    "worker spectacles"
+  ],
+  "name": {
+    "en": "Unorganised Workers Board Spectacles Assistance",
+    "ta": "அமைப்புசாரா தொழிலாளர் வாரிய கண்கண்ணாடி உதவி",
+    "hi": "असंगठित श्रमिक बोर्ड चश्मा सहायता"
+  },
+  "description": {
+    "en": "Registered welfare-board members can claim spectacles assistance once, with a registered eye specialist prescription and purchase receipt. Confirm current amount with the board.",
+    "ta": "பதிவு பெற்ற நலவாரிய உறுப்பினர் கண் மருத்துவர் பரிந்துரை மற்றும் வாங்கிய ரசீதுடன் ஒருமுறை கண்கண்ணாடி உதவி பெறலாம். நடப்பு தொகையை வாரியத்தில் கேளுங்கள்.",
+    "hi": "पंजीकृत कल्याण बोर्ड सदस्य नेत्र चिकित्सक की पर्ची और खरीद रसीद के साथ एक बार चश्मा सहायता माँग सकते हैं। वर्तमान राशि बोर्ड से पूछें."
+  },
+  "apply": {
+    "en": [
+      "Open the official claims portal and select spectacles assistance.",
+      "Use Form K for construction/drivers or XVI for other manual workers; submit prescription and numbered invoice."
+    ],
+    "ta": [
+      "அரசு கோரிக்கை தளத்தில் கண்கண்ணாடி உதவியைத் தேர்ந்தெடுக்கவும்.",
+      "கட்டுமானம்/ஓட்டுநர் K அல்லது பிற உடலுழைப்பு XVI படிவம்; பரிந்துரை மற்றும் எண் உள்ள ரசீதைச் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "सरकारी दावा पोर्टल में चश्मा सहायता चुनें।",
+      "निर्माण/चालक K या अन्य श्रमिक XVI फॉर्म; डॉक्टर पर्ची व क्रमांक वाली रसीद जमा करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Registered ophthalmologist prescription with registration number",
+      "Dated numbered spectacle purchase receipt",
+      "Worker employment verification"
+    ],
+    "ta": [
+      "பதிவு எண் உள்ள கண் மருத்துவர் பரிந்துரை",
+      "தேதி, எண் உள்ள கண்கண்ணாடி வாங்கிய ரசீது",
+      "பணிச் சரிபார்ப்புச் சான்று"
+    ],
+    "hi": [
+      "पंजीकरण संख्या सहित नेत्र चिकित्सक पर्ची",
+      "दिनांक और क्रमांक वाली चश्मा खरीद रसीद",
+      "रोजगार सत्यापन"
+    ]
+  },
+  "verification": {
+    "en": "live board membership, prescription and no previous spectacles claim",
+    "ta": "நடப்பு வாரிய உறுப்பினர், மருத்துவர் பரிந்துரை, முந்தைய கண்கண்ணாடி உதவி இல்லை",
+    "hi": "सक्रिय बोर्ड सदस्यता, पर्ची और पिछला चश्मा लाभ नहीं"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-uwwb-pension",
+  "state": "tamil_nadu",
+  "category": "finance",
+  "criteria": {
+    "minAge": 60
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "statusSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "aliases": [
+    "labour board pension"
+  ],
+  "name": {
+    "en": "Unorganised Workers Welfare Board Old-Age Pension",
+    "ta": "அமைப்புசாரா தொழிலாளர் நலவாரிய ஓய்வூதியம்",
+    "hi": "असंगठित श्रमिक कल्याण बोर्ड वृद्धावस्था पेंशन"
+  },
+  "description": {
+    "en": "Registered welfare-board workers aged 60 or older can request the board pension. Board membership and pension rules must be checked; this is not the general social security old-age pension.",
+    "ta": "60 வயது நிறைந்த பதிவுபெற்ற நலவாரிய தொழிலாளர்கள் வாரிய ஓய்வூதியம் கோரலாம். உறுப்பினர் மற்றும் ஓய்வூதிய விதிகளை உறுதிசெய்யவும்; இது பொதுச் சமூகப் பாதுகாப்பு ஓய்வூதியம் அல்ல.",
+    "hi": "60 वर्ष या अधिक आयु के पंजीकृत श्रमिक बोर्ड पेंशन का दावा कर सकते हैं। सदस्यता और पेंशन नियम जाँचें; यह सामान्य सामाजिक वृद्धावस्था पेंशन नहीं है."
+  },
+  "apply": {
+    "en": [
+      "Log in to the board claims portal after completing age 60.",
+      "Select ordinary pension: construction Form CC, drivers IX or other manual workers VIII. Ask the board about the current document list."
+    ],
+    "ta": [
+      "60 வயது நிறைந்த பின் வாரிய கோரிக்கை தளத்தில் உள்நுழையவும்.",
+      "சாதாரண ஓய்வூதியம்: கட்டுமானம் CC, ஓட்டுநர் IX, மற்றவை VIII. தற்போதைய ஆவணப் பட்டியலை வாரியத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "60 वर्ष पूरे होने के बाद बोर्ड दावा पोर्टल में प्रवेश करें।",
+      "सामान्य पेंशन चुनें: निर्माण CC, चालक IX, अन्य VIII। बोर्ड से वर्तमान दस्तावेज सूची पूछें."
+    ]
+  },
+  "documents": {
+    "en": [
+      "Board registration details and age evidence; confirm required pension-specific documents in the portal. The disability pension has a separate medical certificate rule."
+    ],
+    "ta": [
+      "வாரியப் பதிவு மற்றும் வயதுச் சான்று; ஓய்வூதிய ஆவணப் பட்டியலைத் தளத்தில் உறுதிசெய்யவும். முடக்க ஓய்வூதியத்துக்கு தனி மருத்துவச் சான்று விதி உள்ளது."
+    ],
+    "hi": [
+      "बोर्ड पंजीकरण व आयु प्रमाण; पेंशन की सूची पोर्टल पर जाँचें। दिव्यांग पेंशन का अलग चिकित्सा प्रमाण नियम है।"
+    ]
+  },
+  "verification": {
+    "en": "registered board member, age 60 and current pension conditions",
+    "ta": "பதிவுபெற்ற வாரிய உறுப்பினர், 60 வயது, நடப்பு ஓய்வூதிய விதிகள்",
+    "hi": "पंजीकृत सदस्य, 60 आयु और वर्तमान पेंशन शर्तें"
+  },
+  "verifiedOn": "2026-12-23"
 }
 ];

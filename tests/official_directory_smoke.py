@@ -42,7 +42,7 @@ with sync_playwright() as p:
     catalog = page.locator("#local-scheme-catalog")
     assert catalog.is_visible()
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
-    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 103')
+    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 112')
     catalog.locator('#catalog-grouping').select_option('category')
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='கல்வி').count() == 1
     assert not catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count()
@@ -78,6 +78,18 @@ with sync_playwright() as p:
     assert catalog.locator(".catalog-card").count() == 1
     status = catalog.locator(".scheme-application-status").inner_text()
     assert "கடலூர்" in status and "31 ஜனவரி 2027" in status
+    # New housing, fishery and worker guides are discoverable in Tamil without
+    # allowing unrelated profiles to count as eligible.
+    for category, query, witness in [
+        ("housing", "இனிய இல்லம்", "மின் பட்டா"),
+        ("finance", "fisherwomen savings", "ADF-202"),
+        ("education", "worker higher education", "EE"),
+    ]:
+        catalog.locator("#catalog-category").select_option(category)
+        catalog.get_by_role("searchbox").fill(query)
+        assert catalog.locator(".catalog-card").count() == 1, query
+        catalog.locator(".catalog-application-guide summary").tap()
+        assert witness in catalog.locator(".catalog-application-guide").inner_text(), query
     page.locator("#start-btn").tap()
     page.locator("#manual-mode-btn").tap()
     page.locator("#input-name").fill("மாதிரி")
