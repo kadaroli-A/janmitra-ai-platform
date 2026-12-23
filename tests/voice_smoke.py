@@ -91,6 +91,7 @@ def main():
         assert page.locator("#input-age").input_value() == "21"
         assert page.locator("#input-state").input_value() == "Tamil Nadu"
         assert page.evaluate("window.testCapture.at(-1)") == "ta-IN"
+        page.evaluate("speakText('தமிழில் வாசிக்கவும்', 'ta')")
         assert page.evaluate("window.testSpoken.some(x => x.voice === 'ta-IN' && x.lang === 'ta-IN')")
         assert page.evaluate("window.testUtterances.some(x => x.voice.name === 'Tamil Enhanced' && x.rate === .92 && x.pitch === 1.04)")
         page.locator("#input-age").fill("19")

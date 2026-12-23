@@ -228,6 +228,18 @@ function speakText(text, lang, onComplete = null) {
     speakNativeText(text, lang, onComplete);
 }
 
+// Read individual guide items in order, so bundled Tamil clips work even
+// when the browser does not have a matching synthetic voice. Stop cancels
+// the current item without advancing to the rest of the queue.
+function speakGuideSequence(items, lang) {
+    const queue = items.filter(text => typeof text === 'string' && text.trim());
+    let index = 0;
+    const next = () => {
+        if (index < queue.length) speakText(queue[index++], lang, next);
+    };
+    next();
+}
+
 function playRecordedPrompt(clip, text, lang, onComplete) {
     const session = { timer: null };
     const audio = new Audio(clip);
@@ -572,6 +584,7 @@ function startFullVoiceInput() {
             selectInputMode('manual', false);
             setVoiceNotice(reason);
             showToast('🎤', voiceMessage(reason));
+            if (reason === 'retry') speakText(voiceMessage(reason), currentLang);
         },
         onFinish: () => {
             mic.classList.remove('listening', 'processing');
@@ -742,7 +755,7 @@ function refreshVoiceReview(scroll = true) {
         }
     }
 }
-function promptMissingVoiceField() {
+function promptMissingVoiceField(autoCapture = true) {
     const key = missingVoiceFields()[0];
     if (!key) return;
     const lang = currentLang;
@@ -753,7 +766,7 @@ function promptMissingVoiceField() {
     retry.classList.remove('hidden');
     // Keep a manual fallback; autostart only after the voice prompt actually completes.
     speakText(question, lang, () => {
-        if (currentPage === 2 && !document.getElementById('ai-detected-card').classList.contains('hidden')
+        if (autoCapture && currentPage === 2 && !document.getElementById('ai-detected-card').classList.contains('hidden')
             && missingVoiceFields()[0] === key && !activeVoiceCapture) startVoiceInput(key, true);
     });
 }
@@ -977,6 +990,20 @@ const GUIDE_COPY = {
     hi: {why:'यह योजना क्यों सुझाई गई', matched:'आपके बताए विवरण से मेल', not_matched:'मेल नहीं खाता', missing:'जानकारी नहीं दी', official_check:'आधिकारिक पुष्टि ज़रूरी', note:'ये जाँचें आपकी जानकारी पर आधारित हैं, सरकारी रिकॉर्ड पर नहीं। यह स्वीकृति नहीं है।', reviewed:'मदों की समीक्षा हुई', review:'इस मद की जानकारी पढ़ने या दस्तावेज़ तैयार करने के बाद निशान लगाएँ। यहाँ दस्तावेज़ अपलोड या सत्यापित नहीं होते।', step:'चरण', listen:'यह चरण सुनें', unknown:'सत्यापित दस्तावेज़ सूची अभी उपलब्ध नहीं है।', labels:{age:'आयु',occupation:'व्यवसाय',gender:'लिंग',state:'राज्य',income:'वार्षिक पारिवारिक आय',govtSchoolHistory:'सरकारी स्कूल का इतिहास',institution:'संस्थान का प्रकार',courseType:'पाठ्यक्रम का प्रकार',firstGraduate:'परिवार में प्रथम स्नातक',familyLand:'पारिवारिक भूमि'}}
 };
 const guideCopy = lang => GUIDE_COPY[lang] || GUIDE_COPY.en;
+const GUIDE_AUDIO_COPY = {
+    en: {documents:'Listen to documents', document:'Listen to document item', steps:'Listen to all steps'},
+    ta: {documents:'ஆவணப் பட்டியலைக் கேளுங்கள்', document:'இந்த ஆவண விவரத்தைக் கேளுங்கள்', steps:'அனைத்து படிகளையும் கேளுங்கள்'},
+    hi: {documents:'दस्तावेज़ों की सूची सुनें', document:'यह दस्तावेज़ सुनें', steps:'सभी चरण सुनें'}
+};
+function guideAudioButton(text, label, className, onClick) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'scheme-listen-btn ' + className;
+    button.textContent = text;
+    button.setAttribute('aria-label', label);
+    button.onclick = onClick;
+    return button;
+}
 
 function makeEligibilityBreakdown(result, lang, scheme) {
     const copy = guideCopy(lang);
@@ -1019,6 +1046,7 @@ function makeEligibilityBreakdown(result, lang, scheme) {
 function makeDocumentChecklist(docs, scheme, lang, verified, variant) {
     const copy = guideCopy(lang);
     const wrapper = document.createElement('div');
+    const audioCopy = GUIDE_AUDIO_COPY[lang] || GUIDE_AUDIO_COPY.en;
     const list = document.createElement('ul');
     list.className = 'document-review-list';
     const notice = document.createElement('p');
@@ -1045,9 +1073,13 @@ function makeDocumentChecklist(docs, scheme, lang, verified, variant) {
             label.append(box, span);
             li.appendChild(label);
         } else li.textContent = text;
+        li.appendChild(guideAudioButton(audioCopy.document, audioCopy.document + ' ' + (i + 1),
+            'document-item-listen', () => speakText(text, lang)));
         list.appendChild(li);
     }
     if (verified) { refresh(); wrapper.appendChild(progress); }
+    wrapper.appendChild(guideAudioButton(audioCopy.documents, audioCopy.documents,
+        'document-listen-all', () => speakGuideSequence(docs, lang)));
     wrapper.appendChild(list);
     return wrapper;
 }
@@ -1802,8 +1834,9 @@ function renderGuideContent(scheme, result, profile, lang) {
     const listening = document.createElement('button');
     listening.type = 'button';
     listening.className = 'scheme-listen-btn';
-    listening.textContent = t('listenBtn', lang);
-    listening.onclick = () => speakText([title.textContent, summary, verification, applicationStatusText(scheme,lang), copy.apply, ...apply, copy.documents, ...docs].filter(Boolean).join('. '), lang);
+    listening.textContent = (GUIDE_AUDIO_COPY[lang] || GUIDE_AUDIO_COPY.en).steps;
+    listening.classList.add('application-listen-all');
+    listening.onclick = () => speakGuideSequence(apply, lang);
     const docContainer = document.getElementById('guide-doc-list');
     docContainer.replaceChildren(makeDocumentChecklist(docs, scheme, lang, Array.isArray(data?.documents?.[lang]) && !!data.documents[lang].length, senior ? 'senior' : 'base'));
     const docSource = makeDocumentSource(data, lang);
@@ -2215,10 +2248,18 @@ function startVoiceInput(fieldType, followUp = false) {
                 }
             } else {
                 showToast('🎤', voiceMessage('field'));
-                if (followUp) speakText(voiceMessage('field'), currentLang);
+                if (followUp) {
+                    const retry = ({en:'I did not recognize that detail. Please say it again or type it.',ta:'இந்த விவரம் புரியவில்லை. மீண்டும் சொல்லுங்கள் அல்லது டைப் செய்யுங்கள்.',hi:'यह जानकारी समझ नहीं आई। फिर से बोलें या टाइप करें।'})[currentLang];
+                    speakText(retry, currentLang, () => promptMissingVoiceField(false));
+                }
             }
         },
-        onFailure: reason => showToast('🎤', voiceMessage(reason)),
+        onFailure: reason => {
+            showToast('🎤', voiceMessage(reason));
+            if (followUp && reason === 'retry') {
+                speakText(voiceMessage(reason), currentLang, () => promptMissingVoiceField(false));
+            }
+        },
         onFinish: () => status.classList.add('hidden')
     });
 }

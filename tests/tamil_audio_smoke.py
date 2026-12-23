@@ -38,7 +38,44 @@ with sync_playwright() as p:
     page.wait_for_function("currentAudio?.src.includes('/guide-vetri-laptop-1.mp3') && currentAudio.currentTime > 0.15 && !currentAudio.paused",timeout=15000)
     page.locator("#speech-stop").tap()
     assert page.evaluate('currentAudio === null')
+    page.locator("#guide-doc-list .document-item-listen").first.tap()
+    page.wait_for_function("currentAudio?.src.includes('/docs-vetri-laptop-1.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    assert not page.locator("#guide-doc-list input[type=checkbox]").first.is_checked()
+    page.locator("#speech-stop").tap()
+    page.locator("#guide-doc-list .document-listen-all").tap()
+    page.wait_for_function("currentAudio?.src.includes('/docs-vetri-laptop-1.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    page.locator("#speech-stop").tap()
+    page.locator("#guide-how-to-apply-content .application-listen-all").tap()
+    page.wait_for_function("currentAudio?.src.includes('/guide-vetri-laptop-1.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    page.locator("#speech-stop").tap()
+    # Test sequential progression and interruption with actual bundled media.
+    page.evaluate("speakGuideSequence(SCHEME_GUIDES['tn-first-graduate'].apply.ta, 'ta')")
+    page.wait_for_function("currentAudio?.src.includes('/guide-tn-first-graduate-1.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    page.evaluate("currentAudio.currentTime = currentAudio.duration - 0.1")
+    page.wait_for_function("currentAudio?.src.includes('/guide-tn-first-graduate-2.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    page.locator("#speech-stop").tap()
+    assert page.evaluate('currentAudio === null')
     page.screenshot(path="/tmp/jan-guide-mobile.png",full_page=True)
     assert not errors, errors
-    print('PASS: actual bundled Tamil welcome, intake, manual, name and age audio decode and play with no installed Tamil voice; Stop cancels audio.')
+    # Simulate recognition results while testing actual Tamil audio without native voices.
+    page.goto(BASE,wait_until='domcontentloaded')
+    page.evaluate("""() => { window.captureCount = 0;
+    window.SpeechRecognition = class {
+        start() { window.captureCount++; setTimeout(() => this.onresult?.({results:[[{transcript:'புரியவில்லை'}]]}),20); }
+        abort() {}
+    }; }""")
+    page.locator('#lang-card-ta').tap()
+    page.locator('#start-btn').tap()
+    page.evaluate("processVoiceTranscript('என் பெயர் ரவி, ஆண், மாணவர், தமிழ்நாடு')")
+    page.wait_for_function("currentAudio?.src.includes('/age.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    page.evaluate("currentAudio.currentTime = currentAudio.duration - 0.1")
+    page.wait_for_function("currentAudio?.src.includes('/field-retry.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    page.evaluate("currentAudio.currentTime = currentAudio.duration - 0.1")
+    page.wait_for_function("currentAudio?.src.includes('/age.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    assert page.locator('#input-age').input_value() == ''
+    assert page.locator('#input-occupation').input_value() == 'student'
+    assert page.evaluate('window.captureCount') == 1
+    page.locator('#speech-stop').tap()
+    assert not errors, errors
+    print('PASS: actual Tamil prompts, document audio and sequential application steps play without installed voice; Stop cancels.')
     browser.close()

@@ -3828,3 +3828,5 @@ body {
 .document-review-list span { flex: 1; }
 .application-step-listen { min-height: 44px; }
 .application-step-list strong { color: var(--text-primary); }
+
+.document-item-listen, .document-listen-all, .application-listen-all { min-height: 44px; margin: 8px 0 0; max-width: 100%; white-space: normal; }
