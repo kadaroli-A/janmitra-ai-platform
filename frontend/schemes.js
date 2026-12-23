@@ -12,14 +12,15 @@ const VERIFIED_SCHEMES = {
                 "hi": "बेरोजगार युवा रोजगार सृजन कार्यक्रम (UYEGP)"
             },
             "description": {
-                "en": "Tamil Nadu's bank-linked programme helps eligible unemployed people start a business. Rules include education, category-specific age, family income and local residence.",
-                "ta": "தகுதியுள்ள வேலையில்லாதவர்கள் தொழில் தொடங்க வங்கிக் கடனுடன் இணைந்த தமிழ்நாடு திட்டம். கல்வி, பிரிவுக்கு ஏற்ற வயது, குடும்ப வருமானம், வசிப்பிடம் ஆகிய நிபந்தனைகள் உண்டு.",
-                "hi": "तमिलनाडु की बैंक ऋण से जुड़ी योजना पात्र बेरोजगार लोगों को व्यवसाय शुरू करने में मदद करती है। शिक्षा, श्रेणी के अनुसार आयु, आय और निवास की शर्तें हैं।"
+                "en": "Bank-linked assistance for eligible unemployed youth starting a trading business, with a project up to ₹15 lakh. District guidance: class 8 pass, age 18–45 (relaxation to 55 for special categories) and annual family income within ₹8 lakh. Verify the boundary and residence rules with DIC.",
+                "ta": "தகுதியான வேலையில்லாத இளைஞர்களுக்கு ₹15 லட்சம் வரை வணிகத் திட்ட வங்கிக் கடன் உதவி. மாவட்ட வழிகாட்டிப்படி 8ஆம் வகுப்பு தேர்ச்சி, 18–45 வயது (சிறப்புப் பிரிவுக்கு 55 வரை), குடும்ப ஆண்டு வருமானம் ₹8 லட்சம் வரை. வருமான எல்லை, வசிப்பிட விதியை மாவட்ட தொழில் மையத்தில் உறுதி செய்யுங்கள்.",
+                "hi": "पात्र बेरोजगार युवाओं को ₹15 लाख तक व्यापार परियोजना हेतु बैंक ऋण सहायता। जिला नियम: कक्षा 8 उत्तीर्ण, उम्र 18–45 (विशेष श्रेणी 55 तक), वार्षिक पारिवारिक आय ₹8 लाख तक। सटीक आय सीमा और निवास नियम जिला उद्योग केंद्र से जाँचें।"
             },
             "criteria": {
                 "state": "tamil_nadu",
                 "minAge": 18,
                 "maxAge": 55,
+                "maxAnnualIncome": 800000,
                 "occupation": [
                     "unemployed"
                 ]
@@ -33,7 +34,8 @@ const VERIFIED_SCHEMES = {
                 "வேலையில்லா இளைஞர்"
             ],
             "officialUrl": "https://msmeonline.tn.gov.in/uyegp/",
-            "verifiedOn": "2026-12-20"
+            "statusSourceUrl": "https://erode.nic.in/district-industries-centre/",
+            "verifiedOn": "2026-12-23"
         },
         "tg-mahalaxmi-bus": {
             "id": "tg-mahalaxmi-bus",

@@ -2,26 +2,45 @@
 const SCHEME_GUIDES = {
         "tn-uyegp": {
             "sourceUrl": "https://msmeonline.tn.gov.in/uyegp/",
+            "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
             "apply": {
                 "en": [
-                    "Open Check your Eligibility on the state MSME portal, then choose New Application and upload the documents. The District Industries Centre handles local guidance."
+                    "Confirm current trading activity, income, education and category-age conditions with the District Industries Centre (manufacturing and service are directed to PMEGP).",
+                    "Open the UYEGP portal, choose New Application, and submit the project and eligibility evidence on the government website.",
+                    "Complete DIC review, the prescribed entrepreneurship training and bank appraisal; loan/subsidy is subject to approval."
                 ],
                 "ta": [
-                    "அரசு MSME தளத்தில் தகுதியைச் சரிபார்த்து, புதிய விண்ணப்பத்தைத் தேர்வு செய்து ஆவணங்களைப் பதிவேற்றுங்கள். மாவட்டத் தொழில் மையத்திடம் உதவி கேட்கலாம்."
+                    "மாவட்ட தொழில் மையத்தில் வணிகச் செயல்பாடு, வருமானம், கல்வி, பிரிவு/வயது விதிகளை உறுதிசெய்யவும். உற்பத்தி மற்றும் சேவைக்கு PMEGP வழி உள்ளது.",
+                    "UYEGP அரசு தளத்தில் புதிய விண்ணப்பத்தைத் தேர்ந்தெடுத்து திட்டம் மற்றும் தகுதி ஆவணங்களைச் சமர்ப்பிக்கவும்.",
+                    "மாவட்ட தொழில் மைய பரிசீலனை, உரிய தொழில்முனைவு பயிற்சி மற்றும் வங்கி மதிப்பீடு முடிக்கவும்; கடன்/மானியம் ஒப்புதலைப் பொறுத்தது."
                 ],
                 "hi": [
-                    "राज्य MSME पोर्टल पर पात्रता जाँचें, फिर New Application चुनकर दस्तावेज़ अपलोड करें। मार्गदर्शन के लिए जिला उद्योग केंद्र से संपर्क करें।"
+                    "जिला उद्योग केंद्र से व्यापार, आय, शिक्षा और श्रेणी-आयु नियम जाँचें; विनिर्माण व सेवा के लिए PMEGP मार्ग है।",
+                    "UYEGP पोर्टल पर नया आवेदन चुनें और सरकारी वेबसाइट में परियोजना व पात्रता प्रमाण जमा करें।",
+                    "DIC समीक्षा, निर्धारित उद्यम प्रशिक्षण और बैंक मूल्यांकन पूरा करें; ऋण/सब्सिडी अनुमोदन पर निर्भर है।"
                 ]
             },
             "documents": {
                 "en": [
-                    "School/college transfer certificate or record sheet, residence evidence, project report, GST quotation and applicable category proof. Follow the portal checklist for copies and bank-stage documents."
+                    "School transfer/record sheet and education evidence",
+                    "Residence or ration card evidence",
+                    "Project report and GST quotations",
+                    "Family income declaration/certificate as required by DIC",
+                    "Applicable community or special-category certificate"
                 ],
                 "ta": [
-                    "பள்ளி/கல்லூரி மாற்றுச் சான்று அல்லது பதிவேடு, இருப்பிடச் சான்று, திட்ட அறிக்கை, GST கொட்டேஷன் மற்றும் பொருந்தும் பிரிவுச் சான்று. நகல் மற்றும் வங்கி ஆவணங்களுக்கு அரசு பட்டியலைப் பாருங்கள்."
+                    "பள்ளி மாற்றுச் சான்று/கல்விப் பதிவேடு",
+                    "இருப்பிட அல்லது குடும்ப அட்டை ஆதாரம்",
+                    "திட்ட அறிக்கை மற்றும் GST விலைப்புள்ளி",
+                    "மாவட்ட தொழில் மையம் கோரும் குடும்ப வருமான உறுதிமொழி/சான்று",
+                    "பொருந்தும் சமூக அல்லது சிறப்புப் பிரிவுச் சான்று"
                 ],
                 "hi": [
-                    "स्कूल/कॉलेज का स्थानांतरण प्रमाणपत्र या रिकॉर्ड, निवास प्रमाण, परियोजना रिपोर्ट, GST कोटेशन और लागू श्रेणी प्रमाण। प्रतियों और बैंक के दस्तावेज़ों के लिए पोर्टल सूची देखें।"
+                    "स्कूल स्थानांतरण/शिक्षा प्रमाण",
+                    "निवास या राशन कार्ड प्रमाण",
+                    "परियोजना रिपोर्ट और GST कोटेशन",
+                    "DIC द्वारा माँगा गया परिवार आय घोषणा/प्रमाण",
+                    "लागू समुदाय या विशेष श्रेणी प्रमाण"
                 ]
             }
         },

@@ -42,7 +42,7 @@ with sync_playwright() as p:
     catalog = page.locator("#local-scheme-catalog")
     assert catalog.is_visible()
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
-    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 112')
+    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 119')
     catalog.locator('#catalog-grouping').select_option('category')
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='கல்வி').count() == 1
     assert not catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count()
@@ -84,6 +84,10 @@ with sync_playwright() as p:
         ("housing", "இனிய இல்லம்", "மின் பட்டா"),
         ("finance", "fisherwomen savings", "ADF-202"),
         ("education", "worker higher education", "EE"),
+        ("business", "ambedkar business", "AABCS"),
+        ("agriculture", "mannin magal", "TAHDCO"),
+        ("transport", "disability bus pass", "மாற்றுத்திறன்"),
+        ("employment", "tnpsc coaching", "மாதிரித் தேர்வு"),
     ]:
         catalog.locator("#catalog-category").select_option(category)
         catalog.get_by_role("searchbox").fill(query)

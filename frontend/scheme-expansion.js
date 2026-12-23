@@ -4245,5 +4245,480 @@ const SCHEME_EXPANSION = [
     "hi": "पंजीकृत सदस्य, 60 आयु और वर्तमान पेंशन शर्तें"
   },
   "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-needs",
+  "state": "tamil_nadu",
+  "category": "business",
+  "criteria": {
+    "minAge": 21,
+    "maxAge": 55
+  },
+  "browseOnly": true,
+  "officialUrl": "https://msmeonline.tn.gov.in/needs/",
+  "statusSourceUrl": "https://erode.nic.in/district-industries-centre/",
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "aliases": [
+    "needs scheme",
+    "first generation entrepreneur"
+  ],
+  "name": {
+    "en": "New Entrepreneur-cum-Enterprise Development Scheme (NEEDS)",
+    "ta": "புதிய தொழில்முனைவோர் மற்றும் தொழில் நிறுவன மேம்பாட்டுத் திட்டம் (NEEDS)",
+    "hi": "नव उद्यमी एवं उद्यम विकास योजना (NEEDS)"
+  },
+  "description": {
+    "en": "First-generation entrepreneurs starting a manufacturing or service enterprise. Current district guidance describes 25% capital support up to ₹75 lakh, with age/education relaxations. Older portal PDFs differ; confirm current project and age limits at the District Industries Centre.",
+    "ta": "முதல் தலைமுறை உற்பத்தி அல்லது சேவைத் தொழில் தொடங்குவோருக்கு உதவி. தற்போதைய மாவட்ட வழிகாட்டியில் 25% மூலதன மானியம் ₹75 லட்சம் வரை; வயது/கல்வி விதிகள் உள்ளன. பழைய தள PDF வேறுபடுகிறது; மாவட்ட தொழில் மையத்தில் தற்போதைய வரம்பை உறுதி செய்யவும்.",
+    "hi": "पहली पीढ़ी के विनिर्माण या सेवा उद्यमियों हेतु सहायता। जिला मार्गदर्शन में 25% पूंजी सहायता ₹75 लाख तक और आयु/शिक्षा नियम हैं। पुराने पोर्टल PDF में अंतर है; जिला उद्योग केंद्र से वर्तमान सीमा जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Ask the District Industries Centre to confirm the current NEEDS order and enterprise eligibility.",
+      "Prepare a project report and quotations; select New Application on NEEDS portal.",
+      "Submit the required documents, attend prescribed training and bank appraisal."
+    ],
+    "ta": [
+      "NEEDS நடப்பு அரசாணை மற்றும் தொழில் தகுதியை மாவட்ட தொழில் மையத்தில் கேளுங்கள்.",
+      "திட்ட அறிக்கை, விலைப்புள்ளிகளைத் தயாரித்து NEEDS தளத்தில் புதிய விண்ணப்பத்தைத் தேர்வு செய்யவும்.",
+      "தேவையான ஆவணங்கள், பயிற்சி மற்றும் வங்கி மதிப்பீட்டை நிறைவேற்றவும்."
+    ],
+    "hi": [
+      "जिला उद्योग केंद्र से वर्तमान NEEDS आदेश और उद्यम पात्रता पूछें।",
+      "परियोजना रिपोर्ट व कोटेशन तैयार कर NEEDS पोर्टल पर नया आवेदन चुनें।",
+      "दस्तावेज देकर निर्धारित प्रशिक्षण और बैंक मूल्यांकन पूरा करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Educational qualification and transfer certificate",
+      "Residence evidence",
+      "Project report and GST quotations",
+      "Applicable community/special-category evidence",
+      "Land or lease agreement if requested"
+    ],
+    "ta": [
+      "கல்வித் தகுதி மற்றும் மாற்றுச் சான்று",
+      "இருப்பிடச் சான்று",
+      "திட்ட அறிக்கை மற்றும் GST விலைப்புள்ளிகள்",
+      "பொருந்தும் சமூக/சிறப்புப் பிரிவு சான்று",
+      "தேவைப்பட்டால் நில/குத்தகை ஆவணம்"
+    ],
+    "hi": [
+      "शैक्षिक योग्यता व स्थानांतरण प्रमाण",
+      "निवास प्रमाण",
+      "परियोजना रिपोर्ट व GST कोटेशन",
+      "लागू समुदाय/विशेष श्रेणी प्रमाण",
+      "आवश्यक हो तो भूमि या लीज दस्तावेज"
+    ]
+  },
+  "verification": {
+    "en": "first-generation entrepreneur, manufacturing/service activity, current qualification and project limits",
+    "ta": "முதல் தலைமுறை தொழில்முனைவோர், உற்பத்தி/சேவை, நடப்பு கல்வி மற்றும் திட்ட வரம்பு",
+    "hi": "पहली पीढ़ी उद्यमी, विनिर्माण/सेवा, वर्तमान योग्यता व परियोजना सीमा"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-aabcs",
+  "state": "tamil_nadu",
+  "category": "business",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://msmeonline.tn.gov.in/aabcs/",
+  "statusSourceUrl": "https://erode.nic.in/district-industries-centre/",
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "aliases": [
+    "aabcs",
+    "ambedkar business"
+  ],
+  "name": {
+    "en": "Annal Ambedkar Business Champions Scheme (AABCS)",
+    "ta": "அண்ணல் அம்பேத்கர் தொழில் முன்னோடிகள் திட்டம் (AABCS)",
+    "hi": "अन्नल आंबेडकर बिजनेस चैंपियंस योजना (AABCS)"
+  },
+  "description": {
+    "en": "SC/ST entrepreneurs can seek capital subsidy and interest support for eligible manufacturing, service or trading enterprises. Erode district lists 35% capital subsidy with sector-specific limits; confirm the latest ceilings and new/expansion conditions. The FY 2026–27 dashboard confirms operation.",
+    "ta": "ஆதிதிராவிடர்/பழங்குடியினர் தகுதியான உற்பத்தி, சேவை அல்லது வணிகத் தொழிலுக்கு மூலதன/வட்டி மானியம் பெறலாம். ஈரோடு மாவட்ட வழிகாட்டியில் 35% மானியம் மற்றும் துறைவாரி வரம்புகள்; நடப்பு வரம்பு, புதிய/விரிவாக்க விதியை கேளுங்கள். 2026–27 தளம் செயல்பாட்டைக் காட்டுகிறது.",
+    "hi": "SC/ST उद्यमियों के पात्र विनिर्माण, सेवा या व्यापार उद्यमों हेतु पूंजी व ब्याज सहायता। ईरोड के अनुसार 35% सहायता, क्षेत्रवार सीमा; वर्तमान सीमा एवं नए/विस्तार नियम जाँचें। 2026–27 डैशबोर्ड संचालन दर्शाता है."
+  },
+  "apply": {
+    "en": [
+      "Choose the AABCS scheme on the official MSME portal, not NEEDS.",
+      "Prepare the business plan and community proof; submit New Application.",
+      "DIC checks eligibility and financing, then applicable training/subsidy steps."
+    ],
+    "ta": [
+      "அரசு MSME தளத்தில் NEEDS அல்ல, AABCS தேர்வு செய்யுங்கள்.",
+      "தொழில் திட்டம், சமூகச் சான்று தயாரித்து புதிய விண்ணப்பம் சமர்ப்பிக்கவும்.",
+      "மாவட்ட தொழில் மையம் தகுதி, நிதியைச் சரிபார்த்து பயிற்சி/மானியம் வழிகாட்டும்."
+    ],
+    "hi": [
+      "MSME पोर्टल में NEEDS के बजाय AABCS चुनें।",
+      "व्यवसाय योजना और समुदाय प्रमाण तैयार कर नया आवेदन जमा करें।",
+      "जिला उद्योग केंद्र पात्रता, वित्त, प्रशिक्षण व सब्सिडी प्रक्रिया जाँचेगा।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "SC/ST community certificate",
+      "Residence/official identity proof",
+      "Project report",
+      "Vendor quotations with GST"
+    ],
+    "ta": [
+      "ஆதிதிராவிடர்/பழங்குடியினர் சமூகச் சான்று",
+      "இருப்பிட/அரசு அடையாள சான்று",
+      "திட்ட அறிக்கை",
+      "GST உடன் விலைப்புள்ளி"
+    ],
+    "hi": [
+      "SC/ST समुदाय प्रमाण",
+      "निवास/सरकारी पहचान प्रमाण",
+      "परियोजना रिपोर्ट",
+      "GST सहित विक्रेता कोटेशन"
+    ]
+  },
+  "verification": {
+    "en": "SC/ST community, current new/expansion age conditions and project sector",
+    "ta": "ஆதிதிராவிடர்/பழங்குடியினர், புதிய/விரிவாக்க வயது விதி, தொழில் வகை",
+    "hi": "SC/ST समुदाय, नया/विस्तार आयु नियम, उद्यम क्षेत्र"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-kalaignar-kaivinai",
+  "state": "tamil_nadu",
+  "category": "business",
+  "criteria": {
+    "minAge": 35
+  },
+  "browseOnly": true,
+  "officialUrl": "https://msmeonline.tn.gov.in/kkt/",
+  "statusSourceUrl": "https://erode.nic.in/district-industries-centre/",
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "aliases": [
+    "kkt",
+    "artisan loan",
+    "kaivinai"
+  ],
+  "name": {
+    "en": "Kalaignar Kaivinai Thittam (KKT)",
+    "ta": "கலைஞர் கைவினைத் திட்டம் (KKT)",
+    "hi": "कलैग्नर काइविनै योजना (KKT)"
+  },
+  "description": {
+    "en": "Supports artisans in 25 listed trades, such as tailoring, pottery and carving. District guidance: age from 35, five years of work experience, project up to ₹3 lakh; 25% of sanctioned loan up to ₹50,000. Verify eligibility and current intake.",
+    "ta": "தையல், மண்பாண்டம், சிற்பம் உள்ளிட்ட 25 கைவினைத் தொழில்களுக்கு உதவி. மாவட்ட வழிகாட்டிப்படி 35 வயது முதல், 5 ஆண்டு அனுபவம், ₹3 லட்சம் வரை திட்டம்; அனுமதிக்கப்பட்ட கடனில் 25%, அதிகபட்சம் ₹50,000. நடப்பு தகுதி/விண்ணப்பத்தை உறுதி செய்யவும்.",
+    "hi": "सिलाई, मिट्टी के बर्तन, नक्काशी सहित 25 सूचीबद्ध कारीगर कार्यों हेतु सहायता। जिला मार्गदर्शन: उम्र 35 से, पाँच वर्ष अनुभव, ₹3 लाख तक परियोजना; स्वीकृत ऋण का 25% अधिकतम ₹50,000। वर्तमान आवेदन जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Ask DIC whether your trade is in the KKT list and confirm age and experience.",
+      "Use the KKT application portal; submit trade details, quotations and documents.",
+      "Complete the prescribed trade-specific skill and enterprise training before financing stages."
+    ],
+    "ta": [
+      "உங்கள் கைவினை KKT பட்டியலில் உள்ளதா, வயது/அனுபவ விதி என்ன என்று மாவட்ட தொழில் மையத்தில் கேளுங்கள்.",
+      "KKT தளத்தில் தொழில் விவரம், விலைப்புள்ளி, ஆவணங்களைச் சமர்ப்பிக்கவும்.",
+      "நிதி பெறும் முன் உரிய தொழிற்திறன் மற்றும் தொழில்முனைவு பயிற்சியை முடிக்கவும்."
+    ],
+    "hi": [
+      "DIC से पूछें आपका काम KKT सूची में है और आयु/अनुभव नियम जाँचें।",
+      "KKT पोर्टल में कारोबार विवरण, कोटेशन और दस्तावेज जमा करें।",
+      "वित्त चरण से पहले निर्धारित कौशल व उद्यम प्रशिक्षण पूरा करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Identity and ration card for government portal",
+      "GST quotation",
+      "Bank account evidence",
+      "Welfare board card if registered; trade experience declaration"
+    ],
+    "ta": [
+      "அரசு தளத்திற்கான அடையாள மற்றும் குடும்ப அட்டை",
+      "GST விலைப்புள்ளி",
+      "வங்கி ஆதாரம்",
+      "பதிவு இருந்தால் நலவாரிய அட்டை; தொழில் அனுபவ உறுதிமொழி"
+    ],
+    "hi": [
+      "सरकारी पोर्टल हेतु पहचान व राशन कार्ड",
+      "GST कोटेशन",
+      "बैंक खाते का प्रमाण",
+      "पंजीकृत हों तो कल्याण बोर्ड कार्ड; अनुभव घोषणा"
+    ]
+  },
+  "verification": {
+    "en": "listed artisanal trade, experience and age, previous subsidy and application cycle",
+    "ta": "பட்டியலிடப்பட்ட கைவினை, அனுபவம், வயது, முன் மானியம் மற்றும் விண்ணப்பம்",
+    "hi": "सूचीबद्ध शिल्प, अनुभव, आयु, पूर्व सब्सिडी और आवेदन अवधि"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-vetri-thozhil-munaivor",
+  "state": "tamil_nadu",
+  "category": "business",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 55,
+    "maxAnnualIncome": 300000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://newscheme.tahdco.com/",
+  "statusSourceUrl": "https://www.tahdco.com/",
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "aliases": [
+    "vetri entrepreneur",
+    "tahdco business"
+  ],
+  "name": {
+    "en": "Vetri Thozhil Munaivor Thittam",
+    "ta": "வெற்றி தொழில்முனைவோர் திட்டம்",
+    "hi": "वेट्री तोझिल मुनैवर योजना"
+  },
+  "description": {
+    "en": "TAHDCO assistance for first-time SC/ST entrepreneurs aged 18–55 with family income within ₹3 lakh; the source describes 35% subsidy capped at ₹3.5 lakh. Confirm the exact income boundary and current eligibility with TAHDCO.",
+    "ta": "18–55 வயது ஆதிதிராவிடர்/பழங்குடியினர் முதல் தலைமுறை தொழில்முனைவோருக்கு, ₹3 லட்சம் குடும்ப வருமான வரம்புக்குள் TAHDCO உதவி; 35% மானியம் அதிகபட்சம் ₹3.5 லட்சம். சரியான வருமான எல்லையை TAHDCOவில் உறுதி செய்யவும்.",
+    "hi": "18–55 वर्ष के पहली बार SC/ST उद्यमियों के लिए TAHDCO सहायता, ₹3 लाख पारिवारिक आय सीमा; 35% सब्सिडी अधिकतम ₹3.5 लाख। सटीक आय सीमा और वर्तमान पात्रता TAHDCO से पूछें."
+  },
+  "apply": {
+    "en": [
+      "Open TAHDCO online welfare scheme portal and choose Vetri Thozhil Munaivor.",
+      "Prepare business project report with quotations and community, income and residence evidence.",
+      "Submit on the government portal and follow the district TAHDCO office verification."
+    ],
+    "ta": [
+      "TAHDCO அரசு திட்டத் தளத்தில் வெற்றி தொழில்முனைவோர் திட்டத்தைத் தேர்வு செய்யுங்கள்.",
+      "திட்ட அறிக்கை, விலைப்புள்ளி, சமூக, வருமான, இருப்பிடச் சான்றுகளைத் தயாரிக்கவும்.",
+      "அரசு தளத்தில் சமர்ப்பித்து மாவட்ட TAHDCO சரிபார்ப்பைப் பின்பற்றவும்."
+    ],
+    "hi": [
+      "TAHDCO पोर्टल पर वेट्री तोझिल मुनैवर चुनें।",
+      "व्यवसाय रिपोर्ट, कोटेशन, समुदाय, आय व निवास प्रमाण तैयार करें।",
+      "सरकारी पोर्टल पर जमा कर जिला TAHDCO सत्यापन पूरा करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Community and income certificates",
+      "Residence and ration card evidence",
+      "Project report and GST quotation",
+      "Official ID and photo; driving licence/badge for vehicle projects if required"
+    ],
+    "ta": [
+      "சமூக மற்றும் வருமானச் சான்றுகள்",
+      "இருப்பிடச் சான்று மற்றும் குடும்ப அட்டை",
+      "திட்ட அறிக்கை, GST விலைப்புள்ளி",
+      "அரசு அடையாளம்/படம்; வாகனத் திட்டத்திற்கு தேவையான ஓட்டுநர் உரிமம்"
+    ],
+    "hi": [
+      "समुदाय व आय प्रमाणपत्र",
+      "निवास व राशन कार्ड प्रमाण",
+      "परियोजना रिपोर्ट, GST कोटेशन",
+      "सरकारी पहचान, फोटो; वाहन योजना के लिए जरूरी लाइसेंस"
+    ]
+  },
+  "verification": {
+    "en": "SC/ST community, first-generation enterprise, current income cutoff and project approval",
+    "ta": "ஆதிதிராவிடர்/பழங்குடியினர், முதல் தலைமுறை தொழில், வருமான எல்லை, திட்ட ஒப்புதல்",
+    "hi": "SC/ST समुदाय, प्रथम पीढ़ी उद्यम, वर्तमान आय सीमा व परियोजना स्वीकृति"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-mannin-magal",
+  "state": "tamil_nadu",
+  "category": "agriculture",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 55,
+    "gender": "female",
+    "maxAnnualIncome": 300000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://newscheme.tahdco.com/",
+  "statusSourceUrl": "https://www.tahdco.com/goforms",
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "aliases": [
+    "mannin magal",
+    "land purchase women"
+  ],
+  "name": {
+    "en": "Mannin Magal Thittam",
+    "ta": "மண்ணின் மகள் திட்டம்",
+    "hi": "मन्निन मगल योजना"
+  },
+  "description": {
+    "en": "Land-purchase support for eligible SC/ST women agricultural labourers aged 18–55 with family income up to ₹3 lakh. District rules include seller eligibility, land size and a ten-year transfer restriction. Confirm current grant and land requirements before committing.",
+    "ta": "18–55 வயது ஆதிதிராவிடர்/பழங்குடியினர் பெண் விவசாயத் தொழிலாளர்களுக்கு ₹3 லட்சம் வரை குடும்ப வருமானத்தில் நிலம் வாங்க உதவி. விற்பவர் தகுதி, நில அளவு, 10 ஆண்டு விற்பனைத் தடை உள்ளிட்ட விதிகள் உள்ளன; நிலம் வாங்க முன் அதிகாரப்பூர்வமாக உறுதி செய்யவும்.",
+    "hi": "18–55 वर्ष की पात्र SC/ST महिला कृषि मजदूरों को ₹3 लाख तक पारिवारिक आय पर भूमि खरीद सहायता। विक्रेता, भूमि आकार व दस वर्ष हस्तांतरण रोक के नियम हैं। खरीद से पहले वर्तमान अनुदान और शर्तें जाँचें."
+  },
+  "apply": {
+    "en": [
+      "Choose Mannin Magal on the TAHDCO scheme portal.",
+      "Ask district TAHDCO for confirmation of eligible agricultural land and seller before payment or agreement.",
+      "Prepare applicant and seller records, land title and valuation papers for official verification, then submit."
+    ],
+    "ta": [
+      "TAHDCO தளத்தில் மண்ணின் மகள் திட்டத்தைத் தேர்ந்தெடுக்கவும்.",
+      "பணம் செலுத்தும் முன் நிலம் மற்றும் விற்பவர் தகுதியை மாவட்ட TAHDCOவில் உறுதிசெய்யவும்.",
+      "மனுதாரர்/விற்பவர் ஆவணங்கள், நில உரிமை, மதிப்புச் சான்றுகளைத் தயாரித்து அரசு சரிபார்ப்புக்கு சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "TAHDCO पोर्टल पर मन्निन मगल चुनें।",
+      "भुगतान या समझौते से पहले पात्र जमीन व विक्रेता जिला TAHDCO से जाँचें।",
+      "आवेदक और विक्रेता के प्रमाण, भूमि अधिकार व मूल्यांकन दस्तावेज तैयार कर सरकारी सत्यापन हेतु जमा करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Applicant community, income and nativity certificates",
+      "Seller agreement and applicable seller evidence",
+      "Patta, chitta, adangal, encumbrance certificate and land survey/valuation records",
+      "Official identity/ration evidence"
+    ],
+    "ta": [
+      "மனுதாரர் சமூக, வருமான, பூர்வீகச் சான்றுகள்",
+      "விற்பவர் ஒப்பந்தம் மற்றும் பொருந்தும் விற்பவர் சான்று",
+      "பட்டா, சிட்டா, அடங்கல், வில்லங்கச் சான்று, நில அளவு/மதிப்பு ஆவணங்கள்",
+      "அரசு அடையாள/குடும்ப அட்டை"
+    ],
+    "hi": [
+      "आवेदक समुदाय, आय व मूल निवास प्रमाण",
+      "विक्रेता समझौता एवं लागू प्रमाण",
+      "पट्टा, चिट्टा, अडंगल, भारमुक्ति, भूमि सर्वे व मूल्यांकन",
+      "सरकारी पहचान/राशन प्रमाण"
+    ]
+  },
+  "verification": {
+    "en": "SC/ST woman agricultural labourer, land and seller rules, income and approvals",
+    "ta": "ஆதிதிராவிடர்/பழங்குடியினர் பெண் விவசாயத் தொழிலாளர், நில/விற்பவர் விதி, வருமானம், ஒப்புதல்",
+    "hi": "SC/ST महिला कृषि मजदूर, भूमि/विक्रेता नियम, आय एवं स्वीकृति"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-disability-bus-concession",
+  "state": "tamil_nadu",
+  "category": "transport",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.scd.tn.gov.in/social_sec_schemes.php",
+  "statusSourceUrl": "https://www.scd.tn.gov.in/social_sec_schemes.php",
+  "documentsSourceUrl": "https://www.scd.tn.gov.in/social_sec_schemes.php",
+  "aliases": [
+    "disability bus pass",
+    "free travel disability"
+  ],
+  "name": {
+    "en": "Bus Travel Concession for Persons with Disabilities",
+    "ta": "மாற்றுத்திறனாளிகளுக்கான பேருந்து பயணச் சலுகை",
+    "hi": "दिव्यांग व्यक्तियों हेतु बस यात्रा रियायत"
+  },
+  "description": {
+    "en": "Free or reduced-fare journeys on eligible state buses, depending on disability category, distance and purpose. The department describes specific free journeys and separate 75% fare concession; check the required pass and escort rules.",
+    "ta": "மாற்றுத்திறன் வகை, பயண தூரம் மற்றும் காரணத்தைப் பொறுத்து தகுதியான அரசு பேருந்துகளில் இலவச/குறைந்த கட்டணப் பயணம். குறிப்பிட்ட இலவச பயணங்கள் மற்றும் தனி 75% கட்டணச் சலுகை; பயண அட்டை, துணையாளர் விதிகளை உறுதி செய்யவும்.",
+    "hi": "दिव्यांगता श्रेणी, दूरी और उद्देश्य के अनुसार पात्र सरकारी बसों में मुफ्त या रियायती यात्रा। विभाग कुछ मुफ्त यात्राओं और अलग 75% किराया छूट का विवरण देता है। पास और सहायक नियम पूछें."
+  },
+  "apply": {
+    "en": [
+      "Contact the District Differently Abled Welfare Officer for the pass appropriate to disability, journey and escort.",
+      "Take the relevant identity and purpose evidence; verify the accepted bus service and pass with the operator."
+    ],
+    "ta": [
+      "மாற்றுத்திறன், பயணம், துணையாளர் விதிக்கான பயண அட்டையை மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலரிடம் கேளுங்கள்.",
+      "பொருந்தும் அடையாளம் மற்றும் பயண நோக்கச் சான்றுடன் அரசு பேருந்து சேவை/அட்டை விதியை உறுதி செய்யவும்."
+    ],
+    "hi": [
+      "दिव्यांगता, यात्रा एवं सहायक के अनुसार पास के लिए जिला दिव्यांग कल्याण अधिकारी से पूछें।",
+      "प्रासंगिक पहचान और यात्रा उद्देश्य प्रमाण लेकर बस सेवा तथा पास नियम जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Disability identity certificate/card",
+      "Institution or employer bonafide if required for the journey",
+      "Government doctor certificate for applicable escort concession"
+    ],
+    "ta": [
+      "மாற்றுத்திறனாளர் அடையாளச் சான்று/அட்டை",
+      "பயணத்திற்குத் தேவையானால் கல்வி அல்லது பணிச் சான்று",
+      "பொருந்தும் துணையாளர் சலுகைக்கு அரசு மருத்துவர் சான்று"
+    ],
+    "hi": [
+      "दिव्यांग पहचान प्रमाण/कार्ड",
+      "यात्रा हेतु आवश्यक संस्था या रोजगार बोनाफाइड",
+      "लागू सहायक रियायत के लिए सरकारी डॉक्टर प्रमाण"
+    ]
+  },
+  "verification": {
+    "en": "certified disability category, journey purpose, service, distance and escort requirement",
+    "ta": "மாற்றுத்திறன் வகை, பயண நோக்கம், சேவை, தூரம், துணையாளர் தேவை",
+    "hi": "प्रमाणित दिव्यांगता श्रेणी, यात्रा उद्देश्य, सेवा, दूरी व सहायक"
+  },
+  "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-career-study-circle",
+  "state": "tamil_nadu",
+  "category": "employment",
+  "criteria": {
+    "occupation": [
+      "student",
+      "unemployed"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+  "statusSourceUrl": "https://tamilnaducareerservices.tn.gov.in/vle/about",
+  "documentsSourceUrl": "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+  "aliases": [
+    "study circle",
+    "tnpsc coaching",
+    "free competitive exam coaching"
+  ],
+  "name": {
+    "en": "Tamil Nadu Free Competitive Exam Coaching (Study Circle)",
+    "ta": "தமிழ்நாடு போட்டித்தேர்வு இலவச பயிற்சி (தன்னார்வ பயிலும் வட்டம்)",
+    "hi": "तमिलनाडु मुफ्त प्रतियोगी परीक्षा कोचिंग (स्टडी सर्कल)"
+  },
+  "description": {
+    "en": "Free coaching and learning resources for government exam aspirants through district employment centres and the Tamil Nadu Career Services virtual portal. This is a training service, not cash assistance or a job guarantee.",
+    "ta": "அரசுப் போட்டித்தேர்வு எழுத விரும்புவோருக்கு மாவட்ட வேலைவாய்ப்பு மையங்கள் மற்றும் தமிழ்நாடு மெய்நிகர் கற்றல் தளத்தில் இலவச பயிற்சி, பாடக்குறிப்புகள். இது பயிற்சி சேவை; பண உதவி அல்லது வேலை உறுதி அல்ல.",
+    "hi": "सरकारी परीक्षा की तैयारी करने वालों के लिए जिला रोजगार केंद्र और तमिलनाडु वर्चुअल पोर्टल पर मुफ्त कोचिंग सामग्री। यह प्रशिक्षण सेवा है, नकद सहायता या नौकरी की गारंटी नहीं."
+  },
+  "apply": {
+    "en": [
+      "Register on the official virtual-learning portal and choose a competitive exam coaching category.",
+      "Use available Tamil/English study materials and mock tests; ask your district employment centre about current in-person classes."
+    ],
+    "ta": [
+      "அரசு மெய்நிகர் கற்றல் தளத்தில் பதிவு செய்து போட்டித்தேர்வு பயிற்சிப் பிரிவைத் தேர்வு செய்யவும்.",
+      "தமிழ்/ஆங்கிலப் பாடக்குறிப்புகள், மாதிரித் தேர்வுகளைப் பயன்படுத்துங்கள்; நேரடி பயிற்சியை மாவட்ட வேலைவாய்ப்பு மையத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सरकारी वर्चुअल लर्निंग पोर्टल पर पंजीकरण कर प्रतियोगी परीक्षा श्रेणी चुनें।",
+      "तमिल/अंग्रेजी अध्ययन सामग्री व मॉक टेस्ट लें; जिला रोजगार केंद्र से वर्तमान कक्षाएँ पूछें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Registration asks for candidate details and education qualification; confirm any documents for your selected district class. No universal document checklist is published on the overview."
+    ],
+    "ta": [
+      "பதிவுக்கு மாணவர்/விண்ணப்பதாரர் விவரம் மற்றும் கல்வித் தகுதி தேவை; மாவட்ட வகுப்புக்கான ஆவணங்களை உறுதிசெய்யுங்கள். பொதுவான ஆவணப் பட்டியல் இல்லை."
+    ],
+    "hi": [
+      "पंजीकरण में अभ्यर्थी विवरण और शैक्षिक योग्यता माँगी जाती है; जिले की कक्षा के दस्तावेज जाँचें। अवलोकन में सार्वभौमिक सूची नहीं है।"
+    ]
+  },
+  "verification": {
+    "en": "exam preparation interest and current course/class availability",
+    "ta": "போட்டித்தேர்வு ஆர்வம் மற்றும் நடப்பு பயிற்சி கிடைப்பது",
+    "hi": "परीक्षा तैयारी रुचि और वर्तमान कक्षा उपलब्धता"
+  },
+  "verifiedOn": "2026-12-23"
 }
 ];

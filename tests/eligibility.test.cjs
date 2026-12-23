@@ -165,7 +165,7 @@ test('new state programs have official links and localized application/document 
         'od-cm-kisan', 'od-krishi-vidya', 'kl-kasp']) {
         const [scheme, guide] = read(`[VERIFIED_SCHEMES['${id}'], SCHEME_GUIDES['${id}']]`);
         assert.ok(scheme.criteria.state && scheme.category, id);
-        assert.equal(scheme.verifiedOn, '2026-12-20');
+        assert.equal(scheme.verifiedOn, id === 'tn-uyegp' ? '2026-12-23' : '2026-12-20');
         assert.match(scheme.officialUrl, /^https:\/\/[^/]+\.gov\.in\//, id);
         assert.match(guide.sourceUrl, /^https:\/\/[^/]+\.gov\.in\//, id);
         for (const lang of ['en', 'ta', 'hi']) {
@@ -212,7 +212,7 @@ test('expanded state and central programs are source-backed, unique, and not aut
         for (const url of [r.officialUrl, r.statusSourceUrl, ...(r.documentsSourceUrl ? [r.documentsSourceUrl] : [])]) {
             const parsed = new URL(url);
             assert.equal(parsed.protocol, 'https:');
-            assert.ok(/\.(gov|nic)\.in$/.test(parsed.hostname) || ['www.tneaonline.org','static.tneaonline.org','www.cmchistn.com'].includes(parsed.hostname), parsed.hostname);
+            assert.ok(/\.(gov|nic)\.in$/.test(parsed.hostname) || ['www.tneaonline.org','static.tneaonline.org','www.cmchistn.com','newscheme.tahdco.com','www.tahdco.com'].includes(parsed.hostname), parsed.hostname);
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
@@ -306,7 +306,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),112);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),119);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -345,4 +345,21 @@ test('new housing, fisheries and board claims stay discoverable without inferrin
     assert.match(read('SCHEME_GUIDES["tn-fishing-lean-relief"].apply.en[0]'),/ADF-204/);
     assert.match(read('SCHEME_GUIDES["tn-iniya-illam"].documents.en.join(" ")'),/E-patta/);
     assert.match(read('SCHEME_GUIDES["tn-uwwb-higher-education"].apply.en.join(" ")'),/Form EE/);
+});
+
+test('Tamil Nadu employment and enterprise guides account for real income ceilings without assuming special-category eligibility', () => {
+    const assess=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+    const p={state:'Tamil Nadu',age:24,occupation:'unemployed',gender:'female'};
+    assert.equal(assess('tn-uyegp',{...p,annualFamilyIncome:800001}).status,'not_eligible');
+    assert.equal(assess('tn-uyegp',p).status,'need_more_info');
+    assert.equal(assess('tn-uyegp',{...p,annualFamilyIncome:200000}).status,'verify_official');
+    for(const id of ['tn-needs','tn-aabcs','tn-kalaignar-kaivinai','tn-vetri-thozhil-munaivor','tn-mannin-magal','tn-disability-bus-concession']) {
+        assert.equal(assess(id,{...p,annualFamilyIncome:200000}).profile_match,false,id);
+        assert.equal(assess(id,p).eligible,false,id);
+    }
+    assert.equal(assess('tn-career-study-circle',p).status,'verify_official');
+    assert.equal(assess('tn-career-study-circle',{...p,state:'Kerala'}).profile_match,false);
+    assert.equal(assess('tn-career-study-circle',{...p,occupation:'farmer'}).profile_match,false);
+    assert.match(read('SCHEME_GUIDES["tn-aabcs"].apply.en[0]'),/AABCS/);
+    assert.match(read('SCHEME_GUIDES["tn-mannin-magal"].documents.en.join(" ")'),/Patta/);
 });
