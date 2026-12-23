@@ -456,6 +456,13 @@ function selectLanguage(lang) {
         card.classList.toggle('active', card.dataset.lang === lang);
     });
     applyLanguage(lang);
+    document.documentElement.lang = lang;
+    setText('civic-welcome-subtitle', ({
+        en: 'Discover schemes that fit your needs, understand the documents, and learn how to apply in your language.',
+        ta: 'உங்களுக்குப் பொருத்தமான திட்டங்களைக் கண்டறிந்து, தேவையான ஆவணங்களையும் விண்ணப்ப வழிமுறைகளையும் உங்கள் மொழியில் தெரிந்துகொள்ளுங்கள்.',
+        hi: 'अपनी ज़रूरत के अनुसार योजनाएँ खोजें, दस्तावेज़ समझें और अपनी भाषा में आवेदन की प्रक्रिया जानें।'
+    })[lang]);
+    document.querySelectorAll('.language-card').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.lang === lang)));
     updateOfficialSchemeLink(lang);
     
     // Update example text on Page 2 if it's visible
@@ -1059,7 +1066,14 @@ function makeDocumentChecklist(docs, scheme, lang, verified, variant) {
     const progress = document.createElement('p');
     progress.className = 'guide-helper checklist-progress';
     progress.setAttribute('role', 'status');
-    const refresh = () => { progress.textContent = reviewed.size + ' / ' + docs.length + ' ' + copy.reviewed; };
+    const progressBar = document.createElement('progress');
+    progressBar.className = 'document-progress';
+    progressBar.max = docs.length;
+    const refresh = () => {
+        progress.textContent = reviewed.size + ' / ' + docs.length + ' ' + copy.reviewed;
+        progressBar.value = reviewed.size;
+        progressBar.setAttribute('aria-label', progress.textContent);
+    };
     for (const [i, text] of docs.entries()) {
         const li = document.createElement('li');
         if (verified) {
@@ -1077,7 +1091,7 @@ function makeDocumentChecklist(docs, scheme, lang, verified, variant) {
             'document-item-listen', () => speakText(text, lang)));
         list.appendChild(li);
     }
-    if (verified) { refresh(); wrapper.appendChild(progress); }
+    if (verified) { refresh(); wrapper.append(progress, progressBar); }
     wrapper.appendChild(guideAudioButton(audioCopy.documents, audioCopy.documents,
         'document-listen-all', () => speakGuideSequence(docs, lang)));
     wrapper.appendChild(list);
@@ -1581,6 +1595,53 @@ function makeSchemeCatalog(lang) {
 }
 
 
+const CIVIC_RESULT_COPY = {
+    en:{match:'Matches your stated details',verify:'Verify official conditions',missing:'More information needed',missingNote:'These are not recommendations yet. Add the missing details to check whether they fit.',benefit:'Scheme overview'},
+    ta:{match:'உங்கள் விவரங்களுடன் பொருந்தும்',verify:'அதிகாரப்பூர்வ விதிகள் சரிபார்க்க வேண்டும்',missing:'கூடுதல் விவரங்கள் தேவை',missingNote:'இவை இன்னும் பரிந்துரைகள் அல்ல. விடுபட்ட விவரங்களைச் சேர்த்துச் சரிபாருங்கள்.',benefit:'திட்ட விவரம்'},
+    hi:{match:'आपके बताए विवरण से मेल',verify:'आधिकारिक शर्तें जाँचें',missing:'और जानकारी चाहिए',missingNote:'ये अभी सुझाव नहीं हैं। छूटी जानकारी भरकर पात्रता जाँचें।',benefit:'योजना का विवरण'}
+};
+function relevantMissingSchemes() {
+    return (analysisResults?.needsInfo || []).filter(({scheme,result}) =>
+        !scheme.browseOnly && !scheme.discoveryOnly && result.match_fields.some(field => field !== 'age'));
+}
+function makeResultSummary(entries, lang) {
+    const copy = ({en:{match:'Profile match',verify:'Official check',missing:'More details'},ta:{match:'பொருந்தும்',verify:'அதிகாரப்பூர்வ சரிபார்ப்பு',missing:'கூடுதல் விவரம்'},hi:{match:'मेल',verify:'आधिकारिक जाँच',missing:'और विवरण'}})[lang] || CIVIC_RESULT_COPY.en;
+    const region = document.createElement('div');
+    region.className = 'scheme-result-summary';
+    for (const [label, count] of [[copy.match,entries.filter(e => e.result.status === 'eligible').length],
+        [copy.verify,entries.filter(e => e.result.status === 'verify_official').length],
+        [copy.missing,relevantMissingSchemes().length]]) {
+        const box = document.createElement('div'), number = document.createElement('strong'), text = document.createElement('span');
+        number.textContent = String(count); text.textContent = label; box.append(number, text); region.appendChild(box);
+    }
+    return region;
+}
+function makeMissingSchemeSection(lang, edit) {
+    const items = relevantMissingSchemes();
+    if (!items.length) return null;
+    const copy = CIVIC_RESULT_COPY[lang] || CIVIC_RESULT_COPY.en;
+    const details = document.createElement('details');
+    details.className = 'missing-schemes';
+    const heading = document.createElement('summary');
+    heading.textContent = copy.missing + ' (' + items.length + ')';
+    const note = document.createElement('p'); note.textContent = copy.missingNote;
+    const list = document.createElement('ul');
+    for (const {scheme,result} of items) {
+        const row = document.createElement('li'), title = document.createElement('strong'), reason = document.createElement('p');
+        title.textContent = scheme.name[lang] || scheme.name.en;
+        reason.textContent = result.explanation;
+        row.append(title, reason);
+        const website = makeSchemeWebsiteLink(scheme, lang);
+        if (website) row.appendChild(website);
+        list.appendChild(row);
+    }
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'scheme-listen-btn';
+    button.textContent = resultCopy(lang).edit; button.onclick = edit;
+    details.append(heading,note,list,button);
+    return details;
+}
+
 function fillPersonalizedCards(el, entries, lang) {
     const copy = resultCopy(lang);
     el.replaceChildren();
@@ -1599,8 +1660,14 @@ function fillPersonalizedCards(el, entries, lang) {
         title.className = 'scheme-card-name';
         title.textContent = scheme.name[lang] || scheme.name.en;
         const badge = document.createElement('p');
-        badge.className = 'scheme-card-description';
-        badge.textContent = result.status === 'eligible' ? copy.match : copy.verify;
+        badge.className = 'scheme-result-status';
+        badge.dataset.status = result.status;
+        const civic = CIVIC_RESULT_COPY[lang] || CIVIC_RESULT_COPY.en;
+        badge.textContent = (result.status === 'eligible' ? '✓ ' + civic.match : '!' + ' ' + civic.verify);
+        const category = document.createElement('p');
+        category.className = 'scheme-category-tag';
+        const categoryKey = scheme.category || LEGACY_SCHEME_CATEGORIES[scheme.id] || 'other';
+        category.textContent = directoryLabel(SCHEME_DIRECTORY_CATEGORIES[categoryKey] || SCHEME_DIRECTORY_CATEGORIES.other, lang);
         const description = document.createElement('p');
         description.className = 'scheme-card-description';
         description.textContent = scheme.description[lang] || scheme.description.en;
@@ -1618,7 +1685,7 @@ function fillPersonalizedCards(el, entries, lang) {
         listen.textContent = t('listenBtn', lang);
         listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
         actions.append(guide, listen);
-        body.append(title, badge, description, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), actions);
+        body.append(category, title, badge, description, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), actions);
         const image = makeSchemeImage(scheme, lang);
         if (image) card.appendChild(image);
         const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
@@ -1672,12 +1739,12 @@ function goToExplanations() {
     const copy = resultCopy(lang);
     const container = document.getElementById('explanation-cards');
     container.replaceChildren();
-    const title = document.createElement('h3');
-    title.className = 'schemes-section-title eligible-title';
+    const title = document.createElement('h2');
+    title.className = 'page-title schemes-section-title eligible-title';
     title.id = 'eligible-title-page4';
     title.tabIndex = -1;
     const entries = personalizedSchemes();
-    title.textContent = copy.matches + ' (' + entries.length + ')';
+    title.textContent = ({en:'Suggested schemes to review',ta:'பரிசீலிக்க வேண்டிய திட்டங்கள்',hi:'जाँचने के लिए सुझाई गई योजनाएँ'})[lang] + ' (' + entries.length + ')';
     const notice = document.createElement('p');
     notice.className = 'page-desc';
     notice.textContent = copy.disclaimer;
@@ -1690,7 +1757,10 @@ function goToExplanations() {
     edit.className = 'scheme-listen-btn';
     edit.textContent = copy.edit;
     edit.onclick = () => { navigateToPage(2); selectInputMode('manual', false); document.getElementById('input-age')?.focus(); };
-    container.append(title, notice, cards, edit, makeOfficialSchemeLink(lang));
+    container.append(title, notice, makeResultSummary(entries,lang), cards);
+    const missingSection = makeMissingSchemeSection(lang, edit.onclick);
+    if (missingSection) container.appendChild(missingSection);
+    container.append(edit, makeOfficialSchemeLink(lang));
     const credits = makeImageCredits(lang, entries.map(entry => entry.scheme));
     if (credits) container.appendChild(credits);
     if (analysisResults.needsInfo.length) {
@@ -1699,7 +1769,7 @@ function goToExplanations() {
         missing.className = 'page-desc';
         const fields = [...new Set(analysisResults.needsInfo.flatMap(({ result }) => result.missing_fields))];
         missing.textContent = missingEligibilityMessage(fields, lang);
-        notice.after(missing);
+        container.insertBefore(missing,edit);
     }
     document.getElementById('guide-btn').classList.add('hidden');
     document.getElementById('scam-title').textContent = lang === 'hi' ? 'धोखाधड़ी जांच' : lang === 'ta' ? 'மோசடி சரிபார்ப்பு' : 'Scam Alert Check';
@@ -1800,6 +1870,50 @@ function switchGuideScheme(index) {
     renderGuideContent(entry.scheme, entry.result, analysisResults.profile, currentLang);
 }
 
+const GUIDE_STAGE_COPY = {
+    en:{stages:['Eligibility','Documents','How to apply'],step:'Step',of:'of',next:'Next',previous:'Previous',listen:'Listen to eligibility explanation',intro:'Review the conditions, prepare the documents, then follow the official application steps.'},
+    ta:{stages:['தகுதி','ஆவணங்கள்','விண்ணப்பம்'],step:'படி',of:'/',next:'அடுத்து',previous:'முந்தைய படி',listen:'தகுதி விளக்கத்தைக் கேளுங்கள்',intro:'தகுதி விதிகளைப் பாருங்கள், ஆவணங்களைத் தயார் செய்யுங்கள், பிறகு அதிகாரப்பூர்வ விண்ணப்பப் படிகளைப் பின்பற்றுங்கள்.'},
+    hi:{stages:['पात्रता','दस्तावेज़','आवेदन'],step:'चरण',of:'/',next:'आगे',previous:'पिछला चरण',listen:'पात्रता की व्याख्या सुनें',intro:'शर्तें जाँचें, दस्तावेज़ तैयार करें और आधिकारिक आवेदन चरणों का पालन करें।'}
+};
+const GUIDE_STAGE_IDS = ['guide-eligibility','guide-docs','guide-how-to-apply'];
+function showGuideStage(index, lang, focus = true) {
+    if (!Number.isInteger(index) || index < 0 || index >= GUIDE_STAGE_IDS.length) return;
+    stopSpeech();
+    const copy = GUIDE_STAGE_COPY[lang] || GUIDE_STAGE_COPY.en;
+    GUIDE_STAGE_IDS.forEach((id,i) => {
+        const panel = document.getElementById(id);
+        panel.classList.toggle('hidden',i !== index);
+        panel.setAttribute('aria-hidden',String(i !== index));
+    });
+    const nav = document.getElementById('guide-stage-nav');
+    nav.querySelectorAll('button').forEach((btn,i) => {
+        if (i === index) btn.setAttribute('aria-current','step'); else btn.removeAttribute('aria-current');
+    });
+    document.getElementById('guide-stage-indicator').textContent = copy.step + ' ' + (index+1) + ' ' + copy.of + ' 3';
+    const actions = document.getElementById('guide-stage-actions');
+    actions.replaceChildren();
+    if (index > 0) actions.appendChild(guideAudioButton('← ' + copy.previous,copy.previous,'guide-stage-previous',() => showGuideStage(index-1,lang)));
+    if (index < 2) actions.appendChild(guideAudioButton(copy.next + ': ' + copy.stages[index+1] + ' →',copy.next + ': ' + copy.stages[index+1],'guide-stage-next',() => showGuideStage(index+1,lang)));
+    if (focus) {
+        const section = document.getElementById(GUIDE_STAGE_IDS[index]);
+        section.tabIndex = -1;
+        section.focus({preventScroll:true});
+        section.scrollIntoView({block:'start',behavior:'auto'});
+    }
+}
+function setupGuideStages(lang) {
+    const copy = GUIDE_STAGE_COPY[lang] || GUIDE_STAGE_COPY.en;
+    const nav = document.getElementById('guide-stage-nav');
+    nav.setAttribute('aria-label',copy.intro);
+    nav.replaceChildren(...copy.stages.map((label,i) => {
+        const btn = document.createElement('button'), number = document.createElement('span'), text = document.createElement('span');
+        btn.type = 'button'; btn.className = 'guide-stage-btn';
+        btn.setAttribute('aria-controls', GUIDE_STAGE_IDS[i]);
+        number.className = 'guide-stage-number'; number.textContent = String(i+1); number.setAttribute('aria-hidden','true');
+        text.textContent = label; btn.append(number,text); btn.onclick = () => showGuideStage(i,lang); return btn;
+    }));
+    showGuideStage(0,lang,false);
+}
 function renderGuideContent(scheme, result, profile, lang) {
     const copy = resultCopy(lang);
     const baseGuide = typeof SCHEME_GUIDES === 'undefined' ? null : SCHEME_GUIDES[scheme.id];
@@ -1814,14 +1928,34 @@ function renderGuideContent(scheme, result, profile, lang) {
     title.textContent = scheme.name[lang] || scheme.name.en;
     title.tabIndex = -1;
     const verification = result.status === 'verify_official' ? result.explanation : '';
-    document.getElementById('page5-desc').textContent = [summary, verification, applicationStatusText(scheme,lang)].filter(Boolean).join(' ');
+    document.getElementById('page5-desc').textContent = (GUIDE_STAGE_COPY[lang] || GUIDE_STAGE_COPY.en).intro;
     document.getElementById('guide-profile').classList.add('hidden');
     document.getElementById('guide-steps').classList.add('hidden');
     document.getElementById('human-loop-card').classList.add('hidden');
     document.getElementById('json-panel').closest('.json-section').classList.add('hidden');
     document.getElementById('guide-docs-title').textContent = copy.documents;
     document.getElementById('guide-how-to-apply-title').textContent = copy.apply;
-    document.getElementById('guide-eligibility').replaceChildren(makeEligibilityBreakdown(result, lang, scheme));
+    const eligibilitySection = document.getElementById('guide-eligibility');
+    const eligibilityHeading = document.createElement('h3');
+    eligibilityHeading.className = 'guide-stage-heading';
+    eligibilityHeading.textContent = (GUIDE_STAGE_COPY[lang] || GUIDE_STAGE_COPY.en).stages[0];
+    const overview = document.createElement('p'); overview.className = 'page-desc';
+    overview.textContent = [summary,verification].filter(Boolean).join(' ');
+    const breakdown = makeEligibilityBreakdown(result,lang,scheme);
+    const listenLabel = (GUIDE_STAGE_COPY[lang] || GUIDE_STAGE_COPY.en).listen;
+    const listenEligibility = guideAudioButton(listenLabel,listenLabel,'eligibility-listen',() => {
+        // The bundled Tamil summary is deliberately not a claim of approval.
+        // Detailed personalized narration still uses a compatible native voice.
+        if (lang === 'ta' && !findVoiceForLang(lang)) {
+            const message = result.status === 'eligible'
+                ? 'நீங்கள் வழங்கிய விவரங்கள், இங்கு சரிபார்த்த விதிகளுடன் பொருந்துகின்றன. இது அரசு அங்கீகாரம் அல்ல. கீழே உள்ள தகுதி விவரங்களைப் பார்த்து, அதிகாரப்பூர்வ தளத்தில் உறுதி செய்யுங்கள்.'
+                : 'இந்தத் திட்டம் உங்கள் சில விவரங்களுடன் பொருந்துகிறது. மேலும் சில விதிகளை அதிகாரப்பூர்வமாகச் சரிபார்க்க வேண்டும். கீழே உள்ள தகுதி விவரங்களைப் பாருங்கள். இது அரசு அங்கீகாரம் அல்ல.';
+            speakText(message,lang); return;
+        }
+        const statements = [overview.textContent, ...Array.from(breakdown.querySelectorAll('.criterion-row')).map(row => row.innerText), guideCopy(lang).note];
+        speakGuideSequence(statements,lang);
+    });
+    eligibilitySection.replaceChildren(eligibilityHeading,overview,listenEligibility,makeApplicationStatus(scheme,lang),breakdown);
     document.querySelector('#guide-eligibility details').open = true;
     const how = document.getElementById('guide-how-to-apply-content');
     const source = document.createElement('a');
@@ -1842,9 +1976,10 @@ function renderGuideContent(scheme, result, profile, lang) {
     const docSource = makeDocumentSource(data, lang);
     if (docSource) docContainer.appendChild(docSource);
     const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
-    how.replaceChildren(makeSpokenSteps(apply, lang), ...(website && website.href !== source.href ? [website] : []), source, listening);
+    how.replaceChildren(listening, makeSpokenSteps(apply, lang), ...(website && website.href !== source.href ? [website] : []), source);
     const statusSource = makeStatusSource(scheme, lang);
-    if (statusSource) how.insertBefore(statusSource, listening);
+    if (statusSource) how.appendChild(statusSource);
+    setupGuideStages(lang);
     title.focus();
 }
 

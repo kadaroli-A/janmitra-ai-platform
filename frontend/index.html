@@ -3,13 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="JanMitra AI — Voice-first multilingual government scheme intelligence agent for Bharat. Check eligibility, verify schemes, and get guided application support in Tamil, Hindi, and English.">
     <meta name="keywords"
         content="JanMitra, government schemes, eligibility, PM-Kisan, welfare, India, AI agent, voice assistant, Bharat, multilingual">
     <meta name="author" content="JanMitra AI">
-    <meta name="theme-color" content="#0a0a1a">
+    <meta name="theme-color" content="#f7f5ee">
     <title>JanMitra AI — Voice-First Government Scheme Intelligence Agent</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=20261223g">
+    <link rel="stylesheet" href="civic.css?v=20261224a">
 </head>
 
 <body>
@@ -68,6 +69,7 @@
             
             <div class="page-content hero-content">
                 <h2 class="welcome-title" id="welcome-title">Welcome | I'm JanMitra AI</h2>
+                <p class="civic-welcome-subtitle" id="civic-welcome-subtitle">Discover schemes that fit your needs, understand the documents, and learn how to apply in your language.</p>
 
                 <!-- Language Selection -->
                 <div class="language-selection" id="language-selection">
@@ -531,6 +533,8 @@
                     <!-- Dynamic eligible scheme tabs -->
                 </div>
 
+                <nav id="guide-stage-nav" class="guide-stage-nav" aria-label="Application preparation stages"></nav>
+                <p id="guide-stage-indicator" class="guide-stage-indicator" aria-live="polite"></p>
                 <!-- Active Guide Content -->
                 <div class="guide-container" id="guide-container">
                     <!-- Profile Summary -->
@@ -587,6 +591,7 @@
                     </div>
                 </div>
 
+                <div class="guide-stage-actions" id="guide-stage-actions"></div>
                 <!-- JSON Output Toggle -->
                 <div class="json-section">
                     <div class="json-header" onclick="toggleJsonPanel()">
@@ -666,8 +671,8 @@
     <script src="scheme-guides.js?v=20261223g"></script>
     <script src="i18n.js?v=20261223b"></script>
     <script src="scheme-images.js?v=20261222g"></script>
-    <script src="tamil-prompts.js?v=20261223g"></script>
-    <script src="app.js?v=20261223g"></script>
+    <script src="tamil-prompts.js?v=20261224a"></script>
+    <script src="app.js?v=20261224a"></script>
 </body>
 
 </html>

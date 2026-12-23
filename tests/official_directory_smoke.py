@@ -27,6 +27,9 @@ with sync_playwright() as p:
     assert directory.get_by_role("heading", name="Official government scheme directory").is_visible()
     assert directory.get_by_role("link", name="All states and union territories").get_attribute("href").endswith("/search/state/all-states")
     page.locator("#lang-card-ta").tap()
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 245, 238)"
+    assert page.evaluate("Array.from(document.querySelectorAll('.language-card')).every(el=>{const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth && r.width>=44})")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert directory.get_by_role("heading", name="அதிகாரப்பூர்வ அரசு திட்டத் தேடல்").is_visible()
     education = directory.get_by_role("link", name="கல்வி")
     assert education.get_attribute("target") == "_blank"
@@ -111,7 +114,9 @@ with sync_playwright() as p:
     assert not directory.is_visible()
     cards.get_by_role("button", name="விண்ணப்ப வழிகாட்டியைப் பாருங்கள்: சுபத்ரா மகளிர் நிதியுதவி (ஒடிசா)").tap()
     assert "சுபத்ரா" in page.locator("#page5-title").inner_text()
+    page.locator("#guide-stage-nav button").nth(2).tap()
     assert "e-KYC" in page.locator("#guide-how-to-apply-content").inner_text()
+    page.locator("#guide-stage-nav button").nth(1).tap()
     assert "DBT" in page.locator("#guide-doc-list").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
     assert not errors, errors

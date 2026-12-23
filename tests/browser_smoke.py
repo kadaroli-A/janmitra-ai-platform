@@ -67,6 +67,9 @@ with sync_playwright() as p:
     assert not any("தமிழ் புதல்வன்" in name for name in names), names
     assert not any("தமிழ்நாடு இலவச லேப்டாப்" in name for name in names), names
     assert cards.locator(".scheme-thumb").count() == 0
+    assert cards.locator('.scheme-result-status').count() == len(names)
+    assert page.locator('.scheme-result-summary > div').count() == 3
+    assert all(status in ['eligible','verify_official'] for status in cards.locator('.scheme-result-status').evaluate_all("(els)=>els.map(x=>x.dataset.status)"))
     for image in cards.locator(".scheme-official-image").all():
         assert image.get_attribute("src").startswith("assets/scheme-images/")
         assert image.get_attribute("alt")
@@ -78,9 +81,19 @@ with sync_playwright() as p:
     assert page.locator("#guide-eligibility details").get_attribute("open") is not None
     assert page.locator("#guide-eligibility .criterion-row[data-status=matched]").count()
     assert page.locator("#guide-eligibility .criterion-row[data-status=official_check]").count()
+    assert page.locator('#guide-stage-nav button[aria-current=step]').inner_text().endswith('தகுதி')
+    assert not page.locator('#guide-docs').is_visible()
+    page.locator('#guide-stage-actions .guide-stage-next').click()
+    assert page.locator('#guide-docs').is_visible() and not page.locator('#guide-eligibility').is_visible()
     checkbox = page.locator("#guide-doc-list input[type=checkbox]").first
     checkbox.check()
     assert "1 /" in page.locator("#guide-doc-list .checklist-progress").inner_text()
+    assert page.locator('#guide-doc-list progress').evaluate('(el) => el.value') == 1
+    page.locator('#guide-stage-actions .guide-stage-next').click()
+    assert page.locator('#guide-how-to-apply').is_visible() and not page.locator('#guide-docs').is_visible()
+    page.locator('#guide-stage-actions .guide-stage-previous').click()
+    assert checkbox.is_checked()
+    page.locator('#guide-stage-nav button').nth(2).click()
     assert page.locator("#guide-how-to-apply-content .application-step-listen").count()
     laptop_url = page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href")
     page.locator("#guide-back").click()
@@ -88,8 +101,10 @@ with sync_playwright() as p:
     cards.get_by_role("button", name="விண்ணப்ப வழிகாட்டியைப் பாருங்கள்: கலைஞர் மகளிர் உரிமைத் தொகை").click()
     assert "மகளிர் உரிமைத் தொகை" in page.locator("#page5-title").inner_text()
     assert page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href") != laptop_url
+    page.locator('#guide-stage-nav button').nth(1).click()
     assert page.locator("#guide-doc-list input[type=checkbox]").first.is_checked() is False
     page.locator("#guide-scheme-selector button",has_text="வெற்றி மடிக்கணினி").click()
+    page.locator("#guide-stage-nav button").nth(1).click()
     assert page.locator("#guide-doc-list input[type=checkbox]").first.is_checked()
     page.screenshot(path="/tmp/jan-guide-desktop.png",full_page=True)
     assert not errors, errors
