@@ -155,7 +155,14 @@ function findVoiceForLang(lang) {
     const matching = availableVoices.filter(v => languageOf(v).split('-')[0] === prefix);
     const exact = matching.filter(v => languageOf(v) === target);
     const candidates = exact.length ? exact : matching;
-    return candidates.find(v => /\b(enhanced|premium|natural|neural)\b/i.test(v.name || ''))
+    // Prefer known or explicitly labelled female voices in the selected locale.
+    // Names refer to installed voices only; this does not call a paid TTS service.
+    const femaleNames = {ta: /pallavi|saranya|venba|\bfemale\b/i, hi: /swara|kavya|\bfemale\b/i, en: /neerja|diya|aashi|priya|\bfemale\b/i};
+    const highQuality = v => /enhanced|premium|natural|neural/i.test(v.name || '');
+    const female = v => femaleNames[lang]?.test(v.name || '');
+    return candidates.find(v => female(v) && highQuality(v))
+        || candidates.find(female)
+        || candidates.find(highQuality)
         || candidates.find(v => v.default)
         || candidates[0]
         || null;

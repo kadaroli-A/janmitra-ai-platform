@@ -62,6 +62,23 @@ def main():
             executable_path=os.getenv("JANMITRA_TEST_CHROMIUM"), args=["--no-sandbox", "--disable-gpu"]
         )
 
+        page = setup(browser, """
+            window.testVoices = [
+                {lang:'ta-IN', name:'Tamil Neural', default:true},
+                {lang:'ta-IN', name:'Microsoft Pallavi Neural'},
+                {lang:'en-IN', name:'English Enhanced', default:true},
+                {lang:'en-IN', name:'Microsoft Neerja Neural'},
+                {lang:'hi-IN', name:'Hindi Neural', default:true},
+                {lang:'hi-IN', name:'Microsoft Swara Neural'},
+                {lang:'ta-LK', name:'Tamil Female Premium'}
+            ];
+        """)
+        assert page.evaluate("findVoiceForLang('ta').name") == 'Microsoft Pallavi Neural'
+        assert page.evaluate("findVoiceForLang('en').name") == 'Microsoft Neerja Neural'
+        assert page.evaluate("findVoiceForLang('hi').name") == 'Microsoft Swara Neural'
+        page.close()
+        print("PASS: compatible female voices preferred in all three languages")
+
         page = setup(browser)
         page_errors = []
         page.on("pageerror", lambda err: page_errors.append(str(err)))
