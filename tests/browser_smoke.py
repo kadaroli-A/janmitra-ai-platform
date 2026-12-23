@@ -75,19 +75,20 @@ with sync_playwright() as p:
     assert "வெற்றி மடிக்கணினி" in page.locator("#page5-title").inner_text()
     assert page.locator("#guide-how-to-apply-content ol li").count()
     assert page.locator("#guide-doc-list ul li").count()
-    laptop_url = page.locator("#guide-how-to-apply-content a").get_attribute("href")
+    laptop_url = page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href")
     page.locator("#guide-back").click()
     assert laptop.evaluate("(node) => document.activeElement === node")
     cards.get_by_role("button", name="விண்ணப்ப வழிகாட்டியைப் பாருங்கள்: கலைஞர் மகளிர் உரிமைத் தொகை").click()
     assert "மகளிர் உரிமைத் தொகை" in page.locator("#page5-title").inner_text()
-    assert page.locator("#guide-how-to-apply-content a").get_attribute("href") != laptop_url
+    assert page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href") != laptop_url
     assert not errors, errors
     print("PASS: personalized Tamil results, Vetri/KMUT guides, keyboard and back focus")
 
     page.goto(BASE, wait_until="domcontentloaded")
     page.locator("#home-official-scheme > details > summary").click()
     catalog = page.locator("#local-scheme-catalog")
+    assert page.evaluate("Object.values(VERIFIED_SCHEMES).every(s=>schemeWebsiteUrl(s)?.startsWith('https://'))")
     catalog.get_by_role("searchbox").fill("sukanya")
     assert catalog.locator(".catalog-card").count() == 1
-    assert catalog.get_by_role("link", name="Sukanya Samriddhi Yojana", exact=False).count() == 1
+    assert catalog.locator(".catalog-card").get_by_role("link", name="Sukanya Samriddhi Yojana", exact=True).count() == 1
     print("PASS: optional catalog remains searchable outside personalized results")

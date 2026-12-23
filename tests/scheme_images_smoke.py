@@ -62,8 +62,10 @@ with sync_playwright() as playwright:
     assert image.evaluate("node => node.naturalWidth") == 480
     assert image.evaluate("node => getComputedStyle(node).objectFit") == "contain"
     assert image.get_attribute("alt")
-    source = figure.get_by_role("link")
-    assert source.get_attribute("href") == "https://test.gov.in/programme"
+    assert figure.get_by_role("link").count() == 0
+    source=figure.locator("xpath=ancestor::article").locator("a.scheme-website-link")
+    assert source.get_attribute("href") == "https://tnsocialwelfare.tn.gov.in/en/node/6675"
+    assert catalog.locator(".scheme-image-credits a[href='https://test.gov.in/programme']").count() >= 1
     assert source.get_attribute("rel") == "noopener noreferrer"
 
     search.fill("Magalir Urimai")
@@ -75,7 +77,7 @@ with sync_playwright() as playwright:
     assert catalog.locator("figure").count() == 0
 
     search.fill("Vetri Laptop")
-    assert catalog.locator(".scheme-official-banner-link").get_attribute("href") == "https://elcotlaptop.tn.gov.in/home"
+    assert catalog.locator(".scheme-website-link").get_attribute("href") == "https://elcotlaptop.tn.gov.in/home"
     assert catalog.locator("figure").count() == 0
     assert catalog.locator(".scheme-thumb").count() == 0
 
@@ -89,7 +91,7 @@ with sync_playwright() as playwright:
     page.locator("#input-state").select_option("Tamil Nadu")
     page.locator("#applicant-form button[type=submit]").tap()
     results = page.locator("#eligible-cards-page4")
-    results.locator(".scheme-official-banner-link").wait_for(state="visible")
+    results.locator(".scheme-website-link").first.wait_for(state="visible")
     results.locator("img.scheme-official-image[src$='test-banner.png']").scroll_into_view_if_needed()
     results.locator("figure.scheme-official-figure.is-loaded").wait_for(state="visible")
     assert results.locator("figure.scheme-official-figure").count() == 1

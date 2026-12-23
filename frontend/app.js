@@ -1093,62 +1093,89 @@ const LEGACY_SCHEME_CATEGORIES = {
     pmkvy: 'employment', 'pm-viksit-bharat-rozgar': 'employment'
 };
 
+// Public application/guidance portals can differ from the policy document used
+// as evidence and from a photograph's publisher. Never derive the action URL
+// from the image registry or imply that a registration window is open.
+const SCHEME_WEBSITE_OVERRIDES = Object.freeze({
+    'vetri-laptop': 'https://elcotlaptop.tn.gov.in/home',
+    'magalir-urimai': 'https://kmut.tn.gov.in/',
+    'tn-first-graduate': 'https://www.tneaonline.org/',
+    'thozhi-hostel': 'https://www.tnwwhcl.in/',
+    'tn-free-milch-cow': 'https://tnahschemes.tn.gov.in/',
+    'vetri-magalir-goats': 'https://tnahschemes.tn.gov.in/',
+    'pm-surya-ghar': 'https://pmsuryaghar.gov.in/',
+    'scholarship-nsp': 'https://scholarships.gov.in/',
+    'ujjwala': 'https://pmuy.gov.in/Ujjwala2.html',
+    'tn-govt-school-75-fee-waiver': 'https://govtsc.tneaonline.org/'
+});
+function safePublicUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+    } catch (_) { return null; }
+}
+function schemeWebsiteUrl(scheme, fallback = scheme.officialUrl, result = null) {
+    if (result?.unchecked_fields?.includes('seniorPmjay')) return 'https://beneficiary.nha.gov.in/';
+    return safePublicUrl(SCHEME_WEBSITE_OVERRIDES[scheme.id]) || safePublicUrl(fallback);
+}
+function makeSchemeWebsiteLink(scheme, lang, fallback = scheme.officialUrl, result = null) {
+    const url = schemeWebsiteUrl(scheme, fallback, result);
+    if (!url) return null;
+    const link = document.createElement('a');
+    link.className = 'scheme-website-link';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = ({en:'Official scheme website', ta:'அதிகாரப்பூர்வ திட்ட இணையதளம்', hi:'योजना की आधिकारिक वेबसाइट'})[lang] || 'Official scheme website';
+    link.setAttribute('aria-label', link.textContent + ': ' + (scheme.name[lang] || scheme.name.en));
+    return link;
+}
 function makeSchemeImage(scheme, lang) {
     const asset = typeof SCHEME_IMAGES !== 'undefined' && Object.hasOwn(SCHEME_IMAGES, scheme.id)
         ? SCHEME_IMAGES[scheme.id] : null;
     if (asset?.kind === 'janmitra') return null;
-    // Only reviewed files on this site may load automatically.
     const filePattern = /^assets\/scheme-images\/[a-z0-9][a-z0-9._-]*\.(?:webp|jpe?g|png|avif)$/i;
-    if (!asset || typeof asset.credit !== 'string' || !asset.credit.trim()) return null;
-    if (asset.file && !filePattern.test(asset.file)) return null;
-    let source;
-    try {
-        source = new URL(asset.source);
-        if (source.protocol !== 'https:' || source.username || source.password) return null;
-    } catch {
-        return null;
-    }
-
-    if (!asset.file) {
-        const link = document.createElement('a');
-        link.className = 'scheme-official-banner-link';
-        link.href = source.href;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        const label = asset.officialImage ?
-            ({en:'View official banner',ta:'அரசு பேனரைப் பார்க்க',hi:'सरकारी बैनर देखें'}) :
-            ({en:'View official source',ta:'அதிகாரப்பூர்வ ஆதாரத்தைப் பார்க்க',hi:'आधिकारिक स्रोत देखें'});
-        link.textContent = (label[lang] || label.en) + ' · ' + asset.credit;
-        return link;
-    }
-
+    if (!asset || !filePattern.test(asset.file || '') || typeof asset.credit !== 'string' || !asset.credit.trim() || !safePublicUrl(asset.source)) return null;
     const figure = document.createElement('figure');
     figure.className = 'scheme-official-figure';
     const image = document.createElement('img');
     image.className = 'scheme-official-image';
-    const label = lang === 'ta' ? 'பட ஆதாரம்' : lang === 'hi' ? 'चित्र का स्रोत' : 'Image source';
-    const alt = lang === 'ta' ? 'அரசுத் திட்டப் படம்' : lang === 'hi' ? 'सरकारी योजना का चित्र' : 'Official scheme image';
-    image.alt = (scheme.name[lang] || scheme.name.en) + ' · ' + alt;
+    const alt = lang === 'ta' ? 'அரசுத் திட்டப் படம்' : lang === 'hi' ? 'सरकारी योजना का चित्र' : 'Official scheme visual';
+    image.alt = (scheme.name[lang] || scheme.name.en) + ' · ' + (asset.caption?.[lang] || asset.caption?.en || alt);
     image.loading = 'lazy';
     image.decoding = 'async';
-    const caption = document.createElement('figcaption');
-    const link = document.createElement('a');
-    link.href = source.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = label + ': ' + asset.credit;
-    if (asset.caption && typeof (asset.caption[lang] || asset.caption.en) === "string") {
-        const context = document.createElement("span");
-        context.className = "scheme-photo-context";
-        context.textContent = (asset.caption[lang] || asset.caption.en) + " · ";
-        caption.appendChild(context);
-    }
-    caption.appendChild(link);
-    figure.append(image, caption);
+    figure.appendChild(image);
     image.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });
     image.addEventListener('error', () => figure.remove(), { once: true });
     image.src = asset.file;
     return figure;
+}
+// Keep attribution accessible separately, not as a misleading application
+// link underneath the scheme photo.
+function makeImageCredits(lang, schemes = Object.values(VERIFIED_SCHEMES)) {
+    const details = document.createElement('details');
+    details.className = 'scheme-image-credits';
+    const summary = document.createElement('summary');
+    summary.textContent = ({en:'Image credits',ta:'படங்களுக்கான நன்றியுரை',hi:'चित्र श्रेय'})[lang] || 'Image credits';
+    const list = document.createElement('ul');
+    for (const scheme of schemes) {
+        const asset = typeof SCHEME_IMAGES !== 'undefined' ? SCHEME_IMAGES[scheme.id] : null;
+        const url = asset?.file && safePublicUrl(asset.source);
+        if (!url || asset.kind === 'janmitra' || !asset.credit) continue;
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = (scheme.name[lang] || scheme.name.en) + ' · ' + asset.credit;
+        const caption = asset.caption?.[lang] || asset.caption?.en;
+        li.appendChild(link);
+        if (caption) li.append(' — ' + caption);
+        list.appendChild(li);
+    }
+    if (!list.children.length) return null;
+    details.append(summary, list);
+    return details;
 }
 
 // Original, local art is labeled independently of all government source links.
@@ -1248,6 +1275,8 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
     card.className = 'explanation-card catalog-card';
     const image = makeSchemeImage(scheme, lang);
     if (image) card.appendChild(image);
+    const website = makeSchemeWebsiteLink(scheme, lang, url);
+    if (website) card.appendChild(website);
     const body = document.createElement('div');
     const link = document.createElement('a');
     link.href = url;
@@ -1408,6 +1437,8 @@ function makeSchemeCatalog(lang) {
     category.addEventListener('change', update);
     grouping.addEventListener('change', update);
     region.append(title, hint, input, filters, count, results);
+    const credits = makeImageCredits(lang);
+    if (credits) region.appendChild(credits);
     update();
     return region;
 }
@@ -1453,6 +1484,8 @@ function fillPersonalizedCards(el, entries, lang) {
         body.append(title, badge, description, makeApplicationStatus(scheme,lang), actions);
         const image = makeSchemeImage(scheme, lang);
         if (image) card.appendChild(image);
+        const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
+        if (website) card.appendChild(website);
         card.appendChild(body);
         // Clicking the card opens the guide; the real button also supports Enter and Space.
         card.addEventListener('click', event => {
@@ -1521,6 +1554,8 @@ function goToExplanations() {
     edit.textContent = copy.edit;
     edit.onclick = () => { navigateToPage(2); selectInputMode('manual', false); document.getElementById('input-age')?.focus(); };
     container.append(title, notice, cards, edit, makeOfficialSchemeLink(lang));
+    const credits = makeImageCredits(lang, entries.map(entry => entry.scheme));
+    if (credits) container.appendChild(credits);
     if (analysisResults.needsInfo.length) {
         const missing = document.createElement('p');
         missing.id = 'eligibility-missing-info';
@@ -1676,7 +1711,8 @@ function renderGuideContent(scheme, result, profile, lang) {
     docContainer.replaceChildren(list(docs, 'ul'));
     const docSource = makeDocumentSource(data, lang);
     if (docSource) docContainer.appendChild(docSource);
-    how.replaceChildren(list(apply, 'ol'), source, listening);
+    const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
+    how.replaceChildren(list(apply, 'ol'), ...(website && website.href !== source.href ? [website] : []), source, listening);
     const statusSource = makeStatusSource(scheme, lang);
     if (statusSource) how.insertBefore(statusSource, listening);
     title.focus();

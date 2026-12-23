@@ -3791,3 +3791,22 @@ body {
     .scam-verify-btn { align-self: stretch; width: 100%; }
     .scheme-card-actions .scheme-listen-btn { flex: 1 1 auto; justify-content:center; }
 }
+
+/* Scheme links are application/guidance routes; image credits are separate. */
+.scheme-website-link {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    margin: .45rem 0 .6rem;
+    color: #83bcff;
+    font-weight: 650;
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+.personalized-scheme-card > .scheme-website-link { margin: .55rem .75rem .25rem; }
+.scheme-image-credits { margin-top: 1rem; font-size: .8rem; color: #bdc9da; }
+.scheme-image-credits summary { cursor: pointer; }
+.scheme-image-credits a { color: #83bcff; overflow-wrap: anywhere; }
+.scheme-image-credits li { margin-block: .35rem; }

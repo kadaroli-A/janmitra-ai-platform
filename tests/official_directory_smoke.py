@@ -56,10 +56,10 @@ with sync_playwright() as p:
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
     catalog.locator("#catalog-state").select_option("tamil_nadu")
     catalog.locator("#catalog-category").select_option("education")
-    assert catalog.get_by_role("link", name="வெற்றி மடிக்கணினித் திட்டம் (2026–27)").count() == 1
-    assert catalog.get_by_role("link", name="கலைஞர் மகளிர் உரிமைத் தொகை").count() == 0
+    assert catalog.locator(".catalog-card").get_by_role("link", name="வெற்றி மடிக்கணினித் திட்டம் (2026–27)", exact=True).count() == 1
+    assert catalog.locator(".catalog-card").get_by_role("link", name="கலைஞர் மகளிர் உரிமைத் தொகை", exact=True).count() == 0
     catalog.get_by_role("searchbox").fill("தமிழ் புதல்வன்")
-    assert catalog.get_by_role("link", name="தமிழ் புதல்வன்").count() == 1
+    assert catalog.locator(".catalog-card").get_by_role("link", name="தமிழ் புதல்வன்", exact=True).count() == 1
     assert catalog.locator(".catalog-card").count() == 1
     catalog.locator(".catalog-application-guide summary").tap()
     assert catalog.locator(".catalog-application-guide ol li").first.is_visible()

@@ -19,10 +19,14 @@ with sync_playwright() as p:
         page.wait_for_function("(file) => Array.from(document.images).some(i=>i.src.endsWith(file)&&i.naturalWidth>0)",arg=filename)
         card=img.locator('xpath=ancestor::*[contains(@class,"catalog-card")]')
         assert img.bounding_box()['y'] < card.locator('div > a').first.bounding_box()['y']
-        assert ('Press Information Bureau' if filename=='scholarship-nsp.jpg' else 'Tamil Nadu Social Welfare') in card.locator('figcaption').inner_text()
-    page.locator('#home-official-scheme > details > summary').tap()
+        assert card.locator('figure a').count() == 0
+        assert card.locator('a.scheme-website-link').get_attribute('href').startswith('https://')
+        assert catalog.locator('.scheme-image-credits').count() == 1
+    page.goto(BASE, wait_until='domcontentloaded')
+    page.locator('#lang-card-ta').tap()
     page.locator('#start-btn').tap()
-    page.locator('#manual-mode-btn').tap()
+    page.locator('#manual-mode-btn').click()
+    page.locator('#manual-mode-container').wait_for()
     page.locator('#input-name').fill('Test Citizen')
     page.locator('#input-age').fill('21')
     page.locator('#input-gender').select_option('female')

@@ -15,12 +15,12 @@ with sync_playwright() as p:
     page.locator('#lang-card-ta').tap()
     page.locator('#home-official-scheme > details > summary').tap()
     catalog = page.locator('#local-scheme-catalog')
-    for query, file, source in [
-        ('Vetri Laptop','vetri-laptop.webp','https://elcotlaptop.tn.gov.in/home'),
-        ('Magalir Urimai','magalir-urimai.webp','https://ranipet.nic.in/kalaignar-magalir-urimai-thittam-kmut-2nd-phase-12-12-2025/'),
-        ('First Graduate','tn-first-graduate.webp','https://static.tneaonline.org/docs/11_FG_PMSS_2026.pdf?t=1781437580208#page=3'),
-        ('Thozhi','thozhi-hostel.webp','https://www.tnwwhcl.in/ta/gallery'),
-        ('Free Milch Cow','tn-free-milch-cow.webp','https://tnahschemes.tn.gov.in/')
+    for query, file, source, website in [
+        ('Vetri Laptop','vetri-laptop.webp','https://elcotlaptop.tn.gov.in/home','https://elcotlaptop.tn.gov.in/home'),
+        ('Magalir Urimai','magalir-urimai.webp','https://ranipet.nic.in/kalaignar-magalir-urimai-thittam-kmut-2nd-phase-12-12-2025/','https://kmut.tn.gov.in/'),
+        ('First Graduate','tn-first-graduate.webp','https://static.tneaonline.org/docs/11_FG_PMSS_2026.pdf?t=1781437580208#page=3','https://www.tneaonline.org/'),
+        ('Thozhi','thozhi-hostel.webp','https://www.tnwwhcl.in/ta/gallery','https://www.tnwwhcl.in/'),
+        ('Free Milch Cow','tn-free-milch-cow.webp','https://tnahschemes.tn.gov.in/','https://tnahschemes.tn.gov.in/')
     ]:
         catalog.get_by_role('searchbox').fill(query)
         img=catalog.locator(f'img[src$="{file}"]')
@@ -28,7 +28,11 @@ with sync_playwright() as p:
         page.wait_for_function('(file)=>Array.from(document.images).some(i=>i.src.endsWith(file)&&i.naturalWidth>0)',arg=file)
         card=img.locator('xpath=ancestor::article')
         assert img.bounding_box()['y'] < card.locator('div > a').first.bounding_box()['y']
-        assert card.locator(f'figcaption a[href="{source}"]').count() == 1
+        assert card.locator('figure a').count() == 0
+        link = card.locator('a.scheme-website-link')
+        assert link.get_attribute('href') == website
+        assert img.bounding_box()['y'] < link.bounding_box()['y'] < card.locator('div > a').first.bounding_box()['y']
+        assert catalog.locator(f'.scheme-image-credits a[href="{source}"]').count() >= 1
         assert card.locator('.scheme-janmitra-figure').count() == 0
     page.locator('#home-official-scheme > details > summary').tap()
     page.locator('#start-btn').tap()
@@ -54,11 +58,15 @@ with sync_playwright() as p:
     cards=page.locator('#eligible-cards-page4')
     cards.locator('article').first.wait_for(timeout=15000)
     assert cards.locator('.scheme-janmitra-figure').count() == 0
-    for file in ['vetri-laptop.webp','tn-first-graduate.webp','magalir-urimai.webp']:
+    for file, website in [('vetri-laptop.webp','https://elcotlaptop.tn.gov.in/home'),('tn-first-graduate.webp','https://www.tneaonline.org/'),('magalir-urimai.webp','https://kmut.tn.gov.in/')]:
         img=cards.locator(f'img[src$="{file}"]')
         img.scroll_into_view_if_needed()
         page.wait_for_function('(file)=>Array.from(document.images).some(i=>i.src.endsWith(file)&&i.naturalWidth>0)',arg=file)
-        assert img.bounding_box()['y'] < img.locator('xpath=ancestor::article').locator('h3').bounding_box()['y']
+        card=img.locator('xpath=ancestor::article')
+        link=card.locator('a.scheme-website-link')
+        assert link.get_attribute('href') == website
+        assert img.bounding_box()['y'] < link.bounding_box()['y'] < card.locator('h3').bounding_box()['y']
+        assert card.locator('figure a').count() == 0
         page.screenshot(path='/tmp/jan-five-'+file+'.png')
     assert page.evaluate('analysisResults.profile.annualFamilyIncome') == 150000
     assert page.evaluate('analysisResults.profile.district') == 'Villupuram'
