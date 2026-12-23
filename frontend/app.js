@@ -207,9 +207,48 @@ function speechChunks(text, max = 115) {
     return chunks;
 }
 
+// Play known Tamil prompts directly from the user's tap, without relying on
+// the handset's installed voices or a network TTS API.
 function speakText(text, lang, onComplete = null) {
     if (activeVoiceCapture || !text) return;
     stopSpeech();
+    const clip = lang === 'ta' && typeof TAMIL_PROMPT_AUDIO !== 'undefined' && TAMIL_PROMPT_AUDIO[text.trim()];
+    if (clip) {
+        playRecordedPrompt(clip, text, lang, onComplete);
+        return;
+    }
+    speakNativeText(text, lang, onComplete);
+}
+
+function playRecordedPrompt(clip, text, lang, onComplete) {
+    const session = { timer: null };
+    const audio = new Audio(clip);
+    activeSpeech = session;
+    currentAudio = audio;
+    const isCurrent = () => activeSpeech === session && currentAudio === audio;
+    const fail = () => {
+        if (!isCurrent()) return;
+        stopSpeech();
+        speakNativeText(text, lang, onComplete);
+    };
+    audio.onplaying = () => {
+        if (!isCurrent()) return;
+        clearTimeout(session.timer);
+        session.timer = setTimeout(fail, 45000);
+        showPlaybackStatus('playing', lang);
+    };
+    audio.onended = () => {
+        if (!isCurrent()) return;
+        stopSpeech();
+        onComplete?.();
+    };
+    audio.onerror = fail;
+    showPlaybackStatus('starting', lang);
+    session.timer = setTimeout(fail, 8000);
+    try { audio.play().catch(fail); } catch (_) { fail(); }
+}
+
+function speakNativeText(text, lang, onComplete) {
     const voice = synthesis && typeof window.SpeechSynthesisUtterance === 'function' && findVoiceForLang(lang);
     if (!voice) { showPlaybackStatus('noVoice', lang); return; }
     const chunks = speechChunks(prepareSpeechText(text));
