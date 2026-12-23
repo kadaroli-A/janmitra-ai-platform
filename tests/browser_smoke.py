@@ -75,12 +75,23 @@ with sync_playwright() as p:
     assert "வெற்றி மடிக்கணினி" in page.locator("#page5-title").inner_text()
     assert page.locator("#guide-how-to-apply-content ol li").count()
     assert page.locator("#guide-doc-list ul li").count()
+    assert page.locator("#guide-eligibility details").get_attribute("open") is not None
+    assert page.locator("#guide-eligibility .criterion-row[data-status=matched]").count()
+    assert page.locator("#guide-eligibility .criterion-row[data-status=official_check]").count()
+    checkbox = page.locator("#guide-doc-list input[type=checkbox]").first
+    checkbox.check()
+    assert "1 /" in page.locator("#guide-doc-list .checklist-progress").inner_text()
+    assert page.locator("#guide-how-to-apply-content .application-step-listen").count()
     laptop_url = page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href")
     page.locator("#guide-back").click()
     assert laptop.evaluate("(node) => document.activeElement === node")
     cards.get_by_role("button", name="விண்ணப்ப வழிகாட்டியைப் பாருங்கள்: கலைஞர் மகளிர் உரிமைத் தொகை").click()
     assert "மகளிர் உரிமைத் தொகை" in page.locator("#page5-title").inner_text()
     assert page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href") != laptop_url
+    assert page.locator("#guide-doc-list input[type=checkbox]").first.is_checked() is False
+    page.locator("#guide-scheme-selector button",has_text="வெற்றி மடிக்கணினி").click()
+    assert page.locator("#guide-doc-list input[type=checkbox]").first.is_checked()
+    page.screenshot(path="/tmp/jan-guide-desktop.png",full_page=True)
     assert not errors, errors
     print("PASS: personalized Tamil results, Vetri/KMUT guides, keyboard and back focus")
 

@@ -289,7 +289,9 @@ function checkEligibility(profile, scheme, lang) {
     let checks = 0;
     let passed = 0;
     const matchFields = [];
+    const criterionResults = [];
     const check = (field, known, matches, reason) => {
+        criterionResults.push({ field, status: !known ? 'missing' : matches ? 'matched' : 'not_matched', reason: reason || '' });
         checks++;
         if (!known) missingFields.push(field);
         else if (matches) {
@@ -339,7 +341,10 @@ function checkEligibility(profile, scheme, lang) {
     // Only reject a known incompatible self-reported field; missing optional facts
     // stay as official checks, except an explicitly gated scheme like the 7.5% route.
     const detailMismatch = {en:'One of your additional details does not match the current scheme rule.', ta:'உங்கள் கூடுதல் விவரங்களில் ஒன்று திட்ட விதியுடன் பொருந்தவில்லை.', hi:'आपकी अतिरिक्त जानकारी वर्तमान योजना नियम से मेल नहीं खाती।'};
-    const knownCheck = (field, value, matches) => {if (value != null && value !== '') check(field,true,matches, matches ? null : detailMismatch[lang] || detailMismatch.en);};
+    const knownCheck = (field, value, matches) => {
+        if (value != null && value !== '') check(field,true,matches, matches ? null : detailMismatch[lang] || detailMismatch.en);
+        else criterionResults.push({field, status: 'missing', reason: ''});
+    };
     const professional = ['engineering','professional'].includes(profile.courseType);
     if (scheme.id === 'vetri-laptop') {
         knownCheck('institution',profile.institutionType,['government','aided'].includes(profile.institutionType));
@@ -380,6 +385,9 @@ function checkEligibility(profile, scheme, lang) {
     if (criteria.exclusions?.length) unchecked.push('exclusions');
     if (['pm-kisan', 'pm-kisan-maandhan'].includes(scheme.id)) unchecked.push('land');
     if (scheme.id === 'tn-free-laptop') unchecked.push('institution');
+    for (const field of [...new Set(unchecked)]) {
+        criterionResults.push({field, status: 'official_check', reason: officialCheckMessage([field], lang, scheme.verification)});
+    }
     const status = scheme.browseOnly ? 'catalog_only' : failed ? 'not_eligible' : missingFields.length ? 'need_more_info' :
         unchecked.length ? 'verify_official' : 'eligible';
     const eligible = status === 'eligible';
@@ -394,6 +402,7 @@ function checkEligibility(profile, scheme, lang) {
         status,
         missing_fields: missingFields,
         match_fields: matchFields,
+        criterion_results: criterionResults,
         // Do not fill personalized results with general programs that only fit by age.
         profile_match: !scheme.discoveryOnly && (status === 'eligible' || status === 'verify_official') && matchFields.some(field => field !== 'age'),
         unchecked_fields: unchecked,

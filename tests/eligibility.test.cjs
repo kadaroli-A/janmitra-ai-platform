@@ -317,3 +317,14 @@ test('health, disability and fisheries programmes do not infer sensitive conditi
     assert.match(read('VERIFIED_SCHEMES["tn-disability-student-scholarship"].description.en'),/Cuddalore.*31 Jan 2027/);
     assert.match(read('VERIFIED_SCHEMES["tn-fishing-ban-relief"].description.en'),/₹8,000/);
 });
+
+test('criterion breakdown distinguishes match, mismatch, missing and unverified rules', () => {
+    const r = read('checkEligibility({age:21,occupation:"student",state:"Tamil Nadu"}, VERIFIED_SCHEMES["tn-first-graduate"], "en")');
+    assert.equal(r.status, 'verify_official');
+    assert.ok(r.criterion_results.some(c=>c.field==='state' && c.status==='matched'));
+    assert.ok(r.criterion_results.some(c=>c.field==='firstGraduate' && c.status==='missing'));
+    assert.ok(r.criterion_results.some(c=>c.status==='official_check'));
+    const mismatch = read('checkEligibility({age:21,occupation:"student",state:"Kerala"}, VERIFIED_SCHEMES["tn-first-graduate"], "en")');
+    assert.equal(mismatch.status,'not_eligible');
+    assert.ok(mismatch.criterion_results.some(c=>c.field==='state' && c.status==='not_matched'));
+});

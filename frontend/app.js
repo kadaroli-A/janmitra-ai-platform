@@ -43,6 +43,7 @@ let availableVoices = [];
 
 let collectedRawText = '';
 let analysisResults = null;
+const guideReview = new Map();
 let activeGuideSchemeIndex = 0;
 let chatbotOpen = false;
 let currentInputMode = 'voice'; // 'voice' or 'manual'
@@ -915,6 +916,7 @@ function runAgentAnalysis() {
             lastStep.innerHTML = '✓ ' + lastStep.textContent.replace('⏳ ', '').replace('✓ ', '');
         }
         
+        guideReview.clear();
         analysisResults = evaluateDemoSchemes(profile, lang);
 
         // Hide analyzing container
@@ -969,6 +971,108 @@ const RESULT_COPY = {
     hi: { matches: 'आपकी जानकारी से मेल खाने वाली योजनाएँ', disclaimer: 'ये सुझाव आपकी दी गई जानकारी पर आधारित हैं। अंतिम पात्रता की पुष्टि आधिकारिक योजना प्राधिकरण से करें।', empty: 'हमारी सूची में इन विवरणों से मेल खाने वाली योजना नहीं मिली। अपने विवरण जाँचें या myScheme पर खोजें।', details: 'आवेदन गाइड देखें', verify: 'आधिकारिक नियम जाँचें', match: 'आपकी जानकारी से मेल', back: 'नतीजों पर वापस जाएँ', source: 'योजना की आधिकारिक जानकारी खोलें', documents: 'तैयार रखने वाले दस्तावेज़', apply: 'आवेदन कैसे करें', docsUnknown: 'दस्तावेज़ों की सूची यहाँ सत्यापित नहीं है। योजना प्राधिकरण से पुष्टि करें।', applyUnknown: 'आवेदन के चरण यहाँ सत्यापित नहीं हैं। आधिकारिक स्रोत देखें।', edit: 'अपने विवरण बदलें', results: 'मेल खाने वाली योजनाएँ देखें' }
 };
 const resultCopy = lang => RESULT_COPY[lang] || RESULT_COPY.en;
+const GUIDE_COPY = {
+    en: {why:'Why this scheme was suggested', matched:'Matches your stated detail', not_matched:'Does not match', missing:'Not provided', official_check:'Official verification needed', note:'These checks use your answers, not government records. This is not an approval.', reviewed:'items reviewed', review:'Tick once you have reviewed or prepared everything in this item. No documents are uploaded or verified here.', step:'Step', listen:'Listen to step', unknown:'No verified document checklist is available yet.', labels:{age:'Age',occupation:'Occupation',gender:'Gender',state:'State',income:'Annual family income',govtSchoolHistory:'Government-school history',institution:'Institution type',courseType:'Course type',firstGraduate:'First graduate in family',familyLand:'Family land'}},
+    ta: {why:'இந்தத் திட்டம் ஏன் பரிந்துரைக்கப்பட்டது?', matched:'நீங்கள் கூறிய விவரத்துடன் பொருந்துகிறது', not_matched:'பொருந்தவில்லை', missing:'விவரம் வழங்கப்படவில்லை', official_check:'அதிகாரப்பூர்வ சரிபார்ப்பு தேவை', note:'இவை நீங்கள் வழங்கிய தகவல்களின் அடிப்படையில் மட்டுமே. அரசு அங்கீகாரம் அல்ல.', reviewed:'உருப்படிகள் பார்க்கப்பட்டன', review:'இந்த உருப்படியைப் படித்து அல்லது தேவையான ஆவணங்களைத் தயார் செய்த பின் குறியிடுங்கள். ஆவணங்களை இங்கு பதிவேற்றவோ சரிபார்க்கவோ வேண்டாம்.', step:'படி', listen:'இந்தப் படியைக் கேளுங்கள்', unknown:'உறுதிசெய்யப்பட்ட ஆவணப் பட்டியல் இன்னும் இல்லை.',labels:{age:'வயது',occupation:'தொழில்',gender:'பாலினம்',state:'மாநிலம்',income:'குடும்ப ஆண்டு வருமானம்',govtSchoolHistory:'அரசுப் பள்ளிப் படிப்பு',institution:'கல்வி நிறுவன வகை',courseType:'பாடநெறி வகை',firstGraduate:'குடும்பத்தில் முதல் பட்டதாரி',familyLand:'குடும்ப நிலம்'}},
+    hi: {why:'यह योजना क्यों सुझाई गई', matched:'आपके बताए विवरण से मेल', not_matched:'मेल नहीं खाता', missing:'जानकारी नहीं दी', official_check:'आधिकारिक पुष्टि ज़रूरी', note:'ये जाँचें आपकी जानकारी पर आधारित हैं, सरकारी रिकॉर्ड पर नहीं। यह स्वीकृति नहीं है।', reviewed:'मदों की समीक्षा हुई', review:'इस मद की जानकारी पढ़ने या दस्तावेज़ तैयार करने के बाद निशान लगाएँ। यहाँ दस्तावेज़ अपलोड या सत्यापित नहीं होते।', step:'चरण', listen:'यह चरण सुनें', unknown:'सत्यापित दस्तावेज़ सूची अभी उपलब्ध नहीं है।', labels:{age:'आयु',occupation:'व्यवसाय',gender:'लिंग',state:'राज्य',income:'वार्षिक पारिवारिक आय',govtSchoolHistory:'सरकारी स्कूल का इतिहास',institution:'संस्थान का प्रकार',courseType:'पाठ्यक्रम का प्रकार',firstGraduate:'परिवार में प्रथम स्नातक',familyLand:'पारिवारिक भूमि'}}
+};
+const guideCopy = lang => GUIDE_COPY[lang] || GUIDE_COPY.en;
+
+function makeEligibilityBreakdown(result, lang, scheme) {
+    const copy = guideCopy(lang);
+    const details = document.createElement('details');
+    details.className = 'eligibility-breakdown';
+    const summary = document.createElement('summary');
+    summary.textContent = copy.why;
+    details.appendChild(summary);
+    const notice = document.createElement('p');
+    notice.className = 'guide-helper';
+    notice.textContent = copy.note;
+    details.appendChild(notice);
+    const list = document.createElement('ul');
+    list.className = 'criterion-list';
+    for (const item of result.criterion_results || []) {
+        const li = document.createElement('li');
+        li.className = 'criterion-row';
+        li.dataset.status = item.status;
+        const heading = document.createElement('strong');
+        const field = copy.labels[item.field];
+        heading.textContent = [item.status === 'official_check' ? '' : field, copy[item.status]].filter(Boolean).join(' · ');
+        li.appendChild(heading);
+        let reason = item.reason;
+        const rule = scheme.criteria;
+        if (item.status !== 'official_check' && item.field === 'income' && Number.isFinite(rule.maxAnnualIncome)) {
+            const limit = new Intl.NumberFormat('en-IN').format(rule.maxAnnualIncome);
+            reason = (rule.incomeStrict ? '< ' : '≤ ') + '₹' + limit + '. ' + reason;
+        }
+        if (item.status !== 'official_check' && item.field === 'age') {
+            const limits = [rule.minAge !== undefined ? '≥ ' + rule.minAge : '', rule.maxAge !== undefined ? '≤ ' + rule.maxAge : ''].filter(Boolean).join(' / ');
+            reason = [limits, reason].filter(Boolean).join(' · ');
+        }
+        if (reason) { const p = document.createElement('p'); p.textContent = reason; li.appendChild(p); }
+        list.appendChild(li);
+    }
+    details.appendChild(list);
+    return details;
+}
+
+function makeDocumentChecklist(docs, scheme, lang, verified, variant) {
+    const copy = guideCopy(lang);
+    const wrapper = document.createElement('div');
+    const list = document.createElement('ul');
+    list.className = 'document-review-list';
+    const notice = document.createElement('p');
+    notice.className = 'guide-helper';
+    notice.textContent = verified ? copy.review : copy.unknown;
+    wrapper.appendChild(notice);
+    const key = scheme.id + ':' + lang + ':' + variant;
+    if (!guideReview.has(key)) guideReview.set(key, new Set());
+    const reviewed = guideReview.get(key);
+    const progress = document.createElement('p');
+    progress.className = 'guide-helper checklist-progress';
+    progress.setAttribute('role', 'status');
+    const refresh = () => { progress.textContent = reviewed.size + ' / ' + docs.length + ' ' + copy.reviewed; };
+    for (const [i, text] of docs.entries()) {
+        const li = document.createElement('li');
+        if (verified) {
+            const label = document.createElement('label');
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.checked = reviewed.has(i);
+            box.addEventListener('change', () => { if (box.checked) reviewed.add(i); else reviewed.delete(i); refresh(); });
+            const span = document.createElement('span');
+            span.textContent = text;
+            label.append(box, span);
+            li.appendChild(label);
+        } else li.textContent = text;
+        list.appendChild(li);
+    }
+    if (verified) { refresh(); wrapper.appendChild(progress); }
+    wrapper.appendChild(list);
+    return wrapper;
+}
+
+function makeSpokenSteps(steps, lang) {
+    const copy = guideCopy(lang);
+    const list = document.createElement('ol');
+    list.className = 'application-step-list';
+    for (const [i, text] of steps.entries()) {
+        const li = document.createElement('li');
+        const title = document.createElement('strong');
+        title.textContent = copy.step + ' ' + (i + 1);
+        const p = document.createElement('p');
+        p.textContent = text;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'scheme-listen-btn application-step-listen';
+        button.textContent = copy.listen;
+        button.setAttribute('aria-label', copy.listen + ' ' + (i + 1));
+        button.onclick = () => speakText(text, lang);
+        li.append(title,p,button);
+        list.appendChild(li);
+    }
+    return list;
+}
 
 function personalizedSchemes() {
     if (!analysisResults) return [];
@@ -977,6 +1081,7 @@ function personalizedSchemes() {
 }
 
 function computeAndShowResults(profile, lang) {
+    guideReview.clear();
     analysisResults = evaluateDemoSchemes(profile, lang);
     activeGuideSchemeIndex = 0;
     renderResults(personalizedSchemes(), analysisResults.notEligible, lang);
@@ -1481,7 +1586,7 @@ function fillPersonalizedCards(el, entries, lang) {
         listen.textContent = t('listenBtn', lang);
         listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
         actions.append(guide, listen);
-        body.append(title, badge, description, makeApplicationStatus(scheme,lang), actions);
+        body.append(title, badge, description, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), actions);
         const image = makeSchemeImage(scheme, lang);
         if (image) card.appendChild(image);
         const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
@@ -1489,7 +1594,7 @@ function fillPersonalizedCards(el, entries, lang) {
         card.appendChild(body);
         // Clicking the card opens the guide; the real button also supports Enter and Space.
         card.addEventListener('click', event => {
-            if (!event.target.closest('button, a')) guide.click();
+            if (!event.target.closest('button, a, details, summary, input, label')) guide.click();
         });
         el.appendChild(card);
     }
@@ -1684,16 +1789,8 @@ function renderGuideContent(scheme, result, profile, lang) {
     document.getElementById('json-panel').closest('.json-section').classList.add('hidden');
     document.getElementById('guide-docs-title').textContent = copy.documents;
     document.getElementById('guide-how-to-apply-title').textContent = copy.apply;
-    const list = (items, tag) => {
-        const ul = document.createElement(tag);
-        ul.className = 'hta-steps-list';
-        for (const text of items) {
-            const li = document.createElement('li');
-            li.textContent = text;
-            ul.appendChild(li);
-        }
-        return ul;
-    };
+    document.getElementById('guide-eligibility').replaceChildren(makeEligibilityBreakdown(result, lang, scheme));
+    document.querySelector('#guide-eligibility details').open = true;
     const how = document.getElementById('guide-how-to-apply-content');
     const source = document.createElement('a');
     source.className = 'official-scheme-link';
@@ -1708,11 +1805,11 @@ function renderGuideContent(scheme, result, profile, lang) {
     listening.textContent = t('listenBtn', lang);
     listening.onclick = () => speakText([title.textContent, summary, verification, applicationStatusText(scheme,lang), copy.apply, ...apply, copy.documents, ...docs].filter(Boolean).join('. '), lang);
     const docContainer = document.getElementById('guide-doc-list');
-    docContainer.replaceChildren(list(docs, 'ul'));
+    docContainer.replaceChildren(makeDocumentChecklist(docs, scheme, lang, Array.isArray(data?.documents?.[lang]) && !!data.documents[lang].length, senior ? 'senior' : 'base'));
     const docSource = makeDocumentSource(data, lang);
     if (docSource) docContainer.appendChild(docSource);
     const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
-    how.replaceChildren(list(apply, 'ol'), ...(website && website.href !== source.href ? [website] : []), source, listening);
+    how.replaceChildren(makeSpokenSteps(apply, lang), ...(website && website.href !== source.href ? [website] : []), source, listening);
     const statusSource = makeStatusSource(scheme, lang);
     if (statusSource) how.insertBefore(statusSource, listening);
     title.focus();
@@ -1897,6 +1994,7 @@ function restartFlow() {
     resetConversationState();
     collectedRawText = '';
     analysisResults = null;
+    guideReview.clear();
     activeGuideSchemeIndex = 0;
     const collectInput = document.getElementById('collect-input');
     if (collectInput) collectInput.value = '';
