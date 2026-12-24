@@ -27,7 +27,7 @@ with sync_playwright() as p:
     assert directory.get_by_role("heading", name="Official government scheme directory").is_visible()
     assert directory.get_by_role("link", name="All states and union territories").get_attribute("href").endswith("/search/state/all-states")
     page.locator("#lang-card-ta").tap()
-    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 245, 238)"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(233, 244, 237)"
     assert page.evaluate("Array.from(document.querySelectorAll('.language-card')).every(el=>{const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth && r.width>=44})")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert directory.get_by_role("heading", name="அதிகாரப்பூர்வ அரசு திட்டத் தேடல்").is_visible()

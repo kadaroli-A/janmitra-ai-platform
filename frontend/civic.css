@@ -170,3 +170,86 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .page-content { max-inline-size: min(100%, 850px); }
 .hero-content { max-inline-size: min(100%, 740px); }
+
+/* Color refresh: a welcoming forest-and-mint identity with warm amber accents.
+   Color is never the sole signal for a scheme's eligibility state. */
+:root {
+  --dark-bg: #e9f4ed;
+  --glass-bg: #ffffff;
+  --dark-surface: #f5fbf7;
+  --glass-border: #c2d9cb;
+  --border-color: #b9d5c5;
+  --text-primary: #143a2c;
+  --text-secondary: #2d4c3f;
+  --text-muted: #3e5e50;
+  --shadow-subtle: 0 4px 18px rgba(22,78,50,.09);
+}
+body {
+  background-color: #e9f4ed;
+  background-image: linear-gradient(180deg,#d5ecdf 0,#eaf5ed 20rem,#f8f4e7 100%);
+  background-attachment: fixed;
+}
+.app-header {
+  background: linear-gradient(110deg,#10382b 0%,#1a6046 74%,#21583e 100%);
+  border-bottom: 3px solid #e3b55e;
+  box-shadow: 0 3px 14px #11362926;
+}
+.app-header .brand-name-inline { color: #fff; }
+.app-header .brand-ai { color: #ffe0a2; -webkit-text-fill-color: #ffe0a2; }
+.app-header .brand-tagline { color: #e3f3e9; }
+.page-welcome {
+  background: radial-gradient(ellipse at 88% 4%,#f8e7b8b5 0,transparent 34%),
+              linear-gradient(155deg,#bce2cc 0,#daf0e1 45%,#f8f4e7 100%);
+}
+.page-collect { background: transparent; }
+.welcome-title { color: #123e2d; }
+.lang-select-label { color: #1d503a; }
+.language-card {
+  border: 1px solid #99bca8;
+  background: #f8fcf9;
+  box-shadow: 0 2px 6px #153b2b0b;
+}
+.language-card.active {
+  background: #176345;
+  color: white; border-color: #104831;
+  box-shadow: 0 4px 14px #17634530;
+}
+.language-card.active .lang-card-name { color: #d9f2e3; }
+.language-card.active .lang-card-native { color: #fff; }
+.language-card.active:hover { background: #104831; }
+.feature-card { border-radius: 12px; box-shadow: 0 3px 10px #183f2e0e; }
+#feature-voice { background: #e3f3e6; border-color: #a9d3b5; }
+#feature-lang { background: #dceef0; border-color: #aad0d5; }
+#feature-secure { background: #fff0cf; border-color: #dfc484; }
+#feature-ai { background: #e9e6f5; border-color: #c8bedf; }
+#feature-voice .feature-icon,#feature-voice .feature-label { color: #155735; }
+#feature-lang .feature-icon,#feature-lang .feature-label { color: #15546a; }
+#feature-secure .feature-icon,#feature-secure .feature-label { color: #76500f; }
+#feature-ai .feature-icon,#feature-ai .feature-label { color: #514074; }
+#start-btn { box-shadow: 0 5px 14px #17634532 !important; background: linear-gradient(105deg,#15593d,#227450) !important; }
+#official-scheme-directory { background: #f6fbf7; border-color: #a8c8b4; border-top: 3px solid #3b8864; }
+.mode-btn { background: #f9fcfa; border-color: #a5c6af; }
+.mode-btn.active { background: #cfead8; border-color: #176345; }
+.applicant-form { background: #fafffb; border-color: #a9cbb6; }
+.optional-profile-heading { padding: .6rem .7rem; border-radius: 8px; background: #e3f1ea; color: #174c35; }
+.scheme-card-realistic,.catalog-card { background: #fff; border-color: #9dbfac; }
+.scheme-category-tag { display: inline-block; color: #27563f; background: #e2f1e6; border-radius: 6px; padding: .22rem .5rem; }
+.scheme-card-realistic:hover { border-color: #568f6d; }
+.scheme-result-summary > div:nth-child(1) { background: #d7eddd; border-color: #9dc6a9; }
+.scheme-result-summary > div:nth-child(2) { background: #fff0ce; border-color: #dfc285; }
+.scheme-result-summary > div:nth-child(3) { background: #e0edf4; border-color: #adc9dc; }
+.scheme-result-summary > div:nth-child(2) strong,.scheme-result-summary > div:nth-child(2) span { color: #754d0c; }
+.scheme-result-summary > div:nth-child(3) strong,.scheme-result-summary > div:nth-child(3) span { color: #22536e; }
+.guide-scheme-tab:not(.active) { background: #f4fbf7; border-color: #a5c8b2; }
+.guide-stage-btn { background: #f5fbf6; border-color: #a6c5b0; }
+.guide-stage-btn[aria-current="step"] { background: #176345; color: #fff; border-color: #104831; box-shadow: 0 3px 10px #17634522; }
+.guide-stage-btn[aria-current="step"] .guide-stage-number { color: #174c35; background: #ffe0a2; }
+.guide-stage-number { background: #d7ebdc; color: #24573e; }
+.guide-section { background: #fafffb; border-color: #a9cbb6; border-top: 4px solid #38835e; }
+.guide-section-header { padding: .65rem .7rem; border: none; border-radius: 8px; background: #dceddf; }
+.guide-section-header h4 { margin-bottom: 0; }
+.eligibility-breakdown { background: #edf7ef; }
+.criterion-row[data-status="matched"] { background: #f4fbf4; }
+.criterion-row[data-status="official_check"], .criterion-row[data-status="missing"] { background: #fffaf0; }
+.document-review-list li,.application-step-list li { border-color: #b8d4c0; }
+.chatbot-fab-icon { background-color: #fffdf1; border-radius: 50%; }
