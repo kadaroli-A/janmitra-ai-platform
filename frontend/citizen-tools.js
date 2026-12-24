@@ -1,0 +1,191 @@
+// Local, source-grounded citizen guidance. No profile is sent to a server.
+let conversationScheme = null;
+let lastGroundedAnswer = null;
+const skippedFollowUps = new Set();
+const CITIZEN_COPY = {
+ en:{follow:'One more detail may help',why:'This detail can help check:',listen:'Hear question',voice:'Answer by voice',confirm:'Confirm and update results',skip:'Skip for now',invalid:'Please choose a valid answer. We will not guess.',updated:'Results updated using your answer.',input:'Your answer',none:'Leave unanswered if you are unsure.',ask:'Ask about this scheme',print:'Print / Save checklist as PDF',checklist:'Application checklist',prepared:'Reviewed',pending:'To prepare',source:'Official site',unknown:'No verified answer in our catalog. Check the official source.',noProfile:'Check your eligibility first by entering your details. I cannot confirm eligibility without them.',choose:'In this demo, try asking for a scheme by name, such as PM-KISAN, and then ask about documents, eligibility or how to apply.',catalog:'This is a catalog entry, not a personal recommendation.',notMatch:'Your stated details do not match the checked rules.',need:'More details are needed:',match:'Your stated details match the checked rules.',verify:'Some official conditions still need verification.',saved:'No personal identifiers are included. Choose Save as PDF in the print dialog.'},
+ ta:{follow:'மேலும் ஒரு விவரம் உதவும்',why:'இந்த விவரம் இத்திட்டங்களைச் சரிபார்க்க உதவும்:',listen:'கேள்வியைக் கேளுங்கள்',voice:'குரலில் பதிலளிக்கவும்',confirm:'உறுதி செய்து முடிவுகளை மாற்று',skip:'இப்போது தவிர்க்கவும்',invalid:'சரியான பதிலைத் தேர்ந்தெடுங்கள். நாங்கள் ஊகிக்க மாட்டோம்.',updated:'உங்கள் பதிலின் அடிப்படையில் முடிவுகள் புதுப்பிக்கப்பட்டன.',input:'உங்கள் பதில்',none:'உறுதியாகத் தெரியாவிட்டால் பதில் அளிக்க வேண்டாம்.',ask:'இந்தத் திட்டத்தைப் பற்றிக் கேளுங்கள்',print:'அச்சிடு / PDF ஆக சேமி',checklist:'விண்ணப்ப ஆவணப் பட்டியல்',prepared:'பார்த்தது',pending:'தயார் செய்ய',source:'அதிகாரப்பூர்வ தளம்',unknown:'எங்கள் பட்டியலில் உறுதிப்படுத்தப்பட்ட பதில் இல்லை. அதிகாரப்பூர்வ தளத்தைப் பாருங்கள்.',noProfile:'முதலில் உங்கள் விவரங்களைக் கொடுத்து தகுதியைச் சரிபாருங்கள். அவை இல்லாமல் தகுதியை உறுதி செய்ய முடியாது.',choose:'PM-KISAN போன்ற திட்டத்தின் பெயரை முதலில் கேளுங்கள். பிறகு ஆவணங்கள், தகுதி அல்லது விண்ணப்பிப்பது பற்றி கேளுங்கள்.',catalog:'இது திட்டப் பட்டியலில் உள்ள பதிவு; தனிப்பட்ட பரிந்துரை அல்ல.',notMatch:'நீங்கள் கூறிய விவரங்கள் சரிபார்த்த விதிகளுடன் பொருந்தவில்லை.',need:'மேலும் விவரங்கள் தேவை:',match:'நீங்கள் கூறிய விவரங்கள் சரிபார்த்த விதிகளுடன் பொருந்துகின்றன.',verify:'சில விதிகளை அதிகாரப்பூர்வமாகச் சரிபார்க்க வேண்டும்.',saved:'தனிப்பட்ட அடையாள விவரங்கள் சேர்க்கப்படாது. அச்சிடும் திரையில் PDF ஆக சேமிக்கவும்.'},
+ hi:{follow:'एक और जानकारी मदद कर सकती है',why:'इन योजनाओं की जाँच में मदद मिलेगी:',listen:'प्रश्न सुनें',voice:'आवाज़ से जवाब दें',confirm:'पुष्टि करके नतीजे बदलें',skip:'अभी छोड़ें',invalid:'सही उत्तर चुनें। हम अनुमान नहीं लगाएंगे।',updated:'आपके उत्तर के आधार पर नतीजे बदले गए।',input:'आपका उत्तर',none:'यदि निश्चित नहीं हैं तो खाली छोड़ें।',ask:'इस योजना के बारे में पूछें',print:'प्रिंट / PDF में सहेजें',checklist:'आवेदन चेकलिस्ट',prepared:'देख लिया',pending:'तैयार करें',source:'आधिकारिक वेबसाइट',unknown:'हमारी सूची में सत्यापित उत्तर नहीं है। आधिकारिक स्रोत देखें।',noProfile:'पहले अपनी जानकारी देकर पात्रता जाँचें। उसके बिना पात्रता की पुष्टि नहीं कर सकते।',choose:'PM-KISAN जैसी योजना का नाम पूछें, फिर दस्तावेज़ों, पात्रता या आवेदन के बारे में पूछें।',catalog:'यह सूची की प्रविष्टि है, व्यक्तिगत सुझाव नहीं।',notMatch:'आपकी बताई जानकारी जाँची गई शर्तों से मेल नहीं खाती।',need:'और जानकारी चाहिए:',match:'आपकी जानकारी जाँची गई शर्तों से मेल खाती है।',verify:'कुछ आधिकारिक शर्तों की पुष्टि आवश्यक है।',saved:'कोई निजी पहचान विवरण नहीं जोड़ा जाता। प्रिंट स्क्रीन में PDF में सहेजें चुनें।'}
+};
+const citizenCopy = lang => CITIZEN_COPY[lang] || CITIZEN_COPY.en;
+const FOLLOW_FIELDS = {
+ income:{id:'income',key:'annualFamilyIncome',q:{en:'What is your annual family income in rupees?',ta:'உங்கள் குடும்ப ஆண்டு வருமானம் எவ்வளவு ரூபாய்?',hi:'आपकी वार्षिक पारिवारिक आय कितने रुपये है?'}},
+ govtSchoolHistory:{id:'govtschool',key:'govtSchoolHistory',q:{en:'Did you study classes 6–12 in government schools?',ta:'ஆறாம் வகுப்பு முதல் பன்னிரண்டாம் வகுப்பு வரை அரசுப் பள்ளியில் படித்தீர்களா?',hi:'क्या आपने कक्षा 6 से 12 तक सरकारी स्कूल में पढ़ाई की?'}},
+ firstGraduate:{id:'firstgraduate',key:'firstGraduate',q:{en:'Are you the first graduate in your family?',ta:'நீங்கள் குடும்பத்தின் முதல் பட்டதாரியா?',hi:'क्या आप अपने परिवार के पहले स्नातक हैं?'}},
+ familyLand:{id:'familyland',key:'familyLand',q:{en:'Does your family have registered cultivable land?',ta:'உங்கள் குடும்பத்திற்கு பதிவு செய்யப்பட்ட விவசாய நிலம் உள்ளதா?',hi:'क्या आपके परिवार के पास पंजीकृत खेती की जमीन है?'}},
+ institution:{id:'institution',key:'institutionType',q:{en:'What type of institution do you study at?',ta:'நீங்கள் எந்த வகையான கல்வி நிறுவனத்தில் படிக்கிறீர்கள்?',hi:'आप किस प्रकार के संस्थान में पढ़ते हैं?'}},
+ courseType:{id:'course',key:'courseType',q:{en:'What type of course are you studying?',ta:'நீங்கள் எந்த வகையான படிப்பைப் படிக்கிறீர்கள்?',hi:'आप किस प्रकार का पाठ्यक्रम पढ़ रहे हैं?'}}
+};
+function clearCitizenSession() {
+    conversationScheme = null; lastGroundedAnswer = null; skippedFollowUps.clear();
+    document.getElementById('chatbot-messages')?.replaceChildren();
+    const input = document.getElementById('chatbot-input'); if(input) input.value='';
+}
+function makeSmartFollowUp(lang) {
+    if (!analysisResults) return null;
+    const options = new Map(), copy=citizenCopy(lang);
+    // Required missing criteria first; optional facts are asked only for a relevant match.
+    for (const entry of [...relevantMissingSchemes(), ...personalizedSchemes()]) {
+        for (const criterion of entry.result.criterion_results || []) {
+            const f = FOLLOW_FIELDS[criterion.field], source = f && document.getElementById('input-'+f.id);
+            if(criterion.status !== 'missing' || !source || source.disabled || skippedFollowUps.has(criterion.field) ||
+                (analysisResults.profile[f.key] != null && analysisResults.profile[f.key] !== '')) continue;
+            if(!options.has(criterion.field)) options.set(criterion.field,{field:f,schemes:new Set(),required:0});
+            const o=options.get(criterion.field); o.schemes.add(entry.scheme.name[lang] || entry.scheme.name.en);
+            if(entry.result.missing_fields.includes(criterion.field)) o.required++;
+        }
+    }
+    const selected=[...options].sort((a,b)=>b[1].required-a[1].required || b[1].schemes.size-a[1].schemes.size)[0];
+    if(!selected) return null;
+    const [key,{field,schemes}] = selected, question=field.q[lang] || field.q.en;
+    const section=document.createElement('section'); section.className='smart-followup'; section.id='smart-followup';
+    const h=document.createElement('h3'); h.textContent=copy.follow;
+    const label=document.createElement('label'); label.textContent=question; label.htmlFor='followup-answer';
+    const reason=document.createElement('p'); reason.textContent=copy.why+' '+[...schemes].slice(0,3).join(', ')+(schemes.size>3?' …':'');
+    const hint=document.createElement('p'); hint.textContent=copy.none;
+    const source=document.getElementById('input-'+field.id), answer=source.cloneNode(true);
+    answer.id='followup-answer'; answer.removeAttribute('required'); answer.value='';
+    answer.setAttribute('aria-label',question);
+    answer.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+    const status=document.createElement('p'); status.className='followup-status'; status.setAttribute('role','status');
+    const actions=document.createElement('div'); actions.className='followup-actions';
+    const listen=guideAudioButton(copy.listen,copy.listen,'followup-listen',()=>speakText(lang==='ta'&&!findVoiceForLang(lang)?(document.getElementById('label-'+field.id)?.textContent||question):question,lang));
+    const microphone=guideAudioButton(copy.voice,copy.voice,'followup-voice',()=>{
+        if(activeVoiceCapture){cancelVoiceCapture();return;}
+        status.textContent='';
+        captureVoice({onTranscript:transcript=>{
+            const value=parseFollowUpAnswer(key,transcript,answer);
+            if(value===null){status.textContent=copy.invalid;return;}
+            answer.value=String(value); status.textContent=copy.confirm;
+        },onFailure:r=>status.textContent=voiceMessage(r),onFinish:()=>microphone.removeAttribute('aria-pressed')});
+        if(activeVoiceCapture) microphone.setAttribute('aria-pressed','true');
+    });
+    const submit=guideAudioButton(copy.confirm,copy.confirm,'followup-confirm',()=>{
+        if(!answer.value.trim()||!answer.checkValidity()){status.textContent=copy.invalid;return;}
+        const value=key==='income'?Number(answer.value):answer.value;
+        if(key==='income'&&(!Number.isSafeInteger(value)||value<0||value>1000000000)){status.textContent=copy.invalid;return;}
+        if(key!=='income'&&![...source.options].some(o=>o.value===value&&o.value)){status.textContent=copy.invalid;return;}
+        source.value=String(value); collectedProfile[field.key]=value;
+        analysisResults=evaluateDemoSchemes({...analysisResults.profile,[field.key]:value},lang);
+        guideReview.clear(); activeGuideSchemeIndex=0;
+        goToExplanations(true); showToast('✓',copy.updated);
+    });
+    const skip=guideAudioButton(copy.skip,copy.skip,'followup-skip',()=>{
+        skippedFollowUps.add(key); goToExplanations(true);
+    });
+    actions.append(listen,microphone,submit,skip);
+    section.append(h,label,reason,hint,answer,status,actions); return section;
+}
+function parseFollowUpAnswer(key,text,control) {
+    if (key==='income') {
+        // Accept a single explicit annual amount; don't truncate compound amounts
+        // or ranges when speech recognition returns an ambiguous answer.
+        const words={'ஒரு':'1','ஒன்று':'1','இரண்டு':'2','ரெண்டு':'2','மூன்று':'3','மூணு':'3','நான்கு':'4','நாலு':'4','ஐந்து':'5','அஞ்சு':'5','ஆறு':'6','ஏழு':'7','எட்டு':'8','ஒன்பது':'9','பத்து':'10','एक':'1','दो':'2','तीन':'3','चार':'4','पाँच':'5','पांच':'5','छह':'6','सात':'7','आठ':'8','नौ':'9','दस':'10'};
+        const normalized=String(text).trim().replace(/[.!?।]+$/u,'').replace(/^(\S+)(?=\s)/u,w=>words[w]||w);
+        if(!/^(?:(?:₹|rs\.?|rupees?)\s*)?(?:[0-9௦-௯०-९][0-9௦-௯०-९,]*(?:\.[0-9௦-௯०-९]+)?|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:lakhs?|lacs?|crores?|thousand|லட்சம்|லட்ச|லக்ஷம்|கோடி|ஆயிரம்|लाख|करोड़|हज़ार|हजार)?$/iu.test(normalized))return null;
+        return parseAnnualFamilyIncome(normalized,{bare:true});
+    }
+    const input=text.trim().toLocaleLowerCase().replace(/[.!?।]+$/u,'');
+    if(['yes','ஆம்','ஆமாம்','ஆமா','हाँ','हां','aama','ama'].includes(input)&&['govtSchoolHistory','firstGraduate','familyLand'].includes(key))return 'yes';
+    if(['no','இல்லை','இல்ல','नहीं','नही','illa','illai'].includes(input)&&['govtSchoolHistory','firstGraduate','familyLand'].includes(key))return 'no';
+    const opt=[...control.options].find(o=>o.value && [o.textContent.trim().toLowerCase(),o.value.toLowerCase()].includes(input));
+    if(opt)return opt.value;
+    if(key==='institution'){
+        const aliases={government:['government college','அரசு','அரசு கல்லூரி','सरकारी'],aided:['government aided','government-aided college','அரசு உதவி பெறும்','सरकारी सहायता प्राप्त'],private:['private college','தனியார்','தனியார் கல்லூரி','निजी']};
+        return Object.entries(aliases).find(([,a])=>a.includes(input))?.[0]||null;
+    }
+    return null;
+}
+function schemeGuideFacts(scheme,result,lang) {
+    const base=typeof SCHEME_GUIDES==='undefined'?null:SCHEME_GUIDES[scheme.id];
+    const senior=result?.unchecked_fields?.includes('seniorPmjay');
+    const data=senior?base?.variants?.seniorPmjay:base, copy=resultCopy(lang);
+    return {data, variant:senior?'senior':'base',
+        docs:data?.documents?.[lang]?.length?data.documents[lang]:[copy.docsUnknown],
+        apply:data?.apply?.[lang]?.length?data.apply[lang]:[copy.applyUnknown],
+        docsVerified:!!data?.documents?.[lang]?.length,
+        website:schemeWebsiteUrl(scheme,scheme.officialUrl,result),
+        source:safePublicUrl(data?.sourceUrl)||safePublicUrl(scheme.officialUrl)};
+}
+function queryIntent(query) {
+    if (/eligib|qualif|can i get|do i get|am i eligible|kidaikkuma|kedaikuma|தகுதி|கிடைக்குமா|பெற முடியுமா|पात्र|योग्य|मिल सकती|मिल सकता/iu.test(query))return 'eligibility';
+    if (/documents?|certificates?|proof|ஆவண|சான்று|ஆவணம்|document enna|दस्तावेज|प्रमाणपत्र/iu.test(query))return 'documents';
+    if (/apply|application|register|registration|website|official link|விண்ணப்ப|எங்கு|எப்படி|enga apply|epdi apply|आवेदन|पंजीकरण|कहाँ|कैसे/iu.test(query))return 'apply';
+    if (/benefit|amount|how much|எவ்வளவு|தொகை|நன்மை|லாபம்|लाभ|राशि|कितना/iu.test(query))return 'overview';
+    return null;
+}
+function localSchemeAnswer(query,lang) {
+    lastGroundedAnswer=null;
+    const copy=citizenCopy(lang), intent=queryIntent(query);
+    let scheme=findSchemeByName(query);
+    // The legacy laptop entry is retained for browsing; ordinary current laptop
+    // questions should use the specific current rollout, unless history is asked.
+    if(scheme?.id==='tn-free-laptop'&&!/old|previous|historic|201[0-9]|பழைய|पुरान/i.test(query)) scheme=VERIFIED_SCHEMES['vetri-laptop'];
+    if(!scheme && /(?:laptop|மடிக்கணினி|லேப்டாப்|लैपटॉप)/iu.test(query) && /(?:scheme|திட்டம்|योजना|கிடைக்குமா|eligible|apply)/iu.test(query)) scheme=VERIFIED_SCHEMES['vetri-laptop'];
+    // Context is limited to clear follow-up requests, not an unidentified new scheme.
+    if(!scheme && intent && conversationScheme && !/\b(?:another|other|different|new scheme)\b|வேறு|மற்ற திட்டம்|दूसरी योजना/iu.test(query) && query.length<100) {
+        const normalized=query.toLowerCase().trim();
+        const cleaned=normalized.replace(/[?!.,।]+$/u,'').trim();
+        const follow=/^(?:where (?:do|can|should) i apply(?: for (?:it|this))?|how (?:do|can|should) i apply(?: for (?:it|this))?|how to apply|what (?:documents|certificates)(?: do i need| are required)?|which documents|documents?|required documents|am i eligible(?: for (?:it|this))?|can i get it|do i qualify|eligibility|benefits?|how much(?: is it)?|official (?:site|website|link)|apply|எங்கு விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிப்பது|எங்கே விண்ணப்பிப்பது|என்ன ஆவணங்கள்(?: தேவை)?|ஆவணங்கள்|எனக்கு கிடைக்குமா|தகுதி|எவ்வளவு|enga apply(?: pannanum)?|epdi apply(?: pannanum)?|document enna|कहाँ आवेदन करूँ|कैसे आवेदन करें|कौन से दस्तावेज़|दस्तावेज़|क्या मैं पात्र हूँ|पात्रता|आवेदन)$/iu;
+        if(follow.test(cleaned))scheme=conversationScheme;
+    }
+    if(!scheme){
+        if(intent==='eligibility'&&analysisResults&&/^(?:what schemes|which schemes|am i eligible|என்ன திட்டங்கள்|எந்த திட்டம்|எனக்கு என்ன|कौन सी योजनाएँ)/iu.test(query.trim())){
+            const names=personalizedSchemes().map(e=>e.scheme.name[lang]||e.scheme.name.en);
+            return [names.length?matchLabel(lang)+': '+names.join(', '):resultCopy(lang).empty,demoDisclaimer(lang)].join('\n\n');
+        }
+        return copy.choose;
+    }
+    conversationScheme=scheme;
+    const result=analysisResults?checkEligibility(analysisResults.profile,scheme,lang):null;
+    const facts=schemeGuideFacts(scheme,result,lang), title=scheme.name[lang]||scheme.name.en;
+    lastGroundedAnswer={website:facts.website||facts.source,audioItems:intent==='documents'?facts.docs:intent==='apply'?facts.apply:null};
+    let body;
+    if(intent==='documents')body=resultCopy(lang).documents+':\n'+facts.docs.map(x=>'• '+x).join('\n');
+    else if(intent==='apply')body=resultCopy(lang).apply+':\n'+facts.apply.map((x,i)=>(i+1)+'. '+x).join('\n');
+    else if(intent==='eligibility'){
+        if(!result) body=copy.noProfile;
+        else {
+            const status={eligible:copy.match,verify_official:copy.verify,need_more_info:copy.need,not_eligible:copy.notMatch,catalog_only:copy.catalog}[result.status]||copy.unknown;
+            body=[status,result.explanation,...(result.criterion_results||[]).filter(c=>c.status==='missing').map(c=>guideCopy(lang).labels[c.field]||'').filter(Boolean)].filter(Boolean).join('\n');
+        }
+    }else body=scheme.description[lang]||scheme.description.en;
+    return [title,body,copy.source+': '+(facts.website||facts.source||copy.unknown),demoDisclaimer(lang)].join('\n\n');
+}
+function addCitizenGuideTools(scheme,result,lang){
+    document.getElementById('citizen-guide-tools')?.remove();
+    const copy=citizenCopy(lang);
+    const panel=document.createElement('div'); panel.id='citizen-guide-tools'; panel.className='citizen-guide-tools';
+    const ask=guideAudioButton(copy.ask,copy.ask,'ask-guide-scheme',()=>{
+        conversationScheme=scheme;
+        if(!chatbotOpen)toggleChatbot();
+        document.getElementById('chatbot-input').focus();
+        addChatbotMessage(localSchemeAnswer(scheme.id,lang),'bot',false,lastGroundedAnswer);
+    });
+    const print=guideAudioButton(copy.print,copy.print,'print-checklist',()=>printApplicationChecklist(scheme,result,lang));
+    const hint=document.createElement('p'); hint.textContent=copy.saved;
+    panel.append(ask,print,hint);document.getElementById('guide-stage-actions').after(panel);
+}
+function printApplicationChecklist(scheme,result,lang){
+    const copy=citizenCopy(lang), facts=schemeGuideFacts(scheme,result,lang);
+    document.getElementById('citizen-print-sheet')?.remove();
+    const sheet=document.createElement('article');sheet.id='citizen-print-sheet';sheet.lang=lang;
+    const add=(tag,str)=>{const el=document.createElement(tag);el.textContent=str;sheet.appendChild(el);return el;};
+    add('h1','JanMitra AI · '+copy.checklist);
+    add('h2',scheme.name[lang]||scheme.name.en);
+    add('p',demoDisclaimer(lang));
+    const resultLabel=result.status==='eligible'?copy.match:copy.verify;
+    add('p',resultLabel+' '+result.explanation);
+    add('h3',resultCopy(lang).documents);
+    const reviewed=guideReview.get(scheme.id+':'+lang+':'+facts.variant)||new Set();
+    const docs=document.createElement('ul');
+    facts.docs.forEach((doc,i)=>{const li=document.createElement('li');li.textContent=(facts.docsVerified?'['+(reviewed.has(i)?'x':' ')+'] ':'')+doc;docs.append(li);});sheet.append(docs);
+    add('h3',resultCopy(lang).apply);
+    const steps=document.createElement('ol');facts.apply.forEach(step=>{const li=document.createElement('li');li.textContent=step;steps.append(li);});sheet.append(steps);
+    for(const url of [...new Set([facts.website,facts.source].filter(Boolean))]){
+        const p=add('p',copy.source+': '); const link=document.createElement('a');link.href=url;link.textContent=url;p.append(link);
+    }
+    document.body.append(sheet);stopSpeech();
+    window.addEventListener('afterprint',()=>sheet.remove(),{once:true});
+    window.print();
+}

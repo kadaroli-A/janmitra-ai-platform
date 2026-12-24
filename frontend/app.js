@@ -451,6 +451,7 @@ function initKeyboardHandlers() {
 function selectLanguage(lang) {
     cancelVoiceCapture();
     setVoiceNotice(null);
+    if (currentLang !== lang) clearCitizenSession();
     currentLang = lang;
     document.querySelectorAll('.language-card').forEach(card => {
         card.classList.toggle('active', card.dataset.lang === lang);
@@ -937,6 +938,7 @@ function runAgentAnalysis() {
         }
         
         guideReview.clear();
+        clearCitizenSession();
         analysisResults = evaluateDemoSchemes(profile, lang);
 
         // Hide analyzing container
@@ -944,7 +946,7 @@ function runAgentAnalysis() {
         
         // Navigate to results page (Page 4)
         setTimeout(() => {
-            goToExplanations();
+            goToExplanations(true);
         }, 500);
     }, 3200);
 }
@@ -1732,7 +1734,7 @@ function getShortIneligibleReason(result, lang) {
 // ============================================
 //  PAGE 4: Human AI Explanation
 // ============================================
-function goToExplanations() {
+function goToExplanations(announceFollowUp = false) {
     navigateToPage(4);
     if (!analysisResults) return;
     const lang = currentLang;
@@ -1757,7 +1759,10 @@ function goToExplanations() {
     edit.className = 'scheme-listen-btn';
     edit.textContent = copy.edit;
     edit.onclick = () => { navigateToPage(2); selectInputMode('manual', false); document.getElementById('input-age')?.focus(); };
-    container.append(title, notice, makeResultSummary(entries,lang), cards);
+    container.append(title, notice, makeResultSummary(entries,lang));
+    const followUp = makeSmartFollowUp(lang);
+    if (followUp) container.appendChild(followUp);
+    container.appendChild(cards);
     const missingSection = makeMissingSchemeSection(lang, edit.onclick);
     if (missingSection) container.appendChild(missingSection);
     container.append(edit, makeOfficialSchemeLink(lang));
@@ -1777,6 +1782,7 @@ function goToExplanations() {
     document.getElementById('scam-input').placeholder = t('scamPlaceholder', lang);
     document.getElementById('scam-verify-btn').textContent = t('scamVerifyBtn', lang);
     title.focus();
+    if (announceFollowUp && followUp) followUp.querySelector('.followup-listen')?.click();
 }
 
 function createExplanationCard(scheme, result, statusIcon, index, lang) {
@@ -1980,6 +1986,7 @@ function renderGuideContent(scheme, result, profile, lang) {
     const statusSource = makeStatusSource(scheme, lang);
     if (statusSource) how.appendChild(statusSource);
     setupGuideStages(lang);
+    addCitizenGuideTools(scheme,result,lang);
     title.focus();
 }
 
@@ -2016,7 +2023,7 @@ function toggleChatbot() {
         // Add welcome message if empty
         const msgs = document.getElementById('chatbot-messages');
         if (msgs.children.length === 0) {
-            addChatbotMessage(t('chatbotWelcome', currentLang), 'bot');
+            addChatbotMessage(citizenCopy(currentLang).choose, 'bot');
         }
     } else {
         panel.classList.add('hidden');
@@ -2026,7 +2033,7 @@ function toggleChatbot() {
     }
 }
 
-function addChatbotMessage(text, sender, readAloud = true) {
+function addChatbotMessage(text, sender, readAloud = true, grounded = null) {
     const msgs = document.getElementById('chatbot-messages');
     const div = document.createElement('div');
     div.className = `chatbot-msg chatbot-msg-${sender}`;
@@ -2036,102 +2043,48 @@ function addChatbotMessage(text, sender, readAloud = true) {
     div.appendChild(bubble);
     if (sender === 'bot') {
         const lang = currentLang;
+        if (grounded?.website && safePublicUrl(grounded.website)) {
+            const source = document.createElement('a');
+            source.href = grounded.website;
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+            source.className = 'chatbot-official-link';
+            source.textContent = citizenCopy(lang).source;
+            bubble.append(document.createElement('br'), source);
+        }
         const replay = document.createElement('button');
         replay.type = 'button';
         replay.className = 'chatbot-replay';
         replay.textContent = (PLAYBACK_LABELS[lang] || PLAYBACK_LABELS.en).replay;
-        replay.addEventListener('click', () => speakText(text, lang));
+        replay.addEventListener('click', () => readGroundedReply(text,lang,grounded));
         div.appendChild(replay);
     }
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
-    if (sender === 'bot' && readAloud) speakText(text, currentLang);
+    if (sender === 'bot' && readAloud) readGroundedReply(text,currentLang,grounded);
 }
 
-function getJanmitraApiBase() {
-    const configured = window.JANMITRA_API_BASE_URL;
-    if (configured === '/') return window.location.origin;
-    if (configured) {
-        try {
-            const url = new URL(configured);
-            if (url.protocol === 'https:' ||
-                (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))) {
-                return url.origin;
-            }
-        } catch (_) { /* fall back to the local scheme catalog */ }
-        return '';
-    }
-    return ['localhost', '127.0.0.1'].includes(window.location.hostname)
-        ? 'http://127.0.0.1:8000' : '';
+function readGroundedReply(text,lang,grounded) {
+    // On devices without Tamil TTS, use the existing scheme-specific recordings
+    // for verified documents/steps rather than reading an unrelated prompt.
+    if(lang==='ta'&&!findVoiceForLang(lang)&&grounded?.audioItems?.length &&
+        grounded.audioItems.every(item=>typeof TAMIL_PROMPT_AUDIO!=='undefined'&&TAMIL_PROMPT_AUDIO[item.trim()])) {
+        speakGuideSequence(grounded.audioItems,lang);
+    } else speakText(text,lang);
 }
 
-async function sendChatbotMessage() {
+function sendChatbotMessage() {
     const input = document.getElementById('chatbot-input');
-    const button = document.getElementById('chatbot-send');
     const text = input.value.trim();
-    if (!text || aiRequestRunning) return;
+    if (!text) return;
     input.value = '';
     addChatbotMessage(text, 'user');
-    const lang = currentLang;
-    const fallback = () => addChatbotMessage(processChatbotQuery(text, lang), 'bot');
-    const base = getJanmitraApiBase();
-    // Named schemes and demo profile questions use local text and never need the cloud.
-    if (!base || findSchemeByName(text) ||
-        (analysisResults && /eligib|पात्र|தகுதி/i.test(text))) {
-        fallback();
-        return;
-    }
-    aiRequestRunning = true;
-    if (button) button.disabled = true;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    try {
-        const response = await fetch(base + '/ask-ai', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ language: lang, input: { question: text } }),
-            signal: controller.signal,
-        });
-        if (!response.ok) throw new Error('Assistant unavailable');
-        const data = await response.json();
-        if (typeof data.response !== 'string' || !data.response.trim()) {
-            throw new Error('Empty assistant response');
-        }
-        const hasAudio = typeof data.audio === 'string' && /^speech_[a-f0-9]{32}\.mp3$/.test(data.audio);
-        addChatbotMessage(data.response, 'bot', !hasAudio);
-        if (hasAudio) {
-            stopSpeech();
-            const audio = new Audio(base + '/audio/' + encodeURIComponent(data.audio));
-            currentAudio = audio;
-            const fallbackAudio = () => { if (currentAudio === audio) speakText(data.response, lang); };
-            audio.onended = () => { if (currentAudio === audio) stopSpeech(); };
-            audio.onerror = fallbackAudio;
-            showPlaybackStatus('playing', lang);
-            audio.play().catch(fallbackAudio);
-        }
-    } catch (_) {
-        fallback();
-    } finally {
-        clearTimeout(timer);
-        aiRequestRunning = false;
-        if (button) button.disabled = false;
-    }
+    const response=processChatbotQuery(text,currentLang);
+    addChatbotMessage(response,'bot',true,lastGroundedAnswer);
 }
 
 function processChatbotQuery(query, lang) {
-    const scheme = findSchemeByName(query);
-    if (scheme) {
-        const official = lang === 'hi' ? 'आधिकारिक वेबसाइट' : lang === 'ta' ? 'அதிகாரப்பூர்வ தளம்' : 'Official site';
-        return [scheme.name[lang], scheme.description[lang], official + ': ' + scheme.officialUrl,
-            demoDisclaimer(lang)].join('\n\n');
-    }
-    if (analysisResults && /eligib|पात्र|தகுதி/i.test(query)) {
-        const names = personalizedSchemes().map(e => e.scheme.name[lang]).join(', ');
-        return [names ? matchLabel(lang) + ': ' + names : '', demoDisclaimer(lang)].filter(Boolean).join('\n');
-    }
-    return lang === 'hi' ? 'स्थानीय डेमो में योजना का नाम पूछें, जैसे PM-KISAN।' :
-        lang === 'ta' ? 'இந்த மாதிரியில் PM-KISAN போன்ற திட்டத்தின் பெயரைக் கேட்டுப் பாருங்கள்.' :
-        'In this demo, try asking for a scheme by name, such as PM-KISAN.';
+    return localSchemeAnswer(query, lang);
 }
 
 function toggleChatbotMic() {
@@ -2160,6 +2113,7 @@ function restartFlow() {
     document.getElementById('ai-detected-card')?.classList.add('hidden');
     setVoiceNotice(null);
     resetConversationState();
+    clearCitizenSession();
     collectedRawText = '';
     analysisResults = null;
     guideReview.clear();
@@ -2578,8 +2532,3 @@ navigateToPage = function(pageNum) {
     }
     return originalNavigateToPage.apply(this, arguments);
 };
-// ============================================
-// BACKEND AI CONNECTION
-// ============================================
-
-let aiRequestRunning = false;

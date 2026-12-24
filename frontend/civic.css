@@ -253,3 +253,34 @@ body {
 .criterion-row[data-status="official_check"], .criterion-row[data-status="missing"] { background: #fffaf0; }
 .document-review-list li,.application-step-list li { border-color: #b8d4c0; }
 .chatbot-fab-icon { background-color: #fffdf1; border-radius: 50%; }
+
+/* Citizen follow-up and print checklist */
+.smart-followup {
+    padding: 1rem; margin: 1rem 0 1.4rem; border: 1px solid #b7d3c0;
+    background: #f4faf3; border-radius: 16px; color: #19382d;
+}
+.smart-followup h3 { margin: 0 0 .6rem; color: #185c42; font-size: 1.15rem; }
+.smart-followup label { display: block; font-weight: 700; font-size: 1rem; }
+.smart-followup p { margin: .45rem 0; font-size: .9rem; line-height: 1.6; }
+.smart-followup .form-input, .smart-followup .form-select { margin: .4rem 0; width: 100%; }
+.followup-actions, .citizen-guide-tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.followup-actions button, .citizen-guide-tools button { min-height: 44px; white-space: normal; }
+.followup-actions .followup-confirm, .citizen-guide-tools .print-checklist { color: white; background: #185c42; border: 1px solid #185c42; }
+.citizen-guide-tools { margin: 1rem 0; }
+.citizen-guide-tools p { flex-basis: 100%; color: #425e50; font-size: .85rem; }
+.chatbot-msg-bubble { white-space: pre-wrap; overflow-wrap: anywhere; }
+#citizen-print-sheet { display: none; }
+@media print {
+    body:has(#citizen-print-sheet) > *:not(#citizen-print-sheet) { display: none !important; }
+    body:has(#citizen-print-sheet) { background: white !important; color: black !important; overflow: visible !important; min-height: 0 !important; }
+    #citizen-print-sheet { display: block !important; color: black !important; background: white !important;
+        font-family: system-ui, 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif; font-size: 11pt; line-height: 1.6; padding: 0; }
+    #citizen-print-sheet h1 { font-size: 20pt; margin-bottom: .6em; }
+    #citizen-print-sheet h2 { font-size: 16pt; margin-bottom: .6em; }
+    #citizen-print-sheet h3 { font-size: 13pt; margin-top: 1em; break-after: avoid; }
+    #citizen-print-sheet ul, #citizen-print-sheet ol { padding-left: 1.5em; }
+    #citizen-print-sheet li { margin-bottom: .5em; break-inside: avoid; }
+    #citizen-print-sheet a { color: black; overflow-wrap: anywhere; }
+    @page { margin: 16mm; }
+}
+.chatbot-official-link { display: inline-block; color: #126044; text-decoration: underline; padding-top: .3rem; }

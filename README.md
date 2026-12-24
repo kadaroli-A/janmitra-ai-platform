@@ -63,9 +63,9 @@ python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 
 - `GET /health` checks whether the API is running.
 - `POST /ask-ai` takes `{"language":"en","input":{"question":"Your question"}}` and returns text plus an optional audio filename. It does not calculate eligibility.
-- To opt in to Bedrock locally, use your own configured AWS credentials and access to the model, then set `JANMITRA_BEDROCK_ENABLED=1`. `AWS_REGION` and `JANMITRA_MODEL_ID` override the defaults. This integration expects the Meta Llama prompt/response format. Cloud calls may cost money; nothing is sent by the static demo unless an explanation service is configured and used.
+- To opt in to Bedrock locally, use your own configured AWS credentials and access to the model, then set `JANMITRA_BEDROCK_ENABLED=1`. `AWS_REGION` and `JANMITRA_MODEL_ID` override the defaults. This integration expects the Meta Llama prompt/response format. Cloud calls may cost money; the static demo keeps profile and Q&A logic local.
 - Optional English Polly audio: `JANMITRA_POLLY_ENABLED=1`. Tamil and Hindi may use browser speech when supported. Text is retained when audio fails.
-- For a hosted frontend, leave the optional API unset for a local-catalog-only site. To explicitly enable a hosted API, set `window.JANMITRA_API_BASE_URL` in `frontend/config.js` to its HTTPS origin (or `/` for same-origin), and set `JANMITRA_ALLOWED_ORIGINS` on the API to the approved frontend origins. Do not expose the optional service publicly without authentication, rate limits, and an audio-retention policy. Never commit credentials.
+- The optional API remains available for separately authorized integration or local testing. The browser assistant uses the bundled catalog and rules rather than an ungrounded cloud response. Do not expose the optional service publicly without authentication, rate limits, and an audio-retention policy. Never commit credentials.
 
 The checked-in demo does not include live WhatsApp, vector retrieval, or a public AWS endpoint.
 
@@ -86,6 +86,7 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/browser_smoke.py
 python tests/voice_smoke.py
+python tests/citizen_tools_smoke.py
 ```
 
 The smoke test blocks external traffic and uses synthetic profiles. Set `JANMITRA_TEST_CHROMIUM` to test with an existing headless Chromium binary instead.
@@ -106,3 +107,8 @@ To test a physical microphone, open the demo in a compatible browser, allow the 
 ### Citizen-friendly interface
 
 The cream-and-green interface offers readable multilingual controls, status-labelled cards and a separate conditional-information list (not recommendations). Personalized application preparation is divided into Eligibility, Documents and How to Apply; voice controls and checklist progress are retained across stages. Navigation cancels audio without altering reviewed document items. No government approval or submission is implied.
+
+
+### Guided follow-ups and scheme questions
+
+After results, JanMitra asks one relevant missing fact at a time. Voice answers are shown for confirmation before recalculating; users can type, choose an answer or skip. Unknown facts remain unknown. The catalog-grounded assistant remembers the last named scheme for supported follow-up questions about eligibility, documents and application steps; unsupported questions prompt users to name a catalog scheme. Answers include official links, use the current self-reported profile where relevant, and do not submit forms or send the profile to the backend. This is a deterministic catalog assistant, not a live generative model. In a scheme guide, choose **Print / Save checklist as PDF** and use the browser print dialog to save a printable, multilingual copy with document review marks, steps and official links, excluding personal identifiers.
