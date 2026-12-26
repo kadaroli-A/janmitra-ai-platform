@@ -558,7 +558,7 @@ function clearPersonalizedView() {
     activeGuideSchemeIndex = 0;
 }
 
-function navigateToPage(pageNum) {
+function navigateToPage(pageNum, preserveSpeech = null) {
     cancelPendingAnalysis();
     document.getElementById('citizen-print-sheet')?.remove();
     if (pageNum === 2 && currentPage >= 3) {
@@ -570,7 +570,9 @@ function navigateToPage(pageNum) {
         if (chatbotOpen) toggleChatbot(false);
     }
     cancelVoiceCapture();
-    stopSpeech();
+    // A submitted profile's thank-you narration is allowed to finish across
+    // the automatic progress/results transitions, never on manual navigation.
+    if (!preserveSpeech || activeSpeech !== preserveSpeech) stopSpeech();
     for (let i = 1; i <= 5; i++) {
         const page = document.getElementById(`page-${i}`);
         if (page) { page.classList.add('hidden'); page.classList.remove('active'); }
@@ -972,9 +974,9 @@ function cancelAnalysisAndEdit() {
     document.getElementById('input-age')?.focus();
 }
 
-function runAgentAnalysis() {
+function runAgentAnalysis(announcement = null) {
     if (currentPage !== 2) return;
-    navigateToPage(3);
+    navigateToPage(3, announcement?.session);
     const generation = analysisGeneration;
     const profile = { ...collectedProfile };
     const lang = currentLang;
@@ -995,8 +997,9 @@ function runAgentAnalysis() {
     setAssistantState('thinking');
     setFloatingAssistantState('robotThinking');
     
-    // Voice announcement
-    speakText(t('analyzingDesc', lang), lang);
+    // Form submission already announces eligibility analysis. Do not replace
+    // its first spoken chunk with a second announcement mid-sentence.
+    if (!announcement) speakText(t('analyzingDesc', lang), lang);
     
     // Animate progress steps sequentially
     const steps = [
@@ -1054,7 +1057,7 @@ function runAgentAnalysis() {
         
         // Navigate to results page (Page 4)
         scheduleAnalysisStep(() => {
-            goToExplanations(true);
+            goToExplanations(true, announcement);
         }, 500, generation);
     }, 3200, generation);
 }
@@ -1847,9 +1850,9 @@ function getShortIneligibleReason(result, lang) {
 // ============================================
 //  PAGE 4: Human AI Explanation
 // ============================================
-function goToExplanations(announceFollowUp = false) {
+function goToExplanations(announceFollowUp = false, announcement = null) {
     if (!analysisResults) return;
-    navigateToPage(4);
+    navigateToPage(4, announcement?.session);
     const lang = currentLang;
     const copy = resultCopy(lang);
     const container = document.getElementById('explanation-cards');
@@ -1895,7 +1898,20 @@ function goToExplanations(announceFollowUp = false) {
     document.getElementById('scam-input').placeholder = t('scamPlaceholder', lang);
     document.getElementById('scam-verify-btn').textContent = t('scamVerifyBtn', lang);
     title.focus();
-    if (announceFollowUp && followUp) followUp.querySelector('.followup-listen')?.click();
+    if (announceFollowUp && followUp) {
+        const generation = analysisGeneration;
+        const announce = () => {
+            if (currentPage === 4 && generation === analysisGeneration && followUp.isConnected
+                && !activeVoiceCapture && !activeSpeech) followUp.querySelector('.followup-listen')?.click();
+        };
+        if (announcement?.session && activeSpeech === announcement.session) {
+            // Render the results now, but wait for the complete voice message.
+            // A user Stop/edit/navigation cancels speech without this callback.
+            announcement.whenFinished = announce;
+        } else if (!announcement || announcement.finished || !announcement.session) {
+            announce();
+        }
+    }
 }
 
 function createExplanationCard(scheme, result, statusIcon, index, lang) {
@@ -2368,12 +2384,17 @@ function submitApplicantForm() {
         ? `நன்றி${name ? ' '+name : ''}. இப்போது உங்களுக்கான திட்டங்களை பகுப்பாய்வு செய்கிறேன்.`
         : `Thank you${name ? ' '+name : ''}. Now analyzing schemes for you.`;
     
-    speakText(confirmMsg, currentLang);
-    
-    // Only one submitted profile can navigate to analysis, and leaving this
-    // page cancels the delayed transition.
+    // Only one submitted profile can navigate to analysis. Keep its speech
+    // session alive during the automatic transition but cancel stale submits
+    // and stale speech on edits, reset, explicit Stop or user navigation.
     cancelPendingAnalysis();
-    scheduleAnalysisStep(runAgentAnalysis, 800);
+    const announcement = {session: null, finished: false, whenFinished: null};
+    speakText(confirmMsg, currentLang, () => {
+        announcement.finished = true;
+        announcement.whenFinished?.();
+    });
+    announcement.session = activeSpeech;
+    scheduleAnalysisStep(() => runAgentAnalysis(announcement), 800);
 }
 
 // Update form labels when language changes

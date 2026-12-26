@@ -259,5 +259,33 @@ function session() {
         assert.deepEqual(s.errors,[]);s.close();
     }
     console.log('PASS: changed citizen profile clears the earlier scam lookup and private text');
+    {
+        const s=session();s.manual({name:'Synthetic Citizen'});
+        s.read(`var spoken=[],cancels=0;
+            synthesis={getVoices:()=>[{lang:'en-IN',name:'English Female'}],
+                speak(u){spoken.push(u);u.onstart?.();},cancel(){cancels++;}};
+            window.SpeechSynthesisUtterance=class {constructor(text){this.text=text;}};
+        `);
+        s.w.submitApplicantForm();
+        assert.match(s.read('spoken[0].text'),/Thank you/);
+        const announcement=s.read('activeSpeech');
+        s.advance(900);
+        assert.equal(s.page(),'page-3');
+        assert.equal(s.read('activeSpeech'),announcement,'page 3 must not cancel the thank-you utterance');
+        assert.equal(s.read('spoken.length'),1);
+        // The result UI should arrive without waiting on a slow device voice.
+        s.advance(4000);
+        assert.equal(s.page(),'page-4');
+        assert.equal(s.read('activeSpeech'),announcement,'results and follow-up must not interrupt confirmation');
+        assert.equal(s.read('spoken.length'),1);
+        s.read('spoken[0].onend()');s.advance(0);
+        assert.match(s.read('spoken[1].text'),/analyzing schemes/i);
+        s.read('spoken[1].onend()');s.advance(0);
+        assert.equal(s.read('spoken.length'),3,'follow-up is read once after the complete announcement');
+        assert.match(s.read('spoken[2].text'),/income/i);
+        assert.deepEqual(s.errors,[]);s.close();
+    }
+    console.log('PASS: thank-you and analysis narration completes uninterrupted before automatic follow-up');
+
 
 })().catch(error=>{console.error(error);process.exitCode=1;});
