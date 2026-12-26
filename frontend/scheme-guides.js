@@ -762,3 +762,117 @@ for (const item of SCHEME_EXPANSION) {
         documentsSourceUrl: item.documentsSourceUrl
     };
 }
+
+// Browse-only and historical entries also need useful, scheme-specific guidance.
+// All identity, banking and application data belong on the official service,
+// never inside the JanMitra checklist.
+Object.assign(SCHEME_GUIDES, {
+  "pmay": {
+    sourceUrl: "https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U-2.pdf",
+    documentsSourceUrl: "https://pmay-urban.gov.in/uploads/guidelines/AHP-SOP.pdf",
+    apply: {
+      en: ["Check the PMAY-U 2.0 conditions for urban households, including income, housing ownership and previous assistance. Choose the appropriate housing route with your urban local body.", "Apply via the official PMAY-U portal or ask the urban local body for help. Approval depends on department or lender verification."],
+      ta: ["நகர்ப்புற PMAY-U 2.0 திட்டத்தின் வருமானம், வீட்டு உரிமை, ஏற்கெனவே பெற்ற உதவி ஆகிய விதிகளைச் சரிபார்க்கவும். நகராட்சி மூலம் பொருத்தமான வீட்டுத் திட்டப் பிரிவைத் தேர்வு செய்யுங்கள்.", "அதிகாரப்பூர்வ PMAY-U தளத்தில் விண்ணப்பிக்கவும் அல்லது நகராட்சியின் உதவியைப் பெறவும். துறை அல்லது வங்கியின் சரிபார்ப்புக்குப் பிறகே ஒப்புதல் கிடைக்கும்."],
+      hi: ["शहरी PMAY-U 2.0 की आय, मकान स्वामित्व और पूर्व सहायता की शर्तें जाँचें। नगर निकाय से उपयुक्त आवास घटक चुनें।", "आधिकारिक PMAY-U पोर्टल या नगर निकाय से आवेदन करें। विभाग या ऋणदाता की जाँच के बाद ही मंजूरी मिलेगी।"]
+    },
+    documents: {
+      en: ["Applicant and family Aadhaar details for official submission only", "Income evidence and bank details", "Land or housing evidence for the selected component, as requested by the authority"],
+      ta: ["விண்ணப்பதாரர் மற்றும் குடும்ப ஆதார் விவரங்கள் (அரசு விண்ணப்பத்தில் மட்டும்)", "வருமான ஆதாரம் மற்றும் வங்கி விவரம்", "தேர்ந்தெடுத்த பிரிவுக்கு அதிகாரி கேட்கும் நிலம் அல்லது வீட்டு ஆதாரம்"],
+      hi: ["आवेदक और परिवार के आधार विवरण केवल आधिकारिक आवेदन में", "आय प्रमाण और बैंक विवरण", "चुने गए घटक के अनुसार प्राधिकारी द्वारा माँगा गया भूमि या आवास प्रमाण"]
+    }
+  },
+  "pmjdy": {
+    sourceUrl: "https://pmjdy.gov.in/scheme",
+    apply: {
+      en: ["If you do not have a bank account, visit a bank branch or Bank Mitra and ask about opening a PMJDY basic savings account.", "Complete the bank's account-opening and KYC process; ask the bank to confirm any applicable facilities and conditions."],
+      ta: ["வங்கிக் கணக்கு இல்லையெனில் அருகிலுள்ள வங்கி அல்லது வங்கி மித்ராவிடம் PMJDY அடிப்படை சேமிப்புக் கணக்கைப் பற்றிக் கேளுங்கள்.", "வங்கியின் கணக்குத் தொடக்கப் படிவம் மற்றும் KYC சரிபார்ப்பை முடிக்கவும்; பொருந்தும் வசதிகள், விதிகளை வங்கியிடம் உறுதிசெய்யவும்."],
+      hi: ["यदि बैंक खाता नहीं है तो बैंक शाखा या बैंक मित्र से PMJDY मूल बचत खाते के बारे में पूछें।", "बैंक का खाता खोलने तथा KYC का काम पूरा करें; सुविधाओं और शर्तों की पुष्टि बैंक से करें।"]
+    },
+    documents: {
+      en: ["Bank account-opening form", "Identity and address evidence accepted under the bank's current KYC rules"],
+      ta: ["வங்கிக் கணக்கு தொடங்கும் படிவம்", "வங்கியின் தற்போதைய KYC விதிகளுக்கேற்ற அடையாள மற்றும் முகவரி ஆதாரம்"],
+      hi: ["बैंक खाता खोलने का प्रपत्र", "वर्तमान बैंक KYC नियमों के अनुसार पहचान और पते का प्रमाण"]
+    }
+  },
+  "pmkvy": {
+    sourceUrl: "https://www.msde.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kaushal-vikas-yojana-4-0-pmkvy-4-0-2021-ITO3ATMtQWa",
+    documentsSourceUrl: "https://www.msde.gov.in/static/uploads/2024/04/PMKVY-4.0-Guidelines.pdf",
+    apply: {
+      en: ["Check whether an active course and training batch are available on Skill India Digital. Register and choose a job role and training centre after checking entry requirements.", "Complete the applicable training or prior-learning assessment and certification. Registration alone does not guarantee placement."],
+      ta: ["Skill India Digital தளத்தில் தற்போதைய பயிற்சித் தொகுதி இருக்கிறதா பாருங்கள். பதிவுசெய்து சேர்க்கை விதிகளுக்கு ஏற்ப வேலைப் பிரிவையும் பயிற்சி மையத்தையும் தேர்ந்தெடுக்கவும்.", "பொருந்தும் பயிற்சி அல்லது முன் அனுபவ மதிப்பீடு மற்றும் சான்றிதழ் நடைமுறையை முடிக்கவும். பதிவு மட்டும் வேலைவாய்ப்பு உத்தரவாதமல்ல."],
+      hi: ["Skill India Digital पर सक्रिय प्रशिक्षण बैच देखें। पंजीकरण के बाद प्रवेश शर्तों के अनुसार कार्य भूमिका और केंद्र चुनें।", "संबंधित प्रशिक्षण या पूर्व-अनुभव मूल्यांकन तथा प्रमाणन पूरा करें। केवल पंजीकरण से नौकरी की गारंटी नहीं है।"]
+    },
+    documents: {
+      en: ["Valid Aadhaar for official registration", "Education or work-experience evidence specified for the chosen job role"],
+      ta: ["அதிகாரப்பூர்வ பதிவுக்கான செல்லுபடியாகும் ஆதார்", "தேர்ந்தெடுத்த வேலைப் பிரிவுக்கு உரிய கல்வி அல்லது பணி அனுபவ ஆதாரம்"],
+      hi: ["आधिकारिक पंजीकरण के लिए वैध आधार", "चुनी गई कार्य भूमिका के लिए निर्धारित शिक्षा या कार्य अनुभव का प्रमाण"]
+    }
+  },
+  "sukanya-samriddhi": {
+    sourceUrl: "https://www.indiapost.gov.in/VAS/Pages/News/IP_24102024_Ebook_SB_English.pdf#page=22",
+    documentsSourceUrl: "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/POSB_CBS_Manual_2021.pdf#page=38",
+    apply: {
+      en: ["Parent or legal guardian: check the girl child's age and account limits at an authorized post office or bank.", "Submit the account opening form and initial deposit of at least ₹250. This is a savings account, not a cash grant."],
+      ta: ["பெற்றோர் அல்லது சட்டபூர்வ பாதுகாவலர்: பெண் குழந்தையின் வயது மற்றும் கணக்கு வரம்பை அங்கீகரிக்கப்பட்ட அஞ்சலகம் அல்லது வங்கியில் சரிபார்க்கவும்.", "கணக்கு தொடங்கும் படிவத்துடன் குறைந்தது ₹250 முதல் வைப்புத்தொகையைச் செலுத்தவும். இது சேமிப்புத் திட்டம்; இலவச உதவித்தொகை அல்ல."],
+      hi: ["माता-पिता या कानूनी अभिभावक अधिकृत डाकघर या बैंक से बच्ची की आयु और खाते की सीमा जाँचें।", "खाता खोलने का प्रपत्र और कम से कम ₹250 प्रारंभिक जमा दें। यह बचत खाता है, नकद अनुदान नहीं।"]
+    },
+    documents: {
+      en: ["Girl child's birth certificate", "Guardian identity and address evidence, photograph and account-opening form"],
+      ta: ["பெண் குழந்தையின் பிறப்புச் சான்றிதழ்", "பாதுகாவலரின் அடையாளம், முகவரி ஆதாரம், புகைப்படம் மற்றும் கணக்குப் படிவம்"],
+      hi: ["बालिका का जन्म प्रमाणपत्र", "अभिभावक की पहचान, पते का प्रमाण, फोटो तथा खाता खोलने का प्रपत्र"]
+    }
+  },
+  "atal-pension": {
+    sourceUrl: "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+    apply: {
+      en: ["Check the 18–40 age rule and exclusion for current or former income-tax payers applying for a new APY account.", "Visit the bank or post office holding your savings account. Review the contribution for your chosen pension and submit the APY registration and auto-debit mandate only if you agree."],
+      ta: ["புதிய APY கணக்குக்கான 18–40 வயது விதி மற்றும் வருமானவரி செலுத்தியவர்களுக்கான விலக்கைச் சரிபார்க்கவும்.", "உங்கள் சேமிப்புக் கணக்கு உள்ள வங்கி அல்லது அஞ்சலகத்துக்குச் செல்லுங்கள். ஓய்வூதியத் தொகைக்கான பங்களிப்பைப் பார்த்து ஒப்புக்கொண்டால் APY பதிவு மற்றும் தானியங்கிப் பிடித்த அனுமதியைச் சமர்ப்பிக்கவும்."],
+      hi: ["नए APY खाते के लिए 18–40 वर्ष की आयु और वर्तमान या पूर्व आयकरदाता के अपवर्जन नियम की जाँच करें।", "अपने बचत खाते की बैंक शाखा या डाकघर जाएँ। चुनी गई पेंशन की अंशदान राशि देखकर सहमत होने पर APY पंजीकरण और ऑटो-डेबिट अनुमति दें।"]
+    },
+    documents: {
+      en: ["Savings account and bank-requested KYC evidence", "APY registration, nominee or spouse details as applicable, and contribution mandate"],
+      ta: ["சேமிப்புக் கணக்கு மற்றும் வங்கி கோரும் KYC ஆதாரம்", "APY பதிவு, பொருந்தும் நியமனதாரர் அல்லது துணைவர் விவரம், பங்களிப்பு அனுமதி"],
+      hi: ["बचत खाता तथा बैंक द्वारा माँगा गया KYC प्रमाण", "APY पंजीकरण, लागू नामांकित व्यक्ति या जीवनसाथी का विवरण और अंशदान अनुमति"]
+    }
+  },
+  "tn-free-laptop": {
+    sourceUrl: "https://elcotlaptop.tn.gov.in/",
+    apply: {
+      en: ["This is a directory reference, not a separate current application. Check the Vetri Laptop programme and ask your college's designated officer about the current distribution list.", "Do not assume a public application form or automatic entitlement."],
+      ta: ["இது திட்டப் பட்டியல் குறிப்பு மட்டுமே; தனி தற்போதைய விண்ணப்பம் அல்ல. வெற்றி மடிக்கணினித் திட்டத்தைப் பார்த்து உங்கள் கல்லூரி பொறுப்பு அலுவலரிடம் தற்போதைய பயனாளர் பட்டியலைக் கேளுங்கள்.", "பொது விண்ணப்பப் படிவம் அல்லது தானாகத் தகுதி கிடைக்கும் என்று கருத வேண்டாம்."],
+      hi: ["यह केवल निर्देशिका संदर्भ है, अलग वर्तमान आवेदन नहीं। Vetri Laptop योजना देखें और महाविद्यालय के अधिकारी से मौजूदा वितरण सूची पूछें।", "सार्वजनिक आवेदन या स्वतः पात्रता न मानें।"]
+    },
+    documents: {
+      en: ["Ask the institution which current enrolment or student identification evidence is needed."],
+      ta: ["தற்போதைய மாணவர் சேர்க்கை அல்லது மாணவர் அடையாள ஆதாரம் என்ன தேவை என்று கல்வி நிறுவனத்தில் கேளுங்கள்."],
+      hi: ["संस्थान से वर्तमान नामांकन या विद्यार्थी पहचान के आवश्यक प्रमाण पूछें।"]
+    }
+  },
+  "pm-surya-ghar": {
+    sourceUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419&lang=1&reg=3",
+    documentsSourceUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2010757&lang=1&reg=3",
+    apply: {
+      en: ["New applications were paused according to the 18 December 2026 Ministry update. Check the official portal for fresh slots rather than assuming you can apply today.", "When registration is open, residential consumers use the national portal and follow DISCOM feasibility, registered vendor, installation, meter and commissioning steps before claiming subsidy."],
+      ta: ["18 டிசம்பர் 2026 அமைச்சக அறிவிப்பின்படி புதிய விண்ணப்பங்கள் தற்காலிகமாக நிறுத்தப்பட்டுள்ளன. புதிய இடங்கள் திறந்துள்ளனவா என்பதை அதிகாரப்பூர்வ தளத்தில் பாருங்கள்.", "பதிவு திறந்ததும் வீட்டு மின் நுகர்வோர் தேசிய தளத்தில் பதிவு செய்து DISCOM சாத்தியக்கூறு, பதிவு செய்த நிறுவனம், நிறுவல், மீட்டர் மற்றும் செயல்படுத்தல் முறைகளை முடித்த பின் மானியம் கோரலாம்."],
+      hi: ["18 दिसंबर 2026 के मंत्रालय के अपडेट के अनुसार नए आवेदन अस्थायी रूप से रुके हैं। नए स्लॉट के लिए आधिकारिक पोर्टल देखें।", "पंजीकरण खुलने पर घरेलू उपभोक्ता राष्ट्रीय पोर्टल में DISCOM जाँच, पंजीकृत विक्रेता, स्थापना, मीटर और कमीशनिंग के बाद सब्सिडी का दावा करें।"]
+    },
+    documents: {
+      en: ["Electricity consumer number and contact details", "Commissioning certificate, bank details and cancelled cheque for the subsidy stage; only on the official portal"],
+      ta: ["மின் நுகர்வோர் எண் மற்றும் தொடர்பு விவரம்", "மானியத்துக்கான செயல்படுத்தல் சான்றிதழ், வங்கி விவரம் மற்றும் ரத்து செய்த காசோலை (அரசு தளத்தில் மட்டும்)"],
+      hi: ["बिजली उपभोक्ता संख्या और संपर्क विवरण", "सब्सिडी चरण में कमीशनिंग प्रमाणपत्र, बैंक विवरण और रद्द चेक केवल आधिकारिक पोर्टल पर"]
+    }
+  },
+  "pm-viksit-bharat-rozgar": {
+    sourceUrl: "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf",
+    apply: {
+      en: ["Read Part A for first-time EPF contributors and check the joining window, wage and contribution conditions with your employer. Existing EPF membership changes the applicable route.", "Complete Aadhaar-authenticated UAN requirements through the official EPFO/UMANG process and ensure the employer files the required contribution records. Verify the payment conditions on the scheme portal."],
+      ta: ["முதல்முறை EPF பங்களிப்பவர்களுக்கான பகுதி A-வைப் படித்து சேர்ந்த தேதி, ஊதியம், பங்களிப்பு விதிகளை நிறுவனத்திடம் சரிபார்க்கவும். ஏற்கெனவே EPF உறுப்பினராக இருந்தால் விதி மாறும்.", "அதிகாரப்பூர்வ EPFO/UMANG வழியில் ஆதார் உறுதிப்படுத்தப்பட்ட UAN தேவைகளை நிறைவேற்றி நிறுவனம் உரிய பங்களிப்புப் பதிவைத் தாக்கல் செய்கிறதா உறுதிசெய்யவும். திட்டத் தளத்தில் பணம் பெறும் விதிகளைப் பாருங்கள்."],
+      hi: ["पहली बार EPF अंशदान करने वालों के लिए भाग A पढ़ें और नियोक्ता से नियुक्ति अवधि, वेतन व अंशदान की शर्तें जाँचें। पहले से EPF सदस्य होने पर नियम बदलते हैं।", "आधिकारिक EPFO/UMANG प्रक्रिया से आधार-प्रमाणित UAN की शर्तें पूरी करें और नियोक्ता के अंशदान रिकॉर्ड सुनिश्चित करें। योजना पोर्टल पर भुगतान शर्तें जाँचें।"]
+    },
+    documents: {
+      en: ["Aadhaar-authenticated UAN and applicable EPF employment/contribution records", "Check official portal for bank and any additional payment verification requirements"],
+      ta: ["ஆதார் உறுதிப்படுத்தப்பட்ட UAN மற்றும் பொருந்தும் EPF வேலை/பங்களிப்புப் பதிவுகள்", "வங்கி மற்றும் கூடுதல் பணம் பெறும் சரிபார்ப்புத் தேவைகளை அரசு தளத்தில் பார்க்கவும்"],
+      hi: ["आधार-प्रमाणित UAN तथा लागू EPF रोजगार/अंशदान रिकॉर्ड", "बैंक और अतिरिक्त भुगतान सत्यापन की शर्तें आधिकारिक पोर्टल पर देखें"]
+    }
+  }
+});

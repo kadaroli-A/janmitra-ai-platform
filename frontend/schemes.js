@@ -904,9 +904,9 @@ const VERIFIED_SCHEMES = {
             "hi": "पीएम सूर्य घर: मुफ्त बिजली योजना"
         },
         "description": {
-            "en": "Central assistance for rooftop solar installations for eligible households. The linked Ministry update explains the scheme; the demo does not check your electricity account or roof.",
-            "ta": "தகுதியுள்ள வீடுகளில் மேற்கூரை சூரிய மின் அமைப்புக்கான ஒன்றிய அரசு உதவி. மின் இணைப்பு மற்றும் மேற்கூரைத் தகுதியை இந்த மாதிரி சரிபார்க்காது.",
-            "hi": "पात्र घरों में छत पर सौर पैनल लगाने के लिए केंद्रीय सहायता। यह डेमो बिजली कनेक्शन या छत की पात्रता नहीं जाँचता।"
+            "en": "Central assistance for rooftop solar installations for eligible households. The Ministry reported a pause in new applications on 18 December 2026. Check the official portal for fresh slots; JanMitra does not verify your electricity account or roof.",
+            "ta": "தகுதியுள்ள வீடுகளில் மேற்கூரை சூரிய மின் அமைப்புக்கான ஒன்றிய அரசு உதவி. 18 டிசம்பர் 2026 அன்று புதிய விண்ணப்பங்கள் நிறுத்தப்பட்டதாக அமைச்சகம் தெரிவித்தது. புதிய இடங்களுக்கு அரசு தளத்தைப் பாருங்கள்; மின் இணைப்பு மற்றும் மேற்கூரைத் தகுதியை JanMitra சரிபார்க்காது.",
+            "hi": "पात्र घरों में छत पर सौर पैनल लगाने के लिए केंद्रीय सहायता। 18 दिसंबर 2026 को मंत्रालय ने नए आवेदन रोकने की सूचना दी। नए स्लॉट के लिए आधिकारिक पोर्टल देखें; JanMitra बिजली कनेक्शन या छत की पात्रता नहीं जाँचता।"
         },
         "criteria": {},
         "verify": [
@@ -1053,27 +1053,39 @@ const SCHEME_ALIASES = {
 /**
  * Find a scheme by fuzzy name matching
  */
-function findSchemeByName(input) {
-    if (!input) return null;
+function findSchemeMatches(input) {
+    if (!input || typeof input !== 'string') return [];
     const normalizedInput = input.toLowerCase().trim();
-
-    // Direct match
-    if (Object.hasOwn(VERIFIED_SCHEMES, normalizedInput)) {
-        return VERIFIED_SCHEMES[normalizedInput];
-    }
-
+    if (Object.hasOwn(VERIFIED_SCHEMES, normalizedInput))
+        return [VERIFIED_SCHEMES[normalizedInput]];
     const normalize = value => value.normalize('NFKC').toLowerCase()
         .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
     const aliases = Object.entries(SCHEME_ALIASES).concat(
         Object.entries(VERIFIED_SCHEMES).flatMap(([id, scheme]) =>
             [...Object.values(scheme.name), ...(scheme.aliases || [])].map(name => [name, id]))
-    ).map(([name, id]) => [normalize(name), id]).sort(([a], [b]) => b.length - a.length);
+    ).map(([name, id]) => [normalize(name), id]).filter(([name])=>name);
     const query = ' ' + normalize(normalizedInput) + ' ';
-    for (const [alias, schemeId] of aliases) {
-        if (query.includes(' ' + alias + ' ')) return VERIFIED_SCHEMES[schemeId];
+    const spans=[];
+    for (const [alias,id] of aliases) {
+        const needle=' '+alias+' ';
+        let start=query.indexOf(needle);
+        while(start!==-1) {
+            spans.push({id,start,end:start+needle.length});
+            start=query.indexOf(needle,start+1);
+        }
     }
+    // A nested shorter alias (e.g. PM-KISAN in PM-KISAN Maandhan)
+    // must not look like a second scheme. Disjoint named schemes remain
+    // distinct, so we never pick the longer of two unrelated mentions.
+    const specific=spans.filter(a=>!spans.some(b=>a.start>=b.start&&a.end<=b.end&&
+        (a.start>b.start||a.end<b.end)));
+    return [...new Set(specific.sort((a,b)=>a.start-b.start||b.end-a.end).map(x=>x.id))]
+        .map(id=>VERIFIED_SCHEMES[id]).filter(Boolean);
+}
 
-    return null;
+function findSchemeByName(input) {
+    const matches=findSchemeMatches(input);
+    return matches.length===1 ? matches[0] : null;
 }
 
 /**
@@ -1092,7 +1104,7 @@ function isPotentialScam(input) {
 
     const looksLikeScheme = schemePatterns.some(p => p.test(lower));
 
-    if (looksLikeScheme && !findSchemeByName(lower)) {
+    if (looksLikeScheme && !findSchemeMatches(lower).length) {
         return true;
     }
 

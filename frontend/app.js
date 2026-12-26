@@ -2,7 +2,7 @@
    JanMitra AI — Main Application Logic v3.0
    Voice-First Government Scheme Intelligence
    
-   VIDEO CONFIGURATION:
+   LEGACY VIDEO CONFIGURATION:
    To add YouTube tutorial videos for each language:
    1. Upload your tutorial videos to YouTube
    2. Get the video ID from the URL
@@ -46,9 +46,51 @@ let analysisResults = null;
 const guideReview = new Map();
 let activeGuideSchemeIndex = 0;
 let chatbotOpen = false;
+let chatbotReturnFocus = null;
+const CHAT_ACCESS = {
+    en:{open:'Open JanMitra assistant',close:'Close assistant',input:'Ask about a scheme',send:'Send question',mic:'Speak your question',profile:'Speak profile details',scam:'Scheme name to look up',user:'You',bot:'JanMitra assistant'},
+    ta:{open:'ஜனமித்ரா உதவியாளரைத் திற',close:'உதவியாளரை மூடு',input:'ஒரு திட்டத்தைப் பற்றிக் கேளுங்கள்',send:'கேள்வியை அனுப்பு',mic:'உங்கள் கேள்வியைப் பேசுங்கள்',profile:'உங்கள் விவரங்களைப் பேசுங்கள்',scam:'தேட வேண்டிய திட்டத்தின் பெயர்',user:'நீங்கள்',bot:'ஜனமித்ரா உதவியாளர்'},
+    hi:{open:'जनमित्र सहायक खोलें',close:'सहायक बंद करें',input:'योजना के बारे में पूछें',send:'प्रश्न भेजें',mic:'अपना प्रश्न बोलें',profile:'अपनी जानकारी बोलें',scam:'खोजने के लिए योजना का नाम',user:'आप',bot:'जनमित्र सहायक'}
+};
+function updateAccessibleControls(lang = currentLang) {
+    const copy = CHAT_ACCESS[lang] || CHAT_ACCESS.en;
+    const map = {'chatbot-fab':chatbotOpen?copy.close:copy.open,'chatbot-close':copy.close,
+        'chatbot-input':copy.input,'chatbot-send':copy.send,'chatbot-mic':copy.mic,
+        'voice-mic-big':copy.profile,'scam-input':copy.scam};
+    for (const [id,label] of Object.entries(map))
+        document.getElementById(id)?.setAttribute('aria-label',label);
+}
+function fitChatbotViewport() {
+    const panel=document.getElementById('chatbot-panel');
+    if(!chatbotOpen || !panel) return;
+    const viewport=window.visualViewport;
+    const height=viewport?.height || window.innerHeight || 600;
+    const offset=viewport?.offsetTop || 0;
+    // On short viewports (e.g. the mobile keyboard) keep the composer and
+    // close control inside the visible area rather than adding page scroll.
+    const inset=height<400?8:90;
+    panel.style.setProperty('--chat-top', Math.round(offset+inset)+'px');
+    panel.style.setProperty('--chat-height', Math.max(0, Math.floor(height-inset-12))+'px');
+}
 let currentInputMode = 'voice'; // 'voice' or 'manual'
 let activeVoiceCapture = null;
 let detectedData = {};
+let analysisGeneration = 0;
+const analysisTimers = new Set();
+
+function cancelPendingAnalysis() {
+    analysisGeneration++;
+    for (const timer of analysisTimers) clearTimeout(timer);
+    analysisTimers.clear();
+}
+function scheduleAnalysisStep(callback, delay, generation = analysisGeneration) {
+    const timer = setTimeout(() => {
+        analysisTimers.delete(timer);
+        if (generation === analysisGeneration) callback();
+    }, delay);
+    analysisTimers.add(timer);
+    return timer;
+}
 
 // ============================================
 //  AI ASSISTANT STATE MANAGEMENT
@@ -98,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSpeechRecognition();
     document.documentElement.classList.toggle('janmitra-voice-input', Boolean(recognition) && window.isSecureContext !== false);
     initKeyboardHandlers();
+    document.getElementById('chatbot-input')?.addEventListener('input', cancelVoiceCapture);
     loadVoices();
     if (synthesis) { synthesis.onvoiceschanged = loadVoices; }
     // Initialize voice guidance for input fields
@@ -106,6 +149,10 @@ document.addEventListener('DOMContentLoaded', () => {
     updateConditionalFields();
     // Apply default language translations on page load
     applyLanguage(currentLang);
+    updateAccessibleControls(currentLang);
+    window.visualViewport?.addEventListener('resize', fitChatbotViewport);
+    window.visualViewport?.addEventListener('scroll', fitChatbotViewport);
+    window.addEventListener('resize', fitChatbotViewport);
     updateOfficialSchemeLink(currentLang);
     document.getElementById('speech-stop').addEventListener('click', stopSpeech);
     document.addEventListener('visibilitychange', () => {
@@ -437,6 +484,14 @@ function updateMicUI(listening) {
 
 function initKeyboardHandlers() {
     document.addEventListener('keydown', (e) => {
+        // IME Enter may confirm a Tamil/Hindi composition rather than send.
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Escape' && chatbotOpen) {
+            const panel=document.getElementById('chatbot-panel');
+            if (panel?.contains(document.activeElement) || document.activeElement===document.getElementById('chatbot-fab')) {
+                e.preventDefault(); toggleChatbot(); return;
+            }
+        }
         if (e.key === 'Enter' && !e.shiftKey) {
             if (document.activeElement === document.getElementById('collect-input')) { e.preventDefault(); submitCollectedData(); }
             else if (document.activeElement === document.getElementById('scam-input')) { e.preventDefault(); verifyScheme(); }
@@ -451,12 +506,13 @@ function initKeyboardHandlers() {
 function selectLanguage(lang) {
     cancelVoiceCapture();
     setVoiceNotice(null);
-    if (currentLang !== lang) clearCitizenSession();
+    if (currentLang !== lang) { cancelPendingAnalysis(); clearCitizenSession(); }
     currentLang = lang;
     document.querySelectorAll('.language-card').forEach(card => {
         card.classList.toggle('active', card.dataset.lang === lang);
     });
     applyLanguage(lang);
+    updateAccessibleControls(lang);
     document.documentElement.lang = lang;
     setText('civic-welcome-subtitle', ({
         en: 'Discover schemes that fit your needs, understand the documents, and learn how to apply in your language.',
@@ -488,7 +544,31 @@ function getLanguageName(lang) {
 // ============================================
 //  PAGE NAVIGATION
 // ============================================
+function clearPersonalizedView() {
+    // Results and guide nodes from an invalidated profile must not remain in hidden DOM.
+    for (const id of ['explanation-cards','eligible-cards','reasoning-steps',
+        'guide-profile-grid','guide-eligibility','guide-doc-list','guide-how-to-apply-content',
+        'guide-scheme-selector','guide-stage-nav','guide-stage-actions','guide-steps-list','json-panel']) {
+        document.getElementById(id)?.replaceChildren();
+    }
+    document.getElementById('citizen-guide-tools')?.remove();
+    document.getElementById('citizen-print-sheet')?.remove();
+    guideReturnFocus = null;
+    guideReturnPage = 4;
+    activeGuideSchemeIndex = 0;
+}
+
 function navigateToPage(pageNum) {
+    cancelPendingAnalysis();
+    document.getElementById('citizen-print-sheet')?.remove();
+    if (pageNum === 2 && currentPage >= 3) {
+        // Editing a profile invalidates the preceding personalized answer.
+        analysisResults = null;
+        guideReview.clear();
+        clearCitizenSession();
+        clearPersonalizedView();
+        if (chatbotOpen) toggleChatbot(false);
+    }
     cancelVoiceCapture();
     stopSpeech();
     for (let i = 1; i <= 5; i++) {
@@ -499,7 +579,14 @@ function navigateToPage(pageNum) {
     if (targetPage) { targetPage.classList.remove('hidden'); targetPage.classList.add('active'); }
     currentPage = pageNum;
     updateProgress(pageNum);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Results and scheme guides focus their own generated headings.
+    if(pageNum <= 3){
+        const heading=targetPage?.querySelector?.('h2');
+        if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+    }
+    // Page transitions must settle immediately: a moving viewport can swallow
+    // the next touch on the input-mode controls, especially from the catalog.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
 function updateProgress(pageNum) {
@@ -526,6 +613,7 @@ function startAnalysis() {
 //  INPUT MODE SELECTION (PAGE 2)
 // ============================================
 function selectInputMode(mode, announce = true) {
+    cancelProfileSubmissionForEdit();
     cancelVoiceCapture();
     stopSpeech();
     currentInputMode = mode;
@@ -533,6 +621,8 @@ function selectInputMode(mode, announce = true) {
     // Update button states
     document.getElementById('voice-mode-btn').classList.toggle('active', mode === 'voice');
     document.getElementById('manual-mode-btn').classList.toggle('active', mode === 'manual');
+    document.getElementById('voice-mode-btn').setAttribute('aria-pressed',String(mode === 'voice'));
+    document.getElementById('manual-mode-btn').setAttribute('aria-pressed',String(mode === 'manual'));
     
     // Show/hide containers
     const voiceContainer = document.getElementById('voice-mode-container');
@@ -584,6 +674,7 @@ function startFullVoiceInput() {
     if (!mic || !indicator) return;
     setVoiceNotice(null);
     mic.classList.add('listening');
+    mic.setAttribute('aria-pressed','true');
     indicator.classList.remove('hidden');
     setFloatingAssistantState('robotListening');
     captureVoice({
@@ -596,6 +687,7 @@ function startFullVoiceInput() {
         },
         onFinish: () => {
             mic.classList.remove('listening', 'processing');
+            mic.setAttribute('aria-pressed','false');
             indicator.classList.add('hidden');
             resetAssistantState();
         }
@@ -658,7 +750,7 @@ function displayDetectedDetails(data, scroll = true) {
     grid.innerHTML = '';
     
     const fields = [
-        { key: 'name', label: lang === 'hi' ? 'नाम' : lang === 'ta' ? 'பெயர்' : 'Name', value: data.name || '—' },
+        { key: 'name', label: getFormLabel('formName', lang), value: data.name || '—' },
         { key: 'age', label: lang === 'hi' ? 'उम्र' : lang === 'ta' ? 'வயது' : 'Age', value: data.age || '—' },
         { key: 'gender', label: lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender', value: data.gender ? (lang === 'hi' ? (data.gender === 'female' ? 'महिला' : data.gender === 'male' ? 'पुरुष' : 'अन्य') : lang === 'ta' ? (data.gender === 'female' ? 'பெண்' : data.gender === 'male' ? 'ஆண்' : 'மற்றவை') : data.gender) : '—' },
         { key: 'occupation', label: lang === 'hi' ? 'व्यवसाय' : lang === 'ta' ? 'தொழில்' : 'Occupation', value: data.occupation ? getOccupationLabel(data.occupation, lang) : '—' },
@@ -746,7 +838,8 @@ function displayDetectedDetails(data, scroll = true) {
 
 const VOICE_PROFILE_FIELDS = ['name', 'age', 'gender', 'occupation', 'state'];
 function missingVoiceFields() {
-    return VOICE_PROFILE_FIELDS.filter(key => !document.getElementById('input-' + key)?.value);
+    // Name is only a greeting; welfare rules do not use it.
+    return VOICE_PROFILE_FIELDS.filter(key => key !== 'name').filter(key => !document.getElementById('input-' + key)?.value);
 }
 function refreshVoiceReview(scroll = true) {
     detectedData = Object.fromEntries(VOICE_PROFILE_FIELDS.map(key => [key, document.getElementById('input-' + key)?.value || null]));
@@ -873,8 +966,16 @@ function showProfilePreview(profile) {
 // ============================================
 //  PAGE 3: AI Agent Reasoning
 // ============================================
+function cancelAnalysisAndEdit() {
+    navigateToPage(2);
+    selectInputMode('manual', false);
+    document.getElementById('input-age')?.focus();
+}
+
 function runAgentAnalysis() {
+    if (currentPage !== 2) return;
     navigateToPage(3);
+    const generation = analysisGeneration;
     const profile = { ...collectedProfile };
     const lang = currentLang;
     
@@ -905,8 +1006,15 @@ function runAgentAnalysis() {
         { id: 'step-4', delay: 2400 }
     ];
     
+    steps.forEach(({ id }) => {
+        const step = document.getElementById(id);
+        if (step) {
+            step.classList.remove('active', 'completed');
+            step.textContent = step.textContent.replace(/^(?:⏳|✓)\s*/, '');
+        }
+    });
     steps.forEach(({ id, delay }) => {
-        setTimeout(() => {
+        scheduleAnalysisStep(() => {
             const stepEl = document.getElementById(id);
             if (stepEl) {
                 // Mark previous steps as completed
@@ -916,25 +1024,25 @@ function runAgentAnalysis() {
                         if (prevStep) {
                             prevStep.classList.remove('active');
                             prevStep.classList.add('completed');
-                            prevStep.innerHTML = '✓ ' + prevStep.textContent.replace('⏳ ', '').replace('✓ ', '');
+                            prevStep.textContent = '✓ ' + prevStep.textContent.replace(/^(?:⏳|✓)\s*/, '');
                         }
                     }
                 });
                 // Mark current step as active
                 stepEl.classList.add('active');
-                stepEl.innerHTML = '⏳ ' + stepEl.textContent.replace('⏳ ', '').replace('✓ ', '');
+                stepEl.textContent = '⏳ ' + stepEl.textContent.replace(/^(?:⏳|✓)\s*/, '');
             }
-        }, delay);
+        }, delay, generation);
     });
     
-    // Simulate analysis (3 seconds)
-    setTimeout(() => {
+    // Give the user a brief, cancellable progress view.
+    scheduleAnalysisStep(() => {
         // Mark last step as completed
         const lastStep = document.getElementById('step-4');
         if (lastStep) {
             lastStep.classList.remove('active');
             lastStep.classList.add('completed');
-            lastStep.innerHTML = '✓ ' + lastStep.textContent.replace('⏳ ', '').replace('✓ ', '');
+            lastStep.textContent = '✓ ' + lastStep.textContent.replace(/^(?:⏳|✓)\s*/, '');
         }
         
         guideReview.clear();
@@ -945,10 +1053,10 @@ function runAgentAnalysis() {
         if (analyzingContainer) analyzingContainer.classList.add('hidden');
         
         // Navigate to results page (Page 4)
-        setTimeout(() => {
+        scheduleAnalysisStep(() => {
             goToExplanations(true);
-        }, 500);
-    }, 3200);
+        }, 500, generation);
+    }, 3200, generation);
 }
 
 function getReasoningSteps(profile, lang) {
@@ -1257,6 +1365,9 @@ const SCHEME_WEBSITE_OVERRIDES = Object.freeze({
     'tn-free-milch-cow': 'https://tnahschemes.tn.gov.in/',
     'vetri-magalir-goats': 'https://tnahschemes.tn.gov.in/',
     'pm-surya-ghar': 'https://pmsuryaghar.gov.in/',
+    'pmay': 'https://pmay-urban.gov.in/',
+    'pmkvy': 'https://www.msde.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kaushal-vikas-yojana-4-0-pmkvy-4-0-2021-ITO3ATMtQWa',
+    'atal-pension': 'https://www.pfrda.org.in/schemes/atal-pension-yojana-apy',
     'scholarship-nsp': 'https://scholarships.gov.in/',
     'ujjwala': 'https://pmuy.gov.in/Ujjwala2.html',
     'tn-govt-school-75-fee-waiver': 'https://govtsc.tneaonline.org/'
@@ -1405,10 +1516,12 @@ function applicationStatusText(scheme, lang) {
         fish: {en:'2026 seasonal disbursement verified; ask Fisheries about the next registration cycle.',ta:'2026 தடைக்காலத் தொகை வழங்கல் உறுதி; அடுத்த பதிவுக் காலத்தை மீன்வளத்துறையில் கேளுங்கள்.',hi:'2026 मौसमी वितरण सत्यापित; अगले पंजीकरण की अवधि मत्स्य विभाग से पूछें।'},
         cuddalore: {en:'Cuddalore district notice: applications through 31 January 2027. Other districts: confirm locally.',ta:'கடலூர் மாவட்ட அறிவிப்பு: 31 ஜனவரி 2027 வரை விண்ணப்பம். பிற மாவட்டங்களில் உறுதிசெய்யுங்கள்.',hi:'कुड्डालोर जिला सूचना: 31 जनवरी 2027 तक आवेदन। अन्य जिलों में स्थानीय पुष्टि करें।'},
         service: {en:'Service access through the official health facility; not a general application window.',ta:'அதிகாரப்பூர்வ மருத்துவ நிலையத்தில் சேவை; பொதுவான விண்ணப்ப காலம் அல்ல.',hi:'आधिकारिक स्वास्थ्य संस्थान से सेवा; सामान्य आवेदन अवधि नहीं।'},
+        solarPaused: {en:'Ministry notice on 18 Dec 2026: new applications paused; check the portal for fresh slots.',ta:'18 டிசம்பர் 2026 அமைச்சக அறிவிப்பு: புதிய விண்ணப்பங்கள் நிறுத்தப்பட்டுள்ளன; புதிய இடங்களுக்கு அரசு தளத்தைப் பார்க்கவும்.',hi:'18 दिसंबर 2026 मंत्रालय सूचना: नए आवेदन रुके हैं; नए स्लॉट के लिए पोर्टल देखें।'},
         unknown: {en:'Current application window not independently confirmed; check the official source.',ta:'நடப்பு விண்ணப்ப காலம் தனியாக உறுதிசெய்யப்படவில்லை; அதிகாரப்பூர்வ ஆதாரத்தைப் பாருங்கள்.',hi:'वर्तमान आवेदन अवधि स्वतंत्र रूप से पुष्ट नहीं; आधिकारिक स्रोत देखें।'}
     };
     const key = ({
         'vetri-laptop':'vetri','vetri-magalir-goats':'closed','tn-free-milch-cow':'closed',
+        'pm-surya-ghar':'solarPaused',
         'tn-mtc-free-student-pass':'studentPass','tn-fishing-ban-relief':'fish',
         'tn-disability-student-scholarship':'cuddalore','tn-visual-reader-allowance':'cuddalore',
         'tn-makkalai-thedi-maruthuvam':'service','tn-padham-paadhukappom':'service','tn-innuyir-kaappom-48':'service','tn-jssk':'service'
@@ -1735,8 +1848,8 @@ function getShortIneligibleReason(result, lang) {
 //  PAGE 4: Human AI Explanation
 // ============================================
 function goToExplanations(announceFollowUp = false) {
-    navigateToPage(4);
     if (!analysisResults) return;
+    navigateToPage(4);
     const lang = currentLang;
     const copy = resultCopy(lang);
     const container = document.getElementById('explanation-cards');
@@ -1812,9 +1925,14 @@ function verifyScheme() {
     if (!text) return;
     const resultDiv = document.getElementById('scam-result');
     const lang = currentLang;
-    const scheme = findSchemeByName(text);
+    const matches = findSchemeMatches(text);
+    const scheme = matches.length===1 ? matches[0] : null;
     resultDiv.className = 'scam-result unverified';
-    if (scheme) {
+    if(matches.length>1){
+        resultDiv.textContent=({en:'More than one catalog scheme was named. Search for one at a time. This does not verify the message.',
+            ta:'ஒன்றுக்கு மேற்பட்ட திட்டங்களின் பெயர்கள் உள்ளன. ஒவ்வொன்றாகத் தேடுங்கள். இதனால் செய்தி உண்மை என்று உறுதி செய்ய முடியாது.',
+            hi:'एक से अधिक सूचीबद्ध योजनाओं के नाम मिले। एक-एक करके खोजें। इससे संदेश की सत्यता की पुष्टि नहीं होती।'})[lang];
+    } else if (scheme) {
         resultDiv.textContent = lang === 'hi' ? 'डेमो सूची में नाम मिला। इससे संदेश असली साबित नहीं होता। आधिकारिक साइट पर जाँचें।' :
             lang === 'ta' ? 'மாதிரிப் பட்டியலில் பெயர் உள்ளது. அதனால் அந்தச் செய்தி உண்மை என நிரூபிக்க முடியாது. அதிகாரப்பூர்வ தளத்தில் பாருங்கள்.' :
             'A name matches the demo catalog. This does not verify the message. Check the official scheme website.';
@@ -2013,23 +2131,36 @@ function toggleJsonPanel() {
 // ============================================
 //  CHATBOT
 // ============================================
-function toggleChatbot() {
-    chatbotOpen = !chatbotOpen;
+function toggleChatbot(restoreFocus = true) {
     const panel = document.getElementById('chatbot-panel');
     const fab = document.getElementById('chatbot-fab');
+    if (!panel || !fab) return;
+    chatbotOpen = !chatbotOpen;
+    fab.setAttribute('aria-expanded',String(chatbotOpen));
+    updateAccessibleControls();
     if (chatbotOpen) {
+        cancelVoiceCapture();
+        stopSpeech();
+        chatbotReturnFocus = document.activeElement;
         panel.classList.remove('hidden');
         fab.classList.add('active');
-        // Add welcome message if empty
+        fitChatbotViewport();
+        // Focus the named region without forcing the mobile keyboard open.
+        panel.focus({preventScroll:true});
         const msgs = document.getElementById('chatbot-messages');
-        if (msgs.children.length === 0) {
-            addChatbotMessage(citizenCopy(currentLang).choose, 'bot');
-        }
+        if (msgs.children.length === 0) addChatbotMessage(citizenCopy(currentLang).choose, 'bot');
     } else {
         panel.classList.add('hidden');
         fab.classList.remove('active');
         cancelVoiceCapture();
         stopSpeech();
+        if(restoreFocus) {
+            const target = chatbotReturnFocus;
+            if (target && target.isConnected && target !== document.body &&
+                !target.closest?.('.hidden')) target.focus({preventScroll:true});
+            else fab.focus({preventScroll:true});
+        }
+        chatbotReturnFocus = null;
     }
 }
 
@@ -2037,6 +2168,9 @@ function addChatbotMessage(text, sender, readAloud = true, grounded = null) {
     const msgs = document.getElementById('chatbot-messages');
     const div = document.createElement('div');
     div.className = `chatbot-msg chatbot-msg-${sender}`;
+    div.setAttribute('role','group');
+    const copy=CHAT_ACCESS[currentLang]||CHAT_ACCESS.en;
+    div.setAttribute('aria-label',sender==='bot'?copy.bot:copy.user);
     const bubble = document.createElement('div');
     bubble.className = 'chatbot-msg-bubble';
     bubble.textContent = text;
@@ -2077,6 +2211,8 @@ function sendChatbotMessage() {
     const input = document.getElementById('chatbot-input');
     const text = input.value.trim();
     if (!text) return;
+    cancelVoiceCapture();
+    stopSpeech();
     input.value = '';
     addChatbotMessage(text, 'user');
     const response=processChatbotQuery(text,currentLang);
@@ -2090,7 +2226,10 @@ function processChatbotQuery(query, lang) {
 function toggleChatbotMic() {
     if (activeVoiceCapture) { cancelVoiceCapture(); return; }
     const input = document.getElementById('chatbot-input');
+    const mic = document.getElementById('chatbot-mic');
+    mic?.setAttribute('aria-pressed','true');
     captureVoice({
+        onFinish:()=>mic?.setAttribute('aria-pressed','false'),
         onTranscript: transcript => {
             input.value = transcript;
             input.focus();
@@ -2106,6 +2245,7 @@ function toggleChatbotMic() {
 //  RESTART FLOW
 // ============================================
 function restartFlow() {
+    cancelPendingAnalysis();
     cancelVoiceCapture();
     stopSpeech();
     document.getElementById('applicant-form')?.reset();
@@ -2115,7 +2255,11 @@ function restartFlow() {
     resetConversationState();
     clearCitizenSession();
     collectedRawText = '';
+    detectedData = {};
     analysisResults = null;
+    document.getElementById('detected-grid')?.replaceChildren();
+    clearPersonalizedView();
+    if (chatbotOpen) toggleChatbot(false);
     guideReview.clear();
     activeGuideSchemeIndex = 0;
     const collectInput = document.getElementById('collect-input');
@@ -2161,6 +2305,7 @@ function updateConditionalFields() {
 }
 
 function submitApplicantForm() {
+    if (currentPage !== 2) return;
     const name = document.getElementById('input-name')?.value.trim();
     const age = Number(document.getElementById('input-age')?.value);
     const gender = document.getElementById('input-gender')?.value;
@@ -2172,7 +2317,7 @@ function submitApplicantForm() {
     const residence = document.getElementById('input-residence')?.value || null;
     
     // Validation
-    if (!name || !age || !gender || !occupation || !state) {
+    if (!age || !gender || !occupation || !state) {
         showToast('⚠️', currentLang === 'hi' ? 'कृपया सभी आवश्यक फ़ील्ड भरें' : currentLang === 'ta' ? 'தயவுசெய்து அனைத்து தேவையான புலங்களையும் நிரப்பவும்' : 'Please fill all required fields');
         return;
     }
@@ -2186,6 +2331,16 @@ function submitApplicantForm() {
         document.getElementById('input-income')?.reportValidity();
         return;
     }
+    // The reviewed form is authoritative; a late microphone callback must
+    // not change it after submission.
+    cancelVoiceCapture();
+    stopSpeech();
+    // Do not let the previous confirmed profile answer questions while
+    // the new profile is being evaluated.
+    analysisResults = null;
+    guideReview.clear();
+    clearCitizenSession();
+    if (chatbotOpen) toggleChatbot(false);
     // Update collected profile
     collectedProfile.annualFamilyIncome = income;
     collectedProfile.district = district;
@@ -2208,17 +2363,17 @@ function submitApplicantForm() {
     
     // Voice confirmation
     const confirmMsg = currentLang === 'hi' 
-        ? `धन्यवाद ${name}। अब मैं आपके लिए योजनाओं का विश्लेषण कर रहा हूं।`
+        ? `धन्यवाद${name ? ' '+name : ''}। अब मैं आपके लिए योजनाओं का विश्लेषण कर रहा हूं।`
         : currentLang === 'ta'
-        ? `நன்றி ${name}. இப்போது உங்களுக்கான திட்டங்களை பகுப்பாய்வு செய்கிறேன்.`
-        : `Thank you ${name}. Now analyzing schemes for you.`;
+        ? `நன்றி${name ? ' '+name : ''}. இப்போது உங்களுக்கான திட்டங்களை பகுப்பாய்வு செய்கிறேன்.`
+        : `Thank you${name ? ' '+name : ''}. Now analyzing schemes for you.`;
     
     speakText(confirmMsg, currentLang);
     
-    // Navigate to analysis page
-    setTimeout(() => {
-        runAgentAnalysis();
-    }, 800);
+    // Only one submitted profile can navigate to analysis, and leaving this
+    // page cancels the delayed transition.
+    cancelPendingAnalysis();
+    scheduleAnalysisStep(runAgentAnalysis, 800);
 }
 
 // Update form labels when language changes
@@ -2300,6 +2455,7 @@ function getRealisticSchemeIcon(schemeId) {
 
 // Render improved scheme cards with realistic images and numbering
 function startVoiceInput(fieldType, followUp = false) {
+    cancelProfileSubmissionForEdit();
     if (activeVoiceCapture) { cancelVoiceCapture(); return; }
     if (!fieldType) return;
     const field = document.getElementById('input-' + fieldType);
@@ -2330,8 +2486,10 @@ function startVoiceInput(fieldType, followUp = false) {
             if (value !== null && value !== undefined && value !== '') {
                 field.value = value;
                 if (fieldType === 'occupation') updateConditionalFields();
+                if (!document.getElementById('ai-detected-card')?.classList.contains('hidden')) {
+                    refreshVoiceReview(followUp);
+                }
                 if (followUp) {
-                    refreshVoiceReview();
                     if (missingVoiceFields().length) promptMissingVoiceField();
                     else speakText(({en:'Thank you. Please review and confirm your details.',ta:'நன்றி. உங்கள் விவரங்களை சரிபார்த்து உறுதிப்படுத்துங்கள்.',hi:'धन्यवाद। अपनी जानकारी जाँचकर पुष्टि करें।'})[currentLang], currentLang);
                 }
@@ -2473,6 +2631,17 @@ if (!document.getElementById('voice-status-css')) {
 
 // Deduplicate only the focus+click pair from one interaction, never later taps.
 let lastGuidanceFocus = null;
+function cancelProfileSubmissionForEdit() {
+    if (currentPage === 2 && analysisTimers.size) {
+        cancelPendingAnalysis();
+        showToast('✎', ({
+            en:'Details changed. Please review and analyze again.',
+            ta:'விவரங்கள் மாறிவிட்டன. சரிபார்த்து மீண்டும் பகுப்பாய்வு செய்யுங்கள்.',
+            hi:'जानकारी बदल गई है। जाँचकर फिर से विश्लेषण करें।'
+        })[currentLang]);
+    }
+}
+
 function initVoiceGuidanceForInputFields() {
     const inputFields = [
         { id: 'input-name', key: 'voiceGuidanceName' },
@@ -2491,9 +2660,17 @@ function initVoiceGuidanceForInputFields() {
         { id: 'input-familyland', key: 'label-familyland' }
     ];
     const form = document.getElementById('applicant-form');
+    // A typed correction always wins over a still-pending speech result.
+    // Cancel a queued submission too: the edited form needs fresh consent.
+    const manualCorrection = () => {
+        cancelVoiceCapture();
+        cancelProfileSubmissionForEdit();
+        stopSpeech();
+    };
+    form?.addEventListener('input', manualCorrection);
     form?.addEventListener('change', () => {
+        manualCorrection();
         if (!document.getElementById('ai-detected-card')?.classList.contains('hidden')) {
-            stopSpeech();
             refreshVoiceReview(false);
         }
     });

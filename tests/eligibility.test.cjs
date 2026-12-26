@@ -216,7 +216,7 @@ test('expanded state and central programs are source-backed, unique, and not aut
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
-        assert.ok(['2026-12-20','2026-12-22','2026-12-23'].includes(scheme.verifiedOn), r.id);
+        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24'].includes(scheme.verifiedOn), r.id);
         assert.equal(assessed.eligible,false,r.id);
         assert.ok(!r.browseOnly || !assessed.profile_match,r.id);
         for (const language of ['en','ta','hi']) {
@@ -306,7 +306,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),119);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),140);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -362,4 +362,146 @@ test('Tamil Nadu employment and enterprise guides account for real income ceilin
     assert.equal(assess('tn-career-study-circle',{...p,occupation:'farmer'}).profile_match,false);
     assert.match(read('SCHEME_GUIDES["tn-aabcs"].apply.en[0]'),/AABCS/);
     assert.match(read('SCHEME_GUIDES["tn-mannin-magal"].documents.en.join(" ")'),/Patta/);
+});
+
+test('Dec 24 worker, ADW and irrigation guides cannot infer eligibility', () => {
+    const ids = ['tn-adw-funeral','tn-adw-occupational-tools','tn-uwwb-family-pension','tn-uwwb-funeral','tn-uwwb-accident','tn-micro-irrigation'];
+    for (const occupation of ['farmer','worker','student','retired']) {
+        for (const id of ids) {
+            const r=read(`checkEligibility({state:"Tamil Nadu",age:40,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
+            assert.equal(r.status,'catalog_only',id);
+            assert.equal(r.profile_match,false,id);
+        }
+    }
+    assert.equal(read('findSchemeByName("MIMIS").id'),'tn-micro-irrigation');
+    assert.match(read('SCHEME_GUIDES["tn-uwwb-family-pension"].apply.en[0]'),/CCC/);
+    assert.match(read('SCHEME_GUIDES["tn-adw-occupational-tools"].documents.en[0]'),/training/);
+});
+
+test('new TABCEDCO loans and hostel assistance remain browse-only and substantively distinct', () => {
+    const ids=['tn-tabcedco-individual','tn-tabcedco-group','tn-tabcedco-milch','tn-bc-welfare-hostels','tn-adw-welfare-hostels','tn-yasasvi-prematric-girls'];
+    for(const id of ids) {
+        for(const occupation of ['farmer','worker','student']) {
+            const r=read(`checkEligibility({state:"Tamil Nadu",age:25,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
+            assert.equal(r.status,'catalog_only',id);
+            assert.equal(r.profile_match,false,id);
+        }
+    }
+    assert.match(read('VERIFIED_SCHEMES["tn-tabcedco-group"].description.en'),/₹15 lakh.*₹25 lakh/);
+    assert.match(read('VERIFIED_SCHEMES["tn-tabcedco-milch"].description.en'),/Not a free cow scheme/);
+    assert.match(read('SCHEME_GUIDES["tn-adw-welfare-hostels"].documents.en.join(" ")'),/never enter them in JanMitra/);
+    assert.equal(read('findSchemeByName("Nallosai hostel").id'),'tn-adw-welfare-hostels');
+    assert.equal(read('findSchemeByName("tabcedco aavin loan").id'),'tn-tabcedco-milch');
+    assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>normalizeEligibilityState(s.criteria?.state )==="tamilnadu").length'),95);
+});
+
+test('tribal education guides preserve distinct criteria and no automatic match', () => {
+    for (const id of ['tn-st-prematric','tn-st-girls-incentive','tn-adw-overseas-scholarship']) {
+        const r=read(`checkEligibility({state:"Tamil Nadu",age:21,gender:"female",occupation:"student",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
+        assert.equal(r.status,'catalog_only',id);
+        assert.equal(r.profile_match,false,id);
+    }
+    assert.equal(read('findSchemeByName("tribal overseas scholarship").id'),'tn-adw-overseas-scholarship');
+    assert.match(read('VERIFIED_SCHEMES["tn-adw-overseas-scholarship"].description.en'),/₹36 lakh.*₹24 lakh/);
+    assert.match(read('VERIFIED_SCHEMES["tn-st-girls-incentive"].description.en'),/no income ceiling/);
+    assert.match(read('VERIFIED_SCHEMES["tn-st-prematric"].description.en'),/classes 9–10/);
+});
+
+test('every catalog entry has trilingual application and document guidance with HTTPS evidence', () => {
+    const missing = read(`Object.entries(VERIFIED_SCHEMES).filter(([id,s]) => {
+        const g = SCHEME_GUIDES[id];
+        return !g || !g.sourceUrl?.startsWith('https://') || !s.officialUrl?.startsWith('https://') ||
+          ['en','ta','hi'].some(l => !s.name?.[l] || !s.description?.[l] || !g.apply?.[l]?.length || !g.documents?.[l]?.length);
+    }).map(([id])=>id)`);
+    assert.deepEqual(Array.from(missing), []);
+    assert.match(read('SCHEME_GUIDES["pm-surya-ghar"].apply.en[0]'), /paused/);
+    assert.match(read('SCHEME_GUIDES["tn-free-laptop"].apply.en[0]'), /not a separate current application/);
+    assert.match(read('SCHEME_GUIDES["atal-pension"].apply.en[0]'), /income-tax/);
+    assert.match(read('SCHEME_GUIDES["sukanya-samriddhi"].apply.en[1]'), /not a cash grant/);
+});
+
+test('solar registration pause is visible to catalog readers before opening details', () => {
+    const source = fs.readFileSync(path.join(__dirname,'..','frontend','app.js'),'utf8');
+    const statusFn = source.slice(source.indexOf('function applicationStatusText('),source.indexOf('function makeApplicationStatus('));
+    vm.runInContext(statusFn, context);
+    assert.match(read('applicationStatusText(VERIFIED_SCHEMES["pm-surya-ghar"],"en")'),/paused/);
+    assert.match(read('applicationStatusText(VERIFIED_SCHEMES["pm-surya-ghar"],"ta")'),/நிறுத்தப்பட்டுள்ளன/);
+    assert.match(read('applicationStatusText(VERIFIED_SCHEMES["pm-surya-ghar"],"hi")'),/रुके हैं/);
+    assert.match(read('VERIFIED_SCHEMES["pm-surya-ghar"].description.en'),/pause in new applications/);
+});
+
+test('TN marriage, maternity and farm machinery guides avoid inferred personal circumstances', () => {
+    const ids=['tn-dharmambal-remarriage','tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage','tn-intercaste-marriage','tn-muthulakshmi-maternity','tn-farm-mechanisation'];
+    for(const id of ids) {
+        const r=read(`checkEligibility({state:"Tamil Nadu",age:25,gender:"female",occupation:"farmer",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
+        assert.equal(r.status,'catalog_only',id);
+        assert.equal(r.profile_match,false,id);
+        assert.equal(r.eligible,false,id);
+    }
+    assert.match(read('SCHEME_GUIDES["tn-dharmambal-remarriage"].apply.en[0]'),/SWL-105/);
+    assert.match(read('SCHEME_GUIDES["tn-therasa-orphan-marriage"].apply.en[0]'),/SWL-104/);
+    assert.match(read('VERIFIED_SCHEMES["tn-intercaste-marriage"].description.en'),/conflicting education/);
+    assert.match(read('SCHEME_GUIDES["tn-muthulakshmi-maternity"].apply.en[0]'),/RCH ID/);
+    assert.match(read('SCHEME_GUIDES["tn-farm-mechanisation"].apply.en[1]'),/before making a purchase/);
+});
+
+test('separate named schemes are ambiguous instead of silently selecting the longest name',()=>{
+    for(const query of ['PM-KISAN and PMAY','PMAY vs PM-KISAN','documents for PM-KISAN and PMAY']){
+        const matches=Array.from(read('findSchemeMatches('+JSON.stringify(query)+').map(x=>x.id)'));
+        assert.deepEqual(new Set(matches),new Set(['pm-kisan','pmay']));
+        assert.equal(read('findSchemeByName('+JSON.stringify(query)+')'),null);
+        assert.equal(read('isPotentialScam('+JSON.stringify(query)+')'),false);
+    }
+    assert.deepEqual(Array.from(read('findSchemeMatches("PM-KISAN Maandhan").map(x=>x.id)')),['pm-kisan-maandhan']);
+    assert.deepEqual(Array.from(read('findSchemeMatches("PM-KISAN and PM-KISAN").map(x=>x.id)')),['pm-kisan']);
+});
+
+test('annual income parser rejects ranges, compound amounts, malformed grouping and nonannual periods',()=>{
+    const income=(text,bare=false)=>read('parseAnnualFamilyIncome('+JSON.stringify(text)+',{bare:'+bare+'})');
+    for(const answer of [
+        '2 to 4 lakh','2 lakh 50 thousand','2 lakh and 50 thousand','2 lakh, 50 thousand',
+        '2,3','20,000 per month','2 lakh or 3 lakh','2 lakh monthly', '2 லட்சம் முதல் 4 லட்சம்',
+        '2 लाख से 4 लाख','2 lakh approximately','2 lakh or more'
+    ]) {
+        assert.equal(income(answer,true),null,answer);
+        assert.equal(income('annual family income '+answer),null,answer);
+    }
+    assert.equal(income('annual income 2 lakh, annual income 4 lakh'),null);
+    for(const [answer,n] of [['₹2,00,000',200000],['2.5 lakh',250000],['2 lakh rupees',200000],['ரெண்டு லட்சம்',200000],['दो लाख',200000],['0',0]]) {
+        assert.equal(income(answer,true),n,answer);
+        assert.equal(income('annual family income '+answer),n,answer);
+    }
+    assert.equal(income('age 21, student, annual income 2 lakh, I live in a village'),200000);
+});
+
+test('ambiguous age and third-person or negated profile facts are not inferred as applicant details',()=>{
+    const parse=text=>read('parseUserInput('+JSON.stringify(text)+',"en")');
+    for(const text of ['age 21 or 25','age 21 and age 25','age 21 to 25','age 21-25','21 to 25 years old','-21 years old','age 21, correction age 25','I am not 21 years old']) assert.equal(parse(text).age,null,text);
+    const family=parse('My father is a 65 years old male farmer from Tamil Nadu');
+    for(const field of ['age','occupation','gender','state']) assert.equal(family[field],null,field);
+    const negative=parse('I am not a farmer, not male, not from Kerala');
+    for(const field of ['occupation','gender','state']) assert.equal(negative[field],null,field);
+    assert.equal(parse('என் அப்பா விவசாயி, வயது 65').occupation,null);
+    assert.equal(parse('मेरे पिता किसान हैं, उम्र 60').age,null);
+    assert.equal(parse('My age is 21, female, student from Tamil Nadu').age,21);
+    assert.equal(read('parseResidence("not rural",{bare:true})'),null);
+    assert.equal(read('parseResidence("My mother lives in a village",{bare:true})'),null);
+    assert.equal(read('parseResidence("city scheme",{bare:true})'),null);
+    assert.equal(read('parseResidence("rural",{bare:true})'),'rural');
+    assert.equal(read('parseResidence("I live in a city",{bare:true})'),'urban');
+});
+
+test('voice age rejects conflicting bare numbers and preserves ordinary self introduction',()=>{
+    const age=text=>read('parseUserInput('+JSON.stringify(text)+',"en").age');
+    for(const text of ['I am 21 and 35','age 21, 25','21 years old, 25','age 21/25','age 21 & 25','21/25 years old']) assert.equal(age(text),null,text);
+    for(const text of ['I am 21 and a student','I am 21 from Tamil Nadu','age 21, student','21 years old, annual family income 200000']) assert.equal(age(text),21,text);
+});
+
+test('full profile income must explicitly specify annual period; monthly statements remain unresolved',()=>{
+    const income=(text,bare=false)=>read('parseAnnualFamilyIncome('+JSON.stringify(text)+',{bare:'+bare+'})');
+    for(const text of ['family income 2 lakh','पारिवारिक आय 2 लाख','monthly family income 20000','not annual income 2 lakh','monthly annual income 2 lakh']) assert.equal(income(text),null,text);
+    for(const text of ['family income 2 lakh per year','annual family income 2 lakh','पारिवारिक आय 2 लाख सालाना','family annual income 2 lakh']) assert.equal(income(text),200000,text);
+    assert.equal(income('2 lakh',true),200000);
+    assert.equal(income('family income 2 lakh',true),200000);
+    assert.equal(income('monthly family income 2 lakh',true),null);
 });

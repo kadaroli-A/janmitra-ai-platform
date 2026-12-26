@@ -18,8 +18,15 @@ const FOLLOW_FIELDS = {
 };
 function clearCitizenSession() {
     conversationScheme = null; lastGroundedAnswer = null; skippedFollowUps.clear();
+    document.getElementById('citizen-print-sheet')?.remove();
     document.getElementById('chatbot-messages')?.replaceChildren();
     const input = document.getElementById('chatbot-input'); if(input) input.value='';
+    // The lookup input can contain a pasted message with private details.
+    // Invalidate it with the profile, not just on a complete restart.
+    const scamInput = document.getElementById('scam-input');
+    if (scamInput) scamInput.value = '';
+    const scamResult = document.getElementById('scam-result');
+    if (scamResult) { scamResult.replaceChildren(); scamResult.classList.add('hidden'); }
 }
 function makeSmartFollowUp(lang) {
     if (!analysisResults) return null;
@@ -46,6 +53,8 @@ function makeSmartFollowUp(lang) {
     const source=document.getElementById('input-'+field.id), answer=source.cloneNode(true);
     answer.id='followup-answer'; answer.removeAttribute('required'); answer.value='';
     answer.setAttribute('aria-label',question);
+    answer.addEventListener('input',cancelVoiceCapture);
+    answer.addEventListener('change',cancelVoiceCapture);
     answer.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
     const status=document.createElement('p'); status.className='followup-status'; status.setAttribute('role','status');
     const actions=document.createElement('div'); actions.className='followup-actions';
@@ -65,26 +74,22 @@ function makeSmartFollowUp(lang) {
         const value=key==='income'?Number(answer.value):answer.value;
         if(key==='income'&&(!Number.isSafeInteger(value)||value<0||value>1000000000)){status.textContent=copy.invalid;return;}
         if(key!=='income'&&![...source.options].some(o=>o.value===value&&o.value)){status.textContent=copy.invalid;return;}
+        cancelVoiceCapture();
+        stopSpeech();
         source.value=String(value); collectedProfile[field.key]=value;
         analysisResults=evaluateDemoSchemes({...analysisResults.profile,[field.key]:value},lang);
         guideReview.clear(); activeGuideSchemeIndex=0;
         goToExplanations(true); showToast('✓',copy.updated);
     });
     const skip=guideAudioButton(copy.skip,copy.skip,'followup-skip',()=>{
+        cancelVoiceCapture();
         skippedFollowUps.add(key); goToExplanations(true);
     });
     actions.append(listen,microphone,submit,skip);
     section.append(h,label,reason,hint,answer,status,actions); return section;
 }
 function parseFollowUpAnswer(key,text,control) {
-    if (key==='income') {
-        // Accept a single explicit annual amount; don't truncate compound amounts
-        // or ranges when speech recognition returns an ambiguous answer.
-        const words={'ஒரு':'1','ஒன்று':'1','இரண்டு':'2','ரெண்டு':'2','மூன்று':'3','மூணு':'3','நான்கு':'4','நாலு':'4','ஐந்து':'5','அஞ்சு':'5','ஆறு':'6','ஏழு':'7','எட்டு':'8','ஒன்பது':'9','பத்து':'10','एक':'1','दो':'2','तीन':'3','चार':'4','पाँच':'5','पांच':'5','छह':'6','सात':'7','आठ':'8','नौ':'9','दस':'10'};
-        const normalized=String(text).trim().replace(/[.!?।]+$/u,'').replace(/^(\S+)(?=\s)/u,w=>words[w]||w);
-        if(!/^(?:(?:₹|rs\.?|rupees?)\s*)?(?:[0-9௦-௯०-९][0-9௦-௯०-९,]*(?:\.[0-9௦-௯०-९]+)?|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:lakhs?|lacs?|crores?|thousand|லட்சம்|லட்ச|லக்ஷம்|கோடி|ஆயிரம்|लाख|करोड़|हज़ार|हजार)?$/iu.test(normalized))return null;
-        return parseAnnualFamilyIncome(normalized,{bare:true});
-    }
+    if (key==='income') return parseAnnualFamilyIncome(text,{bare:true});
     const input=text.trim().toLocaleLowerCase().replace(/[.!?।]+$/u,'');
     if(['yes','ஆம்','ஆமாம்','ஆமா','हाँ','हां','aama','ama'].includes(input)&&['govtSchoolHistory','firstGraduate','familyLand'].includes(key))return 'yes';
     if(['no','இல்லை','இல்ல','नहीं','नही','illa','illai'].includes(input)&&['govtSchoolHistory','firstGraduate','familyLand'].includes(key))return 'no';
@@ -117,19 +122,33 @@ function queryIntent(query) {
 function localSchemeAnswer(query,lang) {
     lastGroundedAnswer=null;
     const copy=citizenCopy(lang), intent=queryIntent(query);
-    let scheme=findSchemeByName(query);
+    const historic=/old|previous|historic|201[0-9]|பழைய|पुरान/i.test(query);
+    const candidates=[...new Map(findSchemeMatches(query).map(item=>{
+        const current=item.id==='tn-free-laptop'&&!historic ? VERIFIED_SCHEMES['vetri-laptop'] : item;
+        return [current.id,current];
+    })).values()];
+    if(candidates.length>1){
+        conversationScheme=null;
+        const choose=({en:'I found more than one scheme. Which one should I check first?',
+            ta:'ஒன்றுக்கு மேற்பட்ட திட்டங்கள் பொருந்துகின்றன. முதலில் எந்தத் திட்டத்தைப் பார்க்க வேண்டும்?',
+            hi:'एक से अधिक योजनाएँ मिलीं। पहले किस योजना की जाँच करें?'})[lang]||copy.choose;
+        return choose+'\n\n'+candidates.map(item=>'• '+(item.name[lang]||item.name.en)).join('\n');
+    }
+    let scheme=candidates[0]||null;
     // The legacy laptop entry is retained for browsing; ordinary current laptop
     // questions should use the specific current rollout, unless history is asked.
-    if(scheme?.id==='tn-free-laptop'&&!/old|previous|historic|201[0-9]|பழைய|पुरान/i.test(query)) scheme=VERIFIED_SCHEMES['vetri-laptop'];
     if(!scheme && /(?:laptop|மடிக்கணினி|லேப்டாப்|लैपटॉप)/iu.test(query) && /(?:scheme|திட்டம்|योजना|கிடைக்குமா|eligible|apply)/iu.test(query)) scheme=VERIFIED_SCHEMES['vetri-laptop'];
     // Context is limited to clear follow-up requests, not an unidentified new scheme.
     if(!scheme && intent && conversationScheme && !/\b(?:another|other|different|new scheme)\b|வேறு|மற்ற திட்டம்|दूसरी योजना/iu.test(query) && query.length<100) {
         const normalized=query.toLowerCase().trim();
         const cleaned=normalized.replace(/[?!.,।]+$/u,'').trim();
-        const follow=/^(?:where (?:do|can|should) i apply(?: for (?:it|this))?|how (?:do|can|should) i apply(?: for (?:it|this))?|how to apply|what (?:documents|certificates)(?: do i need| are required)?|which documents|documents?|required documents|am i eligible(?: for (?:it|this))?|can i get it|do i qualify|eligibility|benefits?|how much(?: is it)?|official (?:site|website|link)|apply|எங்கு விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிப்பது|எங்கே விண்ணப்பிப்பது|என்ன ஆவணங்கள்(?: தேவை)?|ஆவணங்கள்|எனக்கு கிடைக்குமா|தகுதி|எவ்வளவு|enga apply(?: pannanum)?|epdi apply(?: pannanum)?|document enna|कहाँ आवेदन करूँ|कैसे आवेदन करें|कौन से दस्तावेज़|दस्तावेज़|क्या मैं पात्र हूँ|पात्रता|आवेदन)$/iu;
+        const follow=/^(?:where (?:do|can|should) i apply(?: for (?:it|this))?|how (?:do|can|should) i apply(?: for (?:it|this))?|how to apply|what (?:documents|certificates)(?: do i need| are required)?|which documents|documents?|required documents|am i eligible(?: for (?:it|this))?|can i get it|do i qualify|eligibility|benefits?|how much(?: is it)?|official (?:site|website|link)|apply|எங்கு விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிப்பது|எங்கே விண்ணப்பிப்பது|எப்படி விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிக்கலாம்|எங்க(?:ே)? apply(?: பண்ணனும்| பண்ணுவது)?|எப்படி apply(?: பண்ணனும்| பண்ணுவது)?|என்ன ஆவணங்கள்(?: தேவை)?|என்ன(?:ென்ன)? documents(?: தேவை)?|ஆவணங்கள்|(?:இது )?எனக்கு கிடைக்குமா|இது கிடைக்குமா|தகுதி|எவ்வளவு|enga apply(?: pannanum)?|epdi apply(?: pannanum)?|(?:enaku |enakku )?(?:kedaikuma|kidaikkuma)|document enna|enna documents(?: venum)?|कहाँ आवेदन करूँ|कैसे आवेदन करें|कौन से दस्तावेज़|दस्तावेज़|क्या मैं पात्र हूँ|पात्रता|आवेदन)$/iu;
         if(follow.test(cleaned))scheme=conversationScheme;
     }
     if(!scheme){
+        // Do not leave a previous scheme attached to an unanswered or unrelated
+        // request. A later vague follow-up must not silently use stale context.
+        conversationScheme=null;
         if(intent==='eligibility'&&analysisResults&&/^(?:what schemes|which schemes|am i eligible|என்ன திட்டங்கள்|எந்த திட்டம்|எனக்கு என்ன|कौन सी योजनाएँ)/iu.test(query.trim())){
             const names=personalizedSchemes().map(e=>e.scheme.name[lang]||e.scheme.name.en);
             return [names.length?matchLabel(lang)+': '+names.join(', '):resultCopy(lang).empty,demoDisclaimer(lang)].join('\n\n');
@@ -166,7 +185,7 @@ function addCitizenGuideTools(scheme,result,lang){
     const hint=document.createElement('p'); hint.textContent=copy.saved;
     panel.append(ask,print,hint);document.getElementById('guide-stage-actions').after(panel);
 }
-function printApplicationChecklist(scheme,result,lang){
+async function printApplicationChecklist(scheme,result,lang){
     const copy=citizenCopy(lang), facts=schemeGuideFacts(scheme,result,lang);
     document.getElementById('citizen-print-sheet')?.remove();
     const sheet=document.createElement('article');sheet.id='citizen-print-sheet';sheet.lang=lang;
@@ -186,6 +205,19 @@ function printApplicationChecklist(scheme,result,lang){
         const p=add('p',copy.source+': '); const link=document.createElement('a');link.href=url;link.textContent=url;p.append(link);
     }
     document.body.append(sheet);stopSpeech();
+    // The sheet is hidden on screen. Explicitly request its embedded
+    // display faces before opening the native print dialog.
+    if(document.fonts && typeof document.fonts.load === 'function'){
+        const sample=lang==='ta'?'தமிழ்':lang==='hi'?'हिन्दी':'JanMitra';
+        const family=lang==='ta'?'Noto Sans Tamil':lang==='hi'?'Noto Sans Devanagari':'Inter';
+        const requests=[document.fonts.load('400 11pt "Inter"','JanMitra'),document.fonts.load('700 11pt "Inter"','JanMitra')];
+        if(family!=='Inter')requests.push(document.fonts.load('400 11pt "'+family+'"',sample),document.fonts.load('700 11pt "'+family+'"',sample));
+        let timeout;
+        try {
+            await Promise.race([Promise.allSettled(requests),new Promise(resolve=>{timeout=setTimeout(resolve,1800)})]);
+        } finally { clearTimeout(timeout); }
+    }
+    if(!sheet.isConnected)return;
     window.addEventListener('afterprint',()=>sheet.remove(),{once:true});
     window.print();
 }

@@ -64,6 +64,8 @@ with sync_playwright() as p:
     assert "https://elcotlaptop.tn.gov.in" in response
     response=ask("How do I apply for a passport?")
     assert "try asking for a scheme" in response
+    response=ask("What documents do I need?")
+    assert "try asking for a scheme" in response and "Vetri" not in response
     response=ask("PM-KISAN eligibility")
     assert "kisan" in response.lower() and "do not match" in response, response
     page.locator("#chatbot-fab").click()
@@ -75,7 +77,7 @@ with sync_playwright() as p:
         page.locator("#guide-doc-list input[type=checkbox]").first.check()
     page.evaluate("window.print=()=>{window.printInvoked=true}")
     page.locator(".print-checklist").click()
-    assert page.evaluate("window.printInvoked")
+    page.wait_for_function("window.printInvoked === true")
     sheet=page.locator("#citizen-print-sheet")
     assert "Vetri" in sheet.text_content() and "Documents to prepare" in sheet.text_content()
     assert "Synthetic Citizen" not in sheet.text_content() and "200000" not in sheet.text_content()
@@ -92,11 +94,22 @@ with sync_playwright() as p:
     assert "விண்ணப்பிப்பது எப்படி" in page.evaluate("localSchemeAnswer('எப்படி விண்ணப்பிப்பது','ta')")
     page.evaluate("""() => {
       const s=VERIFIED_SCHEMES['vetri-laptop'], r=checkEligibility(analysisResults.profile,s,'ta');
-      printApplicationChecklist(s,r,'ta');
+      window.printInvoked=false;
+      return printApplicationChecklist(s,r,'ta');
     }""")
     page.emulate_media(media="print")
     assert page.locator("#citizen-print-sheet").is_visible()
-    page.pdf(path="/tmp/jan-checklist-ta.pdf",format="A4")
+    assert page.evaluate("document.fonts.check('400 11pt \"Noto Sans Tamil\"','தமிழ்')")
+    assert page.evaluate("document.fonts.check('700 11pt \"Noto Sans Tamil\"','தமிழ்')")
+    assert page.evaluate("window.printInvoked")
+    tamil_pdf=page.pdf(path="/tmp/jan-checklist-ta.pdf",format="A4")
+    assert tamil_pdf.startswith(b"%PDF") and len(tamil_pdf)>1000
+    # Chromium should embed the real local Tamil face, not merely create
+    # a PDF containing missing-glyph boxes. Visual review is still required.
+    import shutil, subprocess
+    if shutil.which("pdffonts"):
+        embedded=subprocess.check_output(["pdffonts","/tmp/jan-checklist-ta.pdf"],text=True)
+        assert "NotoSansTamil" in embedded or "Noto Sans Tamil" in embedded,embedded
     page.emulate_media(media="screen")
     page.evaluate("selectLanguage('hi')")
     assert "PM-KISAN" in page.evaluate("localSchemeAnswer('PM-KISAN','hi')").upper() or "किसान" in page.evaluate("localSchemeAnswer('PM-KISAN','hi')")

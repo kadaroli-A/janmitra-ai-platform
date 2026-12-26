@@ -2,11 +2,12 @@
 
 A browser-based welfare-scheme navigation prototype with English, Tamil, and Hindi interfaces. It offers manual intake and optional browser speech, shows matches against a bundled sample catalog, and links to scheme websites. Results show schemes with meaningful matches to the provided profile; the home page has a separate searchable catalog. Where an attributable official photo or graphic can be reused, scheme cards show the publisher’s visual. The link immediately below the visual goes to the official scheme or application guidance website, regardless of the image publisher. Image source attribution is available in a separate Image credits disclosure. Cards without a visual still show the official scheme link.
 
-**Not a government service.** A profile match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other real-world records. Every result opens its own guide with a summary, individual matched/missing/official verification checks, official application route, and source-backed document guidance. The local review checklist tracks preparation items per scheme within the current profile only; it never uploads or validates documents. Where a checklist is not available, the guide says where to confirm it rather than guessing. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo.
+**Not a government service.** A profile match is not an eligibility decision. The bundled rules do not verify household income, land ownership, or other real-world records. Every result opens its own guide with a summary, individual matched/missing/official verification checks, official application route, and source-backed document guidance. The local review checklist tracks preparation items per scheme within the current profile only; it never uploads or validates documents. Where a checklist is not available, the guide says where to confirm it rather than guessing. Check the current rules, documents, and application route on the relevant official website. Do not enter Aadhaar, bank details, or other sensitive information in the demo. Name is optional and is only used in a greeting, not eligibility. Clear and start over removes earlier profile information, guide reviews and chat from the current page.
 
 ## Scheme coverage
 
-- **JanMitra catalog:** 119 bundled records (74 Tamil Nadu) with local schemes from 21 states and UTs plus central schemes. Home groups entries by state/UT or category, with combined filters and a scheme-name search. Supported entries include localized application and document guidance. Results are separate and never infer eligibility from a portal listing or from a visitor’s preferred state alone when key data is unavailable.
+- **JanMitra catalog:** 140 bundled records (95 Tamil Nadu) with local schemes from 21 states and UTs plus central schemes. Home groups entries by state/UT or category, with combined filters and a scheme-name search. Supported entries include localized application and document guidance. Results are separate and never infer eligibility from a portal listing or from a visitor’s preferred state alone when key data is unavailable.
+- **December 24 catalog expansion:** Added six browse-only Tamil Nadu records: ADW funeral and occupational tools, three worker-board claims (family pension, natural death/funeral, accident), and Per Drop More Crop micro-irrigation. Source links and current-window caveats are in each record; do not infer eligibility. A second increment adds three TABCEDCO repayable loan programs (official eligibility page and FAQ conflict on offline submission and group limits; use online route and confirm), BC and ADW welfare hostels and the PM-YASASVI pre-matric girls component. Added ST pre-matric and girls incentive plus the ADW/ST overseas higher education scholarship from the administering department. Current intake must be confirmed. The latest six records cover four marriage assistance routes, PICME MRMBS and agricultural mechanisation; all are browse-only pending official conditions. Every record has application and document guidance in three languages.
 - **December 23 catalog expansion:** Two housing schemes from the [Adi Dravidar Welfare Department](https://tnadw.tn.gov.in/schemes), three fisheries savings/lean-period routes from the [Fisheries Department](https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf) and [e-Sevai service list](https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx), and four [registered worker-board claims](https://tnuwwb.tn.gov.in/claims/login). These are discoverable in the catalog, not automatically personalized based on state, age, or gender. Confirm the current window and amount where not established.
 - **Enterprise and accessibility expansion:** NEEDS, AABCS, Kalaignar Kaivinai, TAHDCO Vetri Thozhil Munaivor and Mannin Magal, disability travel concession and free competitive exam coaching. Cross-check current MSME rules with the [District Industries Centre](https://erode.nic.in/district-industries-centre/); older portal PDFs sometimes conflict with current district guidance. TAHDCO is linked from the official state district scheme directory. Training is not cash assistance or job placement.
 - **Official directory:** Home links to [myScheme’s states and UTs](https://www.myscheme.gov.in/search/state/all-states) and [category search](https://www.myscheme.gov.in/search). These open official pages in a new tab. JanMitra sends no profile to myScheme and does not import its listings into recommendations.
@@ -40,13 +41,16 @@ The [image registry](frontend/scheme-images.js) records the exact official sourc
 
 ## Run the demo
 
-From the repository root:
+The local front end packages original OFL-licensed Inter, Noto Sans Tamil and Noto Sans Devanagari fonts, so the catalog and printable checklist do not require Google Fonts. The local manual flow works without internet once the frontend files are available; microphone recognition and official government links may require connectivity.
 
+
+From the repository root, run:
 ```bash
-python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+python scripts/run_demo.py
 ```
+On Windows, double-click `START_JANMITRA.cmd`. The launcher serves only the frontend on 127.0.0.1, opens the local URL if possible and requires no external Python packages. Use `--no-browser` to open the link yourself or `--port 5501` if port 5500 is already in use. Keep the terminal open until the demo is finished. The equivalent manual command is `python -m http.server 5500 --bind 127.0.0.1 --directory frontend`.
 
-Open [http://127.0.0.1:5500](http://127.0.0.1:5500/), choose a language, then choose **Enter Details Manually**. Try a synthetic profile, such as an 18-year-old student in Tamil Nadu. When a field required by a bundled rule is missing, that rule reports **More information needed**, not a match. The assistant answers named catalog queries such as “What is PM-KISAN?” without a backend.
+Open [http://127.0.0.1:5500](http://127.0.0.1:5500/), choose a language, then choose **Enter Details Manually**. Name is optional. The analysis page offers **Cancel and edit details**; intake and results pages offer **Clear and start over**. These controls cancel stale analysis and print work. Try a synthetic profile, such as an 18-year-old student in Tamil Nadu. When a field required by a bundled rule is missing, that rule reports **More information needed**, not a match. The assistant answers named catalog queries such as “What is PM-KISAN?” without a backend.
 
 Microphone input and read-aloud depend on browser support, microphone permission, and installed voices. If capture is unavailable or no speech is received, the app opens manual entry and explains why. Review and edit transcribed details before analyzing. Missing basic details trigger localized voice questions, followed by a microphone attempt when the audio prompt completes; a visible answer-by-voice button and manual entry remain available. Every later field tap repeats its guidance;  a voice question in the chatbot stays in the input until you press Send. Seventeen common Tamil welcome and form prompts are bundled as female neural audio, independent of installed device voices. Thirty-four additional Tamil recordings cover ten priority scheme guides and intake confirmation/retry messages, plus two eligibility-status summaries. Each application step and document item has its own listening control, and the full list can play in order. These ten guides have bundled audio for all steps and document items. Other narration uses a matching device voice and prefers a compatible female voice when available; its exact sound depends on the device. Tamil and Hindi speech never deliberately use an installed English voice as a substitute. The equivalent text is always available. Read-aloud can be stopped and chatbot replies have a replay button. If playback cannot start or finish, it times out with a visible notice. The results page links to [official myScheme search](https://www.myscheme.gov.in/search) for schemes outside the demo catalog; no applicant data is sent through that link. Search the catalog for வெற்றி மடிக்கணினி (Vetri Laptop), மகளிர் உதவித்தொகை (Magalir Urimai Thogai), and other Tamil Nadu student and women’s programs. The catalog lists official checks rather than inferring qualification from student status or gender alone. This demo does not submit applications or authenticate messages about schemes.
 
@@ -72,24 +76,22 @@ The checked-in demo does not include live WhatsApp, vector retrieval, or a publi
 ## Offline tests
 
 ```bash
-node --test tests/eligibility.test.cjs
+node --test tests/*.test.cjs
 python -m pip install httpx
 python -m unittest discover -s tests -v
 ```
 
-The API tests mock the cloud providers; they do not spend AWS credits.
+The API tests mock the cloud providers; they do not spend AWS credits. Local HTTP tests request every declared script, stylesheet, graphic, audio prompt and font and compare the served bytes with the local asset. These checks do not play audio or render layouts. An optional DOM-level test (`node tests/dom_session_smoke.cjs` with jsdom available) exercises the actual page scripts and synthetic form inputs, including cancel/edit, optional name, print cancellation and fresh-profile reset. It does not replace the browser release gate.
 
-For the optional browser smoke test, start the static server on port 5500, then run:
+For a complete automated release check, install Playwright and Chromium and run the verification script. It starts a local HTTP server, runs all browser suites using synthetic data, and exits nonzero if any test fails or browser verification is missing:
 
 ```bash
 python -m pip install playwright
 python -m playwright install chromium
-python tests/browser_smoke.py
-python tests/voice_smoke.py
-python tests/citizen_tools_smoke.py
+python scripts/verify_release.py
 ```
 
-The smoke test blocks external traffic and uses synthetic profiles. Set `JANMITRA_TEST_CHROMIUM` to test with an existing headless Chromium binary instead.
+The individual browser smoke tests block external traffic and use synthetic profiles. Set `JANMITRA_TEST_CHROMIUM` or pass `--chromium` to use an existing headless Chromium binary. `--logic-only` exits with code 2 after passing logic tests because browser verification remains incomplete. A full automated pass is not a substitute for the physical-device and PDF visual checks in [DEMO_REHEARSAL.md](DEMO_REHEARSAL.md).
 
 The voice smoke suite injects synthetic speech events and mock voice lists. AWS contract tests stub the SDK; neither test proves that a physical microphone, a specific device voice, or a live AWS account is working.
 
@@ -106,9 +108,9 @@ To test a physical microphone, open the demo in a compatible browser, allow the 
 
 ### Citizen-friendly interface
 
-The cream-and-green interface offers readable multilingual controls, status-labelled cards and a separate conditional-information list (not recommendations). Personalized application preparation is divided into Eligibility, Documents and How to Apply; voice controls and checklist progress are retained across stages. Navigation cancels audio without altering reviewed document items. No government approval or submission is implied.
+The cream-and-green interface offers readable multilingual controls, status-labelled cards and a separate conditional-information list (not recommendations). The assistant uses native buttons with translated accessible names, keyboard open/close and focus restoration, and does not send on Enter while Tamil/Hindi input is still composing. Its composer adjusts to the visible viewport. Real phone keyboard and screen-reader behavior still require physical validation. Personalized application preparation is divided into Eligibility, Documents and How to Apply; voice controls and checklist progress are retained across stages. Navigation cancels audio without altering reviewed document items. No government approval or submission is implied.
 
 
 ### Guided follow-ups and scheme questions
 
-After results, JanMitra asks one relevant missing fact at a time. Voice answers are shown for confirmation before recalculating; users can type, choose an answer or skip. Unknown facts remain unknown. The catalog-grounded assistant remembers the last named scheme for supported follow-up questions about eligibility, documents and application steps; unsupported questions prompt users to name a catalog scheme. Answers include official links, use the current self-reported profile where relevant, and do not submit forms or send the profile to the backend. This is a deterministic catalog assistant, not a live generative model. In a scheme guide, choose **Print / Save checklist as PDF** and use the browser print dialog to save a printable, multilingual copy with document review marks, steps and official links, excluding personal identifiers.
+After results, JanMitra asks one relevant missing fact at a time. Voice answers are shown for confirmation before recalculating; users can type, choose an answer or skip. Unknown facts remain unknown. The catalog-grounded assistant remembers the last named scheme for supported follow-up questions about eligibility, documents and application steps; unsupported questions clear the active scheme and prompt users to name a catalog scheme. If a question names multiple distinct schemes, the assistant asks which one to check rather than selecting one arbitrarily. Answers include official links, use the current self-reported profile where relevant, and do not submit forms or send the profile to the backend. This is a deterministic catalog assistant, not a live generative model. In a scheme guide, choose **Print / Save checklist as PDF** and use the browser print dialog to save a printable, multilingual copy with document review marks, steps and official links, excluding personal identifiers.

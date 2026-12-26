@@ -118,3 +118,65 @@ with sync_playwright() as p:
     assert catalog.locator(".catalog-card").count() == 1
     assert catalog.locator(".catalog-card").get_by_role("link", name="Sukanya Samriddhi Yojana", exact=True).count() == 1
     print("PASS: optional catalog remains searchable outside personalized results")
+
+    page.goto(BASE, wait_until="domcontentloaded")
+    page.locator("#start-btn").click()
+    page.locator("#manual-mode-btn").click()
+    assert not page.locator("#input-name").evaluate("(e) => e.required")
+    page.locator("#input-age").fill("21")
+    page.locator("#input-gender").select_option("female")
+    page.locator("#input-occupation").select_option("student")
+    page.locator("#input-state").select_option("Tamil Nadu")
+    page.locator("#applicant-form button[type=submit]").click()
+    page.locator("#cancel-analysis-btn").click(timeout=5000)
+    page.wait_for_function("currentPage === 2 && analysisTimers.size === 0")
+    assert page.locator("#input-age").input_value() == "21"
+    # If an old callback were to run, it would send the citizen back to results.
+    page.wait_for_timeout(4100)
+    assert page.evaluate("currentPage === 2 && analysisResults === null")
+    page.locator("#input-age").fill("22")
+    page.locator("#input-state").select_option("Kerala")
+    page.locator("#applicant-form button[type=submit]").click()
+    page.locator("#eligible-title-page4").wait_for(timeout=12000)
+    assert page.evaluate("analysisResults.profile.age === 22 && analysisResults.profile.state === 'Kerala'")
+    assert "Vetri" not in page.locator("#eligible-cards-page4").inner_text()
+    page.locator("#scam-input").fill("Previous citizen note PM-KISAN")
+    page.locator("#scam-verify-btn").click()
+    assert page.locator("#scam-result").is_visible()
+    page.get_by_role("button", name="Edit your details", exact=True).last.click()
+    assert page.locator("#scam-input").input_value() == ""
+    assert page.locator("#scam-result").text_content() == ""
+    assert page.locator("#explanation-cards").text_content() == ""
+    page.locator("#input-age").fill("23")
+    page.locator("#applicant-form button[type=submit]").click()
+    page.locator("#eligible-title-page4").wait_for(timeout=12000)
+    assert page.evaluate("analysisResults.profile.age === 23")
+    assert page.locator("#scam-input").input_value() == ""
+    assert not page.locator("#scam-result").is_visible()
+    page.locator("#restart-results").click()
+    assert page.evaluate("currentPage === 1 && analysisResults === null && guideReview.size === 0")
+    assert page.locator("#explanation-cards").text_content() == ""
+    assert page.locator("#input-name").input_value() == ""
+    print("PASS: optional name, cancel/edit, fresh profile, no stale results or hidden personal data")
+    # Native keyboard access and short viewport composer test. A short
+    # headless viewport is not a physical phone or mobile keyboard test.
+    page.set_viewport_size({"width":360,"height":320})
+    page.locator('#chatbot-fab').focus()
+    page.keyboard.press('Enter')
+    fab=page.locator('#chatbot-fab')
+    panel=page.locator('#chatbot-panel')
+    assert fab.get_attribute('aria-expanded')=='true'
+    assert page.evaluate("document.activeElement.id === 'chatbot-panel'")
+    assert page.locator('#chatbot-close').get_attribute('aria-label')
+    send=page.locator('#chatbot-send')
+    assert send.bounding_box()['width']>=44 and send.bounding_box()['height']>=44
+    assert send.bounding_box()['y']+send.bounding_box()['height']<=320
+    page.locator('#chatbot-input').fill('PM-KISAN and PMAY')
+    page.locator('#chatbot-input').press('Enter')
+    assert 'more than one scheme' in page.locator('.chatbot-msg-bot').last.inner_text().lower()
+    assert page.locator('.chatbot-msg-bot').last.locator('a').count()==0
+    page.locator('#chatbot-input').press('Escape')
+    assert fab.get_attribute('aria-expanded')=='false'
+    assert page.evaluate("document.activeElement.id === 'chatbot-fab'")
+    print("PASS: keyboard chat, accessible controls, short viewport and ambiguous query clarification")
+    browser.close()

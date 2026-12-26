@@ -51,31 +51,67 @@ function hasProfileKeyword(text, word) {
     return text.includes(word);
 }
 
-// Only explicit annual/family income, never infer from age or monthly salary.
+// One explicit annual amount, not an estimate, range, monthly salary or
+// partial extraction from a compound number. Used for all three voice routes.
 function parseAnnualFamilyIncome(text, {bare = false} = {}) {
     let value = String(text || '').toLowerCase().trim().replace(/[௦-௯०-९]/g, digit =>
         String(digit.codePointAt(0) - (digit >= '௦' ? '௦' : '०').codePointAt(0)));
     const marker = /(?:annual family income|family annual income|annual household income|annual income|family income|குடும்ப ஆண்டு வருமானம்|ஆண்டு வருமானம்|varusha varumanam|annual varumanam|वार्षिक पारिवारिक आय|वार्षिक आय|पारिवारिक आय)\s*(?:is\b|of\b|:|=|है)?\s*/iu;
     const match = marker.exec(value);
-    if (match) value = value.slice(match.index + match[0].length);
-    else if (!bare) return null;
-    const amount = /^(?:₹\s*|rs\.?\s*|rupees?\s*)?([0-9][0-9,]*(?:\.[0-9]+)?|one|two|three|four|five|six|seven|eight|nine|ten)\s*(lakhs?\b|lacs?\b|crores?\b|thousand\b|லட்சம்|லக்ஷம்|லட்ச|கோடி|ஆயிரம்|लाख|करोड़|हज़ार|हजार)?(?=$|\s|[,;.!?।])/iu.exec(value);
-    if (!amount || (/\b(?:monthly|per month)\b|மாதம்|महीने/iu.test(value.slice(0,amount[0].length+25)))) return null;
-    const words = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
-    const number = words[amount[1]] || Number(amount[1].replaceAll(',',''));
+    let explicitAnnual = false;
+    if (match) {
+        // A generic family income is not necessarily annual. Full voice
+        // introductions need a stated period; a dedicated annual field
+        // already provides that context. Contradictory periods/negation
+        // directly before the marker must not be treated as annual.
+        explicitAnnual = /annual|ஆண்டு|varusha|वार्षिक/i.test(match[0]);
+        const prefix = value.slice(0, match.index).trim();
+        if (/(?:\b(?:monthly|weekly|daily|not|never)\b|மாதம்|மாதாந்திர|இல்லை|मासिक|महीने|नहीं)\s*$/iu.test(prefix)) return null;
+        value = value.slice(match.index + match[0].length);
+        // More than one reported income needs a single confirmed amount.
+        if (marker.test(value)) return null;
+    } else if (!bare) return null;
+    const amount = /^(?:₹\s*|rs\.?\s*|rupees?\s*)?([0-9]+(?:,[0-9]+)*(?:\.[0-9]+)?|[\p{L}\p{M}]+)\s*(lakhs?\b|lacs?\b|crores?\b|thousand\b|லட்சம்|லக்ஷம்|லட்ச|கோடி|ஆயிரம்|लाख|करोड़|हज़ार|हजार)?(?=$|\s|[,;.!?।])/iu.exec(value);
+    if (!amount) return null;
+    // Accept consistently grouped Indian or international rupee amounts.
+    if (amount[1].includes(',') && !/^(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.\d+)?$/u.test(amount[1])) return null;
+    const words = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+        'ஒரு':1,'ஒன்று':1,'இரண்டு':2,'ரெண்டு':2,'மூன்று':3,'மூணு':3,'நான்கு':4,'நாலு':4,'ஐந்து':5,'அஞ்சு':5,'ஆறு':6,'ஏழு':7,'எட்டு':8,'ஒன்பது':9,'பத்து':10,
+        'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10};
+    const number = Object.hasOwn(words,amount[1]) ? words[amount[1]] : Number(amount[1].replaceAll(',',''));
     const unit = amount[2] || '';
+    // Accept a currency and annual-period suffix, but never silently consume
+    // another amount. For full intro speech, only a clear new profile clause
+    // can follow the completed amount. Bare field answers must end there.
+    const amountTail=value.slice(amount[0].length).trim()
+        .replace(/^(?:rupees?\b|rs\.?\b|ரூபாய்|रुपये|रुपए)\s*/iu,'');
+    const annualPeriod = /^(?:per year\b|annually\b|a year\b|வருடத்திற்கு|ஆண்டுக்கு|प्रति वर्ष|सालाना)\s*/iu;
+    if (!bare && !explicitAnnual && !annualPeriod.test(amountTail)) return null;
+    const tail=amountTail.replace(annualPeriod,'').trim();
+    if (tail && !/^[.!?।,;]+$/u.test(tail)) {
+        if (bare || !/^(?:[,;.!?।]\s*|and\s+)?(?:my age\b|age\b|i am\b|i'm\b|i live\b|i reside\b|i study\b|i work\b|gender\b|occupation\b|state\b|district\b|residence\b|student\b|female\b|male\b|வயது|நான்|மாவட்டம்|மாநிலம்|உம்ர்|उम्र|मैं|राज्य|लिंग)/iu.test(tail)) return null;
+    }
     const multiplier = /lakh|lac|லட்ச|லக்ஷ|लाख/i.test(unit) ? 100000 :
         /crore|கோடி|करोड़/i.test(unit) ? 10000000 : /thousand|ஆயிரம்|ह[ज़ज]ार/i.test(unit) ? 1000 : 1;
     const rupees = number * multiplier;
     return Number.isSafeInteger(rupees) && rupees >= 0 && rupees <= 1000000000 ? rupees : null;
 }
 
+function ambiguousApplicantReference(input) {
+    const thirdParty = /\b(?:my|our)\s+(?:father|mother|son|daughter|wife|husband|sister|brother|friend|parent|cousin|grandfather|grandmother)\b|(?:என்|எனது|என்னுடைய)\s*(?:அப்பா|அம்மா|தந்தை|தாய்|மகன்|மகள்|கணவர்|மனைவி|அண்ணன்|தங்கை|நண்பர்)|(?:मेरे|मेरी|मेरा)\s*(?:पिता|माता|माँ|बेटा|बेटी|पति|पत्नी|भाई|बहन|दोस्त)/iu.test(input);
+    const negated = /\b(?:not|never|isn't|aren't|wasn't)\b|(?:இல்லை|அல்ல|नहीं|नही)/iu.test(input);
+    return thirdParty || negated;
+}
+
 function parseResidence(text, {bare=false}={}) {
     const input = String(text || '').toLowerCase().trim();
+    if (ambiguousApplicantReference(input)) return null;
     const rural = /(?:\brural\b|\bvillage\b|கிராமம்|கிராமத்தில்|गाँव|गांव|ग्रामीण)/iu.test(input);
     const urban = /(?:\burban\b|\bcity\b|நகரம்|நகரத்தில்|शहर|शहरी)/iu.test(input);
     if (rural === urban) return null;
-    if (!bare && !/(?:live|reside|residence|from|வசிக்க|ஊர்|இருக்கிறேன்|रहता|रहती|निवास)/iu.test(input)) return null;
+    const bareValue=/^(?:rural|village|urban|city|கிராமம்|நகரம்|गाँव|गांव|ग्रामीण|शहर|शहरी)[.!?।]?$/iu.test(input);
+    const selfResidence=/(?:\b(?:i live|i reside|my residence|i am from|i'm from|from)\b|வசிக்க|ஊர்|இருக்கிறேன்|रहता|रहती|निवास)/iu.test(input);
+    if (!(selfResidence || (bare && bareValue))) return null;
     return rural ? 'rural' : 'urban';
 }
 
@@ -102,18 +138,21 @@ function parseUserInput(text, lang) {
         /\b(?:my age is|age|aged)\s*[:=]?\s*(\d{1,3})(?!\d|[.,]\d)/i,
         /(?:^|[^\d.,])(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|வயது|साल|वर्ष)/i,
         /(?:வயது|உமர்|vayasu|vayathu|உம்ர்|उम्र|आयु)\s*:?\s*(\d{1,3})(?!\d|[.,]\d)/i,
-        /^(?:i am|i'm|am)\s+(\d{1,3})(?:\s*[.,;]\s*|\s+(?:and|from|a|an)\b.*)?$/i,
+        /^(?:i am|i'm|am)\s+(\d{1,3})(?!\d|[.,]\d)(?=$|\s*[.,;]|\s+(?:and|from|a|an)\b)/i,
         /^(\d{1,3})$/
     ];
+    const ages = new Set();
+    let ambiguousAge = /(?:^|[^\d])\d{1,3}\s*(?:[-–—/&]|to\b|or\b|and\b|முதல்|அல்லது|से|या)\s*\d{1,3}\s*(?:years?\s*old|yrs?\s*old|வயது|साल|वर्ष)/u.test(lower);
     for (const pattern of agePatterns) {
-        const match = lower.trim().match(pattern);
-        if (!match) continue;
-        const age = Number(match[1]);
-        if (age >= 1 && age <= 120) {
-            profile.age = age;
-            break;
+        for (const match of lower.trim().matchAll(new RegExp(pattern.source,pattern.flags+'g'))) {
+            const age=Number(match[1]);
+            if (age < 1 || age > 120 || /^-\s*\d/.test(match[0])) { ambiguousAge=true; continue; }
+            ages.add(age);
+            const tail=lower.trim().slice(match.index+match[0].length);
+            if (/^\s*(?:[-–—/&,;]|to\b|or\b|and\b|முதல்|அல்லது|से|या)\s*\d/u.test(tail)) ambiguousAge=true;
         }
     }
+    if (!ambiguousAge && ages.size===1) profile.age=[...ages][0];
 
     // --- Occupation Extraction ---
     const occupationMap = {
@@ -199,6 +238,13 @@ function parseUserInput(text, lang) {
     // Short aliases for Jammu/Kashmir can overlap a longer canonical label.
     if (states.has('jammuandkashmir')) { states.delete('jammu'); states.delete('kashmir'); }
     if (states.size === 1) profile.state = states.values().next().value;
+
+    // Voice recognition cannot reliably resolve who a fact belongs to in a
+    // third-person or negated statement. Ask for the applicant's own details
+    // rather than assign a relative's age, job, gender or state to them.
+    if (ambiguousApplicantReference(lower)) {
+        for (const field of ['age','occupation','gender','state','residence']) profile[field]=null;
+    }
 
     // --- Scheme Name Extraction ---
     const scheme = findSchemeByName(lower);

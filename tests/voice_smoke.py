@@ -152,6 +152,81 @@ def main():
         page.close()
         print("PASS: field microphone writes only to the selected field")
 
+        page = setup(browser, """
+            // Model a recognition result already queued before abort.
+            window.SpeechRecognition = class {
+                start(){ window.lateRecognizer=this; }
+                abort(){ this.onend?.(); }
+            };
+        """)
+        enter_intake(page, "en")
+        page.locator("#manual-mode-btn").click()
+        page.evaluate("startVoiceInput('age')")
+        page.locator("#input-age").fill("22")
+        page.evaluate("lateRecognizer.onresult({results:[[{transcript:'70'}]]})")
+        assert page.locator("#input-age").input_value() == "22"
+        assert page.evaluate("activeVoiceCapture === null")
+        page.locator("#input-gender").select_option("female")
+        page.locator("#input-occupation").select_option("student")
+        page.locator("#input-state").select_option("Tamil Nadu")
+        # Deliver the queued result and edit before yielding to the browser
+        # timer. Separate Playwright round trips may exceed the 800 ms
+        # transition on a loaded CI runner, which would test the wrong path.
+        assert page.evaluate("""() => {
+            startVoiceInput('age'); submitApplicantForm();
+            lateRecognizer.onresult({results:[[{transcript:'80'}]]});
+            const age=document.querySelector('#input-age');
+            const preserved=age.value==='22' && currentPage===2 && analysisTimers.size>0;
+            age.value='23';
+            age.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:'23'}));
+            return preserved && analysisTimers.size===0;
+        }""")
+        page.wait_for_timeout(1100)
+        assert page.locator("#page-2").is_visible()
+        page.locator("#form-submit-btn").click()
+        page.locator("#eligible-title-page4").wait_for()
+        assert page.evaluate("analysisResults.profile.age") == 23
+        page.locator("#chatbot-fab").click()
+        page.locator("#chatbot-mic").click()
+        page.locator("#chatbot-input").fill("PM-KISAN")
+        page.evaluate("lateRecognizer.onresult({results:[[{transcript:'PMAY'}]]})")
+        assert page.locator("#chatbot-input").input_value() == "PM-KISAN"
+        page.locator("#chatbot-send").click()
+        assert "PM-KISAN" in page.locator(".chatbot-msg-user").last.inner_text()
+        page.close()
+        print("PASS: manual correction wins over queued voice results and stale submitted profiles")
+
+        page = setup(browser)
+        enter_intake(page,"en")
+        result(page,text="age 21, female, student from Tamil Nadu, annual family income 2 to 4 lakh")
+        page.locator("#voice-mic-big").press("Enter")
+        page.locator("#confirm-detected-btn").wait_for()
+        assert page.locator("#input-income").input_value() == ""
+        result(page,text="2 lakh 50 thousand")
+        page.locator('button[onclick="startVoiceInput(\'income\')"]').click()
+        page.wait_for_function("activeVoiceCapture === null")
+        assert page.locator("#input-income").input_value() == ""
+        result(page,text="ரெண்டு லட்சம்")
+        page.locator('button[onclick="startVoiceInput(\'income\')"]').click()
+        page.wait_for_function("document.querySelector('#input-income').value === '200000'")
+        assert "200000" in page.locator("#detected-grid").inner_text()
+        page.close()
+        print("PASS: ambiguous amounts left unresolved; recognized correction updates review")
+
+        page = setup(browser)
+        enter_intake(page, "en")
+        result(page, text="I am 21 and 35, female, student from Tamil Nadu, family income 2 lakh")
+        page.locator("#voice-mic-big").press("Enter")
+        page.locator("#confirm-detected-btn").wait_for()
+        assert page.locator("#input-age").input_value() == ""
+        assert page.locator("#input-income").input_value() == ""
+        assert page.locator("#voice-followup-btn").is_visible()
+        page.close()
+        print("PASS: conflicting ages and unspecified income period require confirmation")
+
+
+
+
         page = setup(browser)
         enter_intake(page, "en")
         result(page, text="My name is Ravi Kumar Rajesh, student from Tamil Nadu")

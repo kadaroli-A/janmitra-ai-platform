@@ -1,0 +1,76 @@
+# JanMitra college demonstration rehearsal
+Use a synthetic applicant, not a real citizen's private details.
+
+## Before the review
+- Use the tested release checkout; record the commit and the exact live URL separately.
+- Keep a local copy of the release's frontend directory, including assets.
+- On a laptop with Python, from the repository root run:
+  `python scripts/run_demo.py` (or double-click `START_JANMITRA.cmd` on Windows)
+  and open http://127.0.0.1:5500/ in a modern browser.
+- Do the following once on the actual laptop and phone. The automated checks
+  simulate speech and cannot guarantee a real microphone, voice or printer.
+
+## Main journey (Tamil)
+1. Select Tamil. Check welcome audio; start voice input if permitted.
+2. Use a fictional 21-year-old female student in Tamil Nadu. Leave name blank if preferred (not required for eligibility). Leave income
+   unanswered; inspect and correct the transcript before analyzing.
+3. When asked for family income, say "ரெண்டு லட்சம்" or type 200000.
+   Confirm the displayed amount before re-running the rules.
+   Try "2 to 4 lakh" or "2 lakh 50 thousand": it must not guess the amount.
+   State one exact rupee amount, e.g. "2.5 lakh" or 250000, and check the
+   review card reflects the correction before submitting.
+4. Ask about Vetri Laptop and then "எப்படி விண்ணப்பிப்பது?". Show the
+   scheme-specific answer and official application guidance. Explain that
+   the result does not guarantee eligibility; institution/department
+   verification is still necessary.
+5. Open the scheme application guide, Documents, tick one item, and save
+   the checklist as a PDF. Open the exported PDF and visually inspect
+   complete Tamil letter shapes, links, and document/application details.
+   Ensure it contains no applicant name, personal income, or identifiers.
+
+## Resilience check
+- Deny microphone access: the manual input route must remain usable.
+- Disconnect Wi-Fi while running the local server, reload, then repeat the
+  typed route and print. Check Tamil, Hindi and English text. Public official
+  links will need internet to open. Device speech recognition may also fail
+  offline; the manually entered workflow is the demonstrated fallback.
+- Stop audio, revisit the same input box, and verify the repeated guidance.
+- While the microphone listens, type a correction. Verify the microphone
+  stops and late speech cannot replace the typed age, follow-up or chat
+  question. If you change the profile just after submitting it, verify you
+  remain on the form and can analyze the revised details again.
+- Open the assistant with keyboard Enter and close with Escape. Check that focus returns to the trigger. Type in Tamil/Hindi with the mobile keyboard open; verify the Send and Close controls remain visible, composition does not send prematurely, and long scheme/source text wraps. Ask about PM-KISAN and PMAY together; the assistant must clarify which to check.
+- Cancel and edit during analysis; confirm the form remains open after the previous timer would have finished. Submit a profile for a different state. Use Clear and start over directly from results. Verify the earlier profile, chat, guide and checklist no longer appear.
+- Return to the live app online, check the actual deployed version and repeat
+  the key journey. Do not claim the local candidate has been deployed.
+
+## Guide question: Why not general-purpose ChatGPT/Gemini?
+Demonstrate how JanMitra asks only for missing profile information, checks a
+source-backed scheme registry consistently, marks unresolved official
+conditions, and provides a scheme-specific document and application path.
+It is tailored to this welfare workflow, not a claim of superiority over
+general-purpose assistants or a government approval. The local Q&A uses
+verified catalog data; a live LLM is not required for this rehearsal.
+
+## Final release gate (target: January 3, 2027)
+
+- **Before changing main:** run `python scripts/verify_release.py` with the
+  backend test dependencies, Node, Playwright and its Chromium installed.
+  Do not publish unless it exits 0. A missing browser or a logic-only pass
+  is not a complete automated pass.
+- **Actual user device:** complete the journeys above for Tamil and English,
+  plus a Hindi text journey. Confirm real mic permission, playback, manual
+  fallback, repeated prompts, readable text, and the printed Tamil PDF on
+  the intended phone/laptop. Confirm no uncollected facts become eligibility
+  approvals and unknown questions do not repeat a different scheme.
+- **Release scope:** keep the official, source-backed catalog with separate
+  recommendations and official directory; keep the guided document/PDF,
+  voice, manual and local Q&A flows. Remove misleading eligibility,
+  obsolete application routes, duplicate entries, and unused placeholders
+  if they affect the demo. Do not add a live generative service, auto-submit
+  forms, or claim a verified cloud/WhatsApp backend simply for the review.
+- **Freeze target:** December 31, after core browser checks and only after
+  user-approved publication. January 1–2: repeat the main journey on the
+  deployed release, check its version and PDF, verify any newly reported
+  issue, and keep a local manual fallback. Record outstanding limitations
+  rather than guaranteeing zero bugs.

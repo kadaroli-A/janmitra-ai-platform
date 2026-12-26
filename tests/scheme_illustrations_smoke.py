@@ -36,14 +36,18 @@ with sync_playwright() as p:
         assert card.locator('.scheme-janmitra-figure').count() == 0
     page.locator('#home-official-scheme > details > summary').tap()
     page.locator('#start-btn').tap()
+    assert page.evaluate('currentPage === 2 && scrollY === 0'), 'intake must start at the top without moving under the next tap'
     page.locator('#manual-mode-btn').tap()
+    assert page.locator('#manual-mode-btn').get_attribute('aria-pressed') == 'true'
     page.locator('#input-name').fill('Test Citizen')
     page.locator('#input-age').fill('21')
     page.locator('#input-gender').select_option('female')
     page.locator('#input-occupation').select_option('student')
     assert page.locator('#student-extra-fields').is_visible()
     assert page.locator('#label-income').evaluate("el => getComputedStyle(el,'::after').content") == 'none'
-    assert page.locator('#label-name').evaluate("el => getComputedStyle(el,'::after').content").strip('"') == '*'
+    assert not page.locator('#input-name').evaluate('(el) => el.required')
+    assert page.locator('#label-name').evaluate("el => getComputedStyle(el,'::after').content") == 'none'
+    assert page.locator('#label-age').evaluate("el => getComputedStyle(el,'::after').content").strip('"') == '*'
     assert not page.locator('#farmer-extra-fields').is_visible()
     page.locator('#input-course').select_option('engineering')
     page.locator('#input-institution').select_option('government')

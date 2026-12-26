@@ -4720,5 +4720,1295 @@ const SCHEME_EXPANSION = [
     "hi": "परीक्षा तैयारी रुचि और वर्तमान कक्षा उपलब्धता"
   },
   "verifiedOn": "2026-12-23"
+},
+{
+  "id": "tn-adw-funeral",
+  "state": "tamil_nadu",
+  "category": "social",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+  "aliases": [
+    "adw funeral assistance",
+    "ஈமச்சடங்கு உதவி"
+  ],
+  "name": {
+    "en": "Adi Dravidar and Tribal Funeral Assistance",
+    "ta": "ஆதிதிராவிடர் மற்றும் பழங்குடியினர் ஈமச்சடங்கு உதவி",
+    "hi": "आदि द्रविड़ और जनजातीय अंत्येष्टि सहायता"
+  },
+  "description": {
+    "en": "₹5,000 toward funeral costs for qualifying Adi Dravidar, Tribal and converted Christian Adi Dravidar families. Annual family income must not exceed ₹72,000.",
+    "ta": "தகுதியுள்ள ஆதிதிராவிடர், பழங்குடியினர் மற்றும் மதம் மாறிய கிறித்துவ ஆதிதிராவிடர் குடும்பங்களுக்கு ஈமச்சடங்கு செலவுக்கு ரூ.5,000; ஆண்டு குடும்ப வருமானம் ரூ.72,000 வரை.",
+    "hi": "पात्र आदि द्रविड़, जनजातीय व ईसाई धर्मांतरित आदि द्रविड़ परिवारों को अंत्येष्टि हेतु ₹5,000; वार्षिक पारिवारिक आय अधिकतम ₹72,000।"
+  },
+  "apply": {
+    "en": [
+      "Approach your block or urban local authority or District Adi Dravidar and Tribal Welfare Officer.",
+      "Confirm the claim form, evidence and time limit before submitting."
+    ],
+    "ta": [
+      "வட்டார வளர்ச்சி அலுவலர், நகராட்சி அலுவலர் அல்லது மாவட்ட ஆதிதிராவிடர் மற்றும் பழங்குடியினர் நல அலுவலரை அணுகுங்கள்.",
+      "விண்ணப்பம், சான்றுகள் மற்றும் காலவரம்பை உறுதி செய்து சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "ब्लॉक या नगर निकाय अधिकारी अथवा जिला आदि द्रविड़ व जनजातीय कल्याण अधिकारी से संपर्क करें।",
+      "दावा प्रपत्र, प्रमाण और समय सीमा की पुष्टि करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Official page does not publish a document checklist; ask the officer about proof of death, income and community."
+    ],
+    "ta": [
+      "அரசுப் பக்கத்தில் ஆவணப் பட்டியல் இல்லை; இறப்பு, வருமானம் மற்றும் சமூகச் சான்றுகள் குறித்து அலுவலரிடம் கேளுங்கள்."
+    ],
+    "hi": [
+      "आधिकारिक पेज पर दस्तावेज सूची नहीं है; मृत्यु, आय और समुदाय प्रमाण के बारे में अधिकारी से पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "bereavement, qualifying community, family income and local claim deadline",
+    "ta": "குடும்பத்தில் இறப்பு, சமூகத் தகுதி, குடும்ப வருமானம், உள்ளூர் காலவரம்பு",
+    "hi": "परिवार में मृत्यु, पात्र समुदाय, पारिवारिक आय और स्थानीय समय सीमा"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-adw-occupational-tools",
+  "state": "tamil_nadu",
+  "category": "business",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+  "aliases": [
+    "adw sewing machine",
+    "free ironing box",
+    "இலவச தேய்ப்பு பெட்டி"
+  ],
+  "name": {
+    "en": "ADW Free Sewing Machines and Ironing Boxes",
+    "ta": "ஆதிதிராவிடர் நல இலவச தையல் இயந்திரம் மற்றும் தேய்ப்பு பெட்டி",
+    "hi": "आदि द्रविड़ कल्याण मुफ्त सिलाई मशीन और इस्त्री"
+  },
+  "description": {
+    "en": "Tools for eligible low-income Adi Dravidar, Tribal and converted Christian Adi Dravidar people. The department lists ₹1 lakh income; sewing ages 25–45 and ironing ages 25–60. Confirm applicable income period and current intake.",
+    "ta": "குறைந்த வருமானமுள்ள தகுதியான ஆதிதிராவிடர், பழங்குடியினர் மற்றும் மதம் மாறிய கிறித்துவ ஆதிதிராவிடர்களுக்கு தொழில் கருவிகள். வருமானம் ரூ.1 லட்சம் எனத் துறை குறிப்பிடுகிறது; தையல் 25–45 வயது, தேய்ப்பு 25–60 வயது. வருமானக் காலம், விண்ணப்ப நிலையை உறுதிசெய்யவும்.",
+    "hi": "पात्र कम आय वाले आदि द्रविड़, जनजातीय और धर्मांतरित ईसाई आदि द्रविड़ लोगों को औजार। विभाग ₹1 लाख आय बताता है; सिलाई आयु 25–45, इस्त्री 25–60। आय अवधि व वर्तमान आवेदन की पुष्टि करें।"
+  },
+  "apply": {
+    "en": [
+      "Ask the District Collector or ADW officer which tool is available.",
+      "For sewing, provide training evidence; both components require confirmation of no duplicate free tool and a seven-year repeat interval."
+    ],
+    "ta": [
+      "மாவட்ட ஆட்சியர் அல்லது ஆதிதிராவிடர் நல அலுவலரிடம் கிடைக்கும் கருவியை உறுதிசெய்யவும்.",
+      "தையலுக்கு பயிற்சி சான்று; இரண்டிலும் வேறு திட்டத்தில் இலவச கருவி பெறாத சான்று, மீண்டும் பெற ஏழு ஆண்டு இடைவெளி."
+    ],
+    "hi": [
+      "जिला कलेक्टर या कल्याण अधिकारी से उपलब्ध औजार पूछें।",
+      "सिलाई के लिए प्रशिक्षण प्रमाण; दोनों में अन्य योजना से मुफ्त औजार न लेने का प्रमाण और पुनः आवेदन में सात वर्ष का अंतर।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Sewing training certificate for sewing machine",
+      "Certificate of no duplicate free tool under another scheme",
+      "Ask the district office for the remaining age, community and income evidence checklist."
+    ],
+    "ta": [
+      "தையல் இயந்திரத்திற்கு தையல் பயிற்சிச் சான்று",
+      "வேறு திட்டத்தில் இலவச கருவி பெறாத சான்று",
+      "வயது, இனம் மற்றும் வருமானம் உள்ளிட்ட பிற ஆவணங்களை மாவட்ட அலுவலகத்தில் உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "सिलाई मशीन हेतु प्रशिक्षण प्रमाण",
+      "अन्य योजना से मुफ्त औजार न मिलने का प्रमाण",
+      "शेष आयु, समुदाय और आय प्रमाण सूची जिला कार्यालय से पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "community, income, age, chosen tool, training and prior receipt",
+    "ta": "இனம், வருமானம், வயது, கருவி, பயிற்சி, முன்பு பெற்ற விவரம்",
+    "hi": "समुदाय, आय, आयु, चुना औजार, प्रशिक्षण, पूर्व लाभ"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-uwwb-family-pension",
+  "state": "tamil_nadu",
+  "category": "social",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "statusSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "aliases": [
+    "construction worker family pension",
+    "கட்டுமான குடும்ப ஓய்வூதியம்"
+  ],
+  "name": {
+    "en": "Construction Workers Board Family Pension",
+    "ta": "கட்டுமானத் தொழிலாளர் வாரிய குடும்ப ஓய்வூதியம்",
+    "hi": "निर्माण श्रमिक बोर्ड पारिवारिक पेंशन"
+  },
+  "description": {
+    "en": "Surviving spouse of a deceased construction-board pensioner may claim a family pension if not already receiving a government pension. Confirm the current amount with the board.",
+    "ta": "இறந்த கட்டுமான வாரிய ஓய்வூதியதாரரின் கணவர் அல்லது மனைவி ஏற்கனவே அரசு ஓய்வூதியம் பெறாவிட்டால் குடும்ப ஓய்வூதியம் கோரலாம். தொகையை வாரியத்தில் உறுதிசெய்யவும்.",
+    "hi": "दिवंगत निर्माण बोर्ड पेंशनर का जीवनसाथी, यदि सरकारी पेंशन नहीं ले रहा, पारिवारिक पेंशन मांग सकता है। राशि बोर्ड से जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Select the construction family pension claim on the official portal (Form CCC).",
+      "The surviving spouse submits the pension and death records for board review."
+    ],
+    "ta": [
+      "அரசுக் கோரிக்கை தளத்தில் கட்டுமான குடும்ப ஓய்வூதியம் (படிவம் CCC) தேர்வு செய்யுங்கள்.",
+      "உயிருடன் உள்ள துணைவர் ஓய்வூதிய, இறப்புச் சான்றுகளை வாரியப் பரிசீலனைக்கு சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "सरकारी दावा पोर्टल में निर्माण पारिवारिक पेंशन (फॉर्म CCC) चुनें।",
+      "जीवित जीवनसाथी पेंशन और मृत्यु के रिकॉर्ड बोर्ड की जाँच हेतु जमा करे।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Deceased pensioner’s pension payment order",
+      "Death certificate",
+      "Legal heir certificate"
+    ],
+    "ta": [
+      "இறந்தவரின் ஓய்வூதிய வழங்கல் ஆணை",
+      "இறப்புச் சான்று",
+      "வாரிசுச் சான்று"
+    ],
+    "hi": [
+      "दिवंगत का पेंशन भुगतान आदेश",
+      "मृत्यु प्रमाणपत्र",
+      "कानूनी उत्तराधिकारी प्रमाणपत्र"
+    ]
+  },
+  "verification": {
+    "en": "spouse, deceased member’s pension, board and other government pension",
+    "ta": "துணைவர் உறவு, இறந்தவரின் ஓய்வூதியம், வாரியம், பிற அரசு ஓய்வூதியம்",
+    "hi": "जीवनसाथी, दिवंगत सदस्य की पेंशन, बोर्ड और अन्य सरकारी पेंशन"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-uwwb-funeral",
+  "state": "tamil_nadu",
+  "category": "social",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "statusSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "aliases": [
+    "worker natural death assistance",
+    "தொழிலாளர் இயற்கை மரணம்"
+  ],
+  "name": {
+    "en": "Unorganised Workers Board Natural Death and Funeral Assistance",
+    "ta": "அமைப்புசாரா தொழிலாளர் வாரிய இயற்கை மரணம் மற்றும் ஈமச்சடங்கு உதவி",
+    "hi": "असंगठित श्रमिक बोर्ड प्राकृतिक मृत्यु व अंत्येष्टि सहायता"
+  },
+  "description": {
+    "en": "Death and funeral claim for a registered worker’s nominee or legal heir; a guardian can claim for a minor. Benefit depends on the relevant board.",
+    "ta": "பதிவு பெற்ற தொழிலாளரின் இயற்கை மரணம் மற்றும் ஈமச்சடங்கிற்கு நியமனதாரர் அல்லது வாரிசு கோரலாம்; சிறுவருக்கு பாதுகாவலர் கோரலாம். தொகை வாரியத்தைப் பொறுத்தது.",
+    "hi": "पंजीकृत श्रमिक की प्राकृतिक मृत्यु व अंत्येष्टि के लिए नामित व्यक्ति या उत्तराधिकारी दावा कर सकता है; नाबालिग के लिए अभिभावक। राशि बोर्ड पर निर्भर है।"
+  },
+  "apply": {
+    "en": [
+      "Choose natural death/funeral claim in the official portal: construction Form D, driver X, other manual workers IX.",
+      "Nominee or legal heir submits the claim stating cause of death; confirm claim deadline with the board."
+    ],
+    "ta": [
+      "அரசு தளத்தில் இயற்கை மரணம்/ஈமச்சடங்கு கோரிக்கை: கட்டுமானம் D, ஓட்டுநர் X, இதர உடலுழைப்பு IX.",
+      "நியமனதாரர் அல்லது வாரிசு இறப்புக் காரணத்துடன் கோரவும்; கடைசி நாளை வாரியத்தில் உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "पोर्टल पर प्राकृतिक मृत्यु/अंत्येष्टि दावा चुनें: निर्माण D, चालक X, अन्य श्रमिक IX।",
+      "नामित व्यक्ति या उत्तराधिकारी मृत्यु का कारण बताकर दावा करे; समय सीमा बोर्ड से जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Death certificate",
+      "Legal heir certificate if no valid nominee",
+      "Employment verification certificate"
+    ],
+    "ta": [
+      "இறப்புச் சான்று",
+      "செல்லத்தக்க நியமனதாரர் இல்லாவிட்டால் வாரிசுச் சான்று",
+      "பணிச் சரிபார்ப்புச் சான்று"
+    ],
+    "hi": [
+      "मृत्यु प्रमाणपत्र",
+      "मान्य नामांकन न होने पर उत्तराधिकारी प्रमाण",
+      "रोजगार सत्यापन प्रमाण"
+    ]
+  },
+  "verification": {
+    "en": "board registration, nominee/heir, death cause and claim timing",
+    "ta": "வாரியப் பதிவு, நியமனதாரர்/வாரிசு, இறப்புக் காரணம், காலவரம்பு",
+    "hi": "बोर्ड पंजीकरण, नामित व्यक्ति/उत्तराधिकारी, मृत्यु का कारण व समय"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-uwwb-accident",
+  "state": "tamil_nadu",
+  "category": "social",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "statusSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "aliases": [
+    "worker accident disability assistance",
+    "தொழிலாளர் விபத்து ஊன உதவி"
+  ],
+  "name": {
+    "en": "Unorganised Workers Board Accident Assistance",
+    "ta": "அமைப்புசாரா தொழிலாளர் வாரிய விபத்து உதவி",
+    "hi": "असंगठित श्रमिक बोर्ड दुर्घटना सहायता"
+  },
+  "description": {
+    "en": "Board claim for accidental death or qualifying work-related disability, with applicable wheelchair or artificial limb support. Rules differ by board and worksite claim type; confirm the amount.",
+    "ta": "விபத்து மரணம் அல்லது தகுதியுள்ள பணி சார்ந்த விபத்து ஊனத்திற்கு வாரிய உதவி; பொருந்தினால் சக்கர நாற்காலி, செயற்கை உறுப்பு உதவி. வாரியம், பணியிடக் கோரிக்கைக்கு விதிகள் வேறுபடும்.",
+    "hi": "दुर्घटना में मृत्यु या पात्र कार्य-संबंधी दिव्यांगता हेतु बोर्ड दावा; लागू होने पर व्हीलचेयर/कृत्रिम अंग सहायता। बोर्ड व कार्यस्थल के नियम अलग हैं।"
+  },
+  "apply": {
+    "en": [
+      "Contact the relevant board promptly about accident intimation and the applicable form. The portal lists a three-day intimation rule for manual workers and drivers.",
+      "Use the official accident claim and submit relevant records for the death or disability pathway."
+    ],
+    "ta": [
+      "விபத்து அறிவிப்பு மற்றும் படிவம் குறித்து உரிய வாரியத்தை உடனே தொடர்பு கொள்ளுங்கள்; உடலுழைப்பு/ஓட்டுநர் வாரியங்களுக்கு மூன்று நாள் அறிவிப்பு விதி உள்ளது.",
+      "மரணம் அல்லது ஊனத்திற்குரிய அரசு கோரிக்கையையும் பொருந்தும் சான்றுகளையும் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "दुर्घटना की सूचना और प्रपत्र के लिए तुरंत बोर्ड से पूछें; श्रमिक और चालक बोर्ड के लिए तीन दिन का सूचना नियम है।",
+      "मृत्यु या दिव्यांगता वाले सरकारी दावे में प्रासंगिक रिकॉर्ड जमा करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Accident intimation and FIR",
+      "Death, post-mortem and legal heir records when applicable",
+      "Government medical disability certificate and discharge summary for disability"
+    ],
+    "ta": [
+      "விபத்து அறிக்கை, முதல் தகவல் அறிக்கை",
+      "பொருந்தினால் இறப்பு, பிரேதப் பரிசோதனை மற்றும் வாரிசுச் சான்றுகள்",
+      "ஊனத்திற்கு அரசு மருத்துவச் சான்று, சிகிச்சை அறிக்கை"
+    ],
+    "hi": [
+      "दुर्घटना सूचना और प्राथमिकी",
+      "लागू होने पर मृत्यु, पोस्टमार्टम व उत्तराधिकारी प्रमाण",
+      "दिव्यांगता हेतु सरकारी चिकित्सा प्रमाण और डिस्चार्ज सारांश"
+    ]
+  },
+  "verification": {
+    "en": "accident type, board eligibility, workplace link and intimation deadline",
+    "ta": "விபத்து வகை, வாரியத் தகுதி, பணி தொடர்பு, அறிவிப்பு காலவரம்பு",
+    "hi": "दुर्घटना प्रकार, बोर्ड पात्रता, कार्य से संबंध और सूचना समय"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-micro-irrigation",
+  "state": "tamil_nadu",
+  "category": "agriculture",
+  "criteria": {
+    "occupation": [
+      "farmer"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.tnhorticulture.tn.gov.in/",
+  "statusSourceUrl": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/CC_English_Agri_2025-2026_Merged.pdf#page=67",
+  "documentsSourceUrl": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/CC_English_Agri_2025-2026_Merged.pdf#page=67",
+  "aliases": [
+    "mimis",
+    "drip irrigation",
+    "நுண்ணீர் பாசனம்"
+  ],
+  "name": {
+    "en": "Per Drop More Crop: Tamil Nadu Micro Irrigation",
+    "ta": "ஒரு துளி அதிக பயிர்: தமிழ்நாடு நுண்ணீர் பாசனம்",
+    "hi": "प्रति बूंद अधिक फसल: तमिलनाडु सूक्ष्म सिंचाई"
+  },
+  "description": {
+    "en": "Drip/sprinkler assistance for farmers with a usable water source and own land or a registered seven-year lease, outside Chennai. The 2025–26 charter specifies 100% for small/marginal farmers up to 2 hectares and 75% for others up to 5 hectares; verify current allocation and limits.",
+    "ta": "சென்னை தவிர பிற மாவட்டங்களில் நீர் வசதியுடன் சொந்த நிலம் அல்லது ஏழு ஆண்டு பதிவு குத்தகை கொண்ட விவசாயிகளுக்கு சொட்டு/தெளிப்பு பாசன உதவி. 2025–26 கையேட்டில் சிறு/குறு விவசாயிக்கு 2 ஹெக்டேர் வரை 100%, பிறருக்கு 5 ஹெக்டேர் வரை 75%; தற்போதைய ஒதுக்கீடு, வரம்பு உறுதிசெய்யவும்.",
+    "hi": "चेन्नई के अतिरिक्त जल स्रोत व अपनी भूमि या सात वर्षों की पंजीकृत पट्टा भूमि वाले किसानों को ड्रिप/स्प्रिंकलर सहायता। 2025–26 चार्टर में छोटे/सीमांत को 2 हेक्टेयर तक 100%, अन्य को 5 हेक्टेयर तक 75%; वर्तमान आवंटन व सीमा जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Open the department site and choose the MIMIS micro-irrigation application.",
+      "Ask the block agriculture or horticulture officer about crop, water source and current subsidy allocation before applying."
+    ],
+    "ta": [
+      "துறை இணையதளத்தில் MIMIS நுண்ணீர் பாசன விண்ணப்பத்தைத் தேர்வு செய்யுங்கள்.",
+      "பயிர், நீர் வசதி, நடப்பு மானிய ஒதுக்கீடு குறித்து வட்டார வேளாண் அல்லது தோட்டக்கலை அலுவலரிடம் உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "विभाग की वेबसाइट से MIMIS सूक्ष्म सिंचाई आवेदन चुनें।",
+      "आवेदन से पहले फसल, जल स्रोत और वर्तमान आवंटन ब्लॉक कृषि या उद्यान अधिकारी से जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Land ownership or registered lease evidence",
+      "Ask the block office for the current MIMIS document list and farmer-category/water-source evidence."
+    ],
+    "ta": [
+      "சொந்த நிலம் அல்லது பதிவு குத்தகைச் சான்று",
+      "MIMIS நடப்பு ஆவணப் பட்டியல், விவசாயி வகை மற்றும் நீர் வசதிச் சான்றை வட்டார அலுவலகத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "भूमि स्वामित्व या पंजीकृत पट्टा प्रमाण",
+      "वर्तमान MIMIS दस्तावेज सूची और किसान श्रेणी/जल स्रोत प्रमाण ब्लॉक कार्यालय से पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "district, land/lease, water source, area, farmer category and current funding",
+    "ta": "மாவட்டம், நிலம்/குத்தகை, நீர் வசதி, பரப்பு, விவசாயி வகை மற்றும் நடப்பு நிதி",
+    "hi": "जिला, भूमि/पट्टा, जल स्रोत, क्षेत्रफल, किसान श्रेणी और वर्तमान निधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-tabcedco-individual",
+  "state": "tamil_nadu",
+  "category": "business",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.tabcedco.tn.gov.in/ONLINE/",
+  "statusSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/ILS",
+  "documentsSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+  "aliases": [
+    "tabcedco individual loan",
+    "தனிநபர் கடன்"
+  ],
+  "name": {
+    "en": "TABCEDCO Individual Business Loan",
+    "ta": "டாப்செட்கோ தனிநபர் தொழில் கடன்",
+    "hi": "TABCEDCO व्यक्तिगत व्यवसाय ऋण"
+  },
+  "description": {
+    "en": "Repayable business credit up to ₹25 lakh for BC/MBC/DNC residents, aged 18–60, annual family income at most ₹5 lakh. Published rates are 7–8% with 5% applicant contribution; sanction depends on lender assessment. Only one loan per family and one scheme at a time.",
+    "ta": "BC/MBC/DNC பிரிவினருக்கு திருப்பிச் செலுத்த வேண்டிய தொழில் கடன் ரூ.25 லட்சம் வரை; வயது 18–60, ஆண்டு குடும்ப வருமானம் ரூ.5 லட்சம் வரை. வட்டி 7–8%, சொந்தப் பங்கு 5%; கடன் நிறுவன முடிவைப் பொறுத்தது. குடும்பத்திற்கு ஒரு கடன், ஒரே நேரத்தில் ஒரு திட்டம்.",
+    "hi": "BC/MBC/DNC निवासियों को ₹25 लाख तक चुकाने योग्य व्यवसाय ऋण; आयु 18–60, वार्षिक पारिवारिक आय ₹5 लाख तक। प्रकाशित ब्याज 7–8%, स्वयं अंश 5%; मंजूरी ऋणदाता पर निर्भर। परिवार को एक ऋण, एक समय एक योजना।"
+  },
+  "apply": {
+    "en": [
+      "Register once at the official TABCEDCO portal and select Individual Loan Scheme.",
+      "For requests above ₹1 lakh prepare a project report; submit via the official channel and track sanction. Ask a cooperative bank about security and repayment before accepting."
+    ],
+    "ta": [
+      "அரசு டாப்செட்கோ தளத்தில் ஒருமுறை பதிவு செய்து தனிநபர் கடன் திட்டத்தைத் தேர்வு செய்யவும்.",
+      "ரூ.1 லட்சத்துக்கு மேல் திட்ட அறிக்கை தயாரித்து அரசுத் தளத்தில் விண்ணப்பிக்கவும்; கடன் ஏற்கும் முன் பிணை, தவணை விவரங்களை கூட்டுறவு வங்கியில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सरकारी TABCEDCO पोर्टल पर एक बार पंजीकरण कर व्यक्तिगत ऋण चुनें।",
+      "₹1 लाख से ऊपर परियोजना रिपोर्ट तैयार कर आधिकारिक माध्यम से आवेदन करें; स्वीकार करने से पहले सहकारी बैंक से सुरक्षा व पुनर्भुगतान पूछें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Identity, PAN, community, income, nativity and family card evidence for official portal only",
+      "Project report for requests over ₹1 lakh; equipment quotation if relevant",
+      "Photo and lender security records as applicable"
+    ],
+    "ta": [
+      "அரசுத் தளத்திற்கு மட்டும் அடையாளம், PAN, சமூக, வருமான, இருப்பிடம், குடும்ப அட்டைச் சான்றுகள்",
+      "ரூ.1 லட்சத்திற்கு மேல் திட்ட அறிக்கை; பொருந்தினால் விலைப்புள்ளி",
+      "புகைப்படம், வங்கி கோரும் பிணை ஆவணங்கள்"
+    ],
+    "hi": [
+      "केवल आधिकारिक पोर्टल के लिए पहचान, PAN, समुदाय, आय, मूल निवास व परिवार कार्ड प्रमाण",
+      "₹1 लाख से ऊपर परियोजना रिपोर्ट; प्रासंगिक कोटेशन",
+      "फोटो और ऋणदाता के आवश्यक सुरक्षा दस्तावेज"
+    ]
+  },
+  "verification": {
+    "en": "community, income, age, family loan history, project and lender sanction",
+    "ta": "இனம், வருமானம், வயது, குடும்பக் கடன், தொழில் திட்டம், வங்கி ஒப்புதல்",
+    "hi": "समुदाय, आय, आयु, पूर्व पारिवारिक ऋण, परियोजना व बैंक मंजूरी"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-tabcedco-group",
+  "state": "tamil_nadu",
+  "category": "business",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.tabcedco.tn.gov.in/ONLINE/",
+  "statusSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/GLS",
+  "documentsSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+  "aliases": [
+    "tabcedco shg loan",
+    "சுய உதவிக்குழு கடன்"
+  ],
+  "name": {
+    "en": "TABCEDCO Self-Help Group Business Loan",
+    "ta": "டாப்செட்கோ சுய உதவிக்குழு தொழில் கடன்",
+    "hi": "TABCEDCO स्वयं सहायता समूह व्यवसाय ऋण"
+  },
+  "description": {
+    "en": "Group business credit for self-help groups of up to 20 members, formed at least six months ago, with at least 60% BC/MBC/DNC membership and grading by Mahalir Thittam. Up to ₹1.25 lakh per member at published 6% interest. Official scheme page says ₹15 lakh group cap but FAQ says ₹25 lakh; confirm before applying.",
+    "ta": "ஆறு மாதமாவது இயங்கும் அதிகபட்சம் 20 உறுப்பினர்கள் கொண்ட சுய உதவிக் குழு; குறைந்தது 60% BC/MBC/DNC, மகளிர் திட்ட தரமதிப்பீடு தேவை. நபருக்கு ரூ.1.25 லட்சம் வரை, அறிவித்த வட்டி 6%. குழு உச்சவரம்பு திட்டப் பக்கத்தில் ரூ.15 லட்சம், FAQ-இல் ரூ.25 லட்சம்; உறுதிசெய்து விண்ணப்பிக்கவும்.",
+    "hi": "कम से कम छह महीने पुराने अधिकतम 20 सदस्य वाले समूह, 60% BC/MBC/DNC सदस्यता और महलिर थिट्टम ग्रेडिंग आवश्यक। प्रति सदस्य ₹1.25 लाख तक, प्रकाशित ब्याज 6%। समूह सीमा योजना पेज पर ₹15 लाख, FAQ में ₹25 लाख; आवेदन से पहले पुष्टि करें।"
+  },
+  "apply": {
+    "en": [
+      "Group leader registers the SHG and members on the official Group Loan Scheme portal.",
+      "Confirm grading, member ages/incomes and final group ceiling with the district officer or cooperative bank before submitting a joint business request."
+    ],
+    "ta": [
+      "குழுத் தலைவர் அரசுக் குழுக் கடன் தளத்தில் குழு, உறுப்பினர்களைப் பதிவு செய்யவும்.",
+      "தரமதிப்பீடு, உறுப்பினர் வயது/வருமானம், குழு கடன் வரம்பு குறித்து மாவட்ட அலுவலர் அல்லது வங்கியில் உறுதிசெய்து விண்ணப்பிக்கவும்."
+    ],
+    "hi": [
+      "समूह प्रमुख सरकारी समूह ऋण पोर्टल में समूह और सदस्य पंजीकृत करे।",
+      "ग्रेडिंग, सदस्य आयु/आय और अंतिम समूह सीमा जिला अधिकारी या सहकारी बैंक से जाँचकर आवेदन करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Group membership and Mahalir Thittam grading evidence (confirm exact form)",
+      "Official portal member identity, income and community documents as applicable",
+      "Business proposal and quotation; verify complete group checklist with district officer"
+    ],
+    "ta": [
+      "குழு உறுப்பினர், மகளிர் திட்ட தரமதிப்பீடு சான்று (படிவத்தை உறுதிசெய்யவும்)",
+      "அரசுத் தளத்திற்கு உறுப்பினர் அடையாளம், வருமானம், பொருந்தும் சமூகச் சான்றுகள்",
+      "தொழில் யோசனை, விலைப்புள்ளி; முழுப் பட்டியலை மாவட்ட அலுவலரிடம் கேளுங்கள்"
+    ],
+    "hi": [
+      "समूह सदस्यता व महलिर थिट्टम ग्रेडिंग प्रमाण (सटीक प्रपत्र जाँचें)",
+      "सरकारी पोर्टल के सदस्य पहचान, आय और लागू समुदाय प्रमाण",
+      "व्यवसाय प्रस्ताव और कोटेशन; पूरी सूची जिला अधिकारी से पूछें"
+    ]
+  },
+  "verification": {
+    "en": "group age, size, composition, grading, member income/age and current group ceiling",
+    "ta": "குழு காலம், அளவு, சமூக விகிதம், தரமதிப்பீடு, வருமானம்/வயது, நடப்பு கடன் வரம்பு",
+    "hi": "समूह अवधि, आकार, संरचना, ग्रेडिंग, सदस्य आय/आयु व वर्तमान ऋण सीमा"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-tabcedco-milch",
+  "state": "tamil_nadu",
+  "category": "agriculture",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.tabcedco.tn.gov.in/ONLINE/",
+  "statusSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH",
+  "documentsSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+  "aliases": [
+    "tabcedco aavin loan",
+    "கறவை கால்நடை கடன்"
+  ],
+  "name": {
+    "en": "TABCEDCO Aavin Milch Animal Loan",
+    "ta": "டாப்செட்கோ ஆவின் கறவை கால்நடை கடன்",
+    "hi": "TABCEDCO आविन दुधारू पशु ऋण"
+  },
+  "description": {
+    "en": "Repayable dairy loan up to ₹1.20 lakh for up to two cows/buffaloes, published 7% interest over three years and 5% applicant share. BC/MBC/DNC, age 18–60 and family income up to ₹5 lakh; milk society membership, dairy knowledge and recommendation required. Not a free cow scheme.",
+    "ta": "இரண்டு கறவை மாடு/எருமை வரை வாங்க ரூ.1.20 லட்சம் திருப்பிச் செலுத்தும் கடன்; வட்டி 7%, மூன்று ஆண்டுகள், சொந்தப் பங்கு 5%. BC/MBC/DNC, 18–60 வயது, குடும்ப வருமானம் ரூ.5 லட்சம் வரை; பால் சங்க உறுப்பினர், அனுபவம், பரிந்துரை தேவை. இலவச மாடு திட்டம் அல்ல.",
+    "hi": "दो गाय/भैंस तक ₹1.20 लाख का चुकाने योग्य डेयरी ऋण; 7% ब्याज, तीन वर्ष, स्वयं अंश 5%। BC/MBC/DNC, आयु 18–60, पारिवारिक आय ₹5 लाख तक; दुग्ध समिति सदस्यता, ज्ञान व अनुशंसा जरूरी। मुफ्त गाय योजना नहीं।"
+  },
+  "apply": {
+    "en": [
+      "Ask your milk producers cooperative society or union for beneficiary recommendation.",
+      "Register and choose Milch Animal Loan on official TABCEDCO portal; confirm price, repayment and security with the union/bank before committing."
+    ],
+    "ta": [
+      "பால் உற்பத்தியாளர் கூட்டுறவுச் சங்கம்/ஒன்றியத்தில் பயனாளி பரிந்துரை பெறவும்.",
+      "அரசு டாப்செட்கோ தளத்தில் பதிவு செய்து கறவை கால்நடை கடனைத் தேர்வு செய்யவும்; விலை, தவணை, பிணையை உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "दुग्ध उत्पादक सहकारी समिति/संघ से लाभार्थी अनुशंसा लें।",
+      "सरकारी TABCEDCO पोर्टल में पंजीकरण कर दुधारू पशु ऋण चुनें; कीमत, किस्त और सुरक्षा संघ/बैंक से जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Milk society membership and union recommendation",
+      "Official applicant identity, community, income, nativity and family card evidence",
+      "Animal purchase quotation and any security papers required by lender"
+    ],
+    "ta": [
+      "பால் சங்க உறுப்பினர் மற்றும் ஒன்றிய பரிந்துரை",
+      "அரசு விண்ணப்பதாரர் அடையாளம், சமூக, வருமான, இருப்பிடம், குடும்ப அட்டைச் சான்றுகள்",
+      "கால்நடை வாங்க விலைப்புள்ளி, வங்கி கோரும் பிணை ஆவணங்கள்"
+    ],
+    "hi": [
+      "दुग्ध समिति सदस्यता और संघ की अनुशंसा",
+      "आधिकारिक आवेदक पहचान, समुदाय, आय, निवास व परिवार कार्ड प्रमाण",
+      "पशु खरीद कोटेशन और आवश्यक ऋण सुरक्षा दस्तावेज"
+    ]
+  },
+  "verification": {
+    "en": "milk society membership, recommendation, community, age, income, family loan and repayment",
+    "ta": "பால் சங்க உறுப்பினர், பரிந்துரை, இனம், வயது, வருமானம், குடும்பக் கடன், திருப்பிச் செலுத்துதல்",
+    "hi": "दुग्ध समिति सदस्यता, अनुशंसा, समुदाय, आयु, आय, परिवार ऋण और पुनर्भुगतान"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-bc-welfare-hostels",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://bcw.tn.gov.in/sub_page/7",
+  "statusSourceUrl": "https://bcw.tn.gov.in/sub_page/7",
+  "documentsSourceUrl": "https://bcw.tn.gov.in/sub_page/7",
+  "aliases": [
+    "bc hostel",
+    "mbc hostel",
+    "பிற்படுத்தப்பட்டோர் நல விடுதி"
+  ],
+  "name": {
+    "en": "Backward Classes Welfare School and College Hostels",
+    "ta": "பிற்படுத்தப்பட்டோர் நல பள்ளி மற்றும் கல்லூரி விடுதிகள்",
+    "hi": "पिछड़ा वर्ग कल्याण स्कूल व कॉलेज छात्रावास"
+  },
+  "description": {
+    "en": "Free lodging and meals in welfare hostels for school classes 4–12 and diploma/UG/PG students. Parental income up to ₹2 lakh and residence more than 8 km from institution; distance rule waived for girls. Reserved admission categories and availability apply.",
+    "ta": "4–12 வகுப்பு மற்றும் டிப்ளமோ/இளங்கலை/முதுகலை மாணவர்களுக்கு நல விடுதிகளில் இலவச உணவு, தங்குமிடம். பெற்றோர் ஆண்டு வருமானம் ரூ.2 லட்சம் வரை; கல்வி நிலையத்திலிருந்து 8 கி.மீ.க்கு மேல் (மாணவிகளுக்கு தூர விதி இல்லை). இடஒதுக்கீடு, காலியிடம் பொருந்தும்.",
+    "hi": "कक्षा 4–12 और डिप्लोमा/स्नातक/स्नातकोत्तर छात्रों को मुफ्त भोजन व आवास। अभिभावक आय ₹2 लाख तक; संस्थान से 8 किमी से अधिक दूरी (छात्राओं के लिए छूट)। आरक्षण व सीट उपलब्धता लागू।"
+  },
+  "apply": {
+    "en": [
+      "Contact hostel warden/matron or District Backward Classes and Minorities Welfare Officer for suitable school or college hostel.",
+      "Confirm current vacancies and obtain the current admission form from the department."
+    ],
+    "ta": [
+      "உரிய பள்ளி/கல்லூரி விடுதிக்கு காப்பாளர் அல்லது மாவட்ட பிற்படுத்தப்பட்டோர் மற்றும் சிறுபான்மையினர் நல அலுவலரை அணுகுங்கள்.",
+      "நடப்பு காலியிடம் மற்றும் சேர்க்கை விண்ணப்பத்தை துறையில் உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "उचित स्कूल/कॉलेज छात्रावास हेतु वार्डन या जिला पिछड़ा वर्ग एवं अल्पसंख्यक कल्याण अधिकारी से संपर्क करें।",
+      "वर्तमान रिक्त स्थान और आवेदन पत्र विभाग से प्राप्त करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Confirm community and parental income evidence, student admission and residence/distance records with the warden. The official overview does not give one universal checklist."
+    ],
+    "ta": [
+      "சமூக, பெற்றோர் வருமான, படிப்பு, இருப்பிடம்/தூரச் சான்றுகளை காப்பாளரிடம் உறுதிசெய்யவும்; ஒரே பொதுப் பட்டியல் வெளியிடப்படவில்லை."
+    ],
+    "hi": [
+      "वार्डन से समुदाय व अभिभावक आय, शिक्षा प्रवेश और निवास/दूरी प्रमाण की पुष्टि करें; एक सार्वभौमिक सूची प्रकाशित नहीं है।"
+    ]
+  },
+  "verification": {
+    "en": "course, parent income, community allocation, distance exception and hostel vacancies",
+    "ta": "படிப்பு, பெற்றோர் வருமானம், சமூக இடஒதுக்கீடு, தூர விலக்கு, காலியிடம்",
+    "hi": "पाठ्यक्रम, अभिभावक आय, आरक्षण, दूरी में छूट व सीट उपलब्धता"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-adw-welfare-hostels",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://nallosai.tn.gov.in/",
+  "statusSourceUrl": "https://tnadw.tn.gov.in/hostels",
+  "documentsSourceUrl": "https://nallosai.tn.gov.in/",
+  "aliases": [
+    "nallosai hostel",
+    "social justice hostel",
+    "ஆதிதிராவிடர் நல விடுதி"
+  ],
+  "name": {
+    "en": "Nallosai: Adi Dravidar and Tribal Welfare Hostels",
+    "ta": "நல்லோசை: ஆதிதிராவிடர் மற்றும் பழங்குடியினர் நல விடுதிகள்",
+    "hi": "नल्लोसाई: आदि द्रविड़ और जनजातीय कल्याण छात्रावास"
+  },
+  "description": {
+    "en": "Free boarding and accommodation for qualifying students from class 4 to college. Parents’ annual income up to ₹2.5 lakh, home-to-school distance over 5 km except girls. Community criteria and available places must be confirmed through the department.",
+    "ta": "4ஆம் வகுப்பு முதல் கல்லூரி வரை தகுதியுள்ள மாணவர்களுக்கு இலவச உணவு, தங்குமிடம். பெற்றோர் வருமானம் ஆண்டுக்கு ரூ.2.5 லட்சம் வரை; வீட்டிலிருந்து பள்ளி 5 கி.மீ.க்கு மேல் (மாணவிகளுக்கு விலக்கு). சமூகத் தகுதி, காலியிடத்தை துறையில் உறுதிசெய்யவும்.",
+    "hi": "कक्षा 4 से कॉलेज तक पात्र छात्रों को मुफ्त भोजन और आवास। अभिभावक की वार्षिक आय ₹2.5 लाख तक; स्कूल से घर की दूरी 5 किमी से अधिक, छात्राओं को छूट। समुदाय व सीट उपलब्धता विभाग से जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Open Nallosai, select Student and apply for hostel admission online.",
+      "Portal FAQ asks students to visit the hostel warden for face verification within ten days after submitting. Check application status online; confirm dates and available seats."
+    ],
+    "ta": [
+      "நல்லோசை தளத்தில் மாணவர் சேர்க்கையைத் தேர்ந்தெடுத்து இணையவழியில் விண்ணப்பிக்கவும்.",
+      "தள FAQ படி சமர்ப்பித்த பத்து நாட்களுக்குள் முகச் சரிபார்ப்புக்கு விடுதிக் காப்பாளரை அணுகவும்; விண்ணப்ப நிலை, காலியிடத்தை தளத்தில் பாருங்கள்."
+    ],
+    "hi": [
+      "नल्लोसाई में छात्र चुनकर ऑनलाइन छात्रावास आवेदन करें।",
+      "पोर्टल FAQ के अनुसार जमा करने के दस दिनों के भीतर चेहरे की पुष्टि हेतु वार्डन से मिलें। ऑनलाइन स्थिति, तारीख और सीट जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Aadhaar e-KYC and OTP only on official portal; never enter them in JanMitra",
+      "EMIS school ID or UMIS college ID; newly admitted first-year/lateral-entry college students may have an exception",
+      "Online income and community certificates; FAQ notes an ST community-certificate exception"
+    ],
+    "ta": [
+      "ஆதார் e-KYC, OTP அரசுத் தளத்தில் மட்டும்; JanMitra-வில் வேண்டாம்",
+      "பள்ளி EMIS அல்லது கல்லூரி UMIS; முதலாமாண்டு/நேரடி இரண்டாமாண்டுக்கு விதிவிலக்கு இருக்கலாம்",
+      "இணைய வருமான மற்றும் சமூகச் சான்றுகள்; ST மாணவர்களுக்கு சமூகச் சான்று விலக்கு FAQ-இல் உள்ளது"
+    ],
+    "hi": [
+      "आधार e-KYC/OTP केवल सरकारी पोर्टल में; JanMitra में नहीं",
+      "विद्यालय EMIS या कॉलेज UMIS; नए प्रथम वर्ष/लेटरल प्रवेश में छूट संभव",
+      "ऑनलाइन आय और समुदाय प्रमाण; FAQ में ST समुदाय प्रमाण की छूट है"
+    ]
+  },
+  "verification": {
+    "en": "student level, community, income, distance and available hostel place",
+    "ta": "படிப்பு, சமூகத் தகுதி, வருமானம், தூரம், காலியிடம்",
+    "hi": "छात्र स्तर, समुदाय, आय, दूरी, उपलब्ध सीट"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-yasasvi-prematric-girls",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "aliases": [
+    "pm yasasvi pre matric tamil nadu",
+    "முன் மெட்ரிக் மாணவிகள் உதவி"
+  ],
+  "name": {
+    "en": "PM-YASASVI Pre-Matric Scholarship for Tamil Nadu Girls",
+    "ta": "PM-YASASVI தமிழ்நாடு முன் மெட்ரிக் மாணவிகள் உதவித்தொகை",
+    "hi": "PM-YASASVI तमिलनाडु छात्राओं की प्री-मैट्रिक छात्रवृत्ति"
+  },
+  "description": {
+    "en": "Tamil Nadu’s backward classes department lists ₹4,000 annually for BC/MBC/DNC girls in classes 9–10 in government schools, with parents’ annual income not exceeding ₹2.5 lakh. Verify the current year’s intake with the school.",
+    "ta": "அரசுப் பள்ளிகளில் 9–10 வகுப்பில் படிக்கும் BC/MBC/DNC மாணவிகளுக்கு ஆண்டுக்கு ரூ.4,000 எனத் துறை பட்டியலிடுகிறது. பெற்றோர் ஆண்டு வருமானம் ரூ.2.5 லட்சம் வரை; நடப்பாண்டு விண்ணப்பத்தை பள்ளியில் உறுதிசெய்யவும்.",
+    "hi": "राज्य पिछड़ा वर्ग विभाग सरकारी विद्यालय की कक्षा 9–10 में BC/MBC/DNC छात्राओं को ₹4,000 वार्षिक बताता है; अभिभावक आय ₹2.5 लाख तक। वर्तमान वर्ष का आवेदन विद्यालय से जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Ask school headteacher or district Backward Classes Welfare office about the current PM-YASASVI pre-matric application.",
+      "Confirm school and class eligibility, income, community and application deadline; follow the school’s official submission process."
+    ],
+    "ta": [
+      "பள்ளித் தலைமையாசிரியர் அல்லது மாவட்ட பிற்படுத்தப்பட்டோர் நல அலுவலகத்தில் நடப்பு முன் மெட்ரிக் PM-YASASVI விண்ணப்பத்தை கேளுங்கள்.",
+      "பள்ளி, வகுப்பு, வருமானம், இனம் மற்றும் காலவரம்பை உறுதிசெய்து பள்ளியின் அரசு முறையில் விண்ணப்பிக்கவும்."
+    ],
+    "hi": [
+      "विद्यालय प्रधानाचार्य या जिला पिछड़ा वर्ग कार्यालय से वर्तमान PM-YASASVI प्री-मैट्रिक आवेदन पूछें।",
+      "विद्यालय, कक्षा, आय, समुदाय व समय सीमा की पुष्टि करके आधिकारिक स्कूल प्रक्रिया अपनाएँ।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Confirm community and income certificates, enrollment proof and any approved payment records with the school; pre-matric checklist not published on the cited page."
+    ],
+    "ta": [
+      "சமூக, வருமான, படிப்புச் சான்று மற்றும் செலுத்தும் விவரங்களை பள்ளியில் உறுதிசெய்யவும்; மேற்கோள் பக்கத்தில் முன் மெட்ரிக் ஆவணப் பட்டியல் இல்லை."
+    ],
+    "hi": [
+      "समुदाय, आय, नामांकन प्रमाण और आवश्यक भुगतान रिकॉर्ड विद्यालय से जाँचें; संदर्भित पेज पर प्री-मैट्रिक दस्तावेज सूची नहीं है।"
+    ]
+  },
+  "verification": {
+    "en": "girl student, government school class 9–10, community, parental income and current submission period",
+    "ta": "மாணவி, அரசுப் பள்ளி 9–10, இனம், பெற்றோர் வருமானம், நடப்பு விண்ணப்பக் காலம்",
+    "hi": "छात्रा, सरकारी स्कूल कक्षा 9–10, समुदाय, अभिभावक आय और वर्तमान आवेदन अवधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-st-prematric",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+  "statusSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+  "documentsSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+  "aliases": [
+    "st pre matric scholarship",
+    "பழங்குடியினர் முன் மெட்ரிக்"
+  ],
+  "name": {
+    "en": "Scheduled Tribe Pre-Matric Scholarship (Tamil Nadu)",
+    "ta": "தமிழ்நாடு பழங்குடியினர் முன் மெட்ரிக் உதவித்தொகை",
+    "hi": "तमिलनाडु अनुसूचित जनजाति प्री-मैट्रिक छात्रवृत्ति"
+  },
+  "description": {
+    "en": "For ST students in classes 9–10 at recognized schools, with parental income up to ₹2.5 lakh annually. Department lists monthly day-scholar and hosteller assistance for ten months and a June 2026 government order; check current rates alongside the state special scholarship enhancement.",
+    "ta": "அங்கீகரிக்கப்பட்ட பள்ளிகளில் 9–10 வகுப்பு பழங்குடியின மாணவர்களுக்கு; பெற்றோர் ஆண்டு வருமானம் ரூ.2.5 லட்சம் வரை. பத்து மாத உதவி மற்றும் ஜூன் 2026 அரசாணையைத் துறை பட்டியலிடுகிறது; மாநில சிறப்பு உதவி உயர்வுடன் நடப்புத் தொகையை உறுதிசெய்யவும்.",
+    "hi": "मान्यता प्राप्त स्कूल में कक्षा 9–10 के ST विद्यार्थी, अभिभावक आय ₹2.5 लाख तक। विभाग दस माह की सहायता और जून 2026 का आदेश बताता है; राज्य विशेष छात्रवृत्ति वृद्धि सहित वर्तमान राशि जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Take the community and income certificates to the headmaster.",
+      "Confirm day-scholar or hostel status, this year’s rates and application process with the school or District Tribal Welfare Officer."
+    ],
+    "ta": [
+      "சமூக, வருமானச் சான்றுகளை தலைமையாசிரியரிடம் கொடுக்கவும்.",
+      "விடுதி/நாள் மாணவர் நிலை, நடப்புத் தொகை மற்றும் விண்ணப்ப முறையை பள்ளி அல்லது மாவட்ட பழங்குடியினர் நல அலுவலரிடம் உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "समुदाय और आय प्रमाण प्रधानाध्यापक को दें।",
+      "डे-स्कॉलर या छात्रावासी स्थिति, वर्तमान राशि और आवेदन प्रक्रिया स्कूल या जिला जनजातीय अधिकारी से जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "ST community certificate",
+      "Parent/guardian income certificate",
+      "Aadhaar and linked bank details only through the authorized official process; never enter in JanMitra"
+    ],
+    "ta": [
+      "ST சமூகச் சான்று",
+      "பெற்றோர்/பாதுகாவலர் வருமானச் சான்று",
+      "ஆதார், இணைக்கப்பட்ட வங்கித் தகவல் அரசு முறையில் மட்டும்; JanMitra-வில் வேண்டாம்"
+    ],
+    "hi": [
+      "ST समुदाय प्रमाण",
+      "अभिभावक आय प्रमाण",
+      "आधार और जुड़े बैंक विवरण केवल अधिकृत सरकारी प्रक्रिया में; JanMitra में नहीं"
+    ]
+  },
+  "verification": {
+    "en": "ST status, school class, recognition, income, hostel status and annual cycle",
+    "ta": "ST சமூகத் தகுதி, வகுப்பு, பள்ளி அங்கீகாரம், வருமானம், விடுதி நிலை, நடப்பு ஆண்டு",
+    "hi": "ST समुदाय, कक्षा, मान्यता, आय, छात्रावास और वार्षिक अवधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-st-girls-incentive",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+  "statusSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+  "documentsSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+  "aliases": [
+    "tribal girls incentive",
+    "பழங்குடியினர் மாணவிகள் ஊக்கத்தொகை"
+  ],
+  "name": {
+    "en": "Special Education Incentive for ST Girls (Classes 3–8)",
+    "ta": "பழங்குடியினர் மாணவிகள் சிறப்புக் கல்வி ஊக்கத்தொகை (3–8 வகுப்பு)",
+    "hi": "ST छात्राओं का विशेष शिक्षा प्रोत्साहन (कक्षा 3–8)"
+  },
+  "description": {
+    "en": "Annual incentive for Scheduled Tribe girls studying in classes 3–8 at a government or aided school. The department lists no income ceiling; confirm the annual payment amount in the current cycle.",
+    "ta": "அரசு அல்லது அரசு உதவிபெறும் பள்ளிகளில் 3–8 வகுப்பு பழங்குடியினர் மாணவிகளுக்கு ஆண்டு ஊக்கத்தொகை. வருமான உச்சவரம்பு இல்லை எனத் துறை குறிப்பிடுகிறது; நடப்பாண்டுத் தொகையை உறுதிசெய்யவும்.",
+    "hi": "सरकारी या सहायता प्राप्त विद्यालय में कक्षा 3–8 की ST छात्राओं को वार्षिक प्रोत्साहन; विभाग के अनुसार आय सीमा नहीं। वर्तमान भुगतान राशि की पुष्टि करें।"
+  },
+  "apply": {
+    "en": [
+      "Parent or guardian contacts the school headmaster with the student’s evidence.",
+      "The school coordinates with the District Adi Dravidar and Tribal Welfare Officer; verify the year’s process and transfer status."
+    ],
+    "ta": [
+      "பெற்றோர்/பாதுகாவலர் மாணவியின் சான்றுகளுடன் தலைமையாசிரியரை அணுகவும்.",
+      "பள்ளி மாவட்ட ஆதிதிராவிடர் மற்றும் பழங்குடியினர் நல அலுவலருடன் ஒருங்கிணைக்கும்; நடப்பு முறை மற்றும் தொகை நிலையை உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "अभिभावक छात्रा के प्रमाण लेकर प्रधानाध्यापक से संपर्क करें।",
+      "स्कूल जिला आदि द्रविड़ व जनजातीय अधिकारी से समन्वय करता है; वर्तमान प्रक्रिया व भुगतान स्थिति जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "ST community certificate",
+      "School bonafide certificate",
+      "Linked bank evidence as requested by the official school process only"
+    ],
+    "ta": [
+      "ST சமூகச் சான்று",
+      "பள்ளிப் படிப்புச் சான்று",
+      "பள்ளியின் அரசு முறையில் கோரப்படும் வங்கிச் சான்று மட்டும்"
+    ],
+    "hi": [
+      "ST समुदाय प्रमाण",
+      "स्कूल बोनाफाइड प्रमाण",
+      "केवल अधिकृत स्कूल प्रक्रिया में मांगा गया बैंक प्रमाण"
+    ]
+  },
+  "verification": {
+    "en": "ST community, girl student, class 3–8, government/aided school and annual cycle",
+    "ta": "ST இனம், மாணவி, 3–8 வகுப்பு, அரசு/உதவிபெறும் பள்ளி, நடப்பு ஆண்டு",
+    "hi": "ST समुदाय, छात्रा, कक्षा 3–8, सरकारी/सहायता प्राप्त विद्यालय और वार्षिक अवधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-adw-overseas-scholarship",
+  "state": "tamil_nadu",
+  "category": "education",
+  "criteria": {
+    "occupation": [
+      "student"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/OverseasScholarship.php",
+  "statusSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/OverseasScholarship.php",
+  "documentsSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/OverseasScholarship.php",
+  "aliases": [
+    "adw overseas scholarship",
+    "tribal overseas scholarship",
+    "வெளிநாட்டு உயர்கல்வி உதவித்தொகை"
+  ],
+  "name": {
+    "en": "ADW/ST Overseas Higher Education Scholarship",
+    "ta": "ஆதிதிராவிடர்/பழங்குடியினர் வெளிநாட்டு உயர்கல்வி உதவித்தொகை",
+    "hi": "आदि द्रविड़/ST विदेशी उच्च शिक्षा छात्रवृत्ति"
+  },
+  "description": {
+    "en": "For qualifying Adi Dravidar, ST and Christian Adi Dravidar students admitted to postgraduate/doctoral studies at an overseas institution ranked within the latest QS top 1,000. Department lists up to ₹36 lakh yearly for family income ≤₹8 lakh and ₹24 lakh for income above ₹8 lakh up to ₹12 lakh; one recipient per family. Verify selection and intake.",
+    "ta": "சமீப QS முதல் 1,000 இடத்திலுள்ள வெளிநாட்டு கல்வி நிறுவனத்தில் முதுகலை/முனைவர் படிப்பில் சேர்க்கை பெற்ற தகுதியுள்ள ஆதிதிராவிடர், ST, கிறித்துவ ஆதிதிராவிடர் மாணவர்களுக்கு. குடும்ப வருமானம் ரூ.8 லட்சம் வரை ஆண்டுக்கு ரூ.36 லட்சம் வரை; ரூ.8–12 லட்சம் பிரிவில் ரூ.24 லட்சம் வரை; ஒரு குடும்பத்தில் ஒருவர். தேர்வு, விண்ணப்பக் காலம் உறுதிசெய்யவும்.",
+    "hi": "नवीनतम QS शीर्ष 1,000 में विदेशी संस्थान में स्नातकोत्तर/पीएचडी प्रवेश वाले पात्र आदि द्रविड़, ST और ईसाई आदि द्रविड़ छात्र। वार्षिक पारिवारिक आय ₹8 लाख तक ₹36 लाख तक, ₹8 लाख से अधिक व ₹12 लाख तक ₹24 लाख तक; एक परिवार में एक लाभार्थी। चयन व समय की पुष्टि करें।"
+  },
+  "apply": {
+    "en": [
+      "After securing admission, verify the university’s latest QS rank and the course’s eligibility.",
+      "Contact the Commissioner of ADW or Director of Tribal Welfare for the current scholarship form and submission period; never assume funds are awarded before official sanction."
+    ],
+    "ta": [
+      "சேர்க்கை பெற்றபின் கல்வி நிறுவன சமீப QS தரவரிசை மற்றும் படிப்புத் தகுதியை உறுதிசெய்யவும்.",
+      "ஆதிதிராவிடர் நல ஆணையர் அல்லது பழங்குடியினர் நல இயக்குநரிடம் நடப்பு விண்ணப்பம் மற்றும் காலவரம்பைக் கேளுங்கள்; அரசு ஒப்புதல் வரும் வரை நிதி உறுதி அல்ல."
+    ],
+    "hi": [
+      "प्रवेश मिलने पर संस्थान की नवीनतम QS रैंक और पाठ्यक्रम पात्रता जाँचें।",
+      "आदि द्रविड़ कल्याण आयुक्त या जनजातीय कल्याण निदेशक से वर्तमान प्रपत्र और आवेदन अवधि पूछें; मंजूरी से पहले राशि निश्चित नहीं।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Admission/offer letter and current QS ranking evidence",
+      "Community and income certificates",
+      "Passport and bank evidence only via official application"
+    ],
+    "ta": [
+      "சேர்க்கை கடிதம், சமீப QS தரவரிசைச் சான்று",
+      "சமூக, வருமானச் சான்றுகள்",
+      "கடவுச்சீட்டு, வங்கிச் சான்று அரசு விண்ணப்பத்தில் மட்டும்"
+    ],
+    "hi": [
+      "प्रवेश पत्र व नवीनतम QS रैंक प्रमाण",
+      "समुदाय और आय प्रमाण",
+      "पासपोर्ट व बैंक प्रमाण केवल सरकारी आवेदन में"
+    ]
+  },
+  "verification": {
+    "en": "community, overseas PG/PhD admission, QS rank, family income, previous family recipient and window",
+    "ta": "இனம், வெளிநாட்டு முதுகலை/முனைவர் சேர்க்கை, QS தரவரிசை, குடும்ப வருமானம், முன் குடும்பப் பயனாளி, காலவரம்பு",
+    "hi": "समुदाय, विदेशी PG/पीएचडी प्रवेश, QS रैंक, पारिवारिक आय, पूर्व लाभार्थी और अवधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-dharmambal-remarriage",
+  "state": "tamil_nadu",
+  "category": "women",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "statusSourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [
+    "dharmambal remarriage",
+    "widow remarriage",
+    "விதவை மறுமணம்"
+  ],
+  "name": {
+    "en": "Dharmambal Ammaiyar Widow Remarriage Assistance",
+    "ta": "தர்மாம்பாள் அம்மையார் விதவை மறுமண உதவி",
+    "hi": "धर्माम्बाल अम्मैयार विधवा पुनर्विवाह सहायता"
+  },
+  "description": {
+    "en": "Support for eligible widows who remarry. The department lists ₹25,000 or ₹50,000 for degree/diploma holders, plus an 8 g gold coin; no income ceiling is stated. Confirm current procedure and timing.",
+    "ta": "மறுமணம் செய்யும் தகுதியுள்ள விதவைகளுக்கு ரூ.25,000 அல்லது பட்டம்/பட்டயதாரருக்கு ரூ.50,000 மற்றும் 8 கிராம் தங்க நாணயம் எனத் துறை குறிப்பிடுகிறது; வருமான உச்சவரம்பு இல்லை. நடப்பு நடைமுறையை உறுதிசெய்யவும்.",
+    "hi": "पुनर्विवाह करने वाली पात्र विधवाओं के लिए विभाग ₹25,000 या डिग्री/डिप्लोमा धारक को ₹50,000 और 8 ग्राम सोने का सिक्का बताता है; आय सीमा नहीं। वर्तमान प्रक्रिया जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Ask the district Social Welfare Officer or e-Sevai centre about SWL-105, the current eligibility and filing deadline.",
+      "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
+    ],
+    "ta": [
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-105 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
+      "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
+    ],
+    "hi": [
+      "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-105, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
+      "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Ask which widowhood and remarriage evidence is accepted, and which age/identity records are needed.",
+      "Degree or diploma evidence if claiming the higher amount; full official checklist to be confirmed."
+    ],
+    "ta": [
+      "விதவை மற்றும் மறுமண ஆதாரம், வயது/அடையாளச் சான்றுகள் எவை ஏற்கப்படும் என்று கேளுங்கள்.",
+      "உயர் தொகைக்கு பட்டம் அல்லது பட்டயச் சான்று; முழுப் பட்டியலைத் துறையில் உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "विधवा व पुनर्विवाह का स्वीकृत प्रमाण तथा आयु/पहचान रिकॉर्ड पूछें।",
+      "अधिक राशि के लिए डिग्री या डिप्लोमा प्रमाण; पूरी सूची विभाग से जाँचें।"
+    ]
+  },
+  "verification": {
+    "en": "widowhood, remarriage, education and filing deadline",
+    "ta": "விதவை நிலை, மறுமணம், கல்வி, விண்ணப்ப காலம்",
+    "hi": "विधवा स्थिति, पुनर्विवाह, शिक्षा और आवेदन अवधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-maniammaiyar-widow-daughter",
+  "state": "tamil_nadu",
+  "category": "women",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "statusSourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [
+    "maniammaiyar",
+    "widow daughter marriage",
+    "விதவை மகள் திருமணம்"
+  ],
+  "name": {
+    "en": "EVR Maniammaiyar Marriage Assistance for Daughters of Poor Widows",
+    "ta": "ஈ.வெ.ரா. மணியம்மையார் ஏழை விதவைகளின் மகள் திருமண உதவி",
+    "hi": "ईवीआर मणिअम्मैयार गरीब विधवा की बेटी विवाह सहायता"
+  },
+  "description": {
+    "en": "For eligible daughters of poor widows, the department lists family income up to ₹1.2 lakh per year, ₹25,000 or ₹50,000 for graduate beneficiaries, plus 8 g gold. Current filing rules require confirmation.",
+    "ta": "ஏழை விதவைகளின் தகுதியுள்ள மகள்களுக்கு குடும்ப ஆண்டு வருமானம் ரூ.1.2 லட்சம் வரை; ரூ.25,000 அல்லது பட்டதாரிக்கு ரூ.50,000, 8 கிராம் தங்கம் எனத் துறை குறிப்பிடுகிறது. நடப்பு விண்ணப்ப விதிகளை உறுதிசெய்யவும்.",
+    "hi": "गरीब विधवा की पात्र बेटी के लिए पारिवारिक वार्षिक आय ₹1.2 लाख तक; ₹25,000 या स्नातक के लिए ₹50,000 और 8 ग्राम सोना विभाग द्वारा सूचीबद्ध है। आवेदन नियम जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Ask the district Social Welfare Officer or e-Sevai centre about SWL-107, the current eligibility and filing deadline.",
+      "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
+    ],
+    "ta": [
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-107 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
+      "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
+    ],
+    "hi": [
+      "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-107, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
+      "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Confirm mother's widow certificate, relationship evidence, current family income certificate and marriage/age proof with the officer.",
+      "Graduation evidence for higher assistance; confirm final checklist."
+    ],
+    "ta": [
+      "தாயின் விதவைச் சான்று, உறவுச் சான்று, நடப்பு குடும்ப வருமானச் சான்று, திருமணம்/வயது ஆதாரம் ஆகியவற்றை அலுவலரிடம் உறுதிசெய்யவும்.",
+      "உயர் உதவிக்கான பட்டச் சான்று; முழுப் பட்டியலை உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "माँ का विधवा प्रमाण, संबंध, पारिवारिक आय तथा विवाह/आयु प्रमाण अधिकारी से जाँचें।",
+      "अधिक सहायता के लिए स्नातक प्रमाण; अंतिम सूची की पुष्टि करें।"
+    ]
+  },
+  "verification": {
+    "en": "mother's widowhood, relationship, income, education and window",
+    "ta": "தாயின் விதவை நிலை, உறவு, வருமானம், கல்வி, காலம்",
+    "hi": "माँ की विधवा स्थिति, संबंध, आय, शिक्षा और अवधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-therasa-orphan-marriage",
+  "state": "tamil_nadu",
+  "category": "women",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "statusSourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [
+    "annai therasa",
+    "orphan girl marriage",
+    "அன்னை தெரசா திருமண உதவி"
+  ],
+  "name": {
+    "en": "Annai Therasa Marriage Assistance for Orphan Girls",
+    "ta": "அன்னை தெரசா ஆதரவற்ற பெண்கள் திருமண உதவி",
+    "hi": "अन्नई टेरेसा अनाथ बालिका विवाह सहायता"
+  },
+  "description": {
+    "en": "The department provides a route for eligible orphan brides: ₹25,000 or ₹50,000 for graduates and an 8 g gold coin. It states no income ceiling; confirm legal marriage age and present rules with officials.",
+    "ta": "தகுதியுள்ள ஆதரவற்ற மணப்பெண்களுக்கு ரூ.25,000 அல்லது பட்டதாரிக்கு ரூ.50,000 மற்றும் 8 கிராம் தங்க நாணயம். வருமான உச்சவரம்பு இல்லை எனத் துறை குறிப்பிடுகிறது; சட்டபூர்வ திருமண வயது மற்றும் நடப்பு விதிகளை உறுதிசெய்யவும்.",
+    "hi": "पात्र अनाथ वधू के लिए ₹25,000 या स्नातक को ₹50,000 तथा 8 ग्राम सोने का सिक्का सूचीबद्ध है। आय सीमा नहीं; कानूनी विवाह आयु और वर्तमान नियम जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Ask the district Social Welfare Officer or e-Sevai centre about SWL-104, the current eligibility and filing deadline.",
+      "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
+    ],
+    "ta": [
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-104 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
+      "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
+    ],
+    "hi": [
+      "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-104, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
+      "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Ask the officer which orphan-status evidence is accepted, plus legal-age and marriage proof.",
+      "Degree certificate where claiming higher assistance; confirm complete documents."
+    ],
+    "ta": [
+      "ஆதரவற்ற நிலை, சட்டபூர்வ வயது மற்றும் திருமண ஆதாரம் எவை ஏற்கப்படும் என அலுவலரிடம் கேளுங்கள்.",
+      "உயர் உதவிக்கான பட்டச் சான்று; முழு ஆவணப் பட்டியலை உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "अनाथ स्थिति, वैध आयु और विवाह के स्वीकार्य प्रमाण अधिकारी से पूछें।",
+      "अधिक सहायता के लिए डिग्री प्रमाण; पूरी दस्तावेज़ सूची जाँचें।"
+    ]
+  },
+  "verification": {
+    "en": "orphan status, legal marriage age, marriage, education and filing window",
+    "ta": "ஆதரவற்ற நிலை, சட்டபூர்வ வயது, திருமணம், கல்வி, காலம்",
+    "hi": "अनाथ स्थिति, कानूनी आयु, विवाह, शिक्षा और अवधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-intercaste-marriage",
+  "state": "tamil_nadu",
+  "category": "women",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "statusSourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "aliases": [
+    "intercaste marriage",
+    "inter caste marriage",
+    "கலப்புத் திருமணம்"
+  ],
+  "name": {
+    "en": "Dr Muthulakshmi Reddy Inter-caste Marriage Assistance",
+    "ta": "டாக்டர் முத்துலட்சுமி ரெட்டி கலப்புத் திருமண உதவி",
+    "hi": "डॉ मुथुलक्ष्मी रेड्डी अंतरजातीय विवाह सहायता"
+  },
+  "description": {
+    "en": "The department lists eligible marriages involving SC/ST and another community, or forward/unreserved and BC/MBC spouses. It lists ₹25,000 or ₹50,000 plus 8 g gold and no income ceiling. Its page has conflicting education wording; verify the appropriate tier directly.",
+    "ta": "SC/ST மற்றும் மற்றொரு சமூகத்தினர் அல்லது முற்பட்ட/இடஒதுக்கீடற்ற பிரிவு மற்றும் BC/MBC துணைவர்கள் ஆகிய தகுதியுள்ள திருமணங்கள். ரூ.25,000 அல்லது ரூ.50,000 மற்றும் 8 கிராம் தங்கம்; வருமான உச்சவரம்பு இல்லை. கல்வி விதியில் துறைப் பக்கத்தில் முரண்பாடு உள்ளது; உரிய பிரிவை உறுதிசெய்யவும்.",
+    "hi": "SC/ST और अन्य समुदाय या अग्रेतर/अनारक्षित तथा BC/MBC जीवनसाथियों के पात्र विवाह सूचीबद्ध हैं। ₹25,000 या ₹50,000 और 8 ग्राम सोना; आय सीमा नहीं। शिक्षा शर्त का विवरण विरोधाभासी है, सही श्रेणी विभाग से जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Ask the district Social Welfare Officer or e-Sevai centre about SWL-106, the current eligibility and filing deadline.",
+      "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
+    ],
+    "ta": [
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-106 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
+      "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
+    ],
+    "hi": [
+      "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-106, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
+      "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Confirm both spouses' community certificates and marriage registration/age evidence with the officer.",
+      "Ask which education certificate is required for the applicable assistance tier."
+    ],
+    "ta": [
+      "இரு துணைவர்களின் சமூகச் சான்று, திருமணப் பதிவு/வயது ஆதாரத்தை அலுவலரிடம் உறுதிசெய்யவும்.",
+      "பொருந்தும் உதவிப் பிரிவுக்கு எந்தக் கல்விச் சான்று தேவை என்று கேளுங்கள்."
+    ],
+    "hi": [
+      "दोनों जीवनसाथियों के समुदाय प्रमाण तथा विवाह पंजीकरण/आयु प्रमाण अधिकारी से जाँचें।",
+      "लागू सहायता श्रेणी के लिए कौन-सा शिक्षा प्रमाण चाहिए, पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "both spouses' communities, legally registered marriage, age, education and timing",
+    "ta": "இருவரின் சமூகம், சட்டபூர்வ திருமணப் பதிவு, வயது, கல்வி, காலம்",
+    "hi": "दोनों के समुदाय, वैध विवाह पंजीकरण, आयु, शिक्षा और अवधि"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-muthulakshmi-maternity",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://picme3.tn.gov.in/api/react2/",
+  "statusSourceUrl": "https://nhm.tn.gov.in/school-health/",
+  "documentsSourceUrl": "https://stationeryprinting.tn.gov.in/extraordinary/2017/169_Ex_III_2.pdf#page=13",
+  "aliases": [
+    "mrmbs",
+    "muthulakshmi reddy maternity",
+    "picme maternity",
+    "முத்துலட்சுமி ரெட்டி மகப்பேறு",
+    "मुथुलक्ष्मी रेड्डी मातृत्व सहायता योजना",
+    "मुथुलक्ष्मी रेड्डी मातृत्व",
+    "मुथुलक्ष्मी रेड्डी प्रसूति सहायता",
+    "மகப்பேறு நிதியுதவி"
+  ],
+  "name": {
+    "en": "Dr Muthulakshmi Reddy Maternity Benefit Scheme (PICME)",
+    "ta": "டாக்டர் முத்துலட்சுமி ரெட்டி மகப்பேறு நிதியுதவித் திட்டம்",
+    "hi": "डॉ मुथुलक्ष्मी रेड्डी मातृत्व सहायता योजना (PICME)"
+  },
+  "description": {
+    "en": "Tamil Nadu provides maternity assistance coordinated with PMMVY 2.0 through PICME, including revised instalments and nutrition support. Ask the health nurse to verify current eligibility and payment schedule; JanMitra does not infer pregnancy.",
+    "ta": "PICME மூலம் PMMVY 2.0 உடன் ஒருங்கிணைந்த மகப்பேறு நிதியுதவி, திருத்தப்பட்ட தவணைகள் மற்றும் ஊட்டச்சத்து உதவி வழங்கப்படுகிறது. நடப்பு தகுதி, தவணைகளை சுகாதார செவிலியரிடம் உறுதிசெய்யவும்; JanMitra கர்ப்பத்தை ஊகிக்காது.",
+    "hi": "PICME से PMMVY 2.0 के साथ मातृत्व सहायता, संशोधित किस्तें और पोषण सहयोग मिलता है। वर्तमान पात्रता व भुगतान क्रम स्वास्थ्य नर्स से जाँचें; JanMitra गर्भावस्था का अनुमान नहीं लगाता।"
+  },
+  "apply": {
+    "en": [
+      "Use official PICME self-registration for an RCH ID or visit the village/urban health nurse or PHC.",
+      "Open the MRMBS/PMMVY application on PICME and ask the nurse to check the current instalment conditions and records."
+    ],
+    "ta": [
+      "RCH ID பெற PICME அரசு தளத்தில் சுய கர்ப்பப் பதிவு செய்யவும் அல்லது கிராம/நகர சுகாதார செவிலியர், ஆரம்ப சுகாதார நிலையத்தை அணுகவும்.",
+      "PICME MRMBS/PMMVY விண்ணப்பத்தைத் திறந்து நடப்பு தவணை விதிகள், பதிவுகளை செவிலியரிடம் உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "RCH ID के लिए आधिकारिक PICME स्व-पंजीकरण या गाँव/शहरी स्वास्थ्य नर्स/PHC से संपर्क करें।",
+      "PICME पर MRMBS/PMMVY आवेदन खोलें और वर्तमान किस्त शर्तें व रिकॉर्ड नर्स से जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "RCH ID and pregnancy/antenatal record for official PICME processing.",
+      "Ask the health nurse to confirm the current identity, bank and instalment-specific evidence; do not enter those data into JanMitra."
+    ],
+    "ta": [
+      "அரசு PICME செயல்முறைக்கான RCH ID, கர்ப்பகாலப் பரிசோதனைப் பதிவு.",
+      "நடப்பு அடையாளம், வங்கி, தவணைக்குரிய ஆதாரங்களை செவிலியரிடம் உறுதிசெய்யவும்; JanMitra-வில் பதிவு செய்ய வேண்டாம்."
+    ],
+    "hi": [
+      "आधिकारिक PICME प्रक्रिया के लिए RCH ID व प्रसवपूर्व रिकॉर्ड।",
+      "वर्तमान पहचान, बैंक और किस्त अनुसार प्रमाण नर्स से पूछें; JanMitra में ये विवरण न भरें।"
+    ]
+  },
+  "verification": {
+    "en": "pregnancy registration, current health department rules and instalment milestones",
+    "ta": "கர்ப்பப் பதிவு, நடப்பு துறை விதிகள், தவணை நிலைகள்",
+    "hi": "गर्भावस्था पंजीकरण, विभाग के वर्तमान नियम और किस्त चरण"
+  },
+  "verifiedOn": "2026-12-24"
+},
+{
+  "id": "tn-farm-mechanisation",
+  "state": "tamil_nadu",
+  "category": "agriculture",
+  "criteria": {
+    "occupation": [
+      "farmer"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.tnagrisnet.tn.gov.in/home/schemes/en?dept=E",
+  "statusSourceUrl": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=53",
+  "documentsSourceUrl": "https://www.tnagrisnet.tn.gov.in/people_app/goScheme/pending_ajax_list",
+  "aliases": [
+    "farm mechanization",
+    "agricultural machinery subsidy",
+    "வேளாண் இயந்திர மானியம்"
+  ],
+  "name": {
+    "en": "Tamil Nadu Agricultural Mechanisation Subsidy 2026–27",
+    "ta": "தமிழ்நாடு வேளாண் இயந்திர மானியம் 2026–27",
+    "hi": "तमिलनाडु कृषि यंत्रीकरण सब्सिडी 2026–27"
+  },
+  "description": {
+    "en": "The 2026–27 agriculture budget identifies continuing farm machinery assistance. The applicable approved machinery, farmer category, district allocation and subsidy cap vary; check the current component before buying equipment.",
+    "ta": "2026–27 வேளாண்மை நிதிநிலை அறிக்கையில் வேளாண் இயந்திர உதவி தொடர்வதாக உள்ளது. அங்கீகரிக்கப்பட்ட இயந்திரம், விவசாயி பிரிவு, மாவட்ட ஒதுக்கீடு, மானிய வரம்பு மாறலாம்; வாங்குமுன் நடப்பு பிரிவை உறுதிசெய்யவும்.",
+    "hi": "2026–27 कृषि बजट में कृषि मशीनरी सहायता जारी है। स्वीकृत मशीन, किसान श्रेणी, जिला आवंटन और सब्सिडी सीमा बदलती है; खरीद से पहले वर्तमान घटक जाँचें।"
+  },
+  "apply": {
+    "en": [
+      "Select Agricultural Engineering or relevant mechanisation component in Agrisnet 2026–27 schemes.",
+      "Consult the block Agricultural Engineering office about pre-approval, approved machines, allocation and the official registration process before making a purchase."
+    ],
+    "ta": [
+      "Agrisnet 2026–27 திட்டங்களில் வேளாண் பொறியியல் அல்லது பொருத்தமான இயந்திரப் பிரிவைத் தேர்ந்தெடுக்கவும்.",
+      "வாங்குவதற்கு முன் வட்டார வேளாண் பொறியியல் அலுவலகத்தில் முன்ஒப்புதல், அங்கீகரிக்கப்பட்ட இயந்திரம், ஒதுக்கீடு மற்றும் அரசு பதிவு முறையை உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "Agrisnet 2026–27 में कृषि अभियांत्रिकी या संबंधित यंत्रीकरण घटक चुनें।",
+      "खरीद से पहले खंड कृषि अभियांत्रिकी कार्यालय से पूर्व स्वीकृति, मान्य उपकरण, आवंटन व पंजीकरण जाँचें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Patta, Chitta and Adangal land records listed for mechanisation.",
+      "Ask the department for the chosen machine's quotation and any category or other evidence required."
+    ],
+    "ta": [
+      "இயந்திர உதவிக்கான பட்டா, சிட்டா, அடங்கல் பதிவுகள்.",
+      "தேர்ந்தெடுத்த இயந்திர விலைப்புள்ளி, பிரிவு அல்லது பிற ஆதாரங்கள் தேவைப்படுமா எனத் துறையில் கேளுங்கள்."
+    ],
+    "hi": [
+      "यंत्रीकरण के लिए पट्टा, चिट्टा और अडंगल भूमि रिकॉर्ड।",
+      "चुनी मशीन का कोटेशन और श्रेणी या अन्य आवश्यक प्रमाण विभाग से पूछें।"
+    ]
+  },
+  "verification": {
+    "en": "landholding, eligible machine, farmer category, allocation and approval",
+    "ta": "நிலம், தகுதியான இயந்திரம், விவசாயி பிரிவு, ஒதுக்கீடு, ஒப்புதல்",
+    "hi": "भूमि, पात्र मशीन, किसान श्रेणी, आवंटन और स्वीकृति"
+  },
+  "verifiedOn": "2026-12-24"
 }
 ];

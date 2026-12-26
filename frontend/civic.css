@@ -274,7 +274,7 @@ body {
     body:has(#citizen-print-sheet) > *:not(#citizen-print-sheet) { display: none !important; }
     body:has(#citizen-print-sheet) { background: white !important; color: black !important; overflow: visible !important; min-height: 0 !important; }
     #citizen-print-sheet { display: block !important; color: black !important; background: white !important;
-        font-family: system-ui, 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif; font-size: 11pt; line-height: 1.6; padding: 0; }
+        font-family: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', system-ui, sans-serif; font-size: 11pt; line-height: 1.6; padding: 0; }
     #citizen-print-sheet h1 { font-size: 20pt; margin-bottom: .6em; }
     #citizen-print-sheet h2 { font-size: 16pt; margin-bottom: .6em; }
     #citizen-print-sheet h3 { font-size: 13pt; margin-top: 1em; break-after: avoid; }
@@ -284,3 +284,23 @@ body {
     @page { margin: 16mm; }
 }
 .chatbot-official-link { display: inline-block; color: #126044; text-decoration: underline; padding-top: .3rem; }
+
+/* Keep chat controls usable on small screens and when the keyboard opens. */
+.chatbot-fab { padding:0; border:0; }
+.chatbot-fab-pulse { pointer-events:none; }
+.chatbot-panel { top:var(--chat-top,90px); max-height:min(480px,var(--chat-height,calc(100vh - 102px))); min-height:0; }
+@supports(height:100dvh) {
+  .chatbot-panel { max-height:min(480px,var(--chat-height,calc(100dvh - 102px))); }
+}
+.chatbot-panel:not(.hidden) { z-index:10000; }
+.chatbot-header,.chatbot-input-area { flex-shrink:0; min-width:0; }
+.chatbot-messages { min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.chatbot-input { min-width:0; font-size:1rem; }
+.chatbot-send,.chatbot-mic,.chatbot-close { min-width:44px; min-height:44px; flex-shrink:0; }
+.chatbot-close { display:flex; align-items:center; justify-content:center; }
+.chatbot-msg { min-width:0; }
+.chatbot-msg-bot { flex-direction:column; align-items:flex-start; gap:.35rem; }
+.chatbot-msg-bubble { max-width:100%; overflow-wrap:anywhere; white-space:pre-wrap; }
+.chatbot-msg-user .chatbot-msg-bubble { max-width:85%; }
+.chatbot-official-link { overflow-wrap:anywhere; }
+.chatbot-panel:focus-visible { outline:3px solid #397c54; outline-offset:2px; }

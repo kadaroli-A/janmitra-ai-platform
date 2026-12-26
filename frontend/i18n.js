@@ -348,6 +348,10 @@ function applyLanguage(lang) {
 
     // Page 3
     setText('page3-title', t('page3Title', lang));
+    setText('cancel-analysis-btn', ({en:'Cancel and edit details',ta:'நிறுத்தி விவரங்களைத் திருத்து',hi:'रोकें और जानकारी संपादित करें'})[lang]);
+    const restartLabel = ({en:'Clear and start over',ta:'விவரங்களை அழித்து மீண்டும் தொடங்கு',hi:'जानकारी मिटाकर फिर शुरू करें'})[lang];
+    setText('restart-intake', restartLabel);
+    setText('restart-results', restartLabel);
     setText('page3-desc', t('page3Desc', lang));
     setText('explain-btn-text', t('explainBtn', lang));
 
@@ -393,7 +397,7 @@ function setPlaceholder(id, value) {
 // Form field labels for structured input
 const FORM_LABELS = {
     en: {
-        formName: "Enter your Name",
+        formName: "Name (optional)",
         formAge: "Enter your Age",
         formGender: "Select Gender",
         formOccupation: "Select Occupation",
@@ -405,7 +409,7 @@ const FORM_LABELS = {
         submitForm: "Analyze Eligibility"
     },
     hi: {
-        formName: "अपना नाम दर्ज करें",
+        formName: "नाम (वैकल्पिक)",
         formAge: "अपनी उम्र दर्ज करें",
         formGender: "लिंग चुनें",
         formOccupation: "व्यवसाय चुनें",
@@ -417,7 +421,7 @@ const FORM_LABELS = {
         submitForm: "पात्रता का विश्लेषण करें"
     },
     ta: {
-        formName: "உங்கள் பெயரை உள்ளிடுங்கள்",
+        formName: "பெயர் (விருப்பம்)",
         formAge: "உங்கள் வயதை உள்ளிடுங்கள்",
         formGender: "பாலினத்தைத் தேர்ந்தெடுக்கவும்",
         formOccupation: "தொழிலைத் தேர்ந்தெடுக்கவும்",
