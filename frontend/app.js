@@ -1400,7 +1400,10 @@ function makeSchemeImage(scheme, lang) {
     image.alt = (scheme.name[lang] || scheme.name.en) + ' · ' + (asset.caption?.[lang] || asset.caption?.en || alt);
     image.loading = 'lazy';
     image.decoding = 'async';
-    figure.appendChild(image);
+    const credit = document.createElement('figcaption');
+    credit.className = 'scheme-photo-credit';
+    credit.textContent = [asset.caption?.[lang] || asset.caption?.en, asset.credit].filter(Boolean).join(' · ');
+    figure.append(image, credit);
     image.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });
     image.addEventListener('error', () => figure.remove(), { once: true });
     image.src = asset.file;
