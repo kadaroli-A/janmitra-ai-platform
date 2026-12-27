@@ -1607,9 +1607,7 @@ const SCHEME_EXPANSION = [
   "criteria": {
     "occupation": [
       "student"
-    ],
-    "maxAnnualIncome": 800000,
-    "incomeStrict": true
+    ]
   },
   "browseOnly": false,
   "officialUrl": "https://www.tneaonline.org/",

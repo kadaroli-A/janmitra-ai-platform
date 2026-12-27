@@ -12,6 +12,9 @@ const FOLLOW_FIELDS = {
  income:{id:'income',key:'annualFamilyIncome',q:{en:'What is your annual family income in rupees?',ta:'உங்கள் குடும்ப ஆண்டு வருமானம் எவ்வளவு ரூபாய்?',hi:'आपकी वार्षिक पारिवारिक आय कितने रुपये है?'}},
  govtSchoolHistory:{id:'govtschool',key:'govtSchoolHistory',q:{en:'Which type of school did you study in throughout classes 6–12: government, Tamil-medium government-aided, or other?',ta:'6 முதல் 12 வரை எந்த வகைப் பள்ளியில் படித்தீர்கள்: அரசுப் பள்ளி, அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி அல்லது பிற பள்ளியா?',hi:'कक्षा 6–12 में किस प्रकार के स्कूल में पढ़े: सरकारी, तमिल माध्यम सहायता प्राप्त या अन्य?'}},
  firstGraduate:{id:'firstgraduate',key:'firstGraduate',q:{en:'Are you the first graduate in your family?',ta:'நீங்கள் குடும்பத்தின் முதல் பட்டதாரியா?',hi:'क्या आप अपने परिवार के पहले स्नातक हैं?'}},
+ counsellingAdmission:{id:'counselling',key:'counsellingAdmission',q:{en:'Were you admitted through single-window counselling? Leave blank if not yet admitted.',ta:'ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் சேர்ந்தீர்களா? இன்னும் சேரவில்லை என்றால் காலியாக விடுங்கள்.',hi:'एकल-खिड़की काउंसलिंग से प्रवेश लिया? अभी प्रवेश नहीं हुआ तो खाली छोड़ें।'}},
+ siblingConcession:{id:'siblingconcession',key:'siblingConcession',q:{en:'Has any sibling already used First Graduate tuition fee concession for a professional course?',ta:'சகோதரர் அல்லது சகோதரி தொழில்முறைப் படிப்புக்கான முதல் பட்டதாரி கட்டணச் சலுகையை ஏற்கெனவே பெற்றாரா?',hi:'क्या भाई या बहन व्यावसायिक पाठ्यक्रम के लिए प्रथम स्नातक शुल्क रियायत पहले ले चुके हैं?'}},
+ parentIncomeBelow8L:{id:'parentincome',key:'parentIncomeBelow8L',q:{en:'Is your parents’ combined annual income from all sources strictly below ₹8 lakh?',ta:'அனைத்து வருமானங்களையும் சேர்த்து பெற்றோரின் மொத்த ஆண்டு வருமானம் ₹8 லட்சத்திற்குக் குறைவா?',hi:'क्या सभी स्रोतों से माता-पिता की कुल वार्षिक आय ₹8 लाख से कम है?'}},
  familyLand:{id:'familyland',key:'familyLand',q:{en:'Does your family have registered cultivable land?',ta:'உங்கள் குடும்பத்திற்கு பதிவு செய்யப்பட்ட விவசாய நிலம் உள்ளதா?',hi:'क्या आपके परिवार के पास पंजीकृत खेती की जमीन है?'}},
  institution:{id:'institution',key:'institutionType',q:{en:'What type of institution do you study at?',ta:'நீங்கள் எந்த வகையான கல்வி நிறுவனத்தில் படிக்கிறீர்கள்?',hi:'आप किस प्रकार के संस्थान में पढ़ते हैं?'}},
  courseType:{id:'course',key:'courseType',q:{en:'What type of course are you studying?',ta:'நீங்கள் எந்த வகையான படிப்பைப் படிக்கிறீர்கள்?',hi:'आप किस प्रकार का पाठ्यक्रम पढ़ रहे हैं?'}}
@@ -93,12 +96,15 @@ function parseFollowUpAnswer(key,text,control) {
     const input=text.trim().toLocaleLowerCase().replace(/[.!?।]+$/u,'');
     if(key==='govtSchoolHistory'){
         // A yes/no response to a three-way school type question is ambiguous.
+        // Do not fall through to the select's internal yes/no values; those
+        // encode school types, not a yes/no answer to the spoken question.
+        if(['yes','no','ஆம்','ஆமாம்','ஆமா','இல்லை','இல்ல','हाँ','हां','नहीं','नही','aama','ama','illa','illai'].includes(input))return null;
         if(/^(?:government school|govt school|அரசுப் பள்ளி|அரசு பள்ளி|सरकारी स्कूल)$/iu.test(input))return 'yes';
         if(/^(?:tamil medium government aided|government aided tamil medium|tamil medium aided school|அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி|தமிழ்வழி அரசு உதவி பள்ளி|तमिल माध्यम सहायता प्राप्त स्कूल)$/iu.test(input))return 'aided_tamil';
         if(/^(?:other school|private school|பிற பள்ளி|தனியார் பள்ளி|अन्य स्कूल|निजी स्कूल)$/iu.test(input))return 'no';
     }
-    if(['yes','ஆம்','ஆமாம்','ஆமா','हाँ','हां','aama','ama'].includes(input)&&['firstGraduate','familyLand'].includes(key))return 'yes';
-    if(['no','இல்லை','இல்ல','नहीं','नही','illa','illai'].includes(input)&&['firstGraduate','familyLand'].includes(key))return 'no';
+    if(['yes','ஆம்','ஆமாம்','ஆமா','हाँ','हां','aama','ama'].includes(input)&&['firstGraduate','familyLand','counsellingAdmission','siblingConcession','parentIncomeBelow8L'].includes(key))return 'yes';
+    if(['no','இல்லை','இல்ல','नहीं','नही','illa','illai'].includes(input)&&['firstGraduate','familyLand','counsellingAdmission','siblingConcession','parentIncomeBelow8L'].includes(key))return 'no';
     const opt=[...control.options].find(o=>o.value && [o.textContent.trim().toLowerCase(),o.value.toLowerCase()].includes(input));
     if(opt)return opt.value;
     if(key==='institution'){

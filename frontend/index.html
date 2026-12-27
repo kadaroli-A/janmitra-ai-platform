@@ -382,6 +382,18 @@
                                 <label class="form-label" for="input-firstgraduate" id="label-firstgraduate">First graduate in your family? (optional)</label>
                                 <select id="input-firstgraduate" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select>
                             </div>
+                            <div class="form-row tn-admission-field hidden">
+                                <label class="form-label" for="input-counselling" id="label-counselling">TN: Admitted through single-window counselling? Leave blank if not yet admitted.</label>
+                                <select id="input-counselling" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select>
+                            </div>
+                            <div class="form-row tn-admission-field hidden">
+                                <label class="form-label" for="input-siblingconcession" id="label-siblingconcession">Has a sibling already received First Graduate fee concession? (optional)</label>
+                                <select id="input-siblingconcession" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select>
+                            </div>
+                            <div class="form-row tn-admission-field hidden">
+                                <label class="form-label" for="input-parentincome" id="label-parentincome">Combined parental annual income below ₹8 lakh? (optional)</label>
+                                <select id="input-parentincome" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select>
+                            </div>
                             <div class="form-row">
                                 <label class="form-label" for="input-govtschool" id="label-govtschool">School type for classes 6–12 (optional)</label>
                                 <select id="input-govtschool" class="form-select"><option value="">Not sure / prefer not to say</option><option value="yes">Government schools (all classes 6–12)</option><option value="aided_tamil">Government-aided schools, Tamil medium (all classes 6–12)</option><option value="no">Other school history</option></select>
@@ -668,15 +680,15 @@
     </div>
 
     <script src="config.js"></script>
-    <script src="scheme-expansion.js?v=20261225a"></script>
-    <script src="schemes.js?v=20261227core"></script>
-    <script src="eligibility.js?v=20261227core"></script>
+    <script src="scheme-expansion.js?v=20261227admission"></script>
+    <script src="schemes.js?v=20261227admission"></script>
+    <script src="eligibility.js?v=20261227admission"></script>
     <script src="scheme-guides.js?v=20261227docs"></script>
     <script src="i18n.js?v=20261225e"></script>
     <script src="scheme-images.js?v=20261227photos"></script>
-    <script src="tamil-prompts.js?v=20261224a"></script>
-    <script src="citizen-tools.js?v=20261227core"></script>
-    <script src="app.js?v=20261227core"></script>
+    <script src="tamil-prompts.js?v=20261227admission"></script>
+    <script src="citizen-tools.js?v=20261227admission2"></script>
+    <script src="app.js?v=20261227admission"></script>
 </body>
 
 </html>

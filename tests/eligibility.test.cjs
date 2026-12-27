@@ -264,8 +264,11 @@ test('new scheme income rules honor strict limits and leave unknown income unres
     const base = {age:21,occupation:'student',gender:'male',state:'Tamil Nadu'};
     const check = (id, profile) => read('checkEligibility('+JSON.stringify(profile)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
     assert.equal(check('tn-aicte-tfw',base).status,'need_more_info');
-    assert.equal(check('tn-aicte-tfw',{...base,annualFamilyIncome:799999}).status,'verify_official');
-    assert.equal(check('tn-aicte-tfw',{...base,annualFamilyIncome:800000}).status,'not_eligible');
+    // Whole-family income is not interchangeable with the parents' combined income.
+    assert.equal(check('tn-aicte-tfw',{...base,annualFamilyIncome:799999}).status,'need_more_info');
+    assert.equal(check('tn-aicte-tfw',{...base,annualFamilyIncome:800000}).status,'need_more_info');
+    assert.equal(check('tn-aicte-tfw',{...base,parentIncomeBelow8L:'yes',annualFamilyIncome:900000}).status,'verify_official');
+    assert.equal(check('tn-aicte-tfw',{...base,parentIncomeBelow8L:'no',annualFamilyIncome:200000}).status,'not_eligible');
     assert.equal(check('tn-cmchis',{...base,annualFamilyIncome:120000}).status,'not_eligible');
     assert.equal(check('tn-bc-professional-free',{...base,annualFamilyIncome:120000}).profile_match,false);
     assert.ok(read('SCHEME_GUIDES["tn-first-graduate"].apply.en.length') >= 4);
@@ -542,4 +545,20 @@ test('Tamil student school-history rules distinguish government, Tamil-medium ai
     assert.equal(check('pudhumai-penn',{courseType:'postgraduate'}).status,'not_eligible');
     assert.equal(check('tn-govt-school-75-fee-waiver',{govtSchoolHistory:'aided_tamil'}).status,'not_eligible');
     assert.equal(check('vetri-laptop',{institutionType:'other'}).status,'verify_official');
+});
+
+test('TNEA supports explicit admission and sibling checks without guessing seat allocation',()=> {
+    const p={age:21,occupation:'student',gender:'male',state:'Tamil Nadu',courseType:'engineering',institutionType:'private',govtSchoolHistory:'yes',firstGraduate:'yes',parentIncomeBelow8L:'yes'};
+    const check=(id,f={})=>read('checkEligibility('+JSON.stringify({...p,...f})+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+    for(const id of ['tn-first-graduate','tn-govt-school-75-fee-waiver','tn-aicte-tfw']){
+        const unknown=check(id);
+        assert.equal(unknown.status,'verify_official');
+        assert.ok(unknown.criterion_results.some(x=>x.field==='counsellingAdmission'&&x.status==='missing'));
+        assert.equal(check(id,{counsellingAdmission:'no'}).status,'not_eligible');
+        assert.equal(check(id,{counsellingAdmission:'yes'}).status,'verify_official');
+    }
+    assert.equal(check('tn-first-graduate',{siblingConcession:'yes'}).status,'not_eligible');
+    assert.equal(check('tn-first-graduate',{siblingConcession:'no',counsellingAdmission:'yes'}).status,'verify_official');
+    assert.equal(check('tn-aicte-tfw',{parentIncomeBelow8L:null}).status,'need_more_info');
+    assert.ok(check('tn-aicte-tfw',{parentIncomeBelow8L:null}).missing_fields.includes('parentIncomeBelow8L'));
 });

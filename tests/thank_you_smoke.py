@@ -30,7 +30,12 @@ with sync_playwright() as p:
         page.wait_for_function("testSpoken.length===2")
         assert second.lower() in page.evaluate("testSpoken[1].text").lower()
         page.evaluate("testUtterances[1].onend()")
-        page.wait_for_function("testSpoken.length===3")
+        if lang == "ta":
+            # New school-history follow-up uses real bundled audio, not the mocked native synthesizer.
+            page.wait_for_function("currentAudio?.src.includes('/followup-schoolhistory.mp3') && currentAudio.currentTime > 0.15 && !currentAudio.paused",timeout=15000)
+            assert page.evaluate("testSpoken.length===2")
+        else:
+            page.wait_for_function("testSpoken.length===3")
         assert page.evaluate("activeSpeech!==confirmationSession")
         page.close()
         print(f"PASS {lang}: thank-you and analysis sentences finish; follow-up then starts")

@@ -142,3 +142,13 @@ test('natural greetings, Tanglish document requests and open-window questions wo
     assert.match(answer,/பொருந்தும் திட்டங்கள்/);
     assert.doesNotMatch(answer,/ஜன் தன்/);
 });
+
+test('school-history voice refuses ambiguous yes/no even when internal option values match',()=>{
+    const h=harness();
+    const control={options:[{value:'',textContent:'Not sure'},{value:'yes',textContent:'Government schools (all classes 6–12)'},{value:'aided_tamil',textContent:'Government-aided schools, Tamil medium'},{value:'no',textContent:'Other school history'}]};
+    const parse=speech=>h.read('parseFollowUpAnswer("govtSchoolHistory",'+JSON.stringify(speech)+','+JSON.stringify(control)+')');
+    for (const speech of ['yes','no','aama','illa','ஆம்','ஆமா','இல்லை','हाँ','नहीं']) assert.equal(parse(speech),null,speech);
+    assert.equal(parse('government school'),'yes');
+    assert.equal(parse('tamil medium government aided'),'aided_tamil');
+    assert.equal(parse('private school'),'no');
+});

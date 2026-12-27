@@ -133,6 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize voice guidance for input fields
     initVoiceGuidanceForInputFields();
     document.getElementById('input-occupation')?.addEventListener('change', updateConditionalFields);
+    document.getElementById('input-state')?.addEventListener('change', updateConditionalFields);
     updateConditionalFields();
     // Apply default language translations on page load
     applyLanguage(currentLang);
@@ -1094,9 +1095,9 @@ const RESULT_COPY = {
 };
 const resultCopy = lang => RESULT_COPY[lang] || RESULT_COPY.en;
 const GUIDE_COPY = {
-    en: {why:'Why this scheme was suggested', matched:'Matches your stated detail', not_matched:'Does not match', missing:'Not provided', official_check:'Official verification needed', note:'These checks use your answers, not government records. This is not an approval.', reviewed:'items reviewed', review:'Tick once you have reviewed or prepared everything in this item. No documents are uploaded or verified here.', step:'Step', listen:'Listen to step', unknown:'No verified document checklist is available yet.', labels:{age:'Age',occupation:'Occupation',gender:'Gender',state:'State',income:'Annual family income',govtSchoolHistory:'Government-school history',institution:'Institution type',courseType:'Course type',firstGraduate:'First graduate in family',familyLand:'Family land'}},
-    ta: {why:'இந்தத் திட்டம் ஏன் பரிந்துரைக்கப்பட்டது?', matched:'நீங்கள் கூறிய விவரத்துடன் பொருந்துகிறது', not_matched:'பொருந்தவில்லை', missing:'விவரம் வழங்கப்படவில்லை', official_check:'அதிகாரப்பூர்வ சரிபார்ப்பு தேவை', note:'இவை நீங்கள் வழங்கிய தகவல்களின் அடிப்படையில் மட்டுமே. அரசு அங்கீகாரம் அல்ல.', reviewed:'உருப்படிகள் பார்க்கப்பட்டன', review:'இந்த உருப்படியைப் படித்து அல்லது தேவையான ஆவணங்களைத் தயார் செய்த பின் குறியிடுங்கள். ஆவணங்களை இங்கு பதிவேற்றவோ சரிபார்க்கவோ வேண்டாம்.', step:'படி', listen:'இந்தப் படியைக் கேளுங்கள்', unknown:'உறுதிசெய்யப்பட்ட ஆவணப் பட்டியல் இன்னும் இல்லை.',labels:{age:'வயது',occupation:'தொழில்',gender:'பாலினம்',state:'மாநிலம்',income:'குடும்ப ஆண்டு வருமானம்',govtSchoolHistory:'அரசுப் பள்ளிப் படிப்பு',institution:'கல்வி நிறுவன வகை',courseType:'பாடநெறி வகை',firstGraduate:'குடும்பத்தில் முதல் பட்டதாரி',familyLand:'குடும்ப நிலம்'}},
-    hi: {why:'यह योजना क्यों सुझाई गई', matched:'आपके बताए विवरण से मेल', not_matched:'मेल नहीं खाता', missing:'जानकारी नहीं दी', official_check:'आधिकारिक पुष्टि ज़रूरी', note:'ये जाँचें आपकी जानकारी पर आधारित हैं, सरकारी रिकॉर्ड पर नहीं। यह स्वीकृति नहीं है।', reviewed:'मदों की समीक्षा हुई', review:'इस मद की जानकारी पढ़ने या दस्तावेज़ तैयार करने के बाद निशान लगाएँ। यहाँ दस्तावेज़ अपलोड या सत्यापित नहीं होते।', step:'चरण', listen:'यह चरण सुनें', unknown:'सत्यापित दस्तावेज़ सूची अभी उपलब्ध नहीं है।', labels:{age:'आयु',occupation:'व्यवसाय',gender:'लिंग',state:'राज्य',income:'वार्षिक पारिवारिक आय',govtSchoolHistory:'सरकारी स्कूल का इतिहास',institution:'संस्थान का प्रकार',courseType:'पाठ्यक्रम का प्रकार',firstGraduate:'परिवार में प्रथम स्नातक',familyLand:'पारिवारिक भूमि'}}
+    en: {why:'Why this scheme was suggested', matched:'Matches your stated detail', not_matched:'Does not match', missing:'Not provided', official_check:'Official verification needed', note:'These checks use your answers, not government records. This is not an approval.', reviewed:'items reviewed', review:'Tick once you have reviewed or prepared everything in this item. No documents are uploaded or verified here.', step:'Step', listen:'Listen to step', unknown:'No verified document checklist is available yet.', labels:{age:'Age',occupation:'Occupation',gender:'Gender',state:'State',income:'Annual family income',govtSchoolHistory:'Government-school history',institution:'Institution type',courseType:'Course type',firstGraduate:'First graduate in family',familyLand:'Family land',counsellingAdmission:'Single-window counselling admission',siblingConcession:'Sibling already received concession',parentIncomeBelow8L:'Parental annual income below ₹8 lakh'}},
+    ta: {why:'இந்தத் திட்டம் ஏன் பரிந்துரைக்கப்பட்டது?', matched:'நீங்கள் கூறிய விவரத்துடன் பொருந்துகிறது', not_matched:'பொருந்தவில்லை', missing:'விவரம் வழங்கப்படவில்லை', official_check:'அதிகாரப்பூர்வ சரிபார்ப்பு தேவை', note:'இவை நீங்கள் வழங்கிய தகவல்களின் அடிப்படையில் மட்டுமே. அரசு அங்கீகாரம் அல்ல.', reviewed:'உருப்படிகள் பார்க்கப்பட்டன', review:'இந்த உருப்படியைப் படித்து அல்லது தேவையான ஆவணங்களைத் தயார் செய்த பின் குறியிடுங்கள். ஆவணங்களை இங்கு பதிவேற்றவோ சரிபார்க்கவோ வேண்டாம்.', step:'படி', listen:'இந்தப் படியைக் கேளுங்கள்', unknown:'உறுதிசெய்யப்பட்ட ஆவணப் பட்டியல் இன்னும் இல்லை.',labels:{age:'வயது',occupation:'தொழில்',gender:'பாலினம்',state:'மாநிலம்',income:'குடும்ப ஆண்டு வருமானம்',govtSchoolHistory:'அரசுப் பள்ளிப் படிப்பு',institution:'கல்வி நிறுவன வகை',courseType:'பாடநெறி வகை',firstGraduate:'குடும்பத்தில் முதல் பட்டதாரி',familyLand:'குடும்ப நிலம்',counsellingAdmission:'ஒற்றைச் சாளரக் கலந்தாய்வு சேர்க்கை',siblingConcession:'சகோதரர்/சகோதரி பெற்ற சலுகை',parentIncomeBelow8L:'பெற்றோர் ஆண்டு வருமானம் ₹8 லட்சத்திற்குக் கீழ்'}},
+    hi: {why:'यह योजना क्यों सुझाई गई', matched:'आपके बताए विवरण से मेल', not_matched:'मेल नहीं खाता', missing:'जानकारी नहीं दी', official_check:'आधिकारिक पुष्टि ज़रूरी', note:'ये जाँचें आपकी जानकारी पर आधारित हैं, सरकारी रिकॉर्ड पर नहीं। यह स्वीकृति नहीं है।', reviewed:'मदों की समीक्षा हुई', review:'इस मद की जानकारी पढ़ने या दस्तावेज़ तैयार करने के बाद निशान लगाएँ। यहाँ दस्तावेज़ अपलोड या सत्यापित नहीं होते।', step:'चरण', listen:'यह चरण सुनें', unknown:'सत्यापित दस्तावेज़ सूची अभी उपलब्ध नहीं है।', labels:{age:'आयु',occupation:'व्यवसाय',gender:'लिंग',state:'राज्य',income:'वार्षिक पारिवारिक आय',govtSchoolHistory:'सरकारी स्कूल का इतिहास',institution:'संस्थान का प्रकार',courseType:'पाठ्यक्रम का प्रकार',firstGraduate:'परिवार में प्रथम स्नातक',familyLand:'पारिवारिक भूमि',counsellingAdmission:'एकल-खिड़की काउंसलिंग प्रवेश',siblingConcession:'भाई/बहन ने रियायत ली',parentIncomeBelow8L:'माता-पिता की वार्षिक आय ₹8 लाख से कम'}}
 };
 const guideCopy = lang => GUIDE_COPY[lang] || GUIDE_COPY.en;
 const GUIDE_AUDIO_COPY = {
@@ -2468,6 +2469,11 @@ function updateConditionalFields() {
         panel.classList.toggle('hidden', !show);
         panel.querySelectorAll('select').forEach(field => {field.disabled = !show;});
     }
+    const tnStudent=job==='student' && normalizeEligibilityState(document.getElementById('input-state')?.value)==='tamilnadu';
+    for(const field of student?.querySelectorAll('.tn-admission-field') || []){
+        field.classList.toggle('hidden',!tnStudent);
+        field.querySelectorAll('select').forEach(select=>{select.disabled=!tnStudent;});
+    }
 }
 
 function submitApplicantForm() {
@@ -2520,6 +2526,9 @@ function submitApplicantForm() {
     const year = readConditional('input-year');
     collectedProfile.studyYear = year ? Number(year) : null;
     collectedProfile.firstGraduate = readConditional('input-firstgraduate');
+    collectedProfile.counsellingAdmission = readConditional('input-counselling');
+    collectedProfile.siblingConcession = readConditional('input-siblingconcession');
+    collectedProfile.parentIncomeBelow8L = readConditional('input-parentincome');
     collectedProfile.govtSchoolHistory = readConditional('input-govtschool');
     collectedProfile.familyLand = readConditional('input-familyland');
     collectedProfile.age = age;
@@ -2585,12 +2594,18 @@ function updateFormLabels(lang) {
         hi: ['पाठ्यक्रम प्रकार (वैकल्पिक)','संस्थान प्रकार (वैकल्पिक)','अध्ययन वर्ष (वैकल्पिक)','परिवार में प्रथम स्नातक? (वैकल्पिक)','कक्षा 6–12 में स्कूल का प्रकार (वैकल्पिक)','परिवार की पंजीकृत कृषि भूमि है? (वैकल्पिक)']
     }[lang];
     ['course','institution','year','firstgraduate','govtschool','familyland'].forEach((key,i)=>setText('label-'+key,additionalLabels[i]));
+    const admissionLabels = {
+      en:['TN: Admitted through single-window counselling? Leave blank if not yet admitted.','Has a sibling already received First Graduate fee concession? (optional)','Combined parental annual income below ₹8 lakh? (optional)'],
+      ta:['தமிழ்நாடு: ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் சேர்ந்தீர்களா? இன்னும் சேரவில்லை என்றால் காலியாக விடுங்கள்.','சகோதரர் அல்லது சகோதரி முதல் பட்டதாரி கட்டணச் சலுகை ஏற்கெனவே பெற்றாரா? (விருப்பம்)','பெற்றோரின் மொத்த ஆண்டு வருமானம் ₹8 லட்சத்திற்குக் குறைவா? (விருப்பம்)'],
+      hi:['तमिलनाडु: एकल-खिड़की काउंसलिंग से प्रवेश लिया? अभी प्रवेश नहीं हुआ तो खाली छोड़ें।','क्या भाई या बहन पहले प्रथम स्नातक शुल्क रियायत ले चुके हैं? (वैकल्पिक)','माता-पिता की कुल वार्षिक आय ₹8 लाख से कम है? (वैकल्पिक)']
+    }[lang];
+    ['counselling','siblingconcession','parentincome'].forEach((key,i)=>setText('label-'+key,admissionLabels[i]));
     const choiceLabels = {
         en:{engineering:'B.E./B.Tech.',professional:'Other professional degree',undergraduate:'Other undergraduate degree',diploma:'Diploma/ITI',postgraduate:'Postgraduate/PhD',school:'School',government:'Government',aided:'Government-aided',private:'Private/self-financing',other:'Other',yes:'Yes',no:'No','':'Not sure / prefer not to say'},
         ta:{engineering:'B.E./B.Tech.',professional:'பிற தொழில்முறை பட்டப்படிப்பு',undergraduate:'பிற பட்டப்படிப்பு',diploma:'பட்டயம்/ITI',postgraduate:'முதுகலை/PhD',school:'பள்ளி',government:'அரசு',aided:'அரசு உதவிபெறும்',private:'தனியார்/சுயநிதி',other:'மற்றவை',yes:'ஆம்',no:'இல்லை','':'தெரியவில்லை / சொல்ல விரும்பவில்லை'},
         hi:{engineering:'B.E./B.Tech.',professional:'अन्य व्यावसायिक डिग्री',undergraduate:'अन्य स्नातक',diploma:'डिप्लोमा/ITI',postgraduate:'परास्नातक/PhD',school:'स्कूल',government:'सरकारी',aided:'सरकारी सहायता प्राप्त',private:'निजी/स्ववित्तपोषित',other:'अन्य',yes:'हाँ',no:'नहीं','':'पता नहीं / नहीं बताना'}
     }[lang];
-    ['course','institution','firstgraduate','govtschool','familyland'].forEach(id=>{
+    ['course','institution','firstgraduate','govtschool','familyland','counselling','siblingconcession','parentincome'].forEach(id=>{
         for(const option of document.getElementById('input-'+id)?.options || []) {
             const schoolChoices={
                 en:{yes:'Government schools (all classes 6–12)',aided_tamil:'Government-aided schools, Tamil medium (all classes 6–12)',no:'Other school history'},
@@ -2664,7 +2679,7 @@ function startVoiceInput(fieldType, followUp = false) {
             }
             if (value !== null && value !== undefined && value !== '') {
                 field.value = value;
-                if (fieldType === 'occupation') updateConditionalFields();
+                if (fieldType === 'occupation' || fieldType === 'state') updateConditionalFields();
                 if (!document.getElementById('ai-detected-card')?.classList.contains('hidden')) {
                     refreshVoiceReview(followUp);
                 }

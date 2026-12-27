@@ -305,9 +305,9 @@ function normalizeEligibilityState(state) {
 
 function missingEligibilityMessage(fields, lang) {
     const labels = {
-        en: { age: 'age', occupation: 'occupation', gender: 'gender', state: 'state', income: 'annual family income', govtSchoolHistory:'government-school history' },
-        hi: { age: 'उम्र', occupation: 'व्यवसाय', gender: 'लिंग', state: 'राज्य', income: 'वार्षिक पारिवारिक आय', govtSchoolHistory:'सरकारी स्कूल का इतिहास' },
-        ta: { age: 'வயது', occupation: 'தொழில்', gender: 'பாலினம்', state: 'மாநிலம்', income: 'குடும்ப ஆண்டு வருமானம்', govtSchoolHistory:'அரசுப் பள்ளிப் படிப்பு' }
+        en: { age: 'age', occupation: 'occupation', gender: 'gender', state: 'state', income: 'annual family income', govtSchoolHistory:'government-school history',parentIncomeBelow8L:'whether parental annual income is below ₹8 lakh' },
+        hi: { age: 'उम्र', occupation: 'व्यवसाय', gender: 'लिंग', state: 'राज्य', income: 'वार्षिक पारिवारिक आय', govtSchoolHistory:'सरकारी स्कूल का इतिहास',parentIncomeBelow8L:'माता-पिता की वार्षिक आय ₹8 लाख से कम है या नहीं' },
+        ta: { age: 'வயது', occupation: 'தொழில்', gender: 'பாலினம்', state: 'மாநிலம்', income: 'குடும்ப ஆண்டு வருமானம்', govtSchoolHistory:'அரசுப் பள்ளிப் படிப்பு',parentIncomeBelow8L:'பெற்றோரின் ஆண்டு வருமானம் ₹8 லட்சத்திற்குக் குறைவா' }
     };
     const list = fields.map(field => (labels[lang] || labels.en)[field]).join(', ');
     return lang === 'hi' ? 'कुछ योजनाओं के लिए और जानकारी चाहिए: ' + list :
@@ -410,15 +410,21 @@ function checkEligibility(profile, scheme, lang) {
     }
     if (scheme.id === 'tn-first-graduate') {
         knownCheck('firstGraduate', profile.firstGraduate, profile.firstGraduate === 'yes');
-        if (profile.courseType && profile.courseType !== 'other') knownCheck('courseType',profile.courseType,professional);
+        knownCheck('siblingConcession',['yes','no'].includes(profile.siblingConcession)?profile.siblingConcession:null,profile.siblingConcession==='no');
+        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes');
+        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,professional);
     }
     if (scheme.id === 'tn-aicte-tfw') {
-        if (profile.courseType && profile.courseType !== 'other') knownCheck('courseType',profile.courseType,profile.courseType === 'engineering');
-        if (profile.institutionType && profile.institutionType !== 'other') knownCheck('institution',profile.institutionType,profile.institutionType !== 'government');
+        const parentIncomeKnown=['yes','no'].includes(profile.parentIncomeBelow8L);
+        check('parentIncomeBelow8L',parentIncomeKnown,profile.parentIncomeBelow8L==='yes', parentIncomeKnown && profile.parentIncomeBelow8L==='no' ? detailMismatch[lang] || detailMismatch.en : null);
+        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes');
+        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,profile.courseType==='engineering');
+        knownCheck('institution',profile.institutionType==='other'?null:profile.institutionType,['aided','private'].includes(profile.institutionType));
     }
     if (scheme.id === 'tn-govt-school-75-fee-waiver') {
+        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes');
         check('govtSchoolHistory',!!profile.govtSchoolHistory,profile.govtSchoolHistory === 'yes',null);
-        if (profile.courseType && profile.courseType !== 'other') knownCheck('courseType',profile.courseType,profile.courseType === 'engineering');
+        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,profile.courseType==='engineering');
     }
     if (['pm-kisan','pm-kisan-maandhan'].includes(scheme.id)) {
         knownCheck('familyLand',profile.familyLand,profile.familyLand === 'yes');

@@ -55,6 +55,13 @@ with sync_playwright() as p:
     page.locator('#input-firstgraduate').select_option('yes')
     page.locator('#input-govtschool').select_option('yes')
     page.locator('#input-state').select_option('Tamil Nadu')
+    assert page.locator('#input-counselling').is_visible()
+    page.locator('#input-counselling').select_option('yes')
+    page.locator('#input-siblingconcession').select_option('no')
+    page.locator('#input-parentincome').select_option('yes')
+    assert page.evaluate("parseFollowUpAnswer('counsellingAdmission','ஆமா',document.getElementById('input-counselling'))") == 'yes'
+    assert page.evaluate("parseFollowUpAnswer('siblingConcession','இல்லை',document.getElementById('input-siblingconcession'))") == 'no'
+    assert page.evaluate("parseFollowUpAnswer('parentIncomeBelow8L','हाँ',document.getElementById('input-parentincome'))") == 'yes'
     page.locator('#input-income').fill('150000')
     page.locator('#input-district').fill('Villupuram')
     page.locator('#input-residence').select_option('rural')
@@ -77,6 +84,13 @@ with sync_playwright() as p:
     assert page.evaluate('analysisResults.profile.residence') == 'rural'
     assert page.evaluate('analysisResults.profile.courseType') == 'engineering'
     assert page.evaluate('analysisResults.profile.firstGraduate') == 'yes'
+    assert page.evaluate('analysisResults.profile.counsellingAdmission') == 'yes'
+    assert page.evaluate('analysisResults.profile.siblingConcession') == 'no'
+    assert page.evaluate('analysisResults.profile.parentIncomeBelow8L') == 'yes'
+    assert page.evaluate("checkEligibility(analysisResults.profile,VERIFIED_SCHEMES['tn-first-graduate'],'en').criterion_results.some(x=>x.field==='siblingConcession'&&x.status==='matched')")
+    assert page.evaluate("checkEligibility({...analysisResults.profile,siblingConcession:'yes'},VERIFIED_SCHEMES['tn-first-graduate'],'en').status") == 'not_eligible'
+    assert page.evaluate("checkEligibility({...analysisResults.profile,counsellingAdmission:'no'},VERIFIED_SCHEMES['tn-govt-school-75-fee-waiver'],'en').status") == 'not_eligible'
+
     assert page.evaluate('personalizedSchemes().some(x=>x.scheme.id === "tn-govt-school-75-fee-waiver")')
     assert not page.evaluate('personalizedSchemes().some(x=>x.scheme.id === "tn-aicte-tfw")')
     verify=page.locator('#scam-verify-btn').bounding_box()

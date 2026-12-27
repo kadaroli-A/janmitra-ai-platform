@@ -31,6 +31,13 @@ with sync_playwright() as p:
     page.locator("#input-gender").select_option("female")
     page.locator("#input-occupation").select_option("student")
     page.locator("#input-state").select_option("Tamil Nadu")
+    # New student questions must play real bundled Tamil audio with no native voice.
+    for field,clip in [('counselling','counselling'),('siblingconcession','siblingconcession'),('parentincome','parentincome'),('govtschool','schoolhistory')]:
+        page.evaluate("(field)=>triggerVoiceInstruction('label-'+field,'ta')",field)
+        page.wait_for_function("(clip)=>currentAudio?.src.includes('/followup-'+clip+'.mp3') && currentAudio.currentTime > 0.15 && !currentAudio.paused",arg=clip,timeout=15000)
+        assert page.evaluate('currentAudio.duration') > 3
+        page.locator('#speech-stop').tap()
+    print('PASS: four school/admission/parent-income/sibling questions use real Tamil audio')
     page.locator("#applicant-form button[type=submit]").tap()
     page.locator("#eligible-title-page4").wait_for(timeout=15000)
     page.locator("#eligible-cards-page4").get_by_role("button", name="விண்ணப்ப வழிகாட்டியைப் பாருங்கள்: வெற்றி மடிக்கணினித் திட்டம் (2026–27)").tap()

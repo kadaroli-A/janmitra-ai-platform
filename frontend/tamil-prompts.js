@@ -1,5 +1,13 @@
 /* Bundled Tamil prompts for browsers without a reliable Tamil voice. */
 const TAMIL_PROMPT_AUDIO = Object.freeze({
+  "தமிழ்நாடு: ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் சேர்ந்தீர்களா? இன்னும் சேரவில்லை என்றால் காலியாக விடுங்கள்.": "assets/audio/ta/followup-counselling.mp3?v=20261227admission",
+  "ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் சேர்ந்தீர்களா? இன்னும் சேரவில்லை என்றால் காலியாக விடுங்கள்.": "assets/audio/ta/followup-counselling.mp3?v=20261227admission",
+  "சகோதரர் அல்லது சகோதரி முதல் பட்டதாரி கட்டணச் சலுகை ஏற்கெனவே பெற்றாரா? (விருப்பம்)": "assets/audio/ta/followup-siblingconcession.mp3?v=20261227admission",
+  "சகோதரர் அல்லது சகோதரி தொழில்முறைப் படிப்புக்கான முதல் பட்டதாரி கட்டணச் சலுகையை ஏற்கெனவே பெற்றாரா?": "assets/audio/ta/followup-siblingconcession.mp3?v=20261227admission",
+  "பெற்றோரின் மொத்த ஆண்டு வருமானம் ₹8 லட்சத்திற்குக் குறைவா? (விருப்பம்)": "assets/audio/ta/followup-parentincome.mp3?v=20261227admission",
+  "அனைத்து வருமானங்களையும் சேர்த்து பெற்றோரின் மொத்த ஆண்டு வருமானம் ₹8 லட்சத்திற்குக் குறைவா?": "assets/audio/ta/followup-parentincome.mp3?v=20261227admission",
+  "6–12 வகுப்புகளில் பள்ளி வகை (விருப்பம்)": "assets/audio/ta/followup-schoolhistory.mp3?v=20261227admission",
+  "6 முதல் 12 வரை எந்த வகைப் பள்ளியில் படித்தீர்கள்: அரசுப் பள்ளி, அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி அல்லது பிற பள்ளியா?": "assets/audio/ta/followup-schoolhistory.mp3?v=20261227admission",
   "வணக்கம்! ஜனமித்ரா ஏ ஐ உங்களை அன்புடன் வரவேற்கிறது. உங்களுக்குப் பொருத்தமான அரசுத் திட்டங்களை ஒன்றாகக் கண்டுபிடிப்போம். தொடங்க, கீழே உள்ள பொத்தானைத் தொடுங்கள்.": "assets/audio/ta/welcome.mp3?v=20261223b",
   "தயவுசெய்து படிவத்தில் உங்கள் விவரங்களை நிரப்பவும்.": "assets/audio/ta/manual.mp3?v=20261223b",
   "உங்கள் பெயரை உள்ளிடுங்கள்": "assets/audio/ta/name.mp3?v=20261223b",

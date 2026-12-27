@@ -20,7 +20,19 @@ with sync_playwright() as p:
     page.locator("#input-state").select_option("Tamil Nadu")
     page.locator("#applicant-form button[type=submit]").click()
     page.locator("#smart-followup").wait_for(timeout=14000)
-    assert "income" in page.locator("#smart-followup label").inner_text().lower()
+    # School history now helps multiple schemes and is asked before the general income field.
+    assert "school" in page.locator("#smart-followup label").inner_text().lower()
+    assert page.evaluate("parseFollowUpAnswer('govtSchoolHistory','yes',document.querySelector('#followup-answer'))") is None
+    page.locator("#followup-answer").select_option("yes")
+    page.locator(".followup-confirm").click()
+    assert page.evaluate("analysisResults.profile.govtSchoolHistory") == "yes"
+    # The TFW's parental income condition is a separate yes/no question, not a generic amount.
+    assert "parents" in page.locator("#smart-followup label").inner_text().lower()
+    page.locator("#followup-answer").select_option("no")
+    page.locator(".followup-confirm").click()
+    assert page.evaluate("analysisResults.profile.parentIncomeBelow8L") == "no"
+    assert page.evaluate("checkEligibility(analysisResults.profile, VERIFIED_SCHEMES['tn-aicte-tfw'],'en').status") == "not_eligible"
+    assert "annual family income" in page.locator("#smart-followup label").inner_text().lower()
     page.locator("#smart-followup").screenshot(path="/tmp/jan-followup-mobile.png")
     page.locator(".followup-confirm").click()
     assert "valid answer" in page.locator(".followup-status").inner_text()

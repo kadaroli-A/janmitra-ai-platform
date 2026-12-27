@@ -332,8 +332,13 @@ const VERIFIED_SCHEMES = {
             ]
         },
         "verify": [
-            "institution"
+            "sourceRules"
         ],
+        "verification": {
+            "en": "eligible professional counselling seat, family and sibling concession history, digitally signed certificate and joint declaration",
+            "ta": "பொருந்தும் தொழில்முறை கலந்தாய்வு இருக்கை, குடும்பம் மற்றும் சகோதரர்/சகோதரி சலுகை வரலாறு, மின்னணுச் சான்று மற்றும் கூட்டு உறுதிமொழி",
+            "hi": "पात्र व्यावसायिक काउंसलिंग सीट, परिवार और भाई-बहन की रियायत स्थिति, डिजिटल प्रमाणपत्र और संयुक्त घोषणा"
+        },
         "aliases": [
             "first graduate",
             "first graduate concession",
