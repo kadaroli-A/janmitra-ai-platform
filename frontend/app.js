@@ -2,20 +2,7 @@
    JanMitra AI — Main Application Logic v3.0
    Voice-First Government Scheme Intelligence
    
-   LEGACY VIDEO CONFIGURATION:
-   To add YouTube tutorial videos for each language:
-   1. Upload your tutorial videos to YouTube
-   2. Get the video ID from the URL
-      Example: https://www.youtube.com/watch?v=ABC123XYZ
-      Video ID is: ABC123XYZ
-   3. Find the videoMap object in the renderGuideContent() function (around line 1200)
-   4. Replace the placeholder VIDEO_ID values:
-      const videoMap = {
-          en: "YOUR_ENGLISH_VIDEO_ID",
-          hi: "YOUR_HINDI_VIDEO_ID",
-          ta: "YOUR_TAMIL_VIDEO_ID"
-      };
-   5. The system will automatically load the correct video based on user's language
+   Illustrated application walkthroughs use the scheme-specific verified guide.
    ============================================ */
 
 // ---- State ----
@@ -361,6 +348,7 @@ function speakNativeText(text, lang, onComplete) {
 }
 
 function stopSpeech() {
+    stopApplicationVideo();
     const session = activeSpeech;
     activeSpeech = null;
     if (session) {
@@ -545,6 +533,7 @@ function getLanguageName(lang) {
 //  PAGE NAVIGATION
 // ============================================
 function clearPersonalizedView() {
+    stopApplicationVideo();
     // Results and guide nodes from an invalidated profile must not remain in hidden DOM.
     for (const id of ['explanation-cards','eligible-cards','reasoning-steps',
         'guide-profile-grid','guide-eligibility','guide-doc-list','guide-how-to-apply-content',
@@ -1576,8 +1565,10 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
                 list.appendChild(li);
             }
             detail.append(heading, list);
+            if (tag === 'ol') { const video = makeApplicationVideo(scheme, guide, lang); if (video) detail.appendChild(video); }
         }
-        if (guide.sourceUrl?.startsWith('https://') && guide.sourceUrl !== url) {
+        detail.addEventListener('toggle', () => { if (!detail.open) stopApplicationVideo(); });
+        if (guide.sourceUrl?.startsWith('https://')) {
             const source = document.createElement('a');
             source.href = guide.sourceUrl;
             source.target = '_blank';
@@ -2054,6 +2045,147 @@ function setupGuideStages(lang) {
     }));
     showGuideStage(0,lang,false);
 }
+// The motion layer is an original silent video; captions come from the exact,
+// localized official-source guide rather than a separately maintained script.
+const APPLICATION_VIDEO_ASSET = "assets/video/application-walkthrough.mp4";
+const APPLICATION_VIDEO_COPY = {
+    en:{title:'Watch the application walkthrough',label:'JanMitra illustrated video guide',note:'Illustrated guidance, not a recording of the government portal. Confirm the current application window and final requirements at the official link below.',play:'▶ Play video',pause:'Pause',replay:'↻ Replay',previous:'Previous step',next:'Next step',listen:'Listen to this step',step:'Step',of:'of',seek:'Video position',unavailable:'Video playback is unavailable. Use Previous / Next and Listen to follow the same verified steps.',complete:'Walkthrough complete. Check the official source below.',official:'Official PM-KISAN videos: mobile app and e-KYC'},
+    ta:{title:'விண்ணப்ப வழிகாட்டி வீடியோ',label:'JanMitra விளக்க வீடியோ',note:'இது விளக்க வீடியோ; அரசு இணையதளத்தின் திரைப்பதிவு அல்ல. தற்போதைய விண்ணப்ப காலம் மற்றும் இறுதி விதிகளை கீழே உள்ள அரசு இணைப்பில் உறுதிசெய்யுங்கள்.',play:'▶ வீடியோவை இயக்கவும்',pause:'இடைநிறுத்து',replay:'↻ மீண்டும் பார்',previous:'முந்தைய படி',next:'அடுத்த படி',listen:'இந்தப் படியைக் கேளுங்கள்',step:'படி',of:'/',seek:'வீடியோ நிலை',unavailable:'வீடியோ இயங்கவில்லை. முந்தைய/அடுத்த படி மற்றும் கேட்கும் வசதியைப் பயன்படுத்துங்கள்.',complete:'வழிகாட்டி முடிந்தது. கீழே உள்ள அரசு ஆதாரத்தைப் பாருங்கள்.',official:'PM-KISAN அரசு வீடியோக்கள்: செயலி மற்றும் e-KYC'},
+    hi:{title:'आवेदन का वीडियो मार्गदर्शन',label:'JanMitra सचित्र वीडियो गाइड',note:'यह सचित्र मार्गदर्शन है, सरकारी पोर्टल की स्क्रीन रिकॉर्डिंग नहीं। नीचे दिए आधिकारिक लिंक पर वर्तमान आवेदन अवधि और अंतिम नियम जाँचें।',play:'▶ वीडियो चलाएँ',pause:'रोकें',replay:'↻ फिर देखें',previous:'पिछला चरण',next:'अगला चरण',listen:'यह चरण सुनें',step:'चरण',of:'/',seek:'वीडियो की स्थिति',unavailable:'वीडियो नहीं चल सका। पिछले/अगले चरण और सुनने के विकल्प से यही सत्यापित चरण देखें।',complete:'मार्गदर्शन पूरा। नीचे आधिकारिक स्रोत देखें।',official:'PM-KISAN सरकारी वीडियो: मोबाइल ऐप और e-KYC'}
+};
+let activeApplicationVideo = null;
+function stopApplicationVideo() {
+    const player = activeApplicationVideo;
+    activeApplicationVideo = null;
+    player?.pause();
+}
+function makeApplicationVideo(scheme, guide, lang) {
+    const steps = guide?.apply?.[lang];
+    if (!Array.isArray(steps) || !steps.length || !steps.every(x => typeof x === 'string' && x.trim()) ||
+        !/^https:\/\//i.test(guide?.sourceUrl || '')) return null;
+    const copy = APPLICATION_VIDEO_COPY[lang] || APPLICATION_VIDEO_COPY.en;
+    const wrapper = document.createElement('section');
+    wrapper.className = 'application-video-guide';
+    wrapper.dataset.schemeId = scheme.id;
+    wrapper.dataset.stepCount = String(steps.length);
+    wrapper.setAttribute('aria-label',copy.title);
+    const heading = document.createElement('h5'); heading.textContent = copy.title;
+    const note = document.createElement('p'); note.className = 'application-video-note'; note.textContent = copy.note;
+    const frame = document.createElement('div'); frame.className = 'application-video-frame';
+    const video = document.createElement('video');
+    video.className = 'application-video-motion';
+    video.preload = 'none';
+    video.poster = "assets/video/application-walkthrough-poster.png";
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline','');
+    video.setAttribute('aria-hidden','true');
+    // Never fetch the actual asset until the citizen explicitly presses Play.
+    const scene = document.createElement('div'); scene.className = 'application-video-scene';
+    const badge = document.createElement('span'); badge.className = 'application-video-badge'; badge.textContent = copy.label;
+    const title = document.createElement('h6'); title.textContent = scheme.name[lang] || scheme.name.en;
+    const step = document.createElement('strong'); step.className = 'application-video-step';
+    const caption = document.createElement('p'); caption.className = 'application-video-caption';
+    caption.setAttribute('aria-live','polite');
+    scene.append(badge,title,step,caption);
+    frame.append(video,scene);
+    const transport = document.createElement('div'); transport.className = 'application-video-controls';
+    const timeline = document.createElement('input'); timeline.type = 'range'; timeline.min = '0'; timeline.step = '0.1'; timeline.value = '0';
+    timeline.className = 'application-video-timeline'; timeline.setAttribute('aria-label',copy.seek);
+    const clock = document.createElement('span'); clock.className = 'application-video-clock';
+    const state = document.createElement('p'); state.className = 'application-video-state'; state.setAttribute('role','status');
+    const offsets = [0];
+    for (const text of steps) offsets.push(offsets.at(-1) + Math.min(24, Math.max(10, Math.ceil(7 + text.length / 12))));
+    const duration = offsets.at(-1);
+    timeline.max = String(duration);
+    let pos = 0, currentIndex = -1, playing = false, full = false, pending = false;
+    const formatTime = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2,'0');
+    const previous = guideAudioButton('‹ ' + copy.previous,copy.previous,'application-video-previous',() => seek(offsets[Math.max(0,currentIndex-1)]));
+    const next = guideAudioButton(copy.next + ' ›',copy.next,'application-video-next',() => seek(offsets[Math.min(steps.length-1,currentIndex+1)]));
+    const listen = guideAudioButton(copy.listen,copy.listen,'application-video-listen',() => {
+        stopApplicationVideo();
+        speakText(steps[currentIndex],lang);
+    });
+    const play = guideAudioButton(copy.play,copy.play,'application-video-play',() => {
+        if (playing) { stopApplicationVideo(); return; }
+        if (activeVoiceCapture) return;
+        stopSpeech();
+        if (full) seek(0);
+        state.textContent = '';
+        activeApplicationVideo = controller;
+        playing = true;
+        play.textContent = copy.pause; play.setAttribute('aria-label',copy.pause);
+        if (!video.getAttribute('src')) { pending = true; video.src = APPLICATION_VIDEO_ASSET; }
+        const attempt = video.play();
+        attempt?.catch(() => { if (activeApplicationVideo === controller) fail(); });
+    });
+    const controller = {pause() {
+        playing = false;
+        video.pause();
+        play.textContent = full ? copy.replay : copy.play;
+        play.setAttribute('aria-label',play.textContent);
+    }};
+    function show(nextPos) {
+        pos = Math.min(duration, Math.max(0, nextPos));
+        const idx = Math.min(steps.length - 1, offsets.findIndex((t,i) => i > 0 && pos < t) - 1);
+        const index = idx < 0 ? steps.length-1 : idx;
+        if (index !== currentIndex) {
+            currentIndex = index; step.textContent = copy.step + ' ' + (index+1) + ' ' + copy.of + ' ' + steps.length;
+            caption.textContent = steps[index];
+            wrapper.dataset.activeStep = String(index+1);
+            previous.disabled = index === 0; next.disabled = index === steps.length-1;
+        }
+        timeline.value = String(pos);
+        clock.textContent = formatTime(pos) + ' / ' + formatTime(duration);
+        full = pos >= duration;
+    }
+    function seek(seconds) {
+        show(seconds);
+        state.textContent = '';
+        if (video.readyState >= 1) {
+            try { video.currentTime = pos; } catch (_) { pending = true; }
+        } else pending = true;
+        if (full && playing) finish();
+        else if (!playing) { play.textContent = full ? copy.replay : copy.play; play.setAttribute('aria-label',play.textContent); }
+    }
+    function finish() {
+        show(duration);
+        if (activeApplicationVideo === controller) stopApplicationVideo();
+        state.textContent = copy.complete;
+    }
+    function fail() {
+        if (activeApplicationVideo === controller) stopApplicationVideo();
+        state.textContent = copy.unavailable;
+    }
+    video.addEventListener('loadedmetadata',() => {
+        if (!pending) return;
+        pending = false;
+        try { video.currentTime = pos; } catch (_) {}
+    });
+    video.addEventListener('timeupdate',() => {
+        if (!playing || activeApplicationVideo !== controller) return;
+        if (!wrapper.isConnected || wrapper.closest('.hidden') || wrapper.closest('details:not([open])')) { stopApplicationVideo(); return; }
+        if (video.currentTime >= duration) finish(); else show(video.currentTime);
+    });
+    video.addEventListener('ended',() => { if (playing) finish(); });
+    video.addEventListener('error',() => { if (playing) fail(); });
+    timeline.addEventListener('input',() => seek(Number(timeline.value)));
+    transport.append(play,previous,next,listen);
+    const seekRow = document.createElement('div'); seekRow.className = 'application-video-seek'; seekRow.append(timeline,clock);
+    wrapper.append(heading,frame,transport,seekRow,state,note);
+    // This page is the official department's video gallery, not an unverified
+    // third-party tutorial or a claim about the whole application process.
+    if (scheme.id === 'pm-kisan') {
+        const official = document.createElement('a');
+        official.className = 'application-official-video';
+        official.href = 'https://www.pmkisan.gov.in/Videos.aspx'; official.target = '_blank'; official.rel = 'noopener noreferrer';
+        official.textContent = copy.official; wrapper.append(official);
+    }
+    show(0);
+    return wrapper;
+}
+
 function renderGuideContent(scheme, result, profile, lang) {
     const copy = resultCopy(lang);
     const baseGuide = typeof SCHEME_GUIDES === 'undefined' ? null : SCHEME_GUIDES[scheme.id];
@@ -2116,7 +2248,8 @@ function renderGuideContent(scheme, result, profile, lang) {
     const docSource = makeDocumentSource(data, lang);
     if (docSource) docContainer.appendChild(docSource);
     const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
-    how.replaceChildren(listening, makeSpokenSteps(apply, lang), ...(website && website.href !== source.href ? [website] : []), source);
+    const videoGuide = makeApplicationVideo(scheme, data, lang);
+    how.replaceChildren(listening, makeSpokenSteps(apply, lang), ...(videoGuide ? [videoGuide] : []), ...(website && website.href !== source.href ? [website] : []), source);
     const statusSource = makeStatusSource(scheme, lang);
     if (statusSource) how.appendChild(statusSource);
     setupGuideStages(lang);

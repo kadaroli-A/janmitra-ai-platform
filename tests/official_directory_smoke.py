@@ -54,6 +54,7 @@ with sync_playwright() as p:
     assert catalog.locator('.catalog-card').count() == 1
     assert 'மாற்றுத்திறனாளி' in catalog.locator('.catalog-card').inner_text()
     catalog.locator('.catalog-application-guide summary').tap()
+    catalog.locator(".catalog-application-guide[open]").wait_for(state="visible", timeout=5000)
     assert catalog.locator('.catalog-application-guide ul li').first.is_visible()
     catalog.locator('#catalog-grouping').select_option('state')
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
@@ -65,6 +66,7 @@ with sync_playwright() as p:
     assert catalog.locator(".catalog-card").get_by_role("link", name="தமிழ் புதல்வன்", exact=True).count() == 1
     assert catalog.locator(".catalog-card").count() == 1
     catalog.locator(".catalog-application-guide summary").tap()
+    catalog.locator(".catalog-application-guide[open]").wait_for(state="visible", timeout=5000)
     assert catalog.locator(".catalog-application-guide ol li").first.is_visible()
     assert catalog.locator("#catalog-state").input_value() == "tamil_nadu"
     catalog.get_by_role("searchbox").fill("")
@@ -73,6 +75,7 @@ with sync_playwright() as p:
     assert catalog.locator(".catalog-card").count() == 1
     assert "கிசான்" in catalog.locator(".catalog-card").inner_text()
     catalog.locator(".catalog-application-guide summary").tap()
+    catalog.locator(".catalog-application-guide[open]").wait_for(state="visible", timeout=5000)
     assert "AgriStack" in catalog.locator(".catalog-application-guide ol").inner_text()
     assert "AgriStack" in catalog.locator(".catalog-application-guide ul").inner_text()
     catalog.locator("#catalog-state").select_option("tamil_nadu")
@@ -104,6 +107,7 @@ with sync_playwright() as p:
         catalog.get_by_role("searchbox").fill(query)
         assert catalog.locator(".catalog-card").count() == 1, query
         catalog.locator(".catalog-application-guide summary").tap()
+        catalog.locator(".catalog-application-guide[open]").wait_for(state="visible", timeout=5000)
         assert witness in catalog.locator(".catalog-application-guide").inner_text(), query
     page.locator("#start-btn").tap()
     page.locator("#manual-mode-btn").tap()

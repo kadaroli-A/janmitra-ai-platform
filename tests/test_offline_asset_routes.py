@@ -31,8 +31,8 @@ def references():
     refs = parser.refs
     for name in ('fonts.css', 'civic.css', 'styles.css'):
         refs.update(re.findall(r"""url\(\s*['"]?([^'")]+)""", (FRONTEND/name).read_text()))
-    for name in ('tamil-prompts.js', 'scheme-images.js'):
-        refs.update(re.findall(r'"(assets/(?:audio|scheme-images)/[^"]+)"', (FRONTEND/name).read_text()))
+    for name in ('tamil-prompts.js', 'scheme-images.js', 'app.js'):
+        refs.update(re.findall(r'"(assets/(?:audio|scheme-images|video)/[^"]+)"', (FRONTEND/name).read_text()))
     # No external resource should be required to load the initial UI and these
     # registered media. Explicit outbound official anchor links are separate.
     return sorted(ref for ref in refs if not ref.startswith('data:'))

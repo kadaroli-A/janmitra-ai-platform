@@ -18,7 +18,7 @@ BROWSER_TESTS = [
     "browser_smoke.py", "voice_smoke.py", "thank_you_smoke.py", "citizen_tools_smoke.py",
     "official_directory_smoke.py", "scheme_images_smoke.py",
     "scheme_illustrations_smoke.py", "tn_official_photos_smoke.py",
-    "tamil_audio_smoke.py",
+    "tamil_audio_smoke.py", "application_video_smoke.py",
 ]
 
 
