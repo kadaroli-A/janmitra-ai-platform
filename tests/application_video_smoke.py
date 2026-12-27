@@ -1,15 +1,27 @@
-"""Actual video playback, localized verified captions, navigation and mobile layout."""
+"""Real source mappings and mobile guide routing; no external media fetched by tests."""
 import os
 from playwright.sync_api import sync_playwright
 from voice_smoke import setup, enter_intake
 
+BASE=os.environ['JANMITRA_TEST_URL']
+NSP='https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4'
+YOUTUBE='https://www.youtube-nocookie.com/embed/gjPkUF23UTg'
+SOURCES={
+    'scholarship-nsp':NSP,
+    'national-apprenticeship-nats':'https://www.youtube.com/watch?v=rPSltNCGT1c',
+    'pm-viksit-bharat-rozgar':'https://www.youtube.com/watch?v=0UAmEicjt9E',
+    'ayushman-bharat':'https://www.youtube.com/watch?v=Z0dY_dATErE',
+    'pm-kisan':'https://www.youtube.com/watch?v=tZwNxI36kU4',
+    'tn-first-graduate':'https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx',
+    'pm-matru-vandana':'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html',
+}
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('JANMITRA_TEST_CHROMIUM'),args=['--no-sandbox','--disable-gpu'])
     for lang in ['en','ta','hi']:
-        page = setup(browser)
+        page=setup(browser)
         page.set_viewport_size({'width':390,'height':844})
-        loads=[]
-        page.on('request',lambda req:loads.append(req.url) if req.url.endswith('/assets/video/application-walkthrough.mp4') else None)
+        requests=[]
+        page.on('request',lambda req: requests.append(req.url) if not req.url.startswith(BASE) else None)
         enter_intake(page,lang)
         page.locator('#manual-mode-btn').click()
         page.locator('#input-age').fill('21')
@@ -17,72 +29,79 @@ with sync_playwright() as p:
             page.locator('#input-'+key).select_option(value)
         page.locator('#form-submit-btn').click()
         page.locator('#eligible-title-page4').wait_for(timeout=20000)
-        # Open Vetri laptop via existing personalized result card.
-        card=page.locator('#eligible-cards-page4 .personalized-scheme-card').filter(has_text={'en':'Vetri','ta':'வெற்றி மடிக்கணினி','hi':'वेट्री'}[lang])
-        # Scheme selection by the real generated card identifier or label.
-        if not card.count():
-            card=page.locator('#eligible-cards-page4 .personalized-scheme-card').filter(has_text={'en':'Laptop','ta':'மடிக்கணினி','hi':'लैपटॉप'}[lang])
-        card.first.locator('.scheme-guide-button').click()
+        card=page.locator('#eligible-cards-page4 .personalized-scheme-card').filter(has=page.locator('img[src$="scholarship-nsp.jpg"]'))
+        card.locator('.scheme-guide-button').click()
         page.locator('#guide-stage-nav button').nth(2).click()
         player=page.locator('#guide-how-to-apply-content .application-video-guide')
         player.wait_for()
-        assert player.get_attribute('data-scheme-id') == 'vetri-laptop'
-        assert player.locator('.application-video-caption').inner_text() == page.locator('#guide-how-to-apply-content .application-step-list li p').first.inner_text()
-        assert player.locator('video').get_attribute('src') is None and not loads
+        assert player.get_attribute('data-scheme-id')=='scholarship-nsp'
+        assert player.locator('a.application-official-video').first.get_attribute('href')==NSP
+        assert player.locator('iframe, video').count()==0 and not requests
+        assert page.locator('#guide-how-to-apply-content .application-step-list li').count()>0
         assert page.evaluate("""() => {
             const p=document.querySelector('#guide-how-to-apply-content .application-video-guide');
             const a=document.querySelector('#guide-how-to-apply-content .scheme-website-link, #guide-how-to-apply-content .official-scheme-link');
             return Boolean(p.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING) &&
                 p.scrollWidth<=p.clientWidth+2 && document.documentElement.scrollWidth<=innerWidth+2;
         }""")
-        assert player.get_attribute('data-step-count') == '1'
-        assert player.locator('.application-video-next').is_disabled()
-        player.locator('.application-video-play').click()
-        page.wait_for_function("""() => {
-            let v=document.querySelector('#guide-how-to-apply-content video'); return v && !v.paused && v.currentTime>0.15;
-        }""",timeout=15000)
-        assert loads
-        player.locator('.application-video-play').click()
-        assert player.locator('video').evaluate('(v)=>v.paused')
-        player.locator('.application-video-play').click()
-        page.wait_for_function("!document.querySelector('#guide-how-to-apply-content video').paused")
-        page.evaluate("window.oldGuideVideo=document.querySelector('#guide-how-to-apply-content video')")
+        if lang=='en':
+            # External requests are blocked by setup() so the test certifies routing,
+            # not network playback; live source metadata was checked separately.
+            player.scroll_into_view_if_needed()
+            player.screenshot(path='/tmp/jm-official-nsp-mobile.png')
+        player.locator('.application-video-play').first.click()
+        assert player.locator('video').get_attribute('src')==NSP
+        assert player.locator('video').get_attribute('controls') is not None
+        page.wait_for_function("!!document.querySelector('#guide-how-to-apply-content video')")
+        player.locator('.application-video-play').nth(1).click()
+        assert player.locator('video').count()==0
+        assert player.locator('iframe').get_attribute('src')==YOUTUBE
+        assert player.locator('iframe').get_attribute('title')
         page.locator('#guide-stage-nav button').nth(1).click()
-        assert page.evaluate("oldGuideVideo.paused && activeApplicationVideo===null")
+        assert player.locator('iframe, video').count()==0
+        assert page.evaluate('activeApplicationVideo===null')
         page.locator('#guide-stage-nav button').nth(2).click()
-        player.locator('.application-video-play').click()
-        page.wait_for_function("!document.querySelector('#guide-how-to-apply-content video').paused")
+        player.locator('.application-video-play').first.click()
         page.locator('#guide-scheme-selector button[aria-pressed=false]').first.click()
-        assert page.evaluate("oldGuideVideo.paused && activeApplicationVideo===null")
+        assert page.evaluate('activeApplicationVideo===null')
         page.locator('#guide-stage-nav button').nth(2).click()
-        replacement=page.locator('#guide-how-to-apply-content .application-video-guide')
-        assert replacement.get_attribute('data-scheme-id')!='vetri-laptop'
-        assert replacement.get_attribute('data-active-step')=='1'
-        assert replacement.locator('video').get_attribute('src') is None
-        assert replacement.locator('.application-video-caption').inner_text() == page.locator('#guide-how-to-apply-content .application-step-list li p').first.inner_text()
-        # The directory uses the same player for multi-step source guides.
-        page.goto(os.environ['JANMITRA_TEST_URL'],wait_until='domcontentloaded')
+        assert page.locator('#guide-how-to-apply-content iframe,#guide-how-to-apply-content video').count()==0
+        # Check all source registry entries against real scheme IDs, direct original
+        # links, source type and localization; nothing generic gets a video player.
+        assert page.evaluate("""(expected)=>{
+            return Object.keys(OFFICIAL_APPLICATION_VIDEOS).length===Object.keys(expected).length &&
+                Object.entries(expected).every(([id,url])=>{
+                    const s=VERIFIED_SCHEMES[id], g=SCHEME_GUIDES[id], panel=makeApplicationVideo(s,g,currentLang);
+                    return s && g && panel.dataset.schemeId===id && panel.querySelector('a.application-official-video').href===url &&
+                        panel.querySelectorAll('iframe,video').length===0 &&
+                        [...panel.querySelectorAll('a')].every(a=>a.rel.includes('noopener') && a.href.startsWith('https://'));
+                });
+        }""",SOURCES)
+        assert page.evaluate("makeApplicationVideo(VERIFIED_SCHEMES['vetri-laptop'],SCHEME_GUIDES['vetri-laptop'],currentLang).className==='application-video-missing'")
+        page.goto(BASE,wait_until='domcontentloaded')
         page.locator('#lang-card-'+lang).click()
         page.locator('#home-official-scheme > details > summary').click()
         catalog=page.locator('#local-scheme-catalog')
-        catalog.locator('#catalog-state').select_option('tamil_nadu')
-        catalog.get_by_role('searchbox').fill('UYEGP')
-        card=catalog.locator('.catalog-card').filter(has=page.locator('.application-video-guide[data-scheme-id=tn-uyegp]'))
-        card.locator('details.catalog-application-guide summary').click()
-        multi=card.locator('.application-video-guide')
-        assert multi.get_attribute('data-step-count') == '3'
-        multi.locator('.application-video-next').click()
-        assert multi.get_attribute('data-active-step')=='2'
-        assert multi.locator('.application-video-caption').inner_text()==card.locator('details.catalog-application-guide ol li').nth(1).inner_text()
-        multi.locator('.application-video-previous').click()
-        assert multi.get_attribute('data-active-step')=='1'
-        multi.locator('.application-video-play').click()
-        page.wait_for_function("!document.querySelector('.application-video-guide[data-scheme-id=tn-uyegp] video').paused")
-        if lang=='ta':
-            multi.scroll_into_view_if_needed()
-            multi.screenshot(path='/tmp/jm-application-video-mobile.png')
-        card.locator('details.catalog-application-guide summary').click()
+        catalog.get_by_role('searchbox').fill('National Scholarship Portal')
+        card=catalog.locator('.catalog-card').filter(has=page.locator('.application-video-guide[data-scheme-id=scholarship-nsp]'))
+        detail=card.locator('details.catalog-application-guide')
+        detail.locator('summary').click()
+        detail.wait_for(state='visible')
+        page.wait_for_function("document.querySelector('.catalog-card details.catalog-application-guide[open]')")
+        player=card.locator('.application-video-guide')
+        assert player.locator('a.application-official-video').first.get_attribute('href')==NSP
+        player.locator('.application-video-play').nth(1).click()
+        assert player.locator('iframe').get_attribute('src')==YOUTUBE
+        detail.locator('summary').click()
         page.wait_for_function("activeApplicationVideo===null")
+        assert player.locator('iframe,video').count()==0
+        before=len(requests)
+        catalog.get_by_role('searchbox').fill('Vetri Laptop')
+        card=catalog.locator('.catalog-card').first
+        card.locator('details.catalog-application-guide summary').click()
+        assert card.locator('.application-video-missing').is_visible()
+        assert card.locator('.application-video-guide,video,iframe').count()==0
+        assert len(requests)==before
         page.close()
-        print(f'PASS {lang}: actual inline video, verified captions, no preload, controls, correct link order, navigation stops playback')
+        print(f'PASS {lang}: NSP source MP4 + YouTube routing; seven source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
     browser.close()

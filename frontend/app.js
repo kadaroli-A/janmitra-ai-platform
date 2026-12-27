@@ -2,7 +2,7 @@
    JanMitra AI — Main Application Logic v3.0
    Voice-First Government Scheme Intelligence
    
-   Illustrated application walkthroughs use the scheme-specific verified guide.
+   External application videos are individually mapped to official sources.
    ============================================ */
 
 // ---- State ----
@@ -2048,13 +2048,54 @@ function setupGuideStages(lang) {
     }));
     showGuideStage(0,lang,false);
 }
-// The motion layer is an original silent video; captions come from the exact,
-// localized official-source guide rather than a separately maintained script.
-const APPLICATION_VIDEO_ASSET = "assets/video/application-walkthrough.mp4";
+// Only real, specifically sourced videos are shown. No generic animation or
+// invented walkthrough is substituted when an official tutorial is unavailable.
+const OFFICIAL_APPLICATION_VIDEOS = {
+    'scholarship-nsp': [{
+        kind:'mp4', url:'https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4',
+        source:'https://egrantz.kerala.gov.in/', publisher:'Government of Kerala · e-Grantz',
+        title:{en:'How to get your NSP One Time Registration (OTR) number',ta:'NSP ஒருமுறை பதிவெண்ணை (OTR) பெறுவது எப்படி',hi:'NSP एक बार पंजीकरण (OTR) नंबर कैसे प्राप्त करें'},
+        scope:{en:'Official registration tutorial; OTR is the first step, not the scholarship submission itself.',ta:'அரசு பதிவு வழிகாட்டி; OTR முதல் படி மட்டுமே. உதவித்தொகை விண்ணப்பத்தைத் தனியாகச் சமர்ப்பிக்க வேண்டும்.',hi:'आधिकारिक पंजीकरण वीडियो; OTR पहला चरण है, छात्रवृत्ति आवेदन अलग से करना होगा।'}
+    }, {
+        kind:'youtube', id:'gjPkUF23UTg', source:'https://scholarships.gov.in/Students', publisher:'NPCI · linked by National Scholarship Portal',
+        title:{en:'How to seed Aadhaar with your bank account',ta:'வங்கிக் கணக்குடன் ஆதாரை இணைப்பது எப்படி',hi:'बैंक खाते से आधार कैसे जोड़ें'},
+        scope:{en:'Supporting step for scholarship payment, not the scholarship application form.',ta:'உதவித்தொகை பணம் பெற உதவும் படி; இது விண்ணப்பப் படிவம் அல்ல.',hi:'छात्रवृत्ति भुगतान का सहायक चरण, आवेदन पत्र नहीं।'}
+    }],
+    'national-apprenticeship-nats': [{
+        kind:'youtube', id:'rPSltNCGT1c', source:'https://nats.education.gov.in/help_video.php', publisher:'Team Bharat · linked by Ministry of Education NATS portal',
+        title:{en:'How to apply for an advertised apprenticeship in the student dashboard',ta:'மாணவர் டாஷ்போர்டில் பயிற்சி வேலைக்கு விண்ணப்பிப்பது எப்படி',hi:'छात्र डैशबोर्ड में विज्ञापित अप्रेंटिसशिप के लिए आवेदन कैसे करें'},
+        scope:{en:'NATS portal help video for applying to an advertisement after registration.',ta:'பதிவு செய்த பிறகு அறிவிக்கப்பட்ட பயிற்சிக்கு விண்ணப்பிக்கும் NATS வழிகாட்டி.',hi:'पंजीकरण के बाद विज्ञापन में आवेदन करने के लिए NATS पोर्टल का सहायक वीडियो।'}
+    }],
+    'pm-viksit-bharat-rozgar': [{
+        kind:'youtube', id:'0UAmEicjt9E', source:'https://www.youtube.com/@officialepfo', publisher:'Employees’ Provident Fund Organisation (Official EPFO)',
+        title:{en:'PM Viksit Bharat Rozgar Yojana: eligibility, benefits and registration',ta:'PM Viksit Bharat Rozgar Yojana: தகுதி, பலன்கள் மற்றும் பதிவு',hi:'प्रधानमंत्री विकसित भारत रोजगार योजना: पात्रता, लाभ और पंजीकरण'},
+        scope:{en:'Official EPFO explanation of the registration process in Hindi; not a complete portal screen recording.',ta:'இந்தியில் EPFO அரசு பதிவு விளக்கம்; முழுக் கணினித் திரைப்பதிவு அல்ல.',hi:'EPFO का आधिकारिक पंजीकरण विवरण; संपूर्ण पोर्टल स्क्रीन रिकॉर्डिंग नहीं।'}
+    }],
+    'ayushman-bharat': [{
+        kind:'youtube', id:'Z0dY_dATErE', source:'https://ayushmanup.in/', publisher:'PMJAY-UP · State Health Agency (SACHIS)',
+        title:{en:'How to create an Ayushman Card in the Ayushman App',ta:'Ayushman செயலியில் அட்டையை உருவாக்குவது எப்படி',hi:'आयुष्मान ऐप में आयुष्मान कार्ड कैसे बनाएं'},
+        scope:{en:'Official state health agency demonstration of the national app; check your own state and eligibility.',ta:'தேசிய செயலியைப் பயன்படுத்தும் உத்தரப் பிரதேச அரசு விளக்கம்; உங்கள் மாநிலம் மற்றும் தகுதியை உறுதி செய்யுங்கள்.',hi:'राष्ट्रीय ऐप का उत्तर प्रदेश राज्य स्वास्थ्य एजेंसी प्रदर्शन; अपने राज्य और पात्रता की जाँच करें।'}
+    }],
+    'pm-kisan': [{
+        kind:'youtube', id:'tZwNxI36kU4', source:'https://www.pmkisan.gov.in/Videos.aspx', publisher:'Ministry of Information & Broadcasting',
+        title:{en:'PM-KISAN mobile app and face e-KYC',ta:'PM-KISAN செயலி மற்றும் முக அடையாள e-KYC',hi:'PM-KISAN मोबाइल ऐप और फेस e-KYC'},
+        scope:{en:'Official app and verification explainer, not the complete new farmer registration.',ta:'அரசு செயலி மற்றும் அடையாளச் சரிபார்ப்பு விளக்கம்; புதிய விவசாயி முழுப் பதிவு அல்ல.',hi:'आधिकारिक ऐप और सत्यापन की जानकारी; नए किसान का पूरा पंजीकरण नहीं।'}
+    }],
+    'tn-first-graduate': [{
+        kind:'page', url:'https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx', source:'https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx', publisher:'Tamil Nadu e-Governance Agency (TNeGA)',
+        title:{en:'First Graduate / No Graduate Certificate (REV-104) tutorial',ta:'முதல் பட்டதாரி சான்றிதழ் (REV-104) வீடியோ வழிகாட்டி',hi:'प्रथम स्नातक प्रमाणपत्र (REV-104) वीडियो मार्गदर्शन'},
+        scope:{en:'Official tutorial list, row 5 (Operator). The older tutorial is offered as a download; it covers the certificate, not TNEA fee concession. Playback could not be checked.',ta:'அரசு வீடியோ பட்டியல், வரிசை 5 (Operator). பழைய வீடியோ பதிவிறக்கமாக உள்ளது; சான்றிதழுக்கானது, TNEA கட்டணச் சலுகைக்கு அல்ல. இயக்கத்தைச் சரிபார்க்க இயலவில்லை.',hi:'सरकारी वीडियो सूची, पंक्ति 5 (Operator)। पुराना डाउनलोड प्रमाणपत्र के लिए है, TNEA शुल्क छूट के लिए नहीं। वीडियो चलने की पुष्टि नहीं हुई।'}
+    }],
+    'pm-matru-vandana': [{
+        kind:'page', url:'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html', source:'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html', publisher:'Government of India · UMANG / Ministry of Women & Child Development',
+        title:{en:'Citizen Training Video (PMMVY)',ta:'PMMVY குடிமக்களுக்கான பயிற்சி வீடியோ',hi:'PMMVY नागरिक प्रशिक्षण वीडियो'},
+        scope:{en:'Open the official scheme page and select Citizen Training Video. Direct ministry video playback could not be checked.',ta:'அரசு திட்டப் பக்கத்தில் Citizen Training Video என்பதைத் தேர்ந்தெடுக்கவும். அமைச்சக வீடியோ இயக்கத்தைச் சரிபார்க்க இயலவில்லை.',hi:'आधिकारिक योजना पृष्ठ पर Citizen Training Video चुनें। मंत्रालय के वीडियो का प्लेबैक सत्यापित नहीं हो सका।'}
+    }]
+};
 const APPLICATION_VIDEO_COPY = {
-    en:{title:'Watch the application walkthrough',label:'JanMitra illustrated video guide',note:'Illustrated guidance, not a recording of the government portal. Confirm the current application window and final requirements at the official link below.',play:'▶ Play video',pause:'Pause',replay:'↻ Replay',previous:'Previous step',next:'Next step',listen:'Listen to this step',step:'Step',of:'of',seek:'Video position',unavailable:'Video playback is unavailable. Use Previous / Next and Listen to follow the same verified steps.',complete:'Walkthrough complete. Check the official source below.',official:'Official PM-KISAN videos: mobile app and e-KYC'},
-    ta:{title:'விண்ணப்ப வழிகாட்டி வீடியோ',label:'JanMitra விளக்க வீடியோ',note:'இது விளக்க வீடியோ; அரசு இணையதளத்தின் திரைப்பதிவு அல்ல. தற்போதைய விண்ணப்ப காலம் மற்றும் இறுதி விதிகளை கீழே உள்ள அரசு இணைப்பில் உறுதிசெய்யுங்கள்.',play:'▶ வீடியோவை இயக்கவும்',pause:'இடைநிறுத்து',replay:'↻ மீண்டும் பார்',previous:'முந்தைய படி',next:'அடுத்த படி',listen:'இந்தப் படியைக் கேளுங்கள்',step:'படி',of:'/',seek:'வீடியோ நிலை',unavailable:'வீடியோ இயங்கவில்லை. முந்தைய/அடுத்த படி மற்றும் கேட்கும் வசதியைப் பயன்படுத்துங்கள்.',complete:'வழிகாட்டி முடிந்தது. கீழே உள்ள அரசு ஆதாரத்தைப் பாருங்கள்.',official:'PM-KISAN அரசு வீடியோக்கள்: செயலி மற்றும் e-KYC'},
-    hi:{title:'आवेदन का वीडियो मार्गदर्शन',label:'JanMitra सचित्र वीडियो गाइड',note:'यह सचित्र मार्गदर्शन है, सरकारी पोर्टल की स्क्रीन रिकॉर्डिंग नहीं। नीचे दिए आधिकारिक लिंक पर वर्तमान आवेदन अवधि और अंतिम नियम जाँचें।',play:'▶ वीडियो चलाएँ',pause:'रोकें',replay:'↻ फिर देखें',previous:'पिछला चरण',next:'अगला चरण',listen:'यह चरण सुनें',step:'चरण',of:'/',seek:'वीडियो की स्थिति',unavailable:'वीडियो नहीं चल सका। पिछले/अगले चरण और सुनने के विकल्प से यही सत्यापित चरण देखें।',complete:'मार्गदर्शन पूरा। नीचे आधिकारिक स्रोत देखें।',official:'PM-KISAN सरकारी वीडियो: मोबाइल ऐप और e-KYC'}
+    en:{title:'Official application videos',play:'▶ Load original video',close:'Close video',open:'Watch on original website',source:'Official source',loadNote:'The original provider will load only when you tap. Video language and interface may differ. Check the current rules on the official scheme website.',fail:'Video unavailable in this browser. Use the original website link.',page:'Open official video tutorial page',missing:'No verified official application video is available here yet. Follow the written steps and official website.'},
+    ta:{title:'அரசு விண்ணப்ப வீடியோக்கள்',play:'▶ அசல் வீடியோவைத் திறக்கவும்',close:'வீடியோவை மூடு',open:'அசல் இணையதளத்தில் பார்க்கவும்',source:'அரசு ஆதாரம்',loadNote:'நீங்கள் அழுத்திய பிறகே அசல் வீடியோ சேவை திறக்கும். வீடியோ மொழியும் இணையதளத் தோற்றமும் மாறலாம். தற்போதைய விதிகளை அரசு தளத்தில் உறுதிசெய்யுங்கள்.',fail:'இந்த உலாவியில் வீடியோ இயங்கவில்லை. அசல் இணையதள இணைப்பைப் பயன்படுத்தவும்.',page:'அரசு வீடியோ வழிகாட்டி பக்கத்தைத் திறக்கவும்',missing:'இன்னும் சரிபார்க்கப்பட்ட அரசு விண்ணப்ப வீடியோ இல்லை. எழுதப்பட்ட வழிமுறைகளையும் அரசு தளத்தையும் பயன்படுத்தவும்.'},
+    hi:{title:'आधिकारिक आवेदन वीडियो',play:'▶ मूल वीडियो खोलें',close:'वीडियो बंद करें',open:'मूल वेबसाइट पर देखें',source:'आधिकारिक स्रोत',loadNote:'टैप करने पर ही मूल वीडियो प्रदाता लोड होगा। वीडियो की भाषा और इंटरफ़ेस अलग हो सकते हैं। वर्तमान नियम आधिकारिक योजना वेबसाइट पर जाँचें।',fail:'इस ब्राउज़र में वीडियो उपलब्ध नहीं है। मूल वेबसाइट का लिंक इस्तेमाल करें।',page:'आधिकारिक वीडियो मार्गदर्शन पृष्ठ खोलें',missing:'अभी सत्यापित आधिकारिक आवेदन वीडियो उपलब्ध नहीं है। लिखित चरण और आधिकारिक वेबसाइट देखें।'}
 };
 let activeApplicationVideo = null;
 function stopApplicationVideo() {
@@ -2063,129 +2104,68 @@ function stopApplicationVideo() {
     player?.pause();
 }
 function makeApplicationVideo(scheme, guide, lang) {
-    const steps = guide?.apply?.[lang];
-    if (!Array.isArray(steps) || !steps.length || !steps.every(x => typeof x === 'string' && x.trim()) ||
-        !/^https:\/\//i.test(guide?.sourceUrl || '')) return null;
     const copy = APPLICATION_VIDEO_COPY[lang] || APPLICATION_VIDEO_COPY.en;
+    const items = OFFICIAL_APPLICATION_VIDEOS[scheme.id];
+    if (!items?.length) {
+        // No false player or repetitive material for unverified schemes.
+        const note = document.createElement('p'); note.className = 'application-video-missing';
+        note.textContent = copy.missing; return note;
+    }
     const wrapper = document.createElement('section');
     wrapper.className = 'application-video-guide';
     wrapper.dataset.schemeId = scheme.id;
-    wrapper.dataset.stepCount = String(steps.length);
     wrapper.setAttribute('aria-label',copy.title);
     const heading = document.createElement('h5'); heading.textContent = copy.title;
-    const note = document.createElement('p'); note.className = 'application-video-note'; note.textContent = copy.note;
-    const frame = document.createElement('div'); frame.className = 'application-video-frame';
-    const video = document.createElement('video');
-    video.className = 'application-video-motion';
-    video.preload = 'none';
-    video.poster = "assets/video/application-walkthrough-poster.png";
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute('playsinline','');
-    video.setAttribute('aria-hidden','true');
-    // Never fetch the actual asset until the citizen explicitly presses Play.
-    const scene = document.createElement('div'); scene.className = 'application-video-scene';
-    const badge = document.createElement('span'); badge.className = 'application-video-badge'; badge.textContent = copy.label;
-    const title = document.createElement('h6'); title.textContent = scheme.name[lang] || scheme.name.en;
-    const step = document.createElement('strong'); step.className = 'application-video-step';
-    const caption = document.createElement('p'); caption.className = 'application-video-caption';
-    caption.setAttribute('aria-live','polite');
-    scene.append(badge,title,step,caption);
-    frame.append(video,scene);
-    const transport = document.createElement('div'); transport.className = 'application-video-controls';
-    const timeline = document.createElement('input'); timeline.type = 'range'; timeline.min = '0'; timeline.step = '0.1'; timeline.value = '0';
-    timeline.className = 'application-video-timeline'; timeline.setAttribute('aria-label',copy.seek);
-    const clock = document.createElement('span'); clock.className = 'application-video-clock';
-    const state = document.createElement('p'); state.className = 'application-video-state'; state.setAttribute('role','status');
-    const offsets = [0];
-    for (const text of steps) offsets.push(offsets.at(-1) + Math.min(24, Math.max(10, Math.ceil(7 + text.length / 12))));
-    const duration = offsets.at(-1);
-    timeline.max = String(duration);
-    let pos = 0, currentIndex = -1, playing = false, full = false, pending = false;
-    const formatTime = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2,'0');
-    const previous = guideAudioButton('‹ ' + copy.previous,copy.previous,'application-video-previous',() => seek(offsets[Math.max(0,currentIndex-1)]));
-    const next = guideAudioButton(copy.next + ' ›',copy.next,'application-video-next',() => seek(offsets[Math.min(steps.length-1,currentIndex+1)]));
-    const listen = guideAudioButton(copy.listen,copy.listen,'application-video-listen',() => {
-        stopApplicationVideo();
-        speakText(steps[currentIndex],lang);
-    });
-    const play = guideAudioButton(copy.play,copy.play,'application-video-play',() => {
-        if (playing) { stopApplicationVideo(); return; }
-        if (activeVoiceCapture) return;
-        stopSpeech();
-        if (full) seek(0);
-        state.textContent = '';
-        activeApplicationVideo = controller;
-        playing = true;
-        play.textContent = copy.pause; play.setAttribute('aria-label',copy.pause);
-        if (!video.getAttribute('src')) { pending = true; video.src = APPLICATION_VIDEO_ASSET; }
-        const attempt = video.play();
-        attempt?.catch(() => { if (activeApplicationVideo === controller) fail(); });
-    });
-    const controller = {pause() {
-        playing = false;
-        video.pause();
-        play.textContent = full ? copy.replay : copy.play;
-        play.setAttribute('aria-label',play.textContent);
-    }};
-    function show(nextPos) {
-        pos = Math.min(duration, Math.max(0, nextPos));
-        const idx = Math.min(steps.length - 1, offsets.findIndex((t,i) => i > 0 && pos < t) - 1);
-        const index = idx < 0 ? steps.length-1 : idx;
-        if (index !== currentIndex) {
-            currentIndex = index; step.textContent = copy.step + ' ' + (index+1) + ' ' + copy.of + ' ' + steps.length;
-            caption.textContent = steps[index];
-            wrapper.dataset.activeStep = String(index+1);
-            previous.disabled = index === 0; next.disabled = index === steps.length-1;
+    wrapper.append(heading);
+    const externalLink = (label,url,cls) => {
+        const a = document.createElement('a'); a.className = cls; a.href = url;
+        a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = label;
+        return a;
+    };
+    for (const item of items) {
+        const entry = document.createElement('article'); entry.className = 'official-video-entry';
+        const title = document.createElement('h6'); title.textContent = item.title[lang] || item.title.en;
+        const publisher = document.createElement('p'); publisher.className = 'official-video-publisher'; publisher.textContent = item.publisher;
+        const scope = document.createElement('p'); scope.className = 'application-video-note'; scope.textContent = item.scope[lang] || item.scope.en;
+        const url = item.kind === 'youtube' ? 'https://www.youtube.com/watch?v=' + item.id : item.url;
+        const media = document.createElement('div'); media.className = 'official-video-player';
+        const state = document.createElement('p'); state.className = 'application-video-state'; state.setAttribute('role','status');
+        entry.append(title,publisher,scope);
+        if (item.kind !== 'page') {
+            const play = guideAudioButton(copy.play, copy.play, 'application-video-play', () => {
+                if (activeApplicationVideo === controller) { stopApplicationVideo(); return; }
+                if (activeVoiceCapture) return;
+                stopSpeech();
+                state.textContent = '';
+                activeApplicationVideo = controller;
+                play.textContent = copy.close; play.setAttribute('aria-label',copy.close);
+                if (item.kind === 'youtube') {
+                    const iframe = document.createElement('iframe');
+                    iframe.title = title.textContent;
+                    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                    iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
+                    iframe.allowFullscreen = true;
+                    iframe.src = 'https://www.youtube-nocookie.com/embed/' + item.id;
+                    media.replaceChildren(iframe);
+                } else {
+                    const video = document.createElement('video'); video.controls = true;
+                    video.preload = 'metadata'; video.playsInline = true;
+                    video.addEventListener('error',() => { if(activeApplicationVideo===controller) state.textContent=copy.fail; });
+                    video.src = url; media.replaceChildren(video);
+                }
+            });
+            const controller = {pause() {
+                media.querySelector('video')?.pause();
+                media.replaceChildren(); play.textContent=copy.play; play.setAttribute('aria-label',copy.play);
+            }};
+            entry.append(play,media,state);
         }
-        timeline.value = String(pos);
-        clock.textContent = formatTime(pos) + ' / ' + formatTime(duration);
-        full = pos >= duration;
+        entry.append(externalLink(item.kind === 'page' ? copy.page : copy.open,url,'application-official-video'));
+        if(item.source!==url) entry.append(externalLink(copy.source,item.source,'official-video-source'));
+        wrapper.append(entry);
     }
-    function seek(seconds) {
-        show(seconds);
-        state.textContent = '';
-        if (video.readyState >= 1) {
-            try { video.currentTime = pos; } catch (_) { pending = true; }
-        } else pending = true;
-        if (full && playing) finish();
-        else if (!playing) { play.textContent = full ? copy.replay : copy.play; play.setAttribute('aria-label',play.textContent); }
-    }
-    function finish() {
-        show(duration);
-        if (activeApplicationVideo === controller) stopApplicationVideo();
-        state.textContent = copy.complete;
-    }
-    function fail() {
-        if (activeApplicationVideo === controller) stopApplicationVideo();
-        state.textContent = copy.unavailable;
-    }
-    video.addEventListener('loadedmetadata',() => {
-        if (!pending) return;
-        pending = false;
-        try { video.currentTime = pos; } catch (_) {}
-    });
-    video.addEventListener('timeupdate',() => {
-        if (!playing || activeApplicationVideo !== controller) return;
-        if (!wrapper.isConnected || wrapper.closest('.hidden') || wrapper.closest('details:not([open])')) { stopApplicationVideo(); return; }
-        if (video.currentTime >= duration) finish(); else show(video.currentTime);
-    });
-    video.addEventListener('ended',() => { if (playing) finish(); });
-    video.addEventListener('error',() => { if (playing) fail(); });
-    timeline.addEventListener('input',() => seek(Number(timeline.value)));
-    transport.append(play,previous,next,listen);
-    const seekRow = document.createElement('div'); seekRow.className = 'application-video-seek'; seekRow.append(timeline,clock);
-    wrapper.append(heading,frame,transport,seekRow,state,note);
-    // This page is the official department's video gallery, not an unverified
-    // third-party tutorial or a claim about the whole application process.
-    if (scheme.id === 'pm-kisan') {
-        const official = document.createElement('a');
-        official.className = 'application-official-video';
-        official.href = 'https://www.pmkisan.gov.in/Videos.aspx'; official.target = '_blank'; official.rel = 'noopener noreferrer';
-        official.textContent = copy.official; wrapper.append(official);
-    }
-    show(0);
+    const note = document.createElement('p'); note.className = 'application-video-note'; note.textContent = copy.loadNote;
+    wrapper.append(note);
     return wrapper;
 }
 

@@ -308,46 +308,22 @@ body {
 /* Avoid moving touch targets during scroll-to-control and panel opening. */
 html { scroll-behavior: auto; }
 
-/* Local, scheme-specific illustrated video guide. The motion layer is shared;
-   all on-screen steps are taken from the current verified, localized guide. */
+/* Real, individually sourced application videos. Remote media loads only on tap. */
 .application-video-guide {
-    display: grid; gap: .65rem; padding: 1rem; margin: .25rem 0;
-    border: 1px solid #b8d8c6; border-radius: 16px; background: #f1faf4;
-    min-width: 0; color: #17392d;
+    display:grid;gap:.65rem;padding:1rem;margin:.25rem 0;border:1px solid #b8d8c6;
+    border-radius:16px;background:#f1faf4;min-width:0;color:#17392d;
 }
-.application-video-guide h5 {margin: 0; color:#1b5d40;font-size:1rem;font-weight:800;}
-.application-video-frame {
-    position: relative; isolation:isolate; overflow:hidden; border-radius:12px;
-    background:linear-gradient(115deg,#103e32,#205b43); color:#fff;min-height:235px;
-    display:flex;align-items:center;
-}
-.application-video-motion {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;}
-.application-video-scene {position:relative;width:100%;padding:1.1rem 27% 1.1rem 1.15rem;background:linear-gradient(90deg,#103b31f5 12%,#103b31da 68%,#103b3100);}
-.application-video-badge {display:inline-block;color:#d9edb2;font-size:.76rem;font-weight:800;letter-spacing:.025em;}
-.application-video-scene h6 {font-size:1rem;line-height:1.4;color:#fff;margin:.35rem 0 .7rem;overflow-wrap:anywhere;}
-.application-video-step {display:inline-block;border-radius:18px;background:#e6d6a1;color:#17392d;padding:.2rem .65rem;font-size:.82rem;margin-bottom:.45rem;}
-.application-video-caption {margin:0;font-size:1.02rem;color:#fff;line-height:1.7;overflow-wrap:anywhere;}
-.application-video-controls {display:flex;flex-wrap:wrap;gap:.4rem;}
-.application-video-controls button {min-height:44px;flex:1 1 auto;border:1px solid #aad0b9;border-radius:9px;background:#fff;color:#1d5c3f;padding:.45rem .7rem;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;white-space:normal;}
-.application-video-controls .application-video-play {background:#17613f;color:white;border-color:#17613f;}
-.application-video-controls button:disabled {opacity:.45;cursor:default;}
-.application-video-controls button:focus-visible,.application-video-timeline:focus-visible {outline:3px solid #e9a530;outline-offset:2px;}
-.application-video-seek {display:flex;align-items:center;gap:.65rem}
-.application-video-timeline {width:100%;min-width:0;accent-color:#17613f;min-height:32px}
-.application-video-clock {white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.82rem;}
-.application-video-note,.application-video-state {font-size:.8rem;line-height:1.55;color:#324d40;margin:0;}
-.application-video-state:empty {display:none;}
-.application-official-video {display:inline-block;color:#185b39;font-size:.87rem;font-weight:700;overflow-wrap:anywhere;}
-@media (max-width:600px) {
-    .application-video-guide {padding:.7rem;gap:.55rem;}
-    .application-video-frame {min-height:215px;align-items:stretch;}
-    .application-video-scene {padding:.9rem;background:linear-gradient(95deg,#103b31f5 52%,#103b31c9);}
-    .application-video-caption {font-size:.94rem;line-height:1.65}
-    .application-video-controls button {flex:1 1 calc(50% - .4rem);}
-}
-@media print {.application-video-guide {display:none!important;}}
-/* Phone users see the illustrated motion above the readable captions. */
-@media (max-width:600px) {
-    .application-video-motion {inset:0 0 auto 0;height:112px;width:100%;object-fit:cover;}
-    .application-video-scene {padding:7.25rem .9rem .9rem;background:linear-gradient(180deg,transparent 0px,transparent 82px,#103b31 112px);}
-}
+.application-video-guide h5 {margin:0;color:#1b5d40;font-size:1.05rem;font-weight:800;}
+.official-video-entry {display:grid;gap:.55rem;padding:.8rem;border:1px solid #c7e0d1;border-radius:12px;background:#fff;min-width:0;}
+.official-video-entry h6 {font-size:1rem;line-height:1.45;color:#194b37;margin:0;overflow-wrap:anywhere;}
+.official-video-publisher {font-size:.79rem;font-weight:700;color:#45695b;margin:0;overflow-wrap:anywhere;}
+.official-video-entry .application-video-play {min-height:44px;width:100%;background:#17613f;border:1px solid #17613f;border-radius:9px;color:#fff;padding:.6rem;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;}
+.official-video-entry .application-video-play:focus-visible {outline:3px solid #e9a530;outline-offset:2px;}
+.official-video-player:empty,.application-video-state:empty {display:none;}
+.official-video-player iframe,.official-video-player video {display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#102d24;}
+.application-video-note,.application-video-state,.application-video-missing {font-size:.8rem;line-height:1.55;color:#324d40;margin:0;overflow-wrap:anywhere;}
+.application-video-missing {padding:.45rem 0;}
+.application-official-video,.official-video-source {display:inline-block;color:#185b39;font-size:.87rem;font-weight:700;overflow-wrap:anywhere;}
+.official-video-source {font-size:.76rem;}
+@media(max-width:600px){.application-video-guide{padding:.7rem;gap:.55rem}.official-video-entry{padding:.65rem;}}
+@media print {.application-video-guide,.application-video-missing{display:none!important;}}
