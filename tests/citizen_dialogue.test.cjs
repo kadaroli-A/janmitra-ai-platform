@@ -106,3 +106,39 @@ test('multiple schemes ask which scheme first instead of returning a wrong sourc
     assert.equal(h.scheme(),null);
     h.ask('PM-KISAN Maandhan');assert.equal(h.scheme(),'pm-kisan-maandhan');
 });
+
+test('published document requirements are distinct, sources are visible, and partial guidance is honest',()=>{
+    const h=harness();
+    const ids=['tn-dharmambal-remarriage','tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage','tn-intercaste-marriage','tn-girl-child-protection','national-apprenticeship-nats'];
+    const lists=ids.map(id=>h.read('SCHEME_GUIDES['+JSON.stringify(id)+'].documents.en').join('|'));
+    assert.equal(new Set(lists).size,ids.length);
+    assert.match(lists[0],/groom’s first marriage/);
+    assert.match(lists[2],/Both parents’ death certificates/);
+    assert.match(lists[3],/Inter-caste marriage certificate/);
+    assert.match(lists[4],/Sterilisation certificate/);
+    assert.match(lists[5],/APAAR ID/);
+    assert.match(h.ask('NATS documents to be eligible?'),/APAAR ID/);
+    assert.equal(h.data().documentSource,'https://nats.education.gov.in/student_register.php');
+    assert.match(h.ask('Vetri Laptop documents'),/complete current government checklist is not confirmed/);
+    assert.match(h.read('SCHEME_GUIDES["tn-bc-ug-free"].documents.en.join(" ")'),/no income or first-graduate/);
+    assert.match(h.read('SCHEME_GUIDES["tn-bc-polytechnic-free"].documents.en.join(" ")'),/₹2.5 lakh/);
+});
+test('natural greetings, Tanglish document requests and open-window questions work without guessing',()=>{
+    const h=harness();
+    assert.match(h.ask('hi'),/Hello/);
+    assert.match(h.ask('enaku enna schemes kedaikum','ta'),/முதலில் உங்கள் விவரங்களைக் கொடுத்து/);
+    h.ask('PM-KISAN');
+    assert.match(h.ask('enna enna documents venum?','ta'),/ஆதார்/);
+    assert.equal(h.scheme(),'pm-kisan');
+    assert.match(h.ask('epdi apply panrathu?','ta'),/விண்ணப்பிப்பது எப்படி/);
+    h.ask('PM Surya Ghar');
+    assert.match(h.ask('deadline?'),/Current slots unconfirmed/);
+    h.ask('documents for a new imaginary scheme');
+    assert.equal(h.scheme(),null);
+    assert.equal(h.data(),null);
+    h.read('analysisResults=evaluateDemoSchemes({age:21,gender:"female",occupation:"student",state:"Tamil Nadu"},"en")');
+    assert.match(h.ask('which schemes am I eligible for?'),/Schemes for your profile/);
+    const answer=h.ask('enakku government scholarship kidaikkuma?', 'ta');
+    assert.match(answer,/பொருந்தும் திட்டங்கள்/);
+    assert.doesNotMatch(answer,/ஜன் தன்/);
+});

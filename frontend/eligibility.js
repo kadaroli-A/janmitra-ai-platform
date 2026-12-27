@@ -393,8 +393,20 @@ function checkEligibility(profile, scheme, lang) {
     };
     const professional = ['engineering','professional'].includes(profile.courseType);
     if (scheme.id === 'vetri-laptop') {
-        knownCheck('institution',profile.institutionType,['government','aided'].includes(profile.institutionType));
+        knownCheck('institution',profile.institutionType==='other'?null:profile.institutionType,['government','aided'].includes(profile.institutionType));
         if (profile.studyYear && profile.studyYear > 2 && profile.courseType) knownCheck('courseType',profile.courseType,professional && profile.studyYear <= 4);
+    }
+    if (['tamil-pudhalvan','pudhumai-penn'].includes(scheme.id)) {
+        // The 6–12 rule includes government schools and Tamil-medium aided
+        // schools. The diploma/ITI pathway has separate school-stage exceptions.
+        const schooling=profile.govtSchoolHistory;
+        if(['yes','aided_tamil'].includes(schooling)) knownCheck('govtSchoolHistory',schooling,true);
+        else if(schooling==='no' && ['engineering','professional','undergraduate'].includes(profile.courseType))
+            knownCheck('govtSchoolHistory',schooling,false);
+        else criterionResults.push({field:'govtSchoolHistory',status:'missing',reason:''});
+        if(['school','postgraduate'].includes(profile.courseType)) knownCheck('courseType',profile.courseType,false);
+        else if(['engineering','professional','undergraduate','diploma'].includes(profile.courseType)) knownCheck('courseType',profile.courseType,true);
+        else criterionResults.push({field:'courseType',status:'missing',reason:''});
     }
     if (scheme.id === 'tn-first-graduate') {
         knownCheck('firstGraduate', profile.firstGraduate, profile.firstGraduate === 'yes');
@@ -437,7 +449,7 @@ function checkEligibility(profile, scheme, lang) {
     const status = scheme.browseOnly ? 'catalog_only' : failed ? 'not_eligible' : missingFields.length ? 'need_more_info' :
         unchecked.length ? 'verify_official' : 'eligible';
     const eligible = status === 'eligible';
-    const confidence = eligible ? 0.95 : Math.round((checks ? passed / checks : 0) * 100) / 100;
+    const ruleCoverage = {matched:passed, evaluated:checks, missing:missingFields.length, officialChecks:[...new Set(unchecked)].length};
     const explanation = status === 'need_more_info' ? missingEligibilityMessage(missingFields, lang) :
         ['catalog_only', 'verify_official'].includes(status) ? officialCheckMessage(unchecked, lang, scheme.verification) : buildExplanation(eligible, reasons, scheme, lang, profile);
     const missingDocuments = getMissingDocuments(profile, scheme, lang);
@@ -453,7 +465,7 @@ function checkEligibility(profile, scheme, lang) {
         profile_match: !scheme.discoveryOnly && (status === 'eligible' || status === 'verify_official') && matchFields.some(field => field !== 'age'),
         unchecked_fields: unchecked,
         explanation,
-        confidence,
+        rule_coverage: ruleCoverage,
         scheme_name: scheme.name[lang],
         application_summary: {
             age: profile.age ? String(profile.age) : (lang === 'hi' ? 'प्रदान नहीं किया गया' : lang === 'ta' ? 'வழங்கப்படவில்லை' : 'Not provided'),
@@ -483,90 +495,12 @@ function getOccupationLabel(occupation, lang) {
  * Get missing documents for the scheme
  */
 function getMissingDocuments(profile, scheme, lang) {
-    // If scheme has predefined documents, use those
-    if (scheme.requiredDocuments && scheme.requiredDocuments[lang]) {
-        return scheme.requiredDocuments[lang];
-    }
-    
-    // Fallback to generic document generation
-    const docs = [];
-    const docLabels = {
-        en: {
-            aadhaar: "Aadhaar Card",
-            bank: "Bank Account / Passbook",
-            income: "Income Certificate",
-            caste: "Caste Certificate (if applicable)",
-            land: "Land Ownership Records",
-            photo: "Passport-size Photographs",
-            ration: "Ration Card / BPL Certificate",
-            domicile: "Domicile / Residence Proof",
-            age_proof: "Age Proof (Birth Certificate / School Certificate)",
-            enrollment: "School / College Enrollment Certificate",
-            bpl: "BPL Certificate",
-            gender_proof: "Gender Proof (for gender-specific schemes)"
-        },
-        hi: {
-            aadhaar: "आधार कार्ड",
-            bank: "बैंक खाता / पासबुक",
-            income: "आय प्रमाण पत्र",
-            caste: "जाति प्रमाण पत्र (यदि लागू हो)",
-            land: "भूमि स्वामित्व रिकॉर्ड",
-            photo: "पासपोर्ट साइज फोटो",
-            ration: "राशन कार्ड / बीपीएल प्रमाण पत्र",
-            domicile: "निवास प्रमाण पत्र",
-            age_proof: "आयु प्रमाण (जन्म प्रमाण पत्र / स्कूल प्रमाण पत्र)",
-            enrollment: "स्कूल / कॉलेज नामांकन प्रमाण पत्र",
-            bpl: "बीपीएल प्रमाण पत्र",
-            gender_proof: "लिंग प्रमाण (लिंग-विशिष्ट योजनाओं के लिए)"
-        },
-        ta: {
-            aadhaar: "ஆதார் அட்டை",
-            bank: "வங்கிக் கணக்கு / பாஸ்புக்",
-            income: "வருமானச் சான்றிதழ்",
-            caste: "சாதிச் சான்றிதழ் (பொருந்தினால்)",
-            land: "நில உரிமை ஆவணங்கள்",
-            photo: "பாஸ்போர்ட் அளவு புகைப்படங்கள்",
-            ration: "ரேஷன் கார்டு / BPL சான்றிதழ்",
-            domicile: "குடியிருப்பு சான்று",
-            age_proof: "வயது சான்று (பிறப்புச் சான்றிதழ் / பள்ளி சான்றிதழ்)",
-            enrollment: "பள்ளி / கல்லூரி சேர்க்கை சான்றிதழ்",
-            bpl: "BPL சான்றிதழ்",
-            gender_proof: "பாலின சான்று (பாலின-குறிப்பிட்ட திட்டங்களுக்கு)"
-        }
-    };
-
-    const dl = docLabels[lang] || docLabels.en;
-
-    // Common documents
-    docs.push(dl.aadhaar);
-    docs.push(dl.bank);
-    docs.push(dl.photo);
-
-    // Scheme-specific documents
-    const criteria = scheme.criteria;
-
-    if (criteria.occupation && criteria.occupation.includes("farmer")) {
-        docs.push(dl.land);
-    }
-    if (criteria.occupation && criteria.occupation.includes("student")) {
-        docs.push(dl.enrollment);
-    }
-    if (criteria.bpl) {
-        docs.push(dl.bpl);
-    }
-    if (criteria.incomeLimit) {
-        docs.push(dl.income);
-    }
-    if (criteria.gender && criteria.gender !== "any") {
-        // No extra document needed usually, just ID
-    }
-
-    // Age proof if age-specific
-    if (criteria.minAge || criteria.maxAge) {
-        docs.push(dl.age_proof);
-    }
-
-    return docs;
+    // The guide is the single source for documents. Never generate generic ID,
+    // bank or photo requirements just because a scheme has an age/income rule.
+    const base=typeof SCHEME_GUIDES==='undefined'?null:SCHEME_GUIDES[scheme.id];
+    const senior=scheme.id==='ayushman-bharat'&&Number.isInteger(profile.age)&&profile.age>=70&&profile.age<=120;
+    const guide=senior?base?.variants?.seniorPmjay:base;
+    return [...(guide?.documents?.[lang]||guide?.documents?.en||[])];
 }
 
 /**

@@ -10,7 +10,7 @@ const CITIZEN_COPY = {
 const citizenCopy = lang => CITIZEN_COPY[lang] || CITIZEN_COPY.en;
 const FOLLOW_FIELDS = {
  income:{id:'income',key:'annualFamilyIncome',q:{en:'What is your annual family income in rupees?',ta:'உங்கள் குடும்ப ஆண்டு வருமானம் எவ்வளவு ரூபாய்?',hi:'आपकी वार्षिक पारिवारिक आय कितने रुपये है?'}},
- govtSchoolHistory:{id:'govtschool',key:'govtSchoolHistory',q:{en:'Did you study classes 6–12 in government schools?',ta:'ஆறாம் வகுப்பு முதல் பன்னிரண்டாம் வகுப்பு வரை அரசுப் பள்ளியில் படித்தீர்களா?',hi:'क्या आपने कक्षा 6 से 12 तक सरकारी स्कूल में पढ़ाई की?'}},
+ govtSchoolHistory:{id:'govtschool',key:'govtSchoolHistory',q:{en:'Which type of school did you study in throughout classes 6–12: government, Tamil-medium government-aided, or other?',ta:'6 முதல் 12 வரை எந்த வகைப் பள்ளியில் படித்தீர்கள்: அரசுப் பள்ளி, அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி அல்லது பிற பள்ளியா?',hi:'कक्षा 6–12 में किस प्रकार के स्कूल में पढ़े: सरकारी, तमिल माध्यम सहायता प्राप्त या अन्य?'}},
  firstGraduate:{id:'firstgraduate',key:'firstGraduate',q:{en:'Are you the first graduate in your family?',ta:'நீங்கள் குடும்பத்தின் முதல் பட்டதாரியா?',hi:'क्या आप अपने परिवार के पहले स्नातक हैं?'}},
  familyLand:{id:'familyland',key:'familyLand',q:{en:'Does your family have registered cultivable land?',ta:'உங்கள் குடும்பத்திற்கு பதிவு செய்யப்பட்ட விவசாய நிலம் உள்ளதா?',hi:'क्या आपके परिवार के पास पंजीकृत खेती की जमीन है?'}},
  institution:{id:'institution',key:'institutionType',q:{en:'What type of institution do you study at?',ta:'நீங்கள் எந்த வகையான கல்வி நிறுவனத்தில் படிக்கிறீர்கள்?',hi:'आप किस प्रकार के संस्थान में पढ़ते हैं?'}},
@@ -91,8 +91,14 @@ function makeSmartFollowUp(lang) {
 function parseFollowUpAnswer(key,text,control) {
     if (key==='income') return parseAnnualFamilyIncome(text,{bare:true});
     const input=text.trim().toLocaleLowerCase().replace(/[.!?।]+$/u,'');
-    if(['yes','ஆம்','ஆமாம்','ஆமா','हाँ','हां','aama','ama'].includes(input)&&['govtSchoolHistory','firstGraduate','familyLand'].includes(key))return 'yes';
-    if(['no','இல்லை','இல்ல','नहीं','नही','illa','illai'].includes(input)&&['govtSchoolHistory','firstGraduate','familyLand'].includes(key))return 'no';
+    if(key==='govtSchoolHistory'){
+        // A yes/no response to a three-way school type question is ambiguous.
+        if(/^(?:government school|govt school|அரசுப் பள்ளி|அரசு பள்ளி|सरकारी स्कूल)$/iu.test(input))return 'yes';
+        if(/^(?:tamil medium government aided|government aided tamil medium|tamil medium aided school|அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி|தமிழ்வழி அரசு உதவி பள்ளி|तमिल माध्यम सहायता प्राप्त स्कूल)$/iu.test(input))return 'aided_tamil';
+        if(/^(?:other school|private school|பிற பள்ளி|தனியார் பள்ளி|अन्य स्कूल|निजी स्कूल)$/iu.test(input))return 'no';
+    }
+    if(['yes','ஆம்','ஆமாம்','ஆமா','हाँ','हां','aama','ama'].includes(input)&&['firstGraduate','familyLand'].includes(key))return 'yes';
+    if(['no','இல்லை','இல்ல','नहीं','नही','illa','illai'].includes(input)&&['firstGraduate','familyLand'].includes(key))return 'no';
     const opt=[...control.options].find(o=>o.value && [o.textContent.trim().toLowerCase(),o.value.toLowerCase()].includes(input));
     if(opt)return opt.value;
     if(key==='institution'){
@@ -100,6 +106,15 @@ function parseFollowUpAnswer(key,text,control) {
         return Object.entries(aliases).find(([,a])=>a.includes(input))?.[0]||null;
     }
     return null;
+}
+function documentEvidenceText(guide,lang) {
+    const published=guide?.documentEvidence==='published';
+    const copy={
+        en:published?'Published government checklist; confirm local/current instructions before submitting.':'Scheme-specific preparation guidance. A complete current government checklist is not confirmed; check the source before submitting.',
+        ta:published?'அரசு வெளியிட்ட ஆவணப் பட்டியல்; சமர்ப்பிப்பதற்கு முன் நடப்பு மாவட்ட வழிமுறைகளை உறுதி செய்யுங்கள்.':'இந்தத் திட்டத்திற்கான ஆவண வழிகாட்டி. முழுமையான நடப்பு அரசு ஆவணப் பட்டியல் உறுதி செய்யப்படவில்லை; சமர்ப்பிப்பதற்கு முன் ஆதாரத்தைப் பாருங்கள்.',
+        hi:published?'सरकार की प्रकाशित दस्तावेज़ सूची; जमा करने से पहले वर्तमान स्थानीय निर्देश जाँचें।':'इस योजना के लिए तैयारी मार्गदर्शन। पूर्ण वर्तमान सरकारी सूची पुष्ट नहीं है; आवेदन से पहले स्रोत जाँचें।'
+    };
+    return copy[lang]||copy.en;
 }
 function schemeGuideFacts(scheme,result,lang) {
     const base=typeof SCHEME_GUIDES==='undefined'?null:SCHEME_GUIDES[scheme.id];
@@ -110,11 +125,13 @@ function schemeGuideFacts(scheme,result,lang) {
         apply:data?.apply?.[lang]?.length?data.apply[lang]:[copy.applyUnknown],
         docsVerified:!!data?.documents?.[lang]?.length,
         website:schemeWebsiteUrl(scheme,scheme.officialUrl,result),
-        source:safePublicUrl(data?.sourceUrl)||safePublicUrl(scheme.officialUrl)};
+        source:safePublicUrl(data?.sourceUrl)||safePublicUrl(scheme.officialUrl),
+        documentSource:safePublicUrl(data?.documentsSourceUrl)||safePublicUrl(data?.sourceUrl)||safePublicUrl(scheme.officialUrl)};
 }
 function queryIntent(query) {
-    if (/eligib|qualif|can i get|do i get|am i eligible|kidaikkuma|kedaikuma|தகுதி|கிடைக்குமா|பெற முடியுமா|पात्र|योग्य|मिल सकती|मिल सकता/iu.test(query))return 'eligibility';
-    if (/documents?|certificates?|proof|ஆவண|சான்று|ஆவணம்|document enna|दस्तावेज|प्रमाणपत्र/iu.test(query))return 'documents';
+    if (/documents?|\bdocs?\b|certificates?|proof|ஆவண|சான்று|ஆவணம்|document enna|paperwork|दस्तावेज|प्रमाणपत्र/iu.test(query))return 'documents';
+    if (/eligib|qualif|can i get|do i get|am i eligible|kidaikkuma|kedaikuma|kidaikum|kedaikum|kidaikuma|தகுதி|கிடைக்குமா|பெற முடியுமா|पात्र|योग्य|मिल सकती|मिल सकता/iu.test(query))return 'eligibility';
+    if (/deadline|last date|closing date|application open|still open|window|kadaisi thethi|கடைசி தேதி|விண்ணப்ப காலம்|अंतिम तिथि|अंतिम तारीख/iu.test(query))return 'status';
     if (/apply|application|register|registration|website|official link|விண்ணப்ப|எங்கு|எப்படி|enga apply|epdi apply|आवेदन|पंजीकरण|कहाँ|कैसे/iu.test(query))return 'apply';
     if (/benefit|amount|how much|எவ்வளவு|தொகை|நன்மை|லாபம்|लाभ|राशि|कितना/iu.test(query))return 'overview';
     return null;
@@ -122,6 +139,11 @@ function queryIntent(query) {
 function localSchemeAnswer(query,lang) {
     lastGroundedAnswer=null;
     const copy=citizenCopy(lang), intent=queryIntent(query);
+    const clean=query.toLowerCase().trim().replace(/[?!.,।]+$/u,'').trim();
+    if(/^(hi+|hey+|hello|vanakkam|வணக்கம்|ஹலோ|நமஸ்தே|नमस्ते|hello janmitra)$/iu.test(clean)){
+        return ({en:'Hello! I can help you understand scheme benefits, documents and application steps.',ta:'வணக்கம்! திட்டத்தின் பயன், ஆவணங்கள் மற்றும் விண்ணப்ப வழிமுறைகளைப் புரிந்துகொள்ள உதவுகிறேன்.',hi:'नमस्ते! योजना के लाभ, दस्तावेज़ और आवेदन चरण समझने में मदद कर सकता हूँ।'})[lang]+' '+copy.choose;
+    }
+    if(/^(thanks?|thank you|nandri|நன்றி|धन्यवाद)$/iu.test(clean))return ({en:'You are welcome. Ask another question whenever you need.',ta:'மகிழ்ச்சி. மேலும் ஏதேனும் கேட்கலாம்.',hi:'स्वागत है। कोई और प्रश्न पूछ सकते हैं।'})[lang];
     const historic=/old|previous|historic|201[0-9]|பழைய|पुरान/i.test(query);
     const candidates=[...new Map(findSchemeMatches(query).map(item=>{
         const current=item.id==='tn-free-laptop'&&!historic ? VERIFIED_SCHEMES['vetri-laptop'] : item;
@@ -135,6 +157,9 @@ function localSchemeAnswer(query,lang) {
         return choose+'\n\n'+candidates.map(item=>'• '+(item.name[lang]||item.name.en)).join('\n');
     }
     let scheme=candidates[0]||null;
+    // A generic scholarship question is discovery, not the NSP scheme name.
+    if(scheme?.id==='scholarship-nsp' && /(?:scholarship|உதவித்தொகை).*(?:kidaikkuma|kedaikuma|kidaikuma|kedaikum|kidaikum|கிடைக்குமா)/iu.test(query) &&
+        !/\bNSP\b|national scholarship portal|தேசிய உதவித்தொகை போர்டல்/iu.test(query)) scheme=null;
     // The legacy laptop entry is retained for browsing; ordinary current laptop
     // questions should use the specific current rollout, unless history is asked.
     if(!scheme && /(?:laptop|மடிக்கணினி|லேப்டாப்|लैपटॉप)/iu.test(query) && /(?:scheme|திட்டம்|योजना|கிடைக்குமா|eligible|apply)/iu.test(query)) scheme=VERIFIED_SCHEMES['vetri-laptop'];
@@ -142,25 +167,30 @@ function localSchemeAnswer(query,lang) {
     if(!scheme && intent && conversationScheme && !/\b(?:another|other|different|new scheme)\b|வேறு|மற்ற திட்டம்|दूसरी योजना/iu.test(query) && query.length<100) {
         const normalized=query.toLowerCase().trim();
         const cleaned=normalized.replace(/[?!.,।]+$/u,'').trim();
-        const follow=/^(?:where (?:do|can|should) i apply(?: for (?:it|this))?|how (?:do|can|should) i apply(?: for (?:it|this))?|how to apply|what (?:documents|certificates)(?: do i need| are required)?|which documents|documents?|required documents|am i eligible(?: for (?:it|this))?|can i get it|do i qualify|eligibility|benefits?|how much(?: is it)?|official (?:site|website|link)|apply|எங்கு விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிப்பது|எங்கே விண்ணப்பிப்பது|எப்படி விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிக்கலாம்|எங்க(?:ே)? apply(?: பண்ணனும்| பண்ணுவது)?|எப்படி apply(?: பண்ணனும்| பண்ணுவது)?|என்ன ஆவணங்கள்(?: தேவை)?|என்ன(?:ென்ன)? documents(?: தேவை)?|ஆவணங்கள்|(?:இது )?எனக்கு கிடைக்குமா|இது கிடைக்குமா|தகுதி|எவ்வளவு|enga apply(?: pannanum)?|epdi apply(?: pannanum)?|(?:enaku |enakku )?(?:kedaikuma|kidaikkuma)|document enna|enna documents(?: venum)?|कहाँ आवेदन करूँ|कैसे आवेदन करें|कौन से दस्तावेज़|दस्तावेज़|क्या मैं पात्र हूँ|पात्रता|आवेदन)$/iu;
+        const follow=/^(?:where (?:do|can|should) i apply(?: for (?:it|this))?|how (?:do|can|should) i apply(?: for (?:it|this))?|how to apply|what (?:documents|certificates)(?: do i need| are required)?|which documents|documents?|required documents|am i eligible(?: for (?:it|this))?|can i get it|do i qualify|eligibility|benefits?|how much(?: is it)?|official (?:site|website|link)|apply|எங்கு விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிப்பது|எங்கே விண்ணப்பிப்பது|எப்படி விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிக்கலாம்|எங்க(?:ே)? apply(?: பண்ணனும்| பண்ணுவது)?|எப்படி apply(?: பண்ணனும்| பண்ணுவது)?|என்ன ஆவணங்கள்(?: தேவை)?|என்ன(?:ென்ன)? documents(?: தேவை)?|ஆவணங்கள்|(?:இது )?எனக்கு கிடைக்குமா|இது கிடைக்குமா|தகுதி|எவ்வளவு|enga apply(?: pannanum| panrathu| panradhu| pannrathu)?|(?:epdi|eppadi|eppdi|epadi) apply(?: pannanum| panrathu| panradhu| pannrathu| pannanuma)?|(?:enaku |enakku )?(?:kedaikuma|kidaikkuma)|document enna|enna documents(?: venum)?|enna enna documents(?: venum| thevai)?|ennena documents(?: venum| thevai)?|(?:what|which) docs(?: do i need| are required)?|docs|document(?:s)? (?:list|needed|required|venum|thevai)|(?:enna|enna enna|ennena) (?:docs|certificate|certificates)(?: venum| thevai)?|certificate enna|documents for (?:it|this|this scheme)|what is the (?:last date|deadline)|deadline|last date|application status|is it still open|kadaisi thethi|கடைசி தேதி|कहाँ आवेदन करूँ|कैसे आवेदन करें|कौन से दस्तावेज़|दस्तावेज़|क्या मैं पात्र हूँ|पात्रता|आवेदन)$/iu;
         if(follow.test(cleaned))scheme=conversationScheme;
     }
     if(!scheme){
         // Do not leave a previous scheme attached to an unanswered or unrelated
         // request. A later vague follow-up must not silently use stale context.
         conversationScheme=null;
-        if(intent==='eligibility'&&analysisResults&&/^(?:what schemes|which schemes|am i eligible|என்ன திட்டங்கள்|எந்த திட்டம்|எனக்கு என்ன|कौन सी योजनाएँ)/iu.test(query.trim())){
-            const names=personalizedSchemes().map(e=>e.scheme.name[lang]||e.scheme.name.en);
-            return [names.length?matchLabel(lang)+': '+names.join(', '):resultCopy(lang).empty,demoDisclaimer(lang)].join('\n\n');
+        if(/(?:what schemes|which schemes|schemes (?:for me|can i)|என்ன திட்டங்கள்|எந்த திட்டம்|எனக்கு என்ன|कौन सी योजनाएँ|(?:enaku|enakku) (?:enna|entha|enthadhu) (?:scheme|schemes|thittam)|(?:scholarship|scholarships|government scheme|govt scheme|pension) (?:kidaikkuma|kedaikuma|kidaikuma|kedaikum|kidaikum)|உதவித்தொகை கிடைக்குமா)/iu.test(query)){
+            if(!analysisResults)return copy.noProfile+' '+copy.choose;
+            const matched=personalizedSchemes();
+            const education=/scholarship|students?|உதவித்தொகை|மாணவ|छात्रवृत्ति/iu.test(query);
+            const pension=/pension|ஓய்வூதியம்|पेंशन/iu.test(query);
+            const names=matched.filter(e=>!education&&!pension||(education&&(e.scheme.category||LEGACY_SCHEME_CATEGORIES[e.scheme.id])==='education')||(pension&&/pension|ஓய்வூதியம்|पेंशन/i.test(Object.values(e.scheme.name).join(' ')))).map(e=>e.scheme.name[lang]||e.scheme.name.en);
+            return [names.length?matchLabel(lang)+':\n'+names.map(x=>'• '+x).join('\n'):resultCopy(lang).empty,demoDisclaimer(lang)].join('\n\n');
         }
         return copy.choose;
     }
     conversationScheme=scheme;
     const result=analysisResults?checkEligibility(analysisResults.profile,scheme,lang):null;
     const facts=schemeGuideFacts(scheme,result,lang), title=scheme.name[lang]||scheme.name.en;
-    lastGroundedAnswer={website:facts.website||facts.source,audioItems:intent==='documents'?facts.docs:intent==='apply'?facts.apply:null};
+    lastGroundedAnswer={website:facts.website||facts.source,documentSource:intent==='documents'?facts.documentSource:null,audioItems:intent==='documents'?facts.docs:intent==='apply'?facts.apply:null};
     let body;
-    if(intent==='documents')body=resultCopy(lang).documents+':\n'+facts.docs.map(x=>'• '+x).join('\n');
+    if(intent==='documents')body=resultCopy(lang).documents+':\n'+facts.docs.map(x=>'• '+x).join('\n')+'\n\n'+documentEvidenceText(facts.data,lang);
+    else if(intent==='status')body=applicationStatusText(scheme,lang);
     else if(intent==='apply')body=resultCopy(lang).apply+':\n'+facts.apply.map((x,i)=>(i+1)+'. '+x).join('\n');
     else if(intent==='eligibility'){
         if(!result) body=copy.noProfile;
@@ -196,12 +226,13 @@ async function printApplicationChecklist(scheme,result,lang){
     const resultLabel=result.status==='eligible'?copy.match:copy.verify;
     add('p',resultLabel+' '+result.explanation);
     add('h3',resultCopy(lang).documents);
+    add('p',documentEvidenceText(facts.data,lang));
     const reviewed=guideReview.get(scheme.id+':'+lang+':'+facts.variant)||new Set();
     const docs=document.createElement('ul');
     facts.docs.forEach((doc,i)=>{const li=document.createElement('li');li.textContent=(facts.docsVerified?'['+(reviewed.has(i)?'x':' ')+'] ':'')+doc;docs.append(li);});sheet.append(docs);
     add('h3',resultCopy(lang).apply);
     const steps=document.createElement('ol');facts.apply.forEach(step=>{const li=document.createElement('li');li.textContent=step;steps.append(li);});sheet.append(steps);
-    for(const url of [...new Set([facts.website,facts.source].filter(Boolean))]){
+    for(const url of [...new Set([facts.website,facts.source,facts.documentSource].filter(Boolean))]){
         const p=add('p',copy.source+': '); const link=document.createElement('a');link.href=url;link.textContent=url;p.append(link);
     }
     document.body.append(sheet);stopSpeech();

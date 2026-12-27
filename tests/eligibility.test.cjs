@@ -428,6 +428,9 @@ test('solar registration pause is visible to catalog readers before opening deta
     assert.match(read('applicationStatusText(VERIFIED_SCHEMES["pm-surya-ghar"],"ta")'),/நிறுத்தப்பட்டுள்ளன/);
     assert.match(read('applicationStatusText(VERIFIED_SCHEMES["pm-surya-ghar"],"hi")'),/रुके हैं/);
     assert.match(read('VERIFIED_SCHEMES["pm-surya-ghar"].description.en'),/pause in new applications/);
+    assert.match(read('VERIFIED_SCHEMES["pm-surya-ghar"].description.en'),/availability could not be independently confirmed/);
+    assert.equal(read('VERIFIED_SCHEMES["pm-surya-ghar"].officialUrl'),'https://pmsuryaghar.gov.in/');
+    assert.match(read('VERIFIED_SCHEMES["pm-surya-ghar"].statusSourceUrl'),/pib.gov.in.*2351419/);
 });
 
 test('TN marriage, maternity and farm machinery guides avoid inferred personal circumstances', () => {
@@ -504,4 +507,39 @@ test('full profile income must explicitly specify annual period; monthly stateme
     assert.equal(income('2 lakh',true),200000);
     assert.equal(income('family income 2 lakh',true),200000);
     assert.equal(income('monthly family income 2 lakh',true),null);
+});
+
+test('every decision uses scheme-specific guide documents, not a universal generic list', () => {
+    const bad=read(`Object.entries(VERIFIED_SCHEMES).flatMap(([id,s])=>['en','ta','hi'].filter(lang=>{
+        const expected=SCHEME_GUIDES[id].documents[lang];
+        const actual=checkEligibility({age:21,state:'Tamil Nadu',occupation:'student',gender:'female'},s,lang).missing_documents;
+        return JSON.stringify(expected)!==JSON.stringify(actual);
+    }).map(lang=>id+':'+lang))`);
+    assert.deepEqual(Array.from(bad),[]);
+    const senior=read('checkEligibility({age:70},VERIFIED_SCHEMES["ayushman-bharat"],"en")');
+    assert.deepEqual(Array.from(senior.missing_documents),Array.from(read('SCHEME_GUIDES["ayushman-bharat"].variants.seniorPmjay.documents.en')));
+    assert.equal('confidence' in senior,false);
+    assert.equal(senior.rule_coverage.officialChecks,1);
+});
+
+test('age alone never confirms banking, pension or job-role-specific programme eligibility',()=>{
+    for(const id of ['pmjdy','pmjjby','pmsby','atal-pension','pmkvy']){
+        const r=read('checkEligibility({age:25},VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+        assert.equal(r.status,'verify_official',id);
+        assert.equal(r.eligible,false,id);
+        assert.ok(r.unchecked_fields.includes('sourceRules'),id);
+        assert.equal(r.profile_match,false,id);
+    }
+});
+
+test('Tamil student school-history rules distinguish government, Tamil-medium aided and unverified pathways',()=>{
+    const student={age:21,gender:'female',occupation:'student',state:'Tamil Nadu',courseType:'engineering'};
+    const check=(id,extra)=>read('checkEligibility('+JSON.stringify({...student,...extra})+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+    assert.equal(check('pudhumai-penn',{govtSchoolHistory:'yes'}).status,'verify_official');
+    assert.equal(check('pudhumai-penn',{govtSchoolHistory:'aided_tamil'}).status,'verify_official');
+    assert.equal(check('pudhumai-penn',{govtSchoolHistory:'no'}).status,'not_eligible');
+    assert.equal(check('pudhumai-penn',{govtSchoolHistory:'no',courseType:'diploma'}).status,'verify_official');
+    assert.equal(check('pudhumai-penn',{courseType:'postgraduate'}).status,'not_eligible');
+    assert.equal(check('tn-govt-school-75-fee-waiver',{govtSchoolHistory:'aided_tamil'}).status,'not_eligible');
+    assert.equal(check('vetri-laptop',{institutionType:'other'}).status,'verify_official');
 });

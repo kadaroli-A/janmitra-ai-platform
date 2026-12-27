@@ -106,6 +106,7 @@ with sync_playwright() as p:
         catalog.locator("#catalog-category").select_option(category)
         catalog.get_by_role("searchbox").fill(query)
         assert catalog.locator(".catalog-card").count() == 1, query
+        print("Mobile catalog tap:", query, flush=True)
         catalog.locator(".catalog-application-guide summary").tap()
         catalog.locator(".catalog-application-guide[open]").wait_for(state="visible", timeout=5000)
         assert witness in catalog.locator(".catalog-application-guide").inner_text(), query

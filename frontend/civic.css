@@ -327,3 +327,9 @@ html { scroll-behavior: auto; }
 .official-video-source {font-size:.76rem;}
 @media(max-width:600px){.application-video-guide{padding:.7rem;gap:.55rem}.official-video-entry{padding:.65rem;}}
 @media print {.application-video-guide,.application-video-missing{display:none!important;}}
+
+/* Reserve the full image height before lazy decoding, so a thumbnail cannot
+   move the application-guide touch target while a citizen is tapping it. */
+.scheme-official-image { height: clamp(8rem, 40vw, 13rem); max-height:none; object-fit:contain; }
+.scheme-catalog-groups { overflow-anchor:none; }
+.catalog-application-guide > summary { min-height:44px; padding-block:.55rem; touch-action:manipulation; scroll-margin-block:2rem; }

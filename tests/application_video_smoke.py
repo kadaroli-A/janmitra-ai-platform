@@ -8,7 +8,7 @@ NSP='https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4'
 YOUTUBE='https://www.youtube-nocookie.com/embed/gjPkUF23UTg'
 SOURCES={
     'scholarship-nsp':NSP,
-    'national-apprenticeship-nats':'https://www.youtube.com/watch?v=rPSltNCGT1c',
+    'national-apprenticeship-nats':'https://www.youtube.com/watch?v=JgLfMePA31Q',
     'pm-viksit-bharat-rozgar':'https://www.youtube.com/watch?v=0UAmEicjt9E',
     'ayushman-bharat':'https://www.youtube.com/watch?v=Z0dY_dATErE',
     'pm-kisan':'https://www.youtube.com/watch?v=tZwNxI36kU4',
@@ -77,6 +77,11 @@ with sync_playwright() as p:
                         [...panel.querySelectorAll('a')].every(a=>a.rel.includes('noopener') && a.href.startsWith('https://'));
                 });
         }""",SOURCES)
+        assert page.evaluate("""()=> {
+            const n=makeApplicationVideo(VERIFIED_SCHEMES['national-apprenticeship-nats'],SCHEME_GUIDES['national-apprenticeship-nats'],currentLang);
+            const urls=[...n.querySelectorAll('a.application-official-video')].map(a=>a.href);
+            return urls.length===3 && urls[0].endsWith('JgLfMePA31Q') && urls[1].endsWith('5z8BXutpsSI') && urls[2].endsWith('rPSltNCGT1c') && n.querySelectorAll('iframe,video').length===0;
+        }""")
         assert page.evaluate("makeApplicationVideo(VERIFIED_SCHEMES['vetri-laptop'],SCHEME_GUIDES['vetri-laptop'],currentLang).className==='application-video-missing'")
         page.goto(BASE,wait_until='domcontentloaded')
         page.locator('#lang-card-'+lang).click()

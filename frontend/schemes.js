@@ -904,9 +904,9 @@ const VERIFIED_SCHEMES = {
             "hi": "पीएम सूर्य घर: मुफ्त बिजली योजना"
         },
         "description": {
-            "en": "Central assistance for rooftop solar installations for eligible households. The Ministry reported a pause in new applications on 18 December 2026. Check the official portal for fresh slots; JanMitra does not verify your electricity account or roof.",
-            "ta": "தகுதியுள்ள வீடுகளில் மேற்கூரை சூரிய மின் அமைப்புக்கான ஒன்றிய அரசு உதவி. 18 டிசம்பர் 2026 அன்று புதிய விண்ணப்பங்கள் நிறுத்தப்பட்டதாக அமைச்சகம் தெரிவித்தது. புதிய இடங்களுக்கு அரசு தளத்தைப் பாருங்கள்; மின் இணைப்பு மற்றும் மேற்கூரைத் தகுதியை JanMitra சரிபார்க்காது.",
-            "hi": "पात्र घरों में छत पर सौर पैनल लगाने के लिए केंद्रीय सहायता। 18 दिसंबर 2026 को मंत्रालय ने नए आवेदन रोकने की सूचना दी। नए स्लॉट के लिए आधिकारिक पोर्टल देखें; JanMitra बिजली कनेक्शन या छत की पात्रता नहीं जाँचता।"
+            "en": "Central assistance for rooftop solar installations for eligible households. The Ministry reported a pause in new applications on 18 December 2026. Current slot availability could not be independently confirmed. Check the national portal; JanMitra does not verify your electricity account or roof.",
+            "ta": "தகுதியுள்ள வீடுகளில் மேற்கூரை சூரிய மின் அமைப்புக்கான ஒன்றிய அரசு உதவி. 18 டிசம்பர் 2026 அன்று புதிய விண்ணப்பங்கள் நிறுத்தப்பட்டதாக அமைச்சகம் தெரிவித்தது. தற்போதைய விண்ணப்ப இடங்களைத் தனியாக உறுதிசெய்ய முடியவில்லை. தேசிய தளத்தைப் பாருங்கள்; மின் இணைப்பு மற்றும் மேற்கூரைத் தகுதியை JanMitra சரிபார்க்காது.",
+            "hi": "पात्र घरों में छत पर सौर पैनल लगाने के लिए केंद्रीय सहायता। 18 दिसंबर 2026 को मंत्रालय ने नए आवेदन रोकने की सूचना दी। वर्तमान स्लॉट की स्वतंत्र पुष्टि नहीं हो सकी। राष्ट्रीय पोर्टल देखें; JanMitra बिजली कनेक्शन या छत की पात्रता नहीं जाँचता।"
         },
         "criteria": {},
         "verify": [
@@ -918,7 +918,8 @@ const VERIFIED_SCHEMES = {
             "rooftop solar",
             "சூர்யா கர்"
         ],
-        "officialUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419&lang=1&reg=3",
+        "officialUrl": "https://pmsuryaghar.gov.in/",
+        "statusSourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419&lang=1&reg=3",
         "sourceDate": "2026-12-18",
         "id": "pm-surya-ghar",
         "catalogAdded": true,
@@ -971,6 +972,77 @@ for (const item of SCHEME_EXPANSION) {
         verifiedOn: item.verifiedOn
     };
 }
+
+// Check uncollected official conditions instead of claiming qualification based on age alone.
+const ADDITIONAL_RULE_EVIDENCE={
+  "pmjdy": {
+    "officialUrl": "https://www.pmjdy.gov.in/scheme-detail.aspx",
+    "verify": [
+      "sourceRules"
+    ],
+    "verification": {
+      "en": "A person without another bank account; confirm accepted KYC with the bank",
+      "ta": "வேறு வங்கிக் கணக்கு இல்லாதவர்; வங்கி ஏற்கும் KYC ஆவணங்களை உறுதி செய்யவும்",
+      "hi": "अन्य बैंक खाता न होना; बैंक से KYC की पुष्टि करें"
+    }
+  },
+  "pmjjby": {
+    "officialUrl": "https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf",
+    "verify": [
+      "sourceRules"
+    ],
+    "verification": {
+      "en": "Participating bank/post office account, one enrolment and auto-debit consent",
+      "ta": "பங்கேற்கும் வங்கி/அஞ்சலகக் கணக்கு, ஒரே பதிவு மற்றும் தானியங்கிப் பிடித்த ஒப்புதல்",
+      "hi": "भागीदार बैंक/डाकघर खाता, एक नामांकन और ऑटो-डेबिट सहमति"
+    }
+  },
+  "pmsby": {
+    "officialUrl": "https://jansuraksha.gov.in/Files/PMSBY/English/Rules.pdf",
+    "verify": [
+      "sourceRules"
+    ],
+    "verification": {
+      "en": "Eligible account, one enrolment and premium auto-debit consent",
+      "ta": "தகுதியான கணக்கு, ஒரே பதிவு மற்றும் காப்பீட்டுக் கட்டணம் தானியங்கிப் பிடித்த ஒப்புதல்",
+      "hi": "पात्र खाता, एक नामांकन और प्रीमियम ऑटो-डेबिट सहमति"
+    }
+  },
+  "pmkvy": {
+    "officialUrl": "https://www.msde.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kaushal-vikas-yojana-4-0-pmkvy-4-0-2021-ITO3ATMtQWa",
+    "verify": [
+      "sourceRules"
+    ],
+    "verification": {
+      "en": "Indian nationality, valid Aadhaar, job-role eligibility and prior experience for RPL where required",
+      "ta": "இந்திய குடியுரிமை, செல்லுபடியான ஆதார், வேலைப் பிரிவு தகுதி மற்றும் RPL-க்கு தேவையான முன் அனுபவம்",
+      "hi": "भारतीय नागरिकता, वैध आधार, जॉब रोल की पात्रता और RPL का लागू पूर्व अनुभव"
+    }
+  },
+  "atal-pension": {
+    "officialUrl": "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+    "verify": [
+      "sourceRules"
+    ],
+    "verification": {
+      "en": "Indian citizenship, savings account and no current or previous income-tax payer status for new enrolment",
+      "ta": "இந்திய குடியுரிமை, சேமிப்புக் கணக்கு, புதிய பதிவிற்கு தற்போதோ முன்போ வருமானவரி செலுத்தாத நிலை",
+      "hi": "भारतीय नागरिकता, बचत खाता और नए नामांकन के लिए वर्तमान या पूर्व आयकरदाता न होना"
+    }
+  },
+  "pm-kisan-maandhan": {
+    "officialUrl": "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf",
+    "verify": [
+      "sourceRules"
+    ],
+    "verification": {
+      "en": "Cultivable land up to 2 hectares in records at the required date, exclusions and existing social-security scheme membership",
+      "ta": "உரிய தேதியில் பதிவில் உள்ள 2 ஹெக்டேர் வரை விவசாய நிலம், விலக்கு விதிகள் மற்றும் ஏற்கெனவே உள்ள சமூகப் பாதுகாப்புத் திட்ட உறுப்பினர் நிலை",
+      "hi": "निर्धारित तिथि के अभिलेख में 2 हेक्टेयर तक कृषि भूमि, अपवर्जन और वर्तमान सामाजिक सुरक्षा सदस्यता"
+    }
+  }
+};
+for(const [id, evidence] of Object.entries(ADDITIONAL_RULE_EVIDENCE)) Object.assign(VERIFIED_SCHEMES[id],evidence);
 
 const SCHEME_ALIASES = {
     "pm kisan": "pm-kisan",

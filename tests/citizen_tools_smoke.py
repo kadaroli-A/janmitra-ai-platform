@@ -58,7 +58,11 @@ with sync_playwright() as p:
     response=ask("What documents do I need?")
     assert "Vetri" in response and "Documents to prepare" in response
     assert "document" in response.lower()
-    assert page.locator(".chatbot-msg-bot").last.locator("a").get_attribute("href").startswith("https://elcotlaptop.tn.gov.in")
+    assert page.locator(".chatbot-msg-bot").last.locator("a").first.get_attribute("href").startswith("https://elcotlaptop.tn.gov.in")
+    assert page.locator(".chatbot-msg-bot").last.get_by_text("Document source", exact=True).count()==1
+    assert "complete current government checklist is not confirmed" in response
+    response=ask("enna enna documents venum?")
+    assert "Vetri" in response and "Documents to prepare" in response
     response=ask("How do I apply?")
     assert "Vetri" in response and "How to apply" in response
     assert "https://elcotlaptop.tn.gov.in" in response
@@ -70,9 +74,19 @@ with sync_playwright() as p:
     assert "kisan" in response.lower() and "do not match" in response, response
     page.locator("#chatbot-fab").click()
     print("PASS: named scheme and contextual Q&A, local rules, unrelated query abstains")
+    page.locator("#chatbot-fab").click()
+    response=ask("NATS documents to be eligible?")
+    assert "APAAR ID" in response and "under 1 MB" in response
+    assert page.locator(".chatbot-msg-bot").last.get_by_text("Document source",exact=True).get_attribute("href")=="https://nats.education.gov.in/student_register.php"
+    response=ask("Inter-caste marriage documents")
+    assert "Inter-caste marriage certificate" in response and "Community certificates for both spouses" in response
+    assert "APAAR ID" not in response
+    page.locator("#chatbot-fab").click()
     laptop=page.locator("#eligible-cards-page4 .scheme-guide-button").filter(has_text="View application guide")
     page.locator("#eligible-cards-page4 article").filter(has_text="Vetri").locator(".scheme-guide-button").click()
     page.locator("#guide-stage-nav button").nth(1).click()
+    assert page.locator("#guide-doc-list .document-evidence").is_visible()
+    assert page.locator("#guide-doc-list .document-official-source").is_visible()
     if page.locator("#guide-doc-list input[type=checkbox]").count():
         page.locator("#guide-doc-list input[type=checkbox]").first.check()
     page.evaluate("window.print=()=>{window.printInvoked=true}")

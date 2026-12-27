@@ -852,9 +852,9 @@ Object.assign(SCHEME_GUIDES, {
     sourceUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419&lang=1&reg=3",
     documentsSourceUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2010757&lang=1&reg=3",
     apply: {
-      en: ["New applications were paused according to the 18 December 2026 Ministry update. Check the official portal for fresh slots rather than assuming you can apply today.", "When registration is open, residential consumers use the national portal and follow DISCOM feasibility, registered vendor, installation, meter and commissioning steps before claiming subsidy."],
-      ta: ["18 டிசம்பர் 2026 அமைச்சக அறிவிப்பின்படி புதிய விண்ணப்பங்கள் தற்காலிகமாக நிறுத்தப்பட்டுள்ளன. புதிய இடங்கள் திறந்துள்ளனவா என்பதை அதிகாரப்பூர்வ தளத்தில் பாருங்கள்.", "பதிவு திறந்ததும் வீட்டு மின் நுகர்வோர் தேசிய தளத்தில் பதிவு செய்து DISCOM சாத்தியக்கூறு, பதிவு செய்த நிறுவனம், நிறுவல், மீட்டர் மற்றும் செயல்படுத்தல் முறைகளை முடித்த பின் மானியம் கோரலாம்."],
-      hi: ["18 दिसंबर 2026 के मंत्रालय के अपडेट के अनुसार नए आवेदन अस्थायी रूप से रुके हैं। नए स्लॉट के लिए आधिकारिक पोर्टल देखें।", "पंजीकरण खुलने पर घरेलू उपभोक्ता राष्ट्रीय पोर्टल में DISCOM जाँच, पंजीकृत विक्रेता, स्थापना, मीटर और कमीशनिंग के बाद सब्सिडी का दावा करें।"]
+      en: ["New applications were paused according to the 18 December 2026 Ministry update. Current slot availability could not be independently confirmed. Check the national portal before applying; do not assume a new slot is available.", "When registration is open, residential consumers use the national portal and follow DISCOM feasibility, registered vendor, installation, meter and commissioning steps before claiming subsidy."],
+      ta: ["18 டிசம்பர் 2026 அமைச்சக அறிவிப்பின்படி புதிய விண்ணப்பங்கள் தற்காலிகமாக நிறுத்தப்பட்டுள்ளன. தற்போதைய இடங்கள் திறந்துள்ளனவா என்பதைத் தனியாக உறுதிசெய்ய முடியவில்லை. விண்ணப்பிக்கும் முன் தேசிய தளத்தில் பாருங்கள்.", "பதிவு திறந்ததும் வீட்டு மின் நுகர்வோர் தேசிய தளத்தில் பதிவு செய்து DISCOM சாத்தியக்கூறு, பதிவு செய்த நிறுவனம், நிறுவல், மீட்டர் மற்றும் செயல்படுத்தல் முறைகளை முடித்த பின் மானியம் கோரலாம்."],
+      hi: ["18 दिसंबर 2026 के मंत्रालय के अपडेट के अनुसार नए आवेदन अस्थायी रूप से रुके हैं। वर्तमान स्लॉट की स्वतंत्र पुष्टि नहीं हो सकी। आवेदन से पहले राष्ट्रीय पोर्टल देखें।", "पंजीकरण खुलने पर घरेलू उपभोक्ता राष्ट्रीय पोर्टल में DISCOM जाँच, पंजीकृत विक्रेता, स्थापना, मीटर और कमीशनिंग के बाद सब्सिडी का दावा करें।"]
     },
     documents: {
       en: ["Electricity consumer number and contact details", "Commissioning certificate, bank details and cancelled cheque for the subsidy stage; only on the official portal"],
@@ -876,3 +876,389 @@ Object.assign(SCHEME_GUIDES, {
     }
   }
 });
+
+// Per-scheme document evidence: published district lists or clearly marked partial guidance.
+const SCHEME_DOCUMENT_UPDATES = {
+  "tn-dharmambal-remarriage": {
+    "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Widow certificate",
+        "Remarriage invitation",
+        "Age proof for bride and groom",
+        "Certificate confirming groom’s first marriage",
+        "Bride’s education certificate for applicable tier; confirm with e-Sevai",
+        "Residence certificate and family ration card",
+        "Aadhaar cards of bride and groom (official application only)"
+      ],
+      "ta": [
+        "விதவைச் சான்றிதழ்",
+        "மறுமண அழைப்பிதழ்",
+        "மணமகள் மற்றும் மணமகனின் வயதுச் சான்று",
+        "மணமகனுக்கு இது முதல் திருமணம் என்பதற்கான சான்று",
+        "பொருந்தும் உதவித் தொகைப் பிரிவிற்கு மணமகளின் கல்விச் சான்று; இ-சேவையில் உறுதி செய்யவும்",
+        "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+        "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)"
+      ],
+      "hi": [
+        "विधवा प्रमाणपत्र",
+        "पुनर्विवाह निमंत्रण",
+        "वर-वधू का आयु प्रमाण",
+        "वर के प्रथम विवाह का प्रमाणपत्र",
+        "लागू सहायता श्रेणी के लिए वधू का शिक्षा प्रमाण; ई-सेवा से पुष्टि करें",
+        "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+        "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)"
+      ]
+    }
+  },
+  "tn-maniammaiyar-widow-daughter": {
+    "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Family income certificate from Tahsildar",
+        "Mother’s widow certificate (exempt if she receives social security widow pension)",
+        "Daughter’s age proof",
+        "Daughter’s education certificate for applicable tier",
+        "Residence certificate and family ration card",
+        "Aadhaar cards of widow mother, bride and groom",
+        "Wedding invitation"
+      ],
+      "ta": [
+        "வட்டாட்சியர் வழங்கும் குடும்ப வருமானச் சான்று",
+        "தாயின் விதவைச் சான்று (சமூகப் பாதுகாப்பு விதவை ஓய்வூதியம் பெறுபவருக்கு விலக்கு)",
+        "மகளின் வயதுச் சான்று",
+        "பொருந்தும் உதவிப் பிரிவிற்கு மகளின் கல்விச் சான்று",
+        "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+        "விதவைத் தாய், மணமகள், மணமகனின் ஆதார் அட்டைகள்",
+        "திருமண அழைப்பிதழ்"
+      ],
+      "hi": [
+        "तहसीलदार का परिवार आय प्रमाणपत्र",
+        "माता का विधवा प्रमाणपत्र (सामाजिक सुरक्षा विधवा पेंशन मिलने पर छूट)",
+        "बेटी का आयु प्रमाण",
+        "लागू श्रेणी के लिए बेटी का शिक्षा प्रमाण",
+        "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+        "विधवा माता, वर और वधू के आधार कार्ड",
+        "विवाह निमंत्रण"
+      ]
+    }
+  },
+  "tn-therasa-orphan-marriage": {
+    "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Both parents’ death certificates OR MLA/MP recommendation certifying orphan or destitute status",
+        "Bride’s age proof",
+        "Bride’s education certificate for applicable tier",
+        "Residence certificate and family ration card",
+        "Aadhaar cards of bride and groom (official application only)"
+      ],
+      "ta": [
+        "இரு பெற்றோரின் இறப்புச் சான்றுகள் அல்லது ஆதரவற்ற நிலையை உறுதி செய்யும் MLA/MP பரிந்துரை",
+        "மணமகளின் வயதுச் சான்று",
+        "பொருந்தும் உதவிப் பிரிவிற்கு மணமகளின் கல்விச் சான்று",
+        "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+        "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)"
+      ],
+      "hi": [
+        "दोनों माता-पिता के मृत्यु प्रमाणपत्र या अनाथ/निराश्रित स्थिति की MLA/MP अनुशंसा",
+        "वधू का आयु प्रमाण",
+        "लागू श्रेणी के लिए वधू का शिक्षा प्रमाण",
+        "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+        "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)"
+      ]
+    }
+  },
+  "tn-intercaste-marriage": {
+    "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Marriage registration certificate",
+        "Inter-caste marriage certificate from Tahsildar",
+        "Community certificates for both spouses",
+        "Age proof for both spouses",
+        "Educational certificates for both spouses",
+        "Nativity certificates for both spouses",
+        "Aadhaar cards of bride and groom (official application only)",
+        "Family ration card"
+      ],
+      "ta": [
+        "திருமணப் பதிவுச் சான்றிதழ்",
+        "வட்டாட்சியர் வழங்கும் கலப்புத் திருமணச் சான்று",
+        "இருவரின் சமூகச் சான்றிதழ்கள்",
+        "இருவரின் வயதுச் சான்றுகள்",
+        "இருவரின் கல்விச் சான்றிதழ்கள்",
+        "இருவரின் பூர்வீகச் சான்றிதழ்கள்",
+        "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)",
+        "குடும்ப அட்டை"
+      ],
+      "hi": [
+        "विवाह पंजीकरण प्रमाणपत्र",
+        "तहसीलदार का अंतरजातीय विवाह प्रमाणपत्र",
+        "दोनों के जाति/समुदाय प्रमाणपत्र",
+        "दोनों का आयु प्रमाण",
+        "दोनों के शिक्षा प्रमाणपत्र",
+        "दोनों के मूल निवास प्रमाणपत्र",
+        "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)",
+        "परिवार राशन कार्ड"
+      ]
+    }
+  },
+  "tn-girl-child-protection": {
+    "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Birth certificate of each girl child",
+        "Parents’ age proof (birth, school or government medical officer certificate)",
+        "Sterilisation certificate issued by hospital",
+        "Family income certificate from Tahsildar",
+        "No male child certificate from Tahsildar",
+        "Nativity certificate from Tahsildar"
+      ],
+      "ta": [
+        "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்றிதழ்",
+        "பெற்றோரின் வயதுச் சான்று (பிறப்பு, பள்ளி அல்லது அரசு மருத்துவர் சான்று)",
+        "மருத்துவமனை வழங்கும் குடும்பக் கட்டுப்பாட்டு அறுவைச் சிகிச்சைச் சான்று",
+        "வட்டாட்சியர் வழங்கும் குடும்ப வருமானச் சான்று",
+        "வட்டாட்சியர் வழங்கும் ஆண் குழந்தை இல்லை என்ற சான்று",
+        "வட்டாட்சியர் வழங்கும் பூர்வீகச் சான்றிதழ்"
+      ],
+      "hi": [
+        "प्रत्येक बालिका का जन्म प्रमाणपत्र",
+        "माता-पिता की आयु का प्रमाण (जन्म, स्कूल या सरकारी चिकित्सक प्रमाणपत्र)",
+        "अस्पताल द्वारा जारी नसबंदी प्रमाणपत्र",
+        "तहसीलदार का परिवार आय प्रमाणपत्र",
+        "तहसीलदार का कोई पुत्र नहीं होने का प्रमाणपत्र",
+        "तहसीलदार का मूल निवास प्रमाणपत्र"
+      ]
+    }
+  },
+  "tn-fishing-ban-relief": {
+    "documentsSourceUrl": "https://tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Aadhaar card",
+        "Recent applicant photo",
+        "Smart family ration card number (official portal only)",
+        "First page of bank passbook",
+        "Fishermen cooperative society passbook with photo",
+        "Voter card",
+        "Biometric identity card",
+        "Address proof if residential address differs from Aadhaar"
+      ],
+      "ta": [
+        "ஆதார் அட்டை",
+        "விண்ணப்பதாரரின் சமீபத்திய புகைப்படம்",
+        "ஸ்மார்ட் குடும்ப அட்டை எண் (அரசு தளத்தில் மட்டும்)",
+        "வங்கி கணக்குப் புத்தகத்தின் முதல் பக்கம்",
+        "புகைப்படத்துடன் மீனவர் கூட்டுறவுச் சங்க கணக்குப் புத்தகம்",
+        "வாக்காளர் அட்டை",
+        "உயிர்முறை அடையாள அட்டை",
+        "ஆதாரிலிருந்து இருப்பிட முகவரி மாறினால் முகவரிச் சான்று"
+      ],
+      "hi": [
+        "आधार कार्ड",
+        "हाल की आवेदक फोटो",
+        "स्मार्ट राशन कार्ड संख्या (केवल सरकारी पोर्टल)",
+        "बैंक पासबुक का पहला पृष्ठ",
+        "फोटो सहित मत्स्य सहकारी समिति पासबुक",
+        "मतदाता कार्ड",
+        "बायोमेट्रिक पहचान पत्र",
+        "आधार से निवास पता अलग होने पर पता प्रमाण"
+      ]
+    }
+  },
+  "tn-bc-ug-free": {
+    "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "BC/MBC/DNC community evidence",
+        "UMIS student ID and Aadhaar-seeded bank account evidence for scheme processing",
+        "Three-year UG enrolment in government/aided college; no income or first-graduate eligibility ceiling"
+      ],
+      "ta": [
+        "BC/MBC/DNC சமூகச் சான்று",
+        "திட்டச் செயலாக்கத்திற்கான UMIS மாணவர் எண் மற்றும் ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்குச் சான்று",
+        "அரசு/அரசு உதவிபெறும் கல்லூரியில் மூன்று ஆண்டு பட்டப்படிப்புச் சேர்க்கை; வருமானம்/முதல் பட்டதாரி தகுதி வரம்பில்லை"
+      ],
+      "hi": [
+        "BC/MBC/DNC समुदाय प्रमाण",
+        "योजना प्रक्रिया के लिए UMIS छात्र आईडी और आधार-युक्त बैंक खाता प्रमाण",
+        "सरकारी/सहायता प्राप्त कॉलेज में तीन वर्षीय UG नामांकन; आय या प्रथम स्नातक पात्रता सीमा नहीं"
+      ]
+    }
+  },
+  "tn-bc-polytechnic-free": {
+    "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "BC/MBC/DNC community evidence",
+        "UMIS student ID and Aadhaar-seeded bank account evidence for scheme processing",
+        "Three-year diploma enrolment in government/aided polytechnic",
+        "Parental income evidence for ₹2.5 lakh annual ceiling; confirm accepted certificate",
+        "First graduate/diploma family evidence; confirm prescribed certificate with institution"
+      ],
+      "ta": [
+        "BC/MBC/DNC சமூகச் சான்று",
+        "திட்டச் செயலாக்கத்திற்கான UMIS மாணவர் எண் மற்றும் ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்குச் சான்று",
+        "அரசு/உதவிபெறும் பாலிடெக்னிக்கில் மூன்று ஆண்டு பட்டயச் சேர்க்கை",
+        "₹2.5 லட்சம் ஆண்டு வருமான வரம்பிற்கான பெற்றோர் வருமானச் சான்று; ஏற்றுக்கொள்ளும் சான்றை உறுதிசெய்யவும்",
+        "குடும்பத்தின் முதல் பட்டதாரி/பட்டயப் படிப்பு சான்று; கல்லூரியில் உறுதி செய்யவும்"
+      ],
+      "hi": [
+        "BC/MBC/DNC समुदाय प्रमाण",
+        "योजना प्रक्रिया के लिए UMIS छात्र आईडी और आधार-युक्त बैंक खाता प्रमाण",
+        "सरकारी/सहायता प्राप्त पॉलिटेक्निक में तीन वर्षीय डिप्लोमा नामांकन",
+        "₹2.5 लाख वार्षिक सीमा का अभिभावक आय प्रमाण; स्वीकृत प्रमाणपत्र की पुष्टि करें",
+        "परिवार में प्रथम स्नातक/डिप्लोमा का प्रमाण; संस्थान से पुष्टि करें"
+      ]
+    }
+  },
+  "tn-bc-professional-free": {
+    "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "BC/MBC/DNC community evidence",
+        "UMIS student ID and Aadhaar-seeded bank account evidence for scheme processing",
+        "Four-year professional course admission in eligible institution/seat (government quota where applicable)",
+        "Parental income evidence for ₹2.5 lakh annual ceiling; confirm accepted certificate",
+        "First graduate/diploma family evidence; confirm prescribed certificate with institution"
+      ],
+      "ta": [
+        "BC/MBC/DNC சமூகச் சான்று",
+        "திட்டச் செயலாக்கத்திற்கான UMIS மாணவர் எண் மற்றும் ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்குச் சான்று",
+        "தகுதியான நிறுவனம்/இடத்தில் நான்கு ஆண்டு தொழில்முறை படிப்புச் சேர்க்கை (பொருந்துமிடத்தில் அரசு ஒதுக்கீடு)",
+        "₹2.5 லட்சம் ஆண்டு வருமான வரம்பிற்கான பெற்றோர் வருமானச் சான்று; ஏற்றுக்கொள்ளும் சான்றை உறுதிசெய்யவும்",
+        "குடும்பத்தின் முதல் பட்டதாரி/பட்டயப் படிப்பு சான்று; கல்லூரியில் உறுதி செய்யவும்"
+      ],
+      "hi": [
+        "BC/MBC/DNC समुदाय प्रमाण",
+        "योजना प्रक्रिया के लिए UMIS छात्र आईडी और आधार-युक्त बैंक खाता प्रमाण",
+        "पात्र संस्थान/सीट में चार वर्षीय व्यावसायिक नामांकन (जहाँ लागू सरकारी कोटा)",
+        "₹2.5 लाख वार्षिक सीमा का अभिभावक आय प्रमाण; स्वीकृत प्रमाणपत्र की पुष्टि करें",
+        "परिवार में प्रथम स्नातक/डिप्लोमा का प्रमाण; संस्थान से पुष्टि करें"
+      ]
+    }
+  },
+  "tn-bc-postmatric": {
+    "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "BC/MBC/DNC community evidence",
+        "UMIS student ID and Aadhaar-seeded bank account evidence for scheme processing",
+        "Eligible post-matric course and institution enrolment record; confirm first-graduate category for your course",
+        "Parental income evidence for ₹2.5 lakh annual ceiling; confirm accepted certificate"
+      ],
+      "ta": [
+        "BC/MBC/DNC சமூகச் சான்று",
+        "திட்டச் செயலாக்கத்திற்கான UMIS மாணவர் எண் மற்றும் ஆதார் இணைக்கப்பட்ட வங்கிக் கணக்குச் சான்று",
+        "தகுதியான பள்ளிக்குப் பிந்தைய படிப்பு மற்றும் நிறுவனச் சேர்க்கை; படிப்பிற்கு பொருந்தும் முதல் பட்டதாரிப் பிரிவை உறுதி செய்யவும்",
+        "₹2.5 லட்சம் ஆண்டு வருமான வரம்பிற்கான பெற்றோர் வருமானச் சான்று; ஏற்றுக்கொள்ளும் சான்றை உறுதிசெய்யவும்"
+      ],
+      "hi": [
+        "BC/MBC/DNC समुदाय प्रमाण",
+        "योजना प्रक्रिया के लिए UMIS छात्र आईडी और आधार-युक्त बैंक खाता प्रमाण",
+        "पात्र पोस्ट मैट्रिक पाठ्यक्रम और संस्थान नामांकन; पाठ्यक्रम की प्रथम स्नातक श्रेणी की पुष्टि करें",
+        "₹2.5 लाख वार्षिक सीमा का अभिभावक आय प्रमाण; स्वीकृत प्रमाणपत्र की पुष्टि करें"
+      ]
+    }
+  },
+  "tamil-pudhalvan": {
+    "documentsSourceUrl": "https://www.tils.tn.gov.in/schemes",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "School study certificate for qualifying schooling",
+        "College admission proof",
+        "Community certificate (listed by the institute; confirm with your college)",
+        "Income certificate (institute checklist; not an eligibility income ceiling)",
+        "Bank passbook",
+        "Aadhaar card for official process"
+      ],
+      "ta": [
+        "தகுதியான பள்ளிப் படிப்பிற்கான படிப்புச் சான்றிதழ்",
+        "கல்லூரிச் சேர்க்கைச் சான்று",
+        "சமூகச் சான்று (நிறுவனப் பட்டியலின்படி; கல்லூரியில் உறுதிசெய்யவும்)",
+        "வருமானச் சான்று (நிறுவனப் பட்டியல்; தகுதிக்கான வருமான வரம்பல்ல)",
+        "வங்கி கணக்குப் புத்தகம்",
+        "அரசு நடைமுறைக்கான ஆதார் அட்டை"
+      ],
+      "hi": [
+        "पात्र स्कूली शिक्षा का अध्ययन प्रमाणपत्र",
+        "कॉलेज प्रवेश प्रमाण",
+        "समुदाय प्रमाण (संस्थान की सूची के अनुसार; अपने कॉलेज से पुष्टि करें)",
+        "आय प्रमाणपत्र (संस्थान सूची; पात्रता की आय सीमा नहीं)",
+        "बैंक पासबुक",
+        "सरकारी प्रक्रिया के लिए आधार कार्ड"
+      ]
+    }
+  },
+  "pudhumai-penn": {
+    "documentsSourceUrl": "https://www.tils.tn.gov.in/schemes",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "School study certificate for qualifying schooling",
+        "College admission proof",
+        "Community certificate (listed by the institute; confirm with your college)",
+        "Income certificate (institute checklist; not an eligibility income ceiling)",
+        "Bank passbook",
+        "Aadhaar card for official process"
+      ],
+      "ta": [
+        "தகுதியான பள்ளிப் படிப்பிற்கான படிப்புச் சான்றிதழ்",
+        "கல்லூரிச் சேர்க்கைச் சான்று",
+        "சமூகச் சான்று (நிறுவனப் பட்டியலின்படி; கல்லூரியில் உறுதிசெய்யவும்)",
+        "வருமானச் சான்று (நிறுவனப் பட்டியல்; தகுதிக்கான வருமான வரம்பல்ல)",
+        "வங்கி கணக்குப் புத்தகம்",
+        "அரசு நடைமுறைக்கான ஆதார் அட்டை"
+      ],
+      "hi": [
+        "पात्र स्कूली शिक्षा का अध्ययन प्रमाणपत्र",
+        "कॉलेज प्रवेश प्रमाण",
+        "समुदाय प्रमाण (संस्थान की सूची के अनुसार; अपने कॉलेज से पुष्टि करें)",
+        "आय प्रमाणपत्र (संस्थान सूची; पात्रता की आय सीमा नहीं)",
+        "बैंक पासबुक",
+        "सरकारी प्रक्रिया के लिए आधार कार्ड"
+      ]
+    }
+  }
+};
+SCHEME_DOCUMENT_UPDATES["national-apprenticeship-nats"] = {
+  "documentsSourceUrl": "https://nats.education.gov.in/student_register.php",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Passed-out student registration: personal email ID and mobile number",
+      "Aadhaar number for official e-KYC; upload Aadhaar card PDF under 1 MB on NATS only",
+      "Qualifying degree or provisional certificate PDF under 1 MB",
+      "APAAR ID (create through ABC portal if needed)",
+      "Individual vacancy may request marksheets, category or bank evidence separately; check that advertisement"
+    ],
+    "ta": [
+      "படிப்பை முடித்த மாணவரின் பதிவு: தனிப்பட்ட மின்னஞ்சல் மற்றும் கைபேசி எண்",
+      "அரசு e-KYC-க்கு ஆதார் எண்; 1 MB-க்கு குறைந்த ஆதார் PDF-ஐ NATS தளத்தில் மட்டும் பதிவேற்றவும்",
+      "தகுதிப் பட்டம் அல்லது தற்காலிகப் பட்டச் சான்றிதழ் PDF (1 MB-க்கு குறைவாக)",
+      "APAAR எண் (தேவைப்பட்டால் ABC தளத்தில் உருவாக்கவும்)",
+      "தனிப்பட்ட பயிற்சி அறிவிப்பில் மதிப்பெண் பட்டியல், சமூக அல்லது வங்கிச் சான்று கேட்கலாம்; அறிவிப்பைச் சரிபார்க்கவும்"
+    ],
+    "hi": [
+      "उत्तीर्ण छात्र पंजीकरण: व्यक्तिगत ईमेल और मोबाइल नंबर",
+      "सरकारी e-KYC के लिए आधार संख्या; 1 MB से कम आधार PDF केवल NATS पर अपलोड करें",
+      "योग्यता की डिग्री या प्रोविजनल प्रमाणपत्र PDF (1 MB से कम)",
+      "APAAR आईडी (आवश्यक हो तो ABC पोर्टल पर बनाएँ)",
+      "अलग रिक्ति में अंकपत्र, श्रेणी अथवा बैंक प्रमाण माँगे जा सकते हैं; विज्ञापन देखें"
+    ]
+  }
+};
+for (const [id, update] of Object.entries(SCHEME_DOCUMENT_UPDATES)) Object.assign(SCHEME_GUIDES[id], update);

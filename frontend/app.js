@@ -1161,7 +1161,11 @@ function makeDocumentChecklist(docs, scheme, lang, verified, variant) {
     const notice = document.createElement('p');
     notice.className = 'guide-helper';
     notice.textContent = verified ? copy.review : copy.unknown;
-    wrapper.appendChild(notice);
+    const evidence=document.createElement('p');
+    evidence.className='guide-helper document-evidence';
+    const guide=SCHEME_GUIDES[scheme.id];
+    evidence.textContent=documentEvidenceText(variant==='senior'?guide?.variants?.seniorPmjay:guide,lang);
+    wrapper.append(evidence,notice);
     const key = scheme.id + ':' + lang + ':' + variant;
     if (!guideReview.has(key)) guideReview.set(key, new Set());
     const reviewed = guideReview.get(key);
@@ -1481,13 +1485,15 @@ function makeJanMitraIllustration(scheme, lang, asset) {
 }
 
 function makeDocumentSource(guide, lang) {
-    if (!/^https:\/\//i.test(guide?.documentsSourceUrl || '')) return null;
+    const url=safePublicUrl(guide?.documentsSourceUrl)||safePublicUrl(guide?.sourceUrl);
+    if (!url) return null;
     const source = document.createElement('a');
-    source.href = guide.documentsSourceUrl;
+    source.className='document-official-source';
+    source.href = url;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
-    source.textContent = lang === 'ta' ? 'அரசின் ஆவணப் பட்டியல்' :
-        lang === 'hi' ? 'सरकारी दस्तावेज़ सूची' : 'Government document checklist';
+    source.textContent = lang === 'ta' ? 'ஆவண வழிகாட்டிக்கான அரசு ஆதாரம்' :
+        lang === 'hi' ? 'दस्तावेज़ मार्गदर्शन का सरकारी स्रोत' : 'Government source for document guidance';
     return source;
 }
 
@@ -1511,7 +1517,7 @@ function applicationStatusText(scheme, lang) {
         fish: {en:'2026 seasonal disbursement verified; ask Fisheries about the next registration cycle.',ta:'2026 தடைக்காலத் தொகை வழங்கல் உறுதி; அடுத்த பதிவுக் காலத்தை மீன்வளத்துறையில் கேளுங்கள்.',hi:'2026 मौसमी वितरण सत्यापित; अगले पंजीकरण की अवधि मत्स्य विभाग से पूछें।'},
         cuddalore: {en:'Cuddalore district notice: applications through 31 January 2027. Other districts: confirm locally.',ta:'கடலூர் மாவட்ட அறிவிப்பு: 31 ஜனவரி 2027 வரை விண்ணப்பம். பிற மாவட்டங்களில் உறுதிசெய்யுங்கள்.',hi:'कुड्डालोर जिला सूचना: 31 जनवरी 2027 तक आवेदन। अन्य जिलों में स्थानीय पुष्टि करें।'},
         service: {en:'Service access through the official health facility; not a general application window.',ta:'அதிகாரப்பூர்வ மருத்துவ நிலையத்தில் சேவை; பொதுவான விண்ணப்ப காலம் அல்ல.',hi:'आधिकारिक स्वास्थ्य संस्थान से सेवा; सामान्य आवेदन अवधि नहीं।'},
-        solarPaused: {en:'Ministry notice on 18 Dec 2026: new applications paused; check the portal for fresh slots.',ta:'18 டிசம்பர் 2026 அமைச்சக அறிவிப்பு: புதிய விண்ணப்பங்கள் நிறுத்தப்பட்டுள்ளன; புதிய இடங்களுக்கு அரசு தளத்தைப் பார்க்கவும்.',hi:'18 दिसंबर 2026 मंत्रालय सूचना: नए आवेदन रुके हैं; नए स्लॉट के लिए पोर्टल देखें।'},
+        solarPaused: {en:'Last verified Ministry notice (18 Dec 2026): new applications paused. Current slots unconfirmed; check the national portal.',ta:'கடைசியாகச் சரிபார்த்த 18 டிசம்பர் 2026 அமைச்சக அறிவிப்பு: புதிய விண்ணப்பங்கள் நிறுத்தப்பட்டுள்ளன. நடப்பு இடங்கள் உறுதி செய்யப்படவில்லை; தேசிய தளத்தைப் பார்க்கவும்.',hi:'अंतिम सत्यापित मंत्रालय सूचना (18 दिसंबर 2026): नए आवेदन रुके हैं। वर्तमान स्लॉट पुष्ट नहीं; राष्ट्रीय पोर्टल देखें।'},
         unknown: {en:'Current application window not independently confirmed; check the official source.',ta:'நடப்பு விண்ணப்ப காலம் தனியாக உறுதிசெய்யப்படவில்லை; அதிகாரப்பூர்வ ஆதாரத்தைப் பாருங்கள்.',hi:'वर्तमान आवेदन अवधि स्वतंत्र रूप से पुष्ट नहीं; आधिकारिक स्रोत देखें।'}
     };
     const key = ({
@@ -1568,6 +1574,11 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
                 list.appendChild(li);
             }
             detail.append(heading, list);
+            if(tag==='ul'){
+                heading.textContent=title+' · '+(scheme.name[lang]||scheme.name.en);
+                const evidence=document.createElement('p'); evidence.className='guide-helper document-evidence';
+                evidence.textContent=documentEvidenceText(guide,lang); heading.after(evidence);
+            }
             if (tag === 'ol') { const video = makeApplicationVideo(scheme, guide, lang); if (video) detail.appendChild(video); }
         }
         detail.addEventListener('toggle', () => { if (!detail.open) stopApplicationVideo(); });
@@ -2062,6 +2073,14 @@ const OFFICIAL_APPLICATION_VIDEOS = {
         scope:{en:'Supporting step for scholarship payment, not the scholarship application form.',ta:'உதவித்தொகை பணம் பெற உதவும் படி; இது விண்ணப்பப் படிவம் அல்ல.',hi:'छात्रवृत्ति भुगतान का सहायक चरण, आवेदन पत्र नहीं।'}
     }],
     'national-apprenticeship-nats': [{
+        kind:'youtube', id:'JgLfMePA31Q', source:'https://nats.education.gov.in/help_video.php', publisher:'Team Bharat · linked by Ministry of Education NATS portal',
+        title:{en:'Student registration on NATS 2.0 (Part 1)',ta:'NATS 2.0 மாணவர் பதிவு (பகுதி 1)',hi:'NATS 2.0 छात्र पंजीकरण (भाग 1)'},
+        scope:{en:'First part of student registration; not a complete registration or apprenticeship application. Follow the current official portal instructions for the remaining steps.',ta:'மாணவர் பதிவின் முதல் பகுதி; முழுப் பதிவோ பயிற்சி விண்ணப்பமோ அல்ல. மீதமுள்ள படிகளுக்கு நடப்பு அரசு தள வழிமுறைகளைப் பின்பற்றவும்.',hi:'छात्र पंजीकरण का पहला भाग; पूर्ण पंजीकरण या अप्रेंटिसशिप आवेदन नहीं। शेष चरणों के लिए वर्तमान आधिकारिक पोर्टल निर्देश देखें।'}
+    }, {
+        kind:'youtube', id:'5z8BXutpsSI', source:'https://nats.education.gov.in/student_register.php', publisher:'Team Bharat · linked by NATS registration page',
+        title:{en:'Create APAAR ID using the ABC website',ta:'ABC தளத்தில் APAAR எண்ணை உருவாக்குதல்',hi:'ABC वेबसाइट पर APAAR आईडी बनाएँ'},
+        scope:{en:'Supporting registration requirement for the passed-out student route, not an apprenticeship application.',ta:'படிப்பை முடித்த மாணவர் பதிவிற்கான துணைப் படி; பயிற்சி விண்ணப்பம் அல்ல.',hi:'उत्तीर्ण छात्र पंजीकरण का सहायक चरण; अप्रेंटिसशिप आवेदन नहीं।'}
+    }, {
         kind:'youtube', id:'rPSltNCGT1c', source:'https://nats.education.gov.in/help_video.php', publisher:'Team Bharat · linked by Ministry of Education NATS portal',
         title:{en:'How to apply for an advertised apprenticeship in the student dashboard',ta:'மாணவர் டாஷ்போர்டில் பயிற்சி வேலைக்கு விண்ணப்பிப்பது எப்படி',hi:'छात्र डैशबोर्ड में विज्ञापित अप्रेंटिसशिप के लिए आवेदन कैसे करें'},
         scope:{en:'NATS portal help video for applying to an advertisement after registration.',ta:'பதிவு செய்த பிறகு அறிவிக்கப்பட்ட பயிற்சிக்கு விண்ணப்பிக்கும் NATS வழிகாட்டி.',hi:'पंजीकरण के बाद विज्ञापन में आवेदन करने के लिए NATS पोर्टल का सहायक वीडियो।'}
@@ -2229,6 +2248,9 @@ function renderGuideContent(scheme, result, profile, lang) {
     const docContainer = document.getElementById('guide-doc-list');
     docContainer.replaceChildren(makeDocumentChecklist(docs, scheme, lang, Array.isArray(data?.documents?.[lang]) && !!data.documents[lang].length, senior ? 'senior' : 'base'));
     const docSource = makeDocumentSource(data, lang);
+    const docTitle=document.createElement('h3');
+    docTitle.className='guide-stage-heading'; docTitle.textContent=copy.documents+' · '+(scheme.name[lang]||scheme.name.en);
+    docContainer.prepend(docTitle);
     if (docSource) docContainer.appendChild(docSource);
     const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
     const videoGuide = makeApplicationVideo(scheme, data, lang);
@@ -2246,7 +2268,7 @@ function buildJsonOutput() {
     const output = {
         agent: "JanMitra AI", language: lang,
         profile: { age: analysisResults.profile.age, occupation: analysisResults.profile.occupation, gender: analysisResults.profile.gender, state: analysisResults.profile.state },
-        eligible_schemes: analysisResults.eligible.map(({ scheme, result }) => ({ scheme_name: scheme.name[lang], eligible: true, confidence: result.confidence, explanation: result.explanation.substring(0, 200) + '...', documents_required: result.missing_documents, next_steps: result.next_steps, official_url: scheme.officialUrl })),
+        eligible_schemes: analysisResults.eligible.map(({ scheme, result }) => ({ scheme_name: scheme.name[lang], eligible: true, rule_coverage: result.rule_coverage, explanation: result.explanation.substring(0, 200) + '...', documents_required: result.missing_documents, next_steps: result.next_steps, official_url: scheme.officialUrl })),
         needs_more_information: analysisResults.needsInfo.map(({ scheme, result }) => ({ scheme_name: scheme.name[lang], missing_fields: result.missing_fields })),
         disclaimer: demoDisclaimer(lang), timestamp: new Date().toISOString()
     };
@@ -2309,7 +2331,7 @@ function addChatbotMessage(text, sender, readAloud = true, grounded = null) {
     div.appendChild(bubble);
     if (sender === 'bot') {
         const lang = currentLang;
-        if (grounded?.website && safePublicUrl(grounded.website)) {
+        if (grounded?.website && safePublicUrl(grounded.website) && grounded.website!==grounded.documentSource) {
             const source = document.createElement('a');
             source.href = grounded.website;
             source.target = '_blank';
@@ -2317,6 +2339,13 @@ function addChatbotMessage(text, sender, readAloud = true, grounded = null) {
             source.className = 'chatbot-official-link';
             source.textContent = citizenCopy(lang).source;
             bubble.append(document.createElement('br'), source);
+        }
+        if (grounded?.documentSource && safePublicUrl(grounded.documentSource)) {
+            const evidenceLink=document.createElement('a'); evidenceLink.href=grounded.documentSource;
+            evidenceLink.target='_blank'; evidenceLink.rel='noopener noreferrer';
+            evidenceLink.className='chatbot-official-link';
+            evidenceLink.textContent=lang==='ta'?'ஆவண ஆதாரம்':lang==='hi'?'दस्तावेज़ स्रोत':'Document source';
+            bubble.append(document.createElement('br'),evidenceLink);
         }
         const replay = document.createElement('button');
         replay.type = 'button';
@@ -2347,8 +2376,13 @@ function sendChatbotMessage() {
     stopSpeech();
     input.value = '';
     addChatbotMessage(text, 'user');
-    const response=processChatbotQuery(text,currentLang);
-    addChatbotMessage(response,'bot',true,lastGroundedAnswer);
+    try {
+        const response=processChatbotQuery(text,currentLang);
+        addChatbotMessage(response,'bot',true,lastGroundedAnswer);
+    } catch(error) {
+        lastGroundedAnswer=null; conversationScheme=null;
+        addChatbotMessage(citizenCopy(currentLang).unknown,'bot',false);
+    }
 }
 
 function processChatbotQuery(query, lang) {
@@ -2546,9 +2580,9 @@ function updateFormLabels(lang) {
     setText('student-details-heading',({en:'Student details (optional)',ta:'மாணவர் விவரங்கள் (விருப்பம்)',hi:'छात्र विवरण (वैकल्पिक)'})[lang]);
     setText('farmer-details-heading',({en:'Farmer details (optional)',ta:'விவசாயி விவரங்கள் (விருப்பம்)',hi:'किसान विवरण (वैकल्पिक)'})[lang]);
     const additionalLabels = {
-        en: ['Course type (optional)','Institution type (optional)','Current year of study (optional)','First graduate in your family? (optional)','Studied classes 6–12 in government schools? (optional)','Does your family have registered cultivable land? (optional)'],
-        ta: ['படிப்பு வகை (விருப்பம்)','கல்வி நிறுவன வகை (விருப்பம்)','படிக்கும் ஆண்டு (விருப்பம்)','குடும்பத்தில் முதல் பட்டதாரியா? (விருப்பம்)','6–12 வகுப்புகள் அரசுப் பள்ளியிலா? (விருப்பம்)','குடும்பத்துக்கு பதிவுசெய்யப்பட்ட விவசாய நிலம் உள்ளதா? (விருப்பம்)'],
-        hi: ['पाठ्यक्रम प्रकार (वैकल्पिक)','संस्थान प्रकार (वैकल्पिक)','अध्ययन वर्ष (वैकल्पिक)','परिवार में प्रथम स्नातक? (वैकल्पिक)','कक्षा 6–12 सरकारी स्कूल में पढ़े? (वैकल्पिक)','परिवार की पंजीकृत कृषि भूमि है? (वैकल्पिक)']
+        en: ['Course type (optional)','Institution type (optional)','Current year of study (optional)','First graduate in your family? (optional)','School type for classes 6–12 (optional)','Does your family have registered cultivable land? (optional)'],
+        ta: ['படிப்பு வகை (விருப்பம்)','கல்வி நிறுவன வகை (விருப்பம்)','படிக்கும் ஆண்டு (விருப்பம்)','குடும்பத்தில் முதல் பட்டதாரியா? (விருப்பம்)','6–12 வகுப்புகளில் பள்ளி வகை (விருப்பம்)','குடும்பத்துக்கு பதிவுசெய்யப்பட்ட விவசாய நிலம் உள்ளதா? (விருப்பம்)'],
+        hi: ['पाठ्यक्रम प्रकार (वैकल्पिक)','संस्थान प्रकार (वैकल्पिक)','अध्ययन वर्ष (वैकल्पिक)','परिवार में प्रथम स्नातक? (वैकल्पिक)','कक्षा 6–12 में स्कूल का प्रकार (वैकल्पिक)','परिवार की पंजीकृत कृषि भूमि है? (वैकल्पिक)']
     }[lang];
     ['course','institution','year','firstgraduate','govtschool','familyland'].forEach((key,i)=>setText('label-'+key,additionalLabels[i]));
     const choiceLabels = {
@@ -2557,7 +2591,15 @@ function updateFormLabels(lang) {
         hi:{engineering:'B.E./B.Tech.',professional:'अन्य व्यावसायिक डिग्री',undergraduate:'अन्य स्नातक',diploma:'डिप्लोमा/ITI',postgraduate:'परास्नातक/PhD',school:'स्कूल',government:'सरकारी',aided:'सरकारी सहायता प्राप्त',private:'निजी/स्ववित्तपोषित',other:'अन्य',yes:'हाँ',no:'नहीं','':'पता नहीं / नहीं बताना'}
     }[lang];
     ['course','institution','firstgraduate','govtschool','familyland'].forEach(id=>{
-        for(const option of document.getElementById('input-'+id)?.options || []) if(Object.hasOwn(choiceLabels,option.value)) option.textContent = choiceLabels[option.value];
+        for(const option of document.getElementById('input-'+id)?.options || []) {
+            const schoolChoices={
+                en:{yes:'Government schools (all classes 6–12)',aided_tamil:'Government-aided schools, Tamil medium (all classes 6–12)',no:'Other school history'},
+                ta:{yes:'அரசுப் பள்ளி (6–12 முழுவதும்)',aided_tamil:'அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி (6–12 முழுவதும்)',no:'பிற பள்ளிப் படிப்பு'},
+                hi:{yes:'सरकारी स्कूल (पूरी कक्षा 6–12)',aided_tamil:'सरकारी सहायता प्राप्त तमिल माध्यम स्कूल (पूरी कक्षा 6–12)',no:'अन्य स्कूली शिक्षा'}
+            };
+            if(id==='govtschool'&&Object.hasOwn(schoolChoices[lang],option.value))option.textContent=schoolChoices[lang][option.value];
+            else if(Object.hasOwn(choiceLabels,option.value))option.textContent=choiceLabels[option.value];
+        }
     });
     for (const option of document.getElementById('input-occupation')?.options || []) {
         if (option.value) option.textContent = getOccupationLabel(normalizeOccupation(option.value), lang);
