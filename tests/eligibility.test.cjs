@@ -334,7 +334,7 @@ test('criterion breakdown distinguishes match, mismatch, missing and unverified 
 });
 
 test('new housing, fisheries and board claims stay discoverable without inferring sensitive membership or circumstances', () => {
-    const ids=['tn-samathuva-vettu-manai','tn-iniya-illam','tn-fisher-savings','tn-fisherwomen-savings','tn-fishing-lean-relief','tn-uwwb-higher-education','tn-uwwb-maternity','tn-uwwb-spectacles','tn-uwwb-pension'];
+    const ids=['tn-samathuva-vettu-manai','tn-iniya-illam','tn-fisher-savings','tn-fisherwomen-savings','tn-fishing-lean-relief','tn-uwwb-maternity'];
     const p={state:'Tamil Nadu',age:21,occupation:'student',gender:'female',annualFamilyIncome:50000};
     for(const id of ids) {
         const result=read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
@@ -617,4 +617,23 @@ test('representative stated profiles across all twelve occupations find relevant
  }
  assert.equal(read('checkEligibility({age:30,occupation:"other",hasBankAccount:"yes"},VERIFIED_SCHEMES.pmjdy,"en").profile_match'),false);
  assert.equal(read('checkEligibility({age:30,occupation:"other",insuranceAccount:"yes"},VERIFIED_SCHEMES.pmsby,"en").profile_match'),true);
+});
+
+test('workers board claims require explicit membership and relevant facts, not occupation alone',()=>{
+ const run=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+ const pension={age:65,state:'Tamil Nadu',occupation:'retired',gender:'male'};
+ const worker={...pension,age:40,occupation:'daily-wage-worker'};
+ const student={...pension,age:21,occupation:'student',courseType:'engineering'};
+ assert.equal(run('tn-uwwb-pension',pension).status,'need_more_info');
+ assert.equal(run('tn-uwwb-pension',{...pension,boardMembership:'no'}).status,'not_eligible');
+ assert.equal(run('tn-uwwb-pension',{...pension,boardMembership:'yes'}).status,'verify_official');
+ assert.equal(run('tn-uwwb-pension',{...pension,age:59,boardMembership:'yes'}).status,'not_eligible');
+ assert.equal(run('tn-uwwb-pension',{...pension,state:'Kerala',boardMembership:'yes'}).status,'not_eligible');
+ assert.equal(run('tn-uwwb-spectacles',{...worker,boardMembership:'yes'}).status,'need_more_info');
+ assert.equal(run('tn-uwwb-spectacles',{...worker,boardMembership:'yes',boardSpectacles:'no'}).status,'not_eligible');
+ assert.equal(run('tn-uwwb-spectacles',{...worker,boardMembership:'yes',boardSpectacles:'yes'}).status,'verify_official');
+ assert.equal(run('tn-uwwb-higher-education',student).status,'need_more_info');
+ assert.equal(run('tn-uwwb-higher-education',{...student,parentBoardEducation:'yes'}).status,'verify_official');
+ assert.equal(run('tn-uwwb-higher-education',{...student,courseType:'school',parentBoardEducation:'yes'}).status,'not_eligible');
+ assert.match(read('SCHEME_GUIDES["tn-uwwb-spectacles"].documents.en.join(" ")'),/MICR/);
 });

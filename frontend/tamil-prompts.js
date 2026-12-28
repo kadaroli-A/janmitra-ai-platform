@@ -1,5 +1,9 @@
 /* Bundled Tamil prompts for browsers without a reliable Tamil voice. */
 const TAMIL_PROMPT_AUDIO = Object.freeze({
+  "தகுதி நிகழ்வின்போது தமிழக கட்டுமான, ஓட்டுநர் அல்லது உடலுழைப்புத் தொழிலாளர் நலவாரியத்தில் உங்கள் பதிவு நடப்பில் இருந்ததா?": "assets/audio/ta/followup-boardmembership.mp3?v=20261228board",
+  "கண் மருத்துவர் பரிந்துரை, தேதி மற்றும் எண் உள்ள கண்கண்ணாடி ரசீது உள்ளதா, மேலும் இதற்கு முன் வாரிய கண்கண்ணாடி உதவி பெறவில்லையா?": "assets/audio/ta/followup-boardspectacles.mp3?v=20261228board",
+  "தமிழக தொழிலாளர் நலவாரியத்தில் பெற்றோர் பதிவு நடப்பில் உள்ளதா, இரண்டு குழந்தைகள் கல்வி உதவி வரம்புக்குள் ஒரு பெற்றோர் மட்டும் கோருகிறாரா?": "assets/audio/ta/followup-parentboardeducation.mp3?v=20261228board",
+
   "நீங்கள் வணிகர், கடைக்காரர் அல்லது சுயதொழிலாளரா? ஆண்டு விற்றுமுதல் ₹1.5 கோடி வரை, வருமானவரி செலுத்தாதவர், EPFO, ESIC, NPS, PM-SYM உறுப்பினர் அல்லாதவரா?": "assets/audio/ta/followup-tradereligible.mp3?v=20261228occupations",
   "உங்களுக்கு ஏற்கெனவே வங்கிக் கணக்கு உள்ளதா? (விருப்பம்; கணக்கு விவரங்கள் வேண்டாம்)": "assets/audio/ta/followup-hasbankaccount.mp3?v=20261228occupations",
   "பங்கேற்கும் வங்கி அல்லது அஞ்சலகத்தில் தனிப்பட்ட கணக்கு உள்ளதா, குறைந்த கட்டணக் காப்பீட்டை அறிய விரும்புகிறீர்களா? (இங்கு பதிவு அல்லது பணம் செலுத்த வேண்டாம்.)": "assets/audio/ta/followup-insuranceaccount.mp3?v=20261228occupations",

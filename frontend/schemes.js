@@ -992,6 +992,18 @@ Object.assign(VERIFIED_SCHEMES['tn-twees'],{
     browseOnly:false,profileChecks:{newEnterprise:'yes'},verifiedOn:'2026-12-28'
 });
 
+Object.assign(VERIFIED_SCHEMES['tn-uwwb-pension'],{
+    criteria:{...VERIFIED_SCHEMES['tn-uwwb-pension'].criteria,occupation:['farmer','worker','self_employed','private-employee','senior_citizen','business','homemaker','unemployed']},
+    browseOnly:false,profileChecks:{boardMembership:'yes'},verifiedOn:'2026-12-28'
+});
+Object.assign(VERIFIED_SCHEMES['tn-uwwb-spectacles'],{
+    criteria:{...VERIFIED_SCHEMES['tn-uwwb-spectacles'].criteria,occupation:['farmer','worker','self_employed','private-employee','senior_citizen','business','homemaker','unemployed']},
+    browseOnly:false,profileChecks:{boardMembership:'yes',boardSpectacles:'yes'},verifiedOn:'2026-12-28'
+});
+Object.assign(VERIFIED_SCHEMES['tn-uwwb-higher-education'],{
+    browseOnly:false,profileChecks:{parentBoardEducation:'yes'},verifiedOn:'2026-12-28'
+});
+
 // Check uncollected official conditions instead of claiming qualification based on age alone.
 const ADDITIONAL_RULE_EVIDENCE={
   "pmjdy": {

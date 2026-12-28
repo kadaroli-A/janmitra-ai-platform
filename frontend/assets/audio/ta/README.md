@@ -7,3 +7,5 @@ Generated from JanMitra's own prompt text using [Piper Tamil Rasa Female (medium
 Dec24 UI update: two additional bundled eligibility-status summary recordings support phones without a Tamil voice. They distinguish a profile match from a need for official verification, and neither claims government approval. Detailed personalized narration still requires a compatible device voice.
 
 Dec 28 occupation update: thirteen new role-specific Tamil follow-up prompts, plus the earlier four admission prompts, use the same Microsoft Tamil female synthetic voice (ta-IN-PallaviNeural). The inputs are generic JanMitra-authored questions only, never citizen data. These clips allow question playback even without an installed Tamil voice; dynamic narration remains device-dependent.
+
+Dec 28 later update: three additional Tamil neural prompts for registered welfare board membership, spectacles claim and parent education claim; same synthetic voice, no personal data.

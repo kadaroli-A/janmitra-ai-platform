@@ -241,3 +241,15 @@ test('retrieval uses verified scheme/topic passages and abstains on unrelated fa
  assert.match(h.ask('e-Shram registration fee','hi'),/निःशुल्क/);
  assert.doesNotMatch(h.ask('PM KISAN application fee'),/Registration is free/i);
 });
+
+test('expanded evidence is source-specific and preserves approval boundary',()=>{
+ const h=harness();
+ assert.match(h.ask('labour board pension age limit'),/age 60/i);
+ assert.equal(h.data().links.at(-1).url,'https://tnuwwb.tn.gov.in/claims/login');
+ assert.match(h.ask('worker higher education deadline'),/before the relevant academic year ends/i);
+ assert.match(h.ask('worker spectacles fee'),/claim services are free/i);
+ assert.match(h.ask('PM-KISAN benefit'),/₹6,000 annually/);
+ assert.match(h.ask('AICTE TFW income limit'),/strictly below ₹8 lakh/i);
+ assert.doesNotMatch(h.ask('PM-KISAN registration fee'),/claim services are free/i);
+ assert.match(h.ask('worker spectacles fee','ta'),/இலவசம்/);
+});

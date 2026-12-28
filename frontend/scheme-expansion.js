@@ -1613,7 +1613,7 @@ const SCHEME_EXPANSION = [
   "officialUrl": "https://www.tneaonline.org/",
   "statusSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023",
   "documentsSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023",
-  "aliases": [],
+  "aliases": ["aicte tfw", "tuition fee waiver", "aicte tuition fee waiver"],
   "name": {
     "en": "AICTE Tuition Fee Waiver (TNEA)",
     "ta": "AICTE கல்விக் கட்டண விலக்கு (TNEA)",
@@ -4041,19 +4041,28 @@ const SCHEME_EXPANSION = [
       "Current-year college bonafide with course and duration",
       "Hostel certificate if applicable",
       "Student ID evidence for official portal",
-      "Worker employment verification"
+      "Worker employment verification",
+      "Original board member card (all pages) and family card",
+      "Bank passbook first page and last transaction page showing transactions in the last six months and MICR",
+      "Official Aadhaar proof; provide only on the government portal"
     ],
     "ta": [
       "நடப்பு ஆண்டு படிப்பு/காலத்துடன் கல்விச் சான்று",
       "பொருந்தினால் விடுதிச் சான்று",
       "அரசுத் தளத்திற்கான மாணவர் அடையாளச் சான்று",
-      "தொழிலாளர் பணிச் சரிபார்ப்புச் சான்று"
+      "தொழிலாளர் பணிச் சரிபார்ப்புச் சான்று",
+      "வாரிய உறுப்பினர் அட்டை அசல் (அனைத்து பக்கங்கள்) மற்றும் குடும்ப அட்டை",
+      "வங்கிக் கணக்குப் புத்தக முதல் பக்கம், கடந்த ஆறு மாத பரிவர்த்தனை மற்றும் MICR உள்ள இறுதிப் பக்கம்",
+      "அரசுத் தளத்தில் மட்டும் ஆதார் சான்று"
     ],
     "hi": [
       "वर्तमान वर्ष का पाठ्यक्रम-अवधि सहित बोनाफाइड",
       "लागू हो तो छात्रावास प्रमाण",
       "सरकारी पोर्टल हेतु छात्र पहचान",
-      "श्रमिक रोजगार सत्यापन"
+      "श्रमिक रोजगार सत्यापन",
+      "मूल बोर्ड सदस्यता कार्ड (सभी पृष्ठ) और राशन कार्ड",
+      "बैंक पासबुक का पहला और अंतिम लेनदेन पृष्ठ, पिछले छह माह के लेनदेन और MICR सहित",
+      "आधार प्रमाण केवल सरकारी पोर्टल पर"
     ]
   },
   "verification": {
@@ -4061,7 +4070,7 @@ const SCHEME_EXPANSION = [
     "ta": "பதிவுபெற்ற பெற்றோர், படிப்பு, வாரியம், குழந்தைகள் எண்ணிக்கை, கல்வியாண்டு கடைசி நாள்",
     "hi": "पंजीकृत अभिभावक, पाठ्यक्रम, बोर्ड, बच्चों की संख्या, शैक्षणिक अवधि"
   },
-  "verifiedOn": "2026-12-23"
+  "verifiedOn": "2026-12-28"
 },
 {
   "id": "tn-uwwb-maternity",
@@ -4106,19 +4115,28 @@ const SCHEME_EXPANSION = [
       "Government doctor pregnancy certificate for first claim",
       "Birth certificate for second claim",
       "Employment verification",
-      "If applicable, government doctor certificate for pregnancy loss"
+      "If applicable, government doctor certificate for pregnancy loss",
+      "Original board member card (all pages) and family card",
+      "Bank passbook first page and last transaction page showing transactions in the last six months and MICR",
+      "Official Aadhaar proof; provide only on the government portal"
     ],
     "ta": [
       "முதல் கோரிக்கைக்கு அரசு மருத்துவர் கர்ப்பச் சான்று",
       "இரண்டாம் கோரிக்கைக்கு பிறப்புச் சான்று",
       "பணிச் சரிபார்ப்புச் சான்று",
-      "பொருந்தினால் கர்ப்ப இழப்புக்கான அரசு மருத்துவர் சான்று"
+      "பொருந்தினால் கர்ப்ப இழப்புக்கான அரசு மருத்துவர் சான்று",
+      "வாரிய உறுப்பினர் அட்டை அசல் (அனைத்து பக்கங்கள்) மற்றும் குடும்ப அட்டை",
+      "வங்கிக் கணக்குப் புத்தக முதல் பக்கம், கடந்த ஆறு மாத பரிவர்த்தனை மற்றும் MICR உள்ள இறுதிப் பக்கம்",
+      "அரசுத் தளத்தில் மட்டும் ஆதார் சான்று"
     ],
     "hi": [
       "पहले दावे हेतु सरकारी डॉक्टर गर्भ प्रमाण",
       "दूसरे हेतु जन्म प्रमाण",
       "रोजगार सत्यापन",
-      "लागू हो तो गर्भ हानि का सरकारी चिकित्सा प्रमाण"
+      "लागू हो तो गर्भ हानि का सरकारी चिकित्सा प्रमाण",
+      "मूल बोर्ड सदस्यता कार्ड (सभी पृष्ठ) और राशन कार्ड",
+      "बैंक पासबुक का पहला और अंतिम लेनदेन पृष्ठ, पिछले छह माह के लेनदेन और MICR सहित",
+      "आधार प्रमाण केवल सरकारी पोर्टल पर"
     ]
   },
   "verification": {
@@ -4126,7 +4144,7 @@ const SCHEME_EXPANSION = [
     "ta": "பதிவு பெற்ற பெண் தொழிலாளர், மகப்பேறு நிலை, குழந்தை எண்ணிக்கை",
     "hi": "पंजीकृत महिला श्रमिक, मातृत्व स्थिति और बच्चे की संख्या"
   },
-  "verifiedOn": "2026-12-23"
+  "verifiedOn": "2026-12-28"
 },
 {
   "id": "tn-uwwb-spectacles",
@@ -4168,17 +4186,26 @@ const SCHEME_EXPANSION = [
     "en": [
       "Registered ophthalmologist prescription with registration number",
       "Dated numbered spectacle purchase receipt",
-      "Worker employment verification"
+      "Worker employment verification",
+      "Original board member card (all pages) and family card",
+      "Bank passbook first page and last transaction page showing transactions in the last six months and MICR",
+      "Official Aadhaar proof; provide only on the government portal"
     ],
     "ta": [
       "பதிவு எண் உள்ள கண் மருத்துவர் பரிந்துரை",
       "தேதி, எண் உள்ள கண்கண்ணாடி வாங்கிய ரசீது",
-      "பணிச் சரிபார்ப்புச் சான்று"
+      "பணிச் சரிபார்ப்புச் சான்று",
+      "வாரிய உறுப்பினர் அட்டை அசல் (அனைத்து பக்கங்கள்) மற்றும் குடும்ப அட்டை",
+      "வங்கிக் கணக்குப் புத்தக முதல் பக்கம், கடந்த ஆறு மாத பரிவர்த்தனை மற்றும் MICR உள்ள இறுதிப் பக்கம்",
+      "அரசுத் தளத்தில் மட்டும் ஆதார் சான்று"
     ],
     "hi": [
       "पंजीकरण संख्या सहित नेत्र चिकित्सक पर्ची",
       "दिनांक और क्रमांक वाली चश्मा खरीद रसीद",
-      "रोजगार सत्यापन"
+      "रोजगार सत्यापन",
+      "मूल बोर्ड सदस्यता कार्ड (सभी पृष्ठ) और राशन कार्ड",
+      "बैंक पासबुक का पहला और अंतिम लेनदेन पृष्ठ, पिछले छह माह के लेनदेन और MICR सहित",
+      "आधार प्रमाण केवल सरकारी पोर्टल पर"
     ]
   },
   "verification": {
@@ -4186,7 +4213,7 @@ const SCHEME_EXPANSION = [
     "ta": "நடப்பு வாரிய உறுப்பினர், மருத்துவர் பரிந்துரை, முந்தைய கண்கண்ணாடி உதவி இல்லை",
     "hi": "सक्रिय बोर्ड सदस्यता, पर्ची और पिछला चश्मा लाभ नहीं"
   },
-  "verifiedOn": "2026-12-23"
+  "verifiedOn": "2026-12-28"
 },
 {
   "id": "tn-uwwb-pension",
@@ -4228,13 +4255,22 @@ const SCHEME_EXPANSION = [
   },
   "documents": {
     "en": [
-      "Board registration details and age evidence; confirm required pension-specific documents in the portal. The disability pension has a separate medical certificate rule."
+      "Board registration details and age evidence; confirm required pension-specific documents in the portal. The disability pension has a separate medical certificate rule.",
+      "Original board member card (all pages) and family card",
+      "Bank passbook first page and last transaction page showing transactions in the last six months and MICR",
+      "Official Aadhaar proof; provide only on the government portal"
     ],
     "ta": [
-      "வாரியப் பதிவு மற்றும் வயதுச் சான்று; ஓய்வூதிய ஆவணப் பட்டியலைத் தளத்தில் உறுதிசெய்யவும். முடக்க ஓய்வூதியத்துக்கு தனி மருத்துவச் சான்று விதி உள்ளது."
+      "வாரியப் பதிவு மற்றும் வயதுச் சான்று; ஓய்வூதிய ஆவணப் பட்டியலைத் தளத்தில் உறுதிசெய்யவும். முடக்க ஓய்வூதியத்துக்கு தனி மருத்துவச் சான்று விதி உள்ளது.",
+      "வாரிய உறுப்பினர் அட்டை அசல் (அனைத்து பக்கங்கள்) மற்றும் குடும்ப அட்டை",
+      "வங்கிக் கணக்குப் புத்தக முதல் பக்கம், கடந்த ஆறு மாத பரிவர்த்தனை மற்றும் MICR உள்ள இறுதிப் பக்கம்",
+      "அரசுத் தளத்தில் மட்டும் ஆதார் சான்று"
     ],
     "hi": [
-      "बोर्ड पंजीकरण व आयु प्रमाण; पेंशन की सूची पोर्टल पर जाँचें। दिव्यांग पेंशन का अलग चिकित्सा प्रमाण नियम है।"
+      "बोर्ड पंजीकरण व आयु प्रमाण; पेंशन की सूची पोर्टल पर जाँचें। दिव्यांग पेंशन का अलग चिकित्सा प्रमाण नियम है।",
+      "मूल बोर्ड सदस्यता कार्ड (सभी पृष्ठ) और राशन कार्ड",
+      "बैंक पासबुक का पहला और अंतिम लेनदेन पृष्ठ, पिछले छह माह के लेनदेन और MICR सहित",
+      "आधार प्रमाण केवल सरकारी पोर्टल पर"
     ]
   },
   "verification": {
@@ -4242,7 +4278,7 @@ const SCHEME_EXPANSION = [
     "ta": "பதிவுபெற்ற வாரிய உறுப்பினர், 60 வயது, நடப்பு ஓய்வூதிய விதிகள்",
     "hi": "पंजीकृत सदस्य, 60 आयु और वर्तमान पेंशन शर्तें"
   },
-  "verifiedOn": "2026-12-23"
+  "verifiedOn": "2026-12-28"
 },
 {
   "id": "tn-needs",
@@ -4877,17 +4913,26 @@ const SCHEME_EXPANSION = [
     "en": [
       "Deceased pensioner’s pension payment order",
       "Death certificate",
-      "Legal heir certificate"
+      "Legal heir certificate",
+      "Original board member card (all pages) and family card",
+      "Bank passbook first page and last transaction page showing transactions in the last six months and MICR",
+      "Official Aadhaar proof; provide only on the government portal"
     ],
     "ta": [
       "இறந்தவரின் ஓய்வூதிய வழங்கல் ஆணை",
       "இறப்புச் சான்று",
-      "வாரிசுச் சான்று"
+      "வாரிசுச் சான்று",
+      "வாரிய உறுப்பினர் அட்டை அசல் (அனைத்து பக்கங்கள்) மற்றும் குடும்ப அட்டை",
+      "வங்கிக் கணக்குப் புத்தக முதல் பக்கம், கடந்த ஆறு மாத பரிவர்த்தனை மற்றும் MICR உள்ள இறுதிப் பக்கம்",
+      "அரசுத் தளத்தில் மட்டும் ஆதார் சான்று"
     ],
     "hi": [
       "दिवंगत का पेंशन भुगतान आदेश",
       "मृत्यु प्रमाणपत्र",
-      "कानूनी उत्तराधिकारी प्रमाणपत्र"
+      "कानूनी उत्तराधिकारी प्रमाणपत्र",
+      "मूल बोर्ड सदस्यता कार्ड (सभी पृष्ठ) और राशन कार्ड",
+      "बैंक पासबुक का पहला और अंतिम लेनदेन पृष्ठ, पिछले छह माह के लेनदेन और MICR सहित",
+      "आधार प्रमाण केवल सरकारी पोर्टल पर"
     ]
   },
   "verification": {
@@ -4895,7 +4940,7 @@ const SCHEME_EXPANSION = [
     "ta": "துணைவர் உறவு, இறந்தவரின் ஓய்வூதியம், வாரியம், பிற அரசு ஓய்வூதியம்",
     "hi": "जीवनसाथी, दिवंगत सदस्य की पेंशन, बोर्ड और अन्य सरकारी पेंशन"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-28"
 },
 {
   "id": "tn-uwwb-funeral",
@@ -4938,17 +4983,26 @@ const SCHEME_EXPANSION = [
     "en": [
       "Death certificate",
       "Legal heir certificate if no valid nominee",
-      "Employment verification certificate"
+      "Employment verification certificate",
+      "Original board member card (all pages) and family card",
+      "Bank passbook first page and last transaction page showing transactions in the last six months and MICR",
+      "Official Aadhaar proof; provide only on the government portal"
     ],
     "ta": [
       "இறப்புச் சான்று",
       "செல்லத்தக்க நியமனதாரர் இல்லாவிட்டால் வாரிசுச் சான்று",
-      "பணிச் சரிபார்ப்புச் சான்று"
+      "பணிச் சரிபார்ப்புச் சான்று",
+      "வாரிய உறுப்பினர் அட்டை அசல் (அனைத்து பக்கங்கள்) மற்றும் குடும்ப அட்டை",
+      "வங்கிக் கணக்குப் புத்தக முதல் பக்கம், கடந்த ஆறு மாத பரிவர்த்தனை மற்றும் MICR உள்ள இறுதிப் பக்கம்",
+      "அரசுத் தளத்தில் மட்டும் ஆதார் சான்று"
     ],
     "hi": [
       "मृत्यु प्रमाणपत्र",
       "मान्य नामांकन न होने पर उत्तराधिकारी प्रमाण",
-      "रोजगार सत्यापन प्रमाण"
+      "रोजगार सत्यापन प्रमाण",
+      "मूल बोर्ड सदस्यता कार्ड (सभी पृष्ठ) और राशन कार्ड",
+      "बैंक पासबुक का पहला और अंतिम लेनदेन पृष्ठ, पिछले छह माह के लेनदेन और MICR सहित",
+      "आधार प्रमाण केवल सरकारी पोर्टल पर"
     ]
   },
   "verification": {
@@ -4956,7 +5010,7 @@ const SCHEME_EXPANSION = [
     "ta": "வாரியப் பதிவு, நியமனதாரர்/வாரிசு, இறப்புக் காரணம், காலவரம்பு",
     "hi": "बोर्ड पंजीकरण, नामित व्यक्ति/उत्तराधिकारी, मृत्यु का कारण व समय"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-28"
 },
 {
   "id": "tn-uwwb-accident",

@@ -15,6 +15,9 @@ with sync_playwright() as p:
     for occupation,field in [("farmer","informalworker"),("student","hasbankaccount"),("unemployed","newenterprise"),("self-employed","tradereligible"),("business","tradereligible"),("entrepreneur","newenterprise"),("private-employee","firstepfjob"),("government-employee","tnstateemployee"),("daily-wage-worker","monthly15k"),("housewife","newenterprise"),("retired","tnstatepensioner"),("other","hasbankaccount")]:
         page.locator("#input-occupation").select_option(occupation)
         assert page.locator("#input-"+field).is_visible() and page.locator("#input-"+field).is_enabled(),occupation
+    page.locator("#input-occupation").select_option("student")
+    assert page.locator("#input-parentboardeducation").is_visible()
+    page.locator("#input-parentboardeducation").select_option("yes")
     page.locator("#input-occupation").select_option("government-employee")
     page.locator("#input-tnstateemployee").select_option("yes")
     page.locator("#input-state").select_option("Kerala")
@@ -22,6 +25,9 @@ with sync_playwright() as p:
     page.locator("#input-state").select_option("Tamil Nadu")
     page.locator("#input-occupation").select_option("private-employee")
     assert page.locator("#input-tnstateemployee").is_disabled()
+    assert page.locator("#input-parentboardeducation").is_disabled()
+    page.locator("#input-boardmembership").select_option("yes")
+    page.locator("#input-boardspectacles").select_option("yes")
     page.locator("#input-esiinsured").select_option("yes")
     page.locator("#input-firstepfjob").select_option("yes")
     page.locator("#input-epfwage").select_option("yes")
@@ -33,6 +39,9 @@ with sync_playwright() as p:
     results=page.locator("#eligible-cards-page4").inner_text()
     assert "Employees’ State Insurance" in results and "PM Viksit Bharat Rozgar" in results
     assert "New Health Insurance Scheme 2026" not in results
+    assert "Unorganised Workers Board Spectacles Assistance" in results
+    assert page.evaluate("analysisResults.profile.parentBoardEducation") is None
+    assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='tn-uwwb-spectacles').result.eligible") is False
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='pm-viksit-bharat-rozgar').result.eligible") is False
     assert not errors,errors
     print("PASS: all twelve role-specific form routes, stale government answer excluded, employee eligibility and official-only verification")
