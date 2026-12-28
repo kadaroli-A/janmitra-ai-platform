@@ -263,15 +263,25 @@ def main_recommendations(data: main_rag.MainRecommendationQuery, authorization: 
     items, missing = main_rag.collect(data)
     fallback = {"mode": "retrieval" if items else "abstain", "items": main_rag.render_items(items),
                 "unindexed": missing}
+    provider = os.getenv("JANMITRA_MAIN_RAG_PROVIDER", "bedrock")
     model_id = os.getenv("JANMITRA_MAIN_RAG_MODEL_ID", "").strip()
+    local_path = os.getenv("JANMITRA_LOCAL_MODEL_PATH", "").strip()
+    configured = (provider == "bedrock" and bool(model_id)) or (provider == "local" and bool(local_path))
     token = os.getenv("JANMITRA_MAIN_RAG_TOKEN", "")
-    if (not items or os.getenv("JANMITRA_MAIN_RAG_ENABLED") != "1" or not model_id or
+    if (not items or os.getenv("JANMITRA_MAIN_RAG_ENABLED") != "1" or not configured or
             not token or not authorization or not hmac.compare_digest(authorization, "Bearer " + token)):
         return fallback
     if not main_rag.reserve_generation_attempt():
         return fallback
     try:
-        answer = main_rag.order_with_model(main_rag_client(), model_id, items, LANGUAGES[data.language])
+        if provider == "local":
+            if __package__:
+                from .local_rag import order_main_local
+            else:
+                from local_rag import order_main_local
+            answer = order_main_local(items)
+        else:
+            answer = main_rag.order_with_model(main_rag_client(), model_id, items, LANGUAGES[data.language])
         ordered = main_rag.validate_order(answer, items)
         if ordered is not None:
             return {"mode": "model_selected", "items": main_rag.render_items(ordered), "unindexed": missing}

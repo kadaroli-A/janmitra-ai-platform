@@ -2645,9 +2645,9 @@ const SCHEME_EXPANSION = [
     "hi": "तमिलनाडु बेरोजगारी सहायता"
   },
   "description": {
-    "en": "Educated unemployed people on the live District Employment register for at least five years; family income up to ₹72,000, age up to 40 (45 for SC/ST). Monthly ₹200–₹600 depending on qualification, paid quarterly for up to three years.",
-    "ta": "மாவட்ட வேலைவாய்ப்பு பதிவில் குறைந்தது 5 ஆண்டுகள் உள்ள கல்வியறிவு பெற்ற வேலையற்றோர்; குடும்ப வருமானம் ₹72,000 வரை, வயது 40 வரை (SC/ST 45). கல்வித் தகுதிக்கு ஏற்ப மாதம் ₹200–₹600, காலாண்டு வழங்கல், அதிகபட்சம் 3 ஆண்டுகள்.",
-    "hi": "जिला रोजगार पंजी में कम से कम पाँच वर्ष के शिक्षित बेरोजगार; पारिवारिक आय ₹72,000 तक, आयु 40 (SC/ST 45) तक। योग्यता के अनुसार ₹200–₹600/माह, त्रैमासिक भुगतान, अधिकतम 3 वर्ष."
+    "en": "Educated unemployed people on the live District Employment register for at least five years; family income up to ₹72,000, age up to 40 (45 for SC/ST). Monthly ₹200–₹600 depending on qualification, paid quarterly for up to three years. District guidance excludes professional degrees.",
+    "ta": "மாவட்ட வேலைவாய்ப்பு பதிவில் குறைந்தது 5 ஆண்டுகள் உள்ள கல்வியறிவு பெற்ற வேலையற்றோர்; குடும்ப வருமானம் ₹72,000 வரை, வயது 40 வரை (SC/ST 45). கல்வித் தகுதிக்கு ஏற்ப மாதம் ₹200–₹600, காலாண்டு வழங்கல், அதிகபட்சம் 3 ஆண்டுகள். மாவட்ட விதிப்படி தொழில்முறை பட்டதாரிகள் விலக்கு.",
+    "hi": "जिला रोजगार पंजी में कम से कम पाँच वर्ष के शिक्षित बेरोजगार; पारिवारिक आय ₹72,000 तक, आयु 40 (SC/ST 45) तक। योग्यता के अनुसार ₹200–₹600/माह, त्रैमासिक भुगतान, अधिकतम 3 वर्ष। जिला नियम में व्यावसायिक डिग्रीधारक अपात्र हैं।"
   },
   "apply": {
     "en": [
@@ -2672,8 +2672,8 @@ const SCHEME_EXPANSION = [
     ]
   },
   "verification": {
-    "en": "five-year live register, education, age by category and income certificate",
-    "ta": "5 ஆண்டு பதிவு, கல்வித் தகுதி, வகை வாரி வயது, வருமானச் சான்று",
+    "en": "five-year live register, qualification (district guidance excludes professional degrees), age by category and income certificate",
+    "ta": "5 ஆண்டு பதிவு, தொழில்முறை பட்டம் விலக்கு உட்பட கல்வித் தகுதி, வகை வாரி வயது, வருமானச் சான்று",
     "hi": "पाँच वर्षीय लाइव पंजीकरण, शिक्षा, श्रेणीवार आयु और आय प्रमाण"
   },
   "verifiedOn": "2026-12-22"
@@ -7048,6 +7048,244 @@ const SCHEME_EXPANSION = [
     "en": "Specific employer vacancy, trade age/education, residency, no same/similar prior apprenticeship and contract",
     "ta": "நிறுவன காலியிடம், தொழில் வயது/கல்வி, வசிப்பிடம், அதே பயிற்சி முன் முடிக்காதது மற்றும் ஒப்பந்தம்",
     "hi": "विशिष्ट नियोक्ता रिक्ति, ट्रेड आयु/शिक्षा, निवास, पहले समान प्रशिक्षण न होना व अनुबंध"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "ddu-gky",
+  "state": "central",
+  "category": "employment",
+  "criteria": {
+    "minAge": 15,
+    "maxAge": 45,
+    "occupation": [
+      "unemployed"
+    ],
+    "residence": "rural"
+  },
+  "browseOnly": false,
+  "officialUrl": "https://ncs.gov.in/deenDayalGrameenScheme",
+  "statusSourceUrl": "https://ncs.gov.in/deenDayalGrameenScheme",
+  "documentsSourceUrl": "https://ncs.gov.in/deenDayalGrameenScheme",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Official NCS application guidance; confirm training provider or bank requirements",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "ddu gky",
+    "rural placement training",
+    "deen dayal grameen"
+  ],
+  "name": {
+    "en": "DDU-GKY Rural Youth Skill Training",
+    "ta": "DDU-GKY கிராமப்புற இளைஞர் திறன் பயிற்சி",
+    "hi": "DDU-GKY ग्रामीण युवा कौशल प्रशिक्षण"
+  },
+  "description": {
+    "en": "Funded, placement-linked skill training for eligible poor rural youth; normal entry age 15–35, with up to 45 for specified groups. Admission depends on household proof, course rules and seat availability; no individual job or cash guarantee.",
+    "ta": "தகுதியான ஏழைக் கிராமப்புற இளைஞர்களுக்கு வேலைவாய்ப்பு சார்ந்த இலவசத் திறன் பயிற்சி. வழக்கமான வயது 15–35; குறிப்பிடப்பட்ட பிரிவுகளுக்கு 45 வரை சலுகை. குடும்ப ஆதாரம், பாட விதி, இடம் பொருந்த வேண்டும்; வேலை/பணம் உத்தரவாதமில்லை.",
+    "hi": "पात्र गरीब ग्रामीण युवाओं के लिए नि:शुल्क प्लेसमेंट-सम्बद्ध कौशल प्रशिक्षण; सामान्य आयु 15–35, निर्दिष्ट समूहों के लिए 45 तक। परिवार प्रमाण, कोर्स नियम व सीट पर प्रवेश निर्भर; नौकरी या नकद की गारंटी नहीं।"
+  },
+  "documents": {
+    "en": [
+      "Photo identity and age proof",
+      "Rural residence proof and one accepted poor-household proof such as BPL/AAY ration card, eligible MGNREGS work record or DAY-NRLM SHG membership",
+      "Photo, mobile phone and bank/passbook details",
+      "Education documents for the job role; applicable category/disability proof",
+      "Parent or guardian consent if under 18; current training-centre form"
+    ],
+    "ta": [
+      "புகைப்பட அடையாளம், வயதுச் சான்று",
+      "கிராமப்புற வசிப்பிடச் சான்று மற்றும் BPL/AAY குடும்ப அட்டை, தகுதியான MGNREGS வேலைப் பதிவு அல்லது DAY-NRLM குழு உறுப்பினர் போன்ற ஓர் ஏழைக் குடும்ப ஆதாரம்",
+      "புகைப்படம், கைபேசி, வங்கிப் புத்தகம்/கணக்கு விவரம்",
+      "தொழில் பிரிவுக்கான கல்விச் சான்று மற்றும் பொருந்தும் பிரிவு/மாற்றுத்திறன் சான்று",
+      "18 வயதுக்குக் கீழ் பெற்றோர்/பாதுகாவலர் ஒப்புதல்; பயிற்சி மையத்தின் தற்போதைய படிவம்"
+    ],
+    "hi": [
+      "फोटो पहचान और आयु प्रमाण",
+      "ग्रामीण निवास प्रमाण व एक स्वीकार्य गरीबी प्रमाण, जैसे BPL/AAY राशन कार्ड, पात्र MGNREGS कार्य रिकॉर्ड या DAY-NRLM SHG सदस्यता",
+      "फोटो, मोबाइल और बैंक/पासबुक विवरण",
+      "जॉब रोल की शिक्षा तथा लागू श्रेणी/दिव्यांगता प्रमाण",
+      "18 वर्ष से कम आयु पर अभिभावक सहमति; प्रशिक्षण केंद्र का वर्तमान फॉर्म"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register interest on Kaushal Bharat or contact the rural livelihood mission/block office.",
+      "Find an authorised course and active training centre, attend counselling.",
+      "Provide relevant proofs; training centre verifies eligibility and available seats."
+    ],
+    "ta": [
+      "Kaushal Bharat தளத்தில் ஆர்வத்தைப் பதிவு செய்யவும் அல்லது ஊரக வாழ்வாதார இயக்கம்/வட்டத்தை அணுகவும்.",
+      "அங்கீகரிக்கப்பட்ட பாடமும் செயல்படும் மையமும் தேடி ஆலோசனையில் கலந்து கொள்ளவும்.",
+      "பொருந்தும் சான்றுகளை அளிக்கவும்; மையம் தகுதியையும் இடங்களையும் சரிபார்க்கும்."
+    ],
+    "hi": [
+      "Kaushal Bharat पर रुचि दर्ज करें या ग्रामीण आजीविका मिशन/ब्लॉक कार्यालय से संपर्क करें।",
+      "अधिकृत कोर्स और सक्रिय प्रशिक्षण केंद्र खोजकर काउंसलिंग में जाएँ।",
+      "प्रमाण दें; केंद्र पात्रता और उपलब्ध सीटों की जाँच करेगा।"
+    ]
+  },
+  "verification": {
+    "en": "Rural poor-household proof, normal age 15–35 or qualifying relaxation, job-role education and active batch",
+    "ta": "ஏழைக் கிராமப்புற குடும்பச் சான்று, வயது 15–35 அல்லது பொருந்தும் சலுகை, தொழில் கல்வி மற்றும் நடப்பு பயிற்சி",
+    "hi": "ग्रामीण गरीब परिवार प्रमाण, सामान्य आयु 15–35 या पात्र छूट, जॉब रोल शिक्षा और सक्रिय बैच"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "rseti",
+  "state": "central",
+  "category": "employment",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 50,
+    "occupation": [
+      "unemployed"
+    ],
+    "residence": "rural"
+  },
+  "browseOnly": false,
+  "officialUrl": "https://ncs.gov.in/ruralSelfEmploymentScheme",
+  "statusSourceUrl": "https://ncs.gov.in/ruralSelfEmploymentScheme",
+  "documentsSourceUrl": "https://ncs.gov.in/ruralSelfEmploymentScheme",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Official NCS application guidance; confirm training provider or bank requirements",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "rseti",
+    "rural self employment training"
+  ],
+  "name": {
+    "en": "Rural Self Employment Training Institutes (RSETI)",
+    "ta": "ஊரக சுயதொழில் பயிற்சி நிறுவனங்கள் (RSETI)",
+    "hi": "ग्रामीण स्वरोजगार प्रशिक्षण संस्थान (RSETI)"
+  },
+  "description": {
+    "en": "Free district-level skills and entrepreneurship courses for rural unemployed or underemployed persons, normally aged 18–50. Older local guidance may show 45; confirm course and seats. Training does not guarantee a loan, job or grant.",
+    "ta": "கிராமப்புற வேலையற்ற அல்லது குறைவான வேலை உள்ளவர்களுக்கு இலவச மாவட்ட திறன்/தொழில்முனைவு பயிற்சி; வழக்கமாக 18–50 வயது. பழைய உள்ளூர் விதியில் 45 இருக்கலாம்; பாடம், இடம் உறுதி செய்யவும். கடன், வேலை அல்லது மானியம் உத்தரவாதமல்ல.",
+    "hi": "ग्रामीण बेरोजगार या अल्परोजगार व्यक्तियों के लिए नि:शुल्क जिला कौशल/उद्यमिता प्रशिक्षण, सामान्य आयु 18–50। पुरानी स्थानीय जानकारी 45 दर्शा सकती है; कोर्स और सीट जाँचें। ऋण, नौकरी या अनुदान की गारंटी नहीं।"
+  },
+  "documents": {
+    "en": [
+      "Aadhaar, photo and age proof",
+      "Mobile number and bank passbook",
+      "Rural residence proof such as ration card, domicile or MGNREGS card",
+      "Applicable rural-poor/SHG proof or category/disability certificate",
+      "Course-specific education proof and planned livelihood details when asked"
+    ],
+    "ta": [
+      "ஆதார், புகைப்படம், வயதுச் சான்று",
+      "கைபேசி எண் மற்றும் வங்கிப் புத்தகம்",
+      "ரேஷன் அட்டை, வசிப்பிடச் சான்று அல்லது MGNREGS அட்டை போன்ற கிராமப்புற ஆதாரம்",
+      "பொருந்தும் ஏழைக் குடும்ப/SHG அல்லது பிரிவு/மாற்றுத்திறன் சான்று",
+      "கேட்கப்பட்ட பாடக் கல்விச் சான்று மற்றும் திட்டமிட்ட வாழ்வாதார விவரம்"
+    ],
+    "hi": [
+      "आधार, फोटो और आयु प्रमाण",
+      "मोबाइल नंबर और बैंक पासबुक",
+      "राशन कार्ड, निवास या MGNREGS कार्ड जैसा ग्रामीण निवास प्रमाण",
+      "लागू ग्रामीण गरीबी/SHG या श्रेणी/दिव्यांगता प्रमाण",
+      "कोर्स की शिक्षा और माँगी गई प्रस्तावित आजीविका जानकारी"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register interest via Kaushal Panjee/UMANG or contact your district RSETI or lead bank.",
+      "Select a livelihood trade and attend counselling.",
+      "Submit relevant proofs and complete the institute's course-specific assessment."
+    ],
+    "ta": [
+      "Kaushal Panjee/UMANG வழியாக பதிவு செய்யவும் அல்லது மாவட்ட RSETI/முன்னோடி வங்கியை அணுகவும்.",
+      "வாழ்வாதாரத் தொழிலைத் தேர்ந்தெடுத்து ஆலோசனையில் கலந்து கொள்ளவும்.",
+      "பொருந்தும் சான்றுகளை அளித்து பாடத்திற்கான மதிப்பீட்டை முடிக்கவும்."
+    ],
+    "hi": [
+      "Kaushal Panjee/UMANG से रुचि दर्ज करें या जिला RSETI/लीड बैंक से संपर्क करें।",
+      "आजीविका ट्रेड चुनें और काउंसलिंग में जाएँ।",
+      "प्रमाण देकर संस्थान का कोर्स-विशिष्ट चयन पूरा करें।"
+    ]
+  },
+  "verification": {
+    "en": "Rural residence, current institute age limit, livelihood interest, course and available seats",
+    "ta": "கிராமப்புற வசிப்பிடம், நிறுவன நடப்பு வயது வரம்பு, வாழ்வாதார ஆர்வம், பாடம் மற்றும் இடங்கள்",
+    "hi": "ग्रामीण निवास, संस्थान की वर्तमान आयु सीमा, आजीविका रुचि, कोर्स और सीट"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "day-nrlm-shg",
+  "state": "central",
+  "category": "business",
+  "criteria": {
+    "gender": "female",
+    "residence": "rural"
+  },
+  "browseOnly": false,
+  "officialUrl": "https://ncs.gov.in/deenDayalAntyodayScheme",
+  "statusSourceUrl": "https://ncs.gov.in/deenDayalAntyodayScheme",
+  "documentsSourceUrl": "https://ncs.gov.in/deenDayalAntyodayScheme",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Official NCS application guidance; confirm training provider or bank requirements",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "day nrlm",
+    "rural women shg",
+    "rural livelihood mission"
+  ],
+  "name": {
+    "en": "DAY-NRLM Rural Women’s SHG Livelihood Support",
+    "ta": "DAY-NRLM ஊரக மகளிர் சுயஉதவிக் குழு வாழ்வாதார உதவி",
+    "hi": "DAY-NRLM ग्रामीण महिला SHG आजीविका सहायता"
+  },
+  "description": {
+    "en": "Rural women from poor or vulnerable households can be mobilised into Self-Help Groups for savings, training and group credit. Revolving and community funds are assessed for eligible groups, not automatic cash per person. Other special-group routes exist.",
+    "ta": "ஏழை அல்லது பாதிக்கப்படக்கூடிய கிராமப்புறக் குடும்பப் பெண்கள் சுயஉதவிக் குழுவில் சேர்ந்து சேமிப்பு, பயிற்சி மற்றும் குழுக் கடன் பெறலாம். சுழற்சி/சமூக நிதி தகுதியான குழுவுக்கே மதிப்பிடப்படும்; தனிநபர் தானியக்கப் பணமல்ல. பிற சிறப்புப் பிரிவு வழிகளும் உள்ளன.",
+    "hi": "गरीब या कमजोर ग्रामीण परिवारों की महिलाएँ बचत, प्रशिक्षण और समूह ऋण हेतु SHG में जुड़ सकती हैं। रिवॉल्विंग/सामुदायिक निधि पात्र समूहों के लिए है, प्रति व्यक्ति स्वतः नकद नहीं। अन्य विशेष समूह मार्ग भी हैं।"
+  },
+  "documents": {
+    "en": [
+      "Accepted ID, rural residence and household/ration record",
+      "Photo and contact information; applicable bank/post office details",
+      "Existing group membership details if joining an eligible group",
+      "For SHG bank account: group resolution, member list, minutes and office-bearer KYC",
+      "For group financing: fund/loan application, bank/passbook, group savings/repayment records and livelihood plan as applicable"
+    ],
+    "ta": [
+      "ஏற்கப்படும் அடையாளம், கிராமப்புற வசிப்பிடம் மற்றும் குடும்ப/ரேஷன் ஆவணம்",
+      "புகைப்படம், தொடர்பு மற்றும் பொருந்தும் வங்கி/அஞ்சல் கணக்கு விவரம்",
+      "குழுவில் இருந்தால் உறுப்பினர் விவரம்",
+      "குழு வங்கி கணக்கிற்கு தீர்மானம், உறுப்பினர் பட்டியல், கூட்டக் குறிப்புகள் மற்றும் நிர்வாகி KYC",
+      "குழு நிதிக்கு விண்ணப்பம், வங்கி/புத்தகம், சேமிப்பு/திருப்பிச் செலுத்தும் பதிவு மற்றும் பொருந்தும் வாழ்வாதாரத் திட்டம்"
+    ],
+    "hi": [
+      "स्वीकृत पहचान, ग्रामीण निवास और परिवार/राशन रिकॉर्ड",
+      "फोटो व संपर्क; लागू बैंक/डाक खाता विवरण",
+      "समूह में होने पर सदस्यता विवरण",
+      "SHG खाता हेतु समूह प्रस्ताव, सदस्य सूची, बैठक विवरण और पदाधिकारी KYC",
+      "समूह वित्त हेतु आवेदन, बैंक/पासबुक, बचत/चुकौती रिकॉर्ड और लागू आजीविका योजना"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Contact the nearest women’s SHG, Village Organisation, Gram Panchayat or Block/District Rural Livelihood Mission.",
+      "Have household eligibility checked; join/form a group and complete membership and bank steps.",
+      "Group members save and keep records; eligible group applications are assessed by mission/federation/bank."
+    ],
+    "ta": [
+      "அருகிலுள்ள மகளிர் குழு, கிராம அமைப்பு, ஊராட்சி அல்லது வட்ட/மாவட்ட ஊரக வாழ்வாதார இயக்கத்தை அணுகவும்.",
+      "குடும்பத் தகுதியை உறுதி செய்து குழுவில் சேர்ந்து உறுப்பினர்/வங்கி நடைமுறை முடிக்கவும்.",
+      "குழு சேமித்து பதிவுகளை வைத்திருக்கும்; தகுதியான குழு விண்ணப்பம் இயக்கம்/கூட்டமைப்பு/வங்கியால் மதிப்பிடப்படும்."
+    ],
+    "hi": [
+      "नज़दीकी महिला SHG, ग्राम संगठन, पंचायत या ब्लॉक/जिला ग्रामीण आजीविका मिशन से संपर्क करें।",
+      "परिवार पात्रता जाँचकर समूह में जुड़ें और सदस्यता/बैंक प्रक्रिया पूरी करें।",
+      "समूह बचत व रिकॉर्ड रखता है; मिशन/संघ/बैंक पात्र समूह आवेदन का आकलन करता है।"
+    ]
+  },
+  "verification": {
+    "en": "Ordinary rural women's SHG route, poor/vulnerable household verification, group and local mission/bank conditions",
+    "ta": "சாதாரண ஊரக மகளிர் குழு வழி; ஏழை/பாதிப்புள்ள குடும்பச் சான்று, குழு மற்றும் உள்ளூர் இயக்க/வங்கி விதிகள்",
+    "hi": "सामान्य ग्रामीण महिला SHG मार्ग, गरीब/कमजोर परिवार सत्यापन, समूह और स्थानीय मिशन/बैंक नियम"
   },
   "verifiedOn": "2026-12-29"
 }

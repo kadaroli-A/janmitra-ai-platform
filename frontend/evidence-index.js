@@ -1437,5 +1437,424 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "JanSamarth தளத்தில் முத்ரா தொழில் கடனைத் தேர்வு செய்யவும் அல்லது பங்கேற்கும் கடன் நிறுவனத்தை அணுகவும். தொழில், நிதி விவரங்களை அங்கு அளிக்கவும். வட்டி, கட்டணம், திருப்பிச் செலுத்தும் விதி கடன் நிறுவனத்தைப் பொறுத்தது; மதிப்பீட்டுக்குப் பிறகே ஒப்புதல்.",
       "hi": "JanSamarth पर मुद्रा व्यवसाय ऋण चुनें या भागीदार ऋणदाता से संपर्क करें। व्यवसाय व वित्तीय विवरण वहीं दें। ब्याज, शुल्क और चुकौती शर्तें ऋणदाता पर निर्भर हैं; मूल्यांकन के बाद ही मंजूरी।"
     }
+  },
+  {
+    "scheme": "tn-cmchis",
+    "id": "cmchis-rules",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.cmchistn.com/eligibility",
+    "section": "General category / GO 560 dated 16 Dec 2021",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The general-category rule cites a family income below ₹1,20,000 annually and Tamil Nadu family ration card with listed family members. Special-category conditions differ. Verify with the district card centre.",
+      "ta": "பொதுப் பிரிவில் ஆண்டு குடும்ப வருமானம் ₹1,20,000க்குக் கீழ் மற்றும் குடும்ப உறுப்பினர்கள் இடம்பெற்ற தமிழக குடும்ப அட்டை தேவை என அரசாணை 560 கூறுகிறது. சிறப்புப் பிரிவு விதிகள் வேறு; மாவட்ட அட்டை மையத்தில் உறுதிசெய்யவும்.",
+      "hi": "सामान्य श्रेणी में सालाना पारिवारिक आय ₹1,20,000 से कम और परिवार सदस्यों वाला तमिलनाडु राशन कार्ड आवश्यक है। विशेष श्रेणियों की शर्तें अलग हैं; जिला कार्ड केंद्र से पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-cmchis",
+    "id": "cmchis-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.cmchistn.com/eligibility",
+    "section": "General category enrolment steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Obtain VAO income certificate, family ration card and Aadhaar; visit the CMCHIS card-issuing centre at the District Collector's Office for verification and card issuance. Check all listed dependants.",
+      "ta": "VAO வருமானச் சான்று, குடும்ப அட்டை மற்றும் ஆதார் பெற்று மாவட்ட ஆட்சியர் அலுவலக CMCHIS அட்டை மையத்தில் சரிபார்த்து அட்டை பெறவும். பட்டியலில் உள்ள சார்ந்த குடும்ப உறுப்பினர்களை உறுதி செய்யவும்.",
+      "hi": "VAO का आय प्रमाण, परिवार राशन कार्ड और आधार लेकर जिला कलेक्ट्रेट के CMCHIS कार्ड केंद्र में सत्यापन व कार्ड जारी करवाएँ। दर्ज आश्रित परिवार सदस्यों को जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-cmchis",
+    "id": "cmchis-conflict",
+    "topics": [
+      "status",
+      "income"
+    ],
+    "url": "https://cmchistn.com/enrollment/eligibility-check",
+    "section": "Eligibility checker vs GO-backed official eligibility page",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The online eligibility checker displays ₹72,000 but the GO-backed general eligibility page specifies below ₹1,20,000. Do not assume eligibility from the checker alone. Confirm the current rule and approved cashless treatment package with the official card centre.",
+      "ta": "இணைய தகுதி சரிபார்ப்பில் ₹72,000 எனவும் அரசாணை ஆதாரமுள்ள தகுதிப் பக்கத்தில் ₹1,20,000க்குக் கீழ் எனவும் உள்ளது. இணையச் சரிபார்ப்பை மட்டும் வைத்து முடிவு செய்ய வேண்டாம். நடப்பு விதி மற்றும் அங்கீகரிக்கப்பட்ட பணமில்லா சிகிச்சையை அட்டை மையத்தில் உறுதி செய்யவும்.",
+      "hi": "ऑनलाइन पात्रता जाँच ₹72,000 दिखाती है जबकि GO पर आधारित सामान्य पात्रता पृष्ठ ₹1,20,000 से कम बताता है। केवल ऑनलाइन जाँच पर निर्णय न लें; कार्ड केंद्र से वर्तमान नियम और स्वीकृत कैशलेस उपचार पैकेज जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-unemployment-assistance",
+    "id": "tn-ua-rules",
+    "topics": [
+      "eligibility",
+      "income",
+      "age"
+    ],
+    "url": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "section": "Unemployment Assistance for Unemployed Youth",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "General route: unemployed registrant on the live employment register for at least 5 continuous years; family annual income at most ₹72,000; age limit 40 or 45 for SC/ST. Professional degree holders are excluded by the district guidance. Verify current form conditions.",
+      "ta": "பொதுப் பிரிவில் தொடர்ச்சியாக குறைந்தது 5 ஆண்டுகள் நடப்பு வேலைவாய்ப்பு பதிவில் வேலையற்றவர்; ஆண்டு குடும்ப வருமானம் ₹72,000 வரை; வயது 40 அல்லது SC/STக்கு 45 வரை. மாவட்ட வழிகாட்டுதலின்படி தொழில்முறைப் பட்டதாரிகள் விலக்கு; நடப்பு படிவ விதிகளை உறுதி செய்யவும்.",
+      "hi": "सामान्य मार्ग में बेरोजगार अभ्यर्थी कम से कम लगातार 5 वर्ष लाइव रोजगार पंजी में हो; वार्षिक पारिवारिक आय ₹72,000 तक; अधिकतम आयु 40 या SC/ST के लिए 45। जिला मार्गदर्शन में व्यावसायिक डिग्रीधारक अपात्र हैं; वर्तमान फॉर्म की शर्तें जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-unemployment-assistance",
+    "id": "tn-ua-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "section": "G.O. 19 of 20 February 2017 / allowance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Monthly rates published by the district: ₹200 for SSLC failed, ₹300 for SSLC passed, ₹400 for HSC and ₹600 for degree. Quarterly transfer for up to 3 years or until employment, whichever is earlier; other conditions apply.",
+      "ta": "மாவட்டம் வெளியிட்ட மாதத் தொகை: SSLC தோல்வி ₹200, SSLC தேர்ச்சி ₹300, HSC ₹400, பட்டம் ₹600. 3 ஆண்டுகள் வரை அல்லது வேலை கிடைக்கும் வரை (முதலில் வருவது), காலாண்டு வழங்கல்; பிற விதிகள் பொருந்தும்.",
+      "hi": "जिले द्वारा प्रकाशित मासिक राशि: SSLC अनुत्तीर्ण ₹200, SSLC उत्तीर्ण ₹300, HSC ₹400, डिग्री ₹600। 3 वर्ष या रोजगार मिलने तक, जो पहले हो, त्रैमासिक भुगतान; अन्य शर्तें लागू।"
+    }
+  },
+  {
+    "scheme": "tn-unemployment-assistance",
+    "id": "tn-ua-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tiruvarur.nic.in/departments/district-employment-office/",
+    "section": "Unemployment Relief Scheme / application enclosures",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District guidance lists the completed application with photo, VAO/RI income certificate, original qualification certificates, bank passbook and employment registration card. Its older income ceiling differs; use the current department rule and confirm today's enclosures.",
+      "ta": "மாவட்ட வழிகாட்டுதலில் புகைப்படத்துடன் நிரப்பிய படிவம், VAO/RI வருமானச் சான்று, அசல் கல்விச் சான்றுகள், வங்கிப் புத்தகம், வேலைவாய்ப்பு அட்டை உள்ளன. பழைய வருமான வரம்பு வேறுபடுகிறது; நடப்பு துறை விதியும் இணைப்புகளும் உறுதிசெய்யவும்.",
+      "hi": "जिला मार्गदर्शन में फोटो सहित भरा फॉर्म, VAO/RI आय प्रमाण, मूल योग्यता प्रमाणपत्र, बैंक पासबुक और रोजगार पंजीकरण कार्ड हैं। उसमें पुरानी आय सीमा अलग है; वर्तमान विभागीय नियम और संलग्नक जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-unemployment-assistance",
+    "id": "tn-ua-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "section": "How to avail",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Obtain the prescribed free form from the district employment and career guidance centre or official employment portal; submit the completed form and required certificates to the centre. Confirm current intake and annual renewal declaration.",
+      "ta": "மாவட்ட வேலைவாய்ப்பு மற்றும் தொழில்நெறி வழிகாட்டும் மையம் அல்லது அரசு வேலைவாய்ப்பு தளத்தில் நிர்ணயித்த இலவசப் படிவம் பெற்று, நிரப்பிய படிவம்/சான்றுகளை மையத்தில் அளிக்கவும். நடப்பு விண்ணப்பம் மற்றும் ஆண்டு உறுதிமொழி விதியை உறுதிசெய்யவும்.",
+      "hi": "जिला रोजगार और करियर मार्गदर्शन केंद्र या सरकारी रोजगार पोर्टल से निर्धारित निःशुल्क फॉर्म लें; भरा फॉर्म और प्रमाणपत्र केंद्र पर जमा करें। वर्तमान आवेदन और वार्षिक घोषणा की पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-disability-unemployment-assistance",
+    "id": "tn-dua-rules",
+    "topics": [
+      "eligibility",
+      "income",
+      "age"
+    ],
+    "url": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "section": "Unemployment Assistance for Differently Abled",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Different route for unemployed persons with disabilities: at least 1 year on the live employment register; the district states no upper age or parental income limit. Disability and other official conditions require verification.",
+      "ta": "மாற்றுத்திறனாளி வேலையற்றோருக்கான தனி வழி: நடப்பு வேலைவாய்ப்பு பதிவில் குறைந்தது 1 ஆண்டு; மாவட்ட விதிப்படி அதிகபட்ச வயது அல்லது பெற்றோர் வருமான வரம்பில்லை. மாற்றுத்திறன் மற்றும் பிற அரசு விதிகள் உறுதிசெய்யப்பட வேண்டும்.",
+      "hi": "दिव्यांग बेरोजगारों के अलग मार्ग में लाइव रोजगार पंजी में कम से कम 1 वर्ष; जिले के अनुसार अधिकतम आयु या माता-पिता आय सीमा नहीं। दिव्यांगता व अन्य आधिकारिक शर्तें जाँची जाएँगी।"
+    }
+  },
+  {
+    "scheme": "tn-disability-unemployment-assistance",
+    "id": "tn-dua-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "section": "Differently abled allowance table",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Published monthly allowance: ₹600 up to SSLC, ₹750 for HSC and ₹1,000 for degree. Payment is through ECS for at most 10 years or until employment, whichever comes first.",
+      "ta": "வெளியிட்ட மாத உதவி: SSLC வரை ₹600, HSC ₹750, பட்டம் ₹1,000. அதிகபட்சம் 10 ஆண்டுகள் அல்லது வேலை கிடைக்கும் வரை (முதலில் வருவது), வங்கி ECS வழி வழங்கப்படும்.",
+      "hi": "प्रकाशित मासिक सहायता: SSLC तक ₹600, HSC ₹750, डिग्री ₹1,000। अधिकतम 10 वर्ष या रोजगार मिलने तक, जो पहले हो, ECS से भुगतान।"
+    }
+  },
+  {
+    "scheme": "tn-disability-unemployment-assistance",
+    "id": "tn-dua-apply",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "section": "How to avail / differently abled route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Get the prescribed form and current enclosures from the district employment and career guidance centre; verify live registration and disability-related requirements. The district page does not publish an exhaustive document list.",
+      "ta": "மாவட்ட வேலைவாய்ப்பு மற்றும் தொழில்நெறி மையத்தில் நிர்ணயிக்கப்பட்ட படிவம் மற்றும் நடப்பு இணைப்புகள் பெற்று பதிவு மற்றும் மாற்றுத்திறன் விதிகளை உறுதி செய்யவும். முழு ஆவணப் பட்டியல் மாவட்டப் பக்கத்தில் இல்லை.",
+      "hi": "जिला रोजगार और करियर मार्गदर्शन केंद्र से निर्धारित फॉर्म और वर्तमान संलग्नक लें, लाइव पंजीकरण एवं दिव्यांगता संबंधी शर्तें जाँचें। जिले के पृष्ठ पर पूरी दस्तावेज़ सूची नहीं दी गई।"
+    }
+  },
+  {
+    "scheme": "employees-state-insurance",
+    "id": "esi-wage",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.esic.gov.in/attachments/actfile/ff565588588373dc30795058bc8aefec.pdf#page=15",
+    "section": "Central Rules 1950 Rule 50",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The published wage ceiling is ₹21,000 monthly, or ₹25,000 for covered persons with disabilities. An insured employee exceeding the ceiling after the contribution period starts can remain covered until that period ends. Verify employer and current ESIC record.",
+      "ta": "வெளியிட்ட ஊதிய வரம்பு மாதம் ₹21,000; பொருந்தும் மாற்றுத்திறனாளிகளுக்கு ₹25,000. பங்களிப்பு காலம் தொடங்கிய பின் வரம்பை மீறும் காப்பீட்டாளர் அந்த காலம் முடியும் வரை தொடரலாம். முதலாளி மற்றும் ESIC பதிவை உறுதிசெய்யவும்.",
+      "hi": "प्रकाशित मासिक वेतन सीमा ₹21,000, पात्र दिव्यांग व्यक्ति के लिए ₹25,000। अंशदान अवधि शुरू होने के बाद सीमा पार करने वाला बीमित कर्मचारी अवधि के अंत तक कवर्ड रह सकता है। नियोक्ता और ESIC रिकॉर्ड जाँचें।"
+    }
+  },
+  {
+    "scheme": "employees-state-insurance",
+    "id": "esi-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.esic.gov.in/attachments/publicationfile/6f673bcd3d6110170f790d2909767b4f.pdf#page=4",
+    "section": "Benefits under ESI scheme",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Insured members and qualifying dependants can receive medical care. Sickness, maternity, disablement and dependant benefits have separate contribution and eligibility conditions; an insurance number alone does not guarantee every benefit.",
+      "ta": "காப்பீட்டாளரும் தகுதியான சார்ந்த குடும்பத்தினரும் மருத்துவச் சிகிச்சை பெறலாம். நோய், மகப்பேறு, உடல்திறன் இழப்பு மற்றும் சார்ந்தோர் உதவிக்கு தனித்தனி பங்களிப்பு/தகுதி விதிகள் உள்ளன; காப்பீட்டு எண் மட்டுமே அனைத்திற்கும் உத்தரவாதமல்ல.",
+      "hi": "बीमित सदस्य और पात्र आश्रित चिकित्सा देखभाल प्राप्त कर सकते हैं। बीमारी, मातृत्व, अक्षमता और आश्रित लाभ में अलग अंशदान व पात्रता शर्तें हैं; बीमा नंबर हर लाभ की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "employees-state-insurance",
+    "id": "esi-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.esic.gov.in/attachments/publicationfile/6f673bcd3d6110170f790d2909767b4f.pdf#page=4",
+    "section": "Registration and e-Pehchan card",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Employer registration supplies employee/family details and a unique insurance number. Use e-Pehchan card; the guide describes photos of the insured person and family and employer/branch countersignature. Aadhaar seeding is voluntary; claim-specific documents vary.",
+      "ta": "முதலாளி பதிவு ஊழியர்/குடும்பத் தகவல் மற்றும் தனித்த காப்பீட்டு எண்ணை வழங்கும். e-Pehchan அட்டையைப் பயன்படுத்தவும்; வழிகாட்டியில் குடும்பப் புகைப்படங்கள் மற்றும் முதலாளி/கிளை எதிர் கையொப்பம் குறிப்பிடப்படுகிறது. ஆதார் இணைப்பு விருப்பமானது; பயன் சார்ந்த ஆவணங்கள் மாறும்.",
+      "hi": "नियोक्ता पंजीकरण में कर्मचारी/परिवार विवरण और विशिष्ट बीमा नंबर मिलता है। e-Pehchan कार्ड उपयोग करें; गाइड में परिवार के फोटो और नियोक्ता/शाखा प्रतिहस्ताक्षर हैं। आधार सीडिंग स्वैच्छिक है; लाभ-विशिष्ट दस्तावेज़ अलग हैं।"
+    }
+  },
+  {
+    "scheme": "employees-state-insurance",
+    "id": "esi-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://esic.gov.in/attachments/citizens_charter/citizens_charter_1751627535.pdf#page=41",
+    "section": "Citizen Charter Annexure A / insured person portal",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Check entitlement and assigned dispensary through the official ESIC insured-person portal. Obtain e-Pehchan there, through the employer or supported government app. Submit eligible benefit-specific claims through the portal or ESIC office.",
+      "ta": "அரசு ESIC காப்பீட்டாளர் தளத்தில் தகுதி மற்றும் ஒதுக்கப்பட்ட மருத்துவ நிலையத்தைப் பார்க்கவும். e-Pehchan அட்டையை அங்கு, முதலாளி அல்லது ஆதரிக்கும் அரசு செயலி வழி பெறவும். பொருந்தும் பயன் கோரிக்கையை தளம் அல்லது ESIC அலுவலகத்தில் அளிக்கவும்.",
+      "hi": "आधिकारिक ESIC बीमित व्यक्ति पोर्टल से पात्रता और औषधालय देखें। e-Pehchan वहीं, नियोक्ता या समर्थित सरकारी ऐप से लें। पात्र लाभ-विशिष्ट दावा पोर्टल या ESIC कार्यालय में जमा करें।"
+    }
+  },
+  {
+    "scheme": "tn-cmchis",
+    "id": "cmchis-treatment",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.cmchistn.com/Tender%20document%202022.pdf#page=4",
+    "section": "2022 scheme tender / coverage",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For an enrolled eligible family, coverage is up to ₹5 lakh per year for listed procedures at empanelled hospitals, subject to approved packages. This is cashless treatment, not cash paid to the applicant.",
+      "ta": "பதிவான தகுதியுள்ள குடும்பத்திற்கு அங்கீகரிக்கப்பட்ட மருத்துவமனைகளில் பட்டியலிட்ட சிகிச்சைகளுக்கு ஆண்டுக்கு ₹5 லட்சம் வரை, ஒப்புதல் பெற்ற தொகுப்பு விதிக்கு உட்பட்டு. இது பணமில்லா மருத்துவ சிகிச்சை; விண்ணப்பதாரருக்கு பணமாக வழங்கப்படுவதல்ல.",
+      "hi": "नामांकित पात्र परिवार के लिए सूचीबद्ध अस्पतालों में स्वीकृत पैकेज के अंतर्गत सूचीबद्ध प्रक्रियाओं हेतु सालाना ₹5 लाख तक कवरेज। यह कैशलेस चिकित्सा है, आवेदक को नकद भुगतान नहीं।"
+    }
+  },
+  {
+    "scheme": "ddu-gky",
+    "id": "ddu-gky-requirements",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://ncs.gov.in/deenDayalGrameenScheme",
+    "section": "Who can join / requirements",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Funded, placement-linked skill training for eligible poor rural youth; normal entry age 15–35, with up to 45 for specified groups. Admission depends on household proof, course rules and seat availability; no individual job or cash guarantee.",
+      "ta": "தகுதியான ஏழைக் கிராமப்புற இளைஞர்களுக்கு வேலைவாய்ப்பு சார்ந்த இலவசத் திறன் பயிற்சி. வழக்கமான வயது 15–35; குறிப்பிடப்பட்ட பிரிவுகளுக்கு 45 வரை சலுகை. குடும்ப ஆதாரம், பாட விதி, இடம் பொருந்த வேண்டும்; வேலை/பணம் உத்தரவாதமில்லை.",
+      "hi": "पात्र गरीब ग्रामीण युवाओं के लिए नि:शुल्क प्लेसमेंट-सम्बद्ध कौशल प्रशिक्षण; सामान्य आयु 15–35, निर्दिष्ट समूहों के लिए 45 तक। परिवार प्रमाण, कोर्स नियम व सीट पर प्रवेश निर्भर; नौकरी या नकद की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "ddu-gky",
+    "id": "ddu-gky-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://ncs.gov.in/deenDayalGrameenScheme",
+    "section": "Documents to keep ready",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Photo identity and age proof; Rural residence proof and one accepted poor-household proof such as BPL/AAY ration card, eligible MGNREGS work record or DAY-NRLM SHG membership; Photo, mobile phone and bank/passbook details; Education documents for the job role; applicable category/disability proof; Parent or guardian consent if under 18; current training-centre form",
+      "ta": "புகைப்பட அடையாளம், வயதுச் சான்று; கிராமப்புற வசிப்பிடச் சான்று மற்றும் BPL/AAY குடும்ப அட்டை, தகுதியான MGNREGS வேலைப் பதிவு அல்லது DAY-NRLM குழு உறுப்பினர் போன்ற ஓர் ஏழைக் குடும்ப ஆதாரம்; புகைப்படம், கைபேசி, வங்கிப் புத்தகம்/கணக்கு விவரம்; தொழில் பிரிவுக்கான கல்விச் சான்று மற்றும் பொருந்தும் பிரிவு/மாற்றுத்திறன் சான்று; 18 வயதுக்குக் கீழ் பெற்றோர்/பாதுகாவலர் ஒப்புதல்; பயிற்சி மையத்தின் தற்போதைய படிவம்",
+      "hi": "फोटो पहचान और आयु प्रमाण; ग्रामीण निवास प्रमाण व एक स्वीकार्य गरीबी प्रमाण, जैसे BPL/AAY राशन कार्ड, पात्र MGNREGS कार्य रिकॉर्ड या DAY-NRLM SHG सदस्यता; फोटो, मोबाइल और बैंक/पासबुक विवरण; जॉब रोल की शिक्षा तथा लागू श्रेणी/दिव्यांगता प्रमाण; 18 वर्ष से कम आयु पर अभिभावक सहमति; प्रशिक्षण केंद्र का वर्तमान फॉर्म"
+    }
+  },
+  {
+    "scheme": "ddu-gky",
+    "id": "ddu-gky-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://ncs.gov.in/deenDayalGrameenScheme",
+    "section": "Official application steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register interest on Kaushal Bharat or contact the rural livelihood mission/block office. Find an authorised course and active training centre, attend counselling. Provide relevant proofs; training centre verifies eligibility and available seats.",
+      "ta": "Kaushal Bharat தளத்தில் ஆர்வத்தைப் பதிவு செய்யவும் அல்லது ஊரக வாழ்வாதார இயக்கம்/வட்டத்தை அணுகவும். அங்கீகரிக்கப்பட்ட பாடமும் செயல்படும் மையமும் தேடி ஆலோசனையில் கலந்து கொள்ளவும். பொருந்தும் சான்றுகளை அளிக்கவும்; மையம் தகுதியையும் இடங்களையும் சரிபார்க்கும்.",
+      "hi": "Kaushal Bharat पर रुचि दर्ज करें या ग्रामीण आजीविका मिशन/ब्लॉक कार्यालय से संपर्क करें। अधिकृत कोर्स और सक्रिय प्रशिक्षण केंद्र खोजकर काउंसलिंग में जाएँ। प्रमाण दें; केंद्र पात्रता और उपलब्ध सीटों की जाँच करेगा।"
+    }
+  },
+  {
+    "scheme": "rseti",
+    "id": "rseti-requirements",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://ncs.gov.in/ruralSelfEmploymentScheme",
+    "section": "Who can join / requirements",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Free district-level skills and entrepreneurship courses for rural unemployed or underemployed persons, normally aged 18–50. Older local guidance may show 45; confirm course and seats. Training does not guarantee a loan, job or grant.",
+      "ta": "கிராமப்புற வேலையற்ற அல்லது குறைவான வேலை உள்ளவர்களுக்கு இலவச மாவட்ட திறன்/தொழில்முனைவு பயிற்சி; வழக்கமாக 18–50 வயது. பழைய உள்ளூர் விதியில் 45 இருக்கலாம்; பாடம், இடம் உறுதி செய்யவும். கடன், வேலை அல்லது மானியம் உத்தரவாதமல்ல.",
+      "hi": "ग्रामीण बेरोजगार या अल्परोजगार व्यक्तियों के लिए नि:शुल्क जिला कौशल/उद्यमिता प्रशिक्षण, सामान्य आयु 18–50। पुरानी स्थानीय जानकारी 45 दर्शा सकती है; कोर्स और सीट जाँचें। ऋण, नौकरी या अनुदान की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "rseti",
+    "id": "rseti-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://ncs.gov.in/ruralSelfEmploymentScheme",
+    "section": "Documents to keep ready",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar, photo and age proof; Mobile number and bank passbook; Rural residence proof such as ration card, domicile or MGNREGS card; Applicable rural-poor/SHG proof or category/disability certificate; Course-specific education proof and planned livelihood details when asked",
+      "ta": "ஆதார், புகைப்படம், வயதுச் சான்று; கைபேசி எண் மற்றும் வங்கிப் புத்தகம்; ரேஷன் அட்டை, வசிப்பிடச் சான்று அல்லது MGNREGS அட்டை போன்ற கிராமப்புற ஆதாரம்; பொருந்தும் ஏழைக் குடும்ப/SHG அல்லது பிரிவு/மாற்றுத்திறன் சான்று; கேட்கப்பட்ட பாடக் கல்விச் சான்று மற்றும் திட்டமிட்ட வாழ்வாதார விவரம்",
+      "hi": "आधार, फोटो और आयु प्रमाण; मोबाइल नंबर और बैंक पासबुक; राशन कार्ड, निवास या MGNREGS कार्ड जैसा ग्रामीण निवास प्रमाण; लागू ग्रामीण गरीबी/SHG या श्रेणी/दिव्यांगता प्रमाण; कोर्स की शिक्षा और माँगी गई प्रस्तावित आजीविका जानकारी"
+    }
+  },
+  {
+    "scheme": "rseti",
+    "id": "rseti-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://ncs.gov.in/ruralSelfEmploymentScheme",
+    "section": "Official application steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register interest via Kaushal Panjee/UMANG or contact your district RSETI or lead bank. Select a livelihood trade and attend counselling. Submit relevant proofs and complete the institute's course-specific assessment.",
+      "ta": "Kaushal Panjee/UMANG வழியாக பதிவு செய்யவும் அல்லது மாவட்ட RSETI/முன்னோடி வங்கியை அணுகவும். வாழ்வாதாரத் தொழிலைத் தேர்ந்தெடுத்து ஆலோசனையில் கலந்து கொள்ளவும். பொருந்தும் சான்றுகளை அளித்து பாடத்திற்கான மதிப்பீட்டை முடிக்கவும்.",
+      "hi": "Kaushal Panjee/UMANG से रुचि दर्ज करें या जिला RSETI/लीड बैंक से संपर्क करें। आजीविका ट्रेड चुनें और काउंसलिंग में जाएँ। प्रमाण देकर संस्थान का कोर्स-विशिष्ट चयन पूरा करें।"
+    }
+  },
+  {
+    "scheme": "day-nrlm-shg",
+    "id": "day-nrlm-shg-requirements",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://ncs.gov.in/deenDayalAntyodayScheme",
+    "section": "Who can join / requirements",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Rural women from poor or vulnerable households can be mobilised into Self-Help Groups for savings, training and group credit. Revolving and community funds are assessed for eligible groups, not automatic cash per person. Other special-group routes exist.",
+      "ta": "ஏழை அல்லது பாதிக்கப்படக்கூடிய கிராமப்புறக் குடும்பப் பெண்கள் சுயஉதவிக் குழுவில் சேர்ந்து சேமிப்பு, பயிற்சி மற்றும் குழுக் கடன் பெறலாம். சுழற்சி/சமூக நிதி தகுதியான குழுவுக்கே மதிப்பிடப்படும்; தனிநபர் தானியக்கப் பணமல்ல. பிற சிறப்புப் பிரிவு வழிகளும் உள்ளன.",
+      "hi": "गरीब या कमजोर ग्रामीण परिवारों की महिलाएँ बचत, प्रशिक्षण और समूह ऋण हेतु SHG में जुड़ सकती हैं। रिवॉल्विंग/सामुदायिक निधि पात्र समूहों के लिए है, प्रति व्यक्ति स्वतः नकद नहीं। अन्य विशेष समूह मार्ग भी हैं।"
+    }
+  },
+  {
+    "scheme": "day-nrlm-shg",
+    "id": "day-nrlm-shg-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://ncs.gov.in/deenDayalAntyodayScheme",
+    "section": "Documents to keep ready",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Accepted ID, rural residence and household/ration record; Photo and contact information; applicable bank/post office details; Existing group membership details if joining an eligible group; For SHG bank account: group resolution, member list, minutes and office-bearer KYC; For group financing: fund/loan application, bank/passbook, group savings/repayment records and livelihood plan as applicable",
+      "ta": "ஏற்கப்படும் அடையாளம், கிராமப்புற வசிப்பிடம் மற்றும் குடும்ப/ரேஷன் ஆவணம்; புகைப்படம், தொடர்பு மற்றும் பொருந்தும் வங்கி/அஞ்சல் கணக்கு விவரம்; குழுவில் இருந்தால் உறுப்பினர் விவரம்; குழு வங்கி கணக்கிற்கு தீர்மானம், உறுப்பினர் பட்டியல், கூட்டக் குறிப்புகள் மற்றும் நிர்வாகி KYC; குழு நிதிக்கு விண்ணப்பம், வங்கி/புத்தகம், சேமிப்பு/திருப்பிச் செலுத்தும் பதிவு மற்றும் பொருந்தும் வாழ்வாதாரத் திட்டம்",
+      "hi": "स्वीकृत पहचान, ग्रामीण निवास और परिवार/राशन रिकॉर्ड; फोटो व संपर्क; लागू बैंक/डाक खाता विवरण; समूह में होने पर सदस्यता विवरण; SHG खाता हेतु समूह प्रस्ताव, सदस्य सूची, बैठक विवरण और पदाधिकारी KYC; समूह वित्त हेतु आवेदन, बैंक/पासबुक, बचत/चुकौती रिकॉर्ड और लागू आजीविका योजना"
+    }
+  },
+  {
+    "scheme": "day-nrlm-shg",
+    "id": "day-nrlm-shg-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://ncs.gov.in/deenDayalAntyodayScheme",
+    "section": "Official application steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Contact the nearest women’s SHG, Village Organisation, Gram Panchayat or Block/District Rural Livelihood Mission. Have household eligibility checked; join/form a group and complete membership and bank steps. Group members save and keep records; eligible group applications are assessed by mission/federation/bank.",
+      "ta": "அருகிலுள்ள மகளிர் குழு, கிராம அமைப்பு, ஊராட்சி அல்லது வட்ட/மாவட்ட ஊரக வாழ்வாதார இயக்கத்தை அணுகவும். குடும்பத் தகுதியை உறுதி செய்து குழுவில் சேர்ந்து உறுப்பினர்/வங்கி நடைமுறை முடிக்கவும். குழு சேமித்து பதிவுகளை வைத்திருக்கும்; தகுதியான குழு விண்ணப்பம் இயக்கம்/கூட்டமைப்பு/வங்கியால் மதிப்பிடப்படும்.",
+      "hi": "नज़दीकी महिला SHG, ग्राम संगठन, पंचायत या ब्लॉक/जिला ग्रामीण आजीविका मिशन से संपर्क करें। परिवार पात्रता जाँचकर समूह में जुड़ें और सदस्यता/बैंक प्रक्रिया पूरी करें। समूह बचत व रिकॉर्ड रखता है; मिशन/संघ/बैंक पात्र समूह आवेदन का आकलन करता है।"
+    }
+  },
+  {
+    "scheme": "ddu-gky",
+    "id": "ddu-gky-benefits",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://ncs.gov.in/deenDayalGrameenScheme",
+    "section": "Benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government-funded training and assessment, approved residential boarding/lodging, certification and placement support. No guaranteed employment or standard cash amount.",
+      "ta": "அரசு செலவில் பயிற்சி/மதிப்பீடு, அங்கீகரித்த தங்கும் பயிற்சிக்கு உணவு மற்றும் தங்குமிடம், சான்றிதழ் மற்றும் வேலைவாய்ப்பு உதவி; உறுதியான வேலை அல்லது பொதுவான பணத் தொகை இல்லை.",
+      "hi": "सरकारी वित्तपोषित प्रशिक्षण/मूल्यांकन, स्वीकृत आवासीय कोर्स में भोजन/आवास, प्रमाणन और प्लेसमेंट सहायता; निश्चित नौकरी या नकद राशि नहीं।"
+    }
+  },
+  {
+    "scheme": "rseti",
+    "id": "rseti-benefits",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://ncs.gov.in/ruralSelfEmploymentScheme",
+    "section": "Benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Free practical skill and self-employment training, approved residential accommodation, assessment/certificate and mentoring. Bank loan requires separate appraisal.",
+      "ta": "இலவச நடைமுறை திறன்/சுயதொழில் பயிற்சி, அங்கீகரித்த தங்கும் பயிற்சி வசதி, மதிப்பீடு/சான்றிதழ், வழிகாட்டுதல்; வங்கிக் கடனுக்கு தனி மதிப்பீடு வேண்டும்.",
+      "hi": "निःशुल्क व्यावहारिक कौशल/स्वरोजगार प्रशिक्षण, अनुमोदित आवासीय सुविधा, मूल्यांकन/प्रमाणपत्र और मार्गदर्शन; बैंक ऋण का अलग मूल्यांकन।"
+    }
+  },
+  {
+    "scheme": "day-nrlm-shg",
+    "id": "day-nrlm-shg-benefits",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://ncs.gov.in/deenDayalAntyodayScheme",
+    "section": "Benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The official NCS overview describes a revolving fund of ₹20,000–₹30,000 per eligible SHG and community investment fund up to ₹2.5 lakh per SHG, assessed through mission arrangements; these are group funds, not direct individual cash.",
+      "ta": "NCS வழிகாட்டியில் தகுதியான சுயஉதவிக் குழுவிற்கு ₹20,000–₹30,000 சுழற்சி நிதி, குழுவிற்கு ₹2.5 லட்சம் வரை சமூக முதலீட்டு நிதி இயக்க விதிப்படி மதிப்பிடப்படும்; தனிநபருக்கான நேரடிப் பணமல்ல.",
+      "hi": "NCS विवरण में पात्र SHG के लिए ₹20,000–₹30,000 रिवॉल्विंग फंड और प्रति SHG ₹2.5 लाख तक सामुदायिक निवेश निधि मिशन प्रक्रिया के अधीन है; ये समूह निधियाँ हैं, व्यक्तिगत नकद नहीं।"
+    }
   }
 ];

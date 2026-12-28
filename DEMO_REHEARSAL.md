@@ -74,3 +74,9 @@ verified catalog data; a live LLM is not required for this rehearsal.
   deployed release, check its version and PDF, verify any newly reported
   issue, and keep a local manual fallback. Record outstanding limitations
   rather than guaranteeing zero bugs.
+
+## Free local real-model RAG rehearsal (optional)
+- Install both requirements files and download the pinned model with `python scripts/setup_local_model.py --download`; allow disk space and time for the 1.8 GB file.
+- Run `python scripts/verify_local_rag.py` to prove the model actually orders retrieved evidence in all three supported locales without AWS.
+- Run `START_JANMITRA_LOCAL_RAG.cmd` (or `python scripts/run_local_rag.py`). Enter a synthetic profile; on main results, paste the temporary local key from the launcher into the source-backed overview, then tap to retrieve and organize evidence. Confirm the displayed mode says AI-organized official evidence, and open the source links as appropriate. Keep the terminal open; Ctrl+C stops both local servers.
+- Local CPU inference may take up to two minutes on the first request. Do not confuse local model ordering with the public Render retrieval-only site or unrestricted free-form generation. No AWS keys, subscription or paid calls are required. Physical laptop microphone and actual video playback remain manual checks.

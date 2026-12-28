@@ -9,6 +9,7 @@ const CITIZEN_COPY = {
 };
 const citizenCopy = lang => CITIZEN_COPY[lang] || CITIZEN_COPY.en;
 const FOLLOW_FIELDS = {
+ residence:{id:'residence',key:'residence',q:{en:'Do you live in a rural (village) or urban (town/city) area?',ta:'கிராமப்புறத்தில் வசிக்கிறீர்களா அல்லது நகர்ப்புறத்தில் வசிக்கிறீர்களா?',hi:'क्या आप ग्रामीण (गाँव) या शहरी (नगर) क्षेत्र में रहते हैं?'}},
  income:{id:'income',key:'annualFamilyIncome',q:{en:'What is your annual family income in rupees?',ta:'உங்கள் குடும்ப ஆண்டு வருமானம் எவ்வளவு ரூபாய்?',hi:'आपकी वार्षिक पारिवारिक आय कितने रुपये है?'}},
  govtSchoolHistory:{id:'govtschool',key:'govtSchoolHistory',q:{en:'Which type of school did you study in throughout classes 6–12: government, Tamil-medium government-aided, or other?',ta:'6 முதல் 12 வரை எந்த வகைப் பள்ளியில் படித்தீர்கள்: அரசுப் பள்ளி, அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி அல்லது பிற பள்ளியா?',hi:'कक्षा 6–12 में किस प्रकार के स्कूल में पढ़े: सरकारी, तमिल माध्यम सहायता प्राप्त या अन्य?'}},
  firstGraduate:{id:'firstgraduate',key:'firstGraduate',q:{en:'Are you the first graduate in your family?',ta:'நீங்கள் குடும்பத்தின் முதல் பட்டதாரியா?',hi:'क्या आप अपने परिवार के पहले स्नातक हैं?'}},
@@ -109,6 +110,7 @@ function makeSmartFollowUp(lang) {
 }
 function parseFollowUpAnswer(key,text,control) {
     if (key==='income') return parseAnnualFamilyIncome(text,{bare:true});
+    if (key==='residence') return parseResidence(text,{bare:true});
     const input=text.trim().toLocaleLowerCase().replace(/[.!?।]+$/u,'');
     if(key==='govtSchoolHistory'){
         // A yes/no response to a three-way school type question is ambiguous.

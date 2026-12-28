@@ -310,7 +310,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),153);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),156);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -686,4 +686,15 @@ test('new enterprise and street vendor routes require explicit scheme-specific a
  const a=read('SCHEME_GUIDES["pmjjby"]'),b=read('SCHEME_GUIDES["pmsby"]');
  assert.match(a.documents.en.join(' '),/life insurance/);assert.match(b.documents.en.join(' '),/accident insurance/);
  assert.notEqual(a.documentsSourceUrl,b.documentsSourceUrl);
+});
+
+test('rural skills and livelihood routes require rural residence and never guarantee admission',()=>{
+ for(const id of ['ddu-gky','rseti','day-nrlm-shg']){
+  const check=residence=>read('checkEligibility('+JSON.stringify({age:25,occupation:'unemployed',gender:'female',residence})+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+  assert.equal(check('urban').status,'not_eligible',id);
+  assert.equal(check('rural').status,'verify_official',id);
+  assert.equal(check(null).status,'need_more_info',id);
+  assert.ok(check(null).missing_fields.includes('residence'),id);
+ }
+ assert.equal(read('checkEligibility({age:46,occupation:"unemployed",gender:"female",residence:"rural"},VERIFIED_SCHEMES["ddu-gky"],"en").status'),'not_eligible');
 });

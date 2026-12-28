@@ -6,8 +6,8 @@ for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-g
 const read=x=>vm.runInContext(x,ctx);
 test('retrieval orders exact role and state before unrelated records without dropping any',()=>{
  const result=read('RecommendationRetrieval.retrieve({state:"Tamil Nadu",occupation:"daily-wage-worker",name:"DO NOT RETRIEVE"},VERIFIED_SCHEMES,JANMITRA_OFFICIAL_EVIDENCE)');
- assert.equal(result.length,153);
- assert.equal(new Set(result.map(x=>x.id)).size,153);
+ assert.equal(result.length,156);
+ assert.equal(new Set(result.map(x=>x.id)).size,156);
  assert.equal(result[0].retrieval.roleMatch,true);
  assert.equal(result[0].retrieval.stateMatch,true);
  assert.equal(result.find(x=>x.id==='pm-kisan').retrieval.roleConflict,true);
@@ -20,7 +20,7 @@ test('retrieval never changes rule eligibility or removes screenable records acr
   const r=read('evaluateDemoSchemes('+JSON.stringify(p)+','+JSON.stringify(lang)+')');
   const expected=read('Object.entries(VERIFIED_SCHEMES).filter(([,s])=>!s.browseOnly).map(([id,s])=>({id,result:checkEligibility('+JSON.stringify(p)+',s,'+JSON.stringify(lang)+')}))');
   const flatten=[...r.eligible,...r.notEligible,...r.needsInfo,...r.verifyOfficial];
-  assert.equal(r.catalogCount,153);assert.equal(flatten.length,expected.length);
+  assert.equal(r.catalogCount,156);assert.equal(flatten.length,expected.length);
   assert.equal(r.evaluatedCount,expected.length);
   const a=new Map(flatten.map(x=>[x.id,x.result]));
   for(const e of expected) assert.equal(JSON.stringify(a.get(e.id)),JSON.stringify(e.result),occupation+' '+state+' '+e.id);
@@ -89,4 +89,37 @@ test('new official PMUY, Maandhan and MUDRA evidence keeps scheme-specific condi
  assert.equal(result.eligible,false);
  assert.equal(result.status,'verify_official');
  assert.ok(result.unchecked_fields.includes('household'));
+});
+
+test('health and unemployment evidence separate different routes and document certainty',()=>{
+ for(const id of ['tn-cmchis','tn-unemployment-assistance','tn-disability-unemployment-assistance','employees-state-insurance']){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.equal(g.documentsChecked,'2026-12-29');
+  assert.ok(g.documentsSourceUrl);
+  for(const lang of ['en','ta','hi']) assert.ok(g.documents[lang].length>=3);
+  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+').length')>=3);
+ }
+ const ua=read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="tn-ua-rules").summary.en');
+ const dua=read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="tn-dua-rules").summary.en');
+ assert.match(ua,/Professional degree holders/);
+ assert.match(dua,/no upper age or parental income limit/);
+ assert.equal(read('SCHEME_GUIDES["tn-unemployment-assistance"].documentEvidence'),'partial');
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="cmchis-conflict").summary.en'),/₹72,000.*₹1,20,000/);
+ assert.equal(read('SCHEME_GUIDES["tn-cmchis"].documentEvidence'),'published');
+ assert.match(read('SCHEME_GUIDES["employees-state-insurance"].documents.en.join(" ")'),/voluntary/i);
+});
+
+test('three new rural schemes have separate official documents and complete localised evidence',()=>{
+ for(const id of ['ddu-gky','rseti','day-nrlm-shg']){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.equal(g.documentEvidence,'partial');
+  assert.equal(g.documentsChecked,'2026-12-29');
+  for(const lang of ['en','ta','hi']) assert.ok(g.documents[lang].length>=5);
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+')');
+  assert.equal(rows.length,4);assert.ok(rows.every(r=>r.summary.en&&r.summary.ta&&r.summary.hi));
+ }
+ assert.match(read('SCHEME_GUIDES["day-nrlm-shg"].documents.en.join(" ")'),/group resolution/);
+ assert.match(read('SCHEME_GUIDES["ddu-gky"].documents.en.join(" ")'),/guardian consent/);
+ assert.doesNotMatch(read('SCHEME_GUIDES.rseti.documents.en.join(" ")'),/guardian consent/);
+ assert.equal(read('parseFollowUpAnswer("residence","நகரம்",null)'),'urban');
 });

@@ -1945,3 +1945,132 @@ const CENTRAL_DETAIL_DEC29={
   }
 };
 for (const [id,detail] of Object.entries(CENTRAL_DETAIL_DEC29)) Object.assign(SCHEME_GUIDES[id],detail);
+
+const HEALTH_EMPLOYMENT_DOCS_DEC29={
+  "tn-cmchis": {
+    "sourceUrl": "https://www.cmchistn.com/eligibility",
+    "documentsSourceUrl": "https://www.cmchistn.com/eligibility",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "General Category Requirements for CMCHIS",
+    "documents": {
+      "en": [
+        "VAO-issued income certificate",
+        "Family ration card listing eligible family members",
+        "Aadhaar card as specified for enrolment"
+      ],
+      "ta": [
+        "VAO வழங்கிய வருமானச் சான்று",
+        "தகுதியான குடும்ப உறுப்பினர்களின் பெயர் உள்ள குடும்ப அட்டை",
+        "பதிவிற்கு குறிப்பிடப்பட்ட ஆதார் அட்டை"
+      ],
+      "hi": [
+        "VAO द्वारा जारी आय प्रमाणपत्र",
+        "पात्र परिवार सदस्यों वाला राशन कार्ड",
+        "नामांकन हेतु निर्दिष्ट आधार कार्ड"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Obtain VAO income certificate and check family ration card.",
+        "Visit the district Collectorate CMCHIS card centre with Aadhaar for verification. The eligibility checker and GO-backed page show different income limits; confirm the current rule with the centre.",
+        "Check your enrolment, approved hospital and package before treatment."
+      ],
+      "ta": [
+        "VAO வருமானச் சான்று பெற்று குடும்ப அட்டையைச் சரிபார்க்கவும்.",
+        "ஆதாருடன் மாவட்ட ஆட்சியர் அலுவலக CMCHIS அட்டை மையத்தில் சரிபார்க்கவும். இணையச் சரிபார்ப்பும் அரசாணை ஆதாரப் பக்கமும் வேறு வருமான வரம்புகளைக் காட்டுகின்றன; நடப்பு விதியை மையத்தில் உறுதிசெய்யவும்.",
+        "சிகிச்சைக்கு முன் பதிவு, அங்கீகரிக்கப்பட்ட மருத்துவமனை மற்றும் தொகுப்பை உறுதி செய்யவும்."
+      ],
+      "hi": [
+        "VAO आय प्रमाणपत्र लें और परिवार राशन कार्ड जाँचें।",
+        "आधार के साथ जिला कलेक्ट्रेट के CMCHIS कार्ड केंद्र में सत्यापन कराएँ। ऑनलाइन जाँच और GO आधारित पृष्ठ में अलग आय सीमाएँ हैं; वर्तमान नियम केंद्र से पूछें।",
+        "उपचार से पहले नामांकन, सूचीबद्ध अस्पताल और पैकेज जाँचें।"
+      ]
+    }
+  },
+  "tn-unemployment-assistance": {
+    "sourceUrl": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "documentsSourceUrl": "https://tiruvarur.nic.in/departments/district-employment-office/",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Un-Employment Relief Scheme (older district guidance; confirm current enclosures)",
+    "documents": {
+      "en": [
+        "Completed prescribed application with recent photo",
+        "VAO/RI income certificate; confirm current income rule with the district centre",
+        "Original education qualification certificates",
+        "Bank passbook in applicant’s name",
+        "Live employment registration card",
+        "Applicable SC/ST age-relaxation proof, if requested; confirm current form checklist"
+      ],
+      "ta": [
+        "அண்மை புகைப்படத்துடன் நிர்ணயித்த விண்ணப்பம்",
+        "VAO/RI வருமானச் சான்று; நடப்பு வருமான விதியை மாவட்ட மையத்தில் உறுதி செய்யவும்",
+        "அசல் கல்வித் தகுதி சான்றுகள்",
+        "விண்ணப்பதாரர் பெயரில் வங்கிப் புத்தகம்",
+        "நடப்பு வேலைவாய்ப்பு பதிவு அட்டை",
+        "பொருந்தினால் SC/ST வயது சலுகை ஆவணம்; நடப்பு படிவப் பட்டியல் கேளுங்கள்"
+      ],
+      "hi": [
+        "हाल की फोटो सहित निर्धारित आवेदन",
+        "VAO/RI आय प्रमाण; वर्तमान आय नियम जिला केंद्र से पुष्टि करें",
+        "मूल शैक्षिक योग्यता प्रमाणपत्र",
+        "आवेदक के नाम बैंक पासबुक",
+        "लाइव रोजगार पंजीकरण कार्ड",
+        "माँगे जाने पर लागू SC/ST आयु छूट प्रमाण; वर्तमान फॉर्म सूची जाँचें"
+      ]
+    }
+  },
+  "tn-disability-unemployment-assistance": {
+    "sourceUrl": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "documentsSourceUrl": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Differently Abled Assistance / How to avail; full list not published",
+    "documents": {
+      "en": [
+        "Prescribed disability-specific assistance application from district centre",
+        "Proof of live employment registration for at least one year",
+        "Ask the centre which disability and education certificates the current form requires; do not assume a general document checklist"
+      ],
+      "ta": [
+        "மாவட்ட மையத்தில் மாற்றுத்திறனாளர் சிறப்பு உதவிப் படிவம்",
+        "குறைந்தது ஒரு ஆண்டு நடப்பு வேலைவாய்ப்பு பதிவுக்கான சான்று",
+        "நடப்பு படிவத்திற்கு எந்த மாற்றுத்திறன் மற்றும் கல்விச் சான்றுகள் தேவை என்பதை மையத்தில் கேட்கவும்; பொதுப் பட்டியலை ஊகிக்க வேண்டாம்"
+      ],
+      "hi": [
+        "जिला केंद्र से निर्धारित दिव्यांग सहायता आवेदन",
+        "कम से कम एक वर्ष लाइव रोजगार पंजीकरण का प्रमाण",
+        "वर्तमान फॉर्म में आवश्यक दिव्यांगता और शिक्षा प्रमाणपत्र केंद्र से पूछें; सामान्य सूची न मानें"
+      ]
+    }
+  },
+  "employees-state-insurance": {
+    "sourceUrl": "https://esic.gov.in/attachments/citizens_charter/citizens_charter_1751627535.pdf#page=41",
+    "documentsSourceUrl": "https://www.esic.gov.in/attachments/publicationfile/6f673bcd3d6110170f790d2909767b4f.pdf#page=4",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "ESIC Guide for Employers: registration and e-Pehchan card",
+    "documents": {
+      "en": [
+        "Existing unique ESIC insurance number or e-Pehchan card",
+        "Insured person and family photos on the downloaded e-Pehchan, countersigned as government guidance specifies",
+        "Aadhaar seeding is voluntary; verify official identification route with ESIC",
+        "Benefit-specific medical/claim or employer records as requested by the official ESIC portal"
+      ],
+      "ta": [
+        "ஏற்கெனவே உள்ள தனித்த ESIC காப்பீட்டு எண் அல்லது e-Pehchan அட்டை",
+        "பதிவிறக்கிய e-Pehchan அட்டையில் காப்பீட்டாளர் மற்றும் குடும்ப புகைப்படங்கள்; அரசு வழிகாட்டியபடி எதிர் கையொப்பம்",
+        "ஆதார் இணைப்பு விருப்பமானது; ESICல் அதிகாரப்பூர்வ அடையாள வழியை உறுதிசெய்யவும்",
+        "அரசு ESIC தளம் கேட்கும் பயன் சார்ந்த மருத்துவ/கோரிக்கை அல்லது பணிப்பதிவுகள்"
+      ],
+      "hi": [
+        "मौजूदा विशिष्ट ESIC बीमा नंबर या e-Pehchan कार्ड",
+        "डाउनलोड किए e-Pehchan पर बीमित व्यक्ति व परिवार की फोटो और सरकारी मार्गदर्शन अनुसार प्रतिहस्ताक्षर",
+        "आधार सीडिंग स्वैच्छिक है; आधिकारिक पहचान मार्ग ESIC से जाँचें",
+        "सरकारी ESIC पोर्टल द्वारा माँगे गए लाभ-विशिष्ट चिकित्सा/दावा या नियोक्ता रिकॉर्ड"
+      ]
+    }
+  }
+};
+for(const [id,detail] of Object.entries(HEALTH_EMPLOYMENT_DOCS_DEC29)) Object.assign(SCHEME_GUIDES[id],detail);

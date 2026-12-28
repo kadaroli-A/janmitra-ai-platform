@@ -69,3 +69,21 @@ class MainRagTests(unittest.TestCase):
         with patch.dict(os.environ,{**self.env,"JANMITRA_MAIN_RAG_MODEL_ID":""}), patch.object(api,"main_rag_client") as provider:
             self.assertEqual(self.post(header=self.header).json()["mode"],"retrieval")
             provider.assert_not_called()
+
+    def test_free_local_model_batch_never_invokes_aws(self):
+        env={**self.env, "JANMITRA_MAIN_RAG_PROVIDER":"local", "JANMITRA_LOCAL_MODEL_PATH":"local-test.gguf",
+             "JANMITRA_MAIN_RAG_MODEL_ID":""}
+        items,_=main_rag.collect(main_rag.MainRecommendationQuery(**self.query))
+        order={sid:[r["id"] for r in reversed(rows)] for sid,rows in items.items()}
+        with patch.dict(os.environ,env), patch.object(main_rag,"_attempts",0), \
+                patch("backend.local_rag.order_main_local",return_value=order) as local, patch.object(api,"main_rag_client") as aws, patch.object(api,"aws_client") as legacy:
+            self.assertEqual(self.post().json()["mode"],"retrieval")
+            local.assert_not_called()
+            d=self.post(header=self.header).json()
+            self.assertEqual(d["mode"],"model_selected")
+            self.assertEqual(d["items"],main_rag.render_items({sid:list(reversed(rows)) for sid,rows in items.items()}))
+            local.assert_called_once()
+            aws.assert_not_called()
+            legacy.assert_not_called()
+            local.return_value={"invalid":["bogus"]}
+            self.assertEqual(self.post(header=self.header).json()["mode"],"retrieval")
