@@ -759,7 +759,8 @@ for (const item of SCHEME_EXPANSION) {
         sourceUrl: item.officialUrl,
         apply: item.apply,
         documents: item.documents,
-        documentsSourceUrl: item.documentsSourceUrl
+        documentsSourceUrl: item.documentsSourceUrl,
+        documentEvidence: item.documentEvidence
     };
 }
 

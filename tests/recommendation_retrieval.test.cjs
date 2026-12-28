@@ -35,3 +35,14 @@ test('indexed evidence is scheme-scoped, localized and selected by checked topic
  const bad=read('RecommendationRetrieval.retrieve({state:"Tamil Nadu",occupation:"farmer"},VERIFIED_SCHEMES,[{scheme:"pm-kisan",topics:["eligibility"],summary:{en:"untrusted"},url:"javascript:alert(1)"}]).find(x=>x.id==="pm-kisan").retrieval.passages.length');
  assert.equal(bad,0);
 });
+test('TWEES evidence and scheme-specific official document list are distinct',()=>{
+ const guide=read('SCHEME_GUIDES["tn-twees"]');
+ assert.equal(guide.documentEvidence,'published');
+ assert.match(guide.documentsSourceUrl,/twees_faqs\.pdf/);
+ assert.equal(guide.documents.en.length,10);
+ assert.ok(guide.documents.en.some(d=>d.includes('optional')));
+ assert.ok(guide.documents.en.some(d=>d.includes('only special-category')));
+ const chunks=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==="tn-twees")');
+ assert.equal(chunks.length,6);
+ assert.ok(chunks.every(c=>c.summary.en&&c.summary.ta&&c.summary.hi));
+});

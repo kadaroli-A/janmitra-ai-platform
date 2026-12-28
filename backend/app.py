@@ -1,6 +1,7 @@
 """Optional JanMitra explanation API. Static intake needs no AWS credentials."""
 
 import json
+import hmac
 import logging
 import os
 import re
@@ -11,7 +12,7 @@ from uuid import uuid4
 
 import boto3
 from botocore.config import Config
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
@@ -19,9 +20,9 @@ from pydantic import BaseModel, Field, field_validator
 # Render may use backend as its root and start uvicorn app:app.
 # Local development uses uvicorn backend.app:app from the repository root.
 if __package__:
-    from .evidence import EvidenceQuery, retrieve, validate_selection
+    from .evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis
 else:
-    from evidence import EvidenceQuery, retrieve, validate_selection
+    from evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="JanMitra AI prototype")
@@ -30,9 +31,9 @@ origins = os.getenv(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
+    allow_origins=list(dict.fromkeys([origin.strip() for origin in origins.split(",") if origin.strip()] + ["https://janmitra-ai-platform.vercel.app"])),
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 AUDIO_DIR = Path(__file__).resolve().parent / "audio"
 AUDIO_NAME = re.compile(r"speech_[a-f0-9]{32}\.mp3")
@@ -177,6 +178,47 @@ def evidence_answer(data: EvidenceQuery):
         except Exception as exc:
             log.warning("Evidence ordering unavailable (%s)", type(exc).__name__)
     return {"mode": mode, "answer": "\n".join(row["text"] for row in candidates), "sources": candidates}
+
+
+def synthesize_recommendation_bedrock(candidates, language):
+    """Generate a cited explanation from public evidence, never a decision."""
+    prompt = (
+        "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n"
+        "Summarize the supplied reviewed public government evidence in the requested language. "
+        "Use only those facts, keep exceptions and uncertainty, never decide a person's eligibility. "
+        "Return JSON array of 1 to 5 objects with keys text and citations (array of passage IDs). "
+        "Every claim must cite its supporting passage IDs. No invented numbers, links, or facts."
+        "<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n"
+        + json.dumps({"language": LANGUAGES[language], "passages": candidates}, ensure_ascii=False)
+        + "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+    )
+    result = aws_client("bedrock-runtime").invoke_model(
+        modelId=os.getenv("JANMITRA_MODEL_ID", "meta.llama3-8b-instruct-v1:0"),
+        body=json.dumps({"prompt": prompt, "max_gen_len": 420, "temperature": 0.0, "top_p": 0.9}),
+        contentType="application/json", accept="application/json",
+    )
+    with result["body"] as stream:
+        return json.loads(json.loads(stream.read())["generation"])
+
+
+@app.post("/recommendation-evidence")
+def recommendation_evidence(data: RecommendationQuery, authorization: str | None = Header(default=None)):
+    """Public retrieval by scheme; metered generation is separately authorized."""
+    candidates = recommendation_passages(data)
+    if not candidates:
+        return {"mode": "abstain", "claims": [], "sources": []}
+    fallback = {"mode": "retrieval", "claims": [{"text": r["text"], "citations": [r["id"]]} for r in candidates], "sources": candidates}
+    token = os.getenv("JANMITRA_RECOMMENDATION_GENERATION_TOKEN", "")
+    enabled = os.getenv("JANMITRA_RECOMMENDATION_GENERATION_ENABLED") == "1"
+    if not enabled or not token or not authorization or not hmac.compare_digest(authorization, "Bearer " + token):
+        return fallback
+    try:
+        claims = validate_synthesis(synthesize_recommendation_bedrock(candidates, data.language), candidates)
+        if claims:
+            return {"mode": "generated", "claims": claims, "sources": candidates}
+    except Exception as exc:
+        log.warning("Recommendation synthesis unavailable (%s)", type(exc).__name__)
+    return fallback
 
 
 @app.get("/audio/{file_name}")

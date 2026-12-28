@@ -491,5 +491,142 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "வாரியப் பதிவு, புதுப்பித்தல், கோரிக்கை சேவைகள் இலவசம் என அரசு தளம் தெரிவிக்கிறது. இச்சேவைகளுக்கு இடைத்தரகரிடம் பணம் தர வேண்டாம்.",
       "hi": "बोर्ड पोर्टल के अनुसार पंजीकरण, नवीनीकरण और दावा सेवाएँ निःशुल्क हैं। इन सेवाओं के लिए बिचौलिए को भुगतान न करें।"
     }
+  },
+  {
+    "scheme": "tn-twees",
+    "id": "twees-eligibility",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://msmeonline.tn.gov.in/twees/pdf/twees_faqs.pdf#page=1",
+    "section": "FAQ 1",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "Tamil Nadu domiciled women entrepreneurs, including transgender applicants, aged 18–55 may apply. The scheme specifies neither a minimum educational qualification nor an income ceiling.",
+      "ta": "தமிழகத்தைச் சேர்ந்த 18–55 வயது பெண்கள் மற்றும் திருநங்கை தொழில்முனைவோர் விண்ணப்பிக்கலாம். குறைந்தபட்ச கல்வித் தகுதியும் வருமான உச்சவரம்பும் இல்லை.",
+      "hi": "तमिलनाडु के निवासी 18–55 वर्ष के महिला और ट्रांसजेंडर उद्यमी आवेदन कर सकते हैं। न्यूनतम शिक्षा या आय सीमा नहीं है।"
+    }
+  },
+  {
+    "scheme": "tn-twees",
+    "id": "twees-new-unit",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://msmeonline.tn.gov.in/twees/pdf/twees_faqs.pdf#page=1",
+    "section": "FAQ 2, 5, 8",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "Only viable new manufacturing, service or trading projects qualify; the KKT top-up exception applies to existing units. Direct crop cultivation, animal husbandry, prohibited MSME activities, and projects consisting solely of working capital are excluded.",
+      "ta": "புதிய உற்பத்தி, சேவை அல்லது வணிகத் திட்டங்கள் மட்டுமே தகுதியானவை; KKT கூடுதல் உதவிக்கு விதிவிலக்கு உண்டு. நேரடிப் பயிர் சாகுபடி, கால்நடை வளர்ப்பு, தடைப்பட்ட தொழில்கள், பணி மூலதனம் மட்டும் கொண்ட திட்டங்கள் விலக்கப்படுகின்றன.",
+      "hi": "केवल व्यवहार्य नए विनिर्माण, सेवा या व्यापार उद्यम पात्र हैं; KKT टॉप-अप अपवाद है। प्रत्यक्ष खेती, पशुपालन, निषिद्ध गतिविधियाँ और केवल कार्यशील पूँजी वाली परियोजनाएँ बाहर हैं।"
+    }
+  },
+  {
+    "scheme": "tn-twees",
+    "id": "twees-finance",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://msmeonline.tn.gov.in/twees/pdf/twees_faqs.pdf#page=2",
+    "section": "FAQ 10–12",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "The project limit is ₹10 lakh. The entrepreneur contributes 5%; the bank finances 95%, which includes the 25% government subsidy. Loan approval and subsidy release are separate steps.",
+      "ta": "திட்ட மதிப்பு அதிகபட்சம் ₹10 லட்சம். தொழில்முனைவோர் 5% செலுத்த வேண்டும்; 25% அரசு மானியம் உள்ளிட்ட 95% வங்கி நிதி. வங்கிக் கடன் ஒப்புதலும் மானிய விடுவிப்பும் தனித்தனி நடவடிக்கைகள்.",
+      "hi": "परियोजना सीमा ₹10 लाख है। उद्यमी 5% देता है; बैंक 95% वित्त देता है, जिसमें 25% सरकारी सब्सिडी शामिल है। ऋण मंजूरी और सब्सिडी वितरण अलग चरण हैं।"
+    }
+  },
+  {
+    "scheme": "tn-twees",
+    "id": "twees-docs-project",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://msmeonline.tn.gov.in/twees/pdf/twees_faqs.pdf#page=2",
+    "section": "FAQ 6 (document checklist)",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "Prepare the business project report, supplier quotation with the supplier GST number, affidavit, and passport photograph. The FAQ marks educational certificates as optional.",
+      "ta": "தொழில் திட்ட அறிக்கை, விற்பனையாளர் GST எண்ணுடன் விலைப்புள்ளி, உறுதிமொழிப் பத்திரம் மற்றும் பாஸ்போர்ட் அளவு புகைப்படம் தயார் செய்யவும். கல்விச் சான்றிதழ்கள் கட்டாயமில்லை என FAQ குறிப்பிடுகிறது.",
+      "hi": "व्यवसाय परियोजना रिपोर्ट, विक्रेता के GST नंबर वाला कोटेशन, शपथपत्र और पासपोर्ट फोटो तैयार करें। FAQ में शैक्षणिक प्रमाणपत्र वैकल्पिक हैं।"
+    }
+  },
+  {
+    "scheme": "tn-twees",
+    "id": "twees-docs-applicant",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://msmeonline.tn.gov.in/twees/pdf/twees_faqs.pdf#page=2",
+    "section": "FAQ 6 (applicant documents)",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "The FAQ lists Aadhaar card, ration card, community certificate and bank passbook. Special-category applicants alone supply the applicable disability, transgender, widow, destitute-widow or BPL certificate. Submit identifiers only on the official portal.",
+      "ta": "ஆதார் அட்டை, குடும்ப அட்டை, சமூகச் சான்றிதழ், வங்கிக் கணக்குப் புத்தகம் ஆகியவை FAQ பட்டியலில் உள்ளன. சிறப்புப் பிரிவினர் மட்டும் பொருந்தும் மாற்றுத்திறனாளர், திருநங்கை, விதவை, ஆதரவற்ற விதவை அல்லது BPL சான்று அளிக்க வேண்டும். அடையாள எண்களை அரசு தளத்தில் மட்டும் அளிக்கவும்.",
+      "hi": "FAQ में आधार, राशन कार्ड, समुदाय प्रमाणपत्र और बैंक पासबुक हैं। केवल विशेष श्रेणी के आवेदक संबंधित दिव्यांग, ट्रांसजेंडर, विधवा, निराश्रित विधवा या BPL प्रमाणपत्र दें। पहचान विवरण केवल आधिकारिक पोर्टल पर दें।"
+    }
+  },
+  {
+    "scheme": "tn-twees",
+    "id": "twees-process",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://msmeonline.tn.gov.in/twees/pdf/twees_flow.pdf#page=1",
+    "section": "Official process flow",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "Submit the online application for district industries centre screening and interview, then bank review. Complete the required skills training and submit its certificate and bank documents. After disbursement, the bank files the subsidy claim; the subsidy is held in a term deposit for three years before loan adjustment.",
+      "ta": "இணைய விண்ணப்பத்துக்கு மாவட்ட தொழில் மையச் சரிபார்ப்பு, நேர்காணல், வங்கி மதிப்பீடு நடைபெறும். தேவையான பயிற்சிச் சான்றையும் வங்கி ஆவணங்களையும் சமர்ப்பிக்கவும். கடன் விடுவித்த பின் வங்கி மானியக் கோரிக்கையை அளிக்கும்; மானியம் மூன்று ஆண்டுகள் வைப்பில் இருந்து கடனில் சரிசெய்யப்படும்.",
+      "hi": "ऑनलाइन आवेदन के बाद जिला उद्योग केंद्र की जाँच व साक्षात्कार तथा बैंक समीक्षा होती है। अनिवार्य प्रशिक्षण पूरा कर प्रमाणपत्र व बैंक दस्तावेज दें। ऋण वितरण के बाद बैंक सब्सिडी दावा करता है; तीन वर्ष की सावधि जमा के बाद राशि ऋण में समायोजित होती है।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-higher-education",
+    "id": "board-edu-specific-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 3, higher education documents and notes",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "Obtain a current-year bonafide certificate showing the registered worker’s ward, course, duration and year, with institution seal. A hostel certificate is needed only for hostellers; student Aadhaar and employment verification also appear in the official checklist. Submit the claim before the academic year ends.",
+      "ta": "பதிவு பெற்ற தொழிலாளரின் குழந்தை, பாடப்பிரிவு, கால அளவு, பயிலும் ஆண்டு மற்றும் கல்வி நிறுவன முத்திரையுடன் நடப்பு ஆண்டின் படிப்புச் சான்றைப் பெறவும். விடுதியில் தங்கினால் மட்டும் விடுதிச் சான்று; மாணவர் ஆதார் மற்றும் பணிச் சரிபார்ப்புச் சான்றும் தேவை. கல்வியாண்டு முடிவதற்கு முன் விண்ணப்பிக்கவும்.",
+      "hi": "चालू शैक्षणिक वर्ष का बोनाफाइड प्रमाणपत्र लें जिसमें पंजीकृत श्रमिक का बच्चा, पाठ्यक्रम, अवधि, वर्ष और संस्थान की मुहर हो। छात्रावास प्रमाणपत्र केवल छात्रावास में रहने वालों के लिए है; छात्र आधार व रोजगार सत्यापन भी सूचीबद्ध हैं। शैक्षणिक वर्ष समाप्त होने से पहले दावा करें।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-maternity",
+    "id": "board-maternity-specific-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 5, maternity documents",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "For the pregnancy-stage claim obtain a government hospital certificate from an officer at least of Civil Assistant Surgeon rank during months 7–9. For the post-delivery claim submit the child’s birth certificate within months 2–5; for miscarriage or termination the specified government doctor certificate applies. Employment verification is also required.",
+      "ta": "கர்ப்பத்தின் 7–9 மாதத்தில் அரசு மருத்துவமனை உதவி சிவில் சர்ஜன் தரத்துக்கு குறையாத மருத்துவரின் சான்று பெறவும். குழந்தை பிறந்த 2–5 மாதங்களில் பிறப்புச் சான்றுடன் விண்ணப்பிக்கவும்; கருச்சிதைவு அல்லது கருக்கலைப்புக்கு குறிப்பிட்ட அரசு மருத்துவர் சான்று பொருந்தும். பணிச் சரிபார்ப்புச் சான்றும் தேவை.",
+      "hi": "गर्भावस्था के 7–9 माह में सरकारी अस्पताल के कम से कम सिविल असिस्टेंट सर्जन स्तर के अधिकारी का प्रमाणपत्र लें। प्रसव के 2–5 महीने बाद जन्म प्रमाणपत्र दें; गर्भपात या गर्भसमापन में निर्दिष्ट सरकारी चिकित्सक प्रमाणपत्र लागू है। रोजगार सत्यापन भी जरूरी है।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-maternity",
+    "id": "board-maternity-children",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 5, notes",
+    "checked": "2026-12-28",
+    "summary": {
+      "en": "Registered female members with two existing children cannot claim this maternity assistance; the doctor’s certificate must identify whether the child is the first or second.",
+      "ta": "ஏற்கனவே இரண்டு குழந்தைகள் உள்ள பதிவு பெற்ற பெண் உறுப்பினருக்கு இந்த மகப்பேறு உதவி கிடையாது; மருத்துவர் சான்றில் முதல் அல்லது இரண்டாவது குழந்தை என்பதை குறிப்பிட வேண்டும்.",
+      "hi": "पहले से दो बच्चों वाली पंजीकृत महिला सदस्य इस मातृत्व सहायता का दावा नहीं कर सकती; चिकित्सक प्रमाणपत्र में पहला या दूसरा बच्चा स्पष्ट हो।"
+    }
   }
 ];

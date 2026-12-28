@@ -1781,6 +1781,41 @@ const RECOMMENDATION_COPY = {
  ta:{title:'இந்தப் பரிந்துரைக்கான அரசு ஆதாரம்',role:'தொழில் சார்ந்த பதிவு',state:'மாநிலம் சார்ந்த பதிவு',generic:'பொதுத் திட்டப் பதிவு',note:'ஆதாரம் திட்ட விதிகளை விளக்குகிறது; இது உங்கள் தகுதிக்கான அரசு ஒப்புதல் அல்ல.',fallback:'தொகுக்கப்பட்ட திட்ட விவரம் மட்டும்; இத்திட்டத்திற்கு கூடுதல் ஆதாரப் பகுதி இன்னும் சேர்க்கப்படவில்லை.',source:'அரசு ஆதாரத்தைப் பாருங்கள்',checked:'சரிபார்த்த நாள்',flow:'பொருத்தமான திட்டப் பதிவுகள் முதலில் தேடப்படும்; தகுதி விதிகள் சரிபார்க்கக்கூடிய அனைத்துப் பதிவுகளையும் பரிசோதிக்கும்.'},
  hi:{title:'इस सुझाव का आधिकारिक प्रमाण',role:'व्यवसाय-विशिष्ट रिकॉर्ड',state:'राज्य-विशिष्ट रिकॉर्ड',generic:'सामान्य योजना रिकॉर्ड',note:'प्रमाण योजना नियम बताता है, आपकी पात्रता की मंजूरी नहीं।',fallback:'क्यूरेटेड योजना सारांश मात्र; इस योजना का अतिरिक्त प्रमाण अंश अभी सूचीबद्ध नहीं है।',source:'आधिकारिक स्रोत पढ़ें',checked:'जाँचा',flow:'प्रासंगिक योजना रिकॉर्ड पहले खोजे जाते हैं; पात्रता नियम सभी जाँचयोग्य रिकॉर्ड पर चलते हैं।'}
 };
+const RAG_COPY = {
+ en:{button:'Get source-backed explanation',disclosure:'Only public scheme ID and language are sent to the JanMitra API. No profile details. Model generation requires authorized demo access; otherwise primary-source retrieval is used.',key:'Optional AI demo access key',loading:'Retrieving official evidence…',generated:'AI explanation · check original sources',retrieved:'Retrieved official evidence · no model generation',unavailable:'Online explanation unavailable. The local evidence above remains available.',source:'Source'},
+ ta:{button:'ஆதாரத்துடன் விளக்கம் பெறுங்கள்',disclosure:'பொதுத் திட்ட ID மற்றும் மொழி மட்டும் JanMitra API-க்கு அனுப்பப்படும். தனிப்பட்ட விவரங்கள் இல்லை. அனுமதிக்கப்பட்ட டெமோ அணுகல் இருந்தால் மட்டும் AI உருவாக்கம்; இல்லையெனில் அரசு ஆதாரம் பெறப்படும்.',key:'விருப்பமான AI டெமோ அணுகல் சாவி',loading:'அரசு ஆதாரம் தேடப்படுகிறது…',generated:'AI விளக்கம் · அசல் ஆதாரத்தைச் சரிபார்க்கவும்',retrieved:'அரசு ஆதாரத் தேடல் · AI உருவாக்கம் இல்லை',unavailable:'இணைய விளக்கம் கிடைக்கவில்லை. மேலுள்ள உள்ளூர் ஆதாரத்தைப் பயன்படுத்தவும்.',source:'ஆதாரம்'},
+ hi:{button:'स्रोत आधारित व्याख्या पाएँ',disclosure:'JanMitra API को केवल सार्वजनिक योजना ID और भाषा भेजी जाती है। व्यक्तिगत विवरण नहीं। मॉडल निर्माण के लिए अधिकृत डेमो पहुँच चाहिए; अन्यथा आधिकारिक प्रमाण प्राप्त होगा।',key:'वैकल्पिक AI डेमो पहुँच कुंजी',loading:'आधिकारिक प्रमाण खोज रहे हैं…',generated:'AI व्याख्या · मूल स्रोत जाँचें',retrieved:'आधिकारिक प्रमाण प्राप्त · मॉडल निर्माण नहीं',unavailable:'ऑनलाइन व्याख्या उपलब्ध नहीं। ऊपर का स्थानीय प्रमाण उपयोग करें।',source:'स्रोत'}
+};
+function makeRagExplanation(scheme,lang,expanded) {
+    const copy=RAG_COPY[lang]||RAG_COPY.en, box=document.createElement('div');
+    box.className='rag-explanation';
+    const note=document.createElement('p');note.textContent=copy.disclosure;
+    const button=document.createElement('button');button.type='button';button.className='scheme-listen-btn rag-explanation-button';button.textContent=copy.button;
+    let key=null;
+    // A demo access key is never persisted or embedded in the public bundle.
+    if(expanded){const label=document.createElement('label');label.textContent=copy.key;key=document.createElement('input');key.type='password';key.autocomplete='off';key.maxLength=200;label.appendChild(key);box.appendChild(label);}
+    const result=document.createElement('div');result.setAttribute('aria-live','polite');
+    button.onclick=async()=>{
+        const secret=key?.value.trim()||'';if(key)key.value='';
+        button.disabled=true;result.textContent=copy.loading;
+        const control=new AbortController();const timer=setTimeout(()=>control.abort(),15000);
+        try{
+            const headers={'Content-Type':'application/json'};if(secret)headers.Authorization='Bearer '+secret;
+            const response=await fetch('https://janmitra-backend.onrender.com/recommendation-evidence',{
+                method:'POST',headers,body:JSON.stringify({scheme_id:scheme.id,language:lang}),signal:control.signal,credentials:'omit'
+            });
+            if(!response.ok)throw Error('unavailable');
+            const data=await response.json();
+            if(!['generated','retrieval'].includes(data.mode)||!Array.isArray(data.claims)||!Array.isArray(data.sources))throw Error('no evidence');
+            const byId=new Map(data.sources.filter(r=>r&&typeof r.id==='string'&&safePublicUrl(r.source_url)).map(r=>[r.id,r]));
+            if(!data.claims.length||!data.claims.every(c=>typeof c.text==='string'&&Array.isArray(c.citations)&&c.citations.length&&c.citations.every(id=>byId.has(id))))throw Error('invalid citations');
+            result.replaceChildren();const heading=document.createElement('strong');heading.textContent=data.mode==='generated'?copy.generated:copy.retrieved;result.appendChild(heading);
+            for(const claim of data.claims){const p=document.createElement('p');p.textContent=claim.text+' ';for(const id of claim.citations){const row=byId.get(id),a=document.createElement('a');a.href=safePublicUrl(row.source_url);a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+copy.source+' '+(row.source_section||'')+'] ';p.appendChild(a);}result.appendChild(p);}
+        }catch(e){result.textContent=copy.unavailable;}
+        finally{clearTimeout(timer);button.disabled=false;}
+    };
+    box.append(note,button,result);return box;
+}
 function makeRecommendationEvidence(scheme,result,retrieval,lang,expanded=false) {
     const copy=RECOMMENDATION_COPY[lang]||RECOMMENDATION_COPY.en;
     const details=document.createElement(expanded?'section':'details'); details.className='recommendation-evidence';
@@ -1806,6 +1841,7 @@ function makeRecommendationEvidence(scheme,result,retrieval,lang,expanded=false)
         const url=result?.unchecked_fields?.includes('seniorPmjay')?'https://beneficiary.nha.gov.in/':safePublicUrl(guide?.sourceUrl)||schemeWebsiteUrl(scheme,scheme.officialUrl,result);
         if(url){const a=document.createElement('a');a.className='recommendation-source';a.href=url;a.textContent=copy.source;a.target='_blank';a.rel='noopener noreferrer';details.appendChild(a);}
     }
+    if(rows.length)details.appendChild(makeRagExplanation(scheme,lang,expanded));
     return details;
 }
 function fillPersonalizedCards(el, entries, lang) {

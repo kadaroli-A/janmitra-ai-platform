@@ -50,6 +50,17 @@ with sync_playwright() as p:
     assert "one spectacles benefit" in evidence.inner_text().lower()
     assert evidence.locator("a.recommendation-source").first.get_attribute("href")=="https://tnuwwb.tn.gov.in/claims/login"
     assert "not your eligibility approval" in evidence.inner_text()
+    posted=[]
+    def rag_mock(route):
+        if route.request.method=="OPTIONS":
+            route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"content-type,authorization"});return
+        posted.append(route.request.post_data_json)
+        route.fulfill(json={"mode":"retrieval","claims":[{"text":"Source-backed result","citations":["board-spectacles-eligibility"]}],"sources":[{"id":"board-spectacles-eligibility","source_url":"https://tnuwwb.tn.gov.in/claims/login","source_section":"SOP spectacles"}]},headers={"Access-Control-Allow-Origin":"*"})
+    page.route("https://janmitra-backend.onrender.com/recommendation-evidence",rag_mock)
+    evidence.locator(".rag-explanation-button").click()
+    evidence.get_by_text("Source-backed result",exact=False).wait_for()
+    assert posted==[{"scheme_id":"tn-uwwb-spectacles","language":"en"}],posted
+    assert "no model generation" in evidence.inner_text()
     assert "rule-checked" in page.locator(".recommendation-flow").inner_text()
     assert page.locator("#eligible-title-page4").is_visible()
     card.locator(".scheme-guide-button").click()

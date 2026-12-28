@@ -2037,7 +2037,8 @@ const SCHEME_EXPANSION = [
   "browseOnly": true,
   "officialUrl": "https://msmeonline.tn.gov.in/twees/",
   "statusSourceUrl": "https://msmeonline.tn.gov.in/twees/pdf/twees_faqs.pdf",
-  "documentsSourceUrl": "https://msmeonline.tn.gov.in/twees/pdf/twees_flow.pdf",
+  "documentsSourceUrl": "https://msmeonline.tn.gov.in/twees/pdf/twees_faqs.pdf#page=2",
+  "documentEvidence": "published",
   "aliases": [],
   "name": {
     "en": "Tamil Nadu Women Entrepreneurs Empowerment Scheme (TWEES)",
@@ -2062,13 +2063,40 @@ const SCHEME_EXPANSION = [
   },
   "documents": {
     "en": [
-      "Project report, vendor GST quotation, ration card, ID, photo, affidavit, bank proof and applicable category certificates as requested by official portal. Do not enter these identifiers into JanMitra."
+      "Aadhaar card (submit only on the official portal).",
+      "Ration card.",
+      "New enterprise project report.",
+      "Community certificate (listed in official FAQ).",
+      "Vendor quotation containing the vendor GST number.",
+      "Colour passport-size photograph.",
+      "Bank passbook.",
+      "Affidavit.",
+      "Education certificate (TC/SSLC/HSC/Diploma/Degree) — optional.",
+      "Applicable disability, transgender, widow, destitute widow or BPL certificate — only special-category applicants."
     ],
     "ta": [
-      "திட்ட அறிக்கை, GST விலைப்புள்ளி, குடும்ப அட்டை, அடையாளச் சான்று, புகைப்படம், உறுதிமொழி, வங்கிச் சான்று மற்றும் பொருந்தும் பிரிவுச் சான்றுகள். இங்கு அடையாள எண்களைப் பதிய வேண்டாம்."
+      "ஆதார் அட்டை (அரசு தளத்தில் மட்டும் அளிக்கவும்).",
+      "குடும்ப அட்டை.",
+      "புதிய தொழில் திட்ட அறிக்கை.",
+      "சமூகச் சான்றிதழ் (அரசு FAQ பட்டியல்).",
+      "விற்பனையாளரின் GST எண் கொண்ட விலைப்புள்ளி.",
+      "வண்ண பாஸ்போர்ட் அளவு புகைப்படம்.",
+      "வங்கிக் கணக்குப் புத்தகம்.",
+      "உறுதிமொழிப் பத்திரம்.",
+      "கல்விச் சான்று (TC/SSLC/HSC/Diploma/Degree) — விருப்பம்.",
+      "பொருந்தும் மாற்றுத்திறனாளர், திருநங்கை, விதவை, ஆதரவற்ற விதவை அல்லது BPL சான்று — சிறப்புப் பிரிவினருக்கு மட்டும்."
     ],
     "hi": [
-      "परियोजना रिपोर्ट, GST कोटेशन, राशन कार्ड, पहचान, फोटो, शपथपत्र, बैंक प्रमाण और लागू श्रेणी प्रमाण। यहाँ पहचान संख्या न डालें."
+      "आधार कार्ड (केवल सरकारी पोर्टल पर दें)।",
+      "राशन कार्ड।",
+      "नए उद्यम की परियोजना रिपोर्ट।",
+      "समुदाय प्रमाणपत्र (सरकारी FAQ में सूचीबद्ध)।",
+      "विक्रेता का GST नंबर वाला कोटेशन।",
+      "रंगीन पासपोर्ट आकार का फोटो।",
+      "बैंक पासबुक।",
+      "शपथपत्र।",
+      "शैक्षणिक प्रमाणपत्र (TC/SSLC/HSC/Diploma/Degree) — वैकल्पिक।",
+      "लागू दिव्यांग, ट्रांसजेंडर, विधवा, निराश्रित विधवा या BPL प्रमाणपत्र — केवल विशेष श्रेणी।"
     ]
   },
   "verification": {
@@ -2076,7 +2104,7 @@ const SCHEME_EXPANSION = [
     "ta": "பூர்வீகம், பாலின அடையாளம், புதிய தொழில், மானிய விலக்கு விதிகள்",
     "hi": "निवास, लिंग पहचान, नया उद्यम और सब्सिडी अपवर्जन"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-28"
 },
 {
   "id": "tn-girl-child-protection",

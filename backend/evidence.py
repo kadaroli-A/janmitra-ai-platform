@@ -44,3 +44,60 @@ def validate_selection(answer, candidates):
     if len(answer) != len(candidates) or set(answer) != set(by_id):
         return None
     return [by_id[ident] for ident in answer]
+
+class RecommendationQuery(BaseModel):
+    """A public scheme ID and locale; no applicant details are accepted."""
+    model_config = ConfigDict(extra="forbid")
+    scheme_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{1,80}$")
+    language: Literal["en", "ta", "hi"] = "en"
+
+
+def recommendation_passages(q: RecommendationQuery):
+    """Rank topical chunks of the same scheme; cover distinct practical topics."""
+    pool = [r for r in index() if r["scheme"] == q.scheme_id and r["summary"].get(q.language)]
+    chosen = []
+    for topic in ("eligibility", "benefit", "documents", "apply", "status", "income", "age", "fee"):
+        for row in pool:
+            if row not in chosen and topic in row["topics"]:
+                chosen.append(row)
+                break
+        if len(chosen) == 6:
+            break
+    for row in pool:
+        if len(chosen) == 6:
+            break
+        if row not in chosen:
+            chosen.append(row)
+    return [{"id": r["id"], "text": r["summary"][q.language], "source_url": r["url"],
+             "source_section": r["section"], "checked": r["checked"]} for r in chosen]
+
+
+def validate_synthesis(answer, candidates):
+    """Reject malformed, uncited or numerically unsupported model text.
+
+    This is a structural guard, not proof of factual entailment. Original
+    reviewed passages remain visible and rules remain authoritative.
+    """
+    import re
+    if not isinstance(answer, list) or not 1 <= len(answer) <= 5:
+        return None
+    source = {x["id"]: x["text"] for x in candidates}
+    clean = []
+    for claim in answer:
+        if not isinstance(claim, dict) or set(claim) != {"text", "citations"}:
+            return None
+        text, citations = claim["text"], claim["citations"]
+        if not isinstance(text, str) or not 1 <= len(text.strip()) <= 420 or not isinstance(citations, list):
+            return None
+        if not citations or any(not isinstance(x, str) or x not in source for x in citations):
+            return None
+        if len(set(citations)) != len(citations):
+            return None
+        if re.search(r"https?://|[<>]|\b(?:you are eligible|guaranteed approval|approved for you|your application is approved)\b|நீங்கள் தகுதியானவர்|आप पात्र हैं", text, re.I):
+            return None
+        def numbers(s):
+            return set(re.findall(r"\d+(?:[,.]\d+)*", s.replace(",", "")))
+        if not numbers(text) <= numbers(" ".join(source[x] for x in citations)):
+            return None
+        clean.append({"text": text.strip(), "citations": citations})
+    return clean
