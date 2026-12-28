@@ -2624,5 +2624,208 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "அரசு அலுவலர் பயனாளர் பட்டியலைத் தேடி அடையாள/குடும்பச் சான்றை இணைத்து SHA ஒப்புதலுக்கு அளித்து ஒப்புதல் கிடைத்தால் மின்னட்டை வழங்குவார். மருத்துவ உதவி மையத்தை அணுகவும்; ஜன்மித்ராவுக்கு அரசு பட்டியல் அணுகல் இல்லை.",
       "hi": "ऑपरेटर लाभार्थी सूची खोजकर पहचान/परिवार प्रमाण का मिलान, SHA स्वीकृति और अनुमोदन पर ई-कार्ड देता है। अस्पताल सहायता केंद्र जाएँ; JanMitra सरकारी सूची नहीं देखता।"
     }
+  },
+  {
+    "scheme": "ka-yuva-nidhi",
+    "id": "ka-yn-elig",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+    "section": "Yuvanidhi eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Karnataka domicile, eligible degree/diploma passing cohort, at least six months unemployed; employed, self-employed and higher-education students are excluded. Current cohorts must be checked.",
+      "ta": "கர்நாடக இருப்பிடம், தகுதியான பட்டம்/டிப்ளமோ தேர்ச்சி ஆண்டு, குறைந்தது ஆறு மாத வேலையின்மை; வேலை, சுயதொழில், உயர்கல்வி விலக்கு.",
+      "hi": "कर्नाटक अधिवास, पात्र डिग्री/डिप्लोमा उत्तीर्ण वर्ष, कम से कम छह माह बेरोजगारी; नौकरी, स्वरोजगार व उच्च शिक्षा अपात्र।"
+    }
+  },
+  {
+    "scheme": "ka-yuva-nidhi",
+    "id": "ka-yn-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+    "section": "Yuvanidhi benefit",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Graduates may receive ₹3,000 monthly and diploma holders ₹1,500, up to two years or until employment, whichever comes first.",
+      "ta": "பட்டதாரி ₹3,000, டிப்ளமோ ₹1,500 மாதம்; இரண்டு ஆண்டுகள் அல்லது வேலை கிடைக்கும் வரை.",
+      "hi": "डिग्री ₹3,000 और डिप्लोमा ₹1,500 मासिक; दो वर्ष या नौकरी मिलने तक।"
+    }
+  },
+  {
+    "scheme": "ka-yuva-nidhi",
+    "id": "ka-yn-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+    "section": "Yuvanidhi application",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The government note lists SSLC/PUC marks cards, degree/diploma certificate and bank details for the Seva Sindhu application. Confirm complete current requirements before submitting.",
+      "ta": "SSLC/PUC மதிப்பெண் அட்டை, பட்டம்/டிப்ளமோ சான்று, வங்கி விவரம் அரசு குறிப்பில் உள்ளன; நடப்பு முழுப் பட்டியலை உறுதிசெய்யவும்.",
+      "hi": "सरकारी नोट में SSLC/PUC अंकपत्र, डिग्री/डिप्लोमा प्रमाणपत्र व बैंक विवरण हैं; पूरी वर्तमान सूची जाँचें।"
+    }
+  },
+  {
+    "scheme": "ka-anna-bhagya",
+    "id": "ka-ab-elig",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://bengaluruurban.nic.in/en/scheme/anna-bhagya/",
+    "section": "Beneficiary and application",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Valid BPL/PHH and AAY ration-card households are the route; a missing card must be handled through the ration-card service. JanMitra cannot verify that official record.",
+      "ta": "BPL/PHH, AAY அட்டை குடும்பங்களுக்கான வழி; அட்டை இல்லையெனில் குடும்ப அட்டை சேவை. JanMitra அரசு பதிவைச் சரிபார்க்காது.",
+      "hi": "BPL/PHH व AAY परिवारों का मार्ग; कार्ड न हो तो राशन कार्ड सेवा। JanMitra सरकारी रिकॉर्ड नहीं जाँचता।"
+    }
+  },
+  {
+    "scheme": "ka-anna-bhagya",
+    "id": "ka-ab-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://kla.kar.nic.in/council/houseproceedings/158/debates06032026.pdf#page=158",
+    "section": "2026 budget statement and current district scheme page",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Additional food support has changed from DBT to rice, with a food-kit transition announced in 2026. Check current entitlements rather than assuming the old ₹170 payment or fixed rice quantity.",
+      "ta": "கூடுதல் உணவு உதவி பணப் பரிமாற்றத்திலிருந்து அரிசியாக மாறியது; 2026 உணவுப் பொருள் தொகுப்பு அறிவிப்பு உள்ளது. பழைய ₹170 அல்லது குறிப்பிட்ட அரிசி அளவை உறுதி எனக் கருத வேண்டாம்.",
+      "hi": "अतिरिक्त खाद्य सहायता DBT से चावल में बदली; 2026 में खाद्य किट की घोषणा हुई। पुराने ₹170 या निश्चित चावल मात्रा को वर्तमान न मानें।"
+    }
+  },
+  {
+    "scheme": "ka-anna-bhagya",
+    "id": "ka-ab-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://bengaluruurban.nic.in/en/scheme/anna-bhagya/",
+    "section": "New ration card documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For a new card the district lists address/domicile proof, family-member Aadhaar and income certificate. Existing cardholders should check their current record; these are not repeat documents for each ration collection.",
+      "ta": "புதிய அட்டைக்கு இருப்பிடச் சான்று, குடும்ப உறுப்பினர் ஆதார், வருமானச் சான்று; ஒவ்வொரு ரேஷன் பெறவும் இவை மீண்டும் தேவையெனக் கருத வேண்டாம்.",
+      "hi": "नए कार्ड हेतु निवास प्रमाण, परिवार सदस्यों का आधार व आय प्रमाण; हर राशन उठान के लिए इन्हें फिर जरूरी न मानें।"
+    }
+  },
+  {
+    "scheme": "ka-anna-bhagya",
+    "id": "ka-ab-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.ahara.karnataka.gov.in/Home/Home",
+    "section": "Official ration services and grievance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use Ahara for card status or official ration services; verify whether new applications are currently accepted rather than relying on rumours. Existing ration issues: 1967.",
+      "ta": "ஆஹாராவில் அட்டை நிலை, அரசு சேவை; புதிய விண்ணப்பம் ஏற்கப்படுகிறதா உறுதி செய்யவும். ரேஷன் பிரச்சினை: 1967.",
+      "hi": "आहारा से कार्ड स्थिति व सेवा; नए आवेदन स्वीकार होने की पुष्टि करें। राशन समस्या: 1967।"
+    }
+  },
+  {
+    "scheme": "ka-udyogini",
+    "id": "ka-ud-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://bangalorerural.nic.in/en/karnataka-state-women-development-corporation/",
+    "section": "KSWDC district description",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "KSWDC assists women with bank-linked business subsidies and entrepreneurship development training following bank sanction; not an unconditional cash grant.",
+      "ta": "வங்கி ஒப்புதலுக்குப் பின் பெண்களுக்கு தொழில் மானியம் மற்றும் தொழில்முனைவு பயிற்சி; நிபந்தனையற்ற பணம் அல்ல.",
+      "hi": "बैंक स्वीकृति के बाद महिला उद्यम सब्सिडी व प्रशिक्षण; बिना शर्त नकद अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "ka-udyogini",
+    "id": "ka-ud-conflict",
+    "topics": [
+      "eligibility",
+      "age",
+      "income",
+      "status"
+    ],
+    "url": "https://web.umang.gov.in/landing/scheme/detail/udyogini-scheme_us.html",
+    "section": "UMANG versus Bangalore Rural KSWDC (2018)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "UMANG lists ages 18–55 and general family income below ₹1.5 lakh; the 2018 district page lists 18–45 and ₹40,000. Current KSWDC order must settle these and category-dependent subsidy amounts; no automatic eligibility.",
+      "ta": "UMANG 18–55, பொது வருமானம் ₹1.5 லட்சத்திற்குக் கீழ்; 2018 மாவட்டப் பக்கம் 18–45, ₹40,000. நடப்பு KSWDC விதி உறுதி செய்ய வேண்டும்; தானியங்கி தகுதி இல்லை.",
+      "hi": "UMANG आयु 18–55, सामान्य आय ₹1.5 लाख से कम; 2018 जिला पृष्ठ 18–45, ₹40,000। वर्तमान KSWDC नियम से पुष्टि; स्वतः पात्रता नहीं।"
+    }
+  },
+  {
+    "scheme": "ka-udyogini",
+    "id": "ka-ud-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://web.umang.gov.in/landing/scheme/detail/udyogini-scheme_us.html",
+    "section": "UMANG documents list",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Scheme-specific list includes photographs, ration/voter ID, income and applicable SC/ST certificate, activity training/experience certificate, DPR and capital-cost quotations. Confirm current prescribed checklist.",
+      "ta": "புகைப்படம், குடும்ப/வாக்காளர் அட்டை, வருமானம், பொருந்தும் SC/ST சான்று, பயிற்சி/அனுபவம், திட்ட அறிக்கை, முதலீட்டு விலைப்புள்ளி; நடப்பு பட்டியல் உறுதி செய்யவும்.",
+      "hi": "फोटो, राशन/मतदाता ID, आय व लागू SC/ST प्रमाण, प्रशिक्षण/अनुभव, DPR व पूंजीगत लागत कोटेशन; वर्तमान सूची जाँचें।"
+    }
+  },
+  {
+    "scheme": "ka-udyogini",
+    "id": "ka-ud-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://bangalorerural.nic.in/en/karnataka-state-women-development-corporation/",
+    "section": "District KSWDC bank sanction and EDP",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District Women and Child Development office can confirm the current application route and EDP requirement. Bank assessment and sanction precede subsidy; the old page does not establish a current application window.",
+      "ta": "மாவட்ட அலுவலகம் நடப்பு விண்ணப்பம், EDP விதி உறுதி செய்யும். மானியத்திற்கு முன் வங்கி மதிப்பீடு, ஒப்புதல்; பழைய பக்கம் நடப்பு விண்ணப்பத்தை உறுதிப்படுத்தவில்லை.",
+      "hi": "जिला कार्यालय वर्तमान आवेदन व EDP शर्त जाँचे। सब्सिडी से पहले बैंक मूल्यांकन व स्वीकृति; पुराना पृष्ठ वर्तमान आवेदन नहीं सिद्ध करता।"
+    }
+  },
+  {
+    "scheme": "ka-shakti",
+    "id": "ka-shakti-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+    "section": "Shakti residency ID",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Carry original or DigiLocker accepted government photo ID showing Karnataka residence, such as Aadhaar, voter card or driving licence. Confirm operator requirements.",
+      "ta": "கர்நாடக இருப்பிடம் உள்ள ஆதார், வாக்காளர் அட்டை, ஓட்டுநர் உரிமம் போன்ற அசல் அல்லது DigiLocker அரசு புகைப்பட அட்டை; கழக விதி உறுதி செய்யவும்.",
+      "hi": "कर्नाटक निवास वाला आधार, मतदाता ID या ड्राइविंग लाइसेंस जैसा मूल या DigiLocker सरकारी फोटो ID; निगम नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "ka-shakti",
+    "id": "ka-shakti-scope",
+    "topics": [
+      "eligibility",
+      "benefit",
+      "apply"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+    "section": "Shakti covered transport",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Karnataka residents covered by Shakti may travel free on eligible state-run city, ordinary and express/non-stop services within the state, not interstate or luxury buses. Present accepted residence ID to conductor.",
+      "ta": "சக்தி தகுதி குடியிருப்போர் மாநிலத்திற்குள் நகர, சாதாரண, விரைவு அரசுப் பேருந்தில் இலவசப் பயணம்; மாநிலம் கடக்கும்/சொகுசுப் பேருந்து இல்லை. நடத்துநரிடம் இருப்பிட அட்டை காட்டவும்.",
+      "hi": "शक्ति पात्र निवासी राज्य के भीतर पात्र सरकारी शहर, सामान्य व एक्सप्रेस बसों में नि:शुल्क यात्रा कर सकते हैं; अंतरराज्यीय/लग्जरी नहीं। कंडक्टर को निवास ID दिखाएँ।"
+    }
   }
 ];

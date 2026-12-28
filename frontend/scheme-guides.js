@@ -2170,3 +2170,22 @@ Object.assign(SCHEME_GUIDES["kl-kasp"],{
     ]
   }
 });
+
+Object.assign(SCHEME_GUIDES["ka-shakti"],{
+  "sourceUrl": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+  "documentsSourceUrl": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+  "documentEvidence": "published",
+  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "Shakti accepted original or DigiLocker residence ID",
+  "documents": {
+    "en": [
+      "Original or DigiLocker government photo ID showing Karnataka residence: Aadhaar, voter ID, driving licence or another listed government ID; confirm operator rules"
+    ],
+    "ta": [
+      "கர்நாடக இருப்பிடம் உள்ள அசல் அல்லது DigiLocker அரசு புகைப்பட அட்டை: ஆதார், வாக்காளர் அட்டை, ஓட்டுநர் உரிமம் அல்லது பட்டியலிட்ட அரசு அட்டை; கழக விதிகளை உறுதி செய்யவும்"
+    ],
+    "hi": [
+      "कर्नाटक निवास वाला मूल या DigiLocker सरकारी फोटो ID: आधार, मतदाता ID, ड्राइविंग लाइसेंस या सूचीबद्ध सरकारी ID; निगम नियम जाँचें"
+    ]
+  }
+});

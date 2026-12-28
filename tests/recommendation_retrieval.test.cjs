@@ -6,8 +6,8 @@ for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-g
 const read=x=>vm.runInContext(x,ctx);
 test('retrieval orders exact role and state before unrelated records without dropping any',()=>{
  const result=read('RecommendationRetrieval.retrieve({state:"Tamil Nadu",occupation:"daily-wage-worker",name:"DO NOT RETRIEVE"},VERIFIED_SCHEMES,JANMITRA_OFFICIAL_EVIDENCE)');
- assert.equal(result.length,162);
- assert.equal(new Set(result.map(x=>x.id)).size,162);
+ assert.equal(result.length,165);
+ assert.equal(new Set(result.map(x=>x.id)).size,165);
  assert.equal(result[0].retrieval.roleMatch,true);
  assert.equal(result[0].retrieval.stateMatch,true);
  assert.equal(result.find(x=>x.id==='pm-kisan').retrieval.roleConflict,true);
@@ -20,7 +20,7 @@ test('retrieval never changes rule eligibility or removes screenable records acr
   const r=read('evaluateDemoSchemes('+JSON.stringify(p)+','+JSON.stringify(lang)+')');
   const expected=read('Object.entries(VERIFIED_SCHEMES).filter(([,s])=>!s.browseOnly).map(([id,s])=>({id,result:checkEligibility('+JSON.stringify(p)+',s,'+JSON.stringify(lang)+')}))');
   const flatten=[...r.eligible,...r.notEligible,...r.needsInfo,...r.verifyOfficial];
-  assert.equal(r.catalogCount,162);assert.equal(flatten.length,expected.length);
+  assert.equal(r.catalogCount,165);assert.equal(flatten.length,expected.length);
   assert.equal(r.evaluatedCount,expected.length);
   const a=new Map(flatten.map(x=>[x.id,x.result]));
   for(const e of expected) assert.equal(JSON.stringify(a.get(e.id)),JSON.stringify(e.result),occupation+' '+state+' '+e.id);
@@ -164,4 +164,19 @@ test('Kerala employment schemes distinguish individual, group, vulnerable and se
  assert.equal(read('VERIFIED_SCHEMES["kl-saranya"].browseOnly'),true);
  assert.equal(read('VERIFIED_SCHEMES["kl-kaivalya"].browseOnly'),true);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="kl-kaivalya-age-conflict").summary.en'),/21–55.*21–60/);
+});
+
+test('Karnataka guidance distinguishes unemployment, ration and enterprise routes',()=>{
+ const ids=['ka-yuva-nidhi','ka-anna-bhagya','ka-udyogini','ka-shakti'];
+ for(const id of ids){
+   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+   assert.equal(g.documentsChecked,'2026-12-29');
+   assert.ok(g.documentsSourceUrl.startsWith('https://'));
+   for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length);
+   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+').length')>=2);
+ }
+ assert.match(read('SCHEME_GUIDES["ka-yuva-nidhi"].documents.en.join(" ")'),/Degree or diploma/);
+ assert.match(read('SCHEME_GUIDES["ka-anna-bhagya"].documents.en.join(" ")'),/For a new ration card only/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="ka-ud-conflict").summary.en'),/18–55.*18–45/);
+ assert.match(read('SCHEME_GUIDES["ka-shakti"].documents.en.join(" ")'),/DigiLocker/);
 });

@@ -7730,5 +7730,203 @@ const SCHEME_EXPANSION = [
     "hi": "लाइव पंजीकरण, बेरोजगार स्थिति, वर्तमान आय/स्वीकृति नियम और बैंक स्वीकृति"
   },
   "verifiedOn": "2026-12-29"
+},
+{
+  "id": "ka-yuva-nidhi",
+  "state": "karnataka",
+  "category": "employment",
+  "criteria": {
+    "occupation": [
+      "unemployed"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://sevaone.karnataka.gov.in/",
+  "statusSourceUrl": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+  "documentsSourceUrl": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "2026 district guarantee scheme note, Yuvanidhi application requirements",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "yuva nidhi",
+    "yuvanidhi"
+  ],
+  "name": {
+    "en": "Karnataka Yuva Nidhi",
+    "ta": "கர்நாடகா யுவ நிதி",
+    "hi": "कर्नाटक युवा निधि"
+  },
+  "description": {
+    "en": "Unemployment allowance for eligible degree and diploma graduates: ₹3,000 or ₹1,500 monthly respectively, for up to two years or until employed. Passing cohort and six months of unemployment must be verified.",
+    "ta": "தகுதியான பட்டம்/டிப்ளமோ முடித்த வேலையற்றோருக்கு முறையே ₹3,000/₹1,500 மாதம், அதிகபட்சம் இரண்டு ஆண்டுகள் அல்லது வேலை கிடைக்கும் வரை. தேர்ச்சி ஆண்டு மற்றும் ஆறு மாத வேலையின்மை உறுதி தேவை.",
+    "hi": "पात्र बेरोजगार डिग्री/डिप्लोमा धारकों को क्रमशः ₹3,000/₹1,500 मासिक, अधिकतम दो वर्ष या नौकरी मिलने तक। उत्तीर्ण वर्ष व छह माह बेरोजगारी सत्यापित करें।"
+  },
+  "documents": {
+    "en": [
+      "SSLC/PUC marks cards",
+      "Degree or diploma completion certificate",
+      "Bank account details; confirm current domicile and unemployment declaration requirements at Seva Sindhu"
+    ],
+    "ta": [
+      "SSLC/PUC மதிப்பெண் அட்டைகள்",
+      "பட்டம் அல்லது டிப்ளமோ நிறைவுச் சான்று",
+      "வங்கி விவரம்; இருப்பிடம் மற்றும் வேலையின்மை உறுதிமொழி விதிகளை சேவா சிந்துவில் உறுதி செய்யவும்"
+    ],
+    "hi": [
+      "SSLC/PUC अंकपत्र",
+      "डिग्री या डिप्लोमा पूर्णता प्रमाणपत्र",
+      "बैंक विवरण; निवास व बेरोजगारी घोषणा की मौजूदा शर्तें सेवा सिंधु पर जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Check the eligible passing year, six months without employment, and current intake with Seva Sindhu or the district skill office.",
+      "Apply on the official portal with qualification and bank details if the service accepts applications. Do not claim while employed, self-employed or pursuing higher education."
+    ],
+    "ta": [
+      "தகுதியான தேர்ச்சி ஆண்டு, ஆறு மாத வேலையின்மை, நடப்பு விண்ணப்பத்தை சேவா சிந்து அல்லது மாவட்ட திறன் அலுவலகத்தில் உறுதி செய்யவும்.",
+      "அரசு தளம் விண்ணப்பம் ஏற்றால் கல்வி, வங்கி ஆதாரம் அளிக்கவும். வேலை, சுயதொழில் அல்லது உயர்கல்வியில் இருந்தால் கோர வேண்டாம்."
+    ],
+    "hi": [
+      "पात्र उत्तीर्ण वर्ष, छह माह बेरोजगारी व वर्तमान आवेदन सेवा सिंधु या जिला कौशल कार्यालय से जाँचें।",
+      "सेवा आवेदन स्वीकार करे तो योग्यता व बैंक विवरण आधिकारिक पोर्टल पर दें। नौकरी, स्वरोजगार या उच्च शिक्षा में दावा न करें।"
+    ]
+  },
+  "verification": {
+    "en": "Karnataka domicile, eligible passing cohort, six months unemployed, no employment/self-employment or higher study and official verification",
+    "ta": "கர்நாடக இருப்பிடம், தகுதியான தேர்ச்சி ஆண்டு, ஆறு மாத வேலையின்மை, வேலை/சுயதொழில்/உயர்கல்வி இல்லாமை, அரசு சரிபார்ப்பு",
+    "hi": "कर्नाटक अधिवास, पात्र उत्तीर्ण वर्ष, छह माह बेरोजगारी, नौकरी/स्वरोजगार/उच्च शिक्षा नहीं और आधिकारिक सत्यापन"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "ka-anna-bhagya",
+  "state": "karnataka",
+  "category": "social",
+  "criteria": {},
+  "browseOnly": true,
+  "officialUrl": "https://ahara.karnataka.gov.in/",
+  "statusSourceUrl": "https://bengaluruurban.nic.in/en/scheme/anna-bhagya/",
+  "documentsSourceUrl": "https://bengaluruurban.nic.in/en/scheme/anna-bhagya/",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Bengaluru Urban district: new ration card requirements (not a separate scheme document list)",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "anna bhagya",
+    "annabhagya"
+  ],
+  "name": {
+    "en": "Karnataka Anna Bhagya food support",
+    "ta": "கர்நாடகா அன்ன பாக்யா உணவு உதவி",
+    "hi": "कर्नाटक अन्न भाग्य खाद्य सहायता"
+  },
+  "description": {
+    "en": "State food support for valid PHH/BPL and AAY ration-card households. The form of state top-up has changed over time; check the current allocation at the fair-price shop.",
+    "ta": "செல்லுபடியாகும் PHH/BPL, AAY குடும்ப அட்டை குடும்பங்களுக்கு உணவு உதவி. மாநில கூடுதல் வழங்கல் மாறியுள்ளது; தற்போதைய ஒதுக்கீட்டை நியாயவிலைக் கடையில் உறுதி செய்யவும்.",
+    "hi": "वैध PHH/BPL और AAY राशन कार्ड परिवारों को खाद्य सहायता। राज्य की अतिरिक्त आपूर्ति बदली है; वर्तमान आवंटन उचित मूल्य दुकान से जाँचें।"
+  },
+  "documents": {
+    "en": [
+      "Existing valid PHH/BPL or AAY ration card; check linked member record",
+      "For a new ration card only: Karnataka residence/address proof",
+      "For a new ration card only: family members’ Aadhaar and valid income certificate per district guidance; confirm fresh intake"
+    ],
+    "ta": [
+      "செல்லுபடியாகும் PHH/BPL அல்லது AAY குடும்ப அட்டை; உறுப்பினர் பதிவைச் சரிபார்க்கவும்",
+      "புதிய குடும்ப அட்டைக்கு மட்டும்: கர்நாடக இருப்பிட/முகவரி சான்று",
+      "புதிய அட்டைக்கு மட்டும்: குடும்ப உறுப்பினர்கள் ஆதார், வருமானச் சான்று; புதிய விண்ணப்பம் உறுதி செய்யவும்"
+    ],
+    "hi": [
+      "वैध PHH/BPL या AAY राशन कार्ड; सदस्य रिकॉर्ड जाँचें",
+      "केवल नए राशन कार्ड हेतु: कर्नाटक निवास/पता प्रमाण",
+      "केवल नए कार्ड हेतु: परिवार सदस्यों का आधार व आय प्रमाण; नया आवेदन खुला है या नहीं जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Check existing PHH/AAY card and current allocation via Ahara or the ration shop; do not assume an income figure alone qualifies.",
+      "If no qualifying card, check official new-card intake at Seva Sindhu/Karnataka One. For existing ration problems use 1967."
+    ],
+    "ta": [
+      "ஆஹாரா அல்லது நியாயவிலைக் கடையில் PHH/AAY அட்டை, நடப்பு ஒதுக்கீடு உறுதி செய்யவும்; வருமானத்தால் மட்டும் தகுதி இல்லை.",
+      "தகுதி அட்டை இல்லையெனில் சேவா சிந்து/கர்நாடகா ஒன் மையத்தில் புதிய அட்டை விண்ணப்பம் உறுதி செய்யவும். ரேஷன் பிரச்சினைக்கு 1967."
+    ],
+    "hi": [
+      "आहारा या राशन दुकान से PHH/AAY कार्ड व आवंटन जाँचें; केवल आय से पात्रता न मानें।",
+      "पात्र कार्ड नहीं तो सेवा सिंधु/कर्नाटक वन से नया कार्ड आवेदन जाँचें। राशन समस्या हेतु 1967।"
+    ]
+  },
+  "verification": {
+    "en": "Valid PHH or AAY card, current ration allocation and official household record; not a guaranteed new card",
+    "ta": "செல்லுபடியாகும் PHH/AAY அட்டை, நடப்பு ஒதுக்கீடு, அரசு குடும்ப பதிவு; புதிய அட்டை உத்தரவாதம் இல்லை",
+    "hi": "वैध PHH/AAY कार्ड, वर्तमान आवंटन व आधिकारिक पारिवारिक रिकॉर्ड; नया कार्ड सुनिश्चित नहीं"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "ka-udyogini",
+  "state": "karnataka",
+  "category": "business",
+  "criteria": {
+    "gender": "female"
+  },
+  "browseOnly": true,
+  "officialUrl": "https://bangalorerural.nic.in/en/karnataka-state-women-development-corporation/",
+  "statusSourceUrl": "https://web.umang.gov.in/landing/scheme/detail/udyogini-scheme_us.html",
+  "documentsSourceUrl": "https://web.umang.gov.in/landing/scheme/detail/udyogini-scheme_us.html",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "UMANG scheme checklist; old district and newer portal criteria conflict",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "udyogini",
+    "women business subsidy karnataka"
+  ],
+  "name": {
+    "en": "Karnataka Udyogini enterprise support",
+    "ta": "கர்நாடகா உத்யோகினி தொழில் உதவி",
+    "hi": "कर्नाटक उद्योगिनी उद्यम सहायता"
+  },
+  "description": {
+    "en": "Bank-linked subsidy and entrepreneurship training for eligible women. Official sources differ on age, income and general-category subsidy; current KSWDC rules and bank approval are required.",
+    "ta": "தகுதியான பெண்களுக்கு வங்கிக் கடன் மானியம், தொழில் பயிற்சி. வயது, வருமானம், பொதுப்பிரிவு மானியத்தில் அரசு ஆதாரங்கள் வேறுபடுகின்றன; நடப்பு KSWDC விதி மற்றும் வங்கி ஒப்புதல் தேவை.",
+    "hi": "पात्र महिलाओं के लिए बैंक ऋण सब्सिडी व उद्यम प्रशिक्षण। आधिकारिक स्रोतों में आयु, आय व सामान्य श्रेणी सब्सिडी अलग हैं; वर्तमान KSWDC नियम व बैंक स्वीकृति जरूरी।"
+  },
+  "documents": {
+    "en": [
+      "Three passport photographs and ration card or voter ID",
+      "Family annual income certificate; community certificate for SC/ST where applicable",
+      "Business DPR, training/experience certificate and machinery/equipment quotations"
+    ],
+    "ta": [
+      "மூன்று புகைப்படம், குடும்ப அட்டை அல்லது வாக்காளர் அட்டை",
+      "குடும்ப ஆண்டு வருமானச் சான்று; SC/ST பொருந்தினால் சமூகச் சான்று",
+      "தொழில் திட்ட அறிக்கை, பயிற்சி/அனுபவச் சான்று, இயந்திர விலைப்புள்ளி"
+    ],
+    "hi": [
+      "तीन पासपोर्ट फोटो, राशन कार्ड या मतदाता ID",
+      "पारिवारिक वार्षिक आय प्रमाण; SC/ST हेतु जाति प्रमाण",
+      "व्यवसाय DPR, प्रशिक्षण/अनुभव प्रमाण व मशीनरी कोटेशन"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask district Women and Child Development/KSWDC office for current category, age, income and subsidy rules and intake.",
+      "Prepare activity proposal and documents; proceed with bank assessment and prescribed EDP training if selected."
+    ],
+    "ta": [
+      "மாவட்ட மகளிர் குழந்தைகள் மேம்பாடு/KSWDC அலுவலகத்தில் நடப்பு பிரிவு, வயது, வருமானம், மானியம் மற்றும் விண்ணப்பம் உறுதி செய்யவும்.",
+      "தொழில் திட்டம், ஆவணங்களைத் தயார் செய்து தேர்வானால் வங்கி மதிப்பீடு, தொழில் பயிற்சி முடிக்கவும்."
+    ],
+    "hi": [
+      "जिला महिला एवं बाल विकास/KSWDC कार्यालय से वर्तमान श्रेणी, आयु, आय, सब्सिडी व आवेदन जाँचें।",
+      "प्रस्ताव व प्रमाण तैयार करें; चयन पर बैंक मूल्यांकन और EDP प्रशिक्षण पूरा करें।"
+    ]
+  },
+  "verification": {
+    "en": "Do not resolve conflicting official thresholds automatically; bank sanction, category and current corporation rules",
+    "ta": "மாறுபட்ட அரசு வரம்புகளை தானாகத் தீர்மானிக்க வேண்டாம்; வங்கி ஒப்புதல், பிரிவு, நடப்பு கழக விதி",
+    "hi": "विरोधी आधिकारिक सीमाएँ स्वतः तय न करें; बैंक स्वीकृति, श्रेणी और वर्तमान निगम नियम"
+  },
+  "verifiedOn": "2026-12-29"
 }
 ];

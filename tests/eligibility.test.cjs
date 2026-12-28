@@ -310,7 +310,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),162);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),165);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -711,4 +711,14 @@ test('Kerala employment loan screening never guarantees bank sanction',()=>{
  assert.equal(check('kl-navajeevan',{...base,age:40}).status,'not_eligible');
  assert.equal(check('kl-saranya',base).status,'catalog_only');
  assert.equal(check('kl-kaivalya',base).status,'catalog_only');
+});
+
+test('Karnataka schemes do not certify uncollected employment history, cards or conflicting loan conditions',()=>{
+ const base={age:25,state:'Karnataka',occupation:'unemployed',gender:'female'};
+ const check=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+ assert.equal(check('ka-yuva-nidhi',base).status,'verify_official');
+ assert.equal(check('ka-yuva-nidhi',{...base,state:'Tamil Nadu'}).status,'not_eligible');
+ assert.equal(check('ka-yuva-nidhi',{...base,occupation:'student'}).status,'not_eligible');
+ assert.equal(check('ka-anna-bhagya',base).status,'catalog_only');
+ assert.equal(check('ka-udyogini',base).status,'catalog_only');
 });
