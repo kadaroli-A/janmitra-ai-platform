@@ -16,6 +16,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
 
+from .evidence import EvidenceQuery, retrieve, validate_selection
+
 log = logging.getLogger(__name__)
 app = FastAPI(title="JanMitra AI prototype")
 origins = os.getenv(
@@ -132,6 +134,44 @@ def ask_ai(data: Query):
         except Exception as exc:
             log.warning("Voice provider unavailable (%s)", type(exc).__name__)
     return Answer(response=answer, audio=audio)
+
+
+def select_evidence_bedrock(candidates, language: str, topic: str):
+    """Optional extractive generation: provider may order, but never invent, facts."""
+    prompt = (
+        "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n"
+        "Order these public government evidence passages to answer the named topic. "
+        "Return JSON array containing every passage ID exactly once, with no prose or new facts."
+        "<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n"
+        + json.dumps({"topic": topic, "language": LANGUAGES[language], "passages": candidates}, ensure_ascii=False)
+        + "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+    )
+    result = aws_client("bedrock-runtime").invoke_model(
+        modelId=os.getenv("JANMITRA_MODEL_ID", "meta.llama3-8b-instruct-v1:0"),
+        body=json.dumps({"prompt": prompt, "max_gen_len": 100, "temperature": 0.0, "top_p": 0.9}),
+        contentType="application/json", accept="application/json",
+    )
+    with result["body"] as stream:
+        return json.loads(json.loads(stream.read())["generation"])
+
+
+@app.post("/evidence-answer")
+def evidence_answer(data: EvidenceQuery):
+    """Retrieve scheme/topic evidence, then optionally order passages using Bedrock.
+    No identifiers, free text, eligibility estimates or personal profile are accepted.
+    """
+    candidates = retrieve(data)
+    if not candidates:
+        return {"mode": "abstain", "answer": None, "sources": []}
+    mode = "retrieval"
+    if os.getenv("JANMITRA_EVIDENCE_GENERATION_ENABLED") == "1":
+        try:
+            selected = validate_selection(select_evidence_bedrock(candidates, data.language, data.topic), candidates)
+            if selected is not None:
+                candidates, mode = selected, "model_ordered_evidence"
+        except Exception as exc:
+            log.warning("Evidence ordering unavailable (%s)", type(exc).__name__)
+    return {"mode": mode, "answer": "\n".join(row["text"] for row in candidates), "sources": candidates}
 
 
 @app.get("/audio/{file_name}")

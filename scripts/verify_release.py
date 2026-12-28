@@ -48,6 +48,7 @@ def main():
     env = dict(os.environ)
     # Never opt into the optional metered providers during release verification.
     env.update(JANMITRA_BEDROCK_ENABLED="0", JANMITRA_POLLY_ENABLED="0",
+               JANMITRA_EVIDENCE_GENERATION_ENABLED="0",
                AWS_EC2_METADATA_DISABLED="true", PYTHONUNBUFFERED="1")
     if args.chromium:
         env["JANMITRA_TEST_CHROMIUM"] = args.chromium

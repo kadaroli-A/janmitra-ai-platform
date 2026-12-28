@@ -89,6 +89,12 @@ with sync_playwright() as p:
         answer=ask(question)
         assert "Vetri" in answer and "personal application records, cannot be checked" in answer, answer
         assert page.locator(".chatbot-msg-bot").last.locator("a").first.get_attribute("href").startswith("https://elcotlaptop.tn.gov.in")
+    response=ask("e-Shram registration fee")
+    assert "Registration is free" in response and "Official evidence" in response
+    assert page.locator(".chatbot-msg-bot").last.get_by_text("Official evidence (checked 2026-12-28) · FAQ 15",exact=True).get_attribute("href")=="https://eshram.gov.in/faqs"
+    assert "no closing date" in ask("e-Shram last date")
+    assert "does not by itself give a cash entitlement" in ask("e-Shram benefit")
+    assert "fee is not separately verified" in ask("PM KISAN application fee")
     assert "Education" in ask("What scholarships are available for me?")
     assert "another person" in ask("can my mother get PM-KISAN scheme?")
     response=ask("How do I apply for a passport?")

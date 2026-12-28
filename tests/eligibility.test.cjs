@@ -572,6 +572,8 @@ test('job-specific gates never infer income, payroll or state-government pension
  assert.equal(run('pm-shram-yogi-maandhan',{...worker,informalWorker:'yes',monthlyIncome15k:'no',incomeTaxpayer:'no'}).status,'not_eligible');
  assert.equal(run('pm-shram-yogi-maandhan',{...worker,age:41,informalWorker:'yes',monthlyIncome15k:'yes',incomeTaxpayer:'no'}).status,'not_eligible');
  assert.equal(run('e-shram-registration',{...worker,informalWorker:'no'}).status,'not_eligible');
+ assert.equal(run('e-shram-registration',{...worker,informalWorker:'yes'}).status,'need_more_info');
+ assert.equal(run('e-shram-registration',{...worker,informalWorker:'yes',incomeTaxpayer:'yes'}).status,'not_eligible');
  const emp={age:24,state:'Tamil Nadu',occupation:'private-employee'};
  assert.equal(run('pm-viksit-bharat-rozgar',emp).status,'need_more_info');
  assert.equal(run('pm-viksit-bharat-rozgar',{...emp,firstEpfJob:'yes',epfJoiningWage:'yes',epfSixMonths:'no'}).status,'not_eligible');
@@ -600,7 +602,7 @@ test('representative stated profiles across all twelve occupations find relevant
  ['entrepreneur','mudra',{age:30}],
  ['private-employee','employees-state-insurance',{age:25,esiInsured:'yes'}],
  ['government-employee','tn-nhis-employee-2026',{age:35,tnStateEmployee:'yes'}],
- ['daily-wage-worker','e-shram-registration',{age:35,informalWorker:'yes'}],
+ ['daily-wage-worker','e-shram-registration',{age:35,informalWorker:'yes',incomeTaxpayer:'no'}],
  ['housewife','tn-twees',{age:36,gender:'female',newEnterprise:'yes'}],
  ['retired','tn-nhis-pensioner-2026',{age:66,tnStatePensioner:'yes'}],
  ['other','pmjdy',{age:30,hasBankAccount:'no'}]

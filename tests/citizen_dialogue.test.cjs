@@ -12,7 +12,7 @@ function harness(){
         document:{addEventListener(){},getElementById(id){return id==='voice-status-css'?{}:null}},
         URL,console,setTimeout,clearTimeout
     });
-    for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-guides','i18n','scheme-images','tamil-prompts','citizen-tools','app']){
+    for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-guides','i18n','scheme-images','tamil-prompts','evidence-index','citizen-tools','app']){
         vm.runInContext(fs.readFileSync(path.join(__dirname,'../frontend',name+'.js'),'utf8'),ctx);
     }
     const read=expression=>vm.runInContext(expression,ctx);
@@ -228,4 +228,16 @@ test('natural short follow-ups preserve named scheme without guessing a new one'
     h.ask('application status for an imaginary programme');
     assert.equal(h.scheme(),null);
     assert.match(h.ask('my application status?'),/Which scheme/);
+});
+
+test('retrieval uses verified scheme/topic passages and abstains on unrelated facts',()=>{
+ const h=harness();
+ assert.match(h.ask('e-Shram registration fee'),/Registration is free/i);
+ assert.equal(h.data().links[0].url,'https://eshram.gov.in/faqs');
+ assert.match(h.ask('e-Shram last date'),/no closing date/i);
+ assert.match(h.ask('e-Shram benefit'),/does not by itself give a cash/i);
+ assert.match(h.ask('PM Shram Yogi Maandhan income limit'),/own monthly income of ₹15,000/i);
+ assert.match(h.ask('e-Shram registration fee','ta'),/பதிவு இலவசம்/);
+ assert.match(h.ask('e-Shram registration fee','hi'),/निःशुल्क/);
+ assert.doesNotMatch(h.ask('PM KISAN application fee'),/Registration is free/i);
 });

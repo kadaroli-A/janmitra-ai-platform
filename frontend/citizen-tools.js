@@ -337,6 +337,18 @@ function localSchemeAnswer(query,lang) {
     else if(intent==='benefit')body=chatText(lang,'Benefit / amount:','பலன் / தொகை:','लाभ / राशि:')+'\n'+(scheme.description[lang]||scheme.description.en);
     else if(/[?？]$/.test(query.trim())&&!/what is|tell me about|about|explain|enna|பற்றி|क्या है|बताइए/iu.test(query))body=chatText(lang,'I do not have a verified answer to that specific question. Ask about the scheme’s benefits, eligibility, documents, application process or official source.','இந்தக் குறிப்பிட்ட கேள்விக்கு உறுதிப்படுத்தப்பட்ட பதில் இல்லை. திட்டப் பலன், தகுதி, ஆவணங்கள், விண்ணப்ப முறை அல்லது அரசு ஆதாரம் பற்றி கேளுங்கள்.','इस विशेष प्रश्न का सत्यापित उत्तर नहीं है। लाभ, पात्रता, दस्तावेज़, आवेदन प्रक्रिया या आधिकारिक स्रोत के बारे में पूछें।');
     else body=scheme.description[lang]||scheme.description.en;
+    // Retrieve a separate, checked primary-source passage for this exact scheme and topic.
+    // Never use evidence retrieval to approve eligibility or override personalized rules.
+    const evidence=typeof JANMITRA_OFFICIAL_EVIDENCE==='undefined'?[]:JANMITRA_OFFICIAL_EVIDENCE.filter(e=>e.scheme===scheme.id&&e.topics.includes(intent)&&e.summary[lang]&&safePublicUrl(e.url)).slice(0,2);
+    if(evidence.length){
+        const heading=chatText(lang,'Official evidence (checked '+evidence[0].checked+')','அரசு ஆதாரம் (சரிபார்ப்பு '+evidence[0].checked+')','सरकारी प्रमाण (जाँचा '+evidence[0].checked+')');
+        const passages=evidence.map(e=>e.summary[lang]+' ['+e.section+']').join('\n');
+        // An explicitly sourced fee/deadline replaces an unknown-only answer, not
+        // a user's eligibility assessment. Other passages add supporting detail.
+        if(['fee','status','benefit'].includes(intent))body=heading+':\n'+passages;
+        else body+='\n\n'+heading+':\n'+passages;
+        lastGroundedAnswer.links=[...(lastGroundedAnswer.links||[]),...evidence.map(e=>({label:heading+' · '+e.section,url:e.url}))];
+    }
     return [title,body,copy.source+': '+(facts.website||facts.source||copy.unknown),demoDisclaimer(lang)].join('\n\n');
 }
 function addCitizenGuideTools(scheme,result,lang){

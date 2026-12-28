@@ -46,14 +46,22 @@ const CitizenDashboard = (() => {
     const districts = {
         'Ariyalur':['அரியலூர்'],'Chennai':['சென்னை'],'Chengalpattu':['chengalpet','chengal pattu','செங்கல்பட்டு'],'Coimbatore':['kovai','கோயம்புத்தூர்','கோவை'],'Cuddalore':['கடலூர்'],'Dharmapuri':['தருமபுரி','தர்மபுரி'],'Dindigul':['திண்டுக்கல்'],'Erode':['ஈரோடு'],'Kallakurichi':['கள்ளக்குறிச்சி'],'Kanchipuram':['kancheepuram','kanchipuram','காஞ்சிபுரம்'],'Kanniyakumari':['kanyakumari','கன்னியாகுமரி'],'Karur':['கரூர்'],'Krishnagiri':['கிருஷ்ணகிரி'],'Madurai':['மதுரை'],'Mayiladuthurai':['mayiladuturai','மயிலாடுதுறை'],'Nagapattinam':['nagapattinam','நாகப்பட்டினம்'],'Namakkal':['நாமக்கல்'],'Perambalur':['பெரம்பலூர்'],'Pudukkottai':['pudukottai','புதுக்கோட்டை'],'Ramanathapuram':['ramnad','இராமநாதபுரம்','ராமநாதபுரம்'],'Ranipet':['ranipettai','ராணிப்பேட்டை','இராணிப்பேட்டை'],'Salem':['சேலம்'],'Sivagangai':['sivaganga','சிவகங்கை'],'Tenkasi':['தென்காசி'],'Thanjavur':['tanjore','தஞ்சாவூர்'],'The Nilgiris':['nilgiris','ooty','நீலகிரி'],'Theni':['தேனி'],'Thoothukkudi':['thoothukudi','tuticorin','தூத்துக்குடி'],'Tiruchirappalli':['trichy','tiruchi','tiruchirapalli','திருச்சி','திருச்சிராப்பள்ளி'],'Tirunelveli':['nellai','திருநெல்வேலி'],'Tirupattur':['tirupathur','tirupattur','திருப்பத்தூர்'],'Tiruppur':['tirupur','திருப்பூர்'],'Tiruvallur':['thiruvallur','திருவள்ளூர்'],'Tiruvannamalai':['thiruvannamalai','திருவண்ணாமலை'],'Tiruvarur':['thiruvarur','திருவாரூர்'],'Vellore':['வேலூர்'],'Villupuram':['viluppuram','vilupuram','விழுப்புரம்'],'Virudhunagar':['virudunagar','விருதுநகர்']
     };
-    const areaAliases={tambaram:['thambaram','தாம்பரம்'],tindivanam:['thindivanam','திண்டிவனம்'],gingee:['senji','செஞ்சி'],kallakurichi:['கள்ளக்குறிச்சி'],pondicherry:['puducherry'],pollachi:['பொள்ளாச்சி'],hosur:['ஓசூர்'],sirkali:['sirkazhi','seerkazhi','சீர்காழி'],thirukoilur:['tirukoilur','திருக்கோவிலூர்','திருக்கோயிலூர்'],kodaikanal:['கொடைக்கானல்'],rameswaram:['rameshwaram','ராமேஸ்வரம்'],chidambaram:['சிதம்பரம்'],pallavaram:['பல்லாவரம்'],avadi:['ஆவடி'],ambur:['ஆம்பூர்'],tiruchengode:['திருச்செங்கோடு'],aramakkonam:['arakkonam','அரக்கோணம்'],udumalpet:['udumalaipettai','உடுமலைப்பேட்டை'],krishnagiri:['கிருஷ்ணகிரி']};
+    const areaAliases={andimadam:['ஆண்டிமடம்'],tirukalukundram:['thirukalukundram','thirukazhukundram','திருக்கழுக்குன்றம்'],tambaram:['thambaram','தாம்பரம்'],tindivanam:['thindivanam','திண்டிவனம்'],gingee:['senji','செஞ்சி'],kallakurichi:['கள்ளக்குறிச்சி'],pondicherry:['puducherry'],pollachi:['பொள்ளாச்சி'],hosur:['ஓசூர்'],sirkali:['sirkazhi','seerkazhi','சீர்காழி'],thirukoilur:['tirukoilur','திருக்கோவிலூர்','திருக்கோயிலூர்'],kodaikanal:['கொடைக்கானல்'],rameswaram:['rameshwaram','ராமேஸ்வரம்'],chidambaram:['சிதம்பரம்'],pallavaram:['பல்லாவரம்'],avadi:['ஆவடி'],ambur:['ஆம்பூர்'],tiruchengode:['திருச்செங்கோடு'],aramakkonam:['arakkonam','அரக்கோணம்'],udumalpet:['udumalaipettai','உடுமலைப்பேட்டை'],krishnagiri:['கிருஷ்ணகிரி']};
     const normArea=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
     const areaText=x=>normArea(x).replace(/\b(?:district|taluk|tamil nadu|india|tk|dt)\b|மாவட்டம்|வட்டம்/gu,' ').replace(/\s+/g,' ').trim();
     function searchCentres(query,district=''){
         const rows=typeof ESEVAI_DIRECTORY==='undefined'?[]:ESEVAI_DIRECTORY;
-        const q=areaText(query);
-        const districtMatch=Object.entries(districts).find(([d,aliases])=>[d,...aliases].some(x=>areaText(x)===q))?.[0];
-        const filter=district||districtMatch||'';
+        let q=areaText(query);
+        // Exact district alias, or district plus a narrower area in either order.
+        const districtNames=Object.entries(districts).flatMap(([d,aliases])=>[d,...aliases].map(x=>[d,areaText(x)])).sort((a,b)=>b[1].length-a[1].length);
+        const districtMatch=districtNames.find(([d,n])=>n===q)?.[0];
+        let combined='';
+        if(!districtMatch){
+            const hit=districtNames.find(([d,n])=>q.startsWith(n+' ')||q.endsWith(' '+n));
+            if(hit){combined=hit[0];q=q.startsWith(hit[1]+' ')?q.slice(hit[1].length+1):q.slice(0,-hit[1].length-1);}
+        }
+        if(district&&(combined||districtMatch)&&district!==(combined||districtMatch))return [];
+        const filter=district||districtMatch||combined||'';
         const tokens=[q];
         for(const [a,alts] of Object.entries(areaAliases))if([a,...alts].some(x=>areaText(x)===q))tokens.push(...[a,...alts].map(areaText));
         let candidates=rows.filter(r=>!filter||r[1]===filter);

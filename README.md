@@ -71,6 +71,18 @@ python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 - Optional English Polly audio: `JANMITRA_POLLY_ENABLED=1`. Tamil and Hindi may use browser speech when supported. Text is retained when audio fails.
 - The optional API remains available for separately authorized integration or local testing. The browser assistant uses the bundled catalog and rules rather than an ungrounded cloud response. Do not expose the optional service publicly without authentication, rate limits, and an audio-retention policy. Never commit credentials.
 
+### Source-grounded evidence retrieval (first batch)
+
+The local chatbot retrieves reviewed primary-source passage summaries by exact scheme and question topic from `frontend/evidence-index.js`, which is shared with the backend. Each passage has a government source URL, section, check date and English/Tamil/Hindi summaries. Five schemes currently have this additional passage index; the remaining catalog continues to use its existing reviewed guidance. Fee and deadline facts are shown only where their particular source supports them; unknown facts remain unknown. Retrieval never changes the eligibility decision or checks government records.
+
+The optional local API `POST /evidence-answer` accepts only public scheme ID, topic and language. It rejects arbitrary user text and profile fields. Example:
+
+```json
+{"scheme_id":"e-shram-registration","topic":"fee","language":"en"}
+```
+
+It returns source-backed text and links without an external provider. Set `JANMITRA_EVIDENCE_GENERATION_ENABLED=1` only when deliberately testing an authorized Bedrock account; optional model-assisted extractive ordering receives the retrieved public facts only. Unknown evidence abstains, and missing/invalid model output falls back to the retrieved text. The model cannot add or remove evidence facts, and the public browser demo uses local deterministic retrieval. This is the first evidence-retrieval / constrained RAG prototype; live generative synthesis, embeddings/vector search and a complete document index are not implemented or verified. The older optional `/ask-ai` route is not part of this grounded flow.
+
 The checked-in demo does not include live WhatsApp, vector retrieval, or a public AWS endpoint.
 
 ## Offline tests

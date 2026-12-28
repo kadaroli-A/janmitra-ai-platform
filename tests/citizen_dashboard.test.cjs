@@ -37,3 +37,11 @@ test('all 38 districts and exact Tambaram taluk have published address results',
  assert.equal(d.searchCentres('Tambaram','Madurai').length,0);
  assert.ok(d.searchCentres('Kovai').length);
 });
+
+test('verified taluk aliases and district-qualified queries find the same dated address',()=>{
+ for(const q of ['Thirukalukundram','Thirukazhukundram','திருக்கழுக்குன்றம்','Chengalpattu Thirukalukundram'])assert.ok(d.searchCentres(q).some(r=>r[0]===189),q);
+ assert.ok(d.searchCentres('ஆண்டிமடம்').some(r=>r[1]==='Ariyalur'));
+ assert.ok(d.searchCentres('Andimadam Ariyalur').length);
+ assert.ok(d.searchCentres('Tambaram Chengalpattu').length);
+ assert.equal(d.searchCentres('Tambaram Chengalpattu','Madurai').length,0);
+});

@@ -6109,9 +6109,9 @@ const SCHEME_EXPANSION = [
     "hi": "ई-श्रम असंगठित कामगार पंजीकरण"
   },
   "description": {
-    "en": "National worker registration for eligible unorganised workers ages 16–59. It links workers to welfare services; registration itself is not guaranteed cash. EPFO/ESIC/government-funded NPS members are excluded.",
-    "ta": "16–59 வயது தகுதியான அமைப்புசாரா தொழிலாளர்களுக்கான தேசியப் பதிவு. நலத்திட்டங்களை அணுக உதவும்; பதிவு செய்தாலே பணம் கிடைக்கும் என்று பொருளல்ல. EPFO/ESIC/அரசு NPS உறுப்பினர்கள் இல்லை.",
-    "hi": "16–59 वर्ष के पात्र असंगठित कामगारों का राष्ट्रीय पंजीकरण। यह कल्याण सेवाओं से जोड़ता है; पंजीकरण स्वयं नकद लाभ की गारंटी नहीं है। EPFO/ESIC/सरकारी NPS सदस्य पात्र नहीं।"
+    "en": "National worker registration for eligible unorganised workers ages 16–59. It links workers to welfare services; registration itself is not guaranteed cash. EPFO/ESIC/government-funded NPS members and income taxpayers are excluded.",
+    "ta": "16–59 வயது தகுதியான அமைப்புசாரா தொழிலாளர்களுக்கான தேசியப் பதிவு. நலத்திட்டங்களை அணுக உதவும்; பதிவு செய்தாலே பணம் கிடைக்கும் என்று பொருளல்ல. EPFO/ESIC/அரசு NPS உறுப்பினர்கள் மற்றும் வருமானவரி செலுத்துவோர் தகுதியற்றவர்கள்.",
+    "hi": "16–59 वर्ष के पात्र असंगठित कामगारों का राष्ट्रीय पंजीकरण। यह कल्याण सेवाओं से जोड़ता है; पंजीकरण स्वयं नकद लाभ की गारंटी नहीं है। EPFO/ESIC/सरकारी NPS सदस्य और आयकरदाता पात्र नहीं।"
   },
   "apply": {
     "en": [
@@ -6127,25 +6127,26 @@ const SCHEME_EXPANSION = [
   "documents": {
     "en": [
       "Aadhaar and Aadhaar-linked mobile for self-registration; CSC can assist if needed",
-      "Savings bank account and IFSC for official registration"
+      "If requested on the official portal for a linked benefit, have savings account and IFSC details ready; do not provide them to JanMitra."
     ],
     "ta": [
       "சுய பதிவுக்கு ஆதார் மற்றும் இணைக்கப்பட்ட கைபேசி; தேவைப்பட்டால் CSC உதவி",
-      "அரசு பதிவுக்கு சேமிப்பு வங்கிக் கணக்கு மற்றும் IFSC"
+      "இணைக்கப்பட்ட நலத்திட்டத்திற்கு அரசு தளம் கேட்டால் சேமிப்பு கணக்கு மற்றும் IFSC தயாராக வைத்திருங்கள்; ஜன்மித்ராவில் தர வேண்டாம்."
     ],
     "hi": [
       "स्व-पंजीकरण के लिए आधार और उससे जुड़ा मोबाइल; जरूरत पर CSC सहायता",
-      "आधिकारिक पंजीकरण के लिए बचत खाता और IFSC"
+      "संबद्ध लाभ के लिए आधिकारिक पोर्टल माँगे तो बचत खाता और IFSC तैयार रखें; जनमित्र में न दें।"
     ]
   },
   "verification": {
-    "en": "unorganised work and no EPFO/ESIC/government-funded NPS; registration records",
-    "ta": "அமைப்புசாரா பணி மற்றும் EPFO/ESIC/அரசு NPS உறுப்பினர் அல்லாத நிலை; பதிவுகள்",
-    "hi": "असंगठित काम और EPFO/ESIC/सरकारी NPS सदस्यता नहीं; पंजीकरण रिकॉर्ड"
+    "en": "unorganised work and no EPFO/ESIC/government-funded NPS; not an income taxpayer; registration records",
+    "ta": "அமைப்புசாரா பணி மற்றும் EPFO/ESIC/அரசு NPS உறுப்பினர் அல்லாத நிலை; வருமானவரி செலுத்தாதவர்; பதிவுகள்",
+    "hi": "असंगठित काम और EPFO/ESIC/सरकारी NPS सदस्यता नहीं; आयकरदाता नहीं; पंजीकरण रिकॉर्ड"
   },
   "verifiedOn": "2026-12-28",
   "profileChecks": {
-    "informalWorker": "yes"
+    "informalWorker": "yes",
+    "incomeTaxpayer": "no"
   }
 },
 {
