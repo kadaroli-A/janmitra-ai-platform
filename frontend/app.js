@@ -510,6 +510,7 @@ function selectLanguage(lang) {
     })[lang]);
     document.querySelectorAll('.language-card').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.lang === lang)));
     updateOfficialSchemeLink(lang);
+    if (typeof CitizenDashboard !== "undefined") CitizenDashboard.setLanguage(lang);
     
     // Update example text on Page 2 if it's visible
     updateExampleText(lang);
@@ -1606,6 +1607,7 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
                 lang === 'hi' ? 'आधिकारिक स्रोत की तारीख: ' : 'Official source date: ') + scheme.sourceDate;
         body.appendChild(source);
     }
+    if (typeof CitizenDashboard !== "undefined") body.appendChild(CitizenDashboard.makeSave(scheme,lang));
     card.appendChild(body);
     return card;
 }
@@ -1809,6 +1811,7 @@ function fillPersonalizedCards(el, entries, lang) {
         listen.textContent = t('listenBtn', lang);
         listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
         actions.append(guide, listen);
+        if (typeof CitizenDashboard !== "undefined") actions.appendChild(CitizenDashboard.makeSave(scheme,lang));
         body.append(category, title, badge, description, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), actions);
         const image = makeSchemeImage(scheme, lang);
         if (image) card.appendChild(image);

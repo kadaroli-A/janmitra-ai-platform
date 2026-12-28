@@ -1,0 +1,27 @@
+.jm-plan-btn{font:inherit;font-weight:650;font-size:.9rem;background:#e7f1e9;color:#174a35;border:1px solid #a8c8b2;border-radius:10px;padding:.65rem .85rem;cursor:pointer;min-height:44px;line-height:1.25}
+.jm-plan-btn:hover,.jm-plan-btn[aria-pressed=true]{background:#154b36;color:#fff;border-color:#154b36}
+.jm-plan-btn:focus-visible,.jm-plan-link:focus-visible,#jm-plans-dialog input:focus-visible,#jm-plans-dialog select:focus-visible{outline:3px solid #b78322;outline-offset:2px}
+.jm-plan-btn:disabled{opacity:.5;cursor:default}
+#jm-plans-open{white-space:normal;min-width:90px;max-width:150px}
+#jm-plans-dialog{border:1px solid #b5cbbc;border-radius:18px;background:#f8fbf7;color:#173b2c;padding:0;width:min(720px,calc(100vw - 24px));max-height:88dvh;overflow:auto;box-shadow:0 12px 48px #132f2c55}
+#jm-plans-dialog::backdrop{background:#09271bb8}
+.jm-plan-header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:18px;background:#e3efe4;border-bottom:1px solid #cadccd}
+.jm-plan-header h2{font-size:1.2rem;margin:0;line-height:1.4}
+#jm-plans-nav{display:flex;gap:6px;padding:12px 16px;flex-wrap:wrap;border-bottom:1px solid #d5e2d7}
+#jm-plans-nav button{flex:1;white-space:normal}
+#jm-plans-body{padding:16px;display:grid;gap:12px;line-height:1.5}
+#jm-plans-body p{margin:0}
+.jm-plan-card{border:1px solid #cfdfd2;border-radius:13px;background:#fff;padding:13px;display:flex;flex-direction:column;gap:9px;overflow-wrap:anywhere}
+.jm-plan-card h3{font-size:1.02rem;margin:0}
+.jm-muted{color:#53695c;font-size:.88rem}
+.jm-field{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+#jm-plans-dialog input,#jm-plans-dialog select{font:inherit;border:1px solid #adc5b4;border-radius:8px;padding:10px;color:#163b2b;background:white;min-width:0;width:100%;max-width:100%;min-height:44px}
+.jm-plan-link{color:#14683d;text-decoration:underline;overflow-wrap:anywhere;display:block;padding:4px 0;font-weight:600}
+.jm-reminder{font-size:.9rem;color:#80531d;font-weight:650}
+.jm-centre-form{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.jm-centre-form input{flex:1 1 170px}
+.catalog-card [data-plan-scheme]{display:block;margin-top:10px}
+@media(max-width:460px){#jm-plans-dialog{max-height:90dvh} .jm-plan-header{padding:12px}#jm-plans-body{padding:12px}#jm-plans-nav{padding:10px}.jm-plan-btn{font-size:.82rem;padding:8px}.jm-plan-header h2{font-size:1rem}#jm-plans-open{max-width:110px}}
+/* Leave the existing fixed assistant button independently tappable. */
+@media(max-width:1160px){.header-inner{padding-right:90px;gap:8px}}
+@media(max-width:600px){.header-inner{padding-right:76px;gap:5px}.header-inner .brand{min-width:0}.header-inner .brand-name-inline{font-size:1rem}#jm-plans-open{min-width:74px;max-width:105px}}

@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="fonts.css?v=20261224e">
     <link rel="stylesheet" href="styles.css?v=20261223g">
     <link rel="stylesheet" href="civic.css?v=20261227core">
+    <link rel="stylesheet" href="citizen-dashboard.css?v=20261228">
 </head>
 
 <body>
@@ -37,7 +38,7 @@
                 </div>
             </div>
             <div class="header-controls">
-                <!-- Progress indicator removed as per requirements -->
+                <button type="button" id="jm-plans-open" class="jm-plan-btn">My schemes</button>
             </div>
         </div>
     </header>
@@ -625,6 +626,11 @@
         </section>
     </main>
 
+    <dialog id="jm-plans-dialog" aria-labelledby="jm-plans-title">
+        <div class="jm-plan-header"><h2 id="jm-plans-title">My schemes &amp; application help</h2><button type="button" class="jm-plan-btn" id="jm-close-plans">Close</button></div>
+        <nav id="jm-plans-nav" aria-label="Application tools"></nav>
+        <div id="jm-plans-body"></div>
+    </dialog>
     <!-- Floating Chatbot -->
     <button type="button" class="chatbot-fab" id="chatbot-fab" aria-label="Open JanMitra assistant"
         aria-expanded="false" aria-controls="chatbot-panel" onclick="toggleChatbot()">
@@ -688,7 +694,8 @@
     <script src="scheme-images.js?v=20261227photos"></script>
     <script src="tamil-prompts.js?v=20261227admission"></script>
     <script src="citizen-tools.js?v=20261228chatcontext"></script>
-    <script src="app.js?v=20261228chatcontext"></script>
+    <script src="citizen-dashboard.js?v=20261228"></script>
+    <script src="app.js?v=20261228dashboard"></script>
 </body>
 
 </html>
