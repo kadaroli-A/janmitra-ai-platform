@@ -1842,3 +1842,106 @@ en:["Choose Apply for Loan, or LoR-cum-Loan if you lack vending proof.","Verify 
 ta:["விற்பனைச் சான்று இருந்தால் கடன் விண்ணப்பம்; இல்லையெனில் LoR-உடன் கடன் வழி தேர்ந்தெடுக்கவும்.","அரசு தளத்தில் கைபேசி, விற்பனைச் சான்று மற்றும் ஆதார் KYC உறுதிசெய்யவும்.","விற்பனை, வங்கி விவரங்களை அளிக்கவும்; உள்ளாட்சி சரிபார்த்து வங்கி முடிவெடுக்கும்."],
 hi:["विक्रय प्रमाण हो तो ऋण आवेदन, न हो तो LoR-सह-ऋण चुनें।","आधिकारिक पोर्टल पर मोबाइल, विक्रय प्रमाण और आधार KYC सत्यापित करें।","विक्रय और बैंक विवरण जमा करें; स्थानीय निकाय सत्यापित व बैंक निर्णय करता है।"]
 }});
+
+const CENTRAL_DETAIL_DEC29={
+  "ujjwala": {
+    "sourceUrl": "https://pmuy.gov.in/Ujjwala2.html",
+    "documentsSourceUrl": "https://pmuy.gov.in/Ujjwala2.html",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Documents required",
+    "documents": {
+      "en": [
+        "PMUY KYC application form",
+        "Applicant’s Aadhaar and Aadhaar of adult members in the family record",
+        "Ration card or government family composition record; prescribed migrant self-declaration if applicable",
+        "Current address proof only when Aadhaar address differs; Annexure I for migrant applicants",
+        "Bank passbook copy or cancelled cheque",
+        "Prescribed deprivation declaration"
+      ],
+      "ta": [
+        "PMUY KYC விண்ணப்பப் படிவம்",
+        "விண்ணப்பதாரர் மற்றும் குடும்ப ஆவணத்தில் உள்ள பெரியவர்களின் ஆதார்",
+        "ரேஷன் அட்டை அல்லது அரசு குடும்ப உறுப்பினர் ஆவணம்; இடம்பெயர்ந்தோருக்கான நிர்ணயிக்கப்பட்ட சுய அறிவிப்பு பொருந்தினால்",
+        "ஆதார் முகவரி வேறுபட்டால் மட்டும் தற்போதைய முகவரிச் சான்று; இடம்பெயர்ந்தோருக்கு இணைப்பு I",
+        "வங்கிப் புத்தக நகல் அல்லது ரத்து செய்த காசோலை",
+        "நிர்ணயிக்கப்பட்ட வறுமை அறிவிப்பு"
+      ],
+      "hi": [
+        "PMUY KYC आवेदन फॉर्म",
+        "आवेदक और परिवार रिकॉर्ड में दर्ज वयस्कों के आधार",
+        "राशन कार्ड या सरकारी परिवार संरचना प्रमाण; प्रवासी के लिए निर्धारित स्व-घोषणा जहाँ लागू",
+        "आधार का पता अलग हो तो वर्तमान पता प्रमाण; प्रवासी के लिए Annexure I",
+        "बैंक पासबुक की प्रति या रद्द चेक",
+        "निर्धारित वंचना घोषणा"
+      ]
+    }
+  },
+  "pm-kisan-maandhan": {
+    "sourceUrl": "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf",
+    "documentsSourceUrl": "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "FAQ 12, 14–15, 20–21",
+    "documents": {
+      "en": [
+        "Aadhaar and farmer/spouse name and date of birth",
+        "Land records for cultivable land held on the required reference date",
+        "Bank passbook or account number including IFSC/MICR, for contribution mandate",
+        "Mobile number for registration",
+        "Signed enrolment-cum-auto-debit consent; do not share these identifiers in JanMitra"
+      ],
+      "ta": [
+        "ஆதார் மற்றும் விவசாயி/துணை பெயர், பிறந்த தேதி",
+        "நிர்ணயிக்கப்பட்ட தேதியில் வைத்திருந்த சாகுபடி நிலப் பதிவு",
+        "பங்களிப்பு ஒப்புதலுக்கு IFSC/MICR உட்பட வங்கிப் புத்தகம் அல்லது கணக்கு விவரம்",
+        "பதிவுக்கான கைபேசி எண்",
+        "சேர்க்கை மற்றும் தானியங்கிப் பிடித்த ஒப்புதல் கையொப்பம்; ஜன்மித்ராவில் அடையாள விவரம் பகிர வேண்டாம்"
+      ],
+      "hi": [
+        "आधार और किसान/जीवनसाथी का नाम व जन्मतिथि",
+        "निर्धारित संदर्भ तिथि के कृषि भूमि रिकॉर्ड",
+        "अंशदान ऑटो-डेबिट के लिए IFSC/MICR सहित बैंक पासबुक या खाता विवरण",
+        "नामांकन हेतु मोबाइल नंबर",
+        "हस्ताक्षरित नामांकन-सह-ऑटो-डेबिट सहमति; पहचान विवरण JanMitra में न दें"
+      ]
+    }
+  },
+  "mudra": {
+    "sourceUrl": "https://ncs.gov.in/pmMudraYojna",
+    "documentsSourceUrl": "https://ncs.gov.in/pmMudraYojna",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Documents to keep ready; lender sets final checklist",
+    "documents": {
+      "en": [
+        "PMMY/lender application, Aadhaar, PAN, recent photo and address proof",
+        "Bank account details and recent bank statements",
+        "Existing/proposed business description and business plan/project report",
+        "Premises ownership or tenancy proof; machinery or vehicle quotations if applicable",
+        "Applicable Udyam, GST, licences and registrations",
+        "Existing business financial or sales records, firm documents and existing loan details where applicable",
+        "For Tarun Plus only: proof of successful previous Tarun repayment; confirm lender's final checklist"
+      ],
+      "ta": [
+        "PMMY/கடன் விண்ணப்பம், ஆதார், PAN, அண்மைப் புகைப்படம் மற்றும் முகவரிச் சான்று",
+        "வங்கி கணக்கு விவரம் மற்றும் அண்மை வங்கி அறிக்கை",
+        "தற்போதைய/திட்டமிடும் தொழில் விவரம் மற்றும் தொழில் திட்ட அறிக்கை",
+        "பொருந்தினால் இடத்தின் உரிமை/வாடகைச் சான்று, இயந்திரம் அல்லது வாகன விலைப்புள்ளி",
+        "பொருந்தும் உதயம், GST, உரிமம் மற்றும் பதிவுகள்",
+        "பொருந்தினால் தொழில் நிதி/விற்பனைப் பதிவுகள், நிறுவன ஆவணங்கள் மற்றும் நடப்புக் கடன் விவரம்",
+        "தருண் பிளஸுக்கு மட்டும் முந்தைய தருண் கடன் திருப்பிச் செலுத்திய சான்று; இறுதிப் பட்டியலை கடன் நிறுவனத்திடம் உறுதி செய்யவும்"
+      ],
+      "hi": [
+        "PMMY/ऋण आवेदन, आधार, PAN, हाल की फोटो और पता प्रमाण",
+        "बैंक खाता विवरण और हाल के बैंक स्टेटमेंट",
+        "मौजूदा या प्रस्तावित व्यवसाय का विवरण और परियोजना रिपोर्ट/व्यवसाय योजना",
+        "लागू होने पर परिसर स्वामित्व/किराया प्रमाण व मशीनरी या वाहन कोटेशन",
+        "लागू उद्यम, GST, लाइसेंस और पंजीकरण",
+        "लागू होने पर मौजूदा व्यवसाय के वित्तीय/बिक्री रिकॉर्ड, फर्म दस्तावेज़ और चालू ऋण विवरण",
+        "केवल तरुण प्लस के लिए पिछली तरुण चुकौती प्रमाण; ऋणदाता से अंतिम सूची जाँचें"
+      ]
+    }
+  }
+};
+for (const [id,detail] of Object.entries(CENTRAL_DETAIL_DEC29)) Object.assign(SCHEME_GUIDES[id],detail);

@@ -623,9 +623,9 @@ const VERIFIED_SCHEMES = {
             ta: "பிரதான மந்திரி முத்ரா யோஜனா"
         },
         description: {
-            en: "Loans up to ₹10 lakh for small business and entrepreneurship without collateral.",
-            hi: "बिना गारंटी के छोटे व्यवसाय और उद्यमशीलता के लिए ₹10 लाख तक का ऋण।",
-            ta: "சிறு தொழில் மற்றும் தொழில்முனைவோருக்கு பிணையம் இல்லாமல் ₹10 லட்சம் வரை கடன்."
+            en: "Collateral-free microenterprise credit up to ₹10 lakh; Tarun Plus up to ₹20 lakh only for borrowers who repaid a Tarun loan. Lender appraisal required.",
+            hi: "सूक्ष्म उद्यम के लिए बिना जमानत ₹10 लाख तक ऋण; तरुण ऋण चुका चुके आवेदकों को ही तरुण प्लस ₹20 लाख तक। ऋणदाता का मूल्यांकन आवश्यक।",
+            ta: "சிறுதொழிலுக்கு பிணையமில்லா ₹10 லட்சம் வரை கடன்; தருண் கடனைத் திருப்பிச் செலுத்தியவர்களுக்கு மட்டும் தருண் பிளஸ் ₹20 லட்சம் வரை. கடன் நிறுவன மதிப்பீடு அவசியம்."
         },
         criteria: {
             minAge: 18,
@@ -644,22 +644,22 @@ const VERIFIED_SCHEMES = {
             ta: "பிரதான மந்திரி உஜ்வலா யோஜனா"
         },
         description: {
-            en: "Free LPG connection to women from below poverty line households.",
-            hi: "गरीबी रेखा से नीचे के परिवारों की महिलाओं को मुफ्त एलपीजी कनेक्शन।",
-            ta: "வறுமைக் கோட்டுக்கு கீழ் உள்ள குடும்பங்களின் பெண்களுக்கு இலவச எல்பிஜி இணைப்பு."
+            en: "Deposit-free LPG connection for adult women from eligible poor households without another LPG connection; official verification required.",
+            hi: "पात्र गरीब परिवार की वयस्क महिला को जमा-मुक्त LPG कनेक्शन, यदि परिवार में अन्य LPG कनेक्शन नहीं है; आधिकारिक सत्यापन आवश्यक।",
+            ta: "வேறு LPG இணைப்பில்லாத தகுதியான ஏழைக் குடும்பத்தின் பெரிய வயதுப் பெண்ணுக்கு பிணையமில்லா LPG இணைப்பு; அரசு சரிபார்ப்பு அவசியம்."
         },
         criteria: {
             minAge: 18,
             occupation: ["any"],
-            gender: "female",
-            bpl: true
+            gender: "female"
         },
-        requiredDocuments: {
-            en: ["Aadhaar Card", "BPL Certificate", "Bank Account Passbook", "Address Proof", "Passport-size Photographs"],
-            hi: ["आधार कार्ड", "बीपीएल प्रमाण पत्र", "बैंक खाता पासबुक", "पता प्रमाण", "पासपोर्ट साइज फोटो"],
-            ta: ["ஆதார் அட்டை", "BPL சான்றிதழ்", "வங்கிக் கணக்கு பாஸ்புக்", "முகவரி சான்று", "பாஸ்போர்ட் அளவு புகைப்படங்கள்"]
+        verify: ["household", "sourceRules"],
+        verification: {
+            en: "Prescribed poor-household deprivation declaration and no LPG connection in any household member's name; verify with distributor",
+            ta: "நிர்ணயிக்கப்பட்ட வறுமை அறிவிப்பும் குடும்ப உறுப்பினர் எவரின் பெயரிலும் LPG இணைப்பு இல்லாததும்; விநியோகஸ்தரிடம் உறுதி செய்யவும்",
+            hi: "निर्धारित वंचना घोषणा और परिवार के किसी सदस्य के नाम LPG कनेक्शन न होना; वितरक से पुष्टि करें"
         },
-        officialUrl: "https://pmuy.gov.in"
+        officialUrl: "https://pmuy.gov.in/Ujjwala2.html"
     },
 
     "scholarship-nsp": {

@@ -1821,6 +1821,85 @@ function makeRagExplanation(scheme,lang,expanded) {
     };
     box.append(note,button,result);return box;
 }
+// Main results RAG: send only explicitly requested public scheme IDs.
+const MAIN_RAG_COPY = {
+ en:{title:'Source-backed recommendation overview',intro:'Review the official evidence for these suggested schemes together. Only the shown public scheme IDs and language are sent; your profile stays on this device.',button:'Get recommendation overview',key:'Optional AI demo key',loading:'Retrieving the reviewed evidence…',selected:'AI-organized official evidence · unchanged text',retrieved:'Retrieved official evidence · no model generation',unavailable:'Overview unavailable. The local scheme cards and official links remain available.',note:'This overview does not change eligibility, verify application status, or promise approval.'},
+ ta:{title:'அரசு ஆதாரத்துடன் பரிந்துரைகளின் சுருக்கம்',intro:'பரிந்துரைக்கப்பட்ட இந்தத் திட்டங்களின் அரசு ஆதாரங்களை ஒன்றாகப் பாருங்கள். காட்டப்பட்ட திட்ட ID மற்றும் மொழி மட்டும் அனுப்பப்படும்; உங்கள் சுயவிவரம் இந்தச் சாதனத்திலேயே இருக்கும்.',button:'பரிந்துரைகளின் சுருக்கம் பெறுங்கள்',key:'விருப்பமான AI டெமோ சாவி',loading:'அரசு ஆதாரம் பெறப்படுகிறது…',selected:'AI வரிசைப்படுத்திய அரசு ஆதாரம் · மாற்றப்படாத உரை',retrieved:'அரசு ஆதாரம் பெறப்பட்டது · AI உருவாக்கம் இல்லை',unavailable:'சுருக்கம் கிடைக்கவில்லை. உள்ளூர் திட்ட விவரங்களும் அரசு இணைப்புகளும் உள்ளன.',note:'இது தகுதியை மாற்றாது; விண்ணப்ப நிலையை உறுதிப்படுத்தாது; ஒப்புதலுக்கு உத்தரவாதமில்லை.'},
+ hi:{title:'आधिकारिक प्रमाण सहित सुझावों का अवलोकन',intro:'इन सुझाई गई योजनाओं के आधिकारिक प्रमाण एक साथ देखें। केवल दिखाई गई सार्वजनिक योजना ID और भाषा भेजी जाती है; आपकी प्रोफ़ाइल इस डिवाइस पर रहती है।',button:'सुझावों का अवलोकन पाएँ',key:'वैकल्पिक AI डेमो कुंजी',loading:'समीक्षित प्रमाण प्राप्त हो रहे हैं…',selected:'AI द्वारा क्रमबद्ध आधिकारिक प्रमाण · अपरिवर्तित पाठ',retrieved:'आधिकारिक प्रमाण प्राप्त · मॉडल निर्माण नहीं',unavailable:'अवलोकन उपलब्ध नहीं। स्थानीय योजना कार्ड और आधिकारिक लिंक उपलब्ध हैं।',note:'यह पात्रता नहीं बदलता, आवेदन की स्थिति सत्यापित नहीं करता और स्वीकृति की गारंटी नहीं देता।'}
+};
+function mainRagRows(entry,lang) {
+    const pool=(entry.retrieval?.passages||[]).filter(r=>r.summary?.[lang]);
+    const rows=[];
+    for(const topic of ['eligibility','benefit','documents','apply','status','income','age','fee']){
+        const found=pool.find(r=>!rows.includes(r)&&r.topics.includes(topic));
+        if(found)rows.push(found);
+        if(rows.length===6)break;
+    }
+    for(const row of pool){if(rows.length===6)break;if(!rows.includes(row))rows.push(row);}
+    return rows;
+}
+function makeMainRagPanel(entries,lang) {
+    const indexed=entries.filter(e=>mainRagRows(e,lang).length).slice(0,3);
+    if(!indexed.length)return null;
+    const copy=MAIN_RAG_COPY[lang]||MAIN_RAG_COPY.en, box=document.createElement('section');
+    box.className='rag-explanation main-rag-panel';
+    box.id='main-recommendation-rag';
+    const heading=document.createElement('h3');heading.textContent=copy.title;
+    const note=document.createElement('p');note.textContent=copy.intro;
+    const names=document.createElement('ul');
+    for(const e of indexed){const li=document.createElement('li');li.textContent=e.scheme.name[lang]||e.scheme.name.en;names.appendChild(li);}
+    const key=document.createElement('input');key.type='password';key.autocomplete='off';key.maxLength=256;
+    key.placeholder=copy.key;key.setAttribute('aria-label',copy.key);key.id='main-rag-demo-key';
+    const button=document.createElement('button');button.type='button';button.className='scheme-listen-btn';button.id='main-rag-button';button.textContent=copy.button;
+    const output=document.createElement('div');output.id='main-rag-output';output.setAttribute('aria-live','polite');
+    const warning=document.createElement('p');warning.textContent=copy.note;
+    const chosen=new Map(indexed.map(e=>[e.scheme.id,e]));
+    button.onclick=async()=>{
+        const token=key.value.trim();key.value='';
+        const snapshot=analysisResults;
+        const stillCurrent=()=>box.isConnected&&currentPage===4&&analysisResults===snapshot;
+        button.disabled=true;output.textContent=copy.loading;
+        const localDemo=['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('localRag')==='1';
+        const control=new AbortController();const timer=setTimeout(()=>control.abort(),localDemo?120000:35000);
+        try{
+            const headers={'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;
+            const endpoint=(localDemo?'http://127.0.0.1:8000':'https://janmitra-backend.onrender.com')+'/main-recommendations';
+            const response=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({scheme_ids:[...chosen.keys()],language:lang}),signal:control.signal,credentials:'omit'});
+            if(!response.ok)throw Error('unavailable');
+            const data=await response.json();
+            if(!stillCurrent())return;
+            if(!['retrieval','model_selected'].includes(data.mode)||!Array.isArray(data.items)||!Array.isArray(data.unindexed)||data.unindexed.length||data.items.length!==chosen.size)throw Error('incomplete evidence');
+            const seen=new Set(),fragment=document.createDocumentFragment();
+            const status=document.createElement('strong');status.textContent=data.mode==='model_selected'?copy.selected:copy.retrieved;fragment.appendChild(status);
+            for(const item of data.items){
+                const entry=chosen.get(item?.scheme_id);
+                if(!entry||seen.has(item.scheme_id)||!Array.isArray(item.sources)||!item.sources.length||!Array.isArray(item.claims)||item.claims.length!==item.sources.length)throw Error('invalid group');
+                seen.add(item.scheme_id);
+                const reviewed=new Map(mainRagRows(entry,lang).map(r=>[r.id,r]));
+                if(item.sources.length!==reviewed.size)throw Error('incomplete sources');
+                const sources=new Map();
+                for(const source of item.sources){
+                    const row=reviewed.get(source?.id);
+                    if(!row||sources.has(source.id)||source.text!==row.summary[lang]||source.source_url!==row.url||source.source_section!==row.section||source.checked!==row.checked||!safePublicUrl(row.url))throw Error('unreviewed source');
+                    sources.set(source.id,source);
+                }
+                const title=document.createElement('h4');title.textContent=entry.scheme.name[lang]||entry.scheme.name.en;fragment.appendChild(title);
+                const cited=new Set();
+                for(const claim of item.claims){
+                    if(!claim||!Array.isArray(claim.citations)||claim.citations.length!==1)throw Error('unsupported claim');
+                    const id=claim.citations[0],source=sources.get(id);
+                    if(!source||cited.has(id)||claim.text!==source.text)throw Error('unsupported claim');
+                    cited.add(id);
+                    const p=document.createElement('p');p.textContent=claim.text+' ';
+                    const a=document.createElement('a');a.href=safePublicUrl(source.source_url);a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+(RAG_COPY[lang]||RAG_COPY.en).source+' '+source.source_section+']';p.appendChild(a);fragment.appendChild(p);
+                }
+            }
+            output.replaceChildren(fragment);
+        }catch(e){if(stillCurrent())output.textContent=copy.unavailable;}
+        finally{clearTimeout(timer);if(stillCurrent())button.disabled=false;}
+    };
+    box.append(heading,note,names,key,button,output,warning);return box;
+}
 function makeRecommendationEvidence(scheme,result,retrieval,lang,expanded=false) {
     const copy=RECOMMENDATION_COPY[lang]||RECOMMENDATION_COPY.en;
     const details=document.createElement(expanded?'section':'details'); details.className='recommendation-evidence';
@@ -1970,6 +2049,7 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     const counts=({en:(a,b)=>a+' rule-checked · '+b+' catalogue-only',ta:(a,b)=>a+' தகுதி சரிபார்ப்பு · '+b+' பட்டியல் மட்டும்',hi:(a,b)=>a+' नियम-जाँच · '+b+' केवल सूची'})[lang]||((a,b)=>a+' rule-checked · '+b+' catalogue-only');
     sourceFlow.textContent=(RECOMMENDATION_COPY[lang]||RECOMMENDATION_COPY.en).flow+' '+counts(analysisResults.evaluatedCount,analysisResults.catalogCount-analysisResults.evaluatedCount)+'.';
     container.appendChild(sourceFlow);
+    const mainRag=makeMainRagPanel(entries,lang);if(mainRag)container.appendChild(mainRag);
     const followUp = makeSmartFollowUp(lang);
     if (followUp) container.appendChild(followUp);
     container.appendChild(cards);

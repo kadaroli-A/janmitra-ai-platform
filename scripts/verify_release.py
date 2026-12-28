@@ -19,7 +19,7 @@ BROWSER_TESTS = [
     "official_directory_smoke.py", "scheme_images_smoke.py",
     "scheme_illustrations_smoke.py", "tn_official_photos_smoke.py",
     "tamil_audio_smoke.py", "application_video_smoke.py", "expanded_official_photos_smoke.py",
-    "dashboard_smoke.py", "occupation_smoke.py",
+    "dashboard_smoke.py", "occupation_smoke.py", "main_rag_smoke.py",
 ]
 
 
@@ -48,7 +48,7 @@ def main():
     env = dict(os.environ)
     # Never opt into the optional metered providers during release verification.
     env.update(JANMITRA_BEDROCK_ENABLED="0", JANMITRA_POLLY_ENABLED="0",
-               JANMITRA_EVIDENCE_GENERATION_ENABLED="0",
+               JANMITRA_EVIDENCE_GENERATION_ENABLED="0", JANMITRA_MAIN_RAG_ENABLED="0",
                AWS_EC2_METADATA_DISABLED="true", PYTHONUNBUFFERED="1")
     if args.chromium:
         env["JANMITRA_TEST_CHROMIUM"] = args.chromium

@@ -1250,5 +1250,192 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "பங்கேற்கும் நகரங்களில் தகுதியான தெருவோர வியாபாரிகள் ₹15,000 வரை முதல் கடன், முந்தைய தவணையைத் திருப்பிச் செலுத்திய பின் ₹25,000 மற்றும் ₹50,000 வரை கடன் கோரலாம். உள்ளாட்சி, வங்கி சரிபார்க்கும்; இது மானியம் அல்ல.",
       "hi": "भाग लेने वाले नगरों के पात्र पथ विक्रेता ₹15,000 तक पहला ऋण, पिछले ऋण के भुगतान के बाद ₹25,000 और ₹50,000 तक मांग सकते हैं। स्थानीय निकाय व बैंक जाँचते हैं; यह अनुदान नहीं है।"
     }
+  },
+  {
+    "scheme": "pm-kisan-maandhan",
+    "id": "pmkmy-eligibility",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf",
+    "section": "FAQ 1–5, 8–11",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Entry is for small or marginal farmers aged 18–40 with cultivable land of at most 2 hectares recorded in their name as on 1 August 2019; statutory exclusions apply.",
+      "ta": "18–40 வயதுள்ள சிறு/குறு விவசாயிகளுக்கு, 1 ஆகஸ்ட் 2019 நிலவரப்படி தங்கள் பெயரில் பதிவான 2 ஹெக்டேர் வரையிலான சாகுபடி நிலம் இருந்தால் பிற விலக்கு விதிகளுக்கு உட்பட்டு சேரலாம்.",
+      "hi": "18–40 वर्ष के लघु या सीमांत किसान, जिनके नाम 1 अगस्त 2019 को अधिकतम 2 हेक्टेयर कृषि भूमि दर्ज थी, अन्य अपवर्जनों के अधीन जुड़ सकते हैं।"
+    }
+  },
+  {
+    "scheme": "pm-kisan-maandhan",
+    "id": "pmkmy-exclusions",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf",
+    "section": "FAQ 4, 7",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "NPS, ESIC, EPFO and specified other Maandhan pension membership are excluded. Institutional landholders, specified public officeholders, government staff (with exceptions), income taxpayers and practising registered professionals are excluded; check the full FAQ.",
+      "ta": "NPS, ESIC, EPFO மற்றும் குறிப்பிடப்பட்ட பிற மான்தன் ஓய்வூதிய உறுப்பினர்கள் விலக்கப்படுவர். நிறுவன நில உரிமையாளர்கள், குறிப்பிட்ட பொதுப் பதவியாளர்கள், அரசு ஊழியர்கள் (விதிவிலக்குடன்), வருமானவரி செலுத்துவோர் மற்றும் பதிவு பெற்ற தொழில்முறை நிபுணர்கள் விலக்கப்படுவர்; முழு விதியைப் பார்க்கவும்.",
+      "hi": "NPS, ESIC, EPFO और निर्दिष्ट अन्य मानधन सदस्य अपवर्जित हैं। संस्थागत भूमिधारक, निर्दिष्ट सार्वजनिक पदाधिकारी, सरकारी कर्मचारी (अपवाद सहित), आयकरदाता और पंजीकृत पेशेवर भी अपवर्जित हैं; पूरा FAQ देखें।"
+    }
+  },
+  {
+    "scheme": "pm-kisan-maandhan",
+    "id": "pmkmy-benefit",
+    "topics": [
+      "benefit",
+      "fee"
+    ],
+    "url": "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf",
+    "section": "FAQ 3, 6, 16",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Voluntary contributory pension of ₹3,000 monthly from age 60; the member pays ₹55–₹200 monthly according to entry age, matched by the central government. Family pension is subject to spouse conditions.",
+      "ta": "விருப்பப் பங்களிப்பு ஓய்வூதியம்: 60 வயதிலிருந்து மாதம் ₹3,000; சேரும் வயதின்படி மாதம் ₹55–₹200 உறுப்பினர் செலுத்த, மத்திய அரசு அதே தொகை செலுத்தும். துணைக்கான குடும்ப ஓய்வூதியத்திற்கு நிபந்தனைகள் உள்ளன.",
+      "hi": "स्वैच्छिक अंशदायी पेंशन में 60 वर्ष पर ₹3,000 मासिक; प्रवेश आयु के अनुसार सदस्य ₹55–₹200 मासिक देता है और केंद्र समान राशि देता है। जीवनसाथी की पारिवारिक पेंशन शर्तों के अधीन है।"
+    }
+  },
+  {
+    "scheme": "pm-kisan-maandhan",
+    "id": "pmkmy-enrolment",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf",
+    "section": "FAQ 12, 14–15, 20–21",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "At the CSC, verify land records and provide Aadhaar, birth details, mobile and bank passbook/account information including IFSC. Sign the enrolment and auto-debit consent. CSC enrolment is free; confirm present intake.",
+      "ta": "பொது சேவை மையத்தில் நிலப் பதிவை உறுதிசெய்து ஆதார், பிறந்த தேதி, கைபேசி, IFSC உள்ளிட்ட வங்கிப் புத்தகம்/கணக்கு விவரம் அளிக்கவும். சேர்க்கை மற்றும் தானியங்கிப் பிடித்த ஒப்புதலில் கையொப்பமிடவும். CSC பதிவு இலவசம்; தற்போதைய சேர்க்கையை உறுதி செய்யவும்.",
+      "hi": "CSC पर भूमि अभिलेख जाँचकर आधार, जन्म विवरण, मोबाइल और IFSC सहित बैंक पासबुक/खाता विवरण दें। नामांकन व ऑटो-डेबिट सहमति पर हस्ताक्षर करें। CSC नामांकन निःशुल्क है; वर्तमान नामांकन जाँचें।"
+    }
+  },
+  {
+    "scheme": "ujjwala",
+    "id": "pmuy-eligibility",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://pmuy.gov.in/Ujjwala2.html",
+    "section": "Eligibility criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant must be a woman aged at least 18, from a poor household under the prescribed deprivation declaration, and nobody in that household may have another OMC LPG connection.",
+      "ta": "விண்ணப்பதாரர் குறைந்தது 18 வயதுள்ள பெண்ணாகவும், நிர்ணயிக்கப்பட்ட வறுமை அறிவிப்பின்படி ஏழைக் குடும்பத்தைச் சேர்ந்தவராகவும் இருக்க வேண்டும்; குடும்பத்தில் வேறு OMC LPG இணைப்பு இருக்கக்கூடாது.",
+      "hi": "आवेदक कम से कम 18 वर्ष की महिला हो, निर्धारित वंचना घोषणा के अनुसार गरीब परिवार से हो, और परिवार में किसी का अन्य OMC LPG कनेक्शन न हो।"
+    }
+  },
+  {
+    "scheme": "ujjwala",
+    "id": "pmuy-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://pmuy.gov.in/Ujjwala2.html",
+    "section": "Documents required",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "KYC form, applicant and adult family members' Aadhaar, family composition record, bank passbook or cancelled cheque, deprivation declaration; alternate address proof if Aadhaar address differs. Migrants may use the prescribed declaration.",
+      "ta": "KYC படிவம், விண்ணப்பதாரர் மற்றும் குடும்பப் பெரியவர்களின் ஆதார், குடும்ப உறுப்பினர் ஆவணம், வங்கிப் புத்தகம் அல்லது ரத்து செய்த காசோலை, வறுமை அறிவிப்பு; ஆதார் முகவரி மாறினால் மாற்று முகவரிச் சான்று. இடம்பெயர்ந்தோர் நிர்ணயித்த அறிவிப்பைப் பயன்படுத்தலாம்.",
+      "hi": "KYC फॉर्म, आवेदक व वयस्क परिवार सदस्यों के आधार, परिवार संरचना का प्रमाण, बैंक पासबुक या रद्द चेक, वंचना घोषणा; आधार का पता अलग हो तो वैकल्पिक पता प्रमाण। प्रवासी निर्धारित घोषणा दे सकते हैं।"
+    }
+  },
+  {
+    "scheme": "ujjwala",
+    "id": "pmuy-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://pmuy.gov.in/about.html",
+    "section": "Deposit-free connection benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The official scheme provides the deposit-free LPG connection, first refill and stove without charge. This is not a promise of free subsequent refills; verify current subsidy and supply conditions with the distributor.",
+      "ta": "அரசுத் திட்டத்தில் பிணையத் தொகையில்லா LPG இணைப்பு, முதல் நிரப்பு மற்றும் அடுப்பு இலவசம். அடுத்தடுத்த நிரப்புகள் இலவசம் என்ற உத்தரவாதமல்ல; நடப்பு மானியம் மற்றும் விநியோக விதியை உறுதிசெய்யவும்.",
+      "hi": "योजना में जमा-मुक्त LPG कनेक्शन, पहली रिफिल और चूल्हा निःशुल्क हैं। आगे की रिफिल मुफ्त होने की गारंटी नहीं; वर्तमान सब्सिडी और आपूर्ति की शर्तें वितरक से जाँचें।"
+    }
+  },
+  {
+    "scheme": "ujjwala",
+    "id": "pmuy-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://pmuy.gov.in/Ujjwala2.html",
+    "section": "Online application and distributor",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply through the official Ujjwala portal or a participating LPG distributor with the prescribed documents; the distributor processes the application and verifies household eligibility.",
+      "ta": "நிர்ணயித்த ஆவணங்களுடன் அதிகாரப்பூர்வ உஜ்வலா தளம் அல்லது பங்கேற்கும் LPG விநியோகஸ்தரிடம் விண்ணப்பிக்கவும்; விநியோகஸ்தர் குடும்பத் தகுதியைச் சரிபார்ப்பார்.",
+      "hi": "निर्धारित दस्तावेज़ों के साथ आधिकारिक उज्ज्वला पोर्टल या भागीदार LPG वितरक के पास आवेदन करें; वितरक परिवार की पात्रता और आवेदन की जाँच करता है।"
+    }
+  },
+  {
+    "scheme": "mudra",
+    "id": "pmmy-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://ncs.gov.in/pmMudraYojna",
+    "section": "Who can apply / requirements",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Existing or planned viable non-farm micro-enterprises and permitted allied-agriculture activities can seek credit. Lenders assess KYC, repayment capacity, loan purpose and defaults. No single scheme-wide income or education ceiling; sanction is not automatic.",
+      "ta": "தற்போதைய அல்லது திட்டமிட்ட தகுதியான விவசாயமல்லாத சிறுதொழில் மற்றும் அனுமதிக்கப்பட்ட விவசாயம் சார்ந்த செயல்களுக்கு கடன் கோரலாம். KYC, திருப்பிச் செலுத்தும் திறன், கடன் நோக்கம், தவணை தவறுதல் ஆகியவற்றை வங்கி மதிப்பிடும். பொதுவான வருமான/கல்வி வரம்பில்லை; ஒப்புதல் தானாக கிடைக்காது.",
+      "hi": "व्यवहार्य मौजूदा या प्रस्तावित गैर-कृषि सूक्ष्म उद्यम और अनुमत कृषि-संबद्ध गतिविधियाँ ऋण माँग सकती हैं। ऋणदाता KYC, चुकौती क्षमता, उद्देश्य और डिफॉल्ट जाँचता है। समान आय या शिक्षा सीमा नहीं; मंजूरी स्वतः नहीं।"
+    }
+  },
+  {
+    "scheme": "mudra",
+    "id": "pmmy-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://ncs.gov.in/pmMudraYojna",
+    "section": "Loan categories",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Shishu up to ₹50,000; Kishor above ₹50,000 to ₹5 lakh; Tarun above ₹5 lakh to ₹10 lakh; Tarun Plus above ₹10 lakh to ₹20 lakh only after successful repayment of a Tarun loan. This is repayable credit, not a cash grant.",
+      "ta": "சிசு ₹50,000 வரை; கிஷோர் ₹50,000 மேல் ₹5 லட்சம் வரை; தருண் ₹5 லட்சம் மேல் ₹10 லட்சம் வரை; முந்தைய தருண் கடனை வெற்றிகரமாகத் திருப்பிச் செலுத்தியவர்களுக்கு மட்டும் தருண் பிளஸ் ₹10 லட்சம் மேல் ₹20 லட்சம் வரை. இது திருப்பிச் செலுத்த வேண்டிய கடன், மானியம் அல்ல.",
+      "hi": "शिशु ₹50,000 तक, किशोर ₹50,000 से ऊपर ₹5 लाख तक, तरुण ₹5 लाख से ऊपर ₹10 लाख तक; पुराने तरुण ऋण की सफल चुकौती पर ही तरुण प्लस ₹10 लाख से ऊपर ₹20 लाख तक। यह चुकाने योग्य ऋण है, अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "mudra",
+    "id": "pmmy-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://ncs.gov.in/pmMudraYojna",
+    "section": "Documents to keep ready",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Prepare the lender form, Aadhaar/PAN, photo, address proof, bank statements and business plan. Premises, machinery quotes, Udyam/GST, financial records and firm papers are conditional; Tarun Plus needs proof of Tarun repayment. Final list is lender-specific.",
+      "ta": "கடன் படிவம், ஆதார்/PAN, புகைப்படம், முகவரிச் சான்று, வங்கி அறிக்கை மற்றும் தொழில் திட்டம் தயாரிக்கவும். பொருந்தினால் இடம், இயந்திர விலைப்புள்ளி, உதயம்/GST, நிதிப் பதிவுகள், நிறுவன ஆவணங்கள்; தருண் பிளஸுக்கு முந்தைய கடன் திருப்பிச் செலுத்திய சான்று. இறுதிப் பட்டியல் கடன் நிறுவனத்தைப் பொறுத்தது.",
+      "hi": "ऋण फॉर्म, आधार/PAN, फोटो, पता प्रमाण, बैंक विवरण और व्यवसाय योजना तैयार रखें। परिसर, मशीनरी कोटेशन, उद्यम/GST, वित्तीय रिकॉर्ड और फर्म दस्तावेज़ लागू होने पर; तरुण प्लस में पिछली तरुण चुकौती का प्रमाण। अंतिम सूची ऋणदाता तय करता है।"
+    }
+  },
+  {
+    "scheme": "mudra",
+    "id": "pmmy-apply",
+    "topics": [
+      "apply",
+      "fee"
+    ],
+    "url": "https://ncs.gov.in/pmMudraYojna",
+    "section": "How to apply / interest rate",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Choose MUDRA business loan on JanSamarth or approach a participating lender. Submit business and financing details there. Interest, charges and repayment conditions differ by lender; approval is subject to appraisal.",
+      "ta": "JanSamarth தளத்தில் முத்ரா தொழில் கடனைத் தேர்வு செய்யவும் அல்லது பங்கேற்கும் கடன் நிறுவனத்தை அணுகவும். தொழில், நிதி விவரங்களை அங்கு அளிக்கவும். வட்டி, கட்டணம், திருப்பிச் செலுத்தும் விதி கடன் நிறுவனத்தைப் பொறுத்தது; மதிப்பீட்டுக்குப் பிறகே ஒப்புதல்.",
+      "hi": "JanSamarth पर मुद्रा व्यवसाय ऋण चुनें या भागीदार ऋणदाता से संपर्क करें। व्यवसाय व वित्तीय विवरण वहीं दें। ब्याज, शुल्क और चुकौती शर्तें ऋणदाता पर निर्भर हैं; मूल्यांकन के बाद ही मंजूरी।"
+    }
   }
 ];

@@ -21,8 +21,10 @@ from pydantic import BaseModel, Field, field_validator
 # Local development uses uvicorn backend.app:app from the repository root.
 if __package__:
     from .evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis, index
+    from . import main_rag
 else:
     from evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis, index
+    import main_rag
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="JanMitra AI prototype")
@@ -245,6 +247,36 @@ def recommendation_evidence(data: RecommendationQuery, authorization: str | None
             return {"mode": "generated", "claims": claims, "sources": candidates}
     except Exception as exc:
         log.warning("Recommendation synthesis unavailable (%s)", type(exc).__name__)
+    return fallback
+
+
+@lru_cache
+def main_rag_client():
+    # A separate bounded client, with no automatic metered retries.
+    return boto3.client("bedrock-runtime", region_name=os.getenv("AWS_REGION", "us-east-1"),
+                        config=Config(connect_timeout=4, read_timeout=25, retries={"total_max_attempts": 1}))
+
+
+@app.post("/main-recommendations")
+def main_recommendations(data: main_rag.MainRecommendationQuery, authorization: str | None = Header(default=None)):
+    """Retrieve a bounded batch of already-discovered public schemes, never the profile."""
+    items, missing = main_rag.collect(data)
+    fallback = {"mode": "retrieval" if items else "abstain", "items": main_rag.render_items(items),
+                "unindexed": missing}
+    model_id = os.getenv("JANMITRA_MAIN_RAG_MODEL_ID", "").strip()
+    token = os.getenv("JANMITRA_MAIN_RAG_TOKEN", "")
+    if (not items or os.getenv("JANMITRA_MAIN_RAG_ENABLED") != "1" or not model_id or
+            not token or not authorization or not hmac.compare_digest(authorization, "Bearer " + token)):
+        return fallback
+    if not main_rag.reserve_generation_attempt():
+        return fallback
+    try:
+        answer = main_rag.order_with_model(main_rag_client(), model_id, items, LANGUAGES[data.language])
+        ordered = main_rag.validate_order(answer, items)
+        if ordered is not None:
+            return {"mode": "model_selected", "items": main_rag.render_items(ordered), "unindexed": missing}
+    except Exception as exc:
+        log.warning("Main recommendation provider unavailable (%s)", type(exc).__name__)
     return fallback
 
 

@@ -69,3 +69,24 @@ test('Dec29 scheme-specific document sources and topics are scoped independently
  assert.notEqual(read('SCHEME_GUIDES["tn-fisher-savings"].documentsSourceSection'),read('SCHEME_GUIDES["tn-fishing-lean-relief"].documentsSourceSection'));
  assert.match(read('documentEvidenceText(SCHEME_GUIDES["tn-fisher-savings"],"en")'),/10 Apr 2023/);
 });
+
+test('new official PMUY, Maandhan and MUDRA evidence keeps scheme-specific conditions and docs',()=>{
+ const ids=['ujjwala','pm-kisan-maandhan','mudra'];
+ for(const id of ids){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(g.documentsSourceUrl);assert.equal(g.documentsChecked,'2026-12-29');
+  for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=5);
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+')');
+  assert.equal(rows.length,4);
+  assert.ok(rows.every(r=>r.summary.en&&r.summary.ta&&r.summary.hi));
+ }
+ assert.match(read('SCHEME_GUIDES.ujjwala.documents.en.join(" ")'),/deprivation declaration/i);
+ assert.doesNotMatch(read('SCHEME_GUIDES.ujjwala.documents.en.join(" ")'),/BPL certificate/i);
+ assert.match(read('SCHEME_GUIDES.mudra.documents.en.join(" ")'),/Tarun repayment/i);
+ assert.equal(read('SCHEME_GUIDES.mudra.documentEvidence'),'partial');
+ assert.match(read('VERIFIED_SCHEMES.mudra.description.en'),/20 lakh only/);
+ const result=read('checkEligibility({age:30,gender:"female",occupation:"homemaker",bpl:false},VERIFIED_SCHEMES.ujjwala,"en")');
+ assert.equal(result.eligible,false);
+ assert.equal(result.status,'verify_official');
+ assert.ok(result.unchecked_fields.includes('household'));
+});
