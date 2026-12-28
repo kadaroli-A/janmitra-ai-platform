@@ -83,6 +83,12 @@ with sync_playwright() as p:
     assert "Institution-led distribution" in ask("deadline?")
     assert "fee is not separately verified" in ask("application fee?")
     assert "Individual payment dates" in ask("payment date?")
+    assert "Institution-led distribution" in ask("eppo apply?")
+    assert "income" in ask("varumanam evlo?").lower()
+    for question in ["eppo panam varum?", "Application status?", "my application status?"]:
+        answer=ask(question)
+        assert "Vetri" in answer and "personal application records, cannot be checked" in answer, answer
+        assert page.locator(".chatbot-msg-bot").last.locator("a").first.get_attribute("href").startswith("https://elcotlaptop.tn.gov.in")
     assert "Education" in ask("What scholarships are available for me?")
     assert "another person" in ask("can my mother get PM-KISAN scheme?")
     response=ask("How do I apply for a passport?")

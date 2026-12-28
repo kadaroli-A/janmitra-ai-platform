@@ -209,3 +209,23 @@ test('Tamil Tanglish and Hindi questions cover distinct intents, no fake videos'
     assert.match(h.ask('आय सीमा','hi'),/आय सीमा/);
     assert.match(h.ask('जनमित्र क्या है','hi'),/आवाज़-प्रथम/);
 });
+
+test('natural short follow-ups preserve named scheme without guessing a new one',()=>{
+    const h=harness();
+    h.ask('PM-KISAN');
+    assert.match(h.ask('eppo apply?'),/PM-KISAN|PM-Kisan/i);
+    assert.equal(h.scheme(),'pm-kisan');
+    assert.match(h.ask('varumanam evlo?'),/income/i);
+    assert.equal(h.scheme(),'pm-kisan');
+    for (const q of ['eppo panam varum?','Application status?','my application status?','track my application?']) {
+        assert.match(h.ask(q),/personal application records, cannot be checked/);
+        assert.equal(h.scheme(),'pm-kisan',q);
+        assert.match(h.data().website,/pmkisan.gov.in/);
+    }
+    assert.match(h.ask('eppo apply?','ta'),/கிசான்/);
+    assert.match(h.ask('varumanam evlo?','ta'),/வருமான/);
+    assert.match(h.ask('eppo panam varum?','ta'),/விண்ணப்பப் பதிவுகளை/);
+    h.ask('application status for an imaginary programme');
+    assert.equal(h.scheme(),null);
+    assert.match(h.ask('my application status?'),/Which scheme/);
+});
