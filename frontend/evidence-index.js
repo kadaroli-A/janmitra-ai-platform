@@ -628,5 +628,312 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ஏற்கனவே இரண்டு குழந்தைகள் உள்ள பதிவு பெற்ற பெண் உறுப்பினருக்கு இந்த மகப்பேறு உதவி கிடையாது; மருத்துவர் சான்றில் முதல் அல்லது இரண்டாவது குழந்தை என்பதை குறிப்பிட வேண்டும்.",
       "hi": "पहले से दो बच्चों वाली पंजीकृत महिला सदस्य इस मातृत्व सहायता का दावा नहीं कर सकती; चिकित्सक प्रमाणपत्र में पहला या दूसरा बच्चा स्पष्ट हो।"
     }
+  },
+  {
+    "scheme": "tn-bc-ug-free",
+    "id": "bc-degree-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-Matric Scholarship comparison, column 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC students on three-year degrees at government or government-aided colleges have neither a parental-income ceiling nor a first-graduate requirement for this free education route.",
+      "ta": "அரசு அல்லது அரசு உதவி பெறும் கல்லூரிகளில் மூன்றாண்டுப் பட்டப்படிப்பு பயிலும் BC/MBC/DNC மாணவர்களுக்கு இந்த இலவசக் கல்வித் திட்டத்தில் பெற்றோர் வருமான உச்சவரம்போ முதல் பட்டதாரி நிபந்தனையோ இல்லை.",
+      "hi": "सरकारी या अनुदानित कॉलेज के तीन वर्षीय डिग्री पाठ्यक्रम में BC/MBC/DNC विद्यार्थियों के लिए इस मार्ग में अभिभावक आय सीमा या प्रथम स्नातक शर्त नहीं है।"
+    }
+  },
+  {
+    "scheme": "tn-bc-polytechnic-free",
+    "id": "bc-poly-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-Matric Scholarship comparison, column 3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The three-year polytechnic free education route is for government or aided institutions, parental or guardian yearly income at most ₹2.5 lakh, and the first diploma/graduate in the family.",
+      "ta": "அரசு அல்லது அரசு உதவி பெறும் மூன்றாண்டுப் பாலிடெக்னிக் படிப்பு; பெற்றோர் அல்லது பாதுகாவலர் ஆண்டு வருமானம் ₹2.5 லட்சம் வரை; குடும்பத்தில் முதல் டிப்ளமோ அல்லது பட்டதாரி என்ற நிபந்தனைகள் பொருந்தும்.",
+      "hi": "सरकारी या अनुदानित तीन वर्षीय पॉलिटेक्निक के लिए माता-पिता या अभिभावक की वार्षिक आय अधिकतम ₹2.5 लाख और परिवार में प्रथम डिप्लोमा/स्नातक की शर्त है।"
+    }
+  },
+  {
+    "scheme": "tn-bc-professional-free",
+    "id": "bc-prof-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-Matric Scholarship comparison, column 4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For a four-year professional undergraduate course, the institution must be government, aided, or a government-quota seat in a self-financing institution. Parent/guardian annual income must be no more than ₹2.5 lakh, with first-graduate status.",
+      "ta": "நான்காண்டு தொழில்முறை பட்டப்படிப்புக்கு அரசு, அரசு உதவி பெறும் நிறுவனம் அல்லது சுயநிதி நிறுவனத்தின் அரசு ஒதுக்கீட்டு இடம் தேவை. பெற்றோர்/பாதுகாவலர் ஆண்டு வருமானம் ₹2.5 லட்சத்துக்கு மிகாமல், முதல் பட்டதாரியாக இருக்க வேண்டும்.",
+      "hi": "चार वर्षीय पेशेवर स्नातक पाठ्यक्रम में सरकारी, अनुदानित या स्ववित्तपोषित संस्थान की सरकारी कोटा सीट होनी चाहिए। अभिभावक की आय अधिकतम ₹2.5 लाख और प्रथम स्नातक शर्त आवश्यक है।"
+    }
+  },
+  {
+    "scheme": "tn-bc-postmatric",
+    "id": "bc-postmatric-other",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-Matric Scholarship comparison, column 5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The separate post-matric route concerns other covered courses and non-first graduates, with parent/guardian income not above ₹2.5 lakh and government, aided or government-quota self-financing institution conditions.",
+      "ta": "மற்ற பொருந்தும் படிப்புகள் மற்றும் முதல் பட்டதாரி அல்லாதோருக்கு தனி மெட்ரிக் பிந்தைய உதவித்தொகை வழி உள்ளது. பெற்றோர்/பாதுகாவலர் வருமானம் ₹2.5 லட்சம் வரை; அரசு, உதவி பெறும் அல்லது சுயநிதி அரசு ஒதுக்கீட்டு நிபந்தனைகள் பொருந்தும்.",
+      "hi": "अन्य पात्र पाठ्यक्रमों और गैर-प्रथम स्नातकों के लिए अलग पोस्ट-मैट्रिक मार्ग है; अभिभावक आय अधिकतम ₹2.5 लाख और सरकारी/अनुदानित/सरकारी कोटा संस्थान की शर्तें लागू हैं।"
+    }
+  },
+  {
+    "scheme": "tn-postmatric-adw",
+    "id": "adw-pm-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/post-matric-scholarship",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Students of the listed Adi Dravidar, Scheduled Tribe or Christian Adi Dravidar categories studying beyond Class 10 in a recognised institution can be considered when yearly parental income is ₹2.5 lakh or lower.",
+      "ta": "அங்கீகரிக்கப்பட்ட நிறுவனத்தில் 10ஆம் வகுப்புக்குப் பிறகு படிக்கும் ஆதிதிராவிடர், பழங்குடியினர் அல்லது கிறித்தவ ஆதிதிராவிடர் மாணவர்களின் பெற்றோர் ஆண்டு வருமானம் ₹2.5 லட்சம் வரை இருந்தால் பரிசீலிக்கலாம்.",
+      "hi": "मान्यता प्राप्त संस्थान में दसवीं के बाद पढ़ रहे सूचीबद्ध आदि द्रविड़, अनुसूचित जनजाति या ईसाई आदि द्रविड़ विद्यार्थियों के माता-पिता की वार्षिक आय ₹2.5 लाख या कम होनी चाहिए।"
+    }
+  },
+  {
+    "scheme": "tn-postmatric-adw",
+    "id": "adw-pm-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/post-matric-scholarship",
+    "section": "Documents needed",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Prepare community and income certificates, last academic year marksheet, admission or bonafide proof, Aadhaar and bank passbook. Provide identifiers only to the authorised college or portal.",
+      "ta": "சமூக மற்றும் வருமானச் சான்றுகள், கடந்த ஆண்டு மதிப்பெண் பட்டியல், சேர்க்கை அல்லது படிப்புச் சான்று, ஆதார், வங்கிக் கணக்குப் புத்தகம் தயார் செய்யவும். அடையாள விவரங்களை அதிகாரப்பூர்வ கல்லூரி அல்லது தளத்தில் மட்டுமே அளிக்கவும்.",
+      "hi": "समुदाय व आय प्रमाणपत्र, पिछले शैक्षणिक वर्ष की अंकतालिका, प्रवेश या बोनाफाइड प्रमाण, आधार और बैंक पासबुक तैयार रखें। पहचान विवरण केवल अधिकृत कॉलेज या पोर्टल पर दें।"
+    }
+  },
+  {
+    "scheme": "tn-postmatric-adw",
+    "id": "adw-pm-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/post-matric-scholarship",
+    "section": "How to Apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Contact the college scholarship cell for UMIS registration and upload the community and income certificates. The institution forwards the case to the district welfare officer; fees go to the institution and the allowance is paid to the student account.",
+      "ta": "UMIS பதிவுக்கு கல்லூரி உதவித்தொகைப் பிரிவை அணுகி சமூக, வருமானச் சான்றுகளைப் பதிவேற்றவும். கல்லூரி மாவட்ட நல அலுவலருக்கு அனுப்பும்; கட்டணம் நிறுவனத்திற்கும் படித்தொகை மாணவர் கணக்கிற்கும் செலுத்தப்படும்.",
+      "hi": "UMIS पंजीकरण के लिए कॉलेज छात्रवृत्ति प्रकोष्ठ से संपर्क करें और समुदाय व आय प्रमाणपत्र अपलोड करें। संस्थान जिला कल्याण अधिकारी को भेजता है; फीस संस्थान और भत्ता विद्यार्थी खाते में जाता है।"
+    }
+  },
+  {
+    "scheme": "tn-adw-welfare-hostels",
+    "id": "nallosai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/hostel-admission",
+    "section": "Documents needed",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The hostel page lists Aadhaar, community and income certificates, and an EMIS or UMIS number. College students also need the appropriate scholarship registration number under the eligibility conditions.",
+      "ta": "விடுதிப் பக்கத்தில் ஆதார், சமூகச் சான்று, வருமானச் சான்று, EMIS அல்லது UMIS எண் கூறப்பட்டுள்ளன. கல்லூரி மாணவர்களுக்கு பொருந்தும் உதவித்தொகைப் பதிவு எண்ணும் தேவை.",
+      "hi": "छात्रावास पृष्ठ आधार, समुदाय व आय प्रमाणपत्र और EMIS या UMIS नंबर सूचीबद्ध करता है। कॉलेज छात्रों को संबंधित छात्रवृत्ति पंजीकरण नंबर भी चाहिए।"
+    }
+  },
+  {
+    "scheme": "tn-adw-welfare-hostels",
+    "id": "nallosai-process",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/hostel-admission",
+    "section": "How to Apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply via Nallosai; district officer scrutiny and district committee selection follow. Current residents renew online each academic year. Applicants unable to apply online may approach the district ADW office, subject to available places.",
+      "ta": "நல்லோசையில் விண்ணப்பிக்கவும்; மாவட்ட அலுவலர் சரிபார்த்து மாவட்டக் குழு தேர்வு செய்யும். விடுதி மாணவர்கள் ஒவ்வோர் கல்வியாண்டிலும் இணையத்தில் புதுப்பிக்க வேண்டும். இணையத்தில் முடியாவிட்டால் காலியிடத்துக்கு உட்பட்டு மாவட்ட நல அலுவலகத்தை அணுகலாம்.",
+      "hi": "Nallosai से आवेदन करें; जिला अधिकारी जाँच और समिति चयन करती है। वर्तमान निवासी हर शैक्षणिक वर्ष ऑनलाइन नवीनीकरण करें। ऑनलाइन आवेदन न कर पाने वाले रिक्त स्थान के अधीन जिला ADW कार्यालय जा सकते हैं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-overseas-scholarship",
+    "id": "adw-overseas-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/annal-ambedkar-overseas-higher-education-scholarship-scheme",
+    "section": "Documents needed",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Prepare community and income certificates, overseas university offer/admission letter, school and degree certificates with marksheets, passport and Aadhaar. The Tamil list additionally mentions bank passbook; confirm the current notice.",
+      "ta": "சமூக, வருமானச் சான்றுகள், வெளிநாட்டுப் பல்கலைக்கழகச் சேர்க்கைக் கடிதம், பள்ளி மற்றும் பட்டச் சான்றுகள், மதிப்பெண் பட்டியல், கடவுச்சீட்டு, ஆதார் தயார் செய்யவும். தமிழ் பட்டியலில் வங்கிப் புத்தகமும் உள்ளது; நடப்பு அறிவிப்பை உறுதி செய்யவும்.",
+      "hi": "समुदाय व आय प्रमाणपत्र, विदेशी विश्वविद्यालय प्रवेश पत्र, स्कूल व डिग्री प्रमाणपत्र/अंकतालिकाएँ, पासपोर्ट और आधार तैयार रखें। तमिल सूची में बैंक पासबुक भी है; नवीन सूचना जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-overseas-scholarship",
+    "id": "adw-overseas-eligibility",
+    "topics": [
+      "eligibility",
+      "benefit",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/annal-ambedkar-overseas-higher-education-scholarship-scheme",
+    "section": "Eligibility and note",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The department describes overseas master’s or PhD admission at a QS top-1000 institution for the stated communities. Its listed annual aid ceilings are ₹36 lakh for income up to ₹8 lakh and ₹24 lakh for income from ₹8–12 lakh. Confirm boundaries and the current government order.",
+      "ta": "குறிப்பிட்ட சமூகத்தினர் QS முதல் 1000 நிறுவனங்களில் வெளிநாட்டு முதுநிலை அல்லது முனைவர் படிப்பில் சேர்ந்திருக்க வேண்டும். ₹8 லட்சம் வரை வருமானத்துக்கு ஆண்டுக்கு ₹36 லட்சம் வரை; ₹8–12 லட்சம் வருமானத்துக்கு ₹24 லட்சம் வரை என்று துறை குறிப்பிடுகிறது. எல்லை மற்றும் நடப்பு அரசாணையை உறுதி செய்யவும்.",
+      "hi": "सूचीबद्ध समुदायों के छात्रों का QS शीर्ष 1000 संस्थान में विदेश में मास्टर या पीएचडी प्रवेश होना चाहिए। विभाग ₹8 लाख तक आय पर वार्षिक सहायता सीमा ₹36 लाख और ₹8–12 लाख आय पर ₹24 लाख बताता है; सीमाएँ व नवीन शासनादेश जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-ignoaps",
+    "id": "tn-ignoaps-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 83 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant photograph; Aadhaar card (official service only); Aadhaar consent form; Smart/ration card or other address proof; Applicant self-declaration; Identity proof (listed alternatives: voter ID, passport, PAN, driving licence); Bank passbook.",
+      "ta": "விண்ணப்பதாரர் புகைப்படம்; ஆதார் அட்டை (அரசு சேவையில் மட்டும்); ஆதார் ஒப்புதல் படிவம்; ஸ்மார்ட்/குடும்ப அட்டை அல்லது முகவரிச் சான்று; விண்ணப்பதாரர் சுய உறுதிமொழி; அடையாளச் சான்று (வாக்காளர் அட்டை, கடவுச்சீட்டு, PAN, ஓட்டுநர் உரிமம் ஆகிய மாற்றுகள்); வங்கிக் கணக்குப் புத்தகம்.",
+      "hi": "आवेदक का फोटो; आधार कार्ड (केवल सरकारी सेवा); आधार सहमति पत्र; स्मार्ट/राशन कार्ड या पता प्रमाण; आवेदक स्व-घोषणा; पहचान प्रमाण (मतदाता ID, पासपोर्ट, PAN या ड्राइविंग लाइसेंस); बैंक पासबुक。"
+    }
+  },
+  {
+    "scheme": "tn-destitute-widow-pension",
+    "id": "tn-destitute-widow-pension-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 84 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant photograph; Aadhaar card (official service only); Aadhaar consent form; Smart/ration card or other address proof; Applicant self-declaration; Identity proof (listed alternatives: voter ID, passport, PAN, driving licence); Bank passbook; Husband’s death certificate; Widow certificate.",
+      "ta": "விண்ணப்பதாரர் புகைப்படம்; ஆதார் அட்டை (அரசு சேவையில் மட்டும்); ஆதார் ஒப்புதல் படிவம்; ஸ்மார்ட்/குடும்ப அட்டை அல்லது முகவரிச் சான்று; விண்ணப்பதாரர் சுய உறுதிமொழி; அடையாளச் சான்று (வாக்காளர் அட்டை, கடவுச்சீட்டு, PAN, ஓட்டுநர் உரிமம் ஆகிய மாற்றுகள்); வங்கிக் கணக்குப் புத்தகம்; கணவரின் இறப்புச் சான்று; விதவைச் சான்று.",
+      "hi": "आवेदक का फोटो; आधार कार्ड (केवल सरकारी सेवा); आधार सहमति पत्र; स्मार्ट/राशन कार्ड या पता प्रमाण; आवेदक स्व-घोषणा; पहचान प्रमाण (मतदाता ID, पासपोर्ट, PAN या ड्राइविंग लाइसेंस); बैंक पासबुक; पति का मृत्यु प्रमाणपत्र; विधवा प्रमाणपत्र。"
+    }
+  },
+  {
+    "scheme": "tn-deserted-women-pension",
+    "id": "tn-deserted-women-pension-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 85 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant photograph; Aadhaar card (official service only); Aadhaar consent form; Smart/ration card or other address proof; Applicant self-declaration; Identity proof (listed alternatives: voter ID, passport, PAN, driving licence); Bank passbook; Court order copy.",
+      "ta": "விண்ணப்பதாரர் புகைப்படம்; ஆதார் அட்டை (அரசு சேவையில் மட்டும்); ஆதார் ஒப்புதல் படிவம்; ஸ்மார்ட்/குடும்ப அட்டை அல்லது முகவரிச் சான்று; விண்ணப்பதாரர் சுய உறுதிமொழி; அடையாளச் சான்று (வாக்காளர் அட்டை, கடவுச்சீட்டு, PAN, ஓட்டுநர் உரிமம் ஆகிய மாற்றுகள்); வங்கிக் கணக்குப் புத்தகம்; நீதிமன்ற உத்தரவு நகல்.",
+      "hi": "आवेदक का फोटो; आधार कार्ड (केवल सरकारी सेवा); आधार सहमति पत्र; स्मार्ट/राशन कार्ड या पता प्रमाण; आवेदक स्व-घोषणा; पहचान प्रमाण (मतदाता ID, पासपोर्ट, PAN या ड्राइविंग लाइसेंस); बैंक पासबुक; न्यायालय आदेश की प्रति。"
+    }
+  },
+  {
+    "scheme": "tn-unmarried-women-pension",
+    "id": "tn-unmarried-women-pension-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 86 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant photograph; Aadhaar card (official service only); Aadhaar consent form; Smart/ration card or other address proof; Applicant self-declaration; Identity proof (listed alternatives: voter ID, passport, PAN, driving licence); Bank passbook.",
+      "ta": "விண்ணப்பதாரர் புகைப்படம்; ஆதார் அட்டை (அரசு சேவையில் மட்டும்); ஆதார் ஒப்புதல் படிவம்; ஸ்மார்ட்/குடும்ப அட்டை அல்லது முகவரிச் சான்று; விண்ணப்பதாரர் சுய உறுதிமொழி; அடையாளச் சான்று (வாக்காளர் அட்டை, கடவுச்சீட்டு, PAN, ஓட்டுநர் உரிமம் ஆகிய மாற்றுகள்); வங்கிக் கணக்குப் புத்தகம்.",
+      "hi": "आवेदक का फोटो; आधार कार्ड (केवल सरकारी सेवा); आधार सहमति पत्र; स्मार्ट/राशन कार्ड या पता प्रमाण; आवेदक स्व-घोषणा; पहचान प्रमाण (मतदाता ID, पासपोर्ट, PAN या ड्राइविंग लाइसेंस); बैंक पासबुक。"
+    }
+  },
+  {
+    "scheme": "tn-disability-pension",
+    "id": "tn-disability-pension-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 88 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant photograph; Aadhaar card (official service only); Aadhaar consent form; Smart/ration card or other address proof; Applicant self-declaration; Other identity proof such as voter ID, passport, PAN or driving licence (the source marks this optional); Bank passbook; National disability identity card.",
+      "ta": "விண்ணப்பதாரர் புகைப்படம்; ஆதார் அட்டை (அரசு சேவையில் மட்டும்); ஆதார் ஒப்புதல் படிவம்; ஸ்மார்ட்/குடும்ப அட்டை அல்லது முகவரிச் சான்று; விண்ணப்பதாரர் சுய உறுதிமொழி; வாக்காளர் அட்டை, கடவுச்சீட்டு, PAN அல்லது ஓட்டுநர் உரிமம் போன்ற கூடுதல் அடையாளச் சான்று (விருப்பம் என ஆதாரம் குறிப்பிடுகிறது); வங்கிக் கணக்குப் புத்தகம்; தேசிய மாற்றுத்திறனாளர் அடையாள அட்டை.",
+      "hi": "आवेदक का फोटो; आधार कार्ड (केवल सरकारी सेवा); आधार सहमति पत्र; स्मार्ट/राशन कार्ड या पता प्रमाण; आवेदक स्व-घोषणा; मतदाता ID, पासपोर्ट, PAN या ड्राइविंग लाइसेंस जैसा अन्य पहचान प्रमाण (स्रोत में वैकल्पिक); बैंक पासबुक; राष्ट्रीय दिव्यांग पहचान पत्र。"
+    }
+  },
+  {
+    "scheme": "tn-fisher-savings",
+    "id": "tn-fisher-savings-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 1 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card; Recent applicant photo; Smart ration card number (official service only); Bank passbook first page; Fishermen cooperative society passbook with photo; Voter card; Biometric identity card; Separate address proof only if residence differs from Aadhaar address.",
+      "ta": "ஆதார் அட்டை; சமீபத்திய விண்ணப்பதாரர் புகைப்படம்; ஸ்மார்ட் குடும்ப அட்டை எண் (அரசு சேவையில் மட்டும்); வங்கிக் கணக்குப் புத்தக முதல் பக்கம்; புகைப்படத்துடன் மீனவர் கூட்டுறவுச் சங்கக் கணக்குப் புத்தகம்; வாக்காளர் அட்டை; உயிரளவியல் அடையாள அட்டை; ஆதார் முகவரியிலிருந்து வசிப்பிடம் மாறினால் மட்டும் தனி முகவரிச் சான்று.",
+      "hi": "आधार कार्ड; हाल का आवेदक फोटो; स्मार्ट राशन कार्ड नंबर (केवल सरकारी सेवा); बैंक पासबुक का पहला पृष्ठ; फोटो सहित मछुआरा सहकारी समिति पासबुक; मतदाता कार्ड; बायोमेट्रिक पहचान पत्र; आधार से निवास पता अलग होने पर ही अलग पता प्रमाण。"
+    }
+  },
+  {
+    "scheme": "tn-fisherwomen-savings",
+    "id": "tn-fisherwomen-savings-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 2 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card; Recent applicant photo; Smart ration card number (official service only); Bank passbook first page; Fishermen cooperative society passbook with photo; Voter card; Biometric identity card; Separate address proof only if residence differs from Aadhaar address.",
+      "ta": "ஆதார் அட்டை; சமீபத்திய விண்ணப்பதாரர் புகைப்படம்; ஸ்மார்ட் குடும்ப அட்டை எண் (அரசு சேவையில் மட்டும்); வங்கிக் கணக்குப் புத்தக முதல் பக்கம்; புகைப்படத்துடன் மீனவர் கூட்டுறவுச் சங்கக் கணக்குப் புத்தகம்; வாக்காளர் அட்டை; உயிரளவியல் அடையாள அட்டை; ஆதார் முகவரியிலிருந்து வசிப்பிடம் மாறினால் மட்டும் தனி முகவரிச் சான்று.",
+      "hi": "आधार कार्ड; हाल का आवेदक फोटो; स्मार्ट राशन कार्ड नंबर (केवल सरकारी सेवा); बैंक पासबुक का पहला पृष्ठ; फोटो सहित मछुआरा सहकारी समिति पासबुक; मतदाता कार्ड; बायोमेट्रिक पहचान पत्र; आधार से निवास पता अलग होने पर ही अलग पता प्रमाण。"
+    }
+  },
+  {
+    "scheme": "tn-fishing-ban-relief",
+    "id": "tn-fishing-ban-relief-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 3 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card; Recent applicant photo; Smart ration card number (official service only); Bank passbook first page; Fishermen cooperative society passbook with photo; Voter card; Biometric identity card; Separate address proof only if residence differs from Aadhaar address.",
+      "ta": "ஆதார் அட்டை; சமீபத்திய விண்ணப்பதாரர் புகைப்படம்; ஸ்மார்ட் குடும்ப அட்டை எண் (அரசு சேவையில் மட்டும்); வங்கிக் கணக்குப் புத்தக முதல் பக்கம்; புகைப்படத்துடன் மீனவர் கூட்டுறவுச் சங்கக் கணக்குப் புத்தகம்; வாக்காளர் அட்டை; உயிரளவியல் அடையாள அட்டை; ஆதார் முகவரியிலிருந்து வசிப்பிடம் மாறினால் மட்டும் தனி முகவரிச் சான்று.",
+      "hi": "आधार कार्ड; हाल का आवेदक फोटो; स्मार्ट राशन कार्ड नंबर (केवल सरकारी सेवा); बैंक पासबुक का पहला पृष्ठ; फोटो सहित मछुआरा सहकारी समिति पासबुक; मतदाता कार्ड; बायोमेट्रिक पहचान पत्र; आधार से निवास पता अलग होने पर ही अलग पता प्रमाण。"
+    }
+  },
+  {
+    "scheme": "tn-fishing-lean-relief",
+    "id": "tn-fishing-lean-relief-esevai-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 4 (page last updated 10 Apr 2023; recheck service before applying)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card; Recent applicant photo; Smart ration card number (official service only); Bank passbook first page; Fishermen cooperative society passbook with photo; Voter card; Biometric identity card; Separate address proof only if residence differs from Aadhaar address.",
+      "ta": "ஆதார் அட்டை; சமீபத்திய விண்ணப்பதாரர் புகைப்படம்; ஸ்மார்ட் குடும்ப அட்டை எண் (அரசு சேவையில் மட்டும்); வங்கிக் கணக்குப் புத்தக முதல் பக்கம்; புகைப்படத்துடன் மீனவர் கூட்டுறவுச் சங்கக் கணக்குப் புத்தகம்; வாக்காளர் அட்டை; உயிரளவியல் அடையாள அட்டை; ஆதார் முகவரியிலிருந்து வசிப்பிடம் மாறினால் மட்டும் தனி முகவரிச் சான்று.",
+      "hi": "आधार कार्ड; हाल का आवेदक फोटो; स्मार्ट राशन कार्ड नंबर (केवल सरकारी सेवा); बैंक पासबुक का पहला पृष्ठ; फोटो सहित मछुआरा सहकारी समिति पासबुक; मतदाता कार्ड; बायोमेट्रिक पहचान पत्र; आधार से निवास पता अलग होने पर ही अलग पता प्रमाण。"
+    }
   }
 ];

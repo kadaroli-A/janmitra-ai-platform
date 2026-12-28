@@ -217,7 +217,7 @@ test('expanded state and central programs are source-backed, unique, and not aut
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
-        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24','2026-12-28'].includes(scheme.verifiedOn), r.id);
+        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24','2026-12-28','2026-12-29'].includes(scheme.verifiedOn), r.id);
         assert.equal(assessed.eligible,false,r.id);
         assert.ok(!r.browseOnly || !assessed.profile_match,r.id);
         for (const language of ['en','ta','hi']) {
@@ -636,4 +636,22 @@ test('workers board claims require explicit membership and relevant facts, not o
  assert.equal(run('tn-uwwb-higher-education',{...student,parentBoardEducation:'yes'}).status,'verify_official');
  assert.equal(run('tn-uwwb-higher-education',{...student,courseType:'school',parentBoardEducation:'yes'}).status,'not_eligible');
  assert.match(read('SCHEME_GUIDES["tn-uwwb-spectacles"].documents.en.join(" ")'),/MICR/);
+});
+test('BC free education routes use exact tracks, parental income, first graduate and quota',()=>{
+ const p={age:20,occupation:'student',state:'Tamil Nadu',institutionType:'government',bcCommunity:'yes',bcCourseTrack:'degree3'};
+ const check=(id,profile)=>read('checkEligibility('+JSON.stringify(profile)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+ assert.equal(check('tn-bc-ug-free',{...p,annualFamilyIncome:3000000,firstGraduate:'no'}).status,'verify_official');
+ assert.equal(check('tn-bc-ug-free',{...p,bcCommunity:null}).status,'need_more_info');
+ assert.equal(check('tn-bc-ug-free',{...p,bcCommunity:'no'}).status,'not_eligible');
+ assert.equal(check('tn-bc-ug-free',{...p,institutionType:'private'}).status,'not_eligible');
+ const poly={...p,bcCourseTrack:'poly3',parentIncomeAtMost250k:'yes',firstDiplomaGraduate:'yes'};
+ assert.equal(check('tn-bc-polytechnic-free',poly).status,'verify_official');
+ assert.equal(check('tn-bc-polytechnic-free',{...poly,parentIncomeAtMost250k:null,annualFamilyIncome:100000}).status,'need_more_info');
+ assert.equal(check('tn-bc-polytechnic-free',{...poly,firstDiplomaGraduate:'no'}).status,'not_eligible');
+ const prof={...p,bcCourseTrack:'prof4',institutionType:'private',parentIncomeAtMost250k:'yes',firstGraduate:'yes'};
+ assert.equal(check('tn-bc-professional-free',prof).status,'need_more_info');
+ assert.equal(check('tn-bc-professional-free',{...prof,governmentQuota:'no'}).status,'not_eligible');
+ assert.equal(check('tn-bc-professional-free',{...prof,governmentQuota:'yes'}).status,'verify_official');
+ assert.equal(check('tn-bc-professional-free',{...prof,governmentQuota:'yes',state:'Kerala'}).status,'not_eligible');
+ assert.equal(check('tn-bc-postmatric',prof).status,'catalog_only');
 });

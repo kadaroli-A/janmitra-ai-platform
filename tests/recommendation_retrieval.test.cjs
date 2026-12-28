@@ -46,3 +46,26 @@ test('TWEES evidence and scheme-specific official document list are distinct',()
  assert.equal(chunks.length,6);
  assert.ok(chunks.every(c=>c.summary.en&&c.summary.ta&&c.summary.hi));
 });
+test('Dec29 scheme-specific document sources and topics are scoped independently',()=>{
+ const ids=['tn-ignoaps','tn-destitute-widow-pension','tn-deserted-women-pension','tn-unmarried-women-pension','tn-disability-pension','tn-fisher-savings','tn-fisherwomen-savings','tn-fishing-ban-relief','tn-fishing-lean-relief','tn-postmatric-adw','tn-adw-welfare-hostels','tn-adw-overseas-scholarship'];
+ for(const id of ids){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.equal(g.documentEvidence,'published');assert.equal(g.documentsChecked,'2026-12-29');assert.ok(g.documentsSourceSection);assert.ok(g.documentsSourceUrl);
+  for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=5);
+  const chunks=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+'&&x.topics.includes("documents"))');
+  assert.ok(chunks.length>0,id);assert.ok(chunks.some(x=>x.url===g.documentsSourceUrl),id);
+ }
+ const docs=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+'].documents.en').join(' ');
+ assert.match(docs('tn-destitute-widow-pension'),/death certificate/i);
+ assert.doesNotMatch(docs('tn-deserted-women-pension'),/death certificate/i);
+ assert.match(docs('tn-deserted-women-pension'),/Court order/i);
+ assert.match(docs('tn-disability-pension'),/disability identity card/i);
+ assert.doesNotMatch(docs('tn-ignoaps'),/disability identity card/i);
+ assert.match(docs('tn-adw-overseas-scholarship'),/Passport/);
+ assert.doesNotMatch(docs('tn-postmatric-adw'),/Passport/);
+ assert.match(docs('tn-adw-welfare-hostels'),/EMIS or UMIS/);
+ // Official fisheries table lists the same eight items separately by service.
+ assert.equal(docs('tn-fisher-savings'),docs('tn-fishing-lean-relief'));
+ assert.notEqual(read('SCHEME_GUIDES["tn-fisher-savings"].documentsSourceSection'),read('SCHEME_GUIDES["tn-fishing-lean-relief"].documentsSourceSection'));
+ assert.match(read('documentEvidenceText(SCHEME_GUIDES["tn-fisher-savings"],"en")'),/10 Apr 2023/);
+});

@@ -1340,7 +1340,7 @@ const SCHEME_EXPANSION = [
       "student"
     ]
   },
-  "browseOnly": true,
+  "browseOnly": false,
   "officialUrl": "https://umis.tn.gov.in/",
   "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
   "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
@@ -1382,7 +1382,7 @@ const SCHEME_EXPANSION = [
     "ta": "சமூகப் பிரிவு, மூன்று ஆண்டு பட்டப்படிப்பு, தகுதியான நிறுவனம்",
     "hi": "समुदाय, तीन वर्षीय स्नातक और पात्र संस्थान"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-bc-polytechnic-free",
@@ -1391,10 +1391,9 @@ const SCHEME_EXPANSION = [
   "criteria": {
     "occupation": [
       "student"
-    ],
-    "maxAnnualIncome": 250000
+    ]
   },
-  "browseOnly": true,
+  "browseOnly": false,
   "officialUrl": "https://umis.tn.gov.in/",
   "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
   "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
@@ -1436,7 +1435,7 @@ const SCHEME_EXPANSION = [
     "ta": "சமூகப் பிரிவு, வருமானச் சான்று, முதல் பட்டதாரி/பட்டயம் மற்றும் நிறுவனம்",
     "hi": "समुदाय, आय प्रमाण, प्रथम स्नातक/डिप्लोमा और संस्थान"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-bc-professional-free",
@@ -1445,10 +1444,9 @@ const SCHEME_EXPANSION = [
   "criteria": {
     "occupation": [
       "student"
-    ],
-    "maxAnnualIncome": 250000
+    ]
   },
-  "browseOnly": true,
+  "browseOnly": false,
   "officialUrl": "https://umis.tn.gov.in/",
   "statusSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
   "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
@@ -1490,7 +1488,7 @@ const SCHEME_EXPANSION = [
     "ta": "சமூகப் பிரிவு, வருமானம், முதல் பட்டதாரி, தொழில்முறை படிப்பு, நிறுவனம்/ஒதுக்கீடு",
     "hi": "समुदाय, आय, प्रथम स्नातक, व्यावसायिक पाठ्यक्रम, संस्थान/कोटा"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-bc-postmatric",

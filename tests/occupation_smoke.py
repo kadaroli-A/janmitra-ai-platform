@@ -17,6 +17,14 @@ with sync_playwright() as p:
         assert page.locator("#input-"+field).is_visible() and page.locator("#input-"+field).is_enabled(),occupation
     page.locator("#input-occupation").select_option("student")
     assert page.locator("#input-parentboardeducation").is_visible()
+    assert page.locator("#input-bccommunity").is_visible()
+    page.locator("#input-bccommunity").select_option("yes")
+    page.locator("#input-bccoursetrack").select_option("poly3")
+    page.locator("#input-bcparentincome").select_option("yes")
+    page.locator("#input-state").select_option("Kerala")
+    assert page.locator("#input-bccommunity").is_disabled()
+    page.locator("#input-state").select_option("Tamil Nadu")
+    assert page.locator("#input-bccommunity").is_enabled()
     page.locator("#input-parentboardeducation").select_option("yes")
     page.locator("#input-occupation").select_option("government-employee")
     page.locator("#input-tnstateemployee").select_option("yes")
@@ -41,6 +49,7 @@ with sync_playwright() as p:
     assert "New Health Insurance Scheme 2026" not in results
     assert "Unorganised Workers Board Spectacles Assistance" in results
     assert page.evaluate("analysisResults.profile.parentBoardEducation") is None
+    assert page.evaluate("analysisResults.profile.bcCommunity") is None
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='tn-uwwb-spectacles').result.eligible") is False
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='pm-viksit-bharat-rozgar').result.eligible") is False
     card=page.locator("#eligible-cards-page4 .personalized-scheme-card").filter(has_text="Unorganised Workers Board Spectacles Assistance")
