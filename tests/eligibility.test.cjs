@@ -88,7 +88,8 @@ test('latest entries have a source, localized names and no automatic eligibility
         const gender = id === "tamil-pudhalvan" ? "male" : "female";
         const answer = read(`checkEligibility({age:22,occupation:"student",state:"Tamil Nadu",gender:"${gender}"}, VERIFIED_SCHEMES[${JSON.stringify(id)}], "ta")`);
         assert.equal(answer.eligible, false);
-        assert.ok(['catalog_only','verify_official'].includes(answer.status));
+        if(id==='pm-viksit-bharat-rozgar')assert.equal(answer.status,'not_eligible');
+        else assert.ok(['catalog_only','verify_official'].includes(answer.status));
     }
     assert.equal(read('findSchemeByName("தமிழ் புதல்வன் பற்றி சொல்லுங்கள்").id'), 'tamil-pudhalvan');
     assert.equal(read('findSchemeByName("What is PM Surya Ghar?").id'), 'pm-surya-ghar');
@@ -212,11 +213,11 @@ test('expanded state and central programs are source-backed, unique, and not aut
         for (const url of [r.officialUrl, r.statusSourceUrl, ...(r.documentsSourceUrl ? [r.documentsSourceUrl] : [])]) {
             const parsed = new URL(url);
             assert.equal(parsed.protocol, 'https:');
-            assert.ok(/\.(gov|nic)\.in$/.test(parsed.hostname) || ['www.tneaonline.org','static.tneaonline.org','www.cmchistn.com','newscheme.tahdco.com','www.tahdco.com'].includes(parsed.hostname), parsed.hostname);
+            assert.ok(/\.(gov|nic)\.in$/.test(parsed.hostname) || ['www.tneaonline.org','static.tneaonline.org','www.cmchistn.com','newscheme.tahdco.com','www.tahdco.com','maandhan.in'].includes(parsed.hostname), parsed.hostname);
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
-        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24'].includes(scheme.verifiedOn), r.id);
+        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24','2026-12-28'].includes(scheme.verifiedOn), r.id);
         assert.equal(assessed.eligible,false,r.id);
         assert.ok(!r.browseOnly || !assessed.profile_match,r.id);
         for (const language of ['en','ta','hi']) {
@@ -309,7 +310,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),140);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),146);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -395,7 +396,7 @@ test('new TABCEDCO loans and hostel assistance remain browse-only and substantiv
     assert.match(read('SCHEME_GUIDES["tn-adw-welfare-hostels"].documents.en.join(" ")'),/never enter them in JanMitra/);
     assert.equal(read('findSchemeByName("Nallosai hostel").id'),'tn-adw-welfare-hostels');
     assert.equal(read('findSchemeByName("tabcedco aavin loan").id'),'tn-tabcedco-milch');
-    assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>normalizeEligibilityState(s.criteria?.state )==="tamilnadu").length'),95);
+    assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>normalizeEligibilityState(s.criteria?.state )==="tamilnadu").length'),97);
 });
 
 test('tribal education guides preserve distinct criteria and no automatic match', () => {
@@ -561,4 +562,57 @@ test('TNEA supports explicit admission and sibling checks without guessing seat 
     assert.equal(check('tn-first-graduate',{siblingConcession:'no',counsellingAdmission:'yes'}).status,'verify_official');
     assert.equal(check('tn-aicte-tfw',{parentIncomeBelow8L:null}).status,'need_more_info');
     assert.ok(check('tn-aicte-tfw',{parentIncomeBelow8L:null}).missing_fields.includes('parentIncomeBelow8L'));
+});
+
+test('job-specific gates never infer income, payroll or state-government pension from occupation',()=>{
+ const run=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+ const worker={age:32,state:'Tamil Nadu',occupation:'daily-wage-worker',gender:'male',annualFamilyIncome:150000};
+ assert.equal(run('pm-shram-yogi-maandhan',worker).status,'need_more_info');
+ assert.equal(run('pm-shram-yogi-maandhan',{...worker,informalWorker:'yes',monthlyIncome15k:'yes',incomeTaxpayer:'no'}).status,'verify_official');
+ assert.equal(run('pm-shram-yogi-maandhan',{...worker,informalWorker:'yes',monthlyIncome15k:'no',incomeTaxpayer:'no'}).status,'not_eligible');
+ assert.equal(run('pm-shram-yogi-maandhan',{...worker,age:41,informalWorker:'yes',monthlyIncome15k:'yes',incomeTaxpayer:'no'}).status,'not_eligible');
+ assert.equal(run('e-shram-registration',{...worker,informalWorker:'no'}).status,'not_eligible');
+ const emp={age:24,state:'Tamil Nadu',occupation:'private-employee'};
+ assert.equal(run('pm-viksit-bharat-rozgar',emp).status,'need_more_info');
+ assert.equal(run('pm-viksit-bharat-rozgar',{...emp,firstEpfJob:'yes',epfJoiningWage:'yes',epfSixMonths:'no'}).status,'not_eligible');
+ assert.equal(run('pm-viksit-bharat-rozgar',{...emp,firstEpfJob:'yes',epfJoiningWage:'yes',epfSixMonths:'yes'}).status,'verify_official');
+ assert.equal(run('employees-state-insurance',{...emp,esiInsured:'yes'}).status,'verify_official');
+ const gov={...emp,age:30,occupation:'government-employee'};
+ assert.equal(run('tn-nhis-employee-2026',gov).status,'need_more_info');
+ assert.equal(run('tn-nhis-employee-2026',{...gov,tnStateEmployee:'yes'}).status,'verify_official');
+ assert.equal(run('tn-nhis-employee-2026',{...gov,tnStateEmployee:'yes',state:'Kerala'}).status,'not_eligible');
+ const retired={...gov,age:65,occupation:'retired'};
+ assert.equal(run('tn-nhis-pensioner-2026',retired).status,'need_more_info');
+ assert.equal(run('tn-nhis-pensioner-2026',{...retired,tnStatePensioner:'yes'}).status,'verify_official');
+ assert.equal(run('tn-nhis-pensioner-2026',{...retired,tnStatePensioner:'no'}).status,'not_eligible');
+ const woman={age:30,state:'Tamil Nadu',occupation:'housewife',gender:'female'};
+ assert.equal(run('tn-twees',woman).status,'need_more_info');
+ assert.equal(run('tn-twees',{...woman,newEnterprise:'yes'}).status,'verify_official');
+ assert.equal(run('tn-twees',{...woman,newEnterprise:'no'}).status,'not_eligible');
+});
+test('representative stated profiles across all twelve occupations find relevant conditional schemes',()=>{
+ const cases=[
+ ['farmer','pm-kisan',{familyLand:'yes',age:32}],
+ ['student','vetri-laptop',{age:21,institutionType:'government',courseType:'engineering',studyYear:4}],
+ ['unemployed','tn-unemployment-assistance',{age:25,annualFamilyIncome:50000}],
+ ['self-employed','pm-shram-yogi-maandhan',{age:30,informalWorker:'yes',monthlyIncome15k:'yes',incomeTaxpayer:'no'}],
+ ['business','nps-traders-maandhan',{age:30,traderEligible:'yes'}],
+ ['entrepreneur','mudra',{age:30}],
+ ['private-employee','employees-state-insurance',{age:25,esiInsured:'yes'}],
+ ['government-employee','tn-nhis-employee-2026',{age:35,tnStateEmployee:'yes'}],
+ ['daily-wage-worker','e-shram-registration',{age:35,informalWorker:'yes'}],
+ ['housewife','tn-twees',{age:36,gender:'female',newEnterprise:'yes'}],
+ ['retired','tn-nhis-pensioner-2026',{age:66,tnStatePensioner:'yes'}],
+ ['other','pmjdy',{age:30,hasBankAccount:'no'}]
+ ];
+ for(const [occupation,id,details] of cases){
+  const p={state:'Tamil Nadu',occupation,gender:'male',...details};
+  const r=read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+  assert.equal(r.profile_match,true,occupation+' '+id);
+  assert.equal(r.status,'verify_official',occupation+' '+id);
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  for(const l of ['en','ta','hi'])assert.ok(g.documents[l].length&&g.apply[l].length,id);
+ }
+ assert.equal(read('checkEligibility({age:30,occupation:"other",hasBankAccount:"yes"},VERIFIED_SCHEMES.pmjdy,"en").profile_match'),false);
+ assert.equal(read('checkEligibility({age:30,occupation:"other",insuranceAccount:"yes"},VERIFIED_SCHEMES.pmsby,"en").profile_match'),true);
 });

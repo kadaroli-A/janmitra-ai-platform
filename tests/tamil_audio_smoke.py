@@ -38,6 +38,13 @@ with sync_playwright() as p:
         assert page.evaluate('currentAudio.duration') > 3
         page.locator('#speech-stop').tap()
     print('PASS: four school/admission/parent-income/sibling questions use real Tamil audio')
+    # Every added role-specific question has a real, locally bundled Tamil clip.
+    for field in ['informalworker','monthly15k','taxpayer','tnstateemployee','tnstatepensioner','esiinsured','firstepfjob','epfwage','epfsixmonths','newenterprise','tradereligible','hasbankaccount','insuranceaccount']:
+        page.evaluate("(field)=>triggerVoiceInstruction('label-'+field,'ta')",field)
+        page.wait_for_function("(clip)=>currentAudio?.src.includes('/followup-'+clip+'.mp3') && currentAudio.currentTime > 0.15 && !currentAudio.paused",arg=field,timeout=15000)
+        assert page.evaluate('currentAudio.duration') > 1
+        page.locator('#speech-stop').tap()
+    print('PASS: 13 role-specific Tamil questions play without native voices')
     page.locator("#applicant-form button[type=submit]").tap()
     page.locator("#eligible-title-page4").wait_for(timeout=15000)
     page.locator("#eligible-cards-page4").get_by_role("button", name="விண்ணப்ப வழிகாட்டியைப் பாருங்கள்: வெற்றி மடிக்கணினித் திட்டம் (2026–27)").tap()

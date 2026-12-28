@@ -6008,5 +6008,397 @@ const SCHEME_EXPANSION = [
     "hi": "भूमि, पात्र मशीन, किसान श्रेणी, आवंटन और स्वीकृति"
   },
   "verifiedOn": "2026-12-24"
+},
+{
+  "id": "pm-shram-yogi-maandhan",
+  "state": "central",
+  "category": "finance",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 40,
+    "occupation": [
+      "worker",
+      "self_employed",
+      "farmer",
+      "private-employee"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://maandhan.in/",
+  "statusSourceUrl": "https://www.labour.gov.in/static/uploads/2025/07/cdc13db52c1398b561576094a81b7b7d.pdf#page=4",
+  "documentsSourceUrl": "https://www.labour.gov.in/static/uploads/2025/07/cdc13db52c1398b561576094a81b7b7d.pdf#page=4",
+  "aliases": [
+    "pm sym",
+    "shram yogi",
+    "shram yogi maandhan"
+  ],
+  "name": {
+    "en": "PM Shram Yogi Maan-dhan (PM-SYM)",
+    "ta": "பிரதம மந்திரி ஷ்ரம் யோகி மான்தன் (PM-SYM)",
+    "hi": "प्रधानमंत्री श्रम योगी मानधन (PM-SYM)"
+  },
+  "description": {
+    "en": "Voluntary contributory pension for eligible unorganised workers, ₹3,000 monthly from age 60. Entry age 18–40; individual monthly income up to ₹15,000, no income tax and no EPFO/ESIC/government-funded NPS membership. Contributions depend on entry age.",
+    "ta": "தகுதியான அமைப்புசாரா தொழிலாளர்களுக்கு விருப்பப் பங்களிப்பு ஓய்வூதியம்; 60 வயதுக்குப் பின் மாதம் ₹3,000. சேரும் வயது 18–40; தனிநபர் மாத வருமானம் ₹15,000 வரை; வருமானவரி செலுத்தாதவர்; EPFO/ESIC/அரசு NPS உறுப்பினர் அல்ல.",
+    "hi": "पात्र असंगठित कामगारों की स्वैच्छिक अंशदायी पेंशन, 60 वर्ष के बाद ₹3,000 मासिक। प्रवेश आयु 18–40, व्यक्तिगत मासिक आय ₹15,000 तक, आयकरदाता या EPFO/ESIC/सरकारी NPS सदस्य नहीं।"
+  },
+  "apply": {
+    "en": [
+      "Visit an authorised CSC with the official documents, confirm eligibility and age-based contribution, complete the mandate and retain the pension card. Alternatively use the official Maandhan portal."
+    ],
+    "ta": [
+      "அங்கீகரிக்கப்பட்ட CSC மையத்தில் ஆவணங்களுடன் தகுதி, வயதுக்கேற்ற பங்களிப்பை உறுதிசெய்து வங்கி அனுமதி கொடுத்து ஓய்வூதிய அட்டையைப் பெறுங்கள். அல்லது அரசு மான்தன் தளத்தைப் பயன்படுத்துங்கள்."
+    ],
+    "hi": [
+      "अधिकृत CSC पर दस्तावेज़ लेकर पात्रता और आयु-आधारित योगदान जाँचें, ऑटो-डेबिट अनुमति दें और पेंशन कार्ड रखें। आधिकारिक मानधन पोर्टल भी उपयोग करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Aadhaar card for official enrolment",
+      "Savings or Jan-Dhan account proof for official mandate"
+    ],
+    "ta": [
+      "அரசு பதிவுக்கு ஆதார் அட்டை",
+      "சேமிப்பு அல்லது ஜன் தன வங்கிக் கணக்குச் சான்று"
+    ],
+    "hi": [
+      "आधिकारिक नामांकन हेतु आधार कार्ड",
+      "ऑटो-डेबिट हेतु बचत या जनधन खाता प्रमाण"
+    ]
+  },
+  "verification": {
+    "en": "unorganised work, monthly individual earnings, income tax and social-security exclusions; age-based contribution and official records",
+    "ta": "அமைப்புசாரா தொழில், தனிநபர் மாத வருமானம், வருமானவரி, சமூகப் பாதுகாப்பு விலக்குகள், பங்களிப்பு",
+    "hi": "असंगठित काम, व्यक्तिगत मासिक आय, आयकर और सामाजिक सुरक्षा अपवर्जन, योगदान"
+  },
+  "verifiedOn": "2026-12-28",
+  "profileChecks": {
+    "informalWorker": "yes",
+    "monthlyIncome15k": "yes",
+    "incomeTaxpayer": "no"
+  }
+},
+{
+  "id": "e-shram-registration",
+  "state": "central",
+  "category": "employment",
+  "criteria": {
+    "minAge": 16,
+    "maxAge": 59,
+    "occupation": [
+      "worker",
+      "self_employed",
+      "farmer",
+      "private-employee"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://eshram.gov.in/",
+  "statusSourceUrl": "https://eshram.gov.in/faqs",
+  "documentsSourceUrl": "https://eshram.gov.in/faqs",
+  "aliases": [
+    "e shram",
+    "eshram",
+    "e shram card",
+    "இ ஷ்ரம்"
+  ],
+  "name": {
+    "en": "e-Shram unorganised worker registration",
+    "ta": "இ-ஷ்ரம் அமைப்புசாரா தொழிலாளர் பதிவு",
+    "hi": "ई-श्रम असंगठित कामगार पंजीकरण"
+  },
+  "description": {
+    "en": "National worker registration for eligible unorganised workers ages 16–59. It links workers to welfare services; registration itself is not guaranteed cash. EPFO/ESIC/government-funded NPS members are excluded.",
+    "ta": "16–59 வயது தகுதியான அமைப்புசாரா தொழிலாளர்களுக்கான தேசியப் பதிவு. நலத்திட்டங்களை அணுக உதவும்; பதிவு செய்தாலே பணம் கிடைக்கும் என்று பொருளல்ல. EPFO/ESIC/அரசு NPS உறுப்பினர்கள் இல்லை.",
+    "hi": "16–59 वर्ष के पात्र असंगठित कामगारों का राष्ट्रीय पंजीकरण। यह कल्याण सेवाओं से जोड़ता है; पंजीकरण स्वयं नकद लाभ की गारंटी नहीं है। EPFO/ESIC/सरकारी NPS सदस्य पात्र नहीं।"
+  },
+  "apply": {
+    "en": [
+      "Register on official e-Shram or at a CSC, verify official identity and occupation, and retain the worker card. Registration is free; each linked benefit has its own rules."
+    ],
+    "ta": [
+      "அரசு இ-ஷ்ரம் தளம் அல்லது CSC மையத்தில் பதிவு செய்து அடையாளம், தொழிலை உறுதிசெய்து தொழிலாளர் அட்டையைப் பாதுகாக்கவும். பதிவு இலவசம்; இணைக்கப்பட்ட திட்டங்களுக்கு தனி விதிகள் உண்டு."
+    ],
+    "hi": [
+      "आधिकारिक ई-श्रम या CSC पर पंजीकरण करें, पहचान और पेशा सत्यापित करके श्रमिक कार्ड रखें। पंजीकरण मुफ्त है; जुड़ी योजनाओं के अलग नियम हैं।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Aadhaar and Aadhaar-linked mobile for self-registration; CSC can assist if needed",
+      "Savings bank account and IFSC for official registration"
+    ],
+    "ta": [
+      "சுய பதிவுக்கு ஆதார் மற்றும் இணைக்கப்பட்ட கைபேசி; தேவைப்பட்டால் CSC உதவி",
+      "அரசு பதிவுக்கு சேமிப்பு வங்கிக் கணக்கு மற்றும் IFSC"
+    ],
+    "hi": [
+      "स्व-पंजीकरण के लिए आधार और उससे जुड़ा मोबाइल; जरूरत पर CSC सहायता",
+      "आधिकारिक पंजीकरण के लिए बचत खाता और IFSC"
+    ]
+  },
+  "verification": {
+    "en": "unorganised work and no EPFO/ESIC/government-funded NPS; registration records",
+    "ta": "அமைப்புசாரா பணி மற்றும் EPFO/ESIC/அரசு NPS உறுப்பினர் அல்லாத நிலை; பதிவுகள்",
+    "hi": "असंगठित काम और EPFO/ESIC/सरकारी NPS सदस्यता नहीं; पंजीकरण रिकॉर्ड"
+  },
+  "verifiedOn": "2026-12-28",
+  "profileChecks": {
+    "informalWorker": "yes"
+  }
+},
+{
+  "id": "tn-nhis-employee-2026",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {
+    "occupation": [
+      "government-employee"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
+  "statusSourceUrl": "https://www.dcidmprd.karuvoolam.tn.gov.in/documents/45087/48262/G.O.Ms.No.122%2B-%2BNHIS%2B2026.pdf/defc39e5-b100-b071-f5c4-9f9571b512ea?download=true&t=1782732834624",
+  "documentsSourceUrl": "https://www.dcidmprd.karuvoolam.tn.gov.in/documents/45087/48262/G.O.Ms.No.122%2B-%2BNHIS%2B2026.pdf/defc39e5-b100-b071-f5c4-9f9571b512ea?download=true&t=1782732834624",
+  "aliases": [
+    "nhis employees",
+    "tn employee insurance",
+    "government employee health insurance"
+  ],
+  "name": {
+    "en": "New Health Insurance Scheme 2026 – TN employees",
+    "ta": "புதிய மருத்துவக் காப்பீட்டுத் திட்டம் 2026 – தமிழக அரசு ஊழியர்கள்",
+    "hi": "नई स्वास्थ्य बीमा योजना 2026 – तमिलनाडु सरकारी कर्मचारी"
+  },
+  "description": {
+    "en": "Health insurance for covered Tamil Nadu government employees and eligible family members under Finance G.O.122 of 24 June 2026. Cashless approved treatments at empanelled hospitals, subject to the scheme; enrolment is compulsory for covered staff.",
+    "ta": "24 ஜூன் 2026 நிதித்துறை அரசாணை 122-ன்படி தகுதியான தமிழக அரசு ஊழியர்கள் மற்றும் குடும்பத்தினருக்கு மருத்துவக் காப்பீடு. பட்டியலிடப்பட்ட மருத்துவமனைகளில் அங்கீகரிக்கப்பட்ட சிகிச்சை; உரிய ஊழியர்களுக்கு பதிவு கட்டாயம்.",
+    "hi": "24 जून 2026 के वित्त शासनादेश 122 के अनुसार पात्र तमिलनाडु सरकारी कर्मचारियों और परिवार के लिए स्वास्थ्य बीमा। सूचीबद्ध अस्पतालों में अनुमोदित नकदरहित इलाज; पात्र स्टाफ का नामांकन अनिवार्य।"
+  },
+  "apply": {
+    "en": [
+      "Ask your Drawing and Disbursing Officer to verify inclusion and eligible family records. Obtain the NHIS card or Annexure III certificate if pending; use the official hospital and procedure list."
+    ],
+    "ta": [
+      "ஊதியம் வழங்கும் அலுவலரிடம் சேர்க்கை மற்றும் குடும்ப விவரத்தை உறுதிசெய்யுங்கள். NHIS அட்டை அல்லது அட்டை வராதபோது இணைப்பு III சான்றைப் பெற்று அரசு மருத்துவமனை, சிகிச்சைப் பட்டியலைப் பாருங்கள்."
+    ],
+    "hi": [
+      "आहरण एवं संवितरण अधिकारी से समावेशन और पात्र परिवार रिकॉर्ड की पुष्टि करें। NHIS कार्ड या लंबित होने पर Annexure III प्रमाण लें; सरकारी अस्पताल व प्रक्रिया सूची देखें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "NHIS employee ID card or official Annexure III certificate issued in lieu of card",
+      "Department-verified eligible family member details; hospital-specific treatment records if required"
+    ],
+    "ta": [
+      "NHIS ஊழியர் அட்டை அல்லது இணைப்பு III மாற்றுச் சான்று",
+      "துறை உறுதிசெய்த குடும்ப விவரங்கள்; தேவைப்பட்டால் மருத்துவப் பதிவுகள்"
+    ],
+    "hi": [
+      "NHIS कर्मचारी कार्ड या आधिकारिक Annexure III प्रमाणपत्र",
+      "विभाग द्वारा सत्यापित परिवार विवरण; आवश्यक उपचार रिकॉर्ड"
+    ]
+  },
+  "verification": {
+    "en": "covered Tamil Nadu employing organisation, eligible family records and procedure/hospital approval",
+    "ta": "தகுதியான தமிழக அரசு நிறுவனம், குடும்பப் பதிவுகள், மருத்துவமனை/சிகிச்சை ஒப்புதல்",
+    "hi": "पात्र तमिलनाडु संस्था, परिवार रिकॉर्ड, अस्पताल/उपचार अनुमोदन"
+  },
+  "verifiedOn": "2026-12-28",
+  "profileChecks": {
+    "tnStateEmployee": "yes"
+  }
+},
+{
+  "id": "tn-nhis-pensioner-2026",
+  "state": "tamil_nadu",
+  "category": "health",
+  "criteria": {
+    "occupation": [
+      "senior_citizen"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
+  "statusSourceUrl": "https://www.karuvoolam.tn.gov.in/documents/45087/226865733/G.O%2B123%2B%26%2BAnnexure%2BA.pdf/dd3db5b1-603b-9def-0f5b-50c4c84fbfdb?t=1784195481365",
+  "documentsSourceUrl": "https://www.karuvoolam.tn.gov.in/documents/45087/226865733/G.O%2B123%2B%26%2BAnnexure%2BA.pdf/dd3db5b1-603b-9def-0f5b-50c4c84fbfdb?t=1784195481365",
+  "aliases": [
+    "nhis pensioner",
+    "tn pensioner health insurance"
+  ],
+  "name": {
+    "en": "New Health Insurance Scheme 2026 – TN pensioners",
+    "ta": "புதிய மருத்துவக் காப்பீட்டுத் திட்டம் 2026 – தமிழக ஓய்வூதியர்கள்",
+    "hi": "नई स्वास्थ्य बीमा योजना 2026 – तमिलनाडु पेंशनभोगी"
+  },
+  "description": {
+    "en": "Health insurance for qualifying Tamil Nadu treasury-paid pensioners/family pensioners and specified CPS/TAPS retirees under Finance G.O.123. The scheme block is 1 July 2026–30 June 2031; specified exclusions and subscription routes apply. Not every senior citizen qualifies.",
+    "ta": "நிதித்துறை அரசாணை 123-ன்படி தகுதியான தமிழக கருவூல ஓய்வூதியர்/குடும்ப ஓய்வூதியர் மற்றும் குறிப்பிட்ட CPS/TAPS ஓய்வுபெற்றோர் காப்பீடு. 1 ஜூலை 2026–30 ஜூன் 2031 காலம்; விலக்குகளும் சந்தா விதிகளும் உண்டு. எல்லா முதியோருக்கும் அல்ல.",
+    "hi": "वित्त शासनादेश 123 के तहत पात्र तमिलनाडु कोषागार पेंशन/परिवार पेंशन और निर्दिष्ट CPS/TAPS सेवानिवृत्त लोगों के लिए बीमा। 1 जुलाई 2026–30 जून 2031 की अवधि; अपवर्जन और सदस्यता नियम लागू। हर वरिष्ठ नागरिक पात्र नहीं।"
+  },
+  "apply": {
+    "en": [
+      "Contact the paying treasury or pension office to confirm cover and subscription. Use the pensioner NHIS card or official certificate; check the option form for CPS/TAPS cases and use the listed hospital."
+    ],
+    "ta": [
+      "ஓய்வூதியம் வழங்கும் கருவூலம் அல்லது அலுவலகத்தில் காப்பீடு, சந்தாவை உறுதிசெய்யுங்கள். ஓய்வூதியர் NHIS அட்டை அல்லது அரசு சான்று; CPS/TAPS-க்கு விருப்பப் படிவம் மற்றும் மருத்துவமனை பட்டியலைப் பாருங்கள்."
+    ],
+    "hi": [
+      "पेंशन देने वाले कोषागार/कार्यालय से कवरेज और सदस्यता पुष्टि करें। पेंशनभोगी NHIS कार्ड/आधिकारिक प्रमाण लें; CPS/TAPS के विकल्प फ़ॉर्म और सूचीबद्ध अस्पताल देखें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Pensioner NHIS card or official substitute certificate",
+      "Treasury pension or eligible CPS/TAPS retirement evidence; option form where applicable"
+    ],
+    "ta": [
+      "ஓய்வூதியர் NHIS அட்டை அல்லது அரசு மாற்றுச் சான்று",
+      "கருவூல ஓய்வூதியம் அல்லது தகுதியான CPS/TAPS ஓய்வு ஆதாரம்; பொருந்தினால் விருப்பப் படிவம்"
+    ],
+    "hi": [
+      "पेंशनभोगी NHIS कार्ड या आधिकारिक विकल्प प्रमाण",
+      "कोषागार पेंशन या पात्र CPS/TAPS सेवानिवृत्ति प्रमाण; लागू विकल्प फ़ॉर्म"
+    ]
+  },
+  "verification": {
+    "en": "qualifying treasury pension or covered CPS/TAPS retirement, excluded pension categories and applicable subscription",
+    "ta": "தகுதியான கருவூல ஓய்வூதியம் அல்லது CPS/TAPS ஓய்வு, விலக்குகள், சந்தா",
+    "hi": "पात्र कोषागार पेंशन या CPS/TAPS सेवानिवृत्ति, अपवर्जन, सदस्यता"
+  },
+  "verifiedOn": "2026-12-28",
+  "profileChecks": {
+    "tnStatePensioner": "yes"
+  }
+},
+{
+  "id": "employees-state-insurance",
+  "state": "central",
+  "category": "health",
+  "criteria": {
+    "occupation": [
+      "private-employee",
+      "worker"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://www.esic.gov.in/",
+  "statusSourceUrl": "https://esic.gov.in/attachments/publicationfile/6f07d59519cd08df9f2dfd9f5da8ac03.pdf#page=3",
+  "documentsSourceUrl": "https://esic.gov.in/attachments/publicationfile/6f07d59519cd08df9f2dfd9f5da8ac03.pdf#page=3",
+  "aliases": [
+    "esi insurance",
+    "esic",
+    "employee state insurance"
+  ],
+  "name": {
+    "en": "Employees’ State Insurance (ESI) – insured worker route",
+    "ta": "தொழிலாளர் அரசு காப்பீடு (ESI) – பதிவுசெய்த ஊழியர்",
+    "hi": "कर्मचारी राज्य बीमा (ESI) – बीमित कर्मचारी"
+  },
+  "description": {
+    "en": "Medical and qualifying sickness, maternity and employment-injury benefits for employees insured through covered employers. Standard wage ceiling ₹21,000/month (₹25,000 for persons with disabilities); contribution-period and establishment rules apply. This route checks existing insured status.",
+    "ta": "காப்பீட்டில் உள்ள ஊழியர்களுக்கு மருத்துவம், தகுதியான நோய், மகப்பேறு, பணிக்காயம் உதவி. பொதுவான ஊதிய வரம்பு மாதம் ₹21,000 (மாற்றுத்திறனாளிக்கு ₹25,000); பங்களிப்பு காலம், நிறுவன விதிகள் பொருந்தும். இந்தப் பிரிவு ஏற்கெனவே பதிவு செய்யப்பட்டோருக்கு.",
+    "hi": "कवर्ड नियोक्ता से बीमित कर्मचारियों के लिए चिकित्सा और पात्र बीमारी, मातृत्व व कार्यस्थल चोट लाभ। सामान्य वेतन सीमा ₹21,000/माह (दिव्यांग के लिए ₹25,000); योगदान-अवधि और संस्था नियम लागू। यह मौजूदा बीमित कर्मचारी मार्ग है।"
+  },
+  "apply": {
+    "en": [
+      "Ask HR or the employer to confirm ESIC registration and insurance number; check the assigned dispensary and benefit-specific conditions with ESIC. Do not enter insurance numbers here."
+    ],
+    "ta": [
+      "HR அல்லது முதலாளியிடம் ESIC பதிவை உறுதிசெய்து ஒதுக்கப்பட்ட மருத்துவ நிலையம் மற்றும் குறிப்பிட்ட பயன் விதிகளை ESIC-ல் பாருங்கள். இங்கு காப்பீட்டு எண்ணை உள்ளிட வேண்டாம்."
+    ],
+    "hi": [
+      "HR या नियोक्ता से ESIC पंजीकरण और बीमा संख्या की पुष्टि करें; आवंटित औषधालय और लाभ की अलग शर्तें ESIC में जाँचें। यहाँ बीमा संख्या न दें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Employer-provided ESI insurance number or e-Pehchan card for the official service",
+      "Benefit-specific medical or employer records as requested by ESIC"
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ சேவைக்கு முதலாளி வழங்கும் ESI எண் அல்லது e-Pehchan அட்டை",
+      "ESIC கேட்கும் பயன் சார்ந்த மருத்துவ அல்லது பணிப்பதிவுகள்"
+    ],
+    "hi": [
+      "सरकारी सेवा के लिए नियोक्ता प्रदत्त ESI नंबर या e-Pehchan कार्ड",
+      "ESIC द्वारा माँगे गए लाभ-विशिष्ट चिकित्सा/नियोक्ता रिकॉर्ड"
+    ]
+  },
+  "verification": {
+    "en": "actual ESIC insurer records, contribution period, employer coverage and benefit-specific rules",
+    "ta": "ESIC பதிவுகள், பங்களிப்பு காலம், நிறுவன காப்பீடு, பயன் சார்ந்த விதிகள்",
+    "hi": "ESIC रिकॉर्ड, योगदान अवधि, नियोक्ता कवरेज और लाभ शर्तें"
+  },
+  "verifiedOn": "2026-12-28",
+  "profileChecks": {
+    "esiInsured": "yes"
+  }
+},
+{
+  "id": "nps-traders-maandhan",
+  "state": "central",
+  "category": "finance",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 40,
+    "occupation": [
+      "business",
+      "self_employed",
+      "entrepreneur"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://maandhan.in/",
+  "statusSourceUrl": "https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156",
+  "documentsSourceUrl": "https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156",
+  "aliases": [
+    "nps traders",
+    "trader pension",
+    "karam yogi trader"
+  ],
+  "name": {
+    "en": "National Pension Scheme for Traders and Self-Employed",
+    "ta": "வணிகர்கள் மற்றும் சுயதொழிலாளர்களுக்கான தேசிய ஓய்வூதியத் திட்டம்",
+    "hi": "व्यापारियों और स्वरोजगार वालों की राष्ट्रीय पेंशन योजना"
+  },
+  "description": {
+    "en": "Voluntary contributory pension of ₹3,000 monthly after age 60 for qualifying traders, shopkeepers and self-employed persons entering at age 18–40, turnover up to ₹1.5 crore; no EPFO/ESIC/NPS/PM-SYM membership or income tax payer.",
+    "ta": "தகுதியான வணிகர், கடைக்காரர், சுயதொழிலாளருக்கு 60 வயதுக்குப் பின் மாதம் ₹3,000 பங்களிப்பு ஓய்வூதியம்; சேரும் வயது 18–40, ஆண்டு விற்றுமுதல் ₹1.5 கோடி வரை; EPFO/ESIC/NPS/PM-SYM உறுப்பினர் அல்லது வருமானவரி செலுத்துபவர் அல்ல.",
+    "hi": "पात्र व्यापारी, दुकानदार और स्वरोजगार वाले के लिए 60 वर्ष के बाद ₹3,000 मासिक अंशदायी पेंशन; प्रवेश आयु 18–40, कारोबार ₹1.5 करोड़ तक; EPFO/ESIC/NPS/PM-SYM सदस्य या आयकरदाता नहीं।"
+  },
+  "apply": {
+    "en": [
+      "Visit the official Maandhan portal or CSC; confirm the trader route, exclusions and age-based contribution before enrolling."
+    ],
+    "ta": [
+      "அரசு மான்தன் தளம் அல்லது CSC மையத்தில் வணிகர் பிரிவு, விலக்குகள், வயதுக்கேற்ற பங்களிப்பை உறுதிசெய்து பதிவு செய்யுங்கள்."
+    ],
+    "hi": [
+      "आधिकारिक मानधन या CSC पर व्यापारी मार्ग, अपवर्जन और आयु-आधारित योगदान जाँचकर नामांकन करें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Identity and savings/Jan-Dhan account proof for official enrolment; confirm the trader-specific turnover declaration with CSC."
+    ],
+    "ta": [
+      "அரசு பதிவுக்கு அடையாளச் சான்று, சேமிப்பு/ஜன் தன் கணக்குச் சான்று; விற்றுமுதல் உறுதிமொழியை CSC-ல் கேளுங்கள்."
+    ],
+    "hi": [
+      "सरकारी नामांकन के लिए पहचान और बचत/जनधन खाता प्रमाण; कारोबार घोषणा CSC से पुष्टि करें।"
+    ]
+  },
+  "verification": {
+    "en": "qualifying trader work, annual turnover, exclusions including PM-SYM and income tax, official enrollment and contribution",
+    "ta": "தகுதியான வணிகம், ஆண்டு விற்றுமுதல், PM-SYM மற்றும் வருமானவரி விலக்குகள், அரசு பதிவு, பங்களிப்பு",
+    "hi": "पात्र कारोबार, वार्षिक कारोबार सीमा, PM-SYM व आयकर अपवर्जन और नामांकन"
+  },
+  "verifiedOn": "2026-12-28",
+  "profileChecks": {
+    "traderEligible": "yes"
+  }
 }
 ];

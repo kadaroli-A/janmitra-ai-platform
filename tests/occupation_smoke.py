@@ -1,0 +1,39 @@
+"""Actual role-scoped form and result checks on a phone viewport."""
+import os
+from playwright.sync_api import sync_playwright
+BASE=os.getenv("JANMITRA_TEST_URL","http://127.0.0.1:5500/")
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.getenv("JANMITRA_TEST_CHROMIUM"),args=["--no-sandbox","--disable-gpu"])
+    page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+    page.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel:()=>{},speak:()=>{}}})")
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+    page.goto(BASE,wait_until="domcontentloaded")
+    page.locator("#start-btn").click();page.locator("#manual-mode-btn").click()
+    page.locator("#input-age").fill("32");page.locator("#input-gender").select_option("male")
+    page.locator("#input-state").select_option("Tamil Nadu")
+    for occupation,field in [("farmer","informalworker"),("student","hasbankaccount"),("unemployed","newenterprise"),("self-employed","tradereligible"),("business","tradereligible"),("entrepreneur","newenterprise"),("private-employee","firstepfjob"),("government-employee","tnstateemployee"),("daily-wage-worker","monthly15k"),("housewife","newenterprise"),("retired","tnstatepensioner"),("other","hasbankaccount")]:
+        page.locator("#input-occupation").select_option(occupation)
+        assert page.locator("#input-"+field).is_visible() and page.locator("#input-"+field).is_enabled(),occupation
+    page.locator("#input-occupation").select_option("government-employee")
+    page.locator("#input-tnstateemployee").select_option("yes")
+    page.locator("#input-state").select_option("Kerala")
+    assert page.locator("#input-tnstateemployee").is_disabled()
+    page.locator("#input-state").select_option("Tamil Nadu")
+    page.locator("#input-occupation").select_option("private-employee")
+    assert page.locator("#input-tnstateemployee").is_disabled()
+    page.locator("#input-esiinsured").select_option("yes")
+    page.locator("#input-firstepfjob").select_option("yes")
+    page.locator("#input-epfwage").select_option("yes")
+    page.locator("#input-epfsixmonths").select_option("yes")
+    page.locator("#applicant-form button[type=submit]").click()
+    page.locator("#eligible-title-page4").wait_for(timeout=16000)
+    assert page.evaluate("analysisResults.profile.esiInsured")=="yes"
+    assert page.evaluate("analysisResults.profile.tnStateEmployee") is None
+    results=page.locator("#eligible-cards-page4").inner_text()
+    assert "Employees’ State Insurance" in results and "PM Viksit Bharat Rozgar" in results
+    assert "New Health Insurance Scheme 2026" not in results
+    assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='pm-viksit-bharat-rozgar').result.eligible") is False
+    assert not errors,errors
+    print("PASS: all twelve role-specific form routes, stale government answer excluded, employee eligibility and official-only verification")
+    b.close()

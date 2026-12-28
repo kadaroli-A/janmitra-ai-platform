@@ -408,6 +408,22 @@
                             </div>
                         </div>
 
+                        <div id="job-extra-fields" class="hidden">
+                            <h3 id="job-details-heading" class="optional-profile-heading">Employment and business details (optional)</h3>
+                            <div class="form-row job-detail hidden" data-job-roles="farmer,worker,self_employed,private-employee,business" data-job-field="informalWorker"><label class="form-label" for="input-informalworker" id="label-informalworker">Do you work in the unorganised sector and have no EPFO, ESIC or government-funded NPS membership?</label><select id="input-informalworker" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="farmer,worker,self_employed,private-employee" data-job-field="monthlyIncome15k"><label class="form-label" for="input-monthly15k" id="label-monthly15k">Is your own monthly income ₹15,000 or less (not family income)?</label><select id="input-monthly15k" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="farmer,worker,self_employed,private-employee" data-job-field="incomeTaxpayer"><label class="form-label" for="input-taxpayer" id="label-taxpayer">Are you an income tax payer?</label><select id="input-taxpayer" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="government-employee" data-job-field="tnStateEmployee"><label class="form-label" for="input-tnstateemployee" id="label-tnstateemployee">Are you a Tamil Nadu State government employee or employee of an organisation covered by TN NHIS?</label><select id="input-tnstateemployee" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="senior_citizen" data-job-field="tnStatePensioner"><label class="form-label" for="input-tnstatepensioner" id="label-tnstatepensioner">Do you draw Tamil Nadu treasury pension/family pension or qualify under the specified CPS/TAPS retirement route?</label><select id="input-tnstatepensioner" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="private-employee,worker" data-job-field="esiInsured"><label class="form-label" for="input-esiinsured" id="label-esiinsured">Are you already registered as an ESI-insured employee through your employer?</label><select id="input-esiinsured" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="private-employee" data-job-field="firstEpfJob"><label class="form-label" for="input-firstepfjob" id="label-firstepfjob">Was your first-ever EPF-contributing job started between 1 Aug 2025 and 31 Jul 2027?</label><select id="input-firstepfjob" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="private-employee" data-job-field="epfJoiningWage"><label class="form-label" for="input-epfwage" id="label-epfwage">Were your gross monthly wages at joining ₹1 lakh or less?</label><select id="input-epfwage" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="private-employee" data-job-field="epfSixMonths"><label class="form-label" for="input-epfsixmonths" id="label-epfsixmonths">Have you completed the required six months of EPF contributions with the same employer (seasonal exception as applicable)?</label><select id="input-epfsixmonths" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="self_employed,business,entrepreneur,homemaker,unemployed" data-job-field="newEnterprise"><label class="form-label" for="input-newenterprise" id="label-newenterprise">Are you planning to start a qualifying new enterprise (not simply expand an existing one)?</label><select id="input-newenterprise" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="self_employed,business,entrepreneur" data-job-field="traderEligible"><label class="form-label" for="input-tradereligible" id="label-tradereligible">Are you a trader, shopkeeper or self-employed person with annual turnover ₹1.5 crore or less, not paying income tax, and not enrolled in EPFO, ESIC, NPS or PM-SYM?</label><select id="input-tradereligible" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="any" data-job-field="hasBankAccount"><label class="form-label" for="input-hasbankaccount" id="label-hasbankaccount">Do you already have a bank account? (Optional; no account details)</label><select id="input-hasbankaccount" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                            <div class="form-row job-detail hidden" data-job-roles="any" data-job-field="insuranceAccount"><label class="form-label" for="input-insuranceaccount" id="label-insuranceaccount">Do you have an individual account at a participating bank or post office and want to check low-cost insurance? (No enrolment or payment here.)</label><select id="input-insuranceaccount" class="form-select" disabled><option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                        </div>
                         <p id="optional-profile-note" class="form-label">Optional details help narrow schemes. Leave unknown fields blank. Do not enter Aadhaar, bank details or identity numbers.</p>
 
                         <!-- Submit Button -->
@@ -686,17 +702,17 @@
     </div>
 
     <script src="config.js"></script>
-    <script src="scheme-expansion.js?v=20261227admission"></script>
-    <script src="schemes.js?v=20261227admission"></script>
-    <script src="eligibility.js?v=20261227admission"></script>
-    <script src="scheme-guides.js?v=20261227docs"></script>
+    <script src="scheme-expansion.js?v=20261228occupations"></script>
+    <script src="schemes.js?v=20261228occupations"></script>
+    <script src="eligibility.js?v=20261228occupations"></script>
+    <script src="scheme-guides.js?v=20261228occupations"></script>
     <script src="i18n.js?v=20261225e"></script>
     <script src="scheme-images.js?v=20261227photos"></script>
-    <script src="tamil-prompts.js?v=20261227admission"></script>
-    <script src="citizen-tools.js?v=20261228chatcontext"></script>
+    <script src="tamil-prompts.js?v=20261228occupations"></script>
+    <script src="citizen-tools.js?v=20261228occupations"></script>
     <script src="esevai-directory.js?v=20261228"></script>
     <script src="citizen-dashboard.js?v=20261228centres"></script>
-    <script src="app.js?v=20261228dashboard"></script>
+    <script src="app.js?v=20261228occupations"></script>
 </body>
 
 </html>

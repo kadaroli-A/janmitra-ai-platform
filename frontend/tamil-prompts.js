@@ -1,5 +1,20 @@
 /* Bundled Tamil prompts for browsers without a reliable Tamil voice. */
 const TAMIL_PROMPT_AUDIO = Object.freeze({
+  "நீங்கள் வணிகர், கடைக்காரர் அல்லது சுயதொழிலாளரா? ஆண்டு விற்றுமுதல் ₹1.5 கோடி வரை, வருமானவரி செலுத்தாதவர், EPFO, ESIC, NPS, PM-SYM உறுப்பினர் அல்லாதவரா?": "assets/audio/ta/followup-tradereligible.mp3?v=20261228occupations",
+  "உங்களுக்கு ஏற்கெனவே வங்கிக் கணக்கு உள்ளதா? (விருப்பம்; கணக்கு விவரங்கள் வேண்டாம்)": "assets/audio/ta/followup-hasbankaccount.mp3?v=20261228occupations",
+  "பங்கேற்கும் வங்கி அல்லது அஞ்சலகத்தில் தனிப்பட்ட கணக்கு உள்ளதா, குறைந்த கட்டணக் காப்பீட்டை அறிய விரும்புகிறீர்களா? (இங்கு பதிவு அல்லது பணம் செலுத்த வேண்டாம்.)": "assets/audio/ta/followup-insuranceaccount.mp3?v=20261228occupations",
+
+  "அமைப்புசாரா துறையில் பணிபுரிகிறீர்களா, மேலும் EPFO, ESIC அல்லது அரசு நிதியுதவி NPS உறுப்பினராக இல்லையா?": "assets/audio/ta/followup-informalworker.mp3?v=20261228occupations",
+  "உங்கள் தனிப்பட்ட மாத வருமானம் ₹15,000 அல்லது அதற்குக் குறைவா (குடும்ப வருமானம் அல்ல)?": "assets/audio/ta/followup-monthly15k.mp3?v=20261228occupations",
+  "நீங்கள் வருமானவரி செலுத்துபவரா?": "assets/audio/ta/followup-taxpayer.mp3?v=20261228occupations",
+  "நீங்கள் தமிழக அரசு ஊழியரா அல்லது தமிழக NHIS-ல் உள்ள நிறுவன ஊழியரா?": "assets/audio/ta/followup-tnstateemployee.mp3?v=20261228occupations",
+  "தமிழக கருவூல ஓய்வூதியம்/குடும்ப ஓய்வூதியம் பெறுகிறீர்களா அல்லது குறிப்பிட்ட CPS/TAPS ஓய்வு பிரிவில் தகுதி உள்ளதா?": "assets/audio/ta/followup-tnstatepensioner.mp3?v=20261228occupations",
+  "உங்கள் முதலாளி மூலம் ESI காப்பீட்டில் ஏற்கெனவே பதிவு செய்யப்பட்டுள்ளீர்களா?": "assets/audio/ta/followup-esiinsured.mp3?v=20261228occupations",
+  "உங்கள் முதல் EPF பங்களிப்பு வேலை 1 ஆகஸ்ட் 2025 முதல் 31 ஜூலை 2027 வரை தொடங்கியதா?": "assets/audio/ta/followup-firstepfjob.mp3?v=20261228occupations",
+  "பணியில் சேர்ந்தபோது உங்கள் மொத்த மாத ஊதியம் ₹1 லட்சம் அல்லது அதற்குக் குறைவா?": "assets/audio/ta/followup-epfwage.mp3?v=20261228occupations",
+  "அதே முதலாளியிடம் தேவையான ஆறு மாத EPF பங்களிப்பை முடித்துள்ளீர்களா (பொருந்தும் பருவகால விதியுடன்)?": "assets/audio/ta/followup-epfsixmonths.mp3?v=20261228occupations",
+  "ஏற்கெனவே உள்ள தொழிலை விரிவாக்குவது அல்லாமல் தகுதியான புதிய தொழில் தொடங்கத் திட்டமிடுகிறீர்களா?": "assets/audio/ta/followup-newenterprise.mp3?v=20261228occupations",
+
   "தமிழ்நாடு: ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் சேர்ந்தீர்களா? இன்னும் சேரவில்லை என்றால் காலியாக விடுங்கள்.": "assets/audio/ta/followup-counselling.mp3?v=20261227admission",
   "ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் சேர்ந்தீர்களா? இன்னும் சேரவில்லை என்றால் காலியாக விடுங்கள்.": "assets/audio/ta/followup-counselling.mp3?v=20261227admission",
   "சகோதரர் அல்லது சகோதரி முதல் பட்டதாரி கட்டணச் சலுகை ஏற்கெனவே பெற்றாரா? (விருப்பம்)": "assets/audio/ta/followup-siblingconcession.mp3?v=20261227admission",

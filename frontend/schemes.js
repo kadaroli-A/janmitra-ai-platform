@@ -969,6 +969,7 @@ for (const item of SCHEME_EXPANSION) {
         category: item.category,
         criteria: { ...item.criteria, ...(item.state === 'central' ? {} : { state: item.state }) },
         browseOnly: item.browseOnly,
+        profileChecks: item.profileChecks,
         verify: ['sourceRules'],
         verification: item.verification,
         aliases: item.aliases,
@@ -977,6 +978,19 @@ for (const item of SCHEME_EXPANSION) {
         verifiedOn: item.verifiedOn
     };
 }
+
+// Source-verified employment and enterprise screening, not official approval.
+Object.assign(VERIFIED_SCHEMES['pm-viksit-bharat-rozgar'],{
+    criteria:{occupation:['private-employee']},browseOnly:false,verifiedOn:'2026-12-28',
+    description:{en:'Part A provides a qualifying first-time EPF contributor up to ₹15,000 in two instalments, subject to joining between 1 August 2025 and 31 July 2027, gross joining wage up to ₹1 lakh and contribution requirements. Part B is an employer incentive, not employee cash.',ta:'பிரிவு A முதல் EPF பங்களிப்பவருக்கு இரண்டு தவணையில் ₹15,000 வரை. 1 ஆகஸ்ட் 2025–31 ஜூலை 2027 சேர்க்கை, மொத்த மாத ஊதியம் ₹1 லட்சம் வரை, பங்களிப்பு விதிகள் பொருந்தும். பிரிவு B முதலாளிக்கான ஊக்கத்தொகை.',hi:'भाग A पात्र प्रथम EPF अंशदाता को दो किस्तों में ₹15,000 तक देता है। 1 अगस्त 2025–31 जुलाई 2027 नियुक्ति, सकल मासिक वेतन ₹1 लाख तक और अंशदान की शर्तें लागू। भाग B नियोक्ता का प्रोत्साहन है।'},
+    profileChecks:{firstEpfJob:'yes',epfJoiningWage:'yes',epfSixMonths:'yes'},
+    verification:{en:'Part A: first-ever EPF contributor, joining 1 Aug 2025–31 Jul 2027, gross monthly joining wages up to ₹1 lakh, required contribution months and UAN face authentication; second instalment requires 12 months and financial literacy.',ta:'பிரிவு A: முதல் EPF பங்களிப்பு, 1 ஆகஸ்ட் 2025–31 ஜூலை 2027 சேர்க்கை, சேர்ந்தபோது மொத்த மாத ஊதியம் ₹1 லட்சம் வரை, பங்களிப்பு மாதங்கள், UAN முக அங்கீகாரம்; இரண்டாம் தவணைக்கு 12 மாதமும் நிதிக் கல்வியும்.',hi:'भाग A: प्रथम EPF अंशदाता, 1 अगस्त 2025–31 जुलाई 2027 नियुक्ति, प्रारंभिक सकल मासिक वेतन ₹1 लाख तक, आवश्यक अंशदान और UAN चेहरा प्रमाणीकरण; दूसरी किस्त हेतु 12 माह और वित्तीय साक्षरता।'},
+    statusSourceUrl:'https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=10'
+});
+Object.assign(VERIFIED_SCHEMES['tn-twees'],{
+    criteria:{...VERIFIED_SCHEMES['tn-twees'].criteria,occupation:['self_employed','business','entrepreneur','homemaker','unemployed'],gender:'female'},
+    browseOnly:false,profileChecks:{newEnterprise:'yes'},verifiedOn:'2026-12-28'
+});
 
 // Check uncollected official conditions instead of claiming qualification based on age alone.
 const ADDITIONAL_RULE_EVIDENCE={
