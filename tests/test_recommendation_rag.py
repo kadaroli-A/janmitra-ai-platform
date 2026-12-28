@@ -47,3 +47,7 @@ class RecommendationRagTests(unittest.TestCase):
         r=self.client.options("/recommendation-evidence",headers={"Origin":"https://janmitra-ai-platform.vercel.app","Access-Control-Request-Method":"POST","Access-Control-Request-Headers":"content-type,authorization"})
         self.assertEqual(r.status_code,200)
         self.assertEqual(r.headers["access-control-allow-origin"],"https://janmitra-ai-platform.vercel.app")
+
+    def test_live_corpus_status(self):
+        result=self.client.get("/knowledge-base-status").json()
+        self.assertEqual(result,{"passages":69,"schemes":36,"latest_review":"2026-12-29"})

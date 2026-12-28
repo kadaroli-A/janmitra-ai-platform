@@ -935,5 +935,133 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ஆதார் அட்டை; சமீபத்திய விண்ணப்பதாரர் புகைப்படம்; ஸ்மார்ட் குடும்ப அட்டை எண் (அரசு சேவையில் மட்டும்); வங்கிக் கணக்குப் புத்தக முதல் பக்கம்; புகைப்படத்துடன் மீனவர் கூட்டுறவுச் சங்கக் கணக்குப் புத்தகம்; வாக்காளர் அட்டை; உயிரளவியல் அடையாள அட்டை; ஆதார் முகவரியிலிருந்து வசிப்பிடம் மாறினால் மட்டும் தனி முகவரிச் சான்று.",
       "hi": "आधार कार्ड; हाल का आवेदक फोटो; स्मार्ट राशन कार्ड नंबर (केवल सरकारी सेवा); बैंक पासबुक का पहला पृष्ठ; फोटो सहित मछुआरा सहकारी समिति पासबुक; मतदाता कार्ड; बायोमेट्रिक पहचान पत्र; आधार से निवास पता अलग होने पर ही अलग पता प्रमाण。"
     }
+  },
+  {
+    "scheme": "tn-handloom-savings-security",
+    "id": "tn-handloom-savings-security-rules",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+    "section": "TN Co-operative Handloom Weavers Savings and Security (department updated amounts/results through 2023–24)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For enrolled handloom cooperative members: 8 paise per rupee of wages from the weaver and matching state contribution, 6.5% interest as listed. The department records the subscription term reduced to 20 years in 2023; confirm current rates.",
+      "ta": "கூட்டுறவு கைத்தறி உறுப்பினரின் ஊதிய ரூபாய்க்கு 8 பைசா பங்கு மற்றும் அதே அளவு அரசு பங்கு, பட்டியலில் 6.5% வட்டி. 2023 இல் சந்தா காலம் 20 ஆண்டாக குறைக்கப்பட்டது; நடப்பு விகிதம் உறுதி செய்யவும்.",
+      "hi": "सहकारी हथकरघा सदस्य के हर रुपये के वेतन पर 8 पैसे योगदान और राज्य का समान योगदान, सूची में 6.5% ब्याज। 2023 में अवधि 20 वर्ष की गई; वर्तमान दर जाँचें."
+    }
+  },
+  {
+    "scheme": "tn-handloom-savings-security",
+    "id": "tn-handloom-savings-security-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 33; page last updated 10 Apr 2023",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card (official service only); Applicant photograph; Bank passbook first page; Society membership ID; Ration card; Voter ID; Other supporting document if requested by the operator.",
+      "ta": "ஆதார் அட்டை (அரசு சேவையில் மட்டும்); விண்ணப்பதாரர் புகைப்படம்; வங்கிப் புத்தக முதல் பக்கம்; கூட்டுறவுச் சங்க உறுப்பினர் அட்டை; குடும்ப அட்டை; வாக்காளர் அட்டை; அலுவலர் கோரும் பிற ஆதார ஆவணம்.",
+      "hi": "आधार कार्ड (केवल सरकारी सेवा); आवेदक फोटो; बैंक पासबुक का पहला पृष्ठ; सहकारी समिति सदस्य पहचान पत्र; राशन कार्ड; मतदाता पहचान पत्र; ऑपरेटर द्वारा मांगा अन्य दस्तावेज़."
+    }
+  },
+  {
+    "scheme": "tn-handloom-old-age-pension",
+    "id": "tn-handloom-old-age-pension-rules",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+    "section": "TN Co-operative Handloom Weavers Old-Age Pension (department updated amounts/results through 2023–24)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "At age 60, enrolled Savings and Security Scheme members may receive old-age pension. The department reports an increase to ₹1,200 monthly from 1 August 2023; confirm current rate and claim conditions.",
+      "ta": "சேமிப்பு பாதுகாப்புத் திட்டத்தில் பதிவு பெற்ற உறுப்பினர்கள் 60 வயதில் முதியோர் ஓய்வூதியம் பெறலாம். 1 ஆகஸ்ட் 2023 முதல் மாதம் ₹1,200 என துறை குறிப்பிடுகிறது; நடப்பு விதி உறுதி செய்யவும்.",
+      "hi": "बचत एवं सुरक्षा योजना में पंजीकृत सदस्य 60 वर्ष पर वृद्धावस्था पेंशन पा सकते हैं। विभाग ने 1 अगस्त 2023 से ₹1,200 मासिक बताया है; वर्तमान दर और दावा शर्तें जाँचें."
+    }
+  },
+  {
+    "scheme": "tn-handloom-old-age-pension",
+    "id": "tn-handloom-old-age-pension-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 34; page last updated 10 Apr 2023",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card (official service only); Applicant photograph; Bank passbook first page; Member passbook and any additional documents specified by the operator; Society membership ID; Old-age pension scheme member admission order copy; Ration card; Voter ID.",
+      "ta": "ஆதார் அட்டை (அரசு சேவையில் மட்டும்); விண்ணப்பதாரர் புகைப்படம்; வங்கிப் புத்தக முதல் பக்கம்; உறுப்பினர் கணக்குப் புத்தகம் மற்றும் அலுவலர் குறிப்பிடும் பிற ஆவணங்கள்; கூட்டுறவுச் சங்க உறுப்பினர் அட்டை; முதியோர் ஓய்வூதியத் திட்ட உறுப்பினர் சேர்க்கை ஆணை நகல்; குடும்ப அட்டை; வாக்காளர் அட்டை.",
+      "hi": "आधार कार्ड (केवल सरकारी सेवा); आवेदक फोटो; बैंक पासबुक का पहला पृष्ठ; सदस्य पासबुक तथा ऑपरेटर द्वारा बताए अन्य दस्तावेज़; सहकारी समिति सदस्य पहचान पत्र; वृद्धावस्था पेंशन सदस्य प्रवेश आदेश प्रति; राशन कार्ड; मतदाता पहचान पत्र."
+    }
+  },
+  {
+    "scheme": "tn-handloom-family-pension",
+    "id": "tn-handloom-family-pension-rules",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+    "section": "TN Co-operative Handloom Weavers Family Pension (department updated amounts/results through 2023–24)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Nominee of a qualifying enrolled weaver who died before age 60. Pension period is ten years or until the weaver would have reached 60, whichever is more beneficial; the department lists ₹1,200 monthly from August 2023. Confirm current terms.",
+      "ta": "60 வயதுக்கு முன் இறந்த தகுதியான பதிவு பெற்ற நெசவாளரின் நியமனதாரருக்கு, பத்து ஆண்டுகள் அல்லது நெசவாளர் 60 வயதை எய்தியிருக்கும் காலம் இவற்றில் அதிகப் பயன் தரும் காலம்; 2023 ஆகஸ்ட் முதல் ₹1,200 மாத ஓய்வூதியம் என துறை கூறுகிறது. நடப்பு விதிகளை உறுதி செய்யவும்.",
+      "hi": "60 वर्ष से पहले दिवंगत पात्र पंजीकृत बुनकर के नामित व्यक्ति को दस वर्ष या बुनकर के 60 वर्ष का होने तक, जो अधिक लाभकारी हो; विभाग में अगस्त 2023 से ₹1,200 मासिक सूचीबद्ध। वर्तमान शर्तें जाँचें."
+    }
+  },
+  {
+    "scheme": "tn-handloom-family-pension",
+    "id": "tn-handloom-family-pension-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 35; page last updated 10 Apr 2023",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card (official service only); Applicant photograph; Bank passbook first page; Death certificate of weaver; Legal heir certificate; Member passbook and any additional documents specified by the operator; Society membership ID; Ration card; Voter ID; Family pension scheme member admission order copy; Nominee death certificate if applicable; confirm why required.",
+      "ta": "ஆதார் அட்டை (அரசு சேவையில் மட்டும்); விண்ணப்பதாரர் புகைப்படம்; வங்கிப் புத்தக முதல் பக்கம்; நெசவாளரின் இறப்புச் சான்று; வாரிசுச் சான்று; உறுப்பினர் கணக்குப் புத்தகம் மற்றும் அலுவலர் குறிப்பிடும் பிற ஆவணங்கள்; கூட்டுறவுச் சங்க உறுப்பினர் அட்டை; குடும்ப அட்டை; வாக்காளர் அட்டை; குடும்ப ஓய்வூதியத் திட்ட சேர்க்கை ஆணை நகல்; நியமனதாரர் இறப்புச் சான்று பொருந்தினால்; தேவையை உறுதி செய்யவும்.",
+      "hi": "आधार कार्ड (केवल सरकारी सेवा); आवेदक फोटो; बैंक पासबुक का पहला पृष्ठ; बुनकर का मृत्यु प्रमाणपत्र; कानूनी उत्तराधिकारी प्रमाणपत्र; सदस्य पासबुक तथा ऑपरेटर द्वारा बताए अन्य दस्तावेज़; सहकारी समिति सदस्य पहचान पत्र; राशन कार्ड; मतदाता पहचान पत्र; परिवार पेंशन सदस्य प्रवेश आदेश प्रति; नामित व्यक्ति का मृत्यु प्रमाण यदि लागू; आवश्यकता की पुष्टि करें."
+    }
+  },
+  {
+    "scheme": "tn-mgr-handloom-scholarship",
+    "id": "tn-mgr-handloom-scholarship-rules",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+    "section": "Dr MGR Handloom Weavers Welfare Trust Scholarship (department updated amounts/results through 2023–24)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The department describes support for wards of weavers pursuing higher studies, including merit selection in Classes 10 and 12. Listed annual assistance ranges from ₹1,000 to ₹7,500 by discipline and marks; verify the current selection and window.",
+      "ta": "நெசவாளர்களின் குழந்தைகள் உயர்கல்வி படிக்க, 10 மற்றும் 12ஆம் வகுப்பு தரவரிசை உள்ளிட்ட தேர்வின் அடிப்படையில் உதவி. படிப்பு மற்றும் மதிப்பெண்ணின் அடிப்படையில் ஆண்டுக்கு ₹1,000 முதல் ₹7,500 வரை என துறை குறிப்பிடுகிறது; நடப்பு தேர்வு, காலத்தை உறுதி செய்யவும்.",
+      "hi": "बुनकरों के उच्च शिक्षा वाले बच्चों को दसवीं/बारहवीं की मेरिट सहित चयन पर सहायता। पाठ्यक्रम और अंकों के अनुसार वार्षिक ₹1,000–₹7,500 सूचीबद्ध; वर्तमान चयन और अवधि जाँचें."
+    }
+  },
+  {
+    "scheme": "tn-mgr-handloom-scholarship",
+    "id": "tn-mgr-handloom-scholarship-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service list row 32; page last updated 10 Apr 2023",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card (official service only); Applicant photograph; Bank passbook first page; Bonafide certificate; Marksheet; Member ID and other specified documents.",
+      "ta": "ஆதார் அட்டை (அரசு சேவையில் மட்டும்); விண்ணப்பதாரர் புகைப்படம்; வங்கிப் புத்தக முதல் பக்கம்; படிப்புச் சான்று; மதிப்பெண் பட்டியல்; உறுப்பினர் அட்டை மற்றும் குறிப்பிட்ட பிற ஆவணங்கள்.",
+      "hi": "आधार कार्ड (केवल सरकारी सेवा); आवेदक फोटो; बैंक पासबुक का पहला पृष्ठ; बोनाफाइड प्रमाणपत्र; अंकतालिका; सदस्य ID और निर्दिष्ट अन्य दस्तावेज़."
+    }
   }
 ];

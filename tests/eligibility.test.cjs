@@ -310,7 +310,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),146);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),150);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -396,7 +396,7 @@ test('new TABCEDCO loans and hostel assistance remain browse-only and substantiv
     assert.match(read('SCHEME_GUIDES["tn-adw-welfare-hostels"].documents.en.join(" ")'),/never enter them in JanMitra/);
     assert.equal(read('findSchemeByName("Nallosai hostel").id'),'tn-adw-welfare-hostels');
     assert.equal(read('findSchemeByName("tabcedco aavin loan").id'),'tn-tabcedco-milch');
-    assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>normalizeEligibilityState(s.criteria?.state )==="tamilnadu").length'),97);
+    assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>normalizeEligibilityState(s.criteria?.state )==="tamilnadu").length'),101);
 });
 
 test('tribal education guides preserve distinct criteria and no automatic match', () => {
@@ -654,4 +654,20 @@ test('BC free education routes use exact tracks, parental income, first graduate
  assert.equal(check('tn-bc-professional-free',{...prof,governmentQuota:'yes'}).status,'verify_official');
  assert.equal(check('tn-bc-professional-free',{...prof,governmentQuota:'yes',state:'Kerala'}).status,'not_eligible');
  assert.equal(check('tn-bc-postmatric',prof).status,'catalog_only');
+});
+test('handloom schemes use verified membership, no guess from occupation or age',()=>{
+ const p={age:64,state:'Tamil Nadu',occupation:'retired'};
+ const check=(id,x)=>read('checkEligibility('+JSON.stringify(x)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+ assert.equal(check('tn-handloom-old-age-pension',p).status,'need_more_info');
+ assert.equal(check('tn-handloom-old-age-pension',{...p,handloomSavingsMember:'yes'}).status,'verify_official');
+ assert.equal(check('tn-handloom-old-age-pension',{...p,handloomSavingsMember:'no'}).status,'not_eligible');
+ assert.equal(check('tn-handloom-old-age-pension',{...p,age:59,handloomSavingsMember:'yes'}).status,'not_eligible');
+ assert.equal(check('tn-handloom-old-age-pension',{...p,state:'Kerala',handloomSavingsMember:'yes'}).status,'not_eligible');
+ assert.equal(check('tn-handloom-savings-security',{...p,handloomCoopMember:'yes'}).status,'verify_official');
+ assert.equal(check('tn-handloom-family-pension',p).status,'catalog_only');
+ assert.equal(check('tn-mgr-handloom-scholarship',{...p,occupation:'student'}).status,'catalog_only');
+ const a=read('SCHEME_GUIDES["tn-handloom-old-age-pension"]'), b=read('SCHEME_GUIDES["tn-handloom-family-pension"]');
+ assert.match(a.documents.en.join(' '),/admission order/i);assert.match(b.documents.en.join(' '),/Death certificate of weaver/);
+ assert.doesNotMatch(a.documents.en.join(' '),/Death certificate/);
+ assert.equal(a.documentEvidence,'published');assert.match(b.documentsSourceSection,/row 35/);
 });

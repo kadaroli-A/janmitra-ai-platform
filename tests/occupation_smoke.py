@@ -15,6 +15,12 @@ with sync_playwright() as p:
     for occupation,field in [("farmer","informalworker"),("student","hasbankaccount"),("unemployed","newenterprise"),("self-employed","tradereligible"),("business","tradereligible"),("entrepreneur","newenterprise"),("private-employee","firstepfjob"),("government-employee","tnstateemployee"),("daily-wage-worker","monthly15k"),("housewife","newenterprise"),("retired","tnstatepensioner"),("other","hasbankaccount")]:
         page.locator("#input-occupation").select_option(occupation)
         assert page.locator("#input-"+field).is_visible() and page.locator("#input-"+field).is_enabled(),occupation
+    page.locator("#input-occupation").select_option("retired")
+    assert page.locator("#input-handloomsavingsmember").is_enabled()
+    page.locator("#input-handloomsavingsmember").select_option("yes")
+    page.locator("#input-state").select_option("Kerala")
+    assert page.locator("#input-handloomsavingsmember").is_disabled()
+    page.locator("#input-state").select_option("Tamil Nadu")
     page.locator("#input-occupation").select_option("student")
     assert page.locator("#input-parentboardeducation").is_visible()
     assert page.locator("#input-bccommunity").is_visible()
@@ -50,6 +56,7 @@ with sync_playwright() as p:
     assert "Unorganised Workers Board Spectacles Assistance" in results
     assert page.evaluate("analysisResults.profile.parentBoardEducation") is None
     assert page.evaluate("analysisResults.profile.bcCommunity") is None
+    assert page.evaluate("analysisResults.profile.handloomSavingsMember") is None
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='tn-uwwb-spectacles').result.eligible") is False
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='pm-viksit-bharat-rozgar').result.eligible") is False
     card=page.locator("#eligible-cards-page4 .personalized-scheme-card").filter(has_text="Unorganised Workers Board Spectacles Assistance")

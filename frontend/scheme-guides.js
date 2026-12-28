@@ -760,7 +760,9 @@ for (const item of SCHEME_EXPANSION) {
         apply: item.apply,
         documents: item.documents,
         documentsSourceUrl: item.documentsSourceUrl,
-        documentEvidence: item.documentEvidence
+        documentEvidence: item.documentEvidence,
+        documentsSourceSection: item.documentsSourceSection,
+        documentsChecked: item.documentsChecked
     };
 }
 

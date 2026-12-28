@@ -20,9 +20,9 @@ from pydantic import BaseModel, Field, field_validator
 # Render may use backend as its root and start uvicorn app:app.
 # Local development uses uvicorn backend.app:app from the repository root.
 if __package__:
-    from .evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis
+    from .evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis, index
 else:
-    from evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis
+    from evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis, index
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="JanMitra AI prototype")
@@ -199,6 +199,14 @@ def synthesize_recommendation_bedrock(candidates, language):
     )
     with result["body"] as stream:
         return json.loads(json.loads(stream.read())["generation"])
+
+
+@app.get("/knowledge-base-status")
+def knowledge_base_status():
+    """Public count of the reviewed corpus actually loaded by this deployment."""
+    rows = index()
+    return {"passages": len(rows), "schemes": len({r["scheme"] for r in rows}),
+            "latest_review": max((r["checked"] for r in rows), default=None)}
 
 
 @app.post("/recommendation-evidence")
