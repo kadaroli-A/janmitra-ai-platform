@@ -43,13 +43,61 @@ const CitizenDashboard = (() => {
         card.append(exportBtn,button(t.remove,()=>{delete plans[id];persist();render();}));body.append(card);}
         if(entries.length)body.append(button(t.clear,()=>{if(window.confirm(t.confirm)){plans={};persist();render();}}));
     }
-    function renderCentres(body){const t=copy[lang];body.append(el('p',t.help),link(t.locator,csc),link(t.tn,tn),link(t.phone,'https://tnesevai.tn.gov.in/citizen/ContactUs.html'),el('p',t.mapHint,'jm-muted'));
-        const form=el('form','','jm-centre-form'),input=el('input');input.type='search';input.maxLength=100;input.placeholder=t.location;input.setAttribute('aria-label',t.location);const submit=el('button',t.map,'jm-plan-btn');submit.type='submit';const result=el('div');form.append(input,submit);form.onsubmit=e=>{e.preventDefault();const q=input.value.trim();result.replaceChildren(link(t.map,mapURL('Common Service Centre e-Sevai '+q+' India')));if(/\b(?:villupuram|viluppuram|605602)\b|விழுப்புரம்|विल्लुपुरम/i.test(q)){const card=el('article','','jm-plan-card');card.append(el('h3',t.district),el('p','District Collectorate, Collectorate Master Plan Complex, Viluppuram 605602'),el('p','1800 425 1333 (district-listed helpdesk)'),link(t.source,'https://viluppuram.nic.in/service/tn-e-sevai-portal/'),link(t.directions,'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('District Collectorate Master Plan Complex Viluppuram 605602')));result.append(card);}};body.append(form,result);}
+    const districts = {
+        'Ariyalur':['அரியலூர்'],'Chennai':['சென்னை'],'Chengalpattu':['chengalpet','chengal pattu','செங்கல்பட்டு'],'Coimbatore':['kovai','கோயம்புத்தூர்','கோவை'],'Cuddalore':['கடலூர்'],'Dharmapuri':['தருமபுரி','தர்மபுரி'],'Dindigul':['திண்டுக்கல்'],'Erode':['ஈரோடு'],'Kallakurichi':['கள்ளக்குறிச்சி'],'Kanchipuram':['kancheepuram','kanchipuram','காஞ்சிபுரம்'],'Kanniyakumari':['kanyakumari','கன்னியாகுமரி'],'Karur':['கரூர்'],'Krishnagiri':['கிருஷ்ணகிரி'],'Madurai':['மதுரை'],'Mayiladuthurai':['mayiladuturai','மயிலாடுதுறை'],'Nagapattinam':['nagapattinam','நாகப்பட்டினம்'],'Namakkal':['நாமக்கல்'],'Perambalur':['பெரம்பலூர்'],'Pudukkottai':['pudukottai','புதுக்கோட்டை'],'Ramanathapuram':['ramnad','இராமநாதபுரம்','ராமநாதபுரம்'],'Ranipet':['ranipettai','ராணிப்பேட்டை','இராணிப்பேட்டை'],'Salem':['சேலம்'],'Sivagangai':['sivaganga','சிவகங்கை'],'Tenkasi':['தென்காசி'],'Thanjavur':['tanjore','தஞ்சாவூர்'],'The Nilgiris':['nilgiris','ooty','நீலகிரி'],'Theni':['தேனி'],'Thoothukkudi':['thoothukudi','tuticorin','தூத்துக்குடி'],'Tiruchirappalli':['trichy','tiruchi','tiruchirapalli','திருச்சி','திருச்சிராப்பள்ளி'],'Tirunelveli':['nellai','திருநெல்வேலி'],'Tirupattur':['tirupathur','tirupattur','திருப்பத்தூர்'],'Tiruppur':['tirupur','திருப்பூர்'],'Tiruvallur':['thiruvallur','திருவள்ளூர்'],'Tiruvannamalai':['thiruvannamalai','திருவண்ணாமலை'],'Tiruvarur':['thiruvarur','திருவாரூர்'],'Vellore':['வேலூர்'],'Villupuram':['viluppuram','vilupuram','விழுப்புரம்'],'Virudhunagar':['virudunagar','விருதுநகர்']
+    };
+    const areaAliases={tambaram:['thambaram','தாம்பரம்'],tindivanam:['thindivanam','திண்டிவனம்'],gingee:['senji','செஞ்சி'],kallakurichi:['கள்ளக்குறிச்சி'],pondicherry:['puducherry'],pollachi:['பொள்ளாச்சி'],hosur:['ஓசூர்'],sirkali:['sirkazhi','seerkazhi','சீர்காழி'],thirukoilur:['tirukoilur','திருக்கோவிலூர்','திருக்கோயிலூர்'],kodaikanal:['கொடைக்கானல்'],rameswaram:['rameshwaram','ராமேஸ்வரம்'],chidambaram:['சிதம்பரம்'],pallavaram:['பல்லாவரம்'],avadi:['ஆவடி'],ambur:['ஆம்பூர்'],tiruchengode:['திருச்செங்கோடு'],aramakkonam:['arakkonam','அரக்கோணம்'],udumalpet:['udumalaipettai','உடுமலைப்பேட்டை'],krishnagiri:['கிருஷ்ணகிரி']};
+    const normArea=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+    const areaText=x=>normArea(x).replace(/\b(?:district|taluk|tamil nadu|india|tk|dt)\b|மாவட்டம்|வட்டம்/gu,' ').replace(/\s+/g,' ').trim();
+    function searchCentres(query,district=''){
+        const rows=typeof ESEVAI_DIRECTORY==='undefined'?[]:ESEVAI_DIRECTORY;
+        const q=areaText(query);
+        const districtMatch=Object.entries(districts).find(([d,aliases])=>[d,...aliases].some(x=>areaText(x)===q))?.[0];
+        const filter=district||districtMatch||'';
+        const tokens=[q];
+        for(const [a,alts] of Object.entries(areaAliases))if([a,...alts].some(x=>areaText(x)===q))tokens.push(...[a,...alts].map(areaText));
+        let candidates=rows.filter(r=>!filter||r[1]===filter);
+        if(!q||districtMatch){if(!filter)return [];return candidates;}
+        const score=r=>Math.max(...tokens.filter(Boolean).map(t=>{
+            const taluk=areaText(r[2]), address=normArea(r[3]), compact=address.replace(/\s+/g,'');
+            if(t===taluk)return 10;
+            if(taluk.split(' ').includes(t)||taluk.startsWith(t+' ')||taluk.endsWith(' '+t))return 8;
+            if(t.length>=3&&taluk.includes(t))return 6;
+            if(/^\d{6}$/.test(t)&&compact.includes(t))return 5;
+            if(t.length>=3&&address.includes(t))return 3;
+            return 0;
+        }),0);
+        return candidates.map(r=>[r,score(r)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0][0]-b[0][0]).map(x=>x[0]);
+    }
+    const centreCopy={
+      en:{district:'All districts',search:'Find centres',archive:'Official TACTV address list dated 17 Nov 2022. District names indexed to current districts. Confirm current operation and contact with the official live locator before travel.',found:'Published centre addresses',no:'No matching address in the dated list. Use the live official locator or map for this area; a missing entry is not proof that there is no centre.',more:'Show more',live:'Current Tamil Nadu GIS centre map',app:'Official Mugavari Android finder',list:'Published list (PDF)',phone:'Centre phone not included in this source; check the official locator.'},
+      ta:{district:'அனைத்து மாவட்டங்கள்',search:'மையங்களைத் தேடு',archive:'17 நவம்பர் 2022 அரசு TACTV முகவரிப் பட்டியல். தற்போதைய மாவட்டப் பெயர்களில் தேடலாம். செல்லும் முன் தற்போதைய மையம் இயங்குகிறதா, தொடர்பு என்ன என்பதை அரசு நேரடி பட்டியலில் உறுதி செய்யுங்கள்.',found:'வெளியிடப்பட்ட மைய முகவரிகள்',no:'தேதியிட்ட பட்டியலில் முகவரி இல்லை. இந்த இடத்திற்கு அரசு நேரடி பட்டியல் அல்லது வரைபடத்தைப் பயன்படுத்துங்கள்; மையமே இல்லை என்று பொருள் அல்ல.',more:'மேலும் காண்க',live:'தமிழ்நாடு அரசு நேரடி GIS வரைபடம்',app:'அரசு முகவரி செயலி',list:'வெளியிடப்பட்ட பட்டியல் (PDF)',phone:'மைய தொலைபேசி இந்த ஆதாரத்தில் இல்லை; அரசு பட்டியலில் பாருங்கள்.'},
+      hi:{district:'सभी जिले',search:'केंद्र खोजें',archive:'17 नवम्बर 2022 की सरकारी TACTV पता सूची। वर्तमान जिलों में खोजने के लिए अनुक्रमित। जाने से पहले लाइव सरकारी निर्देशिका में संचालन और संपर्क की पुष्टि करें।',found:'प्रकाशित केंद्र पते',no:'दिनांकित सूची में पता नहीं मिला। इस क्षेत्र के लिए लाइव सरकारी निर्देशिका या मानचित्र देखें; इसका अर्थ केंद्र न होना नहीं है।',more:'और दिखाएँ',live:'तमिलनाडु लाइव GIS मानचित्र',app:'सरकारी Mugavari Android ऐप',list:'प्रकाशित सूची (PDF)',phone:'इस स्रोत में केंद्र का फ़ोन नहीं है; सरकारी निर्देशिका में जाँचें।'}
+    };
+    function renderCentres(body){
+      const t=copy[lang],cc=centreCopy[lang];body.append(el('p',t.help),link(t.locator,csc),link(t.tn,tn),link(cc.live,'https://tngis.tn.gov.in/apps/esevai-dashboard/'),link(cc.app,'https://play.google.com/store/apps/details?id=org.tnega.nearby'),link(t.phone,'https://tnesevai.tn.gov.in/citizen/ContactUs.html'));
+      const form=el('form','','jm-centre-form'),select=el('select');select.setAttribute('aria-label',cc.district);
+      const any=el('option',cc.district);any.value='';select.append(any);
+      for(const [d,aliases] of Object.entries(districts).sort((a,b)=>a[0].localeCompare(b[0]))){const o=el('option',lang==='ta'?(aliases.find(x=>/[\u0b80-\u0bff]/u.test(x))||d):d);o.value=d;select.append(o);}
+      const input=el('input');input.type='search';input.maxLength=100;input.placeholder=t.location;input.setAttribute('aria-label',t.location);
+      const submit=el('button',cc.search,'jm-plan-btn');submit.type='submit';const result=el('div','','jm-centre-results');result.setAttribute('aria-live','polite');form.append(select,input,submit);
+      const draw=()=>{
+        const q=input.value.trim(),d=select.value;const rows=searchCentres(q,d);
+        result.replaceChildren(el('p',cc.archive,'jm-muted'),link(cc.list,'https://www.tactv.in/pdf/csc-centres.pdf'),el('h3',cc.found+' · '+rows.length));
+        if(!rows.length)result.append(el('p',cc.no,'jm-muted'));
+        let n=0;const more=button(cc.more,()=>{appendBatch();});function appendBatch(){for(const row of rows.slice(n,n+12)){const [id,dist,taluk,address,page,old]=row;const card=el('article','','jm-plan-card');card.append(el('h3',taluk+' · '+dist),el('p',address),el('p',cc.phone,'jm-muted'),link(t.source,'https://www.tactv.in/pdf/csc-centres.pdf#page='+page),link(t.directions,'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(address+' Tamil Nadu India')));result.insertBefore(card,more);}n+=12;more.hidden=n>=rows.length;}
+        result.append(more);appendBatch();
+        // Retain the more recent district-published help point for Villupuram.
+        if(/\b(?:villupuram|viluppuram|605602)\b|விழுப்புரம்|विल्लुपुरम/i.test(q)||d==='Villupuram'){const card=el('article','','jm-plan-card');card.append(el('h3',t.district),el('p','District Collectorate, Collectorate Master Plan Complex, Viluppuram 605602'),el('p','1800 425 1333 (district-listed helpdesk)'),link(t.source,'https://viluppuram.nic.in/service/tn-e-sevai-portal/'),link(t.directions,'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('District Collectorate Master Plan Complex Viluppuram 605602')));result.append(card);}
+        result.append(el('p',t.mapHint,'jm-muted'),link(t.map,mapURL('Common Service Centre e-Sevai '+q+' '+d+' Tamil Nadu India')));
+      };
+      form.onsubmit=e=>{e.preventDefault();draw();};select.onchange=()=>{input.value='';draw();};body.append(form,result);
+    }
     function renderNotices(body){const t=copy[lang];body.append(el('h3',t.latest));for(const id of deadlineIds){const s=catalogue()[id];if(!s)continue;const row=el('article','','jm-plan-card');row.append(el('h3',name(s)),el('p',t.notice),link(t.source,s.officialUrl),makeSave(s,lang));body.append(row);}body.append(el('p',t.unknown,'jm-muted'),el('h3',t.recent));for(const s of Object.values(catalogue()).filter(s=>dateOK(s.verifiedOn)).sort((a,b)=>b.verifiedOn.localeCompare(a.verifiedOn)).slice(0,6)){const row=el('article','','jm-plan-card');row.append(el('h3',name(s)),el('p',t.update+': '+s.verifiedOn),link(t.official,s.officialUrl),makeSave(s,lang));body.append(row);}}
     function render(){const t=copy[lang],dialog=document.getElementById('jm-plans-dialog');if(!dialog)return;dialog.querySelector('h2').textContent=t.title;dialog.querySelector('#jm-close-plans').textContent=t.close;const nav=dialog.querySelector('#jm-plans-nav');nav.replaceChildren();for(const k of ['saved','centres','notices']){const b=button(t[k],()=>{tab=k;render();});b.setAttribute('aria-pressed',String(tab===k));nav.append(b);}const body=dialog.querySelector('#jm-plans-body');body.replaceChildren(); if(tab==='centres')renderCentres(body);else if(tab==='notices')renderNotices(body);else renderSaved(body);syncButtons();}
     function open(which='saved',from=document.activeElement){load();tab=which;const d=document.getElementById('jm-plans-dialog');if(!d.open){trigger=from;if(typeof stopSpeech==='function')stopSpeech();if(typeof cancelVoiceCapture==='function')cancelVoiceCapture();d.showModal();}render();}
     function setLanguage(l){lang=copy[l]?l:'en';load();syncButtons();if(document.getElementById('jm-plans-dialog')?.open)render();}
     function init(){load();const d=document.getElementById('jm-plans-dialog');document.getElementById('jm-plans-open').onclick=()=>open();document.getElementById('jm-close-plans').onclick=()=>d.close();d.addEventListener('close',()=>{trigger?.focus();trigger=null;});document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncButtons();if(d.open)render();}});window.addEventListener('storage',e=>{if(e.key===key||e.key===null){loaded=false;load();syncButtons();if(d.open)render();}});setLanguage(document.documentElement.lang);}
     if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',init);
-    return {makeSave,setLanguage,open,valid,dateOK,calendarFile,today};
+    return {makeSave,setLanguage,open,valid,dateOK,calendarFile,today,searchCentres,districts};
 })();

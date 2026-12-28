@@ -25,3 +25,5 @@
 /* Leave the existing fixed assistant button independently tappable. */
 @media(max-width:1160px){.header-inner{padding-right:90px;gap:8px}}
 @media(max-width:600px){.header-inner{padding-right:76px;gap:5px}.header-inner .brand{min-width:0}.header-inner .brand-name-inline{font-size:1rem}#jm-plans-open{min-width:74px;max-width:105px}}
+
+.jm-centre-results{display:grid;gap:10px}.jm-centre-results [hidden]{display:none}.jm-centre-results h3{font-size:1rem;margin:4px 0}

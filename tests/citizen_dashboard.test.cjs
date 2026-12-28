@@ -2,6 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const context=vm.createContext({TextEncoder,Date,Intl,VERIFIED_SCHEMES:{'pm-kisan':{},'tn-disability-student-scholarship':{}}});
+vm.runInContext(fs.readFileSync('frontend/esevai-directory.js','utf8'),context);
 vm.runInContext(fs.readFileSync('frontend/citizen-dashboard.js','utf8')+';globalThis.d=CitizenDashboard;',context);
 const d=context.d;
 test(' saved plans discard private or unexpected fields and invalid scheme IDs',()=>{
@@ -20,4 +21,19 @@ test(' calendar reminders use Indian morning time, escaped and folded text, no u
  assert.ok(data.replace(/\r\n /g,'').includes('\\; comma\\, newline\\nBEGIN:VEVENT'));
  assert.equal(d.calendarFile('unknown','test','2027-01-05',''),null);
  assert.equal(d.calendarFile('pm-kisan','test','2027-02-30',''),null);
+});
+
+test('all 38 districts and exact Tambaram taluk have published address results',()=>{
+ assert.equal(Object.keys(d.districts).length,38);
+ for(const district of Object.keys(d.districts)){
+  const hits=d.searchCentres(district);
+  assert.ok(hits.length,district);
+  assert.ok(hits.every(r=>r[1]===district));
+ }
+ assert.ok(d.searchCentres('Tambaram').some(r=>r[1]==='Chengalpattu'&&r[3].includes('Kadapperi')));
+ assert.ok(d.searchCentres('தாம்பரம்').some(r=>r[1]==='Chengalpattu'));
+ assert.ok(d.searchCentres('600045').some(r=>r[1]==='Chengalpattu'));
+ assert.equal(d.searchCentres('Not a real place').length,0);
+ assert.equal(d.searchCentres('Tambaram','Madurai').length,0);
+ assert.ok(d.searchCentres('Kovai').length);
 });
