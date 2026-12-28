@@ -78,6 +78,13 @@ with sync_playwright() as p:
     response=ask("How do I apply?")
     assert "Vetri" in response and "How to apply" in response
     assert "https://elcotlaptop.tn.gov.in" in response
+    assert "No verified official application video" in ask("video?")
+    assert "Use the official link below" in ask("official website?")
+    assert "Institution-led distribution" in ask("deadline?")
+    assert "fee is not separately verified" in ask("application fee?")
+    assert "Individual payment dates" in ask("payment date?")
+    assert "Education" in ask("What scholarships are available for me?")
+    assert "another person" in ask("can my mother get PM-KISAN scheme?")
     response=ask("How do I apply for a passport?")
     assert "try asking for a scheme" in response
     response=ask("What documents do I need?")
@@ -90,6 +97,9 @@ with sync_playwright() as p:
     response=ask("NATS documents to be eligible?")
     assert "APAAR ID" in response and "under 1 MB" in response
     assert page.locator(".chatbot-msg-bot").last.get_by_text("Document source",exact=True).get_attribute("href")=="https://nats.education.gov.in/student_register.php"
+    assert "Student registration on NATS" in ask("video?")
+    assert page.locator(".chatbot-msg-bot").last.get_by_text("Student registration on NATS 2.0 (Part 1)",exact=True).get_attribute("href")=="https://www.youtube.com/watch?v=JgLfMePA31Q"
+    assert "APAAR ID" in ask("APAAR required?")
     response=ask("Inter-caste marriage documents")
     assert "Inter-caste marriage certificate" in response and "Community certificates for both spouses" in response
     assert "APAAR ID" not in response

@@ -152,3 +152,60 @@ test('school-history voice refuses ambiguous yes/no even when internal option va
     assert.equal(parse('tamil medium government aided'),'aided_tamil');
     assert.equal(parse('private school'),'no');
 });
+
+test('ordinary question families return distinct grounded answers and context',()=>{
+    const h=harness();
+    h.ask('PM-KISAN');
+    const amount=h.ask('how much money?');
+    assert.match(amount,/Benefit \/ amount:/);
+    assert.match(amount,/6,000|6000/);
+    assert.match(h.ask('what documents do I need?'),/Documents to prepare/);
+    assert.match(h.ask('how do I apply?'),/How to apply/);
+    const both=h.ask('documents and how to apply');
+    assert.match(both,/Documents to prepare/);assert.match(both,/How to apply/);
+    assert.match(h.ask('official website?'),/Use the official link below/);
+    assert.match(h.ask('video?'),/face e-KYC/);
+    assert.match(h.data().links[0].url,/tZwNxI36kU4/);
+    assert.match(h.ask('application fee?'),/fee is not separately verified/);
+    assert.match(h.ask('payment date?'),/Individual payment dates/);
+    assert.match(h.ask('age limit?'),/age limit|Age:/);
+    assert.equal(h.scheme(),'pm-kisan');
+    assert.match(h.ask('PM-KISAN what is my account balance?'),/cannot be checked/);
+    h.ask('NATS');
+    assert.match(h.ask('video?'),/Student registration on NATS/);
+    assert.equal(h.data().links.length,3);
+    assert.match(h.ask('APAAR required?'),/APAAR ID/);
+    h.ask('PM Surya Ghar');
+    assert.match(h.ask('when can i apply?'),/new applications paused/i);
+    assert.match(h.ask('video?'),/No verified official application video/);
+    assert.equal(h.data().links.length,0);
+});
+
+test('discovery separates profile matches, official checks, missing facts and people',()=>{
+    const h=harness();
+    h.read('analysisResults=evaluateDemoSchemes({age:21,gender:"male",occupation:"student",state:"Tamil Nadu",annualFamilyIncome:180000},"en")');
+    const answer=h.ask('What scholarships are available for me?');
+    assert.match(answer,/Education/);
+    assert.match(h.ask('What is Magical Money scheme?'),/could not identify/);
+    assert.equal(h.scheme(),null);
+    assert.match(answer,/official conditions still need verification/i);
+    assert.doesNotMatch(answer,/PM-Kisan/);
+    assert.match(h.ask('which schemes for farmers?'),/Agriculture/);
+    assert.doesNotMatch(h.ask('which schemes for farmers?'),/Vetri/);
+    assert.match(h.ask('can my mother get PM-KISAN scheme?'),/another person/);
+    assert.equal(h.scheme(),null);
+    assert.match(h.ask('I am 70 years old, am I eligible for Ayushman Bharat?'),/confirm these new details/);
+    assert.match(h.ask('I am 70 years old, what schemes am I eligible for?'),/confirm those details/);
+});
+
+test('Tamil Tanglish and Hindi questions cover distinct intents, no fake videos',()=>{
+    const h=harness();
+    h.ask('PM-KISAN','ta');
+    assert.match(h.ask('evlo kedaikum?','ta'),/பலன் \/ தொகை/);
+    assert.match(h.ask('வீடியோ','ta'),/e-KYC/);
+    assert.match(h.ask('இணையதளம்','ta'),/அரசு இணைப்பில்/);
+    h.ask('PM-KISAN','hi');
+    assert.match(h.ask('वीडियो','hi'),/e-KYC/);
+    assert.match(h.ask('आय सीमा','hi'),/आय सीमा/);
+    assert.match(h.ask('जनमित्र क्या है','hi'),/आवाज़-प्रथम/);
+});

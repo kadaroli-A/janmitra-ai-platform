@@ -134,13 +134,96 @@ function schemeGuideFacts(scheme,result,lang) {
         source:safePublicUrl(data?.sourceUrl)||safePublicUrl(scheme.officialUrl),
         documentSource:safePublicUrl(data?.documentsSourceUrl)||safePublicUrl(data?.sourceUrl)||safePublicUrl(scheme.officialUrl)};
 }
+// Intent detection covers citizens' common questions instead of returning the
+// same general scheme summary. The underlying facts remain catalogue-grounded.
 function queryIntent(query) {
-    if (/documents?|\bdocs?\b|certificates?|proof|ஆவண|சான்று|ஆவணம்|document enna|paperwork|दस्तावेज|प्रमाणपत्र/iu.test(query))return 'documents';
-    if (/eligib|qualif|can i get|do i get|am i eligible|kidaikkuma|kedaikuma|kidaikum|kedaikum|kidaikuma|தகுதி|கிடைக்குமா|பெற முடியுமா|पात्र|योग्य|मिल सकती|मिल सकता/iu.test(query))return 'eligibility';
-    if (/deadline|last date|closing date|application open|still open|window|kadaisi thethi|கடைசி தேதி|விண்ணப்ப காலம்|अंतिम तिथि|अंतिम तारीख/iu.test(query))return 'status';
-    if (/apply|application|register|registration|website|official link|விண்ணப்ப|எங்கு|எப்படி|enga apply|epdi apply|आवेदन|पंजीकरण|कहाँ|कैसे/iu.test(query))return 'apply';
-    if (/benefit|amount|how much|எவ்வளவு|தொகை|நன்மை|லாபம்|लाभ|राशि|कितना/iu.test(query))return 'overview';
+    if (/\b(?:video|tutorial|youtube)\b|வீடியோ|காணொளி|वीडियो/iu.test(query))return 'video';
+    if (/\b(?:fees?|charges?|cost to apply|application cost|pay to apply)\b|விண்ணப்பக் கட்டணம்|கட்டணம் எவ்வளவு|आवेदन शुल्क/iu.test(query))return 'fee';
+    if (/\b(?:account balance|beneficiary status|payment status|my application status|track (?:my|the) application|application number|check my status)\b|எனது விண்ணப்ப நிலை|मेरा आवेदन स्टेटस/iu.test(query))return 'payment';
+    if (/payment date|when (?:will|do|can) (?:i|we) (?:get|receive)|when (?:will|does) (?:the )?(?:money|payment|amount)|eppo (?:panam|amount|money)|பணம் எப்போது|राशि कब/iu.test(query))return 'payment';
+    if (/\b(?:aadhaar|aadhar|apaar|ration card|bank passbook|income certificate|community certificate)\b|ஆதார்|குடும்ப அட்டை|आधार|राशन कार्ड/iu.test(query))return 'documents';
+    if (/documents?|\bdocs?\b|certificates?|proof|ஆவண|சான்று|ஆவணம்|paperwork|दस्तावेज|प्रमाणपत्र/iu.test(query))return 'documents';
+    if (/deadline|last date|closing date|application open|still open|is (?:it |the scheme )?open|window|when (?:can i apply|to apply|does (?:it|registration) (?:open|close)|will (?:registration|applications?) (?:open|close))|kadaisi thethi|eppo (?:apply|open|close)|கடைசி தேதி|விண்ணப்ப காலம்|எப்போது|अंतिम तिथि|अंतिम तारीख|कब/iu.test(query))return 'status';
+    if (/\b(?:website|official (?:link|site)|portal|url|link)\b|இணையதளம்|இணைப்பு|वेबसाइट|लिंक/iu.test(query))return 'link';
+    if (/income (?:limit|criteria|requirement)|(?:annual|family|parental) income|salary limit|varumanam|வருமான|आय सीमा|वार्षिक आय/iu.test(query))return 'income';
+    if (/age (?:limit|criteria|requirement)|minimum age|maximum age|how old|vayasu|vayathu|வயது|उम्र|आयु/iu.test(query))return 'age';
+    if (/how much|evlo|evalo|evvalavu|எவ்வளவு|कितना/iu.test(query))return 'benefit';
+    if (/eligib|qualif|can i apply(?! online)|can i get|do i get|who can (?:apply|get)|who is eligible|requirements?|conditions?|why (?:am i|not|eligible|was|this)|kidaikkuma|kedaikuma|kidaikum|kedaikum|kidaikuma|thaguthi|தகுதி|கிடைக்குமா|பெற முடியுமா|யாருக்கு|पात्र|योग्य|मिल सकती|मिल सकता/iu.test(query))return 'eligibility';
+    if (/apply|application|register|registration|விண்ணப்ப|எங்கு|எப்படி|enga apply|epdi apply|आवेदन|पंजीकरण|कहाँ|कैसे/iu.test(query))return 'apply';
+    if (/benefit|amount|how much|evlo|evalo|evvalavu|panam|எவ்வளவு|தொகை|நன்மை|லாபம்|लाभ|राशि|कितना/iu.test(query))return 'benefit';
     return null;
+}
+const CHAT_TOPICS = [
+    ['education',/scholarships?|education|students?|college|kalvi|மாணவ|கல்வி|உதவித்தொகை|छात्र|शिक्षा/iu],
+    ['agriculture',/farmers?|farming|agriculture|vivasay|விவசாய|கிசான்|किसान|कृषि/iu],
+    ['employment',/unemploy|jobs?|employment|skills? training|velai|வேலைவாய்ப்பு|रोज़गार|बेरोजगार/iu],
+    ['health',/health|medical|hospital|maruthuv|மருத்துவ|சுகாதார|स्वास्थ्य|अस्पताल/iu],
+    ['housing',/housing|house|home|veedu|வீடு|வீட்டு|आवास|घर/iu],
+    ['business',/business|entrepreneur|self.employ|thozhil|தொழில் முனைவு|व्यवसाय|उद्यम/iu],
+    ['women',/women|woman|girls?|pregnan|magalir|மகளிர்|பெண்கள்|பெண்|महिला|बालिका/iu],
+    ['finance',/insurance|banking|bank|pension|ஓய்வூதியம்|காப்பீடு|வங்கி|बीमा|पेंशन/iu],
+    ['social',/disabil|senior citizens?|old age|widow|மாற்றுத்திற|முதியோர்|விதவை|दिव्यांग|वृद्ध|विधवा/iu],
+    ['transport',/transport|bus pass|பேருந்து|போக்குவரத்து|बस पास/iu]
+];
+const chatText = (lang,en,ta,hi) => ({en,ta,hi})[lang] || en;
+const chatCategory = scheme => scheme.category||LEGACY_SCHEME_CATEGORIES[scheme.id]||'other';
+function chatDiscovery(query,lang,topic) {
+    const copy=citizenCopy(lang);
+    if(/\b(?:i am|i'm|my age|my income|my annual income|i live|i study)\b.*(?:\d|student|farmer|unemployed|kerala|tamil nadu)|\b(?:age|aged)\s*[:=]?\s*\d|\d+\s*(?:years? old|வயது|साल)/iu.test(query))return chatText(lang,'Please confirm those details in the eligibility form so your results use the correct profile.','சரியான முடிவுக்கு அந்த விவரங்களைத் தகுதி படிவத்தில் உறுதி செய்யுங்கள்.','सही नतीजों के लिए वे विवरण पात्रता फ़ॉर्म में पुष्ट करें।');
+    if(analysisResults?.profile?.state){
+        const askedState=Object.entries(DIRECTORY_STATE_NAMES).find(([,names])=>names.some(n=>hasProfileKeyword(query.toLowerCase(),n.toLowerCase())));
+        if(askedState&&normalizeEligibilityState(askedState[0])!==normalizeEligibilityState(analysisResults.profile.state))return chatText(lang,'That state differs from your confirmed profile. Edit your state in the eligibility form, or use the official scheme directory for general browsing.','அந்த மாநிலம் உங்கள் உறுதிசெய்த விவரத்திலிருந்து வேறுபடுகிறது. தகுதி படிவத்தில் மாநிலத்தை மாற்றுங்கள் அல்லது பொதுத் தேடலுக்கு அரசு திட்டப் பட்டியலைப் பாருங்கள்.','वह राज्य आपकी पुष्ट प्रोफ़ाइल से अलग है। पात्रता फ़ॉर्म में राज्य बदलें या सामान्य खोज के लिए आधिकारिक योजना निर्देशिका देखें।');
+    }
+    if(!analysisResults?.profile)return copy.noProfile+' '+chatText(lang,'Choose Voice or Manual entry on the main screen, then I can list your matches and the conditions still to check.','முதன்மைத் திரையில் குரல் அல்லது கைமுறை பதிவைத் தேர்ந்தெடுங்கள். பொருந்தும் திட்டங்களையும் மீதமுள்ள நிபந்தனைகளையும் காட்டுவேன்.','मुख्य स्क्रीन पर आवाज़ या मैनुअल एंट्री चुनें। फिर मेल और बाकी शर्तें दिखाऊँगा।');
+    // Always recalculate in the current language from confirmed form facts.
+    const evaluated=evaluateDemoSchemes(analysisResults.profile,lang);
+    const isPension=/pension|ஓய்வூதியம்|पेंशन/iu.test(query);
+    const filter=e=>isPension ? /pension|ஓய்வூதியம்|पेंशन/i.test(Object.values(e.scheme.name).join(' ')) : !topic||chatCategory(e.scheme)===topic;
+    const matched=[...evaluated.eligible,...evaluated.verifyOfficial].filter(e=>e.result.profile_match&&filter(e));
+    const pending=evaluated.needsInfo.filter(e=>!e.scheme.discoveryOnly&&e.result.match_fields.some(f=>f!=='age')&&filter(e));
+    const name=e=>e.scheme.name[lang]||e.scheme.name.en;
+    const format=e=>{
+        const missing=e.result.criterion_results.filter(c=>c.status==='missing').map(c=>guideCopy(lang).labels[c.field]||c.field);
+        return '• '+name(e)+' — '+(e.result.status==='eligible'?copy.match:copy.verify)+(missing.length?' ('+copy.need+' '+missing.join(', ')+')':'');
+    };
+    const parts=[matchLabel(lang)+(topic?' · '+directoryLabel(SCHEME_DIRECTORY_CATEGORIES[topic],lang):'')+':'];
+    parts.push(matched.length?matched.map(format).join('\n'):chatText(lang,'No confirmed profile matches in this category yet.','இந்தப் பிரிவில் இன்னும் உறுதியான பொருத்தம் இல்லை.','इस श्रेणी में अभी कोई पुष्ट मेल नहीं है।'));
+    if(pending.length)parts.push(copy.need+'\n'+pending.map(e=>'• '+name(e)+' — '+e.result.missing_fields.map(f=>guideCopy(lang).labels[f]||f).join(', ')).join('\n'));
+    parts.push(demoDisclaimer(lang));
+    return parts.join('\n\n');
+}
+function chatCriterionAnswer(scheme,result,lang,intent) {
+    const copy=citizenCopy(lang), rule=scheme.criteria, labels=guideCopy(lang).labels;
+    const guide=guideCopy(lang);
+    const lines=[];
+    if(intent==='age'){
+        if(rule.minAge!==undefined||rule.maxAge!==undefined) lines.push(labels.age+': '+[rule.minAge!==undefined?'≥ '+rule.minAge:'',rule.maxAge!==undefined?'≤ '+rule.maxAge:''].filter(Boolean).join(' / '));
+        else lines.push(chatText(lang,'No numerical age limit is independently encoded in our checked rules.','சரிபார்த்த விதிகளில் தனியான வயது வரம்பு பதிவு செய்யப்படவில்லை.','जाँचे गए नियमों में अलग आयु सीमा दर्ज नहीं है।'));
+    }
+    if(intent==='income'){
+        if(Number.isFinite(rule.maxAnnualIncome))lines.push(labels.income+': '+(rule.incomeStrict?'< ':'≤ ')+'₹'+new Intl.NumberFormat('en-IN').format(rule.maxAnnualIncome));
+        else if(scheme.id==='tn-aicte-tfw')lines.push(labels.parentIncomeBelow8L);
+        else lines.push(chatText(lang,'No numerical income limit is independently encoded here; that does not mean income is unrestricted.','இங்கு தனியான வருமான வரம்பு பதிவு செய்யப்படவில்லை; வருமான நிபந்தனை இல்லை என்று பொருள் அல்ல.','यहाँ अलग आय सीमा दर्ज नहीं है; इसका अर्थ आय की कोई शर्त नहीं होना नहीं है।'));
+    }
+    if(intent==='eligibility'){
+        if(rule.minAge!==undefined||rule.maxAge!==undefined)lines.push(labels.age+': '+[rule.minAge!==undefined?'≥ '+rule.minAge:'',rule.maxAge!==undefined?'≤ '+rule.maxAge:''].filter(Boolean).join(' / '));
+        if(rule.state)lines.push(labels.state+': '+(DIRECTORY_STATE_NAMES[rule.state]?directoryLabel(DIRECTORY_STATE_NAMES[rule.state],lang):rule.state));
+        if(rule.occupation&&!rule.occupation.includes('any'))lines.push(labels.occupation+': '+rule.occupation.map(o=>getOccupationLabel(o,lang)).join(' / '));
+        if(rule.gender&&rule.gender!=='any')lines.push(labels.gender+': '+chatText(lang,rule.gender==='female'?'Female':'Male',rule.gender==='female'?'பெண்':'ஆண்',rule.gender==='female'?'महिला':'पुरुष'));
+        if(Number.isFinite(rule.maxAnnualIncome))lines.push(labels.income+': '+(rule.incomeStrict?'< ':'≤ ')+'₹'+new Intl.NumberFormat('en-IN').format(rule.maxAnnualIncome));
+        if(scheme.verification)lines.push(scheme.verification[lang]||scheme.verification.en);
+    }
+    if(intent!=='eligibility'&&scheme.verification)lines.push(scheme.verification[lang]||scheme.verification.en);
+    if(!result){lines.push(copy.noProfile);return [scheme.description[lang]||scheme.description.en,...lines].join('\n');}
+    const status={eligible:copy.match,verify_official:copy.verify,need_more_info:copy.need,not_eligible:copy.notMatch,catalog_only:copy.catalog}[result.status]||copy.unknown;
+    lines.push(status,result.explanation);
+    for(const c of result.criterion_results||[]){
+        if(intent!=='eligibility'&&c.field!==intent&&!(intent==='income'&&c.field==='parentIncomeBelow8L'))continue;
+        if(c.status==='official_check')continue;
+        lines.push('• '+(labels[c.field]||c.field)+' — '+guide[c.status]+(c.reason?': '+c.reason:''));
+    }
+    // The official exceptions are relevant even if a single age or income rule matches.
+    return lines.filter(Boolean).join('\n');
 }
 function localSchemeAnswer(query,lang) {
     lastGroundedAnswer=null;
@@ -150,6 +233,17 @@ function localSchemeAnswer(query,lang) {
         return ({en:'Hello! I can help you understand scheme benefits, documents and application steps.',ta:'வணக்கம்! திட்டத்தின் பயன், ஆவணங்கள் மற்றும் விண்ணப்ப வழிமுறைகளைப் புரிந்துகொள்ள உதவுகிறேன்.',hi:'नमस्ते! योजना के लाभ, दस्तावेज़ और आवेदन चरण समझने में मदद कर सकता हूँ।'})[lang]+' '+copy.choose;
     }
     if(/^(thanks?|thank you|nandri|நன்றி|धन्यवाद)$/iu.test(clean))return ({en:'You are welcome. Ask another question whenever you need.',ta:'மகிழ்ச்சி. மேலும் ஏதேனும் கேட்கலாம்.',hi:'स्वागत है। कोई और प्रश्न पूछ सकते हैं।'})[lang];
+    // Safely distinguish other applicants from the currently confirmed profile.
+    const otherApplicant=/\b(?:my|our) (?:mother|father|son|daughter|wife|husband|sister|brother|friend|parent|grandmother|grandfather)\b|(?:என்|எனது)\s*(?:அம்மா|அப்பா|மகன்|மகள்|மனைவி|கணவர்|நண்பர்)|\b(?:amma|appa|wife|husband) (?:ku|kku)\b|(?:मेरी|मेरे)\s*(?:माँ|पिता|बेटी|बेटा)/iu.test(query);
+    if(otherApplicant && (intent==='eligibility'||/schemes?|திட்ட|योजना/iu.test(query))){
+        conversationScheme=null;return chatText(lang,'I cannot use your profile to assess another person. Start a separate eligibility check with their own details.','உங்கள் விவரங்களைக் கொண்டு மற்றவரின் தகுதியை முடிவு செய்ய முடியாது. அவருடைய விவரங்களுடன் தனியாகச் சரிபாருங்கள்.','आपकी जानकारी से किसी अन्य व्यक्ति की पात्रता तय नहीं कर सकता। उनके अपने विवरण से अलग जाँच करें।');
+    }
+    if(/^(?:what (?:is|are) janmitra(?: ai)?|who are you|what can you do|how (?:does|do) janmitra(?: ai)? work|janmitra na enna|janmitra enna|ஜன்மித்ரா என்றால் என்ன|जनमित्र क्या है)$/iu.test(clean)){
+        return chatText(lang,'JanMitra is a voice-first welfare scheme guide. It uses your confirmed details to check the scheme rules, asks for missing facts, and explains documents and application steps. It cannot approve or submit an application.','ஜன்மித்ரா குரல் வழி அரசு நலத்திட்ட வழிகாட்டி. நீங்கள் உறுதிசெய்த விவரங்களைக் கொண்டு விதிகளைச் சரிபார்த்து, கூடுதல் விவரம் கேட்டு, ஆவணங்களையும் விண்ணப்ப வழிமுறைகளையும் விளக்குகிறது. அரசு அங்கீகாரமோ விண்ணப்பச் சமர்ப்பிப்போ செய்யாது.','जनमित्र आवाज़-प्रथम सरकारी कल्याण योजना मार्गदर्शक है। यह आपके पुष्ट विवरण से नियम जाँचता है, छूटी जानकारी पूछता है और दस्तावेज़ व आवेदन चरण समझाता है। आवेदन स्वीकृत या जमा नहीं करता।');
+    }
+    if(/^(?:is (?:this|it) (?:a )?scam|how (?:to|do i) (?:check|spot|avoid) (?:a )?(?:scam|fake scheme)|scam check|fake scheme|scam ah|போலி திட்டம்|धोखाधड़ी)$/iu.test(clean)){
+        return chatText(lang,'Check a suspicious message in JanMitra’s Scam Alert Check. Verify it on myScheme or the named department’s website, and do not share OTPs, Aadhaar or bank details with unknown people. A missing catalogue entry is not proof of fraud.','சந்தேகமான செய்தியை Scam Alert Check-ல் சரிபாருங்கள். myScheme அல்லது அரசு தளத்தில் உறுதி செய்யுங்கள். அறிமுகமில்லாதவர்களுக்கு OTP, ஆதார், வங்கி விவரங்களைத் தராதீர்கள். பட்டியலில் இல்லாதது மட்டும் போலி என்பதற்குச் சான்றல்ல.','संदिग्ध संदेश Scam Alert Check में जाँचें। myScheme या विभाग की वेबसाइट से पुष्टि करें। अज्ञात लोगों को OTP, आधार या बैंक विवरण न दें। सूची में न होना धोखाधड़ी का प्रमाण नहीं है।');
+    }
     const historic=/old|previous|historic|201[0-9]|பழைய|पुरान/i.test(query);
     const candidates=[...new Map(findSchemeMatches(query).map(item=>{
         const current=item.id==='tn-free-laptop'&&!historic ? VERIFIED_SCHEMES['vetri-laptop'] : item;
@@ -163,6 +257,22 @@ function localSchemeAnswer(query,lang) {
         return choose+'\n\n'+candidates.map(item=>'• '+(item.name[lang]||item.name.en)).join('\n');
     }
     let scheme=candidates[0]||null;
+    const topic=CHAT_TOPICS.find(([,pattern])=>pattern.test(query))?.[0];
+    const broad=/\b(?:schemes?|scholarships?|benefits?|subsidies|assistance|pensions?)\b|திட்டம்|திட்டங்கள்|உதவித்தொகை|ஓய்வூதியம்|योजना|योजनाएँ|छात्रवृत्ति/iu.test(query);
+    // Generic discovery must not turn "what is [unknown] scheme?" into
+    // an unrelated list of personal matches. Require a real discovery request.
+    const wantsDiscovery=/\b(?:which|any|list|show|find|suggest|recommend|available|for me|for students|for farmers|for women|for unemployed|for senior citizens|what schemes|what scholarships|what benefits|what pensions)\b|(?:enaku|enakku) (?:enna|entha|enthadhu)|(?:scholarships?|government schemes?|govt schemes?|pensions?) (?:kidaikkuma|kedaikuma|kidaikuma|kedaikum|kidaikum)|என்ன திட்ட|எந்த திட்ட|எனக்கு என்ன|உதவித்தொகை கிடைக்குமா|कौन सी|मेरे लिए/iu.test(query);
+    const genericRequest=wantsDiscovery && (topic||/\b(?:schemes|scholarships|benefits|pensions|subsidies)\b|(?:enaku|enakku) (?:enna|entha|enthadhu)|என்ன திட்ட|எந்த திட்ட|எனக்கு என்ன|कौन सी योजनाएँ/iu.test(query)||/^(?:any|which|what) (?:government |govt )?scheme(?: for me)?[?]?$/iu.test(clean));
+    const genericAlias=scheme && (
+        (scheme.id==='scholarship-nsp'&&!/\bNSP\b|national scholarship portal|தேசிய உதவித்தொகை போர்டல்/iu.test(query))||
+        (scheme.id==='pm-kisan'&&!/kisan|கிசான்|किसान सम्मान/iu.test(query))||
+        (scheme.id==='atal-pension'&&!/atal|\bapy\b|அடல்|अटल/iu.test(query))||
+        (scheme.id==='pmay'&&!/pmay|awas|ஆவாஸ்|आवास योजना/iu.test(query))||
+        (scheme.id==='mudra'&&!/mudra|முத்ரா|मुद्रा/iu.test(query)));
+    if(broad&&genericRequest&&(!scheme||genericAlias)&&(!intent||intent==='eligibility'||intent==='benefit')){
+        conversationScheme=null;return chatDiscovery(query,lang,topic);
+    }
+
     // A generic scholarship question is discovery, not the NSP scheme name.
     if(scheme?.id==='scholarship-nsp' && /(?:scholarship|உதவித்தொகை).*(?:kidaikkuma|kedaikuma|kidaikuma|kedaikum|kidaikum|கிடைக்குமா)/iu.test(query) &&
         !/\bNSP\b|national scholarship portal|தேசிய உதவித்தொகை போர்டல்/iu.test(query)) scheme=null;
@@ -174,37 +284,56 @@ function localSchemeAnswer(query,lang) {
         const normalized=query.toLowerCase().trim();
         const cleaned=normalized.replace(/[?!.,।]+$/u,'').trim();
         const follow=/^(?:where (?:do|can|should) i apply(?: for (?:it|this))?|how (?:do|can|should) i apply(?: for (?:it|this))?|how to apply|what (?:documents|certificates)(?: do i need| are required)?|which documents|documents?|required documents|am i eligible(?: for (?:it|this))?|can i get it|do i qualify|eligibility|benefits?|how much(?: is it)?|official (?:site|website|link)|apply|எங்கு விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிப்பது|எங்கே விண்ணப்பிப்பது|எப்படி விண்ணப்பிக்க வேண்டும்|எப்படி விண்ணப்பிக்கலாம்|எங்க(?:ே)? apply(?: பண்ணனும்| பண்ணுவது)?|எப்படி apply(?: பண்ணனும்| பண்ணுவது)?|என்ன ஆவணங்கள்(?: தேவை)?|என்ன(?:ென்ன)? documents(?: தேவை)?|ஆவணங்கள்|(?:இது )?எனக்கு கிடைக்குமா|இது கிடைக்குமா|தகுதி|எவ்வளவு|enga apply(?: pannanum| panrathu| panradhu| pannrathu)?|(?:epdi|eppadi|eppdi|epadi) apply(?: pannanum| panrathu| panradhu| pannrathu| pannanuma)?|(?:enaku |enakku )?(?:kedaikuma|kidaikkuma)|document enna|enna documents(?: venum)?|enna enna documents(?: venum| thevai)?|ennena documents(?: venum| thevai)?|(?:what|which) docs(?: do i need| are required)?|docs|document(?:s)? (?:list|needed|required|venum|thevai)|(?:enna|enna enna|ennena) (?:docs|certificate|certificates)(?: venum| thevai)?|certificate enna|documents for (?:it|this|this scheme)|what is the (?:last date|deadline)|deadline|last date|application status|is it still open|kadaisi thethi|கடைசி தேதி|कहाँ आवेदन करूँ|कैसे आवेदन करें|कौन से दस्तावेज़|दस्तावेज़|क्या मैं पात्र हूँ|पात्रता|आवेदन)$/iu;
-        if(follow.test(cleaned))scheme=conversationScheme;
+        const shortFollow=/^(?:documents and (?:application steps|how to apply)|what documents (?:do i need )?and how (?:do i|to) apply|how much (?:money|will i get|can i get|is the benefit)|what (?:is|are) (?:the )?(?:age limit|income limit|eligibility criteria|conditions|benefits|requirements|official link|application link)|what is (?:its|the) benefit|why (?:am i (?:eligible|not eligible)|not eligible)|who can apply|can i apply|is it open|when can i apply|when is the last date|(?:is|do i need|is it compulsory to have) (?:aadhaar|aadhar|apaar|ration card|bank passbook)(?: mandatory| required| compulsory)?|(?:aadhaar|aadhar|apaar|ration card|bank passbook)(?: mandatory| required| needed| venuma| compulsory)?|(?:what is the )?application (?:fee|cost|charges)|any (?:fee|charges)|is there (?:a|any) (?:fee|charge)|when will i (?:get|receive) (?:the )?(?:money|payment|amount)|payment date|(?:application |official )?(?:video|tutorial|link|website)|(?:age|income) limit|(?:evlo|evalo|evvalavu)(?: amount| panam| kidaikum| kedaikum)?|(?:income|age) (?:limit )?enna|(?:eppo|epo) apply (?:pannanum|panrathu|panlam)|(?:enga|engae) apply (?:panlam|pannalam|pannrathu)|(?:epdi|eppadi) apply (?:panlam|pannalam|pannrathu)|enakku (?:eligible ah|thaguthi iruka)|வயது வரம்பு|வருமான வரம்பு|எவ்வளவு தொகை|எப்போது விண்ணப்பிக்கலாம்|யார் விண்ணப்பிக்கலாம்|வீடியோ|இணையதளம்|उम्र सीमा|आय सीमा|कितनी राशि|कब आवेदन करें|वीडियो)$/iu;
+        if(follow.test(cleaned)||shortFollow.test(cleaned))scheme=conversationScheme;
     }
     if(!scheme){
         // Do not leave a previous scheme attached to an unanswered or unrelated
         // request. A later vague follow-up must not silently use stale context.
         conversationScheme=null;
-        if(/(?:what schemes|which schemes|schemes (?:for me|can i)|என்ன திட்டங்கள்|எந்த திட்டம்|எனக்கு என்ன|कौन सी योजनाएँ|(?:enaku|enakku) (?:enna|entha|enthadhu) (?:scheme|schemes|thittam)|(?:scholarship|scholarships|government scheme|govt scheme|pension) (?:kidaikkuma|kedaikuma|kidaikuma|kedaikum|kidaikum)|உதவித்தொகை கிடைக்குமா)/iu.test(query)){
-            if(!analysisResults)return copy.noProfile+' '+copy.choose;
-            const matched=personalizedSchemes();
-            const education=/scholarship|students?|உதவித்தொகை|மாணவ|छात्रवृत्ति/iu.test(query);
-            const pension=/pension|ஓய்வூதியம்|पेंशन/iu.test(query);
-            const names=matched.filter(e=>!education&&!pension||(education&&(e.scheme.category||LEGACY_SCHEME_CATEGORIES[e.scheme.id])==='education')||(pension&&/pension|ஓய்வூதியம்|पेंशन/i.test(Object.values(e.scheme.name).join(' ')))).map(e=>e.scheme.name[lang]||e.scheme.name.en);
-            return [names.length?matchLabel(lang)+':\n'+names.map(x=>'• '+x).join('\n'):resultCopy(lang).empty,demoDisclaimer(lang)].join('\n\n');
+        if(broad&&genericRequest&&(!intent||intent==='eligibility'||intent==='benefit'))return chatDiscovery(query,lang,topic);
+        if(intent){
+            const prompt=chatText(lang,'Which scheme do you mean? Tell me its name so I can answer that specific question.','எந்தத் திட்டத்தைப் பற்றிக் கேட்கிறீர்கள்? அதன் பெயரைச் சொல்லுங்கள்; குறிப்பிட்ட கேள்விக்குப் பதிலளிக்கிறேன்.','किस योजना की बात कर रहे हैं? नाम बताइए ताकि उसी प्रश्न का उत्तर दूँ।');
+            return prompt+' '+copy.choose;
         }
-        return copy.choose;
+        return chatText(lang,'I could not identify a verified scheme or question in our catalogue. I can help find schemes by category, explain eligibility, amounts, documents, deadlines or official application steps.','எங்கள் பட்டியலில் இந்தக் கேள்விக்கான திட்டம் அல்லது உறுதியான பதில் கிடைக்கவில்லை. வகை வாரியாகத் திட்டங்கள், தகுதி, தொகை, ஆவணங்கள், காலக்கெடு, விண்ணப்ப வழிமுறைகளை விளக்க முடியும்.','सूची में इस प्रश्न की सत्यापित योजना या उत्तर नहीं मिला। श्रेणी, पात्रता, राशि, दस्तावेज़, अंतिम तिथि और आवेदन चरणों में मदद कर सकता हूँ।')+' '+copy.choose;
     }
     conversationScheme=scheme;
-    const result=analysisResults?checkEligibility(analysisResults.profile,scheme,lang):null;
+    // Do not apply an old saved profile to a hypothetical or newly stated
+    // demographic. The confirmed intake form remains the source of truth.
+    const mentionedProfile=/\b(?:i am|i'm|my age|my income|my annual income|i live|i study)\b.*(?:\d|student|farmer|unemployed|kerala|tamil nadu)|\b(?:age|aged)\s*[:=]?\s*\d|\d+\s*(?:years? old|வயது|साल)|(?:வயது|उम्र)\s*\d/iu.test(query);
+    if(mentionedProfile&&['eligibility','age','income'].includes(intent)){
+        return chatText(lang,'Please confirm these new details in the eligibility form first. I will not use your previous profile to assess different details.','புதிய விவரங்களைத் தகுதி படிவத்தில் முதலில் உறுதி செய்யுங்கள். வேறு விவரங்களைப் பழைய பதிவைக் கொண்டு மதிப்பிட மாட்டேன்.','नई जानकारी पहले पात्रता फ़ॉर्म में पुष्ट करें। अलग विवरण के लिए पिछली प्रोफ़ाइल इस्तेमाल नहीं करूँगा।');
+    }
+    const result=analysisResults?.profile?checkEligibility(analysisResults.profile,scheme,lang):null;
     const facts=schemeGuideFacts(scheme,result,lang), title=scheme.name[lang]||scheme.name.en;
     lastGroundedAnswer={website:facts.website||facts.source,documentSource:intent==='documents'?facts.documentSource:null,audioItems:intent==='documents'?facts.docs:intent==='apply'?facts.apply:null};
     let body;
-    if(intent==='documents')body=resultCopy(lang).documents+':\n'+facts.docs.map(x=>'• '+x).join('\n')+'\n\n'+documentEvidenceText(facts.data,lang);
-    else if(intent==='status')body=applicationStatusText(scheme,lang);
-    else if(intent==='apply')body=resultCopy(lang).apply+':\n'+facts.apply.map((x,i)=>(i+1)+'. '+x).join('\n');
-    else if(intent==='eligibility'){
-        if(!result) body=copy.noProfile;
-        else {
-            const status={eligible:copy.match,verify_official:copy.verify,need_more_info:copy.need,not_eligible:copy.notMatch,catalog_only:copy.catalog}[result.status]||copy.unknown;
-            body=[status,result.explanation,...(result.criterion_results||[]).filter(c=>c.status==='missing').map(c=>guideCopy(lang).labels[c.field]||'').filter(Boolean)].filter(Boolean).join('\n');
+    if(intent==='documents'){
+        body=resultCopy(lang).documents+':\n'+facts.docs.map(x=>'• '+x).join('\n')+'\n\n'+documentEvidenceText(facts.data,lang);
+        if(/(?:and|also|மற்றும்|और)\s+(?:how (?:do i|to) apply|application steps|how can i apply|விண்ணப்பிப்பது எப்படி|आवेदन कैसे)/iu.test(query)){
+            body+='\n\n'+resultCopy(lang).apply+':\n'+facts.apply.map((x,i)=>(i+1)+'. '+x).join('\n');
+            lastGroundedAnswer.audioItems=[...facts.docs,...facts.apply];
         }
-    }else body=scheme.description[lang]||scheme.description.en;
+    }
+    else if(intent==='status'){
+        body=applicationStatusText(scheme,lang);
+        const statusUrl=safePublicUrl(scheme.statusSourceUrl);
+        if(statusUrl&&statusUrl!==lastGroundedAnswer.website)lastGroundedAnswer.links=[{label:chatText(lang,'Application status source','விண்ணப்ப நிலை ஆதாரம்','आवेदन स्थिति स्रोत'),url:statusUrl}];
+    }
+    else if(intent==='fee')body=chatText(lang,'The current application or service fee is not separately verified here. Use the official instructions below before paying anyone.','நடப்பு விண்ணப்பம் அல்லது சேவைக் கட்டணம் இங்கு தனியாக உறுதி செய்யப்படவில்லை. பணம் செலுத்தும் முன் அரசு வழிமுறையைப் பாருங்கள்.','वर्तमान आवेदन या सेवा शुल्क यहाँ अलग से सत्यापित नहीं है। भुगतान से पहले आधिकारिक निर्देश देखें।');
+    else if(intent==='payment')body=chatText(lang,'Individual payment dates and status cannot be checked in JanMitra. If you have already applied, check the official beneficiary or application status route.','தனிப்பட்ட பணம் வழங்கும் தேதி அல்லது நிலையை ஜன்மித்ராவில் சரிபார்க்க முடியாது. விண்ணப்பித்திருந்தால் அரசு பயனாளர் அல்லது விண்ணப்ப நிலையைப் பாருங்கள்.','व्यक्तिगत भुगतान तारीख या स्थिति जनमित्र में नहीं जाँची जा सकती। आवेदन किया है तो आधिकारिक लाभार्थी या आवेदन स्थिति देखें।');
+    else if(intent==='apply')body=resultCopy(lang).apply+':\n'+facts.apply.map((x,i)=>(i+1)+'. '+x).join('\n');
+    else if(['eligibility','age','income'].includes(intent))body=chatCriterionAnswer(scheme,result,lang,intent);
+    else if(intent==='link')body=chatText(lang,'Use the official link below to check the scheme and current application instructions.','திட்டத்தையும் நடப்பு விண்ணப்ப வழிமுறைகளையும் கீழேயுள்ள அரசு இணைப்பில் பாருங்கள்.','योजना और वर्तमान आवेदन निर्देश नीचे दिए आधिकारिक लिंक पर देखें।')+'\n'+applicationStatusText(scheme,lang);
+    else if(intent==='video'){
+        const videos=OFFICIAL_APPLICATION_VIDEOS[scheme.id]||[];
+        lastGroundedAnswer.links=videos.map(v=>({label:v.title[lang]||v.title.en,url:v.kind==='youtube'?'https://www.youtube.com/watch?v='+v.id:v.url}));
+        body=videos.length?videos.map(v=>'• '+(v.title[lang]||v.title.en)+'\n'+(v.scope[lang]||v.scope.en)+'\n'+v.publisher).join('\n\n'):(APPLICATION_VIDEO_COPY[lang]||APPLICATION_VIDEO_COPY.en).missing;
+    }
+    else if(intent==='benefit')body=chatText(lang,'Benefit / amount:','பலன் / தொகை:','लाभ / राशि:')+'\n'+(scheme.description[lang]||scheme.description.en);
+    else if(/[?？]$/.test(query.trim())&&!/what is|tell me about|about|explain|enna|பற்றி|क्या है|बताइए/iu.test(query))body=chatText(lang,'I do not have a verified answer to that specific question. Ask about the scheme’s benefits, eligibility, documents, application process or official source.','இந்தக் குறிப்பிட்ட கேள்விக்கு உறுதிப்படுத்தப்பட்ட பதில் இல்லை. திட்டப் பலன், தகுதி, ஆவணங்கள், விண்ணப்ப முறை அல்லது அரசு ஆதாரம் பற்றி கேளுங்கள்.','इस विशेष प्रश्न का सत्यापित उत्तर नहीं है। लाभ, पात्रता, दस्तावेज़, आवेदन प्रक्रिया या आधिकारिक स्रोत के बारे में पूछें।');
+    else body=scheme.description[lang]||scheme.description.en;
     return [title,body,copy.source+': '+(facts.website||facts.source||copy.unknown),demoDisclaimer(lang)].join('\n\n');
 }
 function addCitizenGuideTools(scheme,result,lang){

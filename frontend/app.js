@@ -2348,6 +2348,14 @@ function addChatbotMessage(text, sender, readAloud = true, grounded = null) {
             evidenceLink.textContent=lang==='ta'?'ஆவண ஆதாரம்':lang==='hi'?'दस्तावेज़ स्रोत':'Document source';
             bubble.append(document.createElement('br'),evidenceLink);
         }
+        for (const item of grounded?.links || []) {
+            const url=safePublicUrl(item.url);
+            if (!url) continue;
+            const link=document.createElement('a');
+            link.href=url; link.target='_blank'; link.rel='noopener noreferrer';
+            link.className='chatbot-official-link'; link.textContent=item.label;
+            bubble.append(document.createElement('br'),link);
+        }
         const replay = document.createElement('button');
         replay.type = 'button';
         replay.className = 'chatbot-replay';
