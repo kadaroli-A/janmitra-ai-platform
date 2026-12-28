@@ -377,7 +377,8 @@ const SCHEME_EXPANSION = [
     "state": "central",
     "category": "business",
     "criteria": {},
-    "browseOnly": true,
+    "browseOnly": false,
+    "profileChecks": {"streetVendor":"yes"},
     "officialUrl": "https://pmsvanidhi.mohua.gov.in/",
     "statusSourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2267102&lang=1&reg=3",
     "aliases": [
@@ -423,7 +424,7 @@ const SCHEME_EXPANSION = [
       "ta": "தெருவோர விற்பனை மற்றும் உள்ளாட்சிச் சான்று",
       "hi": "पथ विक्रय और स्थानीय निकाय का प्रमाण"
     },
-    "verifiedOn": "2026-12-20"
+    "verifiedOn": "2026-12-29"
   },
   {
     "id": "national-apprenticeship-nats",
@@ -6803,6 +6804,250 @@ const SCHEME_EXPANSION = [
     "en": "Weaver parent membership, marks/discipline and current scholarship selection",
     "ta": "பெற்றோர் நெசவாளர் உறுப்பினர் பதிவு, மதிப்பெண்/படிப்பு மற்றும் நடப்பு தேர்வு",
     "hi": "बुनकर अभिभावक सदस्यता, अंक/विषय और वर्तमान चयन"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "pm-vishwakarma",
+  "state": "central",
+  "category": "business",
+  "criteria": {
+    "minAge": 18
+  },
+  "browseOnly": false,
+  "officialUrl": "https://pmvishwakarma.gov.in/",
+  "statusSourceUrl": "https://ncs.gov.in/pmVishwakarmaScheme",
+  "documentsSourceUrl": "https://ncs.gov.in/pmVishwakarmaScheme",
+  "documentEvidence": "published",
+  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "Documents to keep ready (National Career Service)",
+  "aliases": [
+    "vishwakarma",
+    "artisan toolkit"
+  ],
+  "name": {
+    "en": "PM Vishwakarma Artisan Support",
+    "ta": "PM விஸ்வகர்மா கைவினைஞர் உதவி",
+    "hi": "पीएम विश्वकर्मा कारीगर सहायता"
+  },
+  "description": {
+    "en": "Training, eligible toolkit e-voucher up to ₹15,000, ₹500/day training stipend and concessional loans in ₹1 lakh and ₹2 lakh tranches for eligible traditional artisans. Official program runs FY2023–24 to 2027–28; verify fresh registration availability.",
+    "ta": "தகுதியான பாரம்பரிய கைவினைஞர்களுக்கு பயிற்சி, ₹15,000 வரை கருவி மின்னணு வவுச்சர், பயிற்சி நாளுக்கு ₹500, ₹1 லட்சம் மற்றும் ₹2 லட்சம் கடன் தவணைகள். 2023–24 முதல் 2027–28 வரை திட்டம்; புதிய பதிவு நிலையை உறுதி செய்யவும்.",
+    "hi": "पात्र पारंपरिक कारीगरों के लिए प्रशिक्षण, ₹15,000 तक टूलकिट ई-वाउचर, प्रशिक्षण पर ₹500 प्रतिदिन और ₹1 लाख व ₹2 लाख ऋण किस्तें। योजना FY2023–24 से 2027–28 तक; नए पंजीकरण की उपलब्धता जाँचें।"
+  },
+  "documents": {
+    "en": [
+      "Aadhaar card or number — official CSC only",
+      "Active mobile number",
+      "Bank account details and IFSC or passbook",
+      "Ration card; if unavailable, family Aadhaar details as required by official guidance",
+      "Additional loan-stage KYC only if the portal or lender requests it; do not upload documents to JanMitra"
+    ],
+    "ta": [
+      "ஆதார் அட்டை/எண் — அரசு CSC-ல் மட்டும்",
+      "செயலில் உள்ள கைபேசி எண்",
+      "வங்கிக் கணக்கு விவரம் மற்றும் IFSC அல்லது கணக்குப் புத்தகம்",
+      "குடும்ப அட்டை; இல்லையெனில் அரசின் வழிகாட்டிப்படி குடும்ப உறுப்பினர்களின் ஆதார் விவரம்",
+      "கடன் கட்டத்தில் தளம் அல்லது வங்கி கேட்டால் கூடுதல் KYC; JanMitra-வில் பதிவேற்ற வேண்டாம்"
+    ],
+    "hi": [
+      "आधार कार्ड/नंबर — केवल सरकारी CSC",
+      "सक्रिय मोबाइल नंबर",
+      "बैंक खाता विवरण और IFSC या पासबुक",
+      "राशन कार्ड; न होने पर सरकारी निर्देश के अनुसार परिवार के आधार विवरण",
+      "ऋण चरण में पोर्टल या बैंक मांगे तभी अतिरिक्त KYC; JanMitra पर अपलोड न करें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Visit a Common Service Centre and complete Aadhaar-based biometric authentication on the official system.",
+      "Enter trade, family, bank and other required details on the government portal.",
+      "Local body, district committee and screening committee verify; approved artisans receive ID, then training and benefit applications."
+    ],
+    "ta": [
+      "CSC-க்கு சென்று அதிகாரப்பூர்வ முறையில் ஆதார் உயிரளவியல் சரிபார்ப்பு செய்யவும்.",
+      "அரசு தளத்தில் தொழில், குடும்பம், வங்கி, தேவையான விவரங்களை அளிக்கவும்.",
+      "உள்ளாட்சி, மாவட்டக் குழு, இறுதித் தேர்வுக் குழு சரிபார்க்கும்; ஒப்புதல் பெற்றால் அடையாள அட்டை, பிறகு பயிற்சி மற்றும் பயன் விண்ணப்பம்."
+    ],
+    "hi": [
+      "CSC पर जाकर आधिकारिक प्रणाली में आधार बायोमेट्रिक सत्यापन करें।",
+      "सरकारी पोर्टल में व्यापार, परिवार, बैंक व आवश्यक विवरण दें।",
+      "स्थानीय निकाय, जिला समिति व स्क्रीनिंग समिति सत्यापित करती है; स्वीकृति पर ID, फिर प्रशिक्षण व लाभ के आवेदन।"
+    ]
+  },
+  "verification": {
+    "en": "Current approved trade, family enrollment/government service exclusion, prior credit restrictions and CSC official checks",
+    "ta": "தகுதியான தற்போதைய தொழில், குடும்பப் பதிவு/அரசுப் பணி விலக்கு, முந்தைய கடன் விதி மற்றும் CSC சரிபார்ப்பு",
+    "hi": "वर्तमान पात्र व्यापार, परिवार पंजीकरण/सरकारी सेवा अपवर्जन, पूर्व ऋण प्रतिबंध और CSC सत्यापन"
+  },
+  "verifiedOn": "2026-12-29",
+  "profileChecks": {
+    "pmvTrade": "yes",
+    "pmvFamilyClear": "yes",
+    "pmvLoanClear": "yes"
+  }
+},
+{
+  "id": "pm-employment-generation",
+  "state": "central",
+  "category": "business",
+  "criteria": {
+    "minAge": 18
+  },
+  "browseOnly": false,
+  "officialUrl": "https://pmegp.msme.gov.in/",
+  "statusSourceUrl": "https://ncs.gov.in/pmEmploymentGeneration",
+  "documentsSourceUrl": "https://ncs.gov.in/pmEmploymentGeneration",
+  "documentEvidence": "published",
+  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "Documents to keep ready (National Career Service)",
+  "aliases": [
+    "pmegp",
+    "prime minister employment generation"
+  ],
+  "name": {
+    "en": "Prime Minister’s Employment Generation Programme (PMEGP)",
+    "ta": "பிரதமரின் வேலைவாய்ப்பு உருவாக்கும் திட்டம் (PMEGP)",
+    "hi": "प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)"
+  },
+  "description": {
+    "en": "Bank-linked subsidy for qualifying new non-farm microenterprises, not upfront free cash. No income ceiling. Above ₹10 lakh manufacturing or ₹5 lakh service/business, at least Class VIII is required. Verify activity, bank and current allocation.",
+    "ta": "தகுதியான புதிய விவசாயமல்லாத சிறுதொழிலுக்கு வங்கி சார்ந்த மானியம்; முன்கூட்டிய இலவசப் பணம் அல்ல. வருமான வரம்பில்லை. உற்பத்தி ₹10 லட்சத்துக்கு மேல் அல்லது சேவை/வணிகம் ₹5 லட்சத்துக்கு மேல் குறைந்தபட்சம் 8ஆம் வகுப்பு தேவை. தொழில், வங்கி, நடப்பு ஒதுக்கீட்டை உறுதி செய்யவும்.",
+    "hi": "पात्र नए गैर-कृषि सूक्ष्म उद्यम को बैंक-सम्बद्ध सब्सिडी, अग्रिम मुफ्त नकद नहीं। आय सीमा नहीं। विनिर्माण ₹10 लाख या सेवा/व्यापार ₹5 लाख से ऊपर कम से कम आठवीं पास। गतिविधि, बैंक और आवंटन जाँचें।"
+  },
+  "documents": {
+    "en": [
+      "Passport-size photo, Aadhaar and PAN",
+      "Mobile, email and address proof",
+      "Detailed Project Report and proposed financing-bank details",
+      "Shed or rental/lease documents and machinery quotations/licences where applicable",
+      "Class VIII education proof when project exceeds the prescribed threshold",
+      "Applicable special-category or rural-area proof only if claiming that benefit",
+      "EDP certificate, if already completed; Udyam registration before physical verification and subsidy adjustment"
+    ],
+    "ta": [
+      "பாஸ்போர்ட் புகைப்படம், ஆதார், PAN",
+      "கைபேசி, மின்னஞ்சல், முகவரிச் சான்று",
+      "விரிவான திட்ட அறிக்கை மற்றும் திட்ட வங்கி விவரம்",
+      "பொருந்தும் பணிமனை/வாடகை ஆவணங்கள், இயந்திர விலைப்புள்ளி/உரிமம்",
+      "திட்ட மதிப்பு வரம்பை மீறினால் 8ஆம் வகுப்புச் சான்று",
+      "சிறப்புப் பிரிவு அல்லது ஊரக மானியம் கோரும்போது பொருந்தும் சான்று",
+      "EDP முடிந்திருந்தால் சான்று; நேரடி சரிபார்ப்பு மற்றும் மானிய சரிசெய்தலுக்கு முன் Udyam பதிவு"
+    ],
+    "hi": [
+      "पासपोर्ट फोटो, आधार और PAN",
+      "मोबाइल, ईमेल और पता प्रमाण",
+      "विस्तृत परियोजना रिपोर्ट व प्रस्तावित बैंक विवरण",
+      "लागू शेड/किराया दस्तावेज़ व मशीनरी कोटेशन/लाइसेंस",
+      "निर्धारित परियोजना सीमा से अधिक पर आठवीं का प्रमाण",
+      "विशेष श्रेणी या ग्रामीण लाभ लेने पर लागू प्रमाण",
+      "EDP पूरा हो तो प्रमाणपत्र; भौतिक सत्यापन व सब्सिडी समायोजन से पहले Udyam पंजीकरण"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register on the PMEGP 2.0 portal, select the new application route and validate Aadhaar.",
+      "Fill unit, activity, project cost, bank choices and submit the project report and required documents.",
+      "Agency and lender independently review; complete EDP and contribution where required. Subsidy follows scheme rules, not guaranteed cash."
+    ],
+    "ta": [
+      "PMEGP 2.0 தளத்தில் புதிய விண்ணப்பத்தைத் தேர்ந்து ஆதார் உறுதி செய்யவும்.",
+      "தொழில், திட்ட மதிப்பு, வங்கி மற்றும் திட்ட அறிக்கையை சமர்ப்பிக்கவும்.",
+      "நிறுவனமும் வங்கியும் மதிப்பீடு செய்யும்; EDP, சொந்த பங்கு பொருந்தினால் நிறைவேற்றவும். மானியம் திட்ட விதிக்கு உட்பட்டது."
+    ],
+    "hi": [
+      "PMEGP 2.0 पोर्टल में नया आवेदन चुनकर आधार सत्यापित करें।",
+      "उद्यम, गतिविधि, लागत, बैंक और परियोजना दस्तावेज जमा करें।",
+      "एजेंसी व बैंक अलग समीक्षा करते हैं; आवश्यक EDP और योगदान पूरा करें। सब्सिडी नियमों पर निर्भर है।"
+    ]
+  },
+  "verification": {
+    "en": "New viable eligible non-farm unit, capital expenditure, family limit, no earlier subsidy, project/education and bank conditions",
+    "ta": "புதிய தகுதியான விவசாயமல்லாத தொழில், மூலதனச் செலவு, குடும்ப வரம்பு, முந்தைய மானியமின்றி, படிப்பு மற்றும் வங்கி விதி",
+    "hi": "नया पात्र गैर-कृषि उद्यम, पूंजीगत खर्च, परिवार सीमा, पूर्व सब्सिडी न होना, शिक्षा व बैंक शर्तें"
+  },
+  "verifiedOn": "2026-12-29",
+  "profileChecks": {
+    "newEnterprise": "yes",
+    "pmegpBasic": "yes"
+  }
+},
+{
+  "id": "national-apprenticeship-naps2",
+  "state": "central",
+  "category": "employment",
+  "criteria": {
+    "minAge": 14,
+    "occupation": [
+      "student",
+      "unemployed"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://www.apprenticeshipindia.gov.in/",
+  "statusSourceUrl": "https://ncs.gov.in/naps2",
+  "documentsSourceUrl": "https://ncs.gov.in/naps2",
+  "documentEvidence": "published",
+  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "Documents to keep ready (National Career Service)",
+  "aliases": [
+    "naps 2.0",
+    "apprenticeship india"
+  ],
+  "name": {
+    "en": "National Apprenticeship Promotion Scheme 2.0 (NAPS)",
+    "ta": "தேசிய தொழிற்பயிற்சி ஊக்குவிப்பு திட்டம் NAPS 2.0",
+    "hi": "राष्ट्रीय अप्रेंटिसशिप प्रोत्साहन योजना NAPS 2.0"
+  },
+  "description": {
+    "en": "Workplace apprenticeship; minimum age 14 (18 for hazardous trades), qualification and vacancy vary. Government share is 25% of eligible stipend up to ₹1,500/month, not an extra guarantee. Actual employer stipend and selection depend on contract.",
+    "ta": "பணியிட தொழிற்பயிற்சி; குறைந்தபட்ச வயது 14 (ஆபத்தான தொழிலுக்கு 18), கல்வித் தகுதி மற்றும் காலியிடம் மாறும். தகுதியான உதவித்தொகையின் 25%, மாதம் ₹1,500 வரை அரசு பங்கு; கூடுதல் தொகைக்கு உத்தரவாதம் இல்லை. ஒப்பந்தம் சார்ந்தது.",
+    "hi": "कार्यस्थल अप्रेंटिसशिप; न्यूनतम आयु 14 (खतरनाक ट्रेड 18), योग्यता व रिक्ति अलग। पात्र स्टाइपेंड का 25%, अधिकतम ₹1,500 मासिक सरकारी हिस्सा, अतिरिक्त गारंटी नहीं। वास्तविक चयन और भुगतान अनुबंध पर निर्भर।"
+  },
+  "documents": {
+    "en": [
+      "Aadhaar or accepted ID and linked mobile",
+      "Aadhaar-seeded DBT bank details and passbook/cancelled cheque",
+      "Photo and birth-date proof",
+      "Applicable school, ITI, vocational, diploma or degree certificates and marksheets",
+      "Category, disability, residence or fitness proof only where vacancy requires"
+    ],
+    "ta": [
+      "ஆதார் அல்லது ஏற்ற அடையாளம், இணைக்கப்பட்ட கைபேசி",
+      "DBT ஆதார் இணைந்த வங்கி விவரம், புத்தகம்/ரத்து காசோலை",
+      "புகைப்படம், பிறந்த தேதி சான்று",
+      "பொருந்தும் பள்ளி, ITI, தொழிற்பயிற்சி, பட்டயம் அல்லது பட்டச் சான்றுகள்/மதிப்பெண்கள்",
+      "காலியிட நிபந்தனை இருந்தால் சமூக, மாற்றுத்திறன், இருப்பிடம், உடற்தகுதிச் சான்று"
+    ],
+    "hi": [
+      "आधार या स्वीकार्य ID और लिंक मोबाइल",
+      "आधार-सीडेड DBT बैंक विवरण, पासबुक/रद्द चेक",
+      "फोटो और जन्मतिथि प्रमाण",
+      "लागू स्कूल, ITI, व्यावसायिक, डिप्लोमा या डिग्री प्रमाणपत्र व अंकतालिकाएँ",
+      "श्रेणी, दिव्यांगता, निवास या फिटनेस प्रमाण केवल रिक्ति की शर्त होने पर"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register as a candidate on Apprenticeship India and upload qualifying certificates.",
+      "Search trade-specific vacancies, apply and complete employer selection.",
+      "Accept the approved apprenticeship contract before starting training."
+    ],
+    "ta": [
+      "Apprenticeship India தளத்தில் பதிவு செய்து தகுதிச் சான்றுகளை அளிக்கவும்.",
+      "தொழில் சார்ந்த காலியிடங்களைத் தேடி விண்ணப்பித்து நிறுவனத் தேர்வை முடிக்கவும்.",
+      "பயிற்சிக்கு முன் அங்கீகரிக்கப்பட்ட ஒப்பந்தத்தை ஏற்கவும்."
+    ],
+    "hi": [
+      "Apprenticeship India पर उम्मीदवार पंजीकरण कर योग्यता प्रमाण दें।",
+      "ट्रेड-विशिष्ट रिक्तियाँ खोजें, आवेदन करें और नियोक्ता चयन पूरा करें।",
+      "प्रशिक्षण शुरू होने से पहले स्वीकृत अप्रेंटिसशिप अनुबंध स्वीकार करें।"
+    ]
+  },
+  "verification": {
+    "en": "Specific employer vacancy, trade age/education, residency, no same/similar prior apprenticeship and contract",
+    "ta": "நிறுவன காலியிடம், தொழில் வயது/கல்வி, வசிப்பிடம், அதே பயிற்சி முன் முடிக்காதது மற்றும் ஒப்பந்தம்",
+    "hi": "विशिष्ट नियोक्ता रिक्ति, ट्रेड आयु/शिक्षा, निवास, पहले समान प्रशिक्षण न होना व अनुबंध"
   },
   "verifiedOn": "2026-12-29"
 }

@@ -1063,5 +1063,192 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ஆதார் அட்டை (அரசு சேவையில் மட்டும்); விண்ணப்பதாரர் புகைப்படம்; வங்கிப் புத்தக முதல் பக்கம்; படிப்புச் சான்று; மதிப்பெண் பட்டியல்; உறுப்பினர் அட்டை மற்றும் குறிப்பிட்ட பிற ஆவணங்கள்.",
       "hi": "आधार कार्ड (केवल सरकारी सेवा); आवेदक फोटो; बैंक पासबुक का पहला पृष्ठ; बोनाफाइड प्रमाणपत्र; अंकतालिका; सदस्य ID और निर्दिष्ट अन्य दस्तावेज़."
     }
+  },
+  {
+    "scheme": "pm-vishwakarma",
+    "id": "pm-vishwakarma-benefit-rules",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://ncs.gov.in/pmVishwakarmaScheme",
+    "section": "Benefits and eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Training, eligible toolkit e-voucher up to ₹15,000, ₹500/day training stipend and concessional loans in ₹1 lakh and ₹2 lakh tranches for eligible traditional artisans. Official program runs FY2023–24 to 2027–28; verify fresh registration availability.",
+      "ta": "தகுதியான பாரம்பரிய கைவினைஞர்களுக்கு பயிற்சி, ₹15,000 வரை கருவி மின்னணு வவுச்சர், பயிற்சி நாளுக்கு ₹500, ₹1 லட்சம் மற்றும் ₹2 லட்சம் கடன் தவணைகள். 2023–24 முதல் 2027–28 வரை திட்டம்; புதிய பதிவு நிலையை உறுதி செய்யவும்.",
+      "hi": "पात्र पारंपरिक कारीगरों के लिए प्रशिक्षण, ₹15,000 तक टूलकिट ई-वाउचर, प्रशिक्षण पर ₹500 प्रतिदिन और ₹1 लाख व ₹2 लाख ऋण किस्तें। योजना FY2023–24 से 2027–28 तक; नए पंजीकरण की उपलब्धता जाँचें।"
+    }
+  },
+  {
+    "scheme": "pm-vishwakarma",
+    "id": "pm-vishwakarma-documents",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://ncs.gov.in/pmVishwakarmaScheme",
+    "section": "Documents to keep ready (National Career Service)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar card or number — official CSC only; Active mobile number; Bank account details and IFSC or passbook; Ration card; if unavailable, family Aadhaar details as required by official guidance; Additional loan-stage KYC only if the portal or lender requests it; do not upload documents to JanMitra",
+      "ta": "ஆதார் அட்டை/எண் — அரசு CSC-ல் மட்டும்; செயலில் உள்ள கைபேசி எண்; வங்கிக் கணக்கு விவரம் மற்றும் IFSC அல்லது கணக்குப் புத்தகம்; குடும்ப அட்டை; இல்லையெனில் அரசின் வழிகாட்டிப்படி குடும்ப உறுப்பினர்களின் ஆதார் விவரம்; கடன் கட்டத்தில் தளம் அல்லது வங்கி கேட்டால் கூடுதல் KYC; JanMitra-வில் பதிவேற்ற வேண்டாம்",
+      "hi": "आधार कार्ड/नंबर — केवल सरकारी CSC; सक्रिय मोबाइल नंबर; बैंक खाता विवरण और IFSC या पासबुक; राशन कार्ड; न होने पर सरकारी निर्देश के अनुसार परिवार के आधार विवरण; ऋण चरण में पोर्टल या बैंक मांगे तभी अतिरिक्त KYC; JanMitra पर अपलोड न करें"
+    }
+  },
+  {
+    "scheme": "pm-employment-generation",
+    "id": "pm-employment-generation-benefit-rules",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://ncs.gov.in/pmEmploymentGeneration",
+    "section": "Benefits and eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Bank-linked subsidy for qualifying new non-farm microenterprises, not upfront free cash. No income ceiling. Above ₹10 lakh manufacturing or ₹5 lakh service/business, at least Class VIII is required. Verify activity, bank and current allocation.",
+      "ta": "தகுதியான புதிய விவசாயமல்லாத சிறுதொழிலுக்கு வங்கி சார்ந்த மானியம்; முன்கூட்டிய இலவசப் பணம் அல்ல. வருமான வரம்பில்லை. உற்பத்தி ₹10 லட்சத்துக்கு மேல் அல்லது சேவை/வணிகம் ₹5 லட்சத்துக்கு மேல் குறைந்தபட்சம் 8ஆம் வகுப்பு தேவை. தொழில், வங்கி, நடப்பு ஒதுக்கீட்டை உறுதி செய்யவும்.",
+      "hi": "पात्र नए गैर-कृषि सूक्ष्म उद्यम को बैंक-सम्बद्ध सब्सिडी, अग्रिम मुफ्त नकद नहीं। आय सीमा नहीं। विनिर्माण ₹10 लाख या सेवा/व्यापार ₹5 लाख से ऊपर कम से कम आठवीं पास। गतिविधि, बैंक और आवंटन जाँचें।"
+    }
+  },
+  {
+    "scheme": "pm-employment-generation",
+    "id": "pm-employment-generation-documents",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://ncs.gov.in/pmEmploymentGeneration",
+    "section": "Documents to keep ready (National Career Service)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Passport-size photo, Aadhaar and PAN; Mobile, email and address proof; Detailed Project Report and proposed financing-bank details; Shed or rental/lease documents and machinery quotations/licences where applicable; Class VIII education proof when project exceeds the prescribed threshold; Applicable special-category or rural-area proof only if claiming that benefit; EDP certificate, if already completed; Udyam registration before physical verification and subsidy adjustment",
+      "ta": "பாஸ்போர்ட் புகைப்படம், ஆதார், PAN; கைபேசி, மின்னஞ்சல், முகவரிச் சான்று; விரிவான திட்ட அறிக்கை மற்றும் திட்ட வங்கி விவரம்; பொருந்தும் பணிமனை/வாடகை ஆவணங்கள், இயந்திர விலைப்புள்ளி/உரிமம்; திட்ட மதிப்பு வரம்பை மீறினால் 8ஆம் வகுப்புச் சான்று; சிறப்புப் பிரிவு அல்லது ஊரக மானியம் கோரும்போது பொருந்தும் சான்று; EDP முடிந்திருந்தால் சான்று; நேரடி சரிபார்ப்பு மற்றும் மானிய சரிசெய்தலுக்கு முன் Udyam பதிவு",
+      "hi": "पासपोर्ट फोटो, आधार और PAN; मोबाइल, ईमेल और पता प्रमाण; विस्तृत परियोजना रिपोर्ट व प्रस्तावित बैंक विवरण; लागू शेड/किराया दस्तावेज़ व मशीनरी कोटेशन/लाइसेंस; निर्धारित परियोजना सीमा से अधिक पर आठवीं का प्रमाण; विशेष श्रेणी या ग्रामीण लाभ लेने पर लागू प्रमाण; EDP पूरा हो तो प्रमाणपत्र; भौतिक सत्यापन व सब्सिडी समायोजन से पहले Udyam पंजीकरण"
+    }
+  },
+  {
+    "scheme": "national-apprenticeship-naps2",
+    "id": "national-apprenticeship-naps2-benefit-rules",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://ncs.gov.in/naps2",
+    "section": "Benefits and eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Workplace apprenticeship; minimum age 14 (18 for hazardous trades), qualification and vacancy vary. Government share is 25% of eligible stipend up to ₹1,500/month, not an extra guarantee. Actual employer stipend and selection depend on contract.",
+      "ta": "பணியிட தொழிற்பயிற்சி; குறைந்தபட்ச வயது 14 (ஆபத்தான தொழிலுக்கு 18), கல்வித் தகுதி மற்றும் காலியிடம் மாறும். தகுதியான உதவித்தொகையின் 25%, மாதம் ₹1,500 வரை அரசு பங்கு; கூடுதல் தொகைக்கு உத்தரவாதம் இல்லை. ஒப்பந்தம் சார்ந்தது.",
+      "hi": "कार्यस्थल अप्रेंटिसशिप; न्यूनतम आयु 14 (खतरनाक ट्रेड 18), योग्यता व रिक्ति अलग। पात्र स्टाइपेंड का 25%, अधिकतम ₹1,500 मासिक सरकारी हिस्सा, अतिरिक्त गारंटी नहीं। वास्तविक चयन और भुगतान अनुबंध पर निर्भर।"
+    }
+  },
+  {
+    "scheme": "national-apprenticeship-naps2",
+    "id": "national-apprenticeship-naps2-documents",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://ncs.gov.in/naps2",
+    "section": "Documents to keep ready (National Career Service)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar or accepted ID and linked mobile; Aadhaar-seeded DBT bank details and passbook/cancelled cheque; Photo and birth-date proof; Applicable school, ITI, vocational, diploma or degree certificates and marksheets; Category, disability, residence or fitness proof only where vacancy requires",
+      "ta": "ஆதார் அல்லது ஏற்ற அடையாளம், இணைக்கப்பட்ட கைபேசி; DBT ஆதார் இணைந்த வங்கி விவரம், புத்தகம்/ரத்து காசோலை; புகைப்படம், பிறந்த தேதி சான்று; பொருந்தும் பள்ளி, ITI, தொழிற்பயிற்சி, பட்டயம் அல்லது பட்டச் சான்றுகள்/மதிப்பெண்கள்; காலியிட நிபந்தனை இருந்தால் சமூக, மாற்றுத்திறன், இருப்பிடம், உடற்தகுதிச் சான்று",
+      "hi": "आधार या स्वीकार्य ID और लिंक मोबाइल; आधार-सीडेड DBT बैंक विवरण, पासबुक/रद्द चेक; फोटो और जन्मतिथि प्रमाण; लागू स्कूल, ITI, व्यावसायिक, डिप्लोमा या डिग्री प्रमाणपत्र व अंकतालिकाएँ; श्रेणी, दिव्यांगता, निवास या फिटनेस प्रमाण केवल रिक्ति की शर्त होने पर"
+    }
+  },
+  {
+    "scheme": "pmjjby",
+    "id": "pmjjby-specific-registration-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://jansuraksha.gov.in/Files/PMJJBY/English/applicationform.pdf",
+    "section": "PMJJBY consent-cum-declaration, pages 1–2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Bank/post-office savings account details and IFSC; One accepted identity/KYC document such as Aadhaar, voter ID, driving licence, PAN or passport; Nominee details; guardian/appointee details if nominee is a minor; PMJJBY life insurance enrolment and signed consent for annual premium auto-debit; declaration of no duplicate enrolment; Confirm date of birth with bank, and obtain acknowledgement certificate; no non-accident death cover in the first 30 days of fresh/rejoining coverage",
+      "ta": "வங்கி/அஞ்சலக சேமிப்புக் கணக்கு விவரம் மற்றும் IFSC; ஆதார், வாக்காளர் அட்டை, ஓட்டுநர் உரிமம், PAN அல்லது கடவுச்சீட்டு போன்ற ஏற்ற அடையாளச் சான்று ஒன்று; நியமனதாரர் விவரங்கள்; சிறுவர் எனில் பாதுகாவலர் விவரம்; PMJJBY ஆயுள் காப்பீடு பதிவு, ஆண்டு கட்டணம் தானாகப் பிடிக்க கையொப்ப ஒப்புதல்; இரட்டைப் பதிவு இல்லை என்ற உறுதி; வங்கியிடம் பிறந்த தேதியை உறுதி செய்து ஏற்புச் சான்று பெறவும்; புதிய/மறுபதிவின் முதல் 30 நாளில் விபத்தல்லாத இறப்புக்கு காப்பீடு இல்லை",
+      "hi": "बैंक/डाकघर बचत खाता विवरण और IFSC; आधार, मतदाता ID, ड्राइविंग लाइसेंस, PAN या पासपोर्ट जैसा एक मान्य KYC प्रमाण; नामित व्यक्ति का विवरण; नाबालिग हो तो अभिभावक विवरण; PMJJBY जीवन बीमा नामांकन और वार्षिक प्रीमियम ऑटो-डेबिट सहमति; दोहरा पंजीकरण न होने की घोषणा; बैंक में जन्मतिथि सत्यापित कर पावती लें; नए/दोबारा नामांकन के पहले 30 दिन गैर-दुर्घटना मृत्यु पर कवर नहीं"
+    }
+  },
+  {
+    "scheme": "pmsby",
+    "id": "pmsby-specific-registration-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://jansuraksha.gov.in/files/pmsby/English/applicationform.pdf",
+    "section": "PMSBY consent-cum-declaration, pages 1–2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Bank/post-office savings account details and IFSC; One accepted identity/KYC document such as Aadhaar, voter ID, driving licence, PAN or passport; Nominee details; guardian/appointee details if nominee is a minor; PMSBY accident insurance enrolment and auto-debit consent; date of birth and any disability details asked on the form; No duplicate-enrolment declaration and bank acknowledgement; accident claim paperwork is separate from enrolment",
+      "ta": "வங்கி/அஞ்சலக சேமிப்புக் கணக்கு விவரம் மற்றும் IFSC; ஆதார், வாக்காளர் அட்டை, ஓட்டுநர் உரிமம், PAN அல்லது கடவுச்சீட்டு போன்ற ஏற்ற அடையாளச் சான்று ஒன்று; நியமனதாரர் விவரங்கள்; சிறுவர் எனில் பாதுகாவலர் விவரம்; PMSBY விபத்துக் காப்பீடு பதிவு மற்றும் தானியங்கு கட்டண ஒப்புதல்; பிறந்த தேதி மற்றும் படிவத்தில் கேட்ட மாற்றுத்திறன் விவரங்கள்; இரட்டைப் பதிவு இல்லை என்ற உறுதி, வங்கி ஏற்பு; விபத்துக் கோரிக்கை ஆவணங்கள் பதிவிலிருந்து தனியானவை",
+      "hi": "बैंक/डाकघर बचत खाता विवरण और IFSC; आधार, मतदाता ID, ड्राइविंग लाइसेंस, PAN या पासपोर्ट जैसा एक मान्य KYC प्रमाण; नामित व्यक्ति का विवरण; नाबालिग हो तो अभिभावक विवरण; PMSBY दुर्घटना बीमा नामांकन व ऑटो-डेबिट सहमति; जन्मतिथि और फॉर्म में पूछे दिव्यांगता विवरण; दोहरा पंजीकरण न होने की घोषणा व बैंक पावती; दुर्घटना दावा दस्तावेज नामांकन से अलग हैं"
+    }
+  },
+  {
+    "scheme": "tn-uyegp",
+    "id": "tn-uyegp-specific-registration-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://msmeonline.tn.gov.in/uyegp/pdf/Dos_Donot.pdf#page=1",
+    "section": "Online filing instructions, DOs 3 and 6; DIC may require additional documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "School transfer certificate or qualification record sheet; Ration card / residence evidence; Community certificate where applicable; Scan passport-size photo in JPEG under 50 KB; New business project report and vendor quotation; confirm current income evidence and special-category checklist with DIC",
+      "ta": "பள்ளி மாற்றுச் சான்று அல்லது கல்வித் தகுதிச் சான்று; குடும்ப அட்டை / இருப்பிடச் சான்று; பொருந்தும் சமூகச் சான்று; 50 KB-க்கு குறைந்த JPEG பாஸ்போர்ட் புகைப்படம்; புதிய தொழில் திட்ட அறிக்கை மற்றும் விலைப்புள்ளி; நடப்பு வருமானம், சிறப்புப் பிரிவு சான்றுகளை DIC-யில் உறுதி செய்யவும்",
+      "hi": "स्कूल ट्रांसफर या योग्यता रिकॉर्ड; राशन कार्ड / निवास प्रमाण; लागू समुदाय प्रमाणपत्र; 50 KB से कम JPEG पासपोर्ट फोटो; नई व्यवसाय परियोजना रिपोर्ट व कोटेशन; वर्तमान आय और विशेष श्रेणी प्रमाण DIC से जाँचें"
+    }
+  },
+  {
+    "scheme": "pm-svanidhi",
+    "id": "pm-svanidhi-specific-registration-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://ncs.gov.in/pmStreetVendorScheme",
+    "section": "Documents to keep ready, NCS ministry guidance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Certificate of Vending, vendor ID, ULB/TVC Letter of Recommendation (LoR), or survey reference number; if none, use official LoR-cum-loan route; If seeking LoR: vendor association membership, prior assistance or other genuine vending evidence; Aadhaar, active mobile, accepted KYC, recent photo and address details; Bank account and IFSC; passbook or cancelled cheque if lender asks; Vending location and activity details as requested — official portal only",
+      "ta": "விற்பனைச் சான்று, வியாபாரி அட்டை, உள்ளாட்சி/TVC பரிந்துரைக் கடிதம் (LoR) அல்லது கணக்கெடுப்பு எண்; இல்லையெனில் LoR-உடன் கடன் வழி; LoR தேவைப்பட்டால் வியாபாரி சங்க பதிவு, முந்தைய உதவி அல்லது உண்மையான விற்பனைச் சான்று; ஆதார், செயலில் உள்ள கைபேசி, ஏற்ற KYC, சமீபத்திய புகைப்படம் மற்றும் முகவரி; வங்கிக் கணக்கு மற்றும் IFSC; வங்கி கேட்டால் புத்தகம் அல்லது ரத்து காசோலை; கேட்கப்படும் விற்பனை இடம் மற்றும் தொழில் விவரங்கள் — அரசு தளத்தில் மட்டும்",
+      "hi": "विक्रय प्रमाणपत्र, विक्रेता ID, ULB/TVC अनुशंसा पत्र (LoR) या सर्वे संदर्भ नंबर; न हो तो LoR-सह-ऋण मार्ग; LoR के लिए विक्रेता संघ सदस्यता, पूर्व सहायता या वास्तविक विक्रय प्रमाण; आधार, सक्रिय मोबाइल, स्वीकार्य KYC, हाल का फोटो और पता; बैंक खाता और IFSC; बैंक मांगे तो पासबुक या रद्द चेक; मांगे गए विक्रय स्थल और गतिविधि विवरण — केवल सरकारी पोर्टल"
+    }
+  },
+  {
+    "scheme": "pm-vishwakarma",
+    "id": "pmv-trades",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://ncs.gov.in/pmVishwakarmaScheme",
+    "section": "The 18 eligible trades and conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The 18 trades are carpenter, boat maker, armourer, blacksmith, hammer/toolkit maker, locksmith, sculptor/stone carver/breaker, goldsmith, potter, cobbler, mason, basket/mat/broom maker or coir weaver, traditional dolls/toys, barber, garland maker, washerman, tailor and fishing-net maker. Self-employment in the unorganised sector is required; family and prior loan exclusions apply.",
+      "ta": "18 தொழில்கள்: தச்சர், படகு தயாரிப்பவர், ஆயுதக் கைவினைஞர், கொல்லர், சுத்தியல்/கருவி தயாரிப்பவர், பூட்டு தயாரிப்பவர், சிற்பி/கல் செதுக்குபவர், பொற்கொல்லர், குயவர், காலணித் தொழிலாளர், கட்டுமான கொத்தனார், கூடை/பாய்/துடைப்பம் தயாரிப்பவர் அல்லது தென்னைநார் நெசவாளர், பாரம்பரிய பொம்மை தயாரிப்பவர், சவரத் தொழிலாளர், மாலை தயாரிப்பவர், சலவைத் தொழிலாளர், தையலர், மீன்பிடி வலை தயாரிப்பவர். அமைப்புசாரா சுயதொழில்; குடும்ப, முந்தைய கடன் விலக்குகள் பொருந்தும்.",
+      "hi": "18 ट्रेड: बढ़ई, नाव निर्माता, शस्त्र कारीगर, लोहार, हथौड़ा/औजार निर्माता, ताला निर्माता, मूर्तिकार/पत्थर तराशने या तोड़ने वाला, सुनार, कुम्हार, मोची, राजमिस्त्री, टोकरी/चटाई/झाड़ू निर्माता या नारियल रेशा बुनकर, पारंपरिक गुड़िया/खिलौना निर्माता, नाई, मालाकार, धोबी, दर्जी और मछली जाल निर्माता। असंगठित क्षेत्र में स्वरोजगार, परिवार और पूर्व ऋण अपवर्जन लागू हैं।"
+    }
+  },
+  {
+    "scheme": "pm-svanidhi",
+    "id": "svanidhi-loan-tranches",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://ncs.gov.in/pmStreetVendorScheme",
+    "section": "Benefits and who can apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Eligible street vendors in participating towns can seek loans of up to ₹15,000, then ₹25,000 and ₹50,000 after repayment of earlier tranches. Local body and bank verify; the loan is not a grant.",
+      "ta": "பங்கேற்கும் நகரங்களில் தகுதியான தெருவோர வியாபாரிகள் ₹15,000 வரை முதல் கடன், முந்தைய தவணையைத் திருப்பிச் செலுத்திய பின் ₹25,000 மற்றும் ₹50,000 வரை கடன் கோரலாம். உள்ளாட்சி, வங்கி சரிபார்க்கும்; இது மானியம் அல்ல.",
+      "hi": "भाग लेने वाले नगरों के पात्र पथ विक्रेता ₹15,000 तक पहला ऋण, पिछले ऋण के भुगतान के बाद ₹25,000 और ₹50,000 तक मांग सकते हैं। स्थानीय निकाय व बैंक जाँचते हैं; यह अनुदान नहीं है।"
+    }
   }
 ];

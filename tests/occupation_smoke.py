@@ -21,6 +21,11 @@ with sync_playwright() as p:
     page.locator("#input-state").select_option("Kerala")
     assert page.locator("#input-handloomsavingsmember").is_disabled()
     page.locator("#input-state").select_option("Tamil Nadu")
+    page.locator("#input-occupation").select_option("self-employed")
+    assert page.locator("#input-streetvendor").is_enabled()
+    assert page.locator("#input-pmvtrade").is_enabled()
+    page.locator("#input-streetvendor").select_option("yes")
+    page.locator("#input-pmvtrade").select_option("yes")
     page.locator("#input-occupation").select_option("student")
     assert page.locator("#input-parentboardeducation").is_visible()
     assert page.locator("#input-bccommunity").is_visible()
@@ -57,6 +62,8 @@ with sync_playwright() as p:
     assert page.evaluate("analysisResults.profile.parentBoardEducation") is None
     assert page.evaluate("analysisResults.profile.bcCommunity") is None
     assert page.evaluate("analysisResults.profile.handloomSavingsMember") is None
+    assert page.evaluate("analysisResults.profile.streetVendor") is None
+    assert page.evaluate("analysisResults.profile.pmvTrade") is None
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='tn-uwwb-spectacles').result.eligible") is False
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='pm-viksit-bharat-rozgar').result.eligible") is False
     card=page.locator("#eligible-cards-page4 .personalized-scheme-card").filter(has_text="Unorganised Workers Board Spectacles Assistance")

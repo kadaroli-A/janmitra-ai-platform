@@ -310,7 +310,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),150);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),153);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -670,4 +670,20 @@ test('handloom schemes use verified membership, no guess from occupation or age'
  assert.match(a.documents.en.join(' '),/admission order/i);assert.match(b.documents.en.join(' '),/Death certificate of weaver/);
  assert.doesNotMatch(a.documents.en.join(' '),/Death certificate/);
  assert.equal(a.documentEvidence,'published');assert.match(b.documentsSourceSection,/row 35/);
+});
+test('new enterprise and street vendor routes require explicit scheme-specific answers',()=>{
+ const p={age:28,occupation:'self-employed',state:'Tamil Nadu'};
+ const check=(id,x)=>read('checkEligibility('+JSON.stringify(x)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+ assert.equal(check('pm-vishwakarma',p).status,'need_more_info');
+ assert.equal(check('pm-vishwakarma',{...p,pmvTrade:'yes',pmvFamilyClear:'yes',pmvLoanClear:'yes'}).status,'verify_official');
+ assert.equal(check('pm-vishwakarma',{...p,pmvTrade:'yes',pmvFamilyClear:'no',pmvLoanClear:'yes'}).status,'not_eligible');
+ assert.equal(check('pm-vishwakarma',{...p,age:17,pmvTrade:'yes',pmvFamilyClear:'yes',pmvLoanClear:'yes'}).status,'not_eligible');
+ assert.equal(check('pm-svanidhi',{...p,streetVendor:'yes'}).status,'verify_official');
+ assert.equal(check('pm-svanidhi',{...p,streetVendor:'no'}).status,'not_eligible');
+ assert.equal(check('pm-employment-generation',{...p,newEnterprise:'yes',pmegpBasic:'yes'}).status,'verify_official');
+ assert.equal(check('pm-employment-generation',{...p,newEnterprise:'yes',pmegpBasic:'no'}).status,'not_eligible');
+ assert.equal(check('national-apprenticeship-naps2',{...p,occupation:'student'}).status,'catalog_only');
+ const a=read('SCHEME_GUIDES["pmjjby"]'),b=read('SCHEME_GUIDES["pmsby"]');
+ assert.match(a.documents.en.join(' '),/life insurance/);assert.match(b.documents.en.join(' '),/accident insurance/);
+ assert.notEqual(a.documentsSourceUrl,b.documentsSourceUrl);
 });

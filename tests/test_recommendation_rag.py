@@ -50,4 +50,21 @@ class RecommendationRagTests(unittest.TestCase):
 
     def test_live_corpus_status(self):
         result=self.client.get("/knowledge-base-status").json()
-        self.assertEqual(result,{"passages":69,"schemes":36,"latest_review":"2026-12-29"})
+        self.assertEqual(result,{"passages": 81, "schemes": 43, "latest_review": "2026-12-29"})
+
+    def test_local_provider_remains_opt_in_and_auth_guarded(self):
+        env={"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"1","JANMITRA_RECOMMENDATION_GENERATION_TOKEN":"local-test-only",
+             "JANMITRA_RECOMMENDATION_PROVIDER":"local"}
+        source_rows=self.client.post("/recommendation-evidence",json=self.q).json()["sources"]
+        good=[r["id"] for r in reversed(source_rows)]
+        with patch.dict(os.environ,env),patch("backend.local_rag.synthesize_local",return_value=good) as local,patch.object(api,"aws_client") as aws:
+            self.assertEqual(self.client.post("/recommendation-evidence",json=self.q).json()["mode"],"retrieval")
+            local.assert_not_called()
+            result=self.client.post("/recommendation-evidence",json=self.q,headers={"Authorization":"Bearer local-test-only"}).json()
+            self.assertEqual(result["mode"],"model_selected")
+            self.assertEqual(result["claims"],[{"text":r["text"],"citations":[r["id"]]} for r in reversed(source_rows)])
+            aws.assert_not_called()
+            for bad in [good[:-1], [good[0]]*len(good), ["unknown"]+good[1:]]:
+                local.return_value=bad
+                fallback=self.client.post("/recommendation-evidence",json=self.q,headers={"Authorization":"Bearer local-test-only"}).json()
+                self.assertEqual(fallback["mode"],"retrieval")

@@ -221,7 +221,26 @@ def recommendation_evidence(data: RecommendationQuery, authorization: str | None
     if not enabled or not token or not authorization or not hmac.compare_digest(authorization, "Bearer " + token):
         return fallback
     try:
-        claims = validate_synthesis(synthesize_recommendation_bedrock(candidates, data.language), candidates)
+        provider = os.getenv("JANMITRA_RECOMMENDATION_PROVIDER", "bedrock")
+        if provider == "local":
+            if __package__:
+                from .local_rag import synthesize_local
+            else:
+                from local_rag import synthesize_local
+            order = synthesize_local(candidates, LANGUAGES[data.language])
+            sources = {r["id"]: r for r in candidates}
+            if not isinstance(order, list) or len(order) != len(sources) or any(
+                not isinstance(i, str) for i in order
+            ) or set(order) != set(sources):
+                return fallback
+            return {"mode": "model_selected", "claims": [
+                {"text": sources[i]["text"], "citations": [i]} for i in order
+            ], "sources": candidates}
+        elif provider == "bedrock":
+            raw = synthesize_recommendation_bedrock(candidates, data.language)
+        else:
+            return fallback
+        claims = validate_synthesis(raw, candidates)
         if claims:
             return {"mode": "generated", "claims": claims, "sources": candidates}
     except Exception as exc:

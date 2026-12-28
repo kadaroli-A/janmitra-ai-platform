@@ -1716,3 +1716,129 @@ Object.assign(SCHEME_GUIDES["tn-postmatric-adw"], {
     hi:["आधिकारिक UMIS डैशबोर्ड पर पंजीकरण के लिए कॉलेज छात्रवृत्ति प्रकोष्ठ से संपर्क करें।","कॉलेज प्रक्रिया से समुदाय और आय प्रमाणपत्र जमा करें।","कॉलेज जिला कल्याण अधिकारी को भेजता है। मंजूर फीस संस्थान और भत्ता विद्यार्थी खाते में जाता है; मौजूदा अवधि जाँचें।"]
   }
 });
+
+// Dec 29 public registration documents, separate from later claim paperwork.
+const CENTRAL_DOCUMENTS_DEC29 = {
+  "pmjjby": {
+    "documentsSourceUrl": "https://jansuraksha.gov.in/Files/PMJJBY/English/applicationform.pdf",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "PMJJBY consent-cum-declaration, pages 1–2",
+    "documents": {
+      "en": [
+        "Bank/post-office savings account details and IFSC",
+        "One accepted identity/KYC document such as Aadhaar, voter ID, driving licence, PAN or passport",
+        "Nominee details; guardian/appointee details if nominee is a minor",
+        "PMJJBY life insurance enrolment and signed consent for annual premium auto-debit; declaration of no duplicate enrolment",
+        "Confirm date of birth with bank, and obtain acknowledgement certificate; no non-accident death cover in the first 30 days of fresh/rejoining coverage"
+      ],
+      "ta": [
+        "வங்கி/அஞ்சலக சேமிப்புக் கணக்கு விவரம் மற்றும் IFSC",
+        "ஆதார், வாக்காளர் அட்டை, ஓட்டுநர் உரிமம், PAN அல்லது கடவுச்சீட்டு போன்ற ஏற்ற அடையாளச் சான்று ஒன்று",
+        "நியமனதாரர் விவரங்கள்; சிறுவர் எனில் பாதுகாவலர் விவரம்",
+        "PMJJBY ஆயுள் காப்பீடு பதிவு, ஆண்டு கட்டணம் தானாகப் பிடிக்க கையொப்ப ஒப்புதல்; இரட்டைப் பதிவு இல்லை என்ற உறுதி",
+        "வங்கியிடம் பிறந்த தேதியை உறுதி செய்து ஏற்புச் சான்று பெறவும்; புதிய/மறுபதிவின் முதல் 30 நாளில் விபத்தல்லாத இறப்புக்கு காப்பீடு இல்லை"
+      ],
+      "hi": [
+        "बैंक/डाकघर बचत खाता विवरण और IFSC",
+        "आधार, मतदाता ID, ड्राइविंग लाइसेंस, PAN या पासपोर्ट जैसा एक मान्य KYC प्रमाण",
+        "नामित व्यक्ति का विवरण; नाबालिग हो तो अभिभावक विवरण",
+        "PMJJBY जीवन बीमा नामांकन और वार्षिक प्रीमियम ऑटो-डेबिट सहमति; दोहरा पंजीकरण न होने की घोषणा",
+        "बैंक में जन्मतिथि सत्यापित कर पावती लें; नए/दोबारा नामांकन के पहले 30 दिन गैर-दुर्घटना मृत्यु पर कवर नहीं"
+      ]
+    }
+  },
+  "pmsby": {
+    "documentsSourceUrl": "https://jansuraksha.gov.in/files/pmsby/English/applicationform.pdf",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "PMSBY consent-cum-declaration, pages 1–2",
+    "documents": {
+      "en": [
+        "Bank/post-office savings account details and IFSC",
+        "One accepted identity/KYC document such as Aadhaar, voter ID, driving licence, PAN or passport",
+        "Nominee details; guardian/appointee details if nominee is a minor",
+        "PMSBY accident insurance enrolment and auto-debit consent; date of birth and any disability details asked on the form",
+        "No duplicate-enrolment declaration and bank acknowledgement; accident claim paperwork is separate from enrolment"
+      ],
+      "ta": [
+        "வங்கி/அஞ்சலக சேமிப்புக் கணக்கு விவரம் மற்றும் IFSC",
+        "ஆதார், வாக்காளர் அட்டை, ஓட்டுநர் உரிமம், PAN அல்லது கடவுச்சீட்டு போன்ற ஏற்ற அடையாளச் சான்று ஒன்று",
+        "நியமனதாரர் விவரங்கள்; சிறுவர் எனில் பாதுகாவலர் விவரம்",
+        "PMSBY விபத்துக் காப்பீடு பதிவு மற்றும் தானியங்கு கட்டண ஒப்புதல்; பிறந்த தேதி மற்றும் படிவத்தில் கேட்ட மாற்றுத்திறன் விவரங்கள்",
+        "இரட்டைப் பதிவு இல்லை என்ற உறுதி, வங்கி ஏற்பு; விபத்துக் கோரிக்கை ஆவணங்கள் பதிவிலிருந்து தனியானவை"
+      ],
+      "hi": [
+        "बैंक/डाकघर बचत खाता विवरण और IFSC",
+        "आधार, मतदाता ID, ड्राइविंग लाइसेंस, PAN या पासपोर्ट जैसा एक मान्य KYC प्रमाण",
+        "नामित व्यक्ति का विवरण; नाबालिग हो तो अभिभावक विवरण",
+        "PMSBY दुर्घटना बीमा नामांकन व ऑटो-डेबिट सहमति; जन्मतिथि और फॉर्म में पूछे दिव्यांगता विवरण",
+        "दोहरा पंजीकरण न होने की घोषणा व बैंक पावती; दुर्घटना दावा दस्तावेज नामांकन से अलग हैं"
+      ]
+    }
+  },
+  "tn-uyegp": {
+    "documentsSourceUrl": "https://msmeonline.tn.gov.in/uyegp/pdf/Dos_Donot.pdf#page=1",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Online filing instructions, DOs 3 and 6; DIC may require additional documents",
+    "documents": {
+      "en": [
+        "School transfer certificate or qualification record sheet",
+        "Ration card / residence evidence",
+        "Community certificate where applicable",
+        "Scan passport-size photo in JPEG under 50 KB",
+        "New business project report and vendor quotation; confirm current income evidence and special-category checklist with DIC"
+      ],
+      "ta": [
+        "பள்ளி மாற்றுச் சான்று அல்லது கல்வித் தகுதிச் சான்று",
+        "குடும்ப அட்டை / இருப்பிடச் சான்று",
+        "பொருந்தும் சமூகச் சான்று",
+        "50 KB-க்கு குறைந்த JPEG பாஸ்போர்ட் புகைப்படம்",
+        "புதிய தொழில் திட்ட அறிக்கை மற்றும் விலைப்புள்ளி; நடப்பு வருமானம், சிறப்புப் பிரிவு சான்றுகளை DIC-யில் உறுதி செய்யவும்"
+      ],
+      "hi": [
+        "स्कूल ट्रांसफर या योग्यता रिकॉर्ड",
+        "राशन कार्ड / निवास प्रमाण",
+        "लागू समुदाय प्रमाणपत्र",
+        "50 KB से कम JPEG पासपोर्ट फोटो",
+        "नई व्यवसाय परियोजना रिपोर्ट व कोटेशन; वर्तमान आय और विशेष श्रेणी प्रमाण DIC से जाँचें"
+      ]
+    }
+  },
+  "pm-svanidhi": {
+    "documentsSourceUrl": "https://ncs.gov.in/pmStreetVendorScheme",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Documents to keep ready, NCS ministry guidance",
+    "documents": {
+      "en": [
+        "Certificate of Vending, vendor ID, ULB/TVC Letter of Recommendation (LoR), or survey reference number; if none, use official LoR-cum-loan route",
+        "If seeking LoR: vendor association membership, prior assistance or other genuine vending evidence",
+        "Aadhaar, active mobile, accepted KYC, recent photo and address details",
+        "Bank account and IFSC; passbook or cancelled cheque if lender asks",
+        "Vending location and activity details as requested — official portal only"
+      ],
+      "ta": [
+        "விற்பனைச் சான்று, வியாபாரி அட்டை, உள்ளாட்சி/TVC பரிந்துரைக் கடிதம் (LoR) அல்லது கணக்கெடுப்பு எண்; இல்லையெனில் LoR-உடன் கடன் வழி",
+        "LoR தேவைப்பட்டால் வியாபாரி சங்க பதிவு, முந்தைய உதவி அல்லது உண்மையான விற்பனைச் சான்று",
+        "ஆதார், செயலில் உள்ள கைபேசி, ஏற்ற KYC, சமீபத்திய புகைப்படம் மற்றும் முகவரி",
+        "வங்கிக் கணக்கு மற்றும் IFSC; வங்கி கேட்டால் புத்தகம் அல்லது ரத்து காசோலை",
+        "கேட்கப்படும் விற்பனை இடம் மற்றும் தொழில் விவரங்கள் — அரசு தளத்தில் மட்டும்"
+      ],
+      "hi": [
+        "विक्रय प्रमाणपत्र, विक्रेता ID, ULB/TVC अनुशंसा पत्र (LoR) या सर्वे संदर्भ नंबर; न हो तो LoR-सह-ऋण मार्ग",
+        "LoR के लिए विक्रेता संघ सदस्यता, पूर्व सहायता या वास्तविक विक्रय प्रमाण",
+        "आधार, सक्रिय मोबाइल, स्वीकार्य KYC, हाल का फोटो और पता",
+        "बैंक खाता और IFSC; बैंक मांगे तो पासबुक या रद्द चेक",
+        "मांगे गए विक्रय स्थल और गतिविधि विवरण — केवल सरकारी पोर्टल"
+      ]
+    }
+  }
+};
+for (const [id, update] of Object.entries(CENTRAL_DOCUMENTS_DEC29)) {if(!SCHEME_GUIDES[id])throw Error("Unknown scheme "+id);Object.assign(SCHEME_GUIDES[id],update);}
+Object.assign(SCHEME_GUIDES["pm-svanidhi"], {sourceUrl:"https://ncs.gov.in/pmStreetVendorScheme",apply:{
+en:["Choose Apply for Loan, or LoR-cum-Loan if you lack vending proof.","Verify mobile and complete vending proof and Aadhaar KYC on the official portal.","Submit vending and bank details. The urban local body verifies and lender decides."],
+ta:["விற்பனைச் சான்று இருந்தால் கடன் விண்ணப்பம்; இல்லையெனில் LoR-உடன் கடன் வழி தேர்ந்தெடுக்கவும்.","அரசு தளத்தில் கைபேசி, விற்பனைச் சான்று மற்றும் ஆதார் KYC உறுதிசெய்யவும்.","விற்பனை, வங்கி விவரங்களை அளிக்கவும்; உள்ளாட்சி சரிபார்த்து வங்கி முடிவெடுக்கும்."],
+hi:["विक्रय प्रमाण हो तो ऋण आवेदन, न हो तो LoR-सह-ऋण चुनें।","आधिकारिक पोर्टल पर मोबाइल, विक्रय प्रमाण और आधार KYC सत्यापित करें।","विक्रय और बैंक विवरण जमा करें; स्थानीय निकाय सत्यापित व बैंक निर्णय करता है।"]
+}});

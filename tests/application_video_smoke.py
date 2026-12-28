@@ -14,6 +14,7 @@ SOURCES={
     'pm-kisan':'https://www.youtube.com/watch?v=tZwNxI36kU4',
     'tn-first-graduate':'https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx',
     'pm-matru-vandana':'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html',
+    'e-shram-registration':'https://www.youtube.com/watch?v=xiFIAkMycC4',
 }
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('JANMITRA_TEST_CHROMIUM'),args=['--no-sandbox','--disable-gpu'])
@@ -108,5 +109,5 @@ with sync_playwright() as p:
         assert card.locator('.application-video-guide,video,iframe').count()==0
         assert len(requests)==before
         page.close()
-        print(f'PASS {lang}: NSP source MP4 + YouTube routing; seven source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
+        print(f'PASS {lang}: NSP source MP4 + YouTube routing; eight source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
     browser.close()
