@@ -1059,7 +1059,7 @@ function getReasoningSteps(profile, lang) {
     if (profile.age) steps.push({ icon: '🎂', text: lang === 'hi' ? `<strong>उम्र विश्लेषण:</strong> ${profile.age} वर्ष — उम्र-आधारित फ़िल्टर लागू किए जा रहे हैं।` : lang === 'ta' ? `<strong>வயது பகுப்பாய்வு:</strong> ${profile.age} வயது — வயது சார்ந்த வடிகட்டிகள் பயன்படுத்தப்படுகின்றன.` : `<strong>Age analysis:</strong> ${profile.age} years — applying age-based eligibility filters.`, status: 'success' });
     if (profile.occupation) { const occLabel = getOccupationLabel(profile.occupation, lang); steps.push({ icon: '💼', text: lang === 'hi' ? `<strong>व्यवसाय विश्लेषण:</strong> ${occLabel} — व्यवसाय-विशिष्ट योजनाओं की जांच हो रही है।` : lang === 'ta' ? `<strong>தொழில் பகுப்பாய்வு:</strong> ${occLabel} — தொழில் சார்ந்த திட்டங்கள் சரிபார்க்கப்படுகின்றன.` : `<strong>Occupation analysis:</strong> ${occLabel} — checking occupation-specific schemes.`, status: 'success' }); }
     if (profile.gender) steps.push({ icon: '👤', text: lang === 'hi' ? `<strong>लिंग जांच:</strong> ${profile.gender === 'female' ? 'महिला' : profile.gender === 'male' ? 'पुरुष' : 'अन्य / नहीं बताया'} — लिंग-विशिष्ट योजनाएं शामिल की जा रही हैं।` : lang === 'ta' ? `<strong>பாலின சரிபார்ப்பு:</strong> ${profile.gender === 'female' ? 'பெண்' : profile.gender === 'male' ? 'ஆண்' : 'மற்றவை / கூறவில்லை'} — பாலின-குறிப்பிட்ட திட்டங்கள் சேர்க்கப்படுகின்றன.` : `<strong>Gender check:</strong> ${profile.gender === 'female' ? 'Female' : profile.gender === 'male' ? 'Male' : 'Other / not specified'} — including gender-specific schemes.`, status: 'success' });
-    steps.push({ icon: '🔍', text: lang === 'hi' ? `<strong>डेटाबेस मिलान:</strong> ${Object.keys(VERIFIED_SCHEMES).length} नमूना योजनाओं से मिलान किया जा रहा है...` : lang === 'ta' ? `<strong>தரவுத்தள ஒப்பீடு:</strong> ${Object.keys(VERIFIED_SCHEMES).length} மாதிரித் திட்டங்களுடன் ஒப்பிடப்படுகிறது...` : `<strong>Database matching:</strong> Matching against ${Object.keys(VERIFIED_SCHEMES).length} sample catalog entries...`, status: 'processing' });
+    steps.push({ icon: '🔍', text: lang === 'hi' ? `<strong>डेटाबेस मिलान:</strong> ${Object.keys(VERIFIED_SCHEMES).length} सूचीबद्ध योजनाओं से प्रासंगिक रिकॉर्ड खोजे जा रहे हैं...` : lang === 'ta' ? `<strong>தரவுத்தள ஒப்பீடு:</strong> ${Object.keys(VERIFIED_SCHEMES).length} பட்டியல் திட்டங்களிலிருந்து பொருத்தமான பதிவுகள் தேடப்படுகின்றன...` : `<strong>Database matching:</strong> Retrieving relevant records from ${Object.keys(VERIFIED_SCHEMES).length} catalog entries...`, status: 'processing' });
     steps.push({ icon: '⚙️', text: lang === 'hi' ? '<strong>पात्रता गणना:</strong> नियम-आधारित तर्क इंजन चल रहा है।' : lang === 'ta' ? '<strong>தகுதி கணக்கீடு:</strong> விதி அடிப்படையிலான தர்க்க இயந்திரம் இயங்குகிறது.' : '<strong>Eligibility computation:</strong> Rule-based reasoning engine running.', status: 'processing' });
     steps.push({ icon: '✅', text: lang === 'hi' ? '<strong>विश्लेषण पूरा!</strong> परिणाम तैयार हैं।' : lang === 'ta' ? '<strong>பகுப்பாய்வு முடிந்தது!</strong> முடிவுகள் தயார்.' : '<strong>Analysis complete!</strong> Results are ready.', status: 'success' });
     return steps;
@@ -1079,14 +1079,18 @@ function addReasoningStep(step) {
 
 function evaluateDemoSchemes(profile, lang) {
     const eligible = [], notEligible = [], needsInfo = [], verifyOfficial = [];
-    for (const [id, scheme] of Object.entries(VERIFIED_SCHEMES)) {
+    const candidates = typeof RecommendationRetrieval === 'undefined'
+        ? Object.entries(VERIFIED_SCHEMES).map(([id,scheme])=>({id,scheme,retrieval:null}))
+        : RecommendationRetrieval.retrieve(profile, VERIFIED_SCHEMES,
+            typeof JANMITRA_OFFICIAL_EVIDENCE === 'undefined' ? [] : JANMITRA_OFFICIAL_EVIDENCE);
+    for (const {id,scheme,retrieval} of candidates) {
         if (scheme.browseOnly) continue;
         const result = checkEligibility(profile, scheme, lang);
         const bucket = result.status === 'need_more_info' ? needsInfo :
             result.status === 'verify_official' ? verifyOfficial : result.eligible ? eligible : notEligible;
-        bucket.push({ scheme, result, id });
+        bucket.push({ scheme, result, id, retrieval });
     }
-    return { eligible, notEligible, needsInfo, verifyOfficial, profile };
+    return { eligible, notEligible, needsInfo, verifyOfficial, profile, catalogCount:candidates.length, evaluatedCount:eligible.length+notEligible.length+needsInfo.length+verifyOfficial.length };
 }
 
 const RESULT_COPY = {
@@ -1772,6 +1776,38 @@ function makeMissingSchemeSection(lang, edit) {
     return details;
 }
 
+const RECOMMENDATION_COPY = {
+ en:{title:'Official evidence for this recommendation',role:'Occupation-specific record',state:'State-specific record',generic:'General catalogue record',note:'Evidence describes scheme rules, not your eligibility approval.',fallback:'Curated catalogue summary only; no additional passage has been indexed for this scheme yet.',source:'Read official source',checked:'Checked',flow:'Relevant scheme records are retrieved first; eligibility rules still check every screenable record.'},
+ ta:{title:'இந்தப் பரிந்துரைக்கான அரசு ஆதாரம்',role:'தொழில் சார்ந்த பதிவு',state:'மாநிலம் சார்ந்த பதிவு',generic:'பொதுத் திட்டப் பதிவு',note:'ஆதாரம் திட்ட விதிகளை விளக்குகிறது; இது உங்கள் தகுதிக்கான அரசு ஒப்புதல் அல்ல.',fallback:'தொகுக்கப்பட்ட திட்ட விவரம் மட்டும்; இத்திட்டத்திற்கு கூடுதல் ஆதாரப் பகுதி இன்னும் சேர்க்கப்படவில்லை.',source:'அரசு ஆதாரத்தைப் பாருங்கள்',checked:'சரிபார்த்த நாள்',flow:'பொருத்தமான திட்டப் பதிவுகள் முதலில் தேடப்படும்; தகுதி விதிகள் சரிபார்க்கக்கூடிய அனைத்துப் பதிவுகளையும் பரிசோதிக்கும்.'},
+ hi:{title:'इस सुझाव का आधिकारिक प्रमाण',role:'व्यवसाय-विशिष्ट रिकॉर्ड',state:'राज्य-विशिष्ट रिकॉर्ड',generic:'सामान्य योजना रिकॉर्ड',note:'प्रमाण योजना नियम बताता है, आपकी पात्रता की मंजूरी नहीं।',fallback:'क्यूरेटेड योजना सारांश मात्र; इस योजना का अतिरिक्त प्रमाण अंश अभी सूचीबद्ध नहीं है।',source:'आधिकारिक स्रोत पढ़ें',checked:'जाँचा',flow:'प्रासंगिक योजना रिकॉर्ड पहले खोजे जाते हैं; पात्रता नियम सभी जाँचयोग्य रिकॉर्ड पर चलते हैं।'}
+};
+function makeRecommendationEvidence(scheme,result,retrieval,lang,expanded=false) {
+    const copy=RECOMMENDATION_COPY[lang]||RECOMMENDATION_COPY.en;
+    const details=document.createElement(expanded?'section':'details'); details.className='recommendation-evidence';
+    details.dataset.schemeId=scheme.id;
+    const summary=document.createElement(expanded?'h4':'summary');summary.textContent=copy.title;
+    const context=document.createElement('p');context.className='recommendation-context';
+    context.textContent=[retrieval?.roleMatch&&copy.role,retrieval?.stateMatch&&copy.state].filter(Boolean).join(' · ')||copy.generic;
+    const note=document.createElement('p');note.className='recommendation-note';note.textContent=copy.note;
+    const rows=typeof RecommendationRetrieval==='undefined'?[]:RecommendationRetrieval.evidenceFor(retrieval,result,lang);
+    details.dataset.evidenceKind=rows.length?'indexed':'catalog';
+    details.append(summary,context,note);
+    if(rows.length){
+        for(const row of rows){
+            const block=document.createElement('div');block.className='recommendation-passage';
+            const text=document.createElement('p');text.textContent=row.summary;
+            const source=document.createElement('a');source.className='recommendation-source';source.href=row.url;source.target='_blank';source.rel='noopener noreferrer';
+            source.textContent=copy.source+' · '+row.section+' · '+copy.checked+' '+row.checked;
+            block.append(text,source);details.appendChild(block);
+        }
+    }else{
+        const p=document.createElement('p');p.textContent=copy.fallback;details.appendChild(p);
+        const guide=typeof SCHEME_GUIDES==='undefined'?null:SCHEME_GUIDES[scheme.id];
+        const url=result?.unchecked_fields?.includes('seniorPmjay')?'https://beneficiary.nha.gov.in/':safePublicUrl(guide?.sourceUrl)||schemeWebsiteUrl(scheme,scheme.officialUrl,result);
+        if(url){const a=document.createElement('a');a.className='recommendation-source';a.href=url;a.textContent=copy.source;a.target='_blank';a.rel='noopener noreferrer';details.appendChild(a);}
+    }
+    return details;
+}
 function fillPersonalizedCards(el, entries, lang) {
     const copy = resultCopy(lang);
     el.replaceChildren();
@@ -1781,7 +1817,7 @@ function fillPersonalizedCards(el, entries, lang) {
         empty.textContent = copy.empty;
         el.appendChild(empty);
     }
-    for (const { id, scheme, result } of entries) {
+    for (const { id, scheme, result, retrieval } of entries) {
         const card = document.createElement('article');
         card.className = 'scheme-card-realistic personalized-scheme-card';
         const body = document.createElement('div');
@@ -1816,7 +1852,7 @@ function fillPersonalizedCards(el, entries, lang) {
         listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
         actions.append(guide, listen);
         if (typeof CitizenDashboard !== "undefined") actions.appendChild(CitizenDashboard.makeSave(scheme,lang));
-        body.append(category, title, badge, description, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), actions);
+        body.append(category, title, badge, description, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), makeRecommendationEvidence(scheme,result,retrieval,lang), actions);
         const image = makeSchemeImage(scheme, lang);
         if (image) card.appendChild(image);
         const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
@@ -1889,6 +1925,10 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     edit.textContent = copy.edit;
     edit.onclick = () => { navigateToPage(2); selectInputMode('manual', false); document.getElementById('input-age')?.focus(); };
     container.append(title, notice, makeResultSummary(entries,lang));
+    const sourceFlow=document.createElement('p');sourceFlow.className='recommendation-flow';
+    const counts=({en:(a,b)=>a+' rule-checked · '+b+' catalogue-only',ta:(a,b)=>a+' தகுதி சரிபார்ப்பு · '+b+' பட்டியல் மட்டும்',hi:(a,b)=>a+' नियम-जाँच · '+b+' केवल सूची'})[lang]||((a,b)=>a+' rule-checked · '+b+' catalogue-only');
+    sourceFlow.textContent=(RECOMMENDATION_COPY[lang]||RECOMMENDATION_COPY.en).flow+' '+counts(analysisResults.evaluatedCount,analysisResults.catalogCount-analysisResults.evaluatedCount)+'.';
+    container.appendChild(sourceFlow);
     const followUp = makeSmartFollowUp(lang);
     if (followUp) container.appendChild(followUp);
     container.appendChild(cards);
@@ -2237,7 +2277,8 @@ function renderGuideContent(scheme, result, profile, lang) {
         const statements = [overview.textContent, ...Array.from(breakdown.querySelectorAll('.criterion-row')).map(row => row.innerText), guideCopy(lang).note];
         speakGuideSequence(statements,lang);
     });
-    eligibilitySection.replaceChildren(eligibilityHeading,overview,listenEligibility,makeApplicationStatus(scheme,lang),breakdown);
+    const retrieval=personalizedSchemes().find(e=>e.id===scheme.id)?.retrieval;
+    eligibilitySection.replaceChildren(eligibilityHeading,overview,listenEligibility,makeApplicationStatus(scheme,lang),breakdown,makeRecommendationEvidence(scheme,result,retrieval,lang,true));
     document.querySelector('#guide-eligibility details').open = true;
     const how = document.getElementById('guide-how-to-apply-content');
     const source = document.createElement('a');

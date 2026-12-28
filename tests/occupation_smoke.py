@@ -43,6 +43,20 @@ with sync_playwright() as p:
     assert page.evaluate("analysisResults.profile.parentBoardEducation") is None
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='tn-uwwb-spectacles').result.eligible") is False
     assert page.evaluate("analysisResults.verifyOfficial.find(e=>e.id==='pm-viksit-bharat-rozgar').result.eligible") is False
+    card=page.locator("#eligible-cards-page4 .personalized-scheme-card").filter(has_text="Unorganised Workers Board Spectacles Assistance")
+    evidence=card.locator(".recommendation-evidence")
+    assert evidence.get_attribute("data-evidence-kind")=="indexed"
+    evidence.locator("summary").click()
+    assert "one spectacles benefit" in evidence.inner_text().lower()
+    assert evidence.locator("a.recommendation-source").first.get_attribute("href")=="https://tnuwwb.tn.gov.in/claims/login"
+    assert "not your eligibility approval" in evidence.inner_text()
+    assert "rule-checked" in page.locator(".recommendation-flow").inner_text()
+    assert page.locator("#eligible-title-page4").is_visible()
+    card.locator(".scheme-guide-button").click()
+    page.locator("#guide-eligibility .recommendation-evidence").wait_for()
+    assert page.locator("#guide-eligibility .recommendation-evidence").get_attribute("data-evidence-kind")=="indexed"
+    assert "Official evidence" in page.locator("#guide-eligibility .recommendation-evidence").inner_text()
+    print("PASS: official evidence in main recommended card and guide, source link and no approval claim")
     assert not errors,errors
     print("PASS: all twelve role-specific form routes, stale government answer excluded, employee eligibility and official-only verification")
     b.close()

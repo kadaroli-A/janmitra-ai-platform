@@ -333,3 +333,13 @@ html { scroll-behavior: auto; }
 .scheme-official-image { height: clamp(8rem, 40vw, 13rem); max-height:none; object-fit:contain; }
 .scheme-catalog-groups { overflow-anchor:none; }
 .catalog-application-guide > summary { min-height:44px; padding-block:.55rem; touch-action:manipulation; scroll-margin-block:2rem; }
+
+/* Source evidence stays collapsed in results; full details on the guide. */
+.recommendation-evidence{border:1px solid #bfd4c6;border-radius:10px;background:#f6fbf7;padding:.65rem .75rem;margin:.65rem 0;font-size:.88rem;line-height:1.6;color:#183e2b;overflow-wrap:anywhere}
+.recommendation-evidence summary,.recommendation-evidence h4{font-weight:700;cursor:pointer;color:#1d5337}
+.recommendation-evidence p{margin:.4rem 0}
+.recommendation-context{font-weight:600}
+.recommendation-note,.recommendation-flow{color:#4d6554;font-size:.86rem;line-height:1.6}
+.recommendation-flow{margin:.6rem 0 1rem}
+.recommendation-passage{border-top:1px solid #d4e5d9;padding-top:.4rem;margin-top:.4rem}
+.recommendation-source{display:inline-block;text-decoration:underline;color:#17613a;font-weight:600}

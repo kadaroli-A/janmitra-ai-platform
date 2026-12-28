@@ -37,7 +37,18 @@ function makeSmartFollowUp(lang) {
     if (!analysisResults) return null;
     const options = new Map(), copy=citizenCopy(lang);
     // Required missing criteria first; optional facts are asked only for a relevant match.
-    for (const entry of [...relevantMissingSchemes(), ...personalizedSchemes()]) {
+    // Retrieval ranks display candidates, not the established missing-field
+    // question sequence. Preserve the catalogue-order tie break within each
+    // original decision bucket so an optional question cannot jump ahead.
+    const order = new Map(Object.keys(VERIFIED_SCHEMES).map((id,i)=>[id,i]));
+    const originalOrder = (a,b) => (order.get(a.id)??Infinity)-(order.get(b.id)??Infinity);
+    const matched = personalizedSchemes();
+    const followupEntries = [
+        ...relevantMissingSchemes().slice().sort(originalOrder),
+        ...matched.filter(e=>e.result.status==='eligible').sort(originalOrder),
+        ...matched.filter(e=>e.result.status==='verify_official').sort(originalOrder)
+    ];
+    for (const entry of followupEntries) {
         for (const criterion of entry.result.criterion_results || []) {
             const f = FOLLOW_FIELDS[criterion.field], source = f && document.getElementById('input-'+f.id);
             if(criterion.status !== 'missing' || !source || source.disabled || skippedFollowUps.has(criterion.field) ||

@@ -12,7 +12,7 @@ function harness(){
         document:{addEventListener(){},getElementById(id){return id==='voice-status-css'?{}:null}},
         URL,console,setTimeout,clearTimeout
     });
-    for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-guides','i18n','scheme-images','tamil-prompts','evidence-index','citizen-tools','app']){
+    for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-guides','i18n','scheme-images','tamil-prompts','evidence-index','recommendation-retrieval','citizen-tools','app']){
         vm.runInContext(fs.readFileSync(path.join(__dirname,'../frontend',name+'.js'),'utf8'),ctx);
     }
     const read=expression=>vm.runInContext(expression,ctx);

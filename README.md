@@ -75,6 +75,8 @@ python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 
 The local chatbot retrieves reviewed primary-source passage summaries by exact scheme and question topic from `frontend/evidence-index.js`, which is shared with the backend. Each passage has a government source URL, section, check date and English/Tamil/Hindi summaries. Fifteen schemes currently have 32 additional reviewed passages; the remaining catalog continues to use its existing reviewed guidance. Fee and deadline facts are shown only where their particular source supports them; unknown facts remain unknown. Retrieval never changes the eligibility decision or checks government records.
 
+**Main recommendation flow:** the reviewed catalogue now acts as a local retrieval index. A coarse state and occupation query prioritizes relevant records, then the unchanged deterministic eligibility engine checks every screenable scheme (including lower-priority candidates). No candidate is discarded by retrieval; browse-only records remain discoverable in the catalogue but not treated as personalized eligibility. Each personalized card and guide displays the applicable official evidence passage and section/date when indexed, or an explicitly labelled curated catalogue source when it is not. The query and results stay in the browser and are not sent to a model. This is structured retrieval plus rule-based recommendation, not live vector search or full generative RAG.
+
 The optional local API `POST /evidence-answer` accepts only public scheme ID, topic and language. It rejects arbitrary user text and profile fields. Example:
 
 ```json
