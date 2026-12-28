@@ -7288,5 +7288,80 @@ const SCHEME_EXPANSION = [
     "hi": "सामान्य ग्रामीण महिला SHG मार्ग, गरीब/कमजोर परिवार सत्यापन, समूह और स्थानीय मिशन/बैंक नियम"
   },
   "verifiedOn": "2026-12-29"
+},
+{
+  "id": "tn-annan-seer",
+  "state": "tamil_nadu",
+  "category": "women",
+  "criteria": {
+    "minAge": 18,
+    "gender": "female",
+    "maxAnnualIncome": 250000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
+  "statusSourceUrl": "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
+  "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Application process; Gazette GO 29 exception handling",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "annan seer",
+    "annan seer thittam",
+    "அண்ணன் சீர்"
+  ],
+  "name": {
+    "en": "Annan Seer marriage assistance",
+    "ta": "அண்ணன் சீர் திருமண உதவி",
+    "hi": "अन्नन सीर विवाह सहायता"
+  },
+  "description": {
+    "en": "Eligible brides receive an 8-gram 22-karat gold coin and silk saree. Special published application window: marriages 5 October 2026–15 January 2027 can apply through 15 January 2027. Marriage-specific exclusions and verification apply.",
+    "ta": "தகுதியான மணமகளுக்கு 8 கிராம் 22 காரட் தங்க நாணயம் மற்றும் பட்டுப்புடவை. சிறப்பு விண்ணப்ப வாய்ப்பு: 5 அக்டோபர் 2026–15 ஜனவரி 2027 திருமணங்களுக்கு 15 ஜனவரி 2027 வரை. திருமணம் சார்ந்த விலக்கு/சரிபார்ப்பு உண்டு.",
+    "hi": "पात्र वधू को 8 ग्राम 22 कैरेट सोने का सिक्का और रेशमी साड़ी। विशेष प्रकाशित आवेदन अवधि: 5 अक्टूबर 2026–15 जनवरी 2027 के विवाह हेतु 15 जनवरी 2027 तक। विवाह संबंधी अपवर्जन व सत्यापन लागू।"
+  },
+  "documents": {
+    "en": [
+      "Active family ration card listing bride",
+      "Aadhaar proof/authentication; Gazette GO 29 has exceptions when waiting for Aadhaar or authentication fails",
+      "Marriage invitation upload after preliminary eligibility check",
+      "Marriage registration in Tamil Nadu within 15 days of marriage; confirm additional current proofs at e-Sevai"
+    ],
+    "ta": [
+      "மணமகள் பெயர் உள்ள நடப்பு குடும்ப அட்டை",
+      "ஆதார் சான்று/சரிபார்ப்பு; ஆதார் நிலுவை அல்லது சரிபார்ப்பு தோல்விக்கு அரசிதழ் அரசாணை 29 விதிவிலக்கு",
+      "முதற்கட்ட தகுதி சரிபார்ப்புக்குப் பின் திருமண அழைப்பிதழ் பதிவேற்றம்",
+      "திருமணத்திற்கு 15 நாட்களில் தமிழக திருமணப் பதிவு; கூடுதல் நடப்பு சான்றுகளை இ-சேவையில் உறுதிசெய்யவும்"
+    ],
+    "hi": [
+      "वधू का नाम वाला सक्रिय परिवार राशन कार्ड",
+      "आधार प्रमाण/प्रमाणीकरण; आधार लंबित या असफल पर राजपत्र GO 29 में अपवाद",
+      "प्रारंभिक पात्रता जाँच के बाद विवाह निमंत्रण अपलोड",
+      "विवाह के 15 दिन में तमिलनाडु में पंजीकरण; अतिरिक्त प्रमाण ई-सेवा से जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Check marriage date and complete exclusions on the district official page.",
+      "Use a government e-Sevai centre or tnesevai.tn.gov.in; enter identity details only there.",
+      "Upload invitation if eligible and register marriage within 15 days in Tamil Nadu. If rejected, check official appeal mechanism."
+    ],
+    "ta": [
+      "திருமணத் தேதியையும் முழு விலக்கு விதிகளையும் மாவட்ட தளத்தில் பார்க்கவும்.",
+      "அரசு இ-சேவை மையம் அல்லது tnesevai.tn.gov.in வழி; அடையாள விவரத்தை அங்கு மட்டும் அளிக்கவும்.",
+      "தகுதியானால் அழைப்பிதழைப் பதிவேற்றி 15 நாட்களில் தமிழகத்தில் திருமணத்தை பதிவு செய்யவும்; நிராகரிக்கப்பட்டால் அரசு மேல்முறையீடு வழியைப் பார்க்கவும்."
+    ],
+    "hi": [
+      "जिला पृष्ठ पर विवाह तारीख व पूरी अपवर्जन सूची देखें।",
+      "सरकारी ई-सेवा केंद्र या tnesevai.tn.gov.in पर ही पहचान विवरण दें।",
+      "पात्र हों तो निमंत्रण अपलोड और 15 दिन में तमिलनाडु विवाह पंजीकरण करें; अस्वीकृति पर सरकारी अपील सुविधा देखें।"
+    ]
+  },
+  "verification": {
+    "en": "Marriage date, both legal ages, active PDS card, income, household exclusions, no prior marriage assistance and official verification",
+    "ta": "திருமணத் தேதி, இருவரின் சட்ட வயது, நடப்பு குடும்ப அட்டை, வருமானம், குடும்ப விலக்குகள், முன் திருமண உதவி இல்லாமை மற்றும் அரசு சரிபார்ப்பு",
+    "hi": "विवाह तारीख, दोनों की कानूनी आयु, सक्रिय राशन कार्ड, आय, परिवार अपवर्जन, पूर्व विवाह सहायता नहीं और आधिकारिक सत्यापन"
+  },
+  "verifiedOn": "2026-12-29"
 }
 ];

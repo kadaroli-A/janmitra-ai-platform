@@ -48,6 +48,14 @@ with sync_playwright() as p:
     assert "605602" not in dialog.inner_text()
     dialog.get_by_role("button",name="Official notices").click()
     assert "Cuddalore only" in dialog.inner_text()
+    assert "5 Oct 2026 to 15 Jan 2027" in dialog.inner_text()
+    assert "Other marriages follow" in dialog.inner_text()
+    dialog.locator('[data-plan-scheme="tn-annan-seer"]').first.click()
+    annan=dialog.locator("article").filter(has_text="Special application window").first
+    if annan.get_by_text("Set reminder 7 days before").count():
+        annan.get_by_text("Set reminder 7 days before").click()
+        assert annan.locator("input[type=date]").input_value()=="2027-01-08"
+    dialog.get_by_role("button",name="Official notices").click()
     assert "not new scheme launches" in dialog.inner_text()
     dialog.locator('[data-plan-scheme="tn-disability-student-scholarship"]').click()
     card=dialog.locator("article").filter(has_text="Cuddalore only").first

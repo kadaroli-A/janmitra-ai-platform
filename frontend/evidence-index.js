@@ -1856,5 +1856,366 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "NCS வழிகாட்டியில் தகுதியான சுயஉதவிக் குழுவிற்கு ₹20,000–₹30,000 சுழற்சி நிதி, குழுவிற்கு ₹2.5 லட்சம் வரை சமூக முதலீட்டு நிதி இயக்க விதிப்படி மதிப்பிடப்படும்; தனிநபருக்கான நேரடிப் பணமல்ல.",
       "hi": "NCS विवरण में पात्र SHG के लिए ₹20,000–₹30,000 रिवॉल्विंग फंड और प्रति SHG ₹2.5 लाख तक सामुदायिक निवेश निधि मिशन प्रक्रिया के अधीन है; ये समूह निधियाँ हैं, व्यक्तिगत नकद नहीं।"
     }
+  },
+  {
+    "scheme": "tamil-pudhalvan",
+    "id": "tp-school",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan",
+    "section": "Under this scheme / eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Boys who studied classes 6–12 in government schools or Tamil-medium government-aided schools and pursue a recognized first undergraduate, diploma or ITI course can seek assistance; verify school and college records.",
+      "ta": "அரசுப் பள்ளி அல்லது தமிழ் வழி அரசு உதவிபெறும் பள்ளியில் 6–12 வகுப்பு படித்து அங்கீகரிக்கப்பட்ட முதல் பட்டம், டிப்ளமோ அல்லது ITI படிக்கும் மாணவர்கள் உதவி கோரலாம்; பள்ளி/கல்லூரிப் பதிவை உறுதிசெய்யவும்.",
+      "hi": "कक्षा 6–12 सरकारी या तमिल-माध्यम सहायता प्राप्त स्कूल में पढ़े और मान्य प्रथम स्नातक, डिप्लोमा या ITI कोर्स के छात्र सहायता ले सकते हैं; स्कूल व कॉलेज रिकॉर्ड जाँचें।"
+    }
+  },
+  {
+    "scheme": "tamil-pudhalvan",
+    "id": "tp-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan",
+    "section": "DBT and scholarship conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹1,000 monthly by DBT until completion of the first higher-education course, subject to continued enrolment. Other scholarships and multiple eligible boys in the family are permitted.",
+      "ta": "முதல் உயர்கல்விப் படிப்பு முடியும் வரை தொடர்ந்து படிப்பதற்கு உட்பட்டு மாதம் ₹1,000 DBT; பிற உதவித்தொகையும் குடும்பத்தில் தகுதியான பல மாணவர்களும் அனுமதிக்கப்படுகின்றனர்.",
+      "hi": "पहला उच्च शिक्षा कोर्स पूरा होने तक निरंतर अध्ययन की शर्त पर ₹1,000 मासिक DBT; अन्य छात्रवृत्तियाँ और परिवार के कई पात्र छात्र अनुमत हैं।"
+    }
+  },
+  {
+    "scheme": "tamil-pudhalvan",
+    "id": "tp-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan",
+    "section": "UMIS and institution verification",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply through UMIS with college assistance. The department describes bonafide certification each 30 June and 31 December; those are verification dates, not application deadlines.",
+      "ta": "கல்லூரி உதவியுடன் UMIS மூலம் விண்ணப்பிக்கவும். துறை 30 ஜூன் மற்றும் 31 டிசம்பரில் கல்வி நிலையை உறுதி செய்வதாகக் கூறுகிறது; அவை விண்ணப்பக் கடைசி தேதிகள் அல்ல.",
+      "hi": "कॉलेज सहायता से UMIS पर आवेदन करें। विभाग 30 जून व 31 दिसंबर को बोनाफाइड सत्यापन बताता है; ये आवेदन की अंतिम तिथियाँ नहीं हैं।"
+    }
+  },
+  {
+    "scheme": "pudhumai-penn",
+    "id": "pp-rule",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://it.tn.gov.in/sites/default/files/2025-08/it_e_pn_2025_26.pdf#page=85",
+    "section": "IT Department policy note 2025–26, p.85",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Girls who completed classes 6–12 in government or fully aided Tamil-medium schools and enter UG, diploma or ITI courses may seek assistance irrespective of economic status, caste or religion.",
+      "ta": "அரசு அல்லது முழு அரசு உதவிபெறும் தமிழ் வழிப் பள்ளியில் 6–12 படித்து பட்டம்/டிப்ளமோ/ITI சேரும் மாணவிகளுக்கு பொருளாதாரம், சாதி, மதம் பாராமல் உதவி வழங்கப்படுகிறது.",
+      "hi": "सरकारी या पूर्ण सहायता प्राप्त तमिल-माध्यम स्कूल में कक्षा 6–12 पढ़कर UG, डिप्लोमा या ITI में प्रवेश लेने वाली छात्राओं को आय, जाति या धर्म से परे सहायता मिल सकती है।"
+    }
+  },
+  {
+    "scheme": "pudhumai-penn",
+    "id": "pp-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn",
+    "section": "First recognized higher education",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹1,000 monthly DBT while continuously pursuing the eligible first higher-education course; other scholarships and multiple eligible girls in a family may also qualify.",
+      "ta": "தகுதியான முதல் உயர்கல்வியை தொடர்ந்து படிக்கும்போது மாதம் ₹1,000 DBT; பிற உதவித்தொகை மற்றும் குடும்பத்தில் பல தகுதியான மாணவிகளும் அனுமதி.",
+      "hi": "पात्र प्रथम उच्च शिक्षा जारी रहने पर ₹1,000 मासिक DBT; अन्य छात्रवृत्तियाँ और परिवार की कई पात्र छात्राएँ भी अनुमत हैं।"
+    }
+  },
+  {
+    "scheme": "pudhumai-penn",
+    "id": "pp-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tils.tn.gov.in/schemes",
+    "section": "Government institute application checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The Tamil Nadu Institute of Labour Studies lists school-study and admission proof, community/income certificates, bank passbook and Aadhaar; apply via UMIS and confirm the actual checklist with your own college. This is an institute list, not independent income eligibility.",
+      "ta": "தமிழ்நாடு தொழிலாளர் கல்வி நிறுவனம் பள்ளி/சேர்க்கைச் சான்று, சமூக/வருமானச் சான்று, வங்கிப் புத்தகம், ஆதார் எனப் பட்டியலிடுகிறது; UMIS வழி விண்ணப்பித்து உங்கள் கல்லூரியில் உறுதிசெய்யவும். இது நிறுவனப் பட்டியல், வருமானத் தகுதி அல்ல.",
+      "hi": "तमिलनाडु श्रम अध्ययन संस्थान स्कूल अध्ययन व प्रवेश प्रमाण, समुदाय/आय प्रमाण, बैंक पासबुक व आधार बताता है; UMIS पर आवेदन कर अपने कॉलेज से सूची जाँचें। यह संस्थान की सूची है, आय पात्रता नहीं।"
+    }
+  },
+  {
+    "scheme": "tamil-pudhalvan",
+    "id": "tp-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tils.tn.gov.in/schemes",
+    "section": "Government institute application checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The Tamil Nadu Institute of Labour Studies lists school-study and admission proof, community/income certificates, bank passbook and Aadhaar; apply via UMIS and confirm the actual checklist with your own college. This is an institute list, not independent income eligibility.",
+      "ta": "தமிழ்நாடு தொழிலாளர் கல்வி நிறுவனம் பள்ளி/சேர்க்கைச் சான்று, சமூக/வருமானச் சான்று, வங்கிப் புத்தகம், ஆதார் எனப் பட்டியலிடுகிறது; UMIS வழி விண்ணப்பித்து உங்கள் கல்லூரியில் உறுதிசெய்யவும். இது நிறுவனப் பட்டியல், வருமானத் தகுதி அல்ல.",
+      "hi": "तमिलनाडु श्रम अध्ययन संस्थान स्कूल अध्ययन व प्रवेश प्रमाण, समुदाय/आय प्रमाण, बैंक पासबुक व आधार बताता है; UMIS पर आवेदन कर अपने कॉलेज से सूची जाँचें। यह संस्थान की सूची है, आय पात्रता नहीं।"
+    }
+  },
+  {
+    "scheme": "thozhi-hostel",
+    "id": "thozhi-book",
+    "topics": [
+      "benefit",
+      "apply"
+    ],
+    "url": "https://www.tnwwhcl.in/",
+    "section": "How it works",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government-backed paid accommodation for working women; select location and vacancy, complete verification, then pay the listed rent and deposit through the official portal. No free-room or availability guarantee.",
+      "ta": "பணிபுரியும் மகளிருக்கு அரசு ஆதரவு கட்டணத் தங்குமிடம்; இடம்/காலியிடம் தேர்ந்து சரிபார்த்து அதிகாரப்பூர்வ தளத்தில் வாடகை மற்றும் வைப்புத்தொகையைச் செலுத்தவும். இலவச அறை அல்லது காலியிடம் உத்தரவாதமல்ல.",
+      "hi": "कामकाजी महिलाओं हेतु सरकारी समर्थित सशुल्क आवास; स्थान व खाली बेड चुनें, सत्यापन के बाद आधिकारिक पोर्टल पर किराया व जमा दें। मुफ्त कमरा या उपलब्धता की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "thozhi-hostel",
+    "id": "thozhi-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnwwhcl.in/",
+    "section": "Choose & verify",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The booking portal requests an employer or institution letter and valid Aadhaar or government ID; the hostel rules require the original ID used at registration on check-in.",
+      "ta": "முன்பதிவு தளத்தில் பணியிடம்/கல்வி நிறுவனக் கடிதம் மற்றும் ஆதார் அல்லது அரசு அடையாளம் கேட்கப்படுகிறது; வருகையில் பதிவு செய்த அசல் அடையாளத்தை எடுத்துச் செல்லவும்.",
+      "hi": "बुकिंग पोर्टल नियोक्ता या संस्थान का पत्र व वैध आधार या सरकारी पहचान माँगता है; चेक-इन पर पंजीकरण में इस्तेमाल मूल पहचान लाएँ।"
+    }
+  },
+  {
+    "scheme": "thozhi-hostel",
+    "id": "thozhi-status",
+    "topics": [
+      "status"
+    ],
+    "url": "https://www.tnwwhcl.in/rules",
+    "section": "September 2026 hostel rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Room/bed allocation depends on availability. Reservation confirmations are generated between 8 AM and 8 PM; confirm current payment and cancellation terms on the official portal.",
+      "ta": "அறை/படுக்கை ஒதுக்கீடு காலியிடத்தைப் பொறுத்தது. முன்பதிவு உறுதிப்படுத்தல் காலை 8 முதல் இரவு 8 வரை; நடப்பு கட்டண/ரத்து விதிகளை தளத்தில் பாருங்கள்.",
+      "hi": "बेड आवंटन उपलब्धता पर निर्भर है। आरक्षण पुष्टि सुबह 8 से रात 8 बजे के बीच बनती है; वर्तमान भुगतान व रद्द नियम पोर्टल पर जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-sewing-machine",
+    "id": "bc-sew-rules",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/51",
+    "section": "Free motorized sewing machine",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC applicants aged 20–45 need tailoring knowledge and annual parental income within ₹1 lakh. Both men and women may apply; widows/deserted women may apply; prior recipients may apply after 7 years.",
+      "ta": "BC/MBC/DNC 20–45 வயதினர், தையல் அறிவு, பெற்றோர் ஆண்டு வருமானம் ₹1 லட்சம் வரை தேவை. ஆண்/பெண், விதவை/கைவிடப்பட்ட பெண்களும் விண்ணப்பிக்கலாம்; முன்பு பெற்றோர் 7 ஆண்டுக்குப் பிறகு விண்ணப்பிக்கலாம்.",
+      "hi": "BC/MBC/DNC आवेदक 20–45 वर्ष, सिलाई ज्ञान और अभिभावक वार्षिक आय ₹1 लाख तक हो। पुरुष, महिला, विधवा/परित्यक्ता आवेदन कर सकते हैं; पूर्व लाभार्थी 7 वर्ष बाद आवेदन कर सकते हैं।"
+    }
+  },
+  {
+    "scheme": "tn-bc-sewing-machine",
+    "id": "bc-sew-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/51",
+    "section": "Supply of sewing machines",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The benefit is a motorized sewing machine, not cash. Current stock, selection, application form and exact documents must be confirmed with the district BC welfare office.",
+      "ta": "உதவி மோட்டார் தையல் இயந்திரம்; பணம் அல்ல. தற்போதைய இருப்பு, தேர்வு, விண்ணப்பம், ஆவணத்தை மாவட்ட பிற்படுத்தப்பட்டோர் நல அலுவலகத்தில் உறுதிசெய்யவும்.",
+      "hi": "लाभ मोटर सिलाई मशीन है, नकद नहीं। वर्तमान स्टॉक, चयन, फॉर्म और दस्तावेज़ जिला BC कल्याण कार्यालय से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "bc-hostel-rules",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/7",
+    "section": "School and college hostel eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "School hostel covers classes 4–12; college hostel diploma, UG and PG. Parental annual income must not exceed ₹2 lakh; usual distance is over 8 km, but girls are exempt from this distance rule. Special routes and reservation apply.",
+      "ta": "பள்ளி விடுதி 4–12 வகுப்பு; கல்லூரி விடுதி டிப்ளமோ, UG, PG. பெற்றோர் ஆண்டு வருமானம் ₹2 லட்சம் வரை; பொதுவாக தூரம் 8 கிமீக்கு மேல், மாணவிகளுக்கு தூர விதிவிலக்கு. சிறப்புப் பிரிவு/இடஒதுக்கீடு உள்ளது.",
+      "hi": "स्कूल छात्रावास कक्षा 4–12 और कॉलेज छात्रावास डिप्लोमा, UG, PG हेतु। अभिभावक आय ₹2 लाख तक; सामान्य दूरी 8 किमी से अधिक, छात्राओं पर दूरी शर्त लागू नहीं। विशेष मार्ग और आरक्षण हैं।"
+    }
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "bc-hostel-benefit",
+    "topics": [
+      "benefit",
+      "apply"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/7",
+    "section": "Objectives and official contact",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Admitted students receive free boarding and lodging. Contact District Backward Classes and Minorities Welfare Officer or hostel warden/matron for application, current seats and accepted proof.",
+      "ta": "சேர்க்கப்பட்ட மாணவர்களுக்கு இலவச உணவு, தங்குமிடம். விண்ணப்பம், தற்போதைய இடங்கள், ஏற்கப்படும் சான்றுக்காக மாவட்ட பிற்படுத்தப்பட்டோர் மற்றும் சிறுபான்மையினர் நல அலுவலர் அல்லது விடுதி காப்பாளரை அணுகவும்.",
+      "hi": "प्रवेशित छात्रों को निःशुल्क भोजन व आवास। आवेदन, वर्तमान सीट और प्रमाण हेतु जिला BC/अल्पसंख्यक कल्याण अधिकारी या छात्रावास वार्डन से संपर्क करें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "bc-hostel-exceptions",
+    "topics": [
+      "eligibility",
+      "documents"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/7",
+    "section": "Special admissions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The department provides special seats for children of camp-resident Tamil refugees and 4% seats for differently abled students; rescued bonded-labour children have unconditional admission. Specified Kerala-border plantation workers' children in Theni can use parental declaration in place of community/income certificates. Confirm applicable route.",
+      "ta": "முகாமில் தமிழர் அகதி குழந்தைகளுக்கு கூடுதல் இடங்களும் மாற்றுத்திறனாளி மாணவர்களுக்கு 4% இடங்களும் உள்ளன; மீட்கப்பட்ட கொத்தடிமை குழந்தைகளுக்கு நிபந்தனையற்ற சேர்க்கை. தேனியில் குறிப்பிட்ட கேரள எல்லை தோட்டத் தொழிலாளர் குழந்தைகளுக்கு சமூக/வருமானச் சான்றுக்குப் பதில் பெற்றோர் அறிவிப்பு; பொருந்தும் வழியை உறுதிசெய்யவும்.",
+      "hi": "शिविर में रह रहे तमिल शरणार्थी बच्चों के अतिरिक्त और दिव्यांग विद्यार्थियों के 4% सीटें हैं; मुक्त बंधुआ बाल श्रमिकों को बिना शर्त प्रवेश। थेनी में निर्दिष्ट केरल-सीमा बागान श्रमिक बच्चों को समुदाय/आय प्रमाण की जगह अभिभावक घोषणा स्वीकार है; लागू मार्ग जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-disability-bus-concession",
+    "id": "dis-bus-policy",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://scd.tn.gov.in/pdf/wda_e_pb_2023_24.pdf#page=35",
+    "section": "2023–24 policy book travel concessions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The department's published policy describes 75% statewide fare concession for differently abled people and escorts, plus free travel for all disability categories with one escort in ordinary-fare MTC buses. Other free-pass routes have disability, journey and distance conditions; confirm current route rules.",
+      "ta": "துறை 2023–24 கொள்கையில் மாற்றுத்திறனாளி/துணைக்கு மாநிலம் முழுவதும் 75% கட்டணச் சலுகை, சாதாரண கட்டண MTC பேருந்தில் ஒரு துணையுடன் இலவசப் பயணம் கூறுகிறது. பிற இலவச பயணத்துக்கு மாற்றுத்திறன், பயண நோக்கம், தூர விதிகள்; நடப்பு விதியை உறுதிசெய்யவும்.",
+      "hi": "विभाग की 2023–24 नीति दिव्यांग और सहायक को राज्यभर 75% किराया रियायत तथा साधारण MTC बस में एक सहायक सहित मुफ्त यात्रा बताती है। अन्य मुफ्त पास में दिव्यांगता, यात्रा व दूरी शर्तें हैं; वर्तमान मार्ग नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-disability-bus-concession",
+    "id": "dis-bus-routes",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://scd.tn.gov.in/pdf/wda_e_pb_2023_24.pdf#page=35",
+    "section": "Distinct free-pass routes",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Policy describes special-school children up to class 12 travelling between home and school and persons with intellectual disability travelling with escorts without income limit. Other disabilities and journey purposes have distinct rules.",
+      "ta": "சிறப்புப் பள்ளியில் 12 வரை படிக்கும் குழந்தைகளின் வீடு–பள்ளி பயணம், அறிவுசார் மாற்றுத்திறனாளி துணையுடன் வருமான வரம்பின்றி பயணம் என கொள்கை குறிப்பிடுகிறது. பிற மாற்றுத்திறன்/பயண நோக்கங்களுக்கு தனி விதிகள்.",
+      "hi": "नीति विशेष विद्यालय में कक्षा 12 तक घर–स्कूल यात्रा और बौद्धिक दिव्यांग व्यक्तियों को सहायक सहित बिना आय सीमा यात्रा बताती है। अन्य दिव्यांगता/प्रयोजन की अलग शर्तें हैं।"
+    }
+  },
+  {
+    "scheme": "magalir-urimai",
+    "id": "kmutt-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://www.tnbudget.tn.gov.in/tnweb_files/BS_2025_26_ENG_FINAL.pdf#page=24",
+    "section": "2025–26 budget para 47",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The budget describes ₹1,000 monthly direct bank assistance for eligible women heads of households. Its announcement of an upcoming application opportunity does not establish a current open window; check official district guidance.",
+      "ta": "தகுதியான குடும்பத் தலைவிகளுக்கு மாதம் ₹1,000 வங்கியில் செலுத்தப்படும் என பட்ஜெட் கூறுகிறது. புதிய விண்ணப்ப வாய்ப்பு குறித்த பழைய அறிவிப்பு நடப்பு விண்ணப்பம் திறந்திருப்பதை உறுதி செய்யாது; மாவட்ட அரசு வழிகாட்டுதலைப் பாருங்கள்.",
+      "hi": "बजट पात्र महिला परिवार प्रमुखों को ₹1,000 मासिक बैंक सहायता बताता है। पुराने आवेदन अवसर की घोषणा वर्तमान खुली अवधि साबित नहीं करती; जिला सरकारी जानकारी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-annan-seer",
+    "id": "annan-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://stationeryprinting.tn.gov.in/extraordinary/2026/436_Ex_II_1_2026.pdf#page=1",
+    "section": "GO 29, 6 October 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Eligible Tamil Nadu brides receive an 8-gram 22-karat gold coin and silk saree, not cash, through Directorate of Social Welfare.",
+      "ta": "தகுதியான தமிழக மணமகளுக்கு 8 கிராம் 22 காரட் தங்க நாணயம் மற்றும் பட்டுப்புடவை வழங்கப்படும்; பணமல்ல. சமூக நல இயக்ககம் செயல்படுத்துகிறது.",
+      "hi": "पात्र तमिलनाडु दुल्हनों को समाज कल्याण निदेशालय के माध्यम से 8 ग्राम 22-कैरेट सोने का सिक्का व रेशमी साड़ी मिलती है, नकद नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-annan-seer",
+    "id": "annan-rules",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
+    "section": "Beneficiary conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Bride and groom must be of legal marriage age, bride listed on active PDS ration card, bride's family annual income at most ₹2.5 lakh and no previous marriage assistance from another department/board. Further exclusions apply.",
+      "ta": "மணமக்கள் சட்டப்படி திருமண வயது நிறைவு, மணமகள் நடப்பு PDS குடும்ப அட்டையில் இடம்பெறுதல், மணமகள் குடும்ப ஆண்டு வருமானம் ₹2.5 லட்சம் வரை, வேறு துறை/வாரிய திருமண உதவி முன்பு பெறாதது தேவை; கூடுதல் விலக்குகள் உள்ளன.",
+      "hi": "वर-वधू की कानूनी विवाह आयु, वधू का सक्रिय PDS राशन कार्ड में नाम, वधू की पारिवारिक आय ₹2.5 लाख तक और अन्य विभाग/बोर्ड से पूर्व विवाह सहायता न ली हो; अन्य अपवर्जन लागू हैं।"
+    }
+  },
+  {
+    "scheme": "tn-annan-seer",
+    "id": "annan-exclusions",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
+    "section": "Published exclusions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Exclusions include personal four-wheelers, wetland over 5 acres or dryland over 10 acres, household electricity over 3,600 units annually, specified taxpayers, elected representatives (village panchayat member exception), government employees/pensioners and specified GST-paying businesses. Check full official list.",
+      "ta": "சொந்தப் பயன்பாட்டு நான்கு சக்கர வாகனம், நன்செய் 5 ஏக்கர் மேல் அல்லது புன்செய் 10 ஏக்கர் மேல், ஆண்டு மின்பயன்பாடு 3,600 யூனிட் மேல், குறிப்பிட்ட வரி செலுத்துவோர், தேர்ந்தெடுக்கப்பட்ட பிரதிநிதிகள் (கிராம ஊராட்சி உறுப்பினர் விலக்கு), அரசு ஊழியர்/ஓய்வூதியர், குறிப்பிட்ட GST தொழில்கள் விலக்கு. முழுப் பட்டியலை அரசு தளத்தில் சரிபார்க்கவும்.",
+      "hi": "व्यक्तिगत चारपहिया, 5 एकड़ से अधिक सिंचित या 10 एकड़ से अधिक असिंचित भूमि, वार्षिक बिजली 3,600 यूनिट से अधिक, निर्दिष्ट करदाता, निर्वाचित प्रतिनिधि (ग्राम पंचायत सदस्य अपवाद), सरकारी कर्मचारी/पेंशनर और निर्दिष्ट GST व्यवसाय अपवर्जित हैं। पूरी सूची आधिकारिक स्रोत से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-annan-seer",
+    "id": "annan-window",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
+    "section": "Application guidelines, 1 December 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ordinary application period is 60 days before marriage through the wedding date. Special window: weddings dated 5 October 2026–15 January 2027 can apply through 15 January 2027. Apply via government e-Sevai or official portal; verify any extension.",
+      "ta": "வழக்கமாக திருமணத்திற்கு 60 நாட்களுக்கு முன்பிருந்து திருமண நாள் வரை விண்ணப்பம். சிறப்பு வாய்ப்பு: 5 அக்டோபர் 2026 முதல் 15 ஜனவரி 2027 வரையிலான திருமணங்களுக்கு 15 ஜனவரி 2027 வரை. அரசு இ-சேவை அல்லது அதிகாரப்பூர்வ தளத்தில் விண்ணப்பிக்கவும்; நீட்டிப்பு இருந்தால் உறுதி செய்யவும்.",
+      "hi": "सामान्य आवेदन विवाह से 60 दिन पहले से विवाह की तारीख तक। विशेष अवधि: 5 अक्टूबर 2026–15 जनवरी 2027 के विवाह हेतु 15 जनवरी 2027 तक आवेदन। सरकारी ई-सेवा या आधिकारिक पोर्टल; कोई विस्तार हो तो जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-annan-seer",
+    "id": "annan-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Application process",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government process checks Aadhaar and family ration card; eligible applicants upload invitation. Register marriage in Tamil Nadu within 15 days of marriage. Gazette provides Aadhaar exception procedure for eligible applicants awaiting enrolment or failed authentication. Confirm additional proof at e-Sevai; never enter identifiers into JanMitra.",
+      "ta": "அரசு நடைமுறையில் ஆதார், குடும்ப அட்டை சரிபார்ப்பு; தகுதியானவர் திருமண அழைப்பிதழைப் பதிவேற்ற வேண்டும். திருமணத்திலிருந்து 15 நாட்களில் தமிழகத்தில் திருமணப் பதிவு வேண்டும். ஆதார் சேர்க்கை நிலுவை அல்லது அங்கீகாரத் தோல்விக்கு அரசிதழில் விதிவிலக்கு நடைமுறை உள்ளது. கூடுதல் சான்று இ-சேவையில் கேளுங்கள்; ஜன்மித்ராவில் அடையாள எண் வழங்க வேண்டாம்.",
+      "hi": "सरकारी प्रक्रिया आधार व परिवार राशन कार्ड जाँचती है; पात्र आवेदक निमंत्रण अपलोड करें। विवाह के 15 दिन में तमिलनाडु में पंजीकरण करें। आधार नामांकन लंबित या प्रमाणीकरण असफल होने पर राजपत्र में अपवाद व्यवस्था है। अतिरिक्त प्रमाण ई-सेवा से जाँचें; JanMitra में पहचान संख्या न दें।"
+    }
   }
 ];

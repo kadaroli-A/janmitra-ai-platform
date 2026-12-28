@@ -2074,3 +2074,74 @@ const HEALTH_EMPLOYMENT_DOCS_DEC29={
   }
 };
 for(const [id,detail] of Object.entries(HEALTH_EMPLOYMENT_DOCS_DEC29)) Object.assign(SCHEME_GUIDES[id],detail);
+
+const STUDENT_WELFARE_DOCS_DEC29={
+  "thozhi-hostel": {
+    "sourceUrl": "https://www.tnwwhcl.in/",
+    "documentsSourceUrl": "https://www.tnwwhcl.in/",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "How It Works: Choose & Verify; original ID at check-in per rules",
+    "documents": {
+      "en": [
+        "Employer or institution letter",
+        "Valid Aadhaar or government ID for registration",
+        "Original ID used at registration for check-in"
+      ],
+      "ta": [
+        "பணியிடம் அல்லது கல்வி நிறுவனக் கடிதம்",
+        "பதிவுக்கு செல்லுபடியாகும் ஆதார் அல்லது அரசு அடையாள அட்டை",
+        "வருகையில் பதிவு செய்த அசல் அடையாள அட்டை"
+      ],
+      "hi": [
+        "नियोक्ता या संस्थान का पत्र",
+        "पंजीकरण के लिए वैध आधार या सरकारी पहचान",
+        "चेक-इन पर पंजीकरण में इस्तेमाल मूल पहचान"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Select location and available bed on the official Thozhi portal.",
+        "Submit employer/institution letter and ID for verification; check actual rent and deposit before paying through the official portal.",
+        "Bring the original ID to check-in and complete the official entry process."
+      ],
+      "ta": [
+        "அதிகாரப்பூர்வ தோழி தளத்தில் இடம் மற்றும் காலி படுக்கையைத் தேர்ந்தெடுக்கவும்.",
+        "பணியிடம்/நிறுவனக் கடிதம் மற்றும் அடையாளத்தைச் சரிபார்ப்புக்கு அளிக்கவும்; வாடகை, வைப்புத்தொகையை உறுதிசெய்து அரசு தளத்தில் மட்டும் செலுத்தவும்.",
+        "வருகையில் அசல் அடையாளத்தை கொண்டு வந்து அரசு நுழைவு நடைமுறையை முடிக்கவும்."
+      ],
+      "hi": [
+        "आधिकारिक तोज़ी पोर्टल पर स्थान और खाली बेड चुनें।",
+        "पत्र व पहचान सत्यापन हेतु दें; वास्तविक किराया/जमा जाँचकर आधिकारिक पोर्टल पर भुगतान करें।",
+        "चेक-इन पर मूल पहचान लाकर प्रवेश प्रक्रिया पूरी करें।"
+      ]
+    }
+  },
+  "tamil-pudhalvan": {
+    "sourceUrl": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan",
+    "documentsSourceUrl": "https://tils.tn.gov.in/schemes",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Government institute checklist; confirm at own college"
+  },
+  "pudhumai-penn": {
+    "sourceUrl": "https://it.tn.gov.in/sites/default/files/2025-08/it_e_pn_2025_26.pdf#page=85",
+    "documentsSourceUrl": "https://tils.tn.gov.in/schemes",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Government institute checklist; confirm at own college"
+  },
+  "tn-bc-sewing-machine": {
+    "documentsSourceUrl": "https://bcw.tn.gov.in/sub_page/51",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Eligibility conditions only; district office must confirm prescribed forms"
+  },
+  "tn-bc-welfare-hostels": {
+    "documentsSourceUrl": "https://bcw.tn.gov.in/sub_page/7",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documentsSourceSection": "Eligibility and special admission rules; prescribed checklist not exhaustive"
+  }
+};
+for(const [id,detail] of Object.entries(STUDENT_WELFARE_DOCS_DEC29)) Object.assign(SCHEME_GUIDES[id],detail);

@@ -9,7 +9,14 @@ const CitizenDashboard = (() => {
     };
     const csc='https://findmycsc.nic.in/csc/';
     const tn='https://www.tnesevai.tn.gov.in/citizen/Default.aspx';
-    const deadlineIds=['tn-disability-student-scholarship','tn-visual-reader-allowance'];
+    const deadlineIds=['tn-disability-student-scholarship','tn-visual-reader-allowance','tn-annan-seer'];
+    // Special deadline is scoped to the published marriage-date range, not a universal scheme closure.
+    const noticeText=(id,t)=>id==='tn-annan-seer'?({
+        en:'Special application window: marriages from 5 Oct 2026 to 15 Jan 2027 may apply through 15 Jan 2027. Other marriages follow the 60-days-before-to-wedding-date rule; verify any extension.',
+        ta:'சிறப்பு விண்ணப்ப வாய்ப்பு: 5 அக்டோபர் 2026 முதல் 15 ஜனவரி 2027 வரையிலான திருமணங்களுக்கு 15 ஜனவரி 2027 வரை விண்ணப்பிக்கலாம். பிற திருமணங்களுக்கு 60 நாட்களுக்கு முன்பிருந்து திருமண நாள் வரை; நீட்டிப்பை உறுதிசெய்யவும்.',
+        hi:'विशेष आवेदन अवधि: 5 अक्टूबर 2026–15 जनवरी 2027 के विवाह हेतु 15 जनवरी 2027 तक आवेदन। अन्य विवाह में 60 दिन पहले से विवाह तारीख तक; विस्तार जाँचें।'
+    })[lang]||'Special window through 15 Jan 2027 for marriages dated 5 Oct 2026–15 Jan 2027.':t.notice;
+    const reminderBefore=id=>id==='tn-annan-seer'?'2027-01-08':'2027-01-24';
     const catalogue=()=>typeof VERIFIED_SCHEMES==='undefined'?{}:VERIFIED_SCHEMES;
     const dateOK=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x+'T00:00:00Z'))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x;
     const today=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
@@ -39,7 +46,7 @@ const CitizenDashboard = (() => {
         const due=el('p',p.reminder?(p.reminder<=today()?t.due:t.upcoming)+': '+p.reminder:'','jm-reminder');due.setAttribute('role','status');card.append(due);
         const exportBtn=button(t.export,()=>{const data=calendarFile(id,name(s),p.reminder,s.officialUrl);if(!data)return;const url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='janmitra-'+id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);});exportBtn.disabled=!p.reminder;
         const changed=()=>{p.reminder=dateOK(r.value)?r.value:'';persist();due.textContent=p.reminder?(p.reminder<=today()?t.due:t.upcoming)+': '+p.reminder:'';exportBtn.disabled=!p.reminder;};r.onchange=changed;
-        if(deadlineIds.includes(id)){card.append(el('p',t.notice,'jm-muted'),link(t.source,s.officialUrl));if(today()<='2027-01-24')card.append(button(t.before,()=>{r.value='2027-01-24';changed();}));}
+        if(deadlineIds.includes(id)){card.append(el('p',noticeText(id,t),'jm-muted'),link(t.source,s.officialUrl));const before=reminderBefore(id);if(today()<=before)card.append(button(t.before,()=>{r.value=before;changed();}));}
         card.append(exportBtn,button(t.remove,()=>{delete plans[id];persist();render();}));body.append(card);}
         if(entries.length)body.append(button(t.clear,()=>{if(window.confirm(t.confirm)){plans={};persist();render();}}));
     }
@@ -101,7 +108,7 @@ const CitizenDashboard = (() => {
       };
       form.onsubmit=e=>{e.preventDefault();draw();};select.onchange=()=>{input.value='';draw();};body.append(form,result);
     }
-    function renderNotices(body){const t=copy[lang];body.append(el('h3',t.latest));for(const id of deadlineIds){const s=catalogue()[id];if(!s)continue;const row=el('article','','jm-plan-card');row.append(el('h3',name(s)),el('p',t.notice),link(t.source,s.officialUrl),makeSave(s,lang));body.append(row);}body.append(el('p',t.unknown,'jm-muted'),el('h3',t.recent));for(const s of Object.values(catalogue()).filter(s=>dateOK(s.verifiedOn)).sort((a,b)=>b.verifiedOn.localeCompare(a.verifiedOn)).slice(0,6)){const row=el('article','','jm-plan-card');row.append(el('h3',name(s)),el('p',t.update+': '+s.verifiedOn),link(t.official,s.officialUrl),makeSave(s,lang));body.append(row);}}
+    function renderNotices(body){const t=copy[lang];body.append(el('h3',t.latest));for(const id of deadlineIds){const s=catalogue()[id];if(!s)continue;const row=el('article','','jm-plan-card');row.append(el('h3',name(s)),el('p',noticeText(id,t)),link(t.source,s.officialUrl),makeSave(s,lang));body.append(row);}body.append(el('p',t.unknown,'jm-muted'),el('h3',t.recent));for(const s of Object.values(catalogue()).filter(s=>dateOK(s.verifiedOn)).sort((a,b)=>b.verifiedOn.localeCompare(a.verifiedOn)).slice(0,6)){const row=el('article','','jm-plan-card');row.append(el('h3',name(s)),el('p',t.update+': '+s.verifiedOn),link(t.official,s.officialUrl),makeSave(s,lang));body.append(row);}}
     function render(){const t=copy[lang],dialog=document.getElementById('jm-plans-dialog');if(!dialog)return;dialog.querySelector('h2').textContent=t.title;dialog.querySelector('#jm-close-plans').textContent=t.close;const nav=dialog.querySelector('#jm-plans-nav');nav.replaceChildren();for(const k of ['saved','centres','notices']){const b=button(t[k],()=>{tab=k;render();});b.setAttribute('aria-pressed',String(tab===k));nav.append(b);}const body=dialog.querySelector('#jm-plans-body');body.replaceChildren(); if(tab==='centres')renderCentres(body);else if(tab==='notices')renderNotices(body);else renderSaved(body);syncButtons();}
     function open(which='saved',from=document.activeElement){load();tab=which;const d=document.getElementById('jm-plans-dialog');if(!d.open){trigger=from;if(typeof stopSpeech==='function')stopSpeech();if(typeof cancelVoiceCapture==='function')cancelVoiceCapture();d.showModal();}render();}
     function setLanguage(l){lang=copy[l]?l:'en';load();syncButtons();if(document.getElementById('jm-plans-dialog')?.open)render();}
