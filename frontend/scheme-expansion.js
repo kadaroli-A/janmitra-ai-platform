@@ -7363,5 +7363,372 @@ const SCHEME_EXPANSION = [
     "hi": "विवाह तारीख, दोनों की कानूनी आयु, सक्रिय राशन कार्ड, आय, परिवार अपवर्जन, पूर्व विवाह सहायता नहीं और आधिकारिक सत्यापन"
   },
   "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-kesru",
+  "state": "kerala",
+  "category": "employment",
+  "criteria": {
+    "minAge": 21,
+    "maxAge": 50,
+    "occupation": [
+      "unemployed"
+    ],
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": false,
+  "officialUrl": "https://employment.kerala.gov.in/en/kesru/",
+  "statusSourceUrl": "https://employment.kerala.gov.in/en/kesru/",
+  "documentsSourceUrl": "https://employment.kerala.gov.in/en/kesru/",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Department application guidance; confirm current enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "kesru",
+    "kerala registered unemployed self employment"
+  ],
+  "name": {
+    "en": "Kerala KESRU self-employment loan",
+    "ta": "கேரளா KESRU சுயதொழில் கடன்",
+    "hi": "केरल KESRU स्वरोजगार ऋण"
+  },
+  "description": {
+    "en": "Bank loan up to ₹1 lakh for live-registered unemployed residents aged 21–50, family income at most ₹1 lakh; 20% government subsidy. Students excluded. Sanction depends on project and bank assessment.",
+    "ta": "வேலைவாய்ப்பு பதிவில் உள்ள 21–50 வயது வேலையற்றோருக்கு, குடும்ப ஆண்டு வருமானம் ₹1 லட்சம் வரை, வங்கிக் கடன் ₹1 லட்சம் வரை; 20% அரசு மானியம். மாணவர்கள் விலக்கு; தொழில் மற்றும் வங்கி மதிப்பீடு தேவை.",
+    "hi": "लाइव रोजगार पंजीकृत 21–50 वर्ष बेरोजगार, पारिवारिक आय ₹1 लाख तक, बैंक ऋण ₹1 लाख तक; 20% सरकारी सब्सिडी। विद्यार्थी अपात्र; परियोजना व बैंक मूल्यांकन आवश्यक।"
+  },
+  "documents": {
+    "en": [
+      "Free KESRU form from registered Employment Exchange",
+      "Detailed proposed business/project report",
+      "Family income certificate from Village Officer",
+      "Live Employment Exchange registration record; confirm age, qualification and spouse/parent guarantor proof at the exchange"
+    ],
+    "ta": [
+      "பதிவு செய்த வேலைவாய்ப்பு அலுவலகத்தில் இலவச KESRU படிவம்",
+      "முன்மொழியப்பட்ட தொழில் திட்ட அறிக்கை",
+      "கிராம அலுவலர் குடும்ப வருமானச் சான்று",
+      "நடப்பு வேலைவாய்ப்பு பதிவு; வயது, கல்வி, துணை/பெற்றோர் உத்தரவாத ஆவணத்தை அலுவலகத்தில் உறுதிசெய்யவும்"
+    ],
+    "hi": [
+      "पंजीकृत रोजगार कार्यालय से निःशुल्क KESRU फॉर्म",
+      "प्रस्तावित व्यवसाय की विस्तृत परियोजना रिपोर्ट",
+      "ग्राम अधिकारी का पारिवारिक आय प्रमाण",
+      "लाइव रोजगार पंजीकरण; आयु, योग्यता और जीवनसाथी/अभिभावक गारंटर प्रमाण कार्यालय से जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Collect and submit the prescribed form with project and income certificate at the Employment Exchange where registered.",
+      "Eligible applications go to district scrutiny and District Committee for bank sanction; confirm current intake."
+    ],
+    "ta": [
+      "பதிவு செய்த வேலைவாய்ப்பு அலுவலகத்தில் படிவம், தொழில் அறிக்கை, வருமானச் சான்றைச் சமர்ப்பிக்கவும்.",
+      "தகுதியான விண்ணப்பம் மாவட்ட ஆய்வு மற்றும் குழுவிற்கு வங்கி ஒப்புதலுக்குச் செல்லும்; நடப்பு சேர்க்கையை உறுதி செய்யவும்."
+    ],
+    "hi": [
+      "जहाँ पंजीकृत हैं वहाँ फॉर्म, परियोजना रिपोर्ट और आय प्रमाण जमा करें।",
+      "पात्र आवेदन जिला जाँच व समिति के माध्यम से बैंक स्वीकृति हेतु जाते हैं; वर्तमान आवेदन की पुष्टि करें।"
+    ]
+  },
+  "verification": {
+    "en": "Live registration, non-student status, project-suitable qualification, guarantor and bank approval",
+    "ta": "நடப்பு பதிவு, மாணவர் அல்ல, திட்டத்திற்கான கல்வி, உத்தரவாதம் மற்றும் வங்கி ஒப்புதல்",
+    "hi": "लाइव पंजीकरण, गैर-विद्यार्थी स्थिति, परियोजना योग्यता, गारंटर और बैंक स्वीकृति"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-job-club",
+  "state": "kerala",
+  "category": "employment",
+  "criteria": {
+    "minAge": 21,
+    "maxAge": 50,
+    "occupation": [
+      "unemployed"
+    ],
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": false,
+  "officialUrl": "https://employment.kerala.gov.in/en/mpsc-jc/",
+  "statusSourceUrl": "https://employment.kerala.gov.in/en/mpsc-jc/",
+  "documentsSourceUrl": "https://employment.kerala.gov.in/en/mpsc-jc/",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Department application guidance; confirm current enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "mpsc jc",
+    "job club",
+    "multi purpose service centre"
+  ],
+  "name": {
+    "en": "Kerala MPSC/JC group self-employment",
+    "ta": "கேரளா MPSC/JC குழு சுயதொழில்",
+    "hi": "केरल MPSC/JC समूह स्वरोजगार"
+  },
+  "description": {
+    "en": "Group venture for 2–5 eligible registered unemployed members. Bank loan up to ₹10 lakh; subsidy 25% capped at ₹2 lakh; own contribution 10%. Normal age 21–45 with published category relaxation.",
+    "ta": "2–5 தகுதியான பதிவு செய்த வேலையற்றோர் குழுத் தொழில். வங்கிக் கடன் ₹10 லட்சம் வரை; மானியம் 25%, அதிகபட்சம் ₹2 லட்சம்; தனிப்பங்களிப்பு 10%. வழக்கமான வயது 21–45; பிரிவு சலுகை உண்டு.",
+    "hi": "2–5 पात्र पंजीकृत बेरोजगार सदस्यों का समूह उद्यम। बैंक ऋण ₹10 लाख तक; 25% सब्सिडी अधिकतम ₹2 लाख; 10% अंशदान। सामान्य आयु 21–45, निर्दिष्ट श्रेणी छूट।"
+  },
+  "documents": {
+    "en": [
+      "Prescribed group application from registered Employment Exchange",
+      "Detailed group project report",
+      "Village Officer family income certificate",
+      "Signed partnership agreement of 2–5 members, with team leader and member particulars",
+      "Confirm skill, age/category proof and bank joint-account requirements"
+    ],
+    "ta": [
+      "பதிவு செய்த வேலைவாய்ப்பு அலுவலக குழு விண்ணப்பம்",
+      "விரிவான குழு தொழில் திட்ட அறிக்கை",
+      "கிராம அலுவலர் குடும்ப வருமானச் சான்று",
+      "2–5 உறுப்பினர்கள் கையொப்பமிட்ட கூட்டாண்மை ஒப்பந்தம் மற்றும் குழுத் தலைவர்/உறுப்பினர் விவரம்",
+      "திறன், வயது/பிரிவு சான்று மற்றும் வங்கி கூட்டு கணக்கு விதிகளை உறுதிசெய்யவும்"
+    ],
+    "hi": [
+      "पंजीकृत रोजगार कार्यालय का समूह आवेदन",
+      "विस्तृत समूह परियोजना रिपोर्ट",
+      "ग्राम अधिकारी परिवार आय प्रमाण",
+      "2–5 सदस्यों का हस्ताक्षरित साझेदारी समझौता व नेता/सदस्य विवरण",
+      "कौशल, आयु/श्रेणी प्रमाण व बैंक संयुक्त खाता नियम जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Form a group of 2–5 eligible registrants, appoint leader and agree partnership; submit free form, report and income certificate at Employment Exchange.",
+      "District scrutiny and committee decide bank sanction; if sanctioned, joint loan account and 10% project contribution are required."
+    ],
+    "ta": [
+      "2–5 தகுதியான பதிவாளர்கள் குழு, தலைவர் மற்றும் கூட்டாண்மை அமைத்து இலவசப் படிவம், அறிக்கை, வருமானச் சான்றை அலுவலகத்தில் அளிக்கவும்.",
+      "மாவட்ட ஆய்வு/குழு வங்கி ஒப்புதலை முடிவு செய்யும்; ஒப்புதல் கிடைத்தால் கூட்டு கடன் கணக்கு மற்றும் 10% திட்டப் பங்களிப்பு தேவை."
+    ],
+    "hi": [
+      "2–5 पात्र पंजीकृत व्यक्ति समूह, नेता और साझेदारी तय करके फॉर्म, रिपोर्ट व आय प्रमाण रोजगार कार्यालय में दें।",
+      "जिला जाँच/समिति बैंक स्वीकृति तय करती है; स्वीकृति पर संयुक्त ऋण खाता व 10% परियोजना अंशदान आवश्यक।"
+    ]
+  },
+  "verification": {
+    "en": "Regular age 21–45, OBC upper relaxation 3 years or SC/ST/PH 5 years; each member's registration and qualifications; income, partnership, lender assessment",
+    "ta": "வயது 21–45, OBCக்கு 3 அல்லது SC/ST/மாற்றுத்திறனாளிக்கு 5 ஆண்டு சலுகை; அனைத்து உறுப்பினர்களின் பதிவு, கல்வி, வருமானம், கூட்டாண்மை மற்றும் வங்கி மதிப்பீடு",
+    "hi": "सामान्य आयु 21–45; OBC 3 या SC/ST/दिव्यांग 5 वर्ष छूट; हर सदस्य का पंजीकरण, योग्यता, आय, साझेदारी व ऋणदाता मूल्यांकन"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-saranya",
+  "state": "kerala",
+  "category": "employment",
+  "criteria": {
+    "minAge": 18,
+    "maxAge": 55,
+    "occupation": [
+      "unemployed"
+    ],
+    "gender": "female",
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://employment.kerala.gov.in/en/saranya/",
+  "statusSourceUrl": "https://employment.kerala.gov.in/en/saranya/",
+  "documentsSourceUrl": "https://employment.kerala.gov.in/en/saranya/",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Department application guidance; confirm current enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "saranya",
+    "saranya self employment",
+    "kerala destitute women"
+  ],
+  "name": {
+    "en": "Kerala Saranya women’s self-employment",
+    "ta": "கேரளா சரண்யா மகளிர் சுயதொழில்",
+    "hi": "केरल सरन्या महिला स्वरोजगार"
+  },
+  "description": {
+    "en": "For specified unemployed women in difficult circumstances with live Employment Exchange registration; family income up to ₹1 lakh. Normal age 18–55, unmarried women must have completed 30. Interest-free loan up to ₹50,000 with 50% subsidy capped ₹25,000; higher amount has separate terms.",
+    "ta": "குறிப்பிட்ட நலிவுற்ற வேலையற்ற பெண்கள் நடப்பு வேலைவாய்ப்பு பதிவு, குடும்ப வருமானம் ₹1 லட்சம் வரை. பொதுவாக வயது 18–55, திருமணமாகாத பெண்களுக்கு 30 நிறைவு. வட்டியில்லா கடன் ₹50,000 வரை, 50% மானியம் அதிகபட்சம் ₹25,000; அதிகத் தொகைக்கு தனி விதி.",
+    "hi": "निर्दिष्ट कठिन परिस्थिति की बेरोजगार महिलाएँ लाइव रोजगार पंजीकरण, पारिवारिक आय ₹1 लाख तक। सामान्य आयु 18–55, अविवाहित महिला 30 पूरी। ब्याजमुक्त ऋण ₹50,000 तक, 50% सब्सिडी अधिकतम ₹25,000; अधिक राशि की अलग शर्तें।"
+  },
+  "documents": {
+    "en": [
+      "Free Saranya form, live Employment Exchange registration and detailed project report",
+      "Village Officer family income certificate",
+      "Applicable marital-status proof: widow/not remarried, divorced/not remarried, deserted husband missing 7 years (Tahsildar), unmarried age 30+ as on 1 April, or specified ST unmarried mother community certificate",
+      "For disability or spouse-bedridden route, ask exchange for the specific prescribed proof; confirm exact current enclosures"
+    ],
+    "ta": [
+      "இலவச சரண்யா படிவம், நடப்பு வேலைவாய்ப்பு பதிவு, விரிவான தொழில் அறிக்கை",
+      "கிராம அலுவலர் குடும்ப வருமானச் சான்று",
+      "பொருந்தும் திருமண நிலைச் சான்று: மறுமணம் செய்யாத விதவை/விவாகரத்து, 7 ஆண்டு கணவர் காணாமல் போனவர் (தாசில்தார்), ஏப்ரல் 1-இல் 30 நிறைவான திருமணமாகாதவர், அல்லது ST திருமணமாகாத தாயின் சமூகச் சான்று",
+      "மாற்றுத்திறன் அல்லது படுக்கையிலுள்ள கணவர் வழிக்கு குறிப்பிட்ட சான்று/நடப்பு இணைப்புகளை அலுவலகத்தில் உறுதிசெய்யவும்"
+    ],
+    "hi": [
+      "निःशुल्क सरन्या फॉर्म, लाइव रोजगार पंजीकरण व विस्तृत परियोजना रिपोर्ट",
+      "ग्राम अधिकारी पारिवारिक आय प्रमाण",
+      "लागू वैवाहिक स्थिति: विधवा/तलाकशुदा और पुनर्विवाह न किया, पति 7 वर्ष लापता (तहसीलदार), 1 अप्रैल को 30 पूरी अविवाहित, या ST अविवाहित माँ का समुदाय प्रमाण",
+      "दिव्यांग या बिस्तर पर आश्रित पति वाले मार्ग हेतु विशेष प्रमाण व वर्तमान संलग्नक कार्यालय से जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask the registered Employment Exchange which Saranya category applies, collect free form and required certificates.",
+      "Submit project and family income proof for district scrutiny and committee sanction; do not treat subsidy as guaranteed cash."
+    ],
+    "ta": [
+      "பதிவு செய்த அலுவலகத்தில் பொருந்தும் சரண்யா பிரிவு, இலவசப் படிவம், சான்றுகளை உறுதிசெய்யவும்.",
+      "தொழில் மற்றும் வருமானச் சான்றை மாவட்ட ஆய்வு/குழு ஒப்புதலுக்குச் சமர்ப்பிக்கவும்; மானியம் உறுதியான பணமல்ல."
+    ],
+    "hi": [
+      "पंजीकृत कार्यालय से लागू सरन्या श्रेणी, फॉर्म व प्रमाण पूछें।",
+      "परियोजना व आय प्रमाण जिला जाँच/समिति स्वीकृति हेतु दें; सब्सिडी निश्चित नकद नहीं।"
+    ]
+  },
+  "verification": {
+    "en": "Widow/divorced/deserted/eligible unmarried woman/ST unmarried mother/disability or bedridden spouse route; age and category evidence, live registration, committee sanction",
+    "ta": "விதவை/விவாகரத்து/கைவிடப்பட்டவர்/தகுதி திருமணமாகாதவர்/ST திருமணமாகாத தாய்/மாற்றுத்திறன் அல்லது படுக்கையிலுள்ள கணவர்; வயது, பிரிவு, பதிவு மற்றும் ஒப்புதல்",
+    "hi": "विधवा/तलाक/परित्यक्ता/पात्र अविवाहित/ST अविवाहित माँ/दिव्यांग या बिस्तर पर पति मार्ग; आयु, श्रेणी, पंजीकरण व स्वीकृति"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-kaivalya",
+  "state": "kerala",
+  "category": "employment",
+  "criteria": {
+    "minAge": 21,
+    "maxAge": 60,
+    "maxAnnualIncome": 200000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://employment.kerala.gov.in/en/kaivalya/",
+  "statusSourceUrl": "https://employment.kerala.gov.in/en/kaivalya/",
+  "documentsSourceUrl": "https://employment.kerala.gov.in/en/kaivalya/",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Department application guidance; confirm current enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "kaivalya",
+    "kerala disability self employment"
+  ],
+  "name": {
+    "en": "Kerala Kaivalya disability employment support",
+    "ta": "கேரளா கைவல்யா மாற்றுத்திறனாளர் வேலைவாய்ப்பு உதவி",
+    "hi": "केरल कैवल्य दिव्यांग रोजगार सहायता"
+  },
+  "description": {
+    "en": "Vocational guidance, training, exam coaching and interest-free self-employment loan for registered persons with disabilities. Department scheme page lists age 21–60 and income up to ₹2 lakh for loan; citizen charter lists a different upper age, so confirm current rule. ₹50,000 basic loan, up to ₹1 lakh based on viability, 50% subsidy.",
+    "ta": "மாற்றுத்திறனாளர் பதிவாளர்களுக்கு வழிகாட்டல், திறன்/தேர்வுப் பயிற்சி, வட்டியில்லா சுயதொழில் கடன். துறை பக்கத்தில் கடனுக்கு 21–60 வயது, வருமானம் ₹2 லட்சம் வரை; குடிமக்கள் சாசனத்தில் வேறு உச்ச வயது இருப்பதால் தற்போதைய விதியை உறுதி செய்யவும். ₹50,000 அடிப்படைக் கடன்; தொழில் சாத்தியமெனில் ₹1 லட்சம், 50% மானியம்.",
+    "hi": "पंजीकृत दिव्यांगों हेतु मार्गदर्शन, प्रशिक्षण, परीक्षा कोचिंग व ब्याजमुक्त स्वरोजगार ऋण। विभाग योजना पृष्ठ आयु 21–60 और आय ₹2 लाख तक बताता है; नागरिक चार्टर में अलग ऊपरी आयु, वर्तमान नियम जाँचें। ₹50,000 मूल ऋण, व्यवहार्यता पर ₹1 लाख तक, 50% सब्सिडी।"
+  },
+  "documents": {
+    "en": [
+      "Kaivalya application (department website or Employment Exchange)",
+      "Live employment registration, disability and income eligibility proof as the current form specifies",
+      "Proposed self-employment project and co-beneficiary details if needed; ask the exchange for exact current checklist"
+    ],
+    "ta": [
+      "கைவல்யா விண்ணப்பம் (துறை தளம் அல்லது வேலைவாய்ப்பு அலுவலகம்)",
+      "நடப்பு பதிவு, மாற்றுத்திறன், வருமானத் தகுதி சான்றுகள் தற்போதைய படிவப்படி",
+      "சுயதொழில் திட்டம், தேவைப்பட்டால் இணைப் பயனாளர் விவரம்; சரியான நடப்பு பட்டியலை அலுவலகத்தில் கேளுங்கள்"
+    ],
+    "hi": [
+      "कैवल्य आवेदन (विभाग वेबसाइट या रोजगार कार्यालय)",
+      "लाइव रोजगार पंजीकरण, दिव्यांगता और आय पात्रता प्रमाण वर्तमान फॉर्म अनुसार",
+      "प्रस्तावित परियोजना व जरूरत पर सह-लाभार्थी विवरण; सटीक सूची कार्यालय से पूछें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask Employment Exchange for applicable coaching or loan component; for loan download the official form.",
+      "Confirm the current age limit, disability and family income proof, project viability and close-relative co-beneficiary route if necessary."
+    ],
+    "ta": [
+      "பொருந்தும் பயிற்சி அல்லது கடன் பிரிவை வேலைவாய்ப்பு அலுவலகத்தில் கேட்டு, கடனுக்கான அரசு படிவத்தைப் பெறவும்.",
+      "நடப்பு வயது வரம்பு, மாற்றுத்திறன்/வருமானச் சான்று, தொழில் சாத்தியம், தேவைப்பட்டால் நெருங்கிய உறவினர் இணைப் பயனாளர் வழியை உறுதி செய்யவும்."
+    ],
+    "hi": [
+      "रोजगार कार्यालय से लागू प्रशिक्षण या ऋण घटक पूछें; ऋण हेतु सरकारी फॉर्म लें।",
+      "वर्तमान आयु, दिव्यांगता/आय प्रमाण, परियोजना व्यवहार्यता और जरूरत पर निकट संबंधी सह-लाभार्थी मार्ग जाँचें।"
+    ]
+  },
+  "verification": {
+    "en": "Disability registration and current loan age rule (official pages differ), family income, project viability and co-beneficiary conditions",
+    "ta": "மாற்றுத்திறன் பதிவு, நடப்பு வயது விதி (அரசு பக்கங்கள் வேறுபடும்), வருமானம், தொழில் சாத்தியம், இணைப் பயனாளர் விதி",
+    "hi": "दिव्यांगता पंजीकरण, वर्तमान आयु नियम (आधिकारिक पृष्ठ अलग), आय, परियोजना व्यवहार्यता व सह-लाभार्थी शर्तें"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-navajeevan",
+  "state": "kerala",
+  "category": "employment",
+  "criteria": {
+    "minAge": 50,
+    "maxAge": 65,
+    "occupation": [
+      "unemployed",
+      "senior_citizen"
+    ]
+  },
+  "browseOnly": false,
+  "officialUrl": "https://spb.kerala.gov.in/sites/default/files/2026-01/ER%202025%20Volume1%20Eng%20final.pdf#page=424",
+  "statusSourceUrl": "https://spb.kerala.gov.in/sites/default/files/2026-01/ER%202025%20Volume1%20Eng%20final.pdf#page=424",
+  "documentsSourceUrl": "https://employment.kerala.gov.in/wp-content/uploads/2021/01/U1-Navajeevan-Application-Form-dtd-18-11-2020-NEW.pdf#page=1",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Department application guidance; confirm current enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "navajeevan",
+    "kerala senior self employment"
+  ],
+  "name": {
+    "en": "Kerala Navajeevan senior self-employment",
+    "ta": "கேரளா நவஜீவன் மூத்தோர் சுயதொழில்",
+    "hi": "केरल नवजीवन वरिष्ठ स्वरोजगार"
+  },
+  "description": {
+    "en": "Registered senior applicants aged 50–65 can seek self-employment bank loan up to ₹50,000; 25% reimbursement subsidy capped at ₹12,500 in the Kerala Economic Review 2025. Current intake and full rules need confirmation.",
+    "ta": "வேலைவாய்ப்பு பதிவு செய்த 50–65 வயதினர் சுயதொழில் வங்கிக் கடன் ₹50,000 வரை கோரலாம்; கேரள பொருளாதார ஆய்வு 2025 படி 25% மானியம் அதிகபட்சம் ₹12,500. நடப்பு விண்ணப்பம், முழு விதிகளை உறுதி செய்யவும்.",
+    "hi": "पंजीकृत 50–65 वर्ष के वरिष्ठ स्वरोजगार हेतु बैंक ऋण ₹50,000 तक माँग सकते हैं; केरल आर्थिक समीक्षा 2025 में 25% सब्सिडी अधिकतम ₹12,500। वर्तमान आवेदन और पूरी शर्तें जाँचें।"
+  },
+  "documents": {
+    "en": [
+      "Department Navajeevan application form",
+      "Live Employment Exchange registration and age verification",
+      "Confirm project, family/individual income rules, current bank records and prescribed enclosures with the Employment Exchange; full list not confirmed"
+    ],
+    "ta": [
+      "துறை நவஜீவன் விண்ணப்பம்",
+      "நடப்பு வேலைவாய்ப்பு பதிவு மற்றும் வயது உறுதிப்படுத்தல்",
+      "தொழில், குடும்ப/தனிநபர் வருமான விதி, வங்கி விவரம், நடப்பு இணைப்புகளை அலுவலகத்தில் உறுதிசெய்யவும்; முழுப் பட்டியல் உறுதியில்லை"
+    ],
+    "hi": [
+      "विभाग नवजीवन आवेदन फॉर्म",
+      "लाइव रोजगार पंजीकरण और आयु सत्यापन",
+      "परियोजना, परिवार/व्यक्तिगत आय नियम, बैंक विवरण और वर्तमान संलग्नक कार्यालय से जाँचें; पूरी सूची अपुष्ट"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Download the listed Navajeevan form and ask your registered Employment Exchange about current intake.",
+      "Verify further eligibility, documents, project and lender sanction before considering the subsidy."
+    ],
+    "ta": [
+      "பட்டியலிட்ட நவஜீவன் படிவம் பெற்று பதிவு செய்த அலுவலகத்தில் நடப்பு விண்ணப்பத்தை கேளுங்கள்.",
+      "மானியம் கருதும் முன் கூடுதல் தகுதி, ஆவணங்கள், திட்டம், வங்கி ஒப்புதலை உறுதிசெய்யவும்."
+    ],
+    "hi": [
+      "नवजीवन फॉर्म डाउनलोड कर पंजीकृत रोजगार कार्यालय से वर्तमान आवेदन पूछें।",
+      "सब्सिडी से पहले अतिरिक्त पात्रता, प्रमाण, परियोजना और बैंक स्वीकृति जाँचें।"
+    ]
+  },
+  "verification": {
+    "en": "Live registration, unemployed status, current income and sanction rules, lender approval",
+    "ta": "நடப்பு பதிவு, வேலையற்ற நிலை, நடப்பு வருமானம்/ஒப்புதல் விதிகள், வங்கி ஒப்புதல்",
+    "hi": "लाइव पंजीकरण, बेरोजगार स्थिति, वर्तमान आय/स्वीकृति नियम और बैंक स्वीकृति"
+  },
+  "verifiedOn": "2026-12-29"
 }
 ];

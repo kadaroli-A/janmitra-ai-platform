@@ -2145,3 +2145,28 @@ const STUDENT_WELFARE_DOCS_DEC29={
   }
 };
 for(const [id,detail] of Object.entries(STUDENT_WELFARE_DOCS_DEC29)) Object.assign(SCHEME_GUIDES[id],detail);
+
+Object.assign(SCHEME_GUIDES["kl-kasp"],{
+  "sourceUrl": "https://sha.kerala.gov.in/?page_id=1129",
+  "documentsSourceUrl": "https://sha.kerala.gov.in/wp-content/uploads/2023/10/SC.pdf#page=10",
+  "documentEvidence": "published",
+  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "Schedule 4 beneficiary identification; confirm current alternative IDs",
+  "documents": {
+    "en": [
+      "Aadhaar or alternative accepted government identity document",
+      "Ration card or accepted family ID, such as RSBY card or government-certified family member list",
+      "Confirm existing beneficiary record at the official SHA/empanelled hospital help desk; additional current verification may be required"
+    ],
+    "ta": [
+      "ஆதார் அல்லது ஏற்கப்படும் அரசு அடையாள ஆவணம்",
+      "குடும்ப அட்டை அல்லது RSBY அட்டை, அரசு உறுதிப்படுத்திய குடும்ப உறுப்பினர் பட்டியல் போன்ற ஏற்கப்படும் குடும்ப அடையாளம்",
+      "SHA/அங்கீகரிக்கப்பட்ட மருத்துவமனை உதவி மையத்தில் நடப்பு பயனாளர் பதிவைச் சரிபார்க்கவும்; கூடுதல் தற்போதைய சான்று தேவைப்படலாம்"
+    ],
+    "hi": [
+      "आधार या स्वीकृत वैकल्पिक सरकारी पहचान",
+      "राशन कार्ड या स्वीकृत परिवार ID जैसे RSBY कार्ड या सरकारी प्रमाणित परिवार सूची",
+      "आधिकारिक SHA/सूचीबद्ध अस्पताल सहायता केंद्र पर मौजूदा रिकॉर्ड जाँचें; अतिरिक्त वर्तमान सत्यापन आवश्यक हो सकता है"
+    ]
+  }
+});

@@ -6,8 +6,8 @@ for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-g
 const read=x=>vm.runInContext(x,ctx);
 test('retrieval orders exact role and state before unrelated records without dropping any',()=>{
  const result=read('RecommendationRetrieval.retrieve({state:"Tamil Nadu",occupation:"daily-wage-worker",name:"DO NOT RETRIEVE"},VERIFIED_SCHEMES,JANMITRA_OFFICIAL_EVIDENCE)');
- assert.equal(result.length,157);
- assert.equal(new Set(result.map(x=>x.id)).size,157);
+ assert.equal(result.length,162);
+ assert.equal(new Set(result.map(x=>x.id)).size,162);
  assert.equal(result[0].retrieval.roleMatch,true);
  assert.equal(result[0].retrieval.stateMatch,true);
  assert.equal(result.find(x=>x.id==='pm-kisan').retrieval.roleConflict,true);
@@ -20,7 +20,7 @@ test('retrieval never changes rule eligibility or removes screenable records acr
   const r=read('evaluateDemoSchemes('+JSON.stringify(p)+','+JSON.stringify(lang)+')');
   const expected=read('Object.entries(VERIFIED_SCHEMES).filter(([,s])=>!s.browseOnly).map(([id,s])=>({id,result:checkEligibility('+JSON.stringify(p)+',s,'+JSON.stringify(lang)+')}))');
   const flatten=[...r.eligible,...r.notEligible,...r.needsInfo,...r.verifyOfficial];
-  assert.equal(r.catalogCount,157);assert.equal(flatten.length,expected.length);
+  assert.equal(r.catalogCount,162);assert.equal(flatten.length,expected.length);
   assert.equal(r.evaluatedCount,expected.length);
   const a=new Map(flatten.map(x=>[x.id,x.result]));
   for(const e of expected) assert.equal(JSON.stringify(a.get(e.id)),JSON.stringify(e.result),occupation+' '+state+' '+e.id);
@@ -145,4 +145,23 @@ test('Annan Seer is official catalogue guidance, not inferred marriage eligibili
   assert.match(rows.find(r=>r.id==='annan-benefit').summary.en,/not cash/);
   assert.match(read('SCHEME_GUIDES["tn-annan-seer"].documents.en.join(" ")'),/Marriage invitation/);
   assert.equal(read('checkEligibility({age:25,gender:"female",state:"Tamil Nadu",annualFamilyIncome:50000},VERIFIED_SCHEMES["tn-annan-seer"],"en").status'),'catalog_only');
+});
+
+test('Kerala employment schemes distinguish individual, group, vulnerable and senior routes',()=>{
+ const ids=['kl-kesru','kl-job-club','kl-saranya','kl-kaivalya','kl-navajeevan'];
+ for(const id of ids){
+  const s=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
+  assert.equal(s.criteria.state,'kerala');
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.equal(g.documentEvidence,'partial');
+  assert.equal(g.documentsChecked,'2026-12-29');
+  for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=3);
+  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+').length')>=4);
+ }
+ assert.match(read('SCHEME_GUIDES["kl-job-club"].documents.en.join(" ")'),/partnership agreement/);
+ assert.doesNotMatch(read('SCHEME_GUIDES["kl-kesru"].documents.en.join(" ")'),/partnership/);
+ assert.match(read('SCHEME_GUIDES["kl-kasp"].documents.en.join(" ")'),/alternative accepted government/);
+ assert.equal(read('VERIFIED_SCHEMES["kl-saranya"].browseOnly'),true);
+ assert.equal(read('VERIFIED_SCHEMES["kl-kaivalya"].browseOnly'),true);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="kl-kaivalya-age-conflict").summary.en'),/21–55.*21–60/);
 });

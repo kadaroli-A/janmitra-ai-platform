@@ -94,6 +94,13 @@ with sync_playwright() as playwright:
     results.locator(".scheme-website-link").first.wait_for(state="visible")
     results.locator("img.scheme-official-image[src$='test-banner.png']").scroll_into_view_if_needed()
     results.locator("figure.scheme-official-figure.is-loaded").wait_for(state="visible")
+    # The error fixture may sit outside the lazy-loading viewport. It must be
+    # invisible before loading and detached after the actual failed request.
+    missing = results.locator("figure.scheme-official-figure").filter(has=page.locator("img[src$='missing-banner.png']"))
+    if missing.count():
+        assert not missing.is_visible()
+        results.locator("article").filter(has=page.locator('[data-plan-scheme="magalir-urimai"]')).scroll_into_view_if_needed()
+        missing.wait_for(state="detached")
     assert results.locator("figure.scheme-official-figure").count() == 1
     assert results.locator(".scheme-thumb").count() == 0
     assert "https://test.gov.in/remote.png" not in attempted_media
