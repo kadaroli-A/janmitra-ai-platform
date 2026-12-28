@@ -16,7 +16,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
 
-from .evidence import EvidenceQuery, retrieve, validate_selection
+# Render may use backend as its root and start uvicorn app:app.
+# Local development uses uvicorn backend.app:app from the repository root.
+if __package__:
+    from .evidence import EvidenceQuery, retrieve, validate_selection
+else:
+    from evidence import EvidenceQuery, retrieve, validate_selection
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="JanMitra AI prototype")
