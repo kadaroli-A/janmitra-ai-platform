@@ -3683,7 +3683,7 @@ SCHEME_GUIDES["tn-iniya-illam"] = {
     "en": [
       "Community certificate",
       "Income certificate",
-      "Site e-Patta number in applicant’s name",
+      "E-patta number of the site in applicant’s name",
       "Family ration card",
       "Aadhaar (official application only)"
     ],
@@ -3758,7 +3758,7 @@ SCHEME_GUIDES["tn-dharmambal-remarriage"] = {
   },
   "apply": {
     "en": [
-      "Apply through e-Sevai with required records within six months after remarriage. Verify current age conditions and obtain acknowledgement; not the 40-day pre-marriage deadline of orphan/widow daughter schemes.",
+      "Apply through e-Sevai (SWL-105) with required records within six months after remarriage. Verify current age conditions and obtain acknowledgement; not the 40-day pre-marriage deadline of orphan/widow daughter schemes.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-105, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
@@ -3815,7 +3815,7 @@ SCHEME_GUIDES["tn-maniammaiyar-widow-daughter"] = {
   },
   "apply": {
     "en": [
-      "Apply at e-Sevai with required documents 40 days before the marriage. Confirm the date and current exception route with the District Social Welfare Officer if already late.",
+      "Apply at e-Sevai (SWL-107) with required documents 40 days before the marriage. Confirm the date and current exception route with the District Social Welfare Officer if already late.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-107, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
@@ -3866,7 +3866,7 @@ SCHEME_GUIDES["tn-therasa-orphan-marriage"] = {
   },
   "apply": {
     "en": [
-      "Submit at e-Sevai with required records 40 days before marriage. Check with District Social Welfare Officer if late; do not substitute inter-caste post-marriage timeline.",
+      "Submit at e-Sevai (SWL-104) with required records 40 days before marriage. Check with District Social Welfare Officer if late; do not substitute inter-caste post-marriage timeline.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-104, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
@@ -3926,7 +3926,7 @@ SCHEME_GUIDES["tn-intercaste-marriage"] = {
   },
   "apply": {
     "en": [
-      "Apply through e-Sevai within two years from marriage, with required records. Verify district checklist and keep receipt. This is not the pre-marriage deadline of widow daughter/orphan assistance.",
+      "Apply through e-Sevai (SWL-106) within two years from marriage, with required records. Verify district checklist and keep receipt. This is not the pre-marriage deadline of widow daughter/orphan assistance.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-106, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],

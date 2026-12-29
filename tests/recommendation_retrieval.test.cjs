@@ -394,7 +394,7 @@ test('housing and marriage pathways distinguish titles, contacts, documents, dea
   for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=4);
  }
  assert.doesNotMatch(read('SCHEME_GUIDES["tn-samathuva-vettu-manai"].documents.en.join(" ")'),/e-Patta/);
- assert.match(read('SCHEME_GUIDES["tn-iniya-illam"].documents.en.join(" ")'),/e-Patta/);
+ assert.match(read('SCHEME_GUIDES["tn-iniya-illam"].documents.en.join(" ")'),/E-patta/);
  assert.match(read('SCHEME_GUIDES["tn-dharmambal-remarriage"].apply.en.join(" ")'),/six months after/);
  assert.match(read('SCHEME_GUIDES["tn-maniammaiyar-widow-daughter"].apply.en.join(" ")'),/40 days before/);
  assert.match(read('SCHEME_GUIDES["tn-therasa-orphan-marriage"].documents.en.join(" ")'),/death certificates OR MLA/);

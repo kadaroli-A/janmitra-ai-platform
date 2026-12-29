@@ -3982,7 +3982,7 @@ const SCHEME_EXPANSION = [
     "en": [
       "Community certificate",
       "Income certificate",
-      "Site e-Patta number in applicant’s name",
+      "E-patta number of the site in applicant’s name",
       "Family ration card",
       "Aadhaar (official application only)"
     ],
@@ -5941,7 +5941,7 @@ const SCHEME_EXPANSION = [
   },
   "apply": {
     "en": [
-      "Apply through e-Sevai with required records within six months after remarriage. Verify current age conditions and obtain acknowledgement; not the 40-day pre-marriage deadline of orphan/widow daughter schemes.",
+      "Apply through e-Sevai (SWL-105) with required records within six months after remarriage. Verify current age conditions and obtain acknowledgement; not the 40-day pre-marriage deadline of orphan/widow daughter schemes.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-105, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
@@ -6018,7 +6018,7 @@ const SCHEME_EXPANSION = [
   },
   "apply": {
     "en": [
-      "Apply at e-Sevai with required documents 40 days before the marriage. Confirm the date and current exception route with the District Social Welfare Officer if already late.",
+      "Apply at e-Sevai (SWL-107) with required documents 40 days before the marriage. Confirm the date and current exception route with the District Social Welfare Officer if already late.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-107, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
@@ -6098,7 +6098,7 @@ const SCHEME_EXPANSION = [
   },
   "apply": {
     "en": [
-      "Submit at e-Sevai with required records 40 days before marriage. Check with District Social Welfare Officer if late; do not substitute inter-caste post-marriage timeline.",
+      "Submit at e-Sevai (SWL-104) with required records 40 days before marriage. Check with District Social Welfare Officer if late; do not substitute inter-caste post-marriage timeline.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-104, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
@@ -6166,13 +6166,13 @@ const SCHEME_EXPANSION = [
     "hi": "डॉ मुथुलक्ष्मी रेड्डी अंतरजातीय विवाह सहायता"
   },
   "description": {
-    "en": "Category I: one spouse SC/ST, the other a different community. Category II: one spouse Forward Community and the other BC/MBC. Both Tamil Nadu natives. No income ceiling. Bride 18 or older, with no upper limit. District scheme I lists class 10 pass, ₹25,000 split into ₹15,000 cash and ₹10,000 NSC; degree/diploma scheme II ₹50,000 split ₹30,000 cash and ₹20,000 NSC; each includes 8-gram 22-carat gold. State page has conflicting minimum education wording; confirm basic tier with DSWO.",
+    "en": "Category I: one spouse SC/ST, the other a different community. Category II: one spouse Forward Community and the other BC/MBC. Both Tamil Nadu natives. No income ceiling. Bride 18 or older, with no upper limit. District scheme I lists class 10 pass, ₹25,000 split into ₹15,000 cash and ₹10,000 NSC; degree/diploma scheme II ₹50,000 split ₹30,000 cash and ₹20,000 NSC; each includes 8-gram 22-carat gold. State page has conflicting education wording on the minimum qualification; confirm basic tier with DSWO.",
     "ta": "வகை I: ஒருவர் SC/ST, மற்றவர் வேறு சமூகம். வகை II: ஒருவர் முற்பட்ட சமூகம், மற்றவர் BC/MBC. இருவரும் தமிழகத்தைச் சேர்ந்தவர். வருமான வரம்பில்லை. மணமகள்18 வயது அல்லது மேல், உச்ச வரம்பில்லை. மாவட்ட திட்டம் I 10ஆம் வகுப்பு தேர்ச்சி, ₹25,000: பணம் ₹15,000, NSC ₹10,000; பட்டம்/பட்டயம் II ₹50,000: பணம் ₹30,000, NSC ₹20,000; இரண்டிலும் 8 கிராம் 22 காரட் தங்கம். மாநிலப் பக்கத்தில் கல்வி விதி முரண்பாடு; அடிப்படை விதியை DSWO உறுதி.",
     "hi": "श्रेणी I: एक जीवनसाथी SC/ST, दूसरा अलग समुदाय। श्रेणी II: एक अग्रवर्ग, दूसरा BC/MBC। दोनों तमिलनाडु के मूल निवासी। आय सीमा नहीं। वधू 18+, अधिकतम नहीं। जिला स्तर I कक्षा 10 उत्तीर्ण, ₹25,000 में ₹15,000 नकद व ₹10,000 NSC; डिग्री/डिप्लोमा II ₹50,000 में ₹30,000 नकद व ₹20,000 NSC; दोनों में 8 ग्राम 22 कैरेट सोना। राज्य पृष्ठ की शिक्षा भाषा विरोधी; DSWO से मूल स्तर जाँचें।"
   },
   "apply": {
     "en": [
-      "Apply through e-Sevai within two years from marriage, with required records. Verify district checklist and keep receipt. This is not the pre-marriage deadline of widow daughter/orphan assistance.",
+      "Apply through e-Sevai (SWL-106) within two years from marriage, with required records. Verify district checklist and keep receipt. This is not the pre-marriage deadline of widow daughter/orphan assistance.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-106, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
