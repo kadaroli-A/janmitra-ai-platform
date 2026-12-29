@@ -771,8 +771,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),106);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),68);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),108);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),66);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1284,4 +1284,14 @@ test('Kerala Sthree Suraksha respects official age boundary, employment and gend
  }
  assert.equal(read('SCHEME_GUIDES["kl-sthree-suraksha"].documentEvidence'),'published');
  assert.match(read('SCHEME_GUIDES["kl-sthree-suraksha"].documents.en.join(" ")'),/Self-attested declaration/);
+});
+
+
+test('NHIS 2026 current claim checklists keep employee DDO and pension TO/PPO separate',()=>{
+ const e=read('SCHEME_GUIDES["tn-nhis-employee-2026"]'),p=read('SCHEME_GUIDES["tn-nhis-pensioner-2026"]');
+ assert.equal(e.documentEvidence,'published');assert.equal(p.documentEvidence,'published');
+ assert.match(e.documentsSourceUrl,/122/);assert.match(p.documentsSourceUrl,/123/);
+ assert.match(e.documents.en.join(' '),/complete itemized hospital bill/);assert.match(p.documents.en.join(' '),/IFHRMS ID number/);
+ assert.match(e.apply.en.join(' '),/DDO.*60 days.*90 days/);assert.match(p.apply.en.join(' '),/TO\/PPO.*60 days.*90 days/);
+ assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.id==="nhis-employee-2026-claim-docs"&&x.preferredTopics.includes("documents"))'));
 });

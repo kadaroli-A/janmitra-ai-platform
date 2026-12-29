@@ -6308,3 +6308,63 @@ Object.assign(SCHEME_GUIDES["tn-rural-girls-incentive"],{"documentsSourceUrl": "
 Object.assign(SCHEME_GUIDES["tn-disability-bus-concession"],{"documentsSourceUrl": "https://cuddalore.nic.in/new-page/", "documentsSourceSection": "Cuddalore Differently Abled Persons Free Bus Travel Concession row — district-published checklist; other districts may differ", "documentsChecked": "2026-12-30", "documentEvidence": "published", "documents": {"en": ["UDID card and Aadhaar, family ration card for official verification (Cuddalore district list)", "Employment or study certificate for the applicable travel route; the Cuddalore list excludes visually impaired people from that particular requirement", "Ask District Differently Abled Welfare Officer to confirm the latest disability, vehicle type, route, distance and escort rules and any proof for treatment/training. Do not infer free travel for every route."], "ta": ["UDID அட்டை, ஆதார், குடும்ப அட்டை (கடலூர் அரசு சரிபார்ப்பு பட்டியல்)", "பொருந்தும் பயணத்திற்கு வேலை/படிப்புச் சான்று; கடலூர் பட்டியலில் பார்வை மாற்றுத்திறனாளிகளுக்கு இந்த குறிப்பிட்ட சான்று விலக்கு", "நடப்பு மாற்றுத்திறன், பேருந்து வகை, பயண வழி, தூரம், துணைவர் மற்றும் சிகிச்சை/பயிற்சி ஆதாரம் மாவட்ட அலுவலரில் உறுதி. எல்லா வழிகளும் இலவசம் எனக் கருத வேண்டாம்."], "hi": ["UDID कार्ड, आधार और परिवार राशन कार्ड (कडलूर सरकारी सूची)", "लागू यात्रा के लिए काम या अध्ययन प्रमाण; कडलूर सूची में दृष्टिबाधित व्यक्ति इस विशेष आवश्यकता से मुक्त", "नवीनतम दिव्यांगता, बस प्रकार, मार्ग, दूरी, सहायक और उपचार/प्रशिक्षण प्रमाण जिला अधिकारी से पुष्टि। सभी मार्ग मुफ्त न मानें।"]}});
 
 Object.assign(SCHEME_GUIDES["tn-vetri-illatharasi-home-garden"],{"sourceUrl": "https://tnhorticulture.tn.gov.in/kit/public/page/about?lang=en", "documentsSourceUrl": "https://tnhorticulture.tn.gov.in/kit/public/page/terms?lang=en", "documentsSourceSection": "Department portal Terms & Conditions and About registration process; extra block proof not confirmed", "documentsChecked": "2026-12-30", "documentEvidence": "partial", "documents": {"en": ["Own Aadhaar and personal mobile number (enter only on the government portal; never share those numbers with JanMitra)", "Current residential address details and selected kit; check per-Aadhaar limit and block target before filing", "For shade-net request, prior terrace garden or microgreens application/receipt record; portal home says recipients only while terms say applied first", "After official online payment keep SMS registration ID and payment order/transaction reference; approved kit is collected in person. No full additional block document list is published here, check local instructions."], "ta": ["சொந்த ஆதார், தனிப்பட்ட கைபேசி எண் (அரசு தளத்தில் மட்டும்; JanMitraவில் எண்களைப் பகிர வேண்டாம்)", "நடப்பு இருப்பிட விவரம், தேர்ந்த தொகுப்பு; ஆதார் வரம்பு/வட்டார இலக்கு அரசு தளத்தில் உறுதி", "நிழல்வலைக்கு முன் மாடித்தோட்டம்/மைக்ரோகிரீன்ஸ் விண்ணப்பம்/பெற்ற பதிவு; முகப்பு பெற்றவர் மட்டும், விதி முன் விண்ணப்பம்", "அரசு இணையக் கட்டணத்துக்குப் பிறகு SMS பதிவு எண், கட்டண/பரிவர்த்தனை எண் பாதுகாக்கவும்; ஒப்புதல் பெற்ற தொகுப்பு நேரில். முழுக் கூடுதல் வட்டாரப் பட்டியல் இல்லை; உள்ளூர் விதி உறுதி."], "hi": ["अपना आधार व निजी मोबाइल नंबर (केवल सरकारी पोर्टल, JanMitra में नंबर न दें)", "वर्तमान निवास विवरण और चुनी किट; आधार सीमा/ब्लॉक लक्ष्य जाँचें", "शेड नेट के लिए पहले छत या माइक्रोग्रीन्स आवेदन/प्राप्ति रिकॉर्ड; मुखपृष्ठ प्राप्तकर्ता कहता है, शर्त पहले आवेदन", "सरकारी भुगतान के बाद SMS पंजीकरण ID व भुगतान/लेनदेन संदर्भ रखें; मंजूर किट स्वयं लें। अतिरिक्त ब्लॉक सूची प्रकाशित नहीं; स्थानीय निर्देश जाँचें।"]}, "apply": {"en": ["Check the chosen kit’s cost, per-Aadhaar limit and current block allocation on the official horticulture portal. Confirm that your block is accepting registrations.", "Register with the applicant’s own Aadhaar/mobile and correct address only on the official portal. For shade net, confirm whether the earlier terrace garden or microgreens kit must already be received (the portal home and terms differ).", "Verify contribution and non-refundable platform fee before paying on the official gateway. Keep registration SMS and payment receipt.", "Wait for block-level approval and collection instructions; no home delivery or cash subsidy. Check the official refund policy before paying."], "ta": ["அரசு தோட்டக்கலை தளத்தில் தொகுப்பு விலை, ஆதார் வரம்பு, வட்டார ஒதுக்கீடு உறுதி; பதிவு திறந்துள்ளதா பாருங்கள்.", "விண்ணப்பதாரர் சொந்த ஆதார்/கைபேசி/சரியான முகவரி அரசு தளத்தில் மட்டும். நிழல்வலைக்கு முன் மாடித்தோட்டம்/மைக்ரோகிரீன்ஸ் பெற்றிருக்க வேண்டுமா உறுதி (முகப்பு, விதி வேறுபடும்).", "அரசு கட்டணத் தளத்தில் செலுத்த முன் பங்களிப்பு, திரும்பக் கிடைக்காத சேவைக் கட்டணம் உறுதி. SMS, ரசீது பாதுகாக்கவும்.", "வட்டார ஒப்புதல் மற்றும் நேரில் பெறும் விவரம் காத்திருக்கவும்; வீட்டு விநியோகம்/ரொக்க மானியம் இல்லை. கட்டணத்திற்கு முன் அரசு பணத்திருப்ப விதி பாருங்கள்."], "hi": ["सरकारी बागवानी पोर्टल पर किट कीमत, आधार सीमा, ब्लॉक आवंटन व खुला पंजीकरण जाँचें।", "आवेदक का अपना आधार/मोबाइल और सही पता केवल सरकारी पोर्टल पर। शेड नेट के लिए पहले छत/माइक्रोग्रीन्स किट प्राप्ति की जरूरत जाँचें (मुखपृष्ठ व शर्त अलग)।", "भुगतान से पहले अंशदान और गैर-वापसी मंच शुल्क जाँचें। SMS और रसीद रखें।", "ब्लॉक मंजूरी और किट लेने के निर्देश की प्रतीक्षा; घर वितरण या नकद सब्सिडी नहीं। भुगतान से पहले सरकारी रिफंड नियम पढ़ें।"]}});
+
+// NHIS 2026: distinct official membership and reimbursement routes.
+Object.assign(SCHEME_GUIDES["tn-nhis-employee-2026"],{
+  "documentsSourceUrl": "https://www.dcidmprd.karuvoolam.tn.gov.in/documents/45087/48262/G.O.Ms.No.122%2B-%2BNHIS%2B2026.pdf/defc39e5-b100-b071-f5c4-9f9571b512ea?download=true&t=1782732834624",
+  "documentsSourceSection": "G.O.122, Annexure I, clause 16(1)–(4), printed pp.24–25; hospitalization reimbursement checklist",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "For covered staff: NHIS employee card or official substitute certificate; department-verified eligible family details.",
+      "Reimbursement only: IFHRMS ID card and prescribed insurer/TPA claim form.",
+      "Original discharge summary, final hospital bill, numbered payment receipts and complete itemized hospital bill.",
+      "Copies of investigations and corresponding reports. Submit official documents only to the designated authorities; do not upload medical records to JanMitra."
+    ],
+    "ta": [
+      "தகுதியான ஊழியருக்கு NHIS ஊழியர் அட்டை அல்லது அரசு மாற்றுச் சான்று; துறை உறுதிசெய்த குடும்ப விவரம்.",
+      "மருத்துவச் செலவு திரும்பப்பெற மட்டும்: IFHRMS அடையாள அட்டை, காப்பீட்டு நிறுவனம்/TPA கோரும் படிவம்.",
+      "மருத்துவமனை விடுவிப்பு சுருக்கம், இறுதி பில், எண்ணிடப்பட்ட பண ரசீதுகள், முழு செலவுப் பிரிவு பில் — அசல்.",
+      "பரிசோதனை மற்றும் அதற்கான அறிக்கைகளின் நகல்கள். அரசு அலுவலகத்தில் மட்டும் அளிக்கவும்; JanMitraவில் மருத்துவப் பதிவுகளை பதிவேற்ற வேண்டாம்."
+    ],
+    "hi": [
+      "पात्र कर्मचारी: NHIS कर्मचारी कार्ड या आधिकारिक वैकल्पिक प्रमाण; विभाग से सत्यापित परिवार विवरण।",
+      "केवल प्रतिपूर्ति: IFHRMS पहचान कार्ड और बीमाकर्ता/TPA का निर्धारित दावा फॉर्म।",
+      "मूल डिस्चार्ज सारांश, अंतिम अस्पताल बिल, क्रमांकित भुगतान रसीदें और मदवार अस्पताल बिल।",
+      "जांचों और संबंधित रिपोर्ट की प्रतियां। केवल अधिकृत कार्यालय में जमा करें; JanMitra में मेडिकल रिकॉर्ड अपलोड न करें।"
+    ]
+  }
+});
+SCHEME_GUIDES["tn-nhis-employee-2026"].apply["en"].push("For eligible reimbursement, submit to the Drawing and Disbursing Officer (DDO) within 60 days of discharge, or 90 days for specified Annexure IA illnesses. DDO forwards to the Grievance Redressal Officer; eligible expense and emergency/non-network conditions are reviewed. This is not a universal reimbursement entitlement.");
+SCHEME_GUIDES["tn-nhis-employee-2026"].apply["ta"].push("தகுதியான மருத்துவச் செலவு திரும்பப்பெற, விடுவிப்பிலிருந்து 60 நாளுக்குள் DDOவிடம் சமர்ப்பிக்கவும்; இணைப்பு IA குறிப்பிட்ட நோய்களுக்கு 90 நாள். DDO குறைதீர்ப்பு அலுவலருக்கு அனுப்புவார்; உரிய செலவு, அவசர/வலையமைப்பிற்கு வெளியேயான சிகிச்சை நிபந்தனை சரிபார்க்கப்படும். அனைத்துச் செலவுக்கும் உறுதி இல்லை.");
+SCHEME_GUIDES["tn-nhis-employee-2026"].apply["hi"].push("पात्र प्रतिपूर्ति हेतु डिस्चार्ज से 60 दिन में DDO को दावा दें; Annexure IA की निर्दिष्ट बीमारियों के लिए 90 दिन। DDO शिकायत निवारण अधिकारी को भेजता है; पात्र खर्च और आपात/गैर-नेटवर्क शर्तें जांची जाती हैं। सभी खर्च की गारंटी नहीं।");
+Object.assign(SCHEME_GUIDES["tn-nhis-pensioner-2026"],{
+  "documentsSourceUrl": "https://www.karuvoolam.tn.gov.in/documents/45087/226865733/G.O%2B123%2B%26%2BAnnexure%2BA.pdf/dd3db5b1-603b-9def-0f5b-50c4c84fbfdb?t=1784195481365",
+  "documentsSourceSection": "G.O.123, Annexure I, clause 16(1)–(4), printed pp.29–30; hospitalization reimbursement checklist",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "For qualifying pensioners: pensioner NHIS card or official substitute certificate; treasury pension or eligible CPS/TAPS retirement evidence and applicable option form.",
+      "Reimbursement only: IFHRMS ID number and prescribed insurer/TPA claim form; give identifiers only to the official authority.",
+      "Original discharge summary, final hospital bill with charge details and numbered payment receipts.",
+      "Copies of investigations and corresponding reports. Submit official documents only to the designated authorities; do not upload medical records to JanMitra."
+    ],
+    "ta": [
+      "தகுதியான ஓய்வூதியருக்கு NHIS ஓய்வூதியர் அட்டை அல்லது அரசு மாற்றுச் சான்று; கருவூல ஓய்வூதியம் அல்லது தகுதியான CPS/TAPS ஓய்வு ஆதாரம், பொருந்தும் விருப்பப் படிவம்.",
+      "மருத்துவச் செலவு திரும்பப்பெற மட்டும்: IFHRMS அடையாள எண், காப்பீட்டு நிறுவனம்/TPA கோரும் படிவம்; அடையாள எண்ணை அரசு அலுவலகத்தில் மட்டும் அளிக்கவும்.",
+      "மருத்துவமனை விடுவிப்பு சுருக்கம், கட்டண விவரத்துடன் இறுதி பில், எண்ணிடப்பட்ட பண ரசீதுகள் — அசல்.",
+      "பரிசோதனை மற்றும் அதற்கான அறிக்கைகளின் நகல்கள். அரசு அலுவலகத்தில் மட்டும் அளிக்கவும்; JanMitraவில் மருத்துவப் பதிவுகளை பதிவேற்ற வேண்டாம்."
+    ],
+    "hi": [
+      "पात्र पेंशनभोगी: NHIS कार्ड या आधिकारिक वैकल्पिक प्रमाण; कोषागार पेंशन या पात्र CPS/TAPS सेवानिवृत्ति प्रमाण तथा लागू विकल्प फॉर्म।",
+      "केवल प्रतिपूर्ति: IFHRMS पहचान नंबर और बीमाकर्ता/TPA का निर्धारित दावा फॉर्म; नंबर केवल अधिकृत अधिकारी को दें।",
+      "मूल डिस्चार्ज सारांश, शुल्क विवरण सहित अंतिम अस्पताल बिल तथा क्रमांकित भुगतान रसीदें।",
+      "जांचों और संबंधित रिपोर्ट की प्रतियां। केवल अधिकृत कार्यालय में जमा करें; JanMitra में मेडिकल रिकॉर्ड अपलोड न करें।"
+    ]
+  }
+});
+SCHEME_GUIDES["tn-nhis-pensioner-2026"].apply["en"].push("For eligible reimbursement, submit to the Pension Disbursing Officer (TO/PPO) within 60 days of discharge, or 90 days for specified Annexure IA illnesses. The pension office verifies and uploads the claim. Eligible expense and emergency/non-network conditions are reviewed; no automatic approval.");
+SCHEME_GUIDES["tn-nhis-pensioner-2026"].apply["ta"].push("தகுதியான மருத்துவச் செலவு திரும்பப்பெற, விடுவிப்பிலிருந்து 60 நாளுக்குள் ஓய்வூதியம் வழங்கும் அலுவலரிடம் (TO/PPO) சமர்ப்பிக்கவும்; இணைப்பு IA குறிப்பிட்ட நோய்களுக்கு 90 நாள். அலுவலகம் சரிபார்த்து பதிவேற்றும். உரிய செலவு, அவசர/வலையமைப்பிற்கு வெளியேயான சிகிச்சை நிபந்தனை சரிபார்க்கப்படும்; தானியங்கி ஒப்புதல் இல்லை.");
+SCHEME_GUIDES["tn-nhis-pensioner-2026"].apply["hi"].push("पात्र प्रतिपूर्ति हेतु डिस्चार्ज से 60 दिन में पेंशन संवितरण अधिकारी (TO/PPO) को दावा दें; Annexure IA की निर्दिष्ट बीमारियों के लिए 90 दिन। पेंशन कार्यालय दावा जांचकर अपलोड करता है। पात्र खर्च और आपात/गैर-नेटवर्क शर्तें जांची जाती हैं; स्वतः मंजूरी नहीं।");

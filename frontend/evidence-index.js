@@ -11993,5 +11993,77 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "அரசு படிவத்தில் NPS உட்பட ஓய்வூதியம், கேரள வசிப்பு, அரசு தினக்கூலி பணியும் கேட்கப்படுகிறது. வயது சான்று, புகைப்படம் பதிவேற்றம். தினக்கூலி விதிக்கு அலுவலர் உறுதி; JanMitra அடையாள எண்களை அனுப்பாது.",
       "hi": "सरकारी फॉर्म NPS सहित पेंशन, केरल निवास व सरकारी दिहाड़ी सहित नौकरी पूछता है। आयु प्रमाण व फोटो अपलोड करें। दिहाड़ी शर्त अधिकारी से जाँचें; JanMitra पहचान नंबर नहीं भेजता।"
     }
+  },
+  {
+    "scheme": "tn-nhis-employee-2026",
+    "id": "nhis-employee-2026-claim-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.dcidmprd.karuvoolam.tn.gov.in/documents/45087/48262/G.O.Ms.No.122%2B-%2BNHIS%2B2026.pdf/defc39e5-b100-b071-f5c4-9f9571b512ea?download=true&t=1782732834624",
+    "section": "G.O.122, Annexure I, clause 16(1)–(4), printed pp.24–25; hospitalization reimbursement checklist",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Reimbursement only: IFHRMS ID card and prescribed insurer/TPA claim form.; Original discharge summary, final hospital bill, numbered payment receipts and complete itemized hospital bill.; Copies of investigations and corresponding reports. Submit official documents only to the designated authorities; do not upload medical records to JanMitra.",
+      "ta": "மருத்துவச் செலவு திரும்பப்பெற மட்டும்: IFHRMS அடையாள அட்டை, காப்பீட்டு நிறுவனம்/TPA கோரும் படிவம்.; மருத்துவமனை விடுவிப்பு சுருக்கம், இறுதி பில், எண்ணிடப்பட்ட பண ரசீதுகள், முழு செலவுப் பிரிவு பில் — அசல்.; பரிசோதனை மற்றும் அதற்கான அறிக்கைகளின் நகல்கள். அரசு அலுவலகத்தில் மட்டும் அளிக்கவும்; JanMitraவில் மருத்துவப் பதிவுகளை பதிவேற்ற வேண்டாம்.",
+      "hi": "केवल प्रतिपूर्ति: IFHRMS पहचान कार्ड और बीमाकर्ता/TPA का निर्धारित दावा फॉर्म।; मूल डिस्चार्ज सारांश, अंतिम अस्पताल बिल, क्रमांकित भुगतान रसीदें और मदवार अस्पताल बिल।; जांचों और संबंधित रिपोर्ट की प्रतियां। केवल अधिकृत कार्यालय में जमा करें; JanMitra में मेडिकल रिकॉर्ड अपलोड न करें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-nhis-employee-2026",
+    "id": "nhis-employee-2026-claim-route",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.dcidmprd.karuvoolam.tn.gov.in/documents/45087/48262/G.O.Ms.No.122%2B-%2BNHIS%2B2026.pdf/defc39e5-b100-b071-f5c4-9f9571b512ea?download=true&t=1782732834624",
+    "section": "G.O.122, Annexure I, clause 16(1)–(4), printed pp.24–25; hospitalization reimbursement checklist",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For eligible reimbursement, submit to the Drawing and Disbursing Officer (DDO) within 60 days of discharge, or 90 days for specified Annexure IA illnesses. DDO forwards to the Grievance Redressal Officer; eligible expense and emergency/non-network conditions are reviewed. This is not a universal reimbursement entitlement.",
+      "ta": "தகுதியான மருத்துவச் செலவு திரும்பப்பெற, விடுவிப்பிலிருந்து 60 நாளுக்குள் DDOவிடம் சமர்ப்பிக்கவும்; இணைப்பு IA குறிப்பிட்ட நோய்களுக்கு 90 நாள். DDO குறைதீர்ப்பு அலுவலருக்கு அனுப்புவார்; உரிய செலவு, அவசர/வலையமைப்பிற்கு வெளியேயான சிகிச்சை நிபந்தனை சரிபார்க்கப்படும். அனைத்துச் செலவுக்கும் உறுதி இல்லை.",
+      "hi": "पात्र प्रतिपूर्ति हेतु डिस्चार्ज से 60 दिन में DDO को दावा दें; Annexure IA की निर्दिष्ट बीमारियों के लिए 90 दिन। DDO शिकायत निवारण अधिकारी को भेजता है; पात्र खर्च और आपात/गैर-नेटवर्क शर्तें जांची जाती हैं। सभी खर्च की गारंटी नहीं।"
+    },
+    "preferredTopics": [
+      "apply"
+    ]
+  },
+  {
+    "scheme": "tn-nhis-pensioner-2026",
+    "id": "nhis-pensioner-2026-claim-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.karuvoolam.tn.gov.in/documents/45087/226865733/G.O%2B123%2B%26%2BAnnexure%2BA.pdf/dd3db5b1-603b-9def-0f5b-50c4c84fbfdb?t=1784195481365",
+    "section": "G.O.123, Annexure I, clause 16(1)–(4), printed pp.29–30; hospitalization reimbursement checklist",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Reimbursement only: IFHRMS ID number and prescribed insurer/TPA claim form; give identifiers only to the official authority.; Original discharge summary, final hospital bill with charge details and numbered payment receipts.; Copies of investigations and corresponding reports. Submit official documents only to the designated authorities; do not upload medical records to JanMitra.",
+      "ta": "மருத்துவச் செலவு திரும்பப்பெற மட்டும்: IFHRMS அடையாள எண், காப்பீட்டு நிறுவனம்/TPA கோரும் படிவம்; அடையாள எண்ணை அரசு அலுவலகத்தில் மட்டும் அளிக்கவும்.; மருத்துவமனை விடுவிப்பு சுருக்கம், கட்டண விவரத்துடன் இறுதி பில், எண்ணிடப்பட்ட பண ரசீதுகள் — அசல்.; பரிசோதனை மற்றும் அதற்கான அறிக்கைகளின் நகல்கள். அரசு அலுவலகத்தில் மட்டும் அளிக்கவும்; JanMitraவில் மருத்துவப் பதிவுகளை பதிவேற்ற வேண்டாம்.",
+      "hi": "केवल प्रतिपूर्ति: IFHRMS पहचान नंबर और बीमाकर्ता/TPA का निर्धारित दावा फॉर्म; नंबर केवल अधिकृत अधिकारी को दें।; मूल डिस्चार्ज सारांश, शुल्क विवरण सहित अंतिम अस्पताल बिल तथा क्रमांकित भुगतान रसीदें।; जांचों और संबंधित रिपोर्ट की प्रतियां। केवल अधिकृत कार्यालय में जमा करें; JanMitra में मेडिकल रिकॉर्ड अपलोड न करें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-nhis-pensioner-2026",
+    "id": "nhis-pensioner-2026-claim-route",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.karuvoolam.tn.gov.in/documents/45087/226865733/G.O%2B123%2B%26%2BAnnexure%2BA.pdf/dd3db5b1-603b-9def-0f5b-50c4c84fbfdb?t=1784195481365",
+    "section": "G.O.123, Annexure I, clause 16(1)–(4), printed pp.29–30; hospitalization reimbursement checklist",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For eligible reimbursement, submit to the Pension Disbursing Officer (TO/PPO) within 60 days of discharge, or 90 days for specified Annexure IA illnesses. The pension office verifies and uploads the claim. Eligible expense and emergency/non-network conditions are reviewed; no automatic approval.",
+      "ta": "தகுதியான மருத்துவச் செலவு திரும்பப்பெற, விடுவிப்பிலிருந்து 60 நாளுக்குள் ஓய்வூதியம் வழங்கும் அலுவலரிடம் (TO/PPO) சமர்ப்பிக்கவும்; இணைப்பு IA குறிப்பிட்ட நோய்களுக்கு 90 நாள். அலுவலகம் சரிபார்த்து பதிவேற்றும். உரிய செலவு, அவசர/வலையமைப்பிற்கு வெளியேயான சிகிச்சை நிபந்தனை சரிபார்க்கப்படும்; தானியங்கி ஒப்புதல் இல்லை.",
+      "hi": "पात्र प्रतिपूर्ति हेतु डिस्चार्ज से 60 दिन में पेंशन संवितरण अधिकारी (TO/PPO) को दावा दें; Annexure IA की निर्दिष्ट बीमारियों के लिए 90 दिन। पेंशन कार्यालय दावा जांचकर अपलोड करता है। पात्र खर्च और आपात/गैर-नेटवर्क शर्तें जांची जाती हैं; स्वतः मंजूरी नहीं।"
+    },
+    "preferredTopics": [
+      "apply"
+    ]
   }
 ];
