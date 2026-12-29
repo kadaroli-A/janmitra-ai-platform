@@ -3627,3 +3627,366 @@ SCHEME_GUIDES["tn-muthulakshmi-maternity"] = {
     ]
   }
 };
+
+SCHEME_GUIDES["tn-samathuva-vettu-manai"] = {
+  "sourceUrl": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+  "documentsSourceSection": "Directorate ADW required documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Family ration card",
+      "Community certificate",
+      "Income certificate",
+      "Aadhaar number of head of family (official portal only)"
+    ],
+    "ta": [
+      "குடும்ப அட்டை",
+      "சாதிச் சான்று",
+      "வருமானச் சான்று",
+      "குடும்பத் தலைவரின் ஆதார் எண் (அரசு தளத்தில் மட்டும்)"
+    ],
+    "hi": [
+      "परिवार राशन कार्ड",
+      "समुदाय प्रमाणपत्र",
+      "आय प्रमाणपत्र",
+      "परिवार प्रमुख का आधार नंबर (केवल सरकारी पोर्टल)"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Apply on the official online portal when available, and ask district Adi Dravidar Welfare Office for the current application route. The directorate describes seniority-based processing and issue of house-site pattas to approved applicants; no date for universal intake is guaranteed.",
+      "Open the department scheme page; confirm the current district application route.",
+      "Register your family on the official portal, submit community and income evidence, select free house-site application."
+    ],
+    "ta": [
+      "அரசு இணையத் தளம் கிடைக்கும்போது விண்ணப்பிக்கவும்; நடப்பு வழியை மாவட்ட ஆதிதிராவிடர் நல அலுவலகத்தில் உறுதி செய்யவும். முன்னுரிமை வரிசைப்படி பரிசீலித்து தகுதியானோருக்கு மனைப் பட்டா; பொதுவான விண்ணப்ப காலம் உறுதி இல்லை.",
+      "துறைத் திட்டப் பக்கத்தைத் திறந்து மாவட்ட விண்ணப்ப வழியை உறுதிப்படுத்தவும்.",
+      "அரசு தளத்தில் குடும்பத்தைப் பதிவு செய்து சமூக மற்றும் வருமானச் சான்றுகளை வழங்கி இலவச வீட்டுமனைக்கு விண்ணப்பிக்கவும்."
+    ],
+    "hi": [
+      "आधिकारिक ऑनलाइन पोर्टल उपलब्ध होने पर आवेदन करें; जिला आदि द्रविड़ कार्यालय से वर्तमान मार्ग पूछें। वरिष्ठता क्रम से जाँच व पात्र को पट्टा; सार्वभौमिक आवेदन अवधि निश्चित नहीं।",
+      "विभाग की योजना खोलकर जिले की वर्तमान आवेदन प्रक्रिया पूछें।",
+      "सरकारी पोर्टल पर परिवार पंजीकृत करें, समुदाय और आय प्रमाण देकर मुफ्त भूखंड का आवेदन करें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-iniya-illam"] = {
+  "sourceUrl": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+  "documentsSourceSection": "Directorate ADW documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Community certificate",
+      "Income certificate",
+      "Site e-Patta number in applicant’s name",
+      "Family ration card",
+      "Aadhaar (official application only)"
+    ],
+    "ta": [
+      "சாதிச் சான்று",
+      "வருமானச் சான்று",
+      "விண்ணப்பதாரர் பெயரில் மனையின் மின் பட்டா எண்",
+      "குடும்ப அட்டை",
+      "ஆதார் (அரசு விண்ணப்பத்தில் மட்டும்)"
+    ],
+    "hi": [
+      "समुदाय प्रमाणपत्र",
+      "आय प्रमाणपत्र",
+      "आवेदक के नाम प्लॉट का ई-पट्टा नंबर",
+      "राशन कार्ड",
+      "आधार (केवल सरकारी आवेदन)"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Follow the scheme’s official application route, complete KYC and requested fields, then submit on the government portal. Application number arrives by SMS and can be used for status. The reviewed page describes a link but no direct application control was visible; confirm the link with district office.",
+      "Confirm district intake on the department page.",
+      "Register family on the official scheme portal; submit community certificate, income certificate and e-patta details for housing consideration."
+    ],
+    "ta": [
+      "அரசு விண்ணப்ப வழியில் KYC மற்றும் தேவையான விவரங்களைப் பூர்த்தி செய்து சமர்ப்பிக்கவும். SMS மூலம் விண்ணப்ப எண்; நிலை அறிய பயன்படுத்தலாம். ஆய்வு பக்கம் இணைப்பைச் சொல்கிறது ஆனால் நேரடி உரிய இணைப்பு தெரியவில்லை; மாவட்ட அலுவலகத்தில் உறுதி செய்யுங்கள்.",
+      "துறைத் தளத்தில் மாவட்ட விண்ணப்ப நிலை கேளுங்கள்.",
+      "அரசுத் திட்டத் தளத்தில் குடும்பத்தைப் பதிவு செய்து சமூக, வருமானச் சான்று மற்றும் மின் பட்டா விவரங்களைச் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "सरकारी आवेदन मार्ग पर KYC व माँगे गए विवरण भरकर जमा करें। SMS में आवेदन नंबर, उससे स्थिति देखें। समीक्षा पृष्ठ लिंक बताता है पर सीधा नियंत्रण नहीं दिखा; जिला कार्यालय से पुष्टि करें।",
+      "विभाग पृष्ठ पर जिले का आवेदन समय जाँचें।",
+      "आधिकारिक पोर्टल पर परिवार पंजीकरण करें, समुदाय, आय प्रमाण और ई-पट्टा विवरण जमा करें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-dharmambal-remarriage"] = {
+  "sourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+  "documentsSourceSection": "Chengalpattu widow remarriage documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Widow certificate",
+      "Remarriage invitation",
+      "Age proof for bride and groom",
+      "Certificate confirming groom’s first marriage",
+      "Bride’s education certificate for applicable tier; confirm with e-Sevai",
+      "Residence certificate and family ration card",
+      "Aadhaar cards of bride and groom (official application only)"
+    ],
+    "ta": [
+      "விதவைச் சான்றிதழ்",
+      "மறுமண அழைப்பிதழ்",
+      "மணமகள் மற்றும் மணமகனின் வயதுச் சான்று",
+      "மணமகனுக்கு இது முதல் திருமணம் என்பதற்கான சான்று",
+      "பொருந்தும் உதவித் தொகைப் பிரிவிற்கு மணமகளின் கல்விச் சான்று; இ-சேவையில் உறுதி செய்யவும்",
+      "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+      "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)"
+    ],
+    "hi": [
+      "विधवा प्रमाणपत्र",
+      "पुनर्विवाह निमंत्रण",
+      "वर-वधू का आयु प्रमाण",
+      "वर के प्रथम विवाह का प्रमाणपत्र",
+      "लागू सहायता श्रेणी के लिए वधू का शिक्षा प्रमाण; ई-सेवा से पुष्टि करें",
+      "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+      "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Apply through e-Sevai with required records within six months after remarriage. Verify current age conditions and obtain acknowledgement; not the 40-day pre-marriage deadline of orphan/widow daughter schemes.",
+      "Ask the district Social Welfare Officer or e-Sevai centre about SWL-105, the current eligibility and filing deadline.",
+      "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
+    ],
+    "ta": [
+      "மறுமணத்திற்கு பின் 6 மாதத்துக்குள் தேவையான ஆவணங்களுடன் e-Sevai மனு. நடப்பு வயது விதி உறுதி செய்து ரசீது பெறவும்; ஆதரவற்ற/விதவை மகள் திட்டத்தின் திருமணத்துக்கு முந்தைய 40 நாள் விதி அல்ல.",
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-105 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
+      "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
+    ],
+    "hi": [
+      "पुनर्विवाह के बाद छह माह के भीतर e-Sevai में दस्तावेज़ दें। आयु नियम जाँचें और पावती लें; अनाथ/विधवा बेटी योजना की विवाह से पूर्व 40 दिन की सीमा नहीं।",
+      "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-105, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
+      "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-maniammaiyar-widow-daughter"] = {
+  "sourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "documentsSourceUrl": "https://tirupathur.nic.in/scheme/e-v-r-maniammaiyar-ninaivu-widow-daughter-marriage-assistance-scheme/",
+  "documentsSourceSection": "Tirupathur 3 Dec 2026 documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Family income certificate from Tahsildar",
+      "Mother’s widow certificate (exempt if she receives social security widow pension)",
+      "Daughter’s age proof",
+      "Daughter’s education certificate for applicable tier",
+      "Residence certificate and family ration card",
+      "Aadhaar cards of widow mother, bride and groom",
+      "Wedding invitation",
+      "The state checklist also exempts widow pension beneficiaries from income certificate, while the newer Tirupathur page explicitly exempts widow certificate but lists income certificate. Confirm whether pension proof replaces both with e-Sevai; do not assume the older waiver."
+    ],
+    "ta": [
+      "வட்டாட்சியர் வழங்கும் குடும்ப வருமானச் சான்று",
+      "தாயின் விதவைச் சான்று (சமூகப் பாதுகாப்பு விதவை ஓய்வூதியம் பெறுபவருக்கு விலக்கு)",
+      "மகளின் வயதுச் சான்று",
+      "பொருந்தும் உதவிப் பிரிவிற்கு மகளின் கல்விச் சான்று",
+      "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+      "விதவைத் தாய், மணமகள், மணமகனின் ஆதார் அட்டைகள்",
+      "திருமண அழைப்பிதழ்",
+      "மாநிலப் பட்டியல் விதவை ஓய்வூதிய பயனாளிக்கு விதவை/வருமானச் சான்று இரண்டும் விலக்கு என்கிறது; புதிய திருப்பத்தூர் பக்கம் விதவைச் சான்று மட்டும் விலக்கு, வருமானச் சான்று பட்டியலில் உள்ளது. ஓய்வூதியச் சான்று இரண்டுக்கும் போதுமா e-Sevaiயில் உறுதி."
+    ],
+    "hi": [
+      "तहसीलदार का परिवार आय प्रमाणपत्र",
+      "माता का विधवा प्रमाणपत्र (सामाजिक सुरक्षा विधवा पेंशन मिलने पर छूट)",
+      "बेटी का आयु प्रमाण",
+      "लागू श्रेणी के लिए बेटी का शिक्षा प्रमाण",
+      "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+      "विधवा माता, वर और वधू के आधार कार्ड",
+      "विवाह निमंत्रण",
+      "राज्य सूची विधवा पेंशन लाभार्थी को विधवा व आय प्रमाण से छूट देती है; नई तिरुपत्तूर सूची स्पष्ट रूप से विधवा प्रमाण की छूट देती है पर आय प्रमाण सूचीबद्ध है। e-Sevai पर दोनों की जगह पेंशन प्रमाण की पुष्टि करें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Apply at e-Sevai with required documents 40 days before the marriage. Confirm the date and current exception route with the District Social Welfare Officer if already late.",
+      "Ask the district Social Welfare Officer or e-Sevai centre about SWL-107, the current eligibility and filing deadline.",
+      "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
+    ],
+    "ta": [
+      "திருமணத்திற்கு 40 நாட்கள் முன் உரிய சான்றுகளுடன் e-Sevai மனு. தாமதமாக இருந்தால் நடப்பு விதிவிலக்கு வழியை மாவட்ட சமூக நல அலுவலகத்தில் உறுதி செய்யுங்கள்.",
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-107 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
+      "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
+    ],
+    "hi": [
+      "विवाह से 40 दिन पहले आवश्यक रिकॉर्ड के साथ e-Sevai आवेदन करें। देर होने पर वर्तमान अपवाद जिला समाज कल्याण अधिकारी से पूछें।",
+      "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-107, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
+      "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-therasa-orphan-marriage"] = {
+  "sourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "documentsSourceUrl": "https://tirupathur.nic.in/scheme/annai-teresa-ninaivu-marriage-orphan-girl-marriage-assistance-scheme/",
+  "documentsSourceSection": "Tirupathur 3 Dec 2026 documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Both parents’ death certificates OR MLA/MP recommendation certifying orphan or destitute status",
+      "Bride’s age proof",
+      "Bride’s education certificate for applicable tier",
+      "Residence certificate and family ration card",
+      "Aadhaar cards of bride and groom (official application only)",
+      "Wedding invitation"
+    ],
+    "ta": [
+      "இரு பெற்றோரின் இறப்புச் சான்றுகள் அல்லது ஆதரவற்ற நிலையை உறுதி செய்யும் MLA/MP பரிந்துரை",
+      "மணமகளின் வயதுச் சான்று",
+      "பொருந்தும் உதவிப் பிரிவிற்கு மணமகளின் கல்விச் சான்று",
+      "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+      "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)",
+      "திருமண அழைப்பிதழ்"
+    ],
+    "hi": [
+      "दोनों माता-पिता के मृत्यु प्रमाणपत्र या अनाथ/निराश्रित स्थिति की MLA/MP अनुशंसा",
+      "वधू का आयु प्रमाण",
+      "लागू श्रेणी के लिए वधू का शिक्षा प्रमाण",
+      "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+      "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)",
+      "विवाह निमंत्रण"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Submit at e-Sevai with required records 40 days before marriage. Check with District Social Welfare Officer if late; do not substitute inter-caste post-marriage timeline.",
+      "Ask the district Social Welfare Officer or e-Sevai centre about SWL-104, the current eligibility and filing deadline.",
+      "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
+    ],
+    "ta": [
+      "திருமணத்திற்கு 40 நாட்கள் முன் உரிய ஆவணங்களுடன் e-Sevai மனு. தாமதமானால் மாவட்ட சமூக நல அலுவலகத்தில் கேளுங்கள்; கலப்புத் திருமண பிந்தைய காலவரம்பு இங்கு இல்லை.",
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-104 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
+      "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
+    ],
+    "hi": [
+      "विवाह से 40 दिन पहले दस्तावेज़ों के साथ e-Sevai आवेदन। देर पर जिला समाज कल्याण अधिकारी से जाँचें; अंतरजातीय विवाह बाद की अवधि यहाँ नहीं।",
+      "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-104, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
+      "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-intercaste-marriage"] = {
+  "sourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+  "documentsSourceUrl": "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
+  "documentsSourceSection": "Tirupathur 3 Dec 2026 documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Marriage registration certificate",
+      "Inter-caste marriage certificate from Tahsildar",
+      "Community certificates for both spouses",
+      "Age proof for both spouses",
+      "Educational certificates for both spouses",
+      "Nativity certificates for both spouses",
+      "Aadhaar cards of bride and groom (official application only)",
+      "Family ration card",
+      "Wedding invitation"
+    ],
+    "ta": [
+      "திருமணப் பதிவுச் சான்றிதழ்",
+      "வட்டாட்சியர் வழங்கும் கலப்புத் திருமணச் சான்று",
+      "இருவரின் சமூகச் சான்றிதழ்கள்",
+      "இருவரின் வயதுச் சான்றுகள்",
+      "இருவரின் கல்விச் சான்றிதழ்கள்",
+      "இருவரின் பூர்வீகச் சான்றிதழ்கள்",
+      "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)",
+      "குடும்ப அட்டை",
+      "திருமண அழைப்பிதழ்"
+    ],
+    "hi": [
+      "विवाह पंजीकरण प्रमाणपत्र",
+      "तहसीलदार का अंतरजातीय विवाह प्रमाणपत्र",
+      "दोनों के जाति/समुदाय प्रमाणपत्र",
+      "दोनों का आयु प्रमाण",
+      "दोनों के शिक्षा प्रमाणपत्र",
+      "दोनों के मूल निवास प्रमाणपत्र",
+      "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)",
+      "परिवार राशन कार्ड",
+      "विवाह निमंत्रण"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Apply through e-Sevai within two years from marriage, with required records. Verify district checklist and keep receipt. This is not the pre-marriage deadline of widow daughter/orphan assistance.",
+      "Ask the district Social Welfare Officer or e-Sevai centre about SWL-106, the current eligibility and filing deadline.",
+      "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
+    ],
+    "ta": [
+      "திருமணத்திலிருந்து 2 ஆண்டுகளுக்குள் e-Sevai வழியாக ஆவணங்களுடன் விண்ணப்பிக்கவும். மாவட்டப் பட்டியல் உறுதி, ரசீது பாதுகாப்பு. விதவை மகள்/ஆதரவற்ற திட்ட முன்திருமண காலவரம்பு அல்ல.",
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-106 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
+      "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
+    ],
+    "hi": [
+      "विवाह से दो वर्षों के भीतर e-Sevai में रिकॉर्ड सहित आवेदन। जिला सूची जाँचें, पावती रखें। विधवा बेटी/अनाथ योजना की विवाह पूर्व सीमा नहीं।",
+      "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-106, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
+      "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-girl-child-protection"] = {
+  "sourceUrl": "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationschild-welfare/chief-ministers-girl-child-protection-scheme",
+  "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+  "documentsSourceSection": "Chengalpattu official document checklist",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Birth certificate of each girl child",
+      "Parents’ age proof (birth, school or government medical officer certificate)",
+      "Sterilisation certificate issued by hospital",
+      "Family income certificate from Tahsildar",
+      "No male child certificate from Tahsildar",
+      "Nativity certificate from Tahsildar"
+    ],
+    "ta": [
+      "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்றிதழ்",
+      "பெற்றோரின் வயதுச் சான்று (பிறப்பு, பள்ளி அல்லது அரசு மருத்துவர் சான்று)",
+      "மருத்துவமனை வழங்கும் குடும்பக் கட்டுப்பாட்டு அறுவைச் சிகிச்சைச் சான்று",
+      "வட்டாட்சியர் வழங்கும் குடும்ப வருமானச் சான்று",
+      "வட்டாட்சியர் வழங்கும் ஆண் குழந்தை இல்லை என்ற சான்று",
+      "வட்டாட்சியர் வழங்கும் பூர்வீகச் சான்றிதழ்"
+    ],
+    "hi": [
+      "प्रत्येक बालिका का जन्म प्रमाणपत्र",
+      "माता-पिता की आयु का प्रमाण (जन्म, स्कूल या सरकारी चिकित्सक प्रमाणपत्र)",
+      "अस्पताल द्वारा जारी नसबंदी प्रमाणपत्र",
+      "तहसीलदार का परिवार आय प्रमाणपत्र",
+      "तहसीलदार का कोई पुत्र नहीं होने का प्रमाणपत्र",
+      "तहसीलदार का मूल निवास प्रमाणपत्र"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Scheme I: e-Sevai within three years of the only girl’s birth. Scheme II: within three years of the second girl’s birth. Confirm current records and conditions with district Social Welfare Officer; no blanket extension stated.",
+      "Ask the District Social Welfare Officer or e-Sevai centre for SWL-102/103, choose the correct one- or two-girl category, confirm current intake and prescribed certificate requirements; then submit through the official service."
+    ],
+    "ta": [
+      "திட்டம் I: ஒரே பெண் குழந்தை பிறந்த மூன்று ஆண்டுக்குள் e-Sevai. II: இரண்டாம் பெண் குழந்தை பிறந்த மூன்று ஆண்டுக்குள். மாவட்ட சமூக நல அலுவலகத்தில் ஆவணம்/விதி உறுதி; பொதுவான நீட்டிப்பு இல்லை.",
+      "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-102/103 சேவையை கேட்டு ஒன்று/இரண்டு பெண் குழந்தை பிரிவைத் தேர்வு செய்து நடப்பு காலம் மற்றும் சான்றுப் பட்டியலை உறுதிசெய்து விண்ணப்பியுங்கள்."
+    ],
+    "hi": [
+      "योजना I: एकमात्र बेटी के जन्म से तीन साल में e-Sevai। II: दूसरी बेटी के जन्म से तीन साल में। जिला समाज कल्याण कार्यालय से रिकॉर्ड व शर्तें जाँचें; सामान्य विस्तार नहीं बताया।",
+      "जिला समाज कल्याण अधिकारी या ई-सेवई केंद्र से SWL-102/103 पूछें, एक/दो बालिका श्रेणी चुनें, वर्तमान अवधि और प्रमाणपत्र सूची जाँचकर आधिकारिक सेवा से आवेदन करें."
+    ]
+  }
+};

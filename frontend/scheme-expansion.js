@@ -2183,8 +2183,8 @@ const SCHEME_EXPANSION = [
   "criteria": {},
   "browseOnly": true,
   "officialUrl": "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationschild-welfare/chief-ministers-girl-child-protection-scheme",
-  "statusSourceUrl": "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationschild-welfare/chief-ministers-girl-child-protection-scheme",
-  "documentsSourceUrl": "https://tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "statusSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+  "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
   "aliases": [],
   "name": {
     "en": "Chief Minister’s Girl Child Protection Scheme",
@@ -2192,38 +2192,56 @@ const SCHEME_EXPANSION = [
     "hi": "मुख्यमंत्री बालिका संरक्षण योजना"
   },
   "description": {
-    "en": "Eligible girl-only families: ₹50,000 deposit for a single girl or ₹25,000 per girl in two-girl families; income ceiling ₹1.2 lakh, parental sterilization and other conditions apply. This is a guardian route, not an adult applicant match.",
-    "ta": "தகுதியான பெண் குழந்தை மட்டும் உள்ள குடும்பங்கள்: ஒரு பெண் குழந்தைக்கு ₹50,000 அல்லது இரண்டு பெண் குழந்தைகள் எனில் தலா ₹25,000 வைப்பு. வருமானம் ₹1.2 லட்சம் வரை, பெற்றோர் கருத்தடை உள்ளிட்ட விதிகள் பொருந்தும். பெற்றோர்/பாதுகாவலர் வழி.",
-    "hi": "पात्र केवल-बालिका परिवार: एक लड़की के लिए ₹50,000 जमा, दो लड़कियों पर ₹25,000 प्रत्येक; आय ₹1.2 लाख तक तथा माता-पिता नसबंदी आदि शर्तें। अभिभावक का आवेदन मार्ग."
+    "en": "Annual family income at most ₹1,20,000; family has only one or two girl children and no male child, including no later adoption of a boy. Confirm the applicable scheme; do not infer family structure. Scheme I (only one girl child): ₹50,000 deposited in her name; Scheme II (only two girls): ₹25,000 each. Tamil Nadu Power Finance and Infrastructure Development Corporation deposit receipts issued to parents; not immediate cash.",
+    "ta": "ஆண்டு குடும்ப வருமானம் ₹1,20,000க்குள்; ஒன்று/இரண்டு பெண் குழந்தைகள் மட்டும், ஆண் குழந்தை இல்லை; பிற்கால ஆண் குழந்தை தத்தெடுப்பும் அனுமதியில்லை. குடும்ப அமைப்பை ஊகிக்காமல் உறுதி செய்யவும். திட்டம் I (ஒரே பெண் குழந்தை): பெயரில் ₹50,000 வைப்பு. II (இரண்டு பெண் குழந்தைகள்): தலா ₹25,000 வைப்பு. தமிழ்நாடு மின் நிதி மற்றும் கட்டமைப்பு மேம்பாட்டு நிறுவன வைப்பு ரசீது பெற்றோருக்கு; உடனடி பணம் அல்ல.",
+    "hi": "सालाना परिवार आय अधिकतम ₹1,20,000; केवल एक या दो बेटियाँ और कोई बेटा नहीं, बाद में लड़का गोद लेने की भी अनुमति नहीं। परिवार संरचना का अनुमान न लगाएँ। योजना I (एकमात्र बेटी): उसके नाम ₹50,000 जमा; II (दो बेटियाँ): प्रत्येक ₹25,000। तमिलनाडु पावर फाइनेंस एंड इंफ्रास्ट्रक्चर डेवलपमेंट कॉर्पोरेशन जमा रसीद माता-पिता को; तत्काल नकद नहीं।"
   },
   "apply": {
     "en": [
+      "Scheme I: e-Sevai within three years of the only girl’s birth. Scheme II: within three years of the second girl’s birth. Confirm current records and conditions with district Social Welfare Officer; no blanket extension stated.",
       "Ask the District Social Welfare Officer or e-Sevai centre for SWL-102/103, choose the correct one- or two-girl category, confirm current intake and prescribed certificate requirements; then submit through the official service."
     ],
     "ta": [
+      "திட்டம் I: ஒரே பெண் குழந்தை பிறந்த மூன்று ஆண்டுக்குள் e-Sevai. II: இரண்டாம் பெண் குழந்தை பிறந்த மூன்று ஆண்டுக்குள். மாவட்ட சமூக நல அலுவலகத்தில் ஆவணம்/விதி உறுதி; பொதுவான நீட்டிப்பு இல்லை.",
       "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-102/103 சேவையை கேட்டு ஒன்று/இரண்டு பெண் குழந்தை பிரிவைத் தேர்வு செய்து நடப்பு காலம் மற்றும் சான்றுப் பட்டியலை உறுதிசெய்து விண்ணப்பியுங்கள்."
     ],
     "hi": [
+      "योजना I: एकमात्र बेटी के जन्म से तीन साल में e-Sevai। II: दूसरी बेटी के जन्म से तीन साल में। जिला समाज कल्याण कार्यालय से रिकॉर्ड व शर्तें जाँचें; सामान्य विस्तार नहीं बताया।",
       "जिला समाज कल्याण अधिकारी या ई-सेवई केंद्र से SWL-102/103 पूछें, एक/दो बालिका श्रेणी चुनें, वर्तमान अवधि और प्रमाणपत्र सूची जाँचकर आधिकारिक सेवा से आवेदन करें."
     ]
   },
   "documents": {
     "en": [
-      "Ask the district office for the current one/two-girl checklist, including family, income, child age and sterilization evidence."
+      "Birth certificate of each girl child",
+      "Parents’ age proof (birth, school or government medical officer certificate)",
+      "Sterilisation certificate issued by hospital",
+      "Family income certificate from Tahsildar",
+      "No male child certificate from Tahsildar",
+      "Nativity certificate from Tahsildar"
     ],
     "ta": [
-      "குடும்பம், வருமானம், குழந்தை வயது, கருத்தடை ஆதாரம் உள்ளிட்ட தற்போதைய ஆவணப் பட்டியலை மாவட்ட அலுவலகத்தில் கேளுங்கள்."
+      "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்றிதழ்",
+      "பெற்றோரின் வயதுச் சான்று (பிறப்பு, பள்ளி அல்லது அரசு மருத்துவர் சான்று)",
+      "மருத்துவமனை வழங்கும் குடும்பக் கட்டுப்பாட்டு அறுவைச் சிகிச்சைச் சான்று",
+      "வட்டாட்சியர் வழங்கும் குடும்ப வருமானச் சான்று",
+      "வட்டாட்சியர் வழங்கும் ஆண் குழந்தை இல்லை என்ற சான்று",
+      "வட்டாட்சியர் வழங்கும் பூர்வீகச் சான்றிதழ்"
     ],
     "hi": [
-      "परिवार, आय, बालिका आयु, नसबंदी आदि के वर्तमान प्रमाणों की सूची जिला कार्यालय से लें."
+      "प्रत्येक बालिका का जन्म प्रमाणपत्र",
+      "माता-पिता की आयु का प्रमाण (जन्म, स्कूल या सरकारी चिकित्सक प्रमाणपत्र)",
+      "अस्पताल द्वारा जारी नसबंदी प्रमाणपत्र",
+      "तहसीलदार का परिवार आय प्रमाणपत्र",
+      "तहसीलदार का कोई पुत्र नहीं होने का प्रमाणपत्र",
+      "तहसीलदार का मूल निवास प्रमाणपत्र"
     ]
   },
   "verification": {
-    "en": "guardian, girls-only family rules, child age, income and sterilization conditions",
-    "ta": "பாதுகாவலர், பெண் குழந்தை குடும்ப விதி, வயது, வருமானம், கருத்தடை",
-    "hi": "अभिभावक, केवल बालिका परिवार, आयु, आय और नसबंदी नियम"
+    "en": "One parent must have undergone sterilisation before age 49, and parents or grandparents must have resided in Tamil Nadu at least ten years at application. These are official programme conditions, not a JanMitra recommendation for a medical procedure.",
+    "ta": "ஒரு பெற்றோர் 49 வயதை அடைவதற்கு முன் குடும்பக் கட்டுப்பாட்டு அறுவைச் சிகிச்சை செய்திருக்க வேண்டும்; விண்ணப்ப நேரத்தில் பெற்றோர் அல்லது தாத்தா/பாட்டி தமிழகத்தில் குறைந்தது 10 ஆண்டுகள் வசித்திருக்க வேண்டும். இவை திட்ட விதிகள்; மருத்துவச் செயல் பரிந்துரை அல்ல.",
+    "hi": "एक अभिभावक की 49 वर्ष से पहले नसबंदी तथा आवेदन के समय माता-पिता या दादा-दादी/नाना-नानी का तमिलनाडु में कम से कम दस वर्ष निवास। ये योजना शर्तें हैं, चिकित्सा प्रक्रिया की सलाह नहीं।"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-bc-sewing-machine",
@@ -3871,20 +3889,23 @@ const SCHEME_EXPANSION = [
     "hi": "समत्व आवासीय भूमि योजना"
   },
   "description": {
-    "en": "Free house-site pattas for landless and homeless Adi Dravidar and Scheduled Tribe families; income ceiling ₹1 lakh. The 2026–27 first phase has administrative sanction. No prior free site or house; confirm intake locally.",
-    "ta": "நிலம் மற்றும் வீடற்ற ஆதிதிராவிடர், பழங்குடியினர் குடும்பங்களுக்கு இலவச வீட்டுமனைப் பட்டா; ஆண்டு வருமானம் ₹1 லட்சம் வரை. 2026–27 முதல் கட்ட அனுமதி உள்ளது. ஏற்கெனவே இலவச மனை அல்லது வீடு இருக்கக் கூடாது; விண்ணப்ப காலம் கேளுங்கள்.",
-    "hi": "भूमिहीन और बेघर आदि द्रविड़ तथा अनुसूचित जनजाति परिवारों को मुफ्त आवासीय पट्टा; आय सीमा ₹1 लाख। 2026–27 का पहला चरण स्वीकृत है। पूर्व मुफ्त भूखंड या घर नहीं; आवेदन अवधि जाँचें."
+    "en": "Landless and houseless Adi Dravidar/SC or ST people; annual beneficiary income at most ₹1,00,000 (GO 7 of 19 January 2024), uniform across urban and rural areas. No own house or house site and no earlier government free-site benefit. Free house site extent: one cent in municipal corporations, 1.5 cents in municipalities and two cents in rural areas. This is land patta assistance, not an unconditional cash grant.",
+    "ta": "நிலமும் வீடும் இல்லாத ஆதிதிராவிடர்/SC அல்லது ST; பயனாளர் ஆண்டு வருமானம் ₹1,00,000க்குள் (19.01.2024 அரசு ஆணை 7), நகர/கிராமம் ஒரே வரம்பு. சொந்த வீடு/மனை அல்லது முன்பு அரசு இலவச மனை பெற்றிருக்கக் கூடாது. மாநகராட்சி 1 சென்ட், நகராட்சி 1.5 சென்ட், கிராமம் 2 சென்ட் இலவச மனை. இது வீட்டுமனைப் பட்டா உதவி; நிபந்தனையற்ற பண உதவி அல்ல.",
+    "hi": "भूमिहीन व बेघर आदि द्रविड़/SC या ST; सालाना लाभार्थी आय अधिकतम ₹1,00,000 (19 जनवरी 2024 GO 7), शहर/गाँव समान। अपना घर/प्लॉट या पहले सरकारी मुफ्त प्लॉट का लाभ नहीं। नगर निगम 1 सेंट, नगरपालिका 1.5 सेंट, ग्रामीण क्षेत्र 2 सेंट का मुफ्त प्लॉट। यह भूमि पट्टा सहायता है, बिना शर्त नकद अनुदान नहीं।"
   },
   "apply": {
     "en": [
+      "Apply on the official online portal when available, and ask district Adi Dravidar Welfare Office for the current application route. The directorate describes seniority-based processing and issue of house-site pattas to approved applicants; no date for universal intake is guaranteed.",
       "Open the department scheme page; confirm the current district application route.",
       "Register your family on the official portal, submit community and income evidence, select free house-site application."
     ],
     "ta": [
+      "அரசு இணையத் தளம் கிடைக்கும்போது விண்ணப்பிக்கவும்; நடப்பு வழியை மாவட்ட ஆதிதிராவிடர் நல அலுவலகத்தில் உறுதி செய்யவும். முன்னுரிமை வரிசைப்படி பரிசீலித்து தகுதியானோருக்கு மனைப் பட்டா; பொதுவான விண்ணப்ப காலம் உறுதி இல்லை.",
       "துறைத் திட்டப் பக்கத்தைத் திறந்து மாவட்ட விண்ணப்ப வழியை உறுதிப்படுத்தவும்.",
       "அரசு தளத்தில் குடும்பத்தைப் பதிவு செய்து சமூக மற்றும் வருமானச் சான்றுகளை வழங்கி இலவச வீட்டுமனைக்கு விண்ணப்பிக்கவும்."
     ],
     "hi": [
+      "आधिकारिक ऑनलाइन पोर्टल उपलब्ध होने पर आवेदन करें; जिला आदि द्रविड़ कार्यालय से वर्तमान मार्ग पूछें। वरिष्ठता क्रम से जाँच व पात्र को पट्टा; सार्वभौमिक आवेदन अवधि निश्चित नहीं।",
       "विभाग की योजना खोलकर जिले की वर्तमान आवेदन प्रक्रिया पूछें।",
       "सरकारी पोर्टल पर परिवार पंजीकृत करें, समुदाय और आय प्रमाण देकर मुफ्त भूखंड का आवेदन करें।"
     ]
@@ -3894,19 +3915,19 @@ const SCHEME_EXPANSION = [
       "Family ration card",
       "Community certificate",
       "Income certificate",
-      "Family head identity details for official portal only"
+      "Aadhaar number of head of family (official portal only)"
     ],
     "ta": [
       "குடும்ப அட்டை",
-      "சமூகச் சான்று",
+      "சாதிச் சான்று",
       "வருமானச் சான்று",
-      "அரசு தளத்திற்கான குடும்பத் தலைவர் அடையாள விவரம்"
+      "குடும்பத் தலைவரின் ஆதார் எண் (அரசு தளத்தில் மட்டும்)"
     ],
     "hi": [
-      "राशन कार्ड",
+      "परिवार राशन कार्ड",
       "समुदाय प्रमाणपत्र",
       "आय प्रमाणपत्र",
-      "केवल सरकारी पोर्टल हेतु परिवार प्रमुख की पहचान"
+      "परिवार प्रमुख का आधार नंबर (केवल सरकारी पोर्टल)"
     ]
   },
   "verification": {
@@ -3914,7 +3935,7 @@ const SCHEME_EXPANSION = [
     "ta": "ஆதிதிராவிடர்/பழங்குடியினர் பிரிவு, வீடு/நிலம் இல்லாமை, முன் இலவச மனை பெறாதது, மாவட்ட விண்ணப்பம்",
     "hi": "SC/ST समुदाय, बेघर व भूमिहीन स्थिति, पूर्व मुफ्त भूखंड नहीं, जिला आवेदन"
   },
-  "verifiedOn": "2026-12-23"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-iniya-illam",
@@ -3936,20 +3957,23 @@ const SCHEME_EXPANSION = [
     "hi": "इनिया इल्लम – आदि द्रविड़ आवास"
   },
   "description": {
-    "en": "2026–27 target of 5,000 concrete homes for eligible homeless Adi Dravidar families. E-patta, income up to ₹3 lakh and no benefit from another house-construction scheme required; not a guarantee of allotment.",
-    "ta": "2026–27ல் தகுதியான வீடற்ற ஆதிதிராவிடர் குடும்பங்களுக்கு 5,000 கான்கிரீட் வீடுகள் இலக்கு. மின் பட்டா, ₹3 லட்சம் வரை ஆண்டு வருமானம், வேறு வீடு கட்டும் திட்டத்தில் பயன் பெறாதது தேவை; ஒதுக்கீடு உறுதியல்ல.",
-    "hi": "2026–27 में पात्र बेघर आदि द्रविड़ परिवारों हेतु 5,000 पक्के घरों का लक्ष्य। ई-पट्टा, ₹3 लाख तक वार्षिक आय और अन्य आवास निर्माण लाभ न लेना जरूरी; आवंटन निश्चित नहीं।"
+    "en": "Applicant must be SC/ST, at least 18, named on the family ration card, with annual family income at most ₹3 lakh. Applicant must own an e-Patta site; no family member may own a pucca house. One application per ration card. Iniya Illam supports housing for homeless Adi Dravidar and tribal families who already hold the required site e-Patta. It is distinct from Samathuva house-site allocation; the current directorate page does not specify a universal construction grant amount.",
+    "ta": "விண்ணப்பதாரர் SC/ST, 18 வயது அல்லது மேல், குடும்ப அட்டையில் பெயர், ஆண்டு குடும்ப வருமானம் ₹3 லட்சத்துக்குள். தன் பெயரில் மின் பட்டா; குடும்பத்தில் கான்கிரீட் வீடு இருக்கக் கூடாது. ஒரு குடும்ப அட்டைக்கு ஒரு மனு. தேவையான மின் பட்டா உள்ள வீடற்ற ஆதிதிராவிடர்/பழங்குடி குடும்பங்களுக்கு வீடு உதவி. சமத்துவ இலவச மனை திட்டத்திலிருந்து வேறு; நடப்பு அதிகாரப்பூர்வப் பக்கம் பொதுவான கட்டுமான நிதி தொகை குறிப்பிடவில்லை.",
+    "hi": "आवेदक SC/ST, 18+, परिवार राशन कार्ड में नाम, सालाना परिवार आय अधिकतम ₹3 लाख। स्वयं के नाम ई-पट्टा; किसी परिवार सदस्य का पक्का मकान नहीं। प्रति राशन कार्ड एक आवेदन। आवश्यक ई-पट्टा वाले बेघर आदि द्रविड़/जनजातीय परिवारों को आवास सहायता। समत्व मुफ्त प्लॉट से अलग; वर्तमान पृष्ठ सर्वमान्य निर्माण अनुदान राशि नहीं बताता।"
   },
   "apply": {
     "en": [
+      "Follow the scheme’s official application route, complete KYC and requested fields, then submit on the government portal. Application number arrives by SMS and can be used for status. The reviewed page describes a link but no direct application control was visible; confirm the link with district office.",
       "Confirm district intake on the department page.",
       "Register family on the official scheme portal; submit community certificate, income certificate and e-patta details for housing consideration."
     ],
     "ta": [
+      "அரசு விண்ணப்ப வழியில் KYC மற்றும் தேவையான விவரங்களைப் பூர்த்தி செய்து சமர்ப்பிக்கவும். SMS மூலம் விண்ணப்ப எண்; நிலை அறிய பயன்படுத்தலாம். ஆய்வு பக்கம் இணைப்பைச் சொல்கிறது ஆனால் நேரடி உரிய இணைப்பு தெரியவில்லை; மாவட்ட அலுவலகத்தில் உறுதி செய்யுங்கள்.",
       "துறைத் தளத்தில் மாவட்ட விண்ணப்ப நிலை கேளுங்கள்.",
       "அரசுத் திட்டத் தளத்தில் குடும்பத்தைப் பதிவு செய்து சமூக, வருமானச் சான்று மற்றும் மின் பட்டா விவரங்களைச் சமர்ப்பிக்கவும்."
     ],
     "hi": [
+      "सरकारी आवेदन मार्ग पर KYC व माँगे गए विवरण भरकर जमा करें। SMS में आवेदन नंबर, उससे स्थिति देखें। समीक्षा पृष्ठ लिंक बताता है पर सीधा नियंत्रण नहीं दिखा; जिला कार्यालय से पुष्टि करें।",
       "विभाग पृष्ठ पर जिले का आवेदन समय जाँचें।",
       "आधिकारिक पोर्टल पर परिवार पंजीकरण करें, समुदाय, आय प्रमाण और ई-पट्टा विवरण जमा करें।"
     ]
@@ -3957,21 +3981,24 @@ const SCHEME_EXPANSION = [
   "documents": {
     "en": [
       "Community certificate",
-      "Family income certificate",
-      "E-patta details",
-      "Official family registration and identity information"
+      "Income certificate",
+      "Site e-Patta number in applicant’s name",
+      "Family ration card",
+      "Aadhaar (official application only)"
     ],
     "ta": [
-      "சமூகச் சான்று",
-      "குடும்ப வருமானச் சான்று",
-      "மின் பட்டா விவரம்",
-      "அரசுக்கான குடும்பப் பதிவு மற்றும் அடையாள விவரம்"
+      "சாதிச் சான்று",
+      "வருமானச் சான்று",
+      "விண்ணப்பதாரர் பெயரில் மனையின் மின் பட்டா எண்",
+      "குடும்ப அட்டை",
+      "ஆதார் (அரசு விண்ணப்பத்தில் மட்டும்)"
     ],
     "hi": [
       "समुदाय प्रमाणपत्र",
-      "पारिवारिक आय प्रमाण",
-      "ई-पट्टा विवरण",
-      "सरकारी परिवार पंजीकरण और पहचान"
+      "आय प्रमाणपत्र",
+      "आवेदक के नाम प्लॉट का ई-पट्टा नंबर",
+      "राशन कार्ड",
+      "आधार (केवल सरकारी आवेदन)"
     ]
   },
   "verification": {
@@ -3979,7 +4006,7 @@ const SCHEME_EXPANSION = [
     "ta": "ஆதிதிராவிடர் பிரிவு, வீடற்ற நிலை, மின் பட்டா, முந்தைய வீட்டுத் திட்டப் பயன் இல்லை, மாவட்டத் தேர்வு",
     "hi": "आदि द्रविड़ समुदाय, बेघर स्थिति, ई-पट्टा, पूर्व आवास लाभ नहीं, जिला चयन"
   },
-  "verifiedOn": "2026-12-23"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-fisher-savings",
@@ -5895,8 +5922,8 @@ const SCHEME_EXPANSION = [
   "criteria": {},
   "browseOnly": true,
   "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
-  "statusSourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
-  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "statusSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+  "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
   "aliases": [
     "dharmambal remarriage",
     "widow remarriage",
@@ -5908,36 +5935,54 @@ const SCHEME_EXPANSION = [
     "hi": "धर्माम्बाल अम्मैयार विधवा पुनर्विवाह सहायता"
   },
   "description": {
-    "en": "Support for eligible widows who remarry. The department lists ₹25,000 or ₹50,000 for degree/diploma holders, plus an 8 g gold coin; no income ceiling is stated. Confirm current procedure and timing.",
-    "ta": "மறுமணம் செய்யும் தகுதியுள்ள விதவைகளுக்கு ரூ.25,000 அல்லது பட்டம்/பட்டயதாரருக்கு ரூ.50,000 மற்றும் 8 கிராம் தங்க நாணயம் எனத் துறை குறிப்பிடுகிறது; வருமான உச்சவரம்பு இல்லை. நடப்பு நடைமுறையை உறுதிசெய்யவும்.",
-    "hi": "पुनर्विवाह करने वाली पात्र विधवाओं के लिए विभाग ₹25,000 या डिग्री/डिप्लोमा धारक को ₹50,000 और 8 ग्राम सोने का सिक्का बताता है; आय सीमा नहीं। वर्तमान प्रक्रिया जाँचें।"
+    "en": "The district page lists bride minimum 20 years, groom no older than 40 and his first marriage, but also states bride 18 years later in the same list. Older official policy mentions bride 20 and groom below 40. Verify current exact ages with DSWO/e-Sevai, especially age 18–19 bride or groom 40. Basic ₹25,000: ₹15,000 ECS and ₹10,000 NSC. Degree/diploma ₹50,000: ₹30,000 ECS and ₹20,000 NSC. Both tiers also provide an 8-gram 22-carat gold coin. The total is not all cash.",
+    "ta": "மாவட்ட பக்கம் மணமகள் குறைந்தது 20, மணமகன் 40க்கு மேல் இல்லை மற்றும் முதல் திருமணம் என்கிறது; அதே பட்டியலில் மணமகள் 18 என்றும் உள்ளது. பழைய அரசு விதி மணமகள்20, மணமகன்40க்குள். 18–19 மணமகள்/40 வயது மணமகன் என்றால் நடப்பு விதியை மாவட்ட நல அலுவலகம்/e-Sevaiயில் உறுதி செய்யவும். அடிப்படை ₹25,000: ECS ₹15,000, NSC ₹10,000. பட்டம்/பட்டயம் ₹50,000: ECS ₹30,000, NSC ₹20,000. இரண்டிலும் 8 கிராம் 22 காரட் தங்க நாணயம். முழுத் தொகையும் பணமாக அல்ல.",
+    "hi": "जिला पृष्ठ वधू न्यूनतम 20, वर 40 से अधिक नहीं और पहला विवाह, पर उसी सूची में वधू 18 भी लिखता है। पुरानी नीति वधू20, वर40 से कम। वधू18–19 या वर40 हेतु वर्तमान नियम DSWO/e-Sevai से जाँचें। मूल ₹25,000: ECS ₹15,000, NSC ₹10,000। डिग्री/डिप्लोमा ₹50,000: ECS ₹30,000, NSC ₹20,000। दोनों में 8 ग्राम 22 कैरेट सोने का सिक्का, पूरी राशि नकद नहीं।"
   },
   "apply": {
     "en": [
+      "Apply through e-Sevai with required records within six months after remarriage. Verify current age conditions and obtain acknowledgement; not the 40-day pre-marriage deadline of orphan/widow daughter schemes.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-105, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
     "ta": [
+      "மறுமணத்திற்கு பின் 6 மாதத்துக்குள் தேவையான ஆவணங்களுடன் e-Sevai மனு. நடப்பு வயது விதி உறுதி செய்து ரசீது பெறவும்; ஆதரவற்ற/விதவை மகள் திட்டத்தின் திருமணத்துக்கு முந்தைய 40 நாள் விதி அல்ல.",
       "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-105 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
       "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
     ],
     "hi": [
+      "पुनर्विवाह के बाद छह माह के भीतर e-Sevai में दस्तावेज़ दें। आयु नियम जाँचें और पावती लें; अनाथ/विधवा बेटी योजना की विवाह से पूर्व 40 दिन की सीमा नहीं।",
       "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-105, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
       "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
     ]
   },
   "documents": {
     "en": [
-      "Ask which widowhood and remarriage evidence is accepted, and which age/identity records are needed.",
-      "Degree or diploma evidence if claiming the higher amount; full official checklist to be confirmed."
+      "Widow certificate",
+      "Remarriage invitation",
+      "Age proof for bride and groom",
+      "Certificate confirming groom’s first marriage",
+      "Bride’s education certificate for applicable tier; confirm with e-Sevai",
+      "Residence certificate and family ration card",
+      "Aadhaar cards of bride and groom (official application only)"
     ],
     "ta": [
-      "விதவை மற்றும் மறுமண ஆதாரம், வயது/அடையாளச் சான்றுகள் எவை ஏற்கப்படும் என்று கேளுங்கள்.",
-      "உயர் தொகைக்கு பட்டம் அல்லது பட்டயச் சான்று; முழுப் பட்டியலைத் துறையில் உறுதிசெய்யவும்."
+      "விதவைச் சான்றிதழ்",
+      "மறுமண அழைப்பிதழ்",
+      "மணமகள் மற்றும் மணமகனின் வயதுச் சான்று",
+      "மணமகனுக்கு இது முதல் திருமணம் என்பதற்கான சான்று",
+      "பொருந்தும் உதவித் தொகைப் பிரிவிற்கு மணமகளின் கல்விச் சான்று; இ-சேவையில் உறுதி செய்யவும்",
+      "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+      "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)"
     ],
     "hi": [
-      "विधवा व पुनर्विवाह का स्वीकृत प्रमाण तथा आयु/पहचान रिकॉर्ड पूछें।",
-      "अधिक राशि के लिए डिग्री या डिप्लोमा प्रमाण; पूरी सूची विभाग से जाँचें।"
+      "विधवा प्रमाणपत्र",
+      "पुनर्विवाह निमंत्रण",
+      "वर-वधू का आयु प्रमाण",
+      "वर के प्रथम विवाह का प्रमाणपत्र",
+      "लागू सहायता श्रेणी के लिए वधू का शिक्षा प्रमाण; ई-सेवा से पुष्टि करें",
+      "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+      "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)"
     ]
   },
   "verification": {
@@ -5945,7 +5990,7 @@ const SCHEME_EXPANSION = [
     "ta": "விதவை நிலை, மறுமணம், கல்வி, விண்ணப்ப காலம்",
     "hi": "विधवा स्थिति, पुनर्विवाह, शिक्षा और आवेदन अवधि"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-maniammaiyar-widow-daughter",
@@ -5954,8 +5999,8 @@ const SCHEME_EXPANSION = [
   "criteria": {},
   "browseOnly": true,
   "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
-  "statusSourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
-  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "statusSourceUrl": "https://tirupathur.nic.in/scheme/e-v-r-maniammaiyar-ninaivu-widow-daughter-marriage-assistance-scheme/",
+  "documentsSourceUrl": "https://tirupathur.nic.in/scheme/e-v-r-maniammaiyar-ninaivu-widow-daughter-marriage-assistance-scheme/",
   "aliases": [
     "maniammaiyar",
     "widow daughter marriage",
@@ -5967,36 +6012,57 @@ const SCHEME_EXPANSION = [
     "hi": "ईवीआर मणिअम्मैयार गरीब विधवा की बेटी विवाह सहायता"
   },
   "description": {
-    "en": "For eligible daughters of poor widows, the department lists family income up to ₹1.2 lakh per year, ₹25,000 or ₹50,000 for graduate beneficiaries, plus 8 g gold. Current filing rules require confirmation.",
-    "ta": "ஏழை விதவைகளின் தகுதியுள்ள மகள்களுக்கு குடும்ப ஆண்டு வருமானம் ரூ.1.2 லட்சம் வரை; ரூ.25,000 அல்லது பட்டதாரிக்கு ரூ.50,000, 8 கிராம் தங்கம் எனத் துறை குறிப்பிடுகிறது. நடப்பு விண்ணப்ப விதிகளை உறுதிசெய்யவும்.",
-    "hi": "गरीब विधवा की पात्र बेटी के लिए पारिवारिक वार्षिक आय ₹1.2 लाख तक; ₹25,000 या स्नातक के लिए ₹50,000 और 8 ग्राम सोना विभाग द्वारा सूचीबद्ध है। आवेदन नियम जाँचें।"
+    "en": "Annual family income at most ₹1,20,000; assistance for only one daughter of a widow; bride must be at least 18 at marriage, with no upper age limit. Basic ₹25,000 and 8-gram 22-carat gold coin, without minimum education requirement. Degree or diploma holders qualify for the ₹50,000 tier plus the gold coin, subject to rules.",
+    "ta": "ஆண்டு குடும்ப வருமானம் ₹1,20,000க்குள்; விதவைத் தாயின் ஒரு மகளுக்கு மட்டும்; திருமண நாளில் மணமகள் 18 வயது நிறைவு, உச்ச வயது வரம்பு இல்லை. அடிப்படை ₹25,000 மற்றும் 8 கிராம் 22 காரட் தங்க நாணயம், குறைந்தபட்ச கல்வித்தகுதி இல்லை. பட்டம்/பட்டயம் பெற்றவருக்கு விதிகளின்படி ₹50,000 மற்றும் தங்க நாணயம்.",
+    "hi": "वार्षिक परिवार आय अधिकतम ₹1,20,000; विधवा की सिर्फ एक बेटी को सहायता; विवाह में वधू 18+, अधिकतम आयु नहीं। मूल ₹25,000 और 8 ग्राम 22 कैरेट स्वर्ण सिक्का, न्यूनतम शिक्षा नहीं। डिग्री/डिप्लोमा के लिए नियम अनुसार ₹50,000 व स्वर्ण सिक्का।"
   },
   "apply": {
     "en": [
+      "Apply at e-Sevai with required documents 40 days before the marriage. Confirm the date and current exception route with the District Social Welfare Officer if already late.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-107, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
     "ta": [
+      "திருமணத்திற்கு 40 நாட்கள் முன் உரிய சான்றுகளுடன் e-Sevai மனு. தாமதமாக இருந்தால் நடப்பு விதிவிலக்கு வழியை மாவட்ட சமூக நல அலுவலகத்தில் உறுதி செய்யுங்கள்.",
       "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-107 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
       "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
     ],
     "hi": [
+      "विवाह से 40 दिन पहले आवश्यक रिकॉर्ड के साथ e-Sevai आवेदन करें। देर होने पर वर्तमान अपवाद जिला समाज कल्याण अधिकारी से पूछें।",
       "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-107, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
       "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
     ]
   },
   "documents": {
     "en": [
-      "Confirm mother's widow certificate, relationship evidence, current family income certificate and marriage/age proof with the officer.",
-      "Graduation evidence for higher assistance; confirm final checklist."
+      "Family income certificate from Tahsildar",
+      "Mother’s widow certificate (exempt if she receives social security widow pension)",
+      "Daughter’s age proof",
+      "Daughter’s education certificate for applicable tier",
+      "Residence certificate and family ration card",
+      "Aadhaar cards of widow mother, bride and groom",
+      "Wedding invitation",
+      "The state checklist also exempts widow pension beneficiaries from income certificate, while the newer Tirupathur page explicitly exempts widow certificate but lists income certificate. Confirm whether pension proof replaces both with e-Sevai; do not assume the older waiver."
     ],
     "ta": [
-      "தாயின் விதவைச் சான்று, உறவுச் சான்று, நடப்பு குடும்ப வருமானச் சான்று, திருமணம்/வயது ஆதாரம் ஆகியவற்றை அலுவலரிடம் உறுதிசெய்யவும்.",
-      "உயர் உதவிக்கான பட்டச் சான்று; முழுப் பட்டியலை உறுதிசெய்யவும்."
+      "வட்டாட்சியர் வழங்கும் குடும்ப வருமானச் சான்று",
+      "தாயின் விதவைச் சான்று (சமூகப் பாதுகாப்பு விதவை ஓய்வூதியம் பெறுபவருக்கு விலக்கு)",
+      "மகளின் வயதுச் சான்று",
+      "பொருந்தும் உதவிப் பிரிவிற்கு மகளின் கல்விச் சான்று",
+      "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+      "விதவைத் தாய், மணமகள், மணமகனின் ஆதார் அட்டைகள்",
+      "திருமண அழைப்பிதழ்",
+      "மாநிலப் பட்டியல் விதவை ஓய்வூதிய பயனாளிக்கு விதவை/வருமானச் சான்று இரண்டும் விலக்கு என்கிறது; புதிய திருப்பத்தூர் பக்கம் விதவைச் சான்று மட்டும் விலக்கு, வருமானச் சான்று பட்டியலில் உள்ளது. ஓய்வூதியச் சான்று இரண்டுக்கும் போதுமா e-Sevaiயில் உறுதி."
     ],
     "hi": [
-      "माँ का विधवा प्रमाण, संबंध, पारिवारिक आय तथा विवाह/आयु प्रमाण अधिकारी से जाँचें।",
-      "अधिक सहायता के लिए स्नातक प्रमाण; अंतिम सूची की पुष्टि करें।"
+      "तहसीलदार का परिवार आय प्रमाणपत्र",
+      "माता का विधवा प्रमाणपत्र (सामाजिक सुरक्षा विधवा पेंशन मिलने पर छूट)",
+      "बेटी का आयु प्रमाण",
+      "लागू श्रेणी के लिए बेटी का शिक्षा प्रमाण",
+      "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+      "विधवा माता, वर और वधू के आधार कार्ड",
+      "विवाह निमंत्रण",
+      "राज्य सूची विधवा पेंशन लाभार्थी को विधवा व आय प्रमाण से छूट देती है; नई तिरुपत्तूर सूची स्पष्ट रूप से विधवा प्रमाण की छूट देती है पर आय प्रमाण सूचीबद्ध है। e-Sevai पर दोनों की जगह पेंशन प्रमाण की पुष्टि करें।"
     ]
   },
   "verification": {
@@ -6004,7 +6070,7 @@ const SCHEME_EXPANSION = [
     "ta": "தாயின் விதவை நிலை, உறவு, வருமானம், கல்வி, காலம்",
     "hi": "माँ की विधवा स्थिति, संबंध, आय, शिक्षा और अवधि"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-therasa-orphan-marriage",
@@ -6013,8 +6079,8 @@ const SCHEME_EXPANSION = [
   "criteria": {},
   "browseOnly": true,
   "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
-  "statusSourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
-  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "statusSourceUrl": "https://tirupathur.nic.in/scheme/annai-teresa-ninaivu-marriage-orphan-girl-marriage-assistance-scheme/",
+  "documentsSourceUrl": "https://tirupathur.nic.in/scheme/annai-teresa-ninaivu-marriage-orphan-girl-marriage-assistance-scheme/",
   "aliases": [
     "annai therasa",
     "orphan girl marriage",
@@ -6026,36 +6092,51 @@ const SCHEME_EXPANSION = [
     "hi": "अन्नई टेरेसा अनाथ बालिका विवाह सहायता"
   },
   "description": {
-    "en": "The department provides a route for eligible orphan brides: ₹25,000 or ₹50,000 for graduates and an 8 g gold coin. It states no income ceiling; confirm legal marriage age and present rules with officials.",
-    "ta": "தகுதியுள்ள ஆதரவற்ற மணப்பெண்களுக்கு ரூ.25,000 அல்லது பட்டதாரிக்கு ரூ.50,000 மற்றும் 8 கிராம் தங்க நாணயம். வருமான உச்சவரம்பு இல்லை எனத் துறை குறிப்பிடுகிறது; சட்டபூர்வ திருமண வயது மற்றும் நடப்பு விதிகளை உறுதிசெய்யவும்.",
-    "hi": "पात्र अनाथ वधू के लिए ₹25,000 या स्नातक को ₹50,000 तथा 8 ग्राम सोने का सिक्का सूचीबद्ध है। आय सीमा नहीं; कानूनी विवाह आयु और वर्तमान नियम जाँचें।"
+    "en": "Orphan applicant; no income ceiling; bride at least 18 on marriage date with no upper age limit. Basic assistance does not require minimum educational qualifications. Basic ₹25,000 plus an 8-gram 22-carat gold coin; degree/diploma tier ₹50,000 plus the gold coin. Not the widow daughter assistance scheme.",
+    "ta": "ஆதரவற்ற விண்ணப்பதாரர்; வருமான வரம்பில்லை; திருமண நாளில் 18 வயது நிறைவு, உச்ச வயது வரம்பில்லை. அடிப்படைக்கு குறைந்தபட்ச கல்வித்தகுதி இல்லை. அடிப்படை ₹25,000 + 8 கிராம் 22 காரட் தங்க நாணயம்; பட்டம்/பட்டயம் ₹50,000 + தங்க நாணயம். விதவை மகள் திட்டம் அல்ல.",
+    "hi": "अनाथ आवेदक; आय सीमा नहीं; विवाह के दिन वधू 18+, अधिकतम आयु नहीं। मूल सहायता में न्यूनतम शिक्षा नहीं। मूल ₹25,000 व 8 ग्राम 22 कैरेट स्वर्ण सिक्का; डिग्री/डिप्लोमा ₹50,000 व स्वर्ण सिक्का। विधवा बेटी योजना नहीं।"
   },
   "apply": {
     "en": [
+      "Submit at e-Sevai with required records 40 days before marriage. Check with District Social Welfare Officer if late; do not substitute inter-caste post-marriage timeline.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-104, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
     "ta": [
+      "திருமணத்திற்கு 40 நாட்கள் முன் உரிய ஆவணங்களுடன் e-Sevai மனு. தாமதமானால் மாவட்ட சமூக நல அலுவலகத்தில் கேளுங்கள்; கலப்புத் திருமண பிந்தைய காலவரம்பு இங்கு இல்லை.",
       "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-104 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
       "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
     ],
     "hi": [
+      "विवाह से 40 दिन पहले दस्तावेज़ों के साथ e-Sevai आवेदन। देर पर जिला समाज कल्याण अधिकारी से जाँचें; अंतरजातीय विवाह बाद की अवधि यहाँ नहीं।",
       "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-104, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
       "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
     ]
   },
   "documents": {
     "en": [
-      "Ask the officer which orphan-status evidence is accepted, plus legal-age and marriage proof.",
-      "Degree certificate where claiming higher assistance; confirm complete documents."
+      "Both parents’ death certificates OR MLA/MP recommendation certifying orphan or destitute status",
+      "Bride’s age proof",
+      "Bride’s education certificate for applicable tier",
+      "Residence certificate and family ration card",
+      "Aadhaar cards of bride and groom (official application only)",
+      "Wedding invitation"
     ],
     "ta": [
-      "ஆதரவற்ற நிலை, சட்டபூர்வ வயது மற்றும் திருமண ஆதாரம் எவை ஏற்கப்படும் என அலுவலரிடம் கேளுங்கள்.",
-      "உயர் உதவிக்கான பட்டச் சான்று; முழு ஆவணப் பட்டியலை உறுதிசெய்யவும்."
+      "இரு பெற்றோரின் இறப்புச் சான்றுகள் அல்லது ஆதரவற்ற நிலையை உறுதி செய்யும் MLA/MP பரிந்துரை",
+      "மணமகளின் வயதுச் சான்று",
+      "பொருந்தும் உதவிப் பிரிவிற்கு மணமகளின் கல்விச் சான்று",
+      "இருப்பிடச் சான்றிதழ் மற்றும் குடும்ப அட்டை",
+      "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)",
+      "திருமண அழைப்பிதழ்"
     ],
     "hi": [
-      "अनाथ स्थिति, वैध आयु और विवाह के स्वीकार्य प्रमाण अधिकारी से पूछें।",
-      "अधिक सहायता के लिए डिग्री प्रमाण; पूरी दस्तावेज़ सूची जाँचें।"
+      "दोनों माता-पिता के मृत्यु प्रमाणपत्र या अनाथ/निराश्रित स्थिति की MLA/MP अनुशंसा",
+      "वधू का आयु प्रमाण",
+      "लागू श्रेणी के लिए वधू का शिक्षा प्रमाण",
+      "निवास प्रमाणपत्र और परिवार राशन कार्ड",
+      "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)",
+      "विवाह निमंत्रण"
     ]
   },
   "verification": {
@@ -6063,7 +6144,7 @@ const SCHEME_EXPANSION = [
     "ta": "ஆதரவற்ற நிலை, சட்டபூர்வ வயது, திருமணம், கல்வி, காலம்",
     "hi": "अनाथ स्थिति, कानूनी आयु, विवाह, शिक्षा और अवधि"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-intercaste-marriage",
@@ -6072,8 +6153,8 @@ const SCHEME_EXPANSION = [
   "criteria": {},
   "browseOnly": true,
   "officialUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
-  "statusSourceUrl": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
-  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/Pages/ServiceList.aspx",
+  "statusSourceUrl": "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
+  "documentsSourceUrl": "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
   "aliases": [
     "intercaste marriage",
     "inter caste marriage",
@@ -6085,36 +6166,60 @@ const SCHEME_EXPANSION = [
     "hi": "डॉ मुथुलक्ष्मी रेड्डी अंतरजातीय विवाह सहायता"
   },
   "description": {
-    "en": "The department lists eligible marriages involving SC/ST and another community, or forward/unreserved and BC/MBC spouses. It lists ₹25,000 or ₹50,000 plus 8 g gold and no income ceiling. Its page has conflicting education wording; verify the appropriate tier directly.",
-    "ta": "SC/ST மற்றும் மற்றொரு சமூகத்தினர் அல்லது முற்பட்ட/இடஒதுக்கீடற்ற பிரிவு மற்றும் BC/MBC துணைவர்கள் ஆகிய தகுதியுள்ள திருமணங்கள். ரூ.25,000 அல்லது ரூ.50,000 மற்றும் 8 கிராம் தங்கம்; வருமான உச்சவரம்பு இல்லை. கல்வி விதியில் துறைப் பக்கத்தில் முரண்பாடு உள்ளது; உரிய பிரிவை உறுதிசெய்யவும்.",
-    "hi": "SC/ST और अन्य समुदाय या अग्रेतर/अनारक्षित तथा BC/MBC जीवनसाथियों के पात्र विवाह सूचीबद्ध हैं। ₹25,000 या ₹50,000 और 8 ग्राम सोना; आय सीमा नहीं। शिक्षा शर्त का विवरण विरोधाभासी है, सही श्रेणी विभाग से जाँचें।"
+    "en": "Category I: one spouse SC/ST, the other a different community. Category II: one spouse Forward Community and the other BC/MBC. Both Tamil Nadu natives. No income ceiling. Bride 18 or older, with no upper limit. District scheme I lists class 10 pass, ₹25,000 split into ₹15,000 cash and ₹10,000 NSC; degree/diploma scheme II ₹50,000 split ₹30,000 cash and ₹20,000 NSC; each includes 8-gram 22-carat gold. State page has conflicting minimum education wording; confirm basic tier with DSWO.",
+    "ta": "வகை I: ஒருவர் SC/ST, மற்றவர் வேறு சமூகம். வகை II: ஒருவர் முற்பட்ட சமூகம், மற்றவர் BC/MBC. இருவரும் தமிழகத்தைச் சேர்ந்தவர். வருமான வரம்பில்லை. மணமகள்18 வயது அல்லது மேல், உச்ச வரம்பில்லை. மாவட்ட திட்டம் I 10ஆம் வகுப்பு தேர்ச்சி, ₹25,000: பணம் ₹15,000, NSC ₹10,000; பட்டம்/பட்டயம் II ₹50,000: பணம் ₹30,000, NSC ₹20,000; இரண்டிலும் 8 கிராம் 22 காரட் தங்கம். மாநிலப் பக்கத்தில் கல்வி விதி முரண்பாடு; அடிப்படை விதியை DSWO உறுதி.",
+    "hi": "श्रेणी I: एक जीवनसाथी SC/ST, दूसरा अलग समुदाय। श्रेणी II: एक अग्रवर्ग, दूसरा BC/MBC। दोनों तमिलनाडु के मूल निवासी। आय सीमा नहीं। वधू 18+, अधिकतम नहीं। जिला स्तर I कक्षा 10 उत्तीर्ण, ₹25,000 में ₹15,000 नकद व ₹10,000 NSC; डिग्री/डिप्लोमा II ₹50,000 में ₹30,000 नकद व ₹20,000 NSC; दोनों में 8 ग्राम 22 कैरेट सोना। राज्य पृष्ठ की शिक्षा भाषा विरोधी; DSWO से मूल स्तर जाँचें।"
   },
   "apply": {
     "en": [
+      "Apply through e-Sevai within two years from marriage, with required records. Verify district checklist and keep receipt. This is not the pre-marriage deadline of widow daughter/orphan assistance.",
       "Ask the district Social Welfare Officer or e-Sevai centre about SWL-106, the current eligibility and filing deadline.",
       "Provide the case-specific evidence using the official process and keep the acknowledgement; approval requires department verification."
     ],
     "ta": [
+      "திருமணத்திலிருந்து 2 ஆண்டுகளுக்குள் e-Sevai வழியாக ஆவணங்களுடன் விண்ணப்பிக்கவும். மாவட்டப் பட்டியல் உறுதி, ரசீது பாதுகாப்பு. விதவை மகள்/ஆதரவற்ற திட்ட முன்திருமண காலவரம்பு அல்ல.",
       "மாவட்ட சமூக நல அலுவலர் அல்லது இ-சேவை மையத்தில் SWL-106 திட்டத்தின் தற்போதைய தகுதி, விண்ணப்பக் காலம் பற்றிக் கேளுங்கள்.",
       "அரசு நடைமுறையில் குறிப்பிட்ட சான்றுகளைச் சமர்ப்பித்து ஒப்புகைச் சீட்டை வைத்துக்கொள்ளுங்கள்; துறை சரிபார்த்த பின்னரே ஒப்புதல்."
     ],
     "hi": [
+      "विवाह से दो वर्षों के भीतर e-Sevai में रिकॉर्ड सहित आवेदन। जिला सूची जाँचें, पावती रखें। विधवा बेटी/अनाथ योजना की विवाह पूर्व सीमा नहीं।",
       "जिला समाज कल्याण अधिकारी या ई-सेवा केंद्र से SWL-106, वर्तमान पात्रता और आवेदन की समय सीमा पूछें।",
       "आधिकारिक प्रक्रिया से मामले के प्रमाण जमा करें और पावती रखें; विभाग की जाँच के बाद मंजूरी होगी।"
     ]
   },
   "documents": {
     "en": [
-      "Confirm both spouses' community certificates and marriage registration/age evidence with the officer.",
-      "Ask which education certificate is required for the applicable assistance tier."
+      "Marriage registration certificate",
+      "Inter-caste marriage certificate from Tahsildar",
+      "Community certificates for both spouses",
+      "Age proof for both spouses",
+      "Educational certificates for both spouses",
+      "Nativity certificates for both spouses",
+      "Aadhaar cards of bride and groom (official application only)",
+      "Family ration card",
+      "Wedding invitation"
     ],
     "ta": [
-      "இரு துணைவர்களின் சமூகச் சான்று, திருமணப் பதிவு/வயது ஆதாரத்தை அலுவலரிடம் உறுதிசெய்யவும்.",
-      "பொருந்தும் உதவிப் பிரிவுக்கு எந்தக் கல்விச் சான்று தேவை என்று கேளுங்கள்."
+      "திருமணப் பதிவுச் சான்றிதழ்",
+      "வட்டாட்சியர் வழங்கும் கலப்புத் திருமணச் சான்று",
+      "இருவரின் சமூகச் சான்றிதழ்கள்",
+      "இருவரின் வயதுச் சான்றுகள்",
+      "இருவரின் கல்விச் சான்றிதழ்கள்",
+      "இருவரின் பூர்வீகச் சான்றிதழ்கள்",
+      "மணமகள் மற்றும் மணமகனின் ஆதார் அட்டைகள் (அரசு விண்ணப்பத்தில் மட்டும்)",
+      "குடும்ப அட்டை",
+      "திருமண அழைப்பிதழ்"
     ],
     "hi": [
-      "दोनों जीवनसाथियों के समुदाय प्रमाण तथा विवाह पंजीकरण/आयु प्रमाण अधिकारी से जाँचें।",
-      "लागू सहायता श्रेणी के लिए कौन-सा शिक्षा प्रमाण चाहिए, पूछें।"
+      "विवाह पंजीकरण प्रमाणपत्र",
+      "तहसीलदार का अंतरजातीय विवाह प्रमाणपत्र",
+      "दोनों के जाति/समुदाय प्रमाणपत्र",
+      "दोनों का आयु प्रमाण",
+      "दोनों के शिक्षा प्रमाणपत्र",
+      "दोनों के मूल निवास प्रमाणपत्र",
+      "वर-वधू के आधार कार्ड (केवल सरकारी आवेदन)",
+      "परिवार राशन कार्ड",
+      "विवाह निमंत्रण"
     ]
   },
   "verification": {
@@ -6122,7 +6227,7 @@ const SCHEME_EXPANSION = [
     "ta": "இருவரின் சமூகம், சட்டபூர்வ திருமணப் பதிவு, வயது, கல்வி, காலம்",
     "hi": "दोनों के समुदाय, वैध विवाह पंजीकरण, आयु, शिक्षा और अवधि"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-muthulakshmi-maternity",

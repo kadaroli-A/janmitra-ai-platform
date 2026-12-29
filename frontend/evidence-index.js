@@ -6820,5 +6820,507 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "அங்கீகரிக்கப்பட்ட தனியார் மருத்துவக் கல்லூரிக்கு இலவச பிரசவம்/சிசேரியன் உறுதி மற்றும் மாவட்ட சுகாதார அலுவலர் ஒப்புதல்; இணைந்த தனியார் மருத்துவமனைப் பிரசவங்களும் MRMBSக்கு தகுதி என மாவட்டம் வேறுபடுத்துகிறது. மருத்துவமனை மற்றும் பயனாளர் விதிகளை செவிலியரிடம் உறுதி செய்யவும்; அனைத்து தனியார் மருத்துவமனையும் சேராது.",
       "hi": "जिला स्वीकृत निजी मेडिकल कॉलेज (निःशुल्क प्रसव/सी-सेक्शन सुनिश्चित और जिला स्वास्थ्य अधिकारी की मंजूरी) तथा सूचीबद्ध निजी अस्पतालों के MRMBS पात्र प्रसव अलग बताता है। संस्थान और लाभार्थी शर्तें नर्स से जाँचें; सभी निजी अस्पताल शामिल नहीं।"
     }
+  },
+  {
+    "scheme": "tn-samathuva-vettu-manai",
+    "id": "svm-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+    "section": "Directorate ADW eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Landless and houseless Adi Dravidar/SC or ST people; annual beneficiary income at most ₹1,00,000 (GO 7 of 19 January 2024), uniform across urban and rural areas. No own house or house site and no earlier government free-site benefit.",
+      "ta": "நிலமும் வீடும் இல்லாத ஆதிதிராவிடர்/SC அல்லது ST; பயனாளர் ஆண்டு வருமானம் ₹1,00,000க்குள் (19.01.2024 அரசு ஆணை 7), நகர/கிராமம் ஒரே வரம்பு. சொந்த வீடு/மனை அல்லது முன்பு அரசு இலவச மனை பெற்றிருக்கக் கூடாது.",
+      "hi": "भूमिहीन व बेघर आदि द्रविड़/SC या ST; सालाना लाभार्थी आय अधिकतम ₹1,00,000 (19 जनवरी 2024 GO 7), शहर/गाँव समान। अपना घर/प्लॉट या पहले सरकारी मुफ्त प्लॉट का लाभ नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-samathuva-vettu-manai",
+    "id": "svm-area",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+    "section": "Directorate ADW house-site extent",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Free house site extent: one cent in municipal corporations, 1.5 cents in municipalities and two cents in rural areas. This is land patta assistance, not an unconditional cash grant.",
+      "ta": "மாநகராட்சி 1 சென்ட், நகராட்சி 1.5 சென்ட், கிராமம் 2 சென்ட் இலவச மனை. இது வீட்டுமனைப் பட்டா உதவி; நிபந்தனையற்ற பண உதவி அல்ல.",
+      "hi": "नगर निगम 1 सेंट, नगरपालिका 1.5 सेंट, ग्रामीण क्षेत्र 2 सेंट का मुफ्त प्लॉट। यह भूमि पट्टा सहायता है, बिना शर्त नकद अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-samathuva-vettu-manai",
+    "id": "svm-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+    "section": "Directorate ADW required documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Family ration card, community certificate, Aadhaar number of family head and income certificate. Provide these only to the official service, not JanMitra.",
+      "ta": "குடும்ப அட்டை, சாதிச் சான்று, குடும்பத் தலைவரின் ஆதார் எண், வருமானச் சான்று. அரசு சேவைக்கு மட்டும்; JanMitraவில் இல்லை.",
+      "hi": "परिवार राशन कार्ड, समुदाय प्रमाणपत्र, परिवार प्रमुख का आधार नंबर, आय प्रमाणपत्र। केवल आधिकारिक सेवा में दें, JanMitra में नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-samathuva-vettu-manai",
+    "id": "svm-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+    "section": "Directorate ADW processing",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply on the official online portal when available, and ask district Adi Dravidar Welfare Office for the current application route. The directorate describes seniority-based processing and issue of house-site pattas to approved applicants; no date for universal intake is guaranteed.",
+      "ta": "அரசு இணையத் தளம் கிடைக்கும்போது விண்ணப்பிக்கவும்; நடப்பு வழியை மாவட்ட ஆதிதிராவிடர் நல அலுவலகத்தில் உறுதி செய்யவும். முன்னுரிமை வரிசைப்படி பரிசீலித்து தகுதியானோருக்கு மனைப் பட்டா; பொதுவான விண்ணப்ப காலம் உறுதி இல்லை.",
+      "hi": "आधिकारिक ऑनलाइन पोर्टल उपलब्ध होने पर आवेदन करें; जिला आदि द्रविड़ कार्यालय से वर्तमान मार्ग पूछें। वरिष्ठता क्रम से जाँच व पात्र को पट्टा; सार्वभौमिक आवेदन अवधि निश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-samathuva-vettu-manai",
+    "id": "svm-convergence",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+    "section": "Directorate ADW 2026–27 first phase and convergence",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "2026–27 initial statewide allocation is ₹6 crore. Eligible patta holders can receive priority consideration under Iniya Illam for construction; not automatic approval for both schemes. Habitation amenities are planned through converging schemes.",
+      "ta": "2026–27 மாநில முதற்கட்ட ஒதுக்கீடு ₹6 கோடி. தகுதியான பட்டாதாரருக்கு இனிய இல்லம் வீடு கட்ட முன்னுரிமை பரிசீலனை; இரு திட்டமும் தானாக ஒப்புதல் அல்ல. குடியிருப்பு வசதிகள் ஒருங்கிணைந்த திட்டங்கள் வழியாக.",
+      "hi": "2026–27 राज्य प्रथम चरण आवंटन ₹6 करोड़। पात्र पट्टाधारक को इनिया इल्लम घर निर्माण में प्राथमिकता मिल सकती है; दोनों में स्वतः मंजूरी नहीं। बस्ती सुविधाएँ समन्वित योजनाओं से।"
+    }
+  },
+  {
+    "scheme": "tn-iniya-illam",
+    "id": "iniya-eligibility",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+    "section": "Directorate ADW eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant must be SC/ST, at least 18, named on the family ration card, with annual family income at most ₹3 lakh. Applicant must own an e-Patta site; no family member may own a pucca house. One application per ration card.",
+      "ta": "விண்ணப்பதாரர் SC/ST, 18 வயது அல்லது மேல், குடும்ப அட்டையில் பெயர், ஆண்டு குடும்ப வருமானம் ₹3 லட்சத்துக்குள். தன் பெயரில் மின் பட்டா; குடும்பத்தில் கான்கிரீட் வீடு இருக்கக் கூடாது. ஒரு குடும்ப அட்டைக்கு ஒரு மனு.",
+      "hi": "आवेदक SC/ST, 18+, परिवार राशन कार्ड में नाम, सालाना परिवार आय अधिकतम ₹3 लाख। स्वयं के नाम ई-पट्टा; किसी परिवार सदस्य का पक्का मकान नहीं। प्रति राशन कार्ड एक आवेदन।"
+    }
+  },
+  {
+    "scheme": "tn-iniya-illam",
+    "id": "iniya-purpose",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+    "section": "Directorate ADW scheme purpose",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Iniya Illam supports housing for homeless Adi Dravidar and tribal families who already hold the required site e-Patta. It is distinct from Samathuva house-site allocation; the current directorate page does not specify a universal construction grant amount.",
+      "ta": "தேவையான மின் பட்டா உள்ள வீடற்ற ஆதிதிராவிடர்/பழங்குடி குடும்பங்களுக்கு வீடு உதவி. சமத்துவ இலவச மனை திட்டத்திலிருந்து வேறு; நடப்பு அதிகாரப்பூர்வப் பக்கம் பொதுவான கட்டுமான நிதி தொகை குறிப்பிடவில்லை.",
+      "hi": "आवश्यक ई-पट्टा वाले बेघर आदि द्रविड़/जनजातीय परिवारों को आवास सहायता। समत्व मुफ्त प्लॉट से अलग; वर्तमान पृष्ठ सर्वमान्य निर्माण अनुदान राशि नहीं बताता।"
+    }
+  },
+  {
+    "scheme": "tn-iniya-illam",
+    "id": "iniya-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+    "section": "Directorate ADW documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Community certificate, income certificate, e-Patta number of the site in applicant’s name, family ration card and Aadhaar. These differ from a landless applicant’s free-site checklist.",
+      "ta": "சாதிச் சான்று, வருமானச் சான்று, விண்ணப்பதாரர் பெயரில் மனையின் மின் பட்டா எண், குடும்ப அட்டை, ஆதார். நிலமற்றோரின் இலவச மனை பட்டியலிலிருந்து வேறுபடும்.",
+      "hi": "समुदाय और आय प्रमाणपत्र, आवेदक के नाम साइट का ई-पट्टा नंबर, परिवार राशन कार्ड, आधार। भूमिहीन मुफ्त प्लॉट की सूची से अलग।"
+    }
+  },
+  {
+    "scheme": "tn-iniya-illam",
+    "id": "iniya-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+    "section": "Directorate ADW how to apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Follow the scheme’s official application route, complete KYC and requested fields, then submit on the government portal. Application number arrives by SMS and can be used for status. The reviewed page describes a link but no direct application control was visible; confirm the link with district office.",
+      "ta": "அரசு விண்ணப்ப வழியில் KYC மற்றும் தேவையான விவரங்களைப் பூர்த்தி செய்து சமர்ப்பிக்கவும். SMS மூலம் விண்ணப்ப எண்; நிலை அறிய பயன்படுத்தலாம். ஆய்வு பக்கம் இணைப்பைச் சொல்கிறது ஆனால் நேரடி உரிய இணைப்பு தெரியவில்லை; மாவட்ட அலுவலகத்தில் உறுதி செய்யுங்கள்.",
+      "hi": "सरकारी आवेदन मार्ग पर KYC व माँगे गए विवरण भरकर जमा करें। SMS में आवेदन नंबर, उससे स्थिति देखें। समीक्षा पृष्ठ लिंक बताता है पर सीधा नियंत्रण नहीं दिखा; जिला कार्यालय से पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-dharmambal-remarriage",
+    "id": "dharm-widow",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+    "section": "State department widow remarriage",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For a widow remarrying; no income ceiling or minimum education for basic assistance. Higher degree/diploma tier is separate. Do not qualify a widow solely on marital status without the other requirements.",
+      "ta": "மறுமணம் செய்யும் விதவைக்கு; அடிப்படை உதவிக்கு வருமான உச்சவரம்போ குறைந்தபட்ச கல்வித்தகுதியோ இல்லை. பட்டம்/பட்டயத் தொகுப்பு தனி; மற்ற விதிகளையும் உறுதி செய்ய வேண்டும்.",
+      "hi": "पुनर्विवाह करने वाली विधवा के लिए; मूल सहायता में आय सीमा या न्यूनतम शिक्षा नहीं। डिग्री/डिप्लोमा उच्च स्तर अलग; अन्य शर्तें भी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-dharmambal-remarriage",
+    "id": "dharm-age-conflict",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Chengalpattu eligibility — conflicting age statements",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The district page lists bride minimum 20 years, groom no older than 40 and his first marriage, but also states bride 18 years later in the same list. Older official policy mentions bride 20 and groom below 40. Verify current exact ages with DSWO/e-Sevai, especially age 18–19 bride or groom 40.",
+      "ta": "மாவட்ட பக்கம் மணமகள் குறைந்தது 20, மணமகன் 40க்கு மேல் இல்லை மற்றும் முதல் திருமணம் என்கிறது; அதே பட்டியலில் மணமகள் 18 என்றும் உள்ளது. பழைய அரசு விதி மணமகள்20, மணமகன்40க்குள். 18–19 மணமகள்/40 வயது மணமகன் என்றால் நடப்பு விதியை மாவட்ட நல அலுவலகம்/e-Sevaiயில் உறுதி செய்யவும்.",
+      "hi": "जिला पृष्ठ वधू न्यूनतम 20, वर 40 से अधिक नहीं और पहला विवाह, पर उसी सूची में वधू 18 भी लिखता है। पुरानी नीति वधू20, वर40 से कम। वधू18–19 या वर40 हेतु वर्तमान नियम DSWO/e-Sevai से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-dharmambal-remarriage",
+    "id": "dharm-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+    "section": "State department assistance tiers",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Basic ₹25,000: ₹15,000 ECS and ₹10,000 NSC. Degree/diploma ₹50,000: ₹30,000 ECS and ₹20,000 NSC. Both tiers also provide an 8-gram 22-carat gold coin. The total is not all cash.",
+      "ta": "அடிப்படை ₹25,000: ECS ₹15,000, NSC ₹10,000. பட்டம்/பட்டயம் ₹50,000: ECS ₹30,000, NSC ₹20,000. இரண்டிலும் 8 கிராம் 22 காரட் தங்க நாணயம். முழுத் தொகையும் பணமாக அல்ல.",
+      "hi": "मूल ₹25,000: ECS ₹15,000, NSC ₹10,000। डिग्री/डिप्लोमा ₹50,000: ECS ₹30,000, NSC ₹20,000। दोनों में 8 ग्राम 22 कैरेट सोने का सिक्का, पूरी राशि नकद नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-dharmambal-remarriage",
+    "id": "dharm-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Chengalpattu widow remarriage documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Widow certificate, remarriage invitation, age proof of both spouses, groom’s first-marriage certificate, bride education proof when applicable, residence certificate, family ration card and Aadhaar cards of both spouses.",
+      "ta": "விதவைச் சான்று, மறுமண அழைப்பிதழ், இருவரின் வயதுச் சான்று, மணமகனின் முதல் திருமணச் சான்று, பொருந்தினால் மணமகள் கல்விச் சான்று, வசிப்பிடச் சான்று, குடும்ப அட்டை, இருவரின் ஆதார்.",
+      "hi": "विधवा प्रमाण, पुनर्विवाह निमंत्रण, दोनों की उम्र का प्रमाण, वर का पहला विवाह प्रमाण, लागू होने पर वधू की शिक्षा, निवास, राशन कार्ड और दोनों के आधार।"
+    }
+  },
+  {
+    "scheme": "tn-dharmambal-remarriage",
+    "id": "dharm-deadline",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Chengalpattu widow remarriage application",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply through e-Sevai with required records within six months after remarriage. Verify current age conditions and obtain acknowledgement; not the 40-day pre-marriage deadline of orphan/widow daughter schemes.",
+      "ta": "மறுமணத்திற்கு பின் 6 மாதத்துக்குள் தேவையான ஆவணங்களுடன் e-Sevai மனு. நடப்பு வயது விதி உறுதி செய்து ரசீது பெறவும்; ஆதரவற்ற/விதவை மகள் திட்டத்தின் திருமணத்துக்கு முந்தைய 40 நாள் விதி அல்ல.",
+      "hi": "पुनर्विवाह के बाद छह माह के भीतर e-Sevai में दस्तावेज़ दें। आयु नियम जाँचें और पावती लें; अनाथ/विधवा बेटी योजना की विवाह से पूर्व 40 दिन की सीमा नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-maniammaiyar-widow-daughter",
+    "id": "mani-eligibility",
+    "topics": [
+      "eligibility",
+      "income",
+      "age"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/e-v-r-maniammaiyar-ninaivu-widow-daughter-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Annual family income at most ₹1,20,000; assistance for only one daughter of a widow; bride must be at least 18 at marriage, with no upper age limit.",
+      "ta": "ஆண்டு குடும்ப வருமானம் ₹1,20,000க்குள்; விதவைத் தாயின் ஒரு மகளுக்கு மட்டும்; திருமண நாளில் மணமகள் 18 வயது நிறைவு, உச்ச வயது வரம்பு இல்லை.",
+      "hi": "वार्षिक परिवार आय अधिकतम ₹1,20,000; विधवा की सिर्फ एक बेटी को सहायता; विवाह में वधू 18+, अधिकतम आयु नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-maniammaiyar-widow-daughter",
+    "id": "mani-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/e-v-r-maniammaiyar-ninaivu-widow-daughter-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 tiers",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Basic ₹25,000 and 8-gram 22-carat gold coin, without minimum education requirement. Degree or diploma holders qualify for the ₹50,000 tier plus the gold coin, subject to rules.",
+      "ta": "அடிப்படை ₹25,000 மற்றும் 8 கிராம் 22 காரட் தங்க நாணயம், குறைந்தபட்ச கல்வித்தகுதி இல்லை. பட்டம்/பட்டயம் பெற்றவருக்கு விதிகளின்படி ₹50,000 மற்றும் தங்க நாணயம்.",
+      "hi": "मूल ₹25,000 और 8 ग्राम 22 कैरेट स्वर्ण सिक्का, न्यूनतम शिक्षा नहीं। डिग्री/डिप्लोमा के लिए नियम अनुसार ₹50,000 व स्वर्ण सिक्का।"
+    }
+  },
+  {
+    "scheme": "tn-maniammaiyar-widow-daughter",
+    "id": "mani-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/e-v-r-maniammaiyar-ninaivu-widow-daughter-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Tahsildar income certificate, widow certificate (not required if mother receives social-security widow pension), daughter age and education proof as applicable, residence certificate, family ration card, Aadhaar of widow mother and both spouses, wedding invitation.",
+      "ta": "வட்டாட்சியர் வருமானச் சான்று, விதவைச் சான்று (சமூக பாதுகாப்பு விதவை ஓய்வூதியம் பெறும் தாய்க்கு தேவையில்லை), மகளின் வயது/பொருந்தும் கல்விச் சான்று, வசிப்பிடம், குடும்ப அட்டை, தாய்/மணமக்கள் ஆதார், திருமண அழைப்பிதழ்.",
+      "hi": "तहसीलदार आय प्रमाण, विधवा प्रमाण (सामाजिक सुरक्षा विधवा पेंशन लेने पर नहीं), बेटी की उम्र व लागू शिक्षा, निवास, राशन कार्ड, विधवा माँ व दोनों के आधार, शादी निमंत्रण।"
+    }
+  },
+  {
+    "scheme": "tn-maniammaiyar-widow-daughter",
+    "id": "mani-doc-conflict",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2024-01/WWB.pdf#page=5",
+    "section": "State SW e-Sevai certificate list item 15",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The state checklist also exempts widow pension beneficiaries from income certificate, while the newer Tirupathur page explicitly exempts widow certificate but lists income certificate. Confirm whether pension proof replaces both with e-Sevai; do not assume the older waiver.",
+      "ta": "மாநிலப் பட்டியல் விதவை ஓய்வூதிய பயனாளிக்கு விதவை/வருமானச் சான்று இரண்டும் விலக்கு என்கிறது; புதிய திருப்பத்தூர் பக்கம் விதவைச் சான்று மட்டும் விலக்கு, வருமானச் சான்று பட்டியலில் உள்ளது. ஓய்வூதியச் சான்று இரண்டுக்கும் போதுமா e-Sevaiயில் உறுதி.",
+      "hi": "राज्य सूची विधवा पेंशन लाभार्थी को विधवा व आय प्रमाण से छूट देती है; नई तिरुपत्तूर सूची स्पष्ट रूप से विधवा प्रमाण की छूट देती है पर आय प्रमाण सूचीबद्ध है। e-Sevai पर दोनों की जगह पेंशन प्रमाण की पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-maniammaiyar-widow-daughter",
+    "id": "mani-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/e-v-r-maniammaiyar-ninaivu-widow-daughter-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 application",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply at e-Sevai with required documents 40 days before the marriage. Confirm the date and current exception route with the District Social Welfare Officer if already late.",
+      "ta": "திருமணத்திற்கு 40 நாட்கள் முன் உரிய சான்றுகளுடன் e-Sevai மனு. தாமதமாக இருந்தால் நடப்பு விதிவிலக்கு வழியை மாவட்ட சமூக நல அலுவலகத்தில் உறுதி செய்யுங்கள்.",
+      "hi": "विवाह से 40 दिन पहले आवश्यक रिकॉर्ड के साथ e-Sevai आवेदन करें। देर होने पर वर्तमान अपवाद जिला समाज कल्याण अधिकारी से पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-therasa-orphan-marriage",
+    "id": "teresa-eligibility",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/annai-teresa-ninaivu-marriage-orphan-girl-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Orphan applicant; no income ceiling; bride at least 18 on marriage date with no upper age limit. Basic assistance does not require minimum educational qualifications.",
+      "ta": "ஆதரவற்ற விண்ணப்பதாரர்; வருமான வரம்பில்லை; திருமண நாளில் 18 வயது நிறைவு, உச்ச வயது வரம்பில்லை. அடிப்படைக்கு குறைந்தபட்ச கல்வித்தகுதி இல்லை.",
+      "hi": "अनाथ आवेदक; आय सीमा नहीं; विवाह के दिन वधू 18+, अधिकतम आयु नहीं। मूल सहायता में न्यूनतम शिक्षा नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-therasa-orphan-marriage",
+    "id": "teresa-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/annai-teresa-ninaivu-marriage-orphan-girl-marriage-assistance-scheme/",
+    "section": "Tirupathur benefit tiers",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Basic ₹25,000 plus an 8-gram 22-carat gold coin; degree/diploma tier ₹50,000 plus the gold coin. Not the widow daughter assistance scheme.",
+      "ta": "அடிப்படை ₹25,000 + 8 கிராம் 22 காரட் தங்க நாணயம்; பட்டம்/பட்டயம் ₹50,000 + தங்க நாணயம். விதவை மகள் திட்டம் அல்ல.",
+      "hi": "मूल ₹25,000 व 8 ग्राम 22 कैरेट स्वर्ण सिक्का; डिग्री/डिप्लोमा ₹50,000 व स्वर्ण सिक्का। विधवा बेटी योजना नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-therasa-orphan-marriage",
+    "id": "teresa-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/annai-teresa-ninaivu-marriage-orphan-girl-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Both parents’ death certificates OR MLA/MP recommendation confirming orphan or destitute status; bride age and applicable educational qualification, residence certificate, ration card, Aadhaar cards of both spouses and wedding invitation.",
+      "ta": "தாய்/தந்தை இருவரின் இறப்புச் சான்று அல்லது ஆதரவற்ற நிலையை உறுதிசெய்யும் MLA/MP பரிந்துரை; மணமகள் வயது/பொருந்தும் கல்வி, வசிப்பிடம், குடும்ப அட்டை, மணமக்கள் ஆதார், திருமண அழைப்பிதழ்.",
+      "hi": "दोनों माता-पिता के मृत्यु प्रमाण या MLA/MP का अनाथ/निराश्रित स्थिति प्रमाण; वधू की आयु व लागू शिक्षा, निवास, राशन कार्ड, दोनों के आधार और विवाह निमंत्रण।"
+    }
+  },
+  {
+    "scheme": "tn-therasa-orphan-marriage",
+    "id": "teresa-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/annai-teresa-ninaivu-marriage-orphan-girl-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Submit at e-Sevai with required records 40 days before marriage. Check with District Social Welfare Officer if late; do not substitute inter-caste post-marriage timeline.",
+      "ta": "திருமணத்திற்கு 40 நாட்கள் முன் உரிய ஆவணங்களுடன் e-Sevai மனு. தாமதமானால் மாவட்ட சமூக நல அலுவலகத்தில் கேளுங்கள்; கலப்புத் திருமண பிந்தைய காலவரம்பு இங்கு இல்லை.",
+      "hi": "विवाह से 40 दिन पहले दस्तावेज़ों के साथ e-Sevai आवेदन। देर पर जिला समाज कल्याण अधिकारी से जाँचें; अंतरजातीय विवाह बाद की अवधि यहाँ नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-intercaste-marriage",
+    "id": "inter-marriage-eligibility",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 categories",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Category I: one spouse SC/ST, the other a different community. Category II: one spouse Forward Community and the other BC/MBC. Both Tamil Nadu natives. No income ceiling. Bride 18 or older, with no upper limit.",
+      "ta": "வகை I: ஒருவர் SC/ST, மற்றவர் வேறு சமூகம். வகை II: ஒருவர் முற்பட்ட சமூகம், மற்றவர் BC/MBC. இருவரும் தமிழகத்தைச் சேர்ந்தவர். வருமான வரம்பில்லை. மணமகள்18 வயது அல்லது மேல், உச்ச வரம்பில்லை.",
+      "hi": "श्रेणी I: एक जीवनसाथी SC/ST, दूसरा अलग समुदाय। श्रेणी II: एक अग्रवर्ग, दूसरा BC/MBC। दोनों तमिलनाडु के मूल निवासी। आय सीमा नहीं। वधू 18+, अधिकतम नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-intercaste-marriage",
+    "id": "inter-marriage-benefit",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District scheme I lists class 10 pass, ₹25,000 split into ₹15,000 cash and ₹10,000 NSC; degree/diploma scheme II ₹50,000 split ₹30,000 cash and ₹20,000 NSC; each includes 8-gram 22-carat gold. State page has conflicting minimum education wording; confirm basic tier with DSWO.",
+      "ta": "மாவட்ட திட்டம் I 10ஆம் வகுப்பு தேர்ச்சி, ₹25,000: பணம் ₹15,000, NSC ₹10,000; பட்டம்/பட்டயம் II ₹50,000: பணம் ₹30,000, NSC ₹20,000; இரண்டிலும் 8 கிராம் 22 காரட் தங்கம். மாநிலப் பக்கத்தில் கல்வி விதி முரண்பாடு; அடிப்படை விதியை DSWO உறுதி.",
+      "hi": "जिला स्तर I कक्षा 10 उत्तीर्ण, ₹25,000 में ₹15,000 नकद व ₹10,000 NSC; डिग्री/डिप्लोमा II ₹50,000 में ₹30,000 नकद व ₹20,000 NSC; दोनों में 8 ग्राम 22 कैरेट सोना। राज्य पृष्ठ की शिक्षा भाषा विरोधी; DSWO से मूल स्तर जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-intercaste-marriage",
+    "id": "inter-marriage-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Marriage registration, Tahsildar inter-caste marriage certificate, both community, age, education and nativity certificates (applicable), both Aadhaar cards, family ration card and marriage invitation as listed by district.",
+      "ta": "திருமணப் பதிவு, வட்டாட்சியர் கலப்புத் திருமணச் சான்று, இருவரின் சாதி, வயது, பொருந்தும் கல்வி மற்றும் பிறப்பிடச் சான்று, இருவரின் ஆதார், குடும்ப அட்டை, திருமண அழைப்பிதழ்.",
+      "hi": "विवाह पंजीकरण, तहसीलदार अंतरजातीय विवाह प्रमाण, दोनों के समुदाय, उम्र, लागू शिक्षा व मूल निवास प्रमाण, दोनों आधार, राशन कार्ड और विवाह निमंत्रण।"
+    }
+  },
+  {
+    "scheme": "tn-intercaste-marriage",
+    "id": "inter-marriage-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
+    "section": "Tirupathur 3 Dec 2026 deadline",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply through e-Sevai within two years from marriage, with required records. Verify district checklist and keep receipt. This is not the pre-marriage deadline of widow daughter/orphan assistance.",
+      "ta": "திருமணத்திலிருந்து 2 ஆண்டுகளுக்குள் e-Sevai வழியாக ஆவணங்களுடன் விண்ணப்பிக்கவும். மாவட்டப் பட்டியல் உறுதி, ரசீது பாதுகாப்பு. விதவை மகள்/ஆதரவற்ற திட்ட முன்திருமண காலவரம்பு அல்ல.",
+      "hi": "विवाह से दो वर्षों के भीतर e-Sevai में रिकॉर्ड सहित आवेदन। जिला सूची जाँचें, पावती रखें। विधवा बेटी/अनाथ योजना की विवाह पूर्व सीमा नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-girl-child-protection",
+    "id": "girl-protect-deposit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Chengalpattu Girl Child Protection Scheme benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Scheme I (only one girl child): ₹50,000 deposited in her name; Scheme II (only two girls): ₹25,000 each. Tamil Nadu Power Finance and Infrastructure Development Corporation deposit receipts issued to parents; not immediate cash.",
+      "ta": "திட்டம் I (ஒரே பெண் குழந்தை): பெயரில் ₹50,000 வைப்பு. II (இரண்டு பெண் குழந்தைகள்): தலா ₹25,000 வைப்பு. தமிழ்நாடு மின் நிதி மற்றும் கட்டமைப்பு மேம்பாட்டு நிறுவன வைப்பு ரசீது பெற்றோருக்கு; உடனடி பணம் அல்ல.",
+      "hi": "योजना I (एकमात्र बेटी): उसके नाम ₹50,000 जमा; II (दो बेटियाँ): प्रत्येक ₹25,000। तमिलनाडु पावर फाइनेंस एंड इंफ्रास्ट्रक्चर डेवलपमेंट कॉर्पोरेशन जमा रसीद माता-पिता को; तत्काल नकद नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-girl-child-protection",
+    "id": "girl-protect-family",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Chengalpattu eligibility household",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Annual family income at most ₹1,20,000; family has only one or two girl children and no male child, including no later adoption of a boy. Confirm the applicable scheme; do not infer family structure.",
+      "ta": "ஆண்டு குடும்ப வருமானம் ₹1,20,000க்குள்; ஒன்று/இரண்டு பெண் குழந்தைகள் மட்டும், ஆண் குழந்தை இல்லை; பிற்கால ஆண் குழந்தை தத்தெடுப்பும் அனுமதியில்லை. குடும்ப அமைப்பை ஊகிக்காமல் உறுதி செய்யவும்.",
+      "hi": "सालाना परिवार आय अधिकतम ₹1,20,000; केवल एक या दो बेटियाँ और कोई बेटा नहीं, बाद में लड़का गोद लेने की भी अनुमति नहीं। परिवार संरचना का अनुमान न लगाएँ।"
+    }
+  },
+  {
+    "scheme": "tn-girl-child-protection",
+    "id": "girl-protect-additional",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Chengalpattu eligibility additional conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "One parent must have undergone sterilisation before age 49, and parents or grandparents must have resided in Tamil Nadu at least ten years at application. These are official programme conditions, not a JanMitra recommendation for a medical procedure.",
+      "ta": "ஒரு பெற்றோர் 49 வயதை அடைவதற்கு முன் குடும்பக் கட்டுப்பாட்டு அறுவைச் சிகிச்சை செய்திருக்க வேண்டும்; விண்ணப்ப நேரத்தில் பெற்றோர் அல்லது தாத்தா/பாட்டி தமிழகத்தில் குறைந்தது 10 ஆண்டுகள் வசித்திருக்க வேண்டும். இவை திட்ட விதிகள்; மருத்துவச் செயல் பரிந்துரை அல்ல.",
+      "hi": "एक अभिभावक की 49 वर्ष से पहले नसबंदी तथा आवेदन के समय माता-पिता या दादा-दादी/नाना-नानी का तमिलनाडु में कम से कम दस वर्ष निवास। ये योजना शर्तें हैं, चिकित्सा प्रक्रिया की सलाह नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-girl-child-protection",
+    "id": "girl-protect-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Chengalpattu official document checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Each girl’s birth certificate; parents’ age proof (birth/school certificate or government medical officer certificate); hospital sterilisation certificate; Tahsildar income, no male child and nativity certificates.",
+      "ta": "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்று; பெற்றோரின் வயது (பிறப்பு/பள்ளி/அரசு மருத்துவர் சான்று); மருத்துவமனை குடும்பக் கட்டுப்பாட்டுச் சான்று; வட்டாட்சியர் வருமானம், ஆண் குழந்தை இல்லை மற்றும் பூர்வீகச் சான்றுகள்.",
+      "hi": "हर बेटी का जन्म प्रमाण; माता-पिता की उम्र (जन्म/स्कूल/सरकारी चिकित्सा अधिकारी प्रमाण); अस्पताल नसबंदी प्रमाण; तहसीलदार आय, पुरुष संतान नहीं और मूल निवास प्रमाण।"
+    }
+  },
+  {
+    "scheme": "tn-girl-child-protection",
+    "id": "girl-protect-timeline",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
+    "section": "Chengalpattu official e-Sevai timelines",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Scheme I: e-Sevai within three years of the only girl’s birth. Scheme II: within three years of the second girl’s birth. Confirm current records and conditions with district Social Welfare Officer; no blanket extension stated.",
+      "ta": "திட்டம் I: ஒரே பெண் குழந்தை பிறந்த மூன்று ஆண்டுக்குள் e-Sevai. II: இரண்டாம் பெண் குழந்தை பிறந்த மூன்று ஆண்டுக்குள். மாவட்ட சமூக நல அலுவலகத்தில் ஆவணம்/விதி உறுதி; பொதுவான நீட்டிப்பு இல்லை.",
+      "hi": "योजना I: एकमात्र बेटी के जन्म से तीन साल में e-Sevai। II: दूसरी बेटी के जन्म से तीन साल में। जिला समाज कल्याण कार्यालय से रिकॉर्ड व शर्तें जाँचें; सामान्य विस्तार नहीं बताया।"
+    }
   }
 ];

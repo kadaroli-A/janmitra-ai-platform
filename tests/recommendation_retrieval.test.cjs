@@ -382,3 +382,22 @@ test('health service evidence distinguishes maternity cash, free care and clinic
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="mtm-medication").summary.en'),/Age alone does not qualify/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="mrmbs-amount").summary.en'),/₹14,000.*₹2,000.*₹18,000/);
 });
+
+test('housing and marriage pathways distinguish titles, contacts, documents, deadlines and uncertainties',()=>{
+ const ids=['tn-samathuva-vettu-manai','tn-iniya-illam','tn-dharmambal-remarriage','tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage','tn-intercaste-marriage','tn-girl-child-protection'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(rows.length>=4,id);assert.equal(g.documentEvidence,'published');
+  assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+  for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=4);
+ }
+ assert.doesNotMatch(read('SCHEME_GUIDES["tn-samathuva-vettu-manai"].documents.en.join(" ")'),/e-Patta/);
+ assert.match(read('SCHEME_GUIDES["tn-iniya-illam"].documents.en.join(" ")'),/e-Patta/);
+ assert.match(read('SCHEME_GUIDES["tn-dharmambal-remarriage"].apply.en.join(" ")'),/six months after/);
+ assert.match(read('SCHEME_GUIDES["tn-maniammaiyar-widow-daughter"].apply.en.join(" ")'),/40 days before/);
+ assert.match(read('SCHEME_GUIDES["tn-therasa-orphan-marriage"].documents.en.join(" ")'),/death certificates OR MLA/);
+ assert.match(read('SCHEME_GUIDES["tn-intercaste-marriage"].apply.en.join(" ")'),/two years from marriage/);
+ assert.match(read('SCHEME_GUIDES["tn-girl-child-protection"].documents.en.join(" ")'),/Sterilisation/);
+});
