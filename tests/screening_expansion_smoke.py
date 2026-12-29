@@ -398,4 +398,20 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeMRMBSBirthOrder"]="second"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS PICME: refugee route, later delivery pending, no claimant age or prenatal sex")
+    page.close();print("PASS PICME: refugee route, later delivery pending, no claimant age or prenatal sex")
+    page,dlg=catalogue_check("Laadli Laxmi")
+    ans={"scopeGoaMarriage":"yes","scopeGoaMarriageTime":"yes","scopeGoaLaxmiRoute":"exception"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans.update(scopeGoaLaxmiRoute="bornOutside",scopeGoa15Years="yes",scopeGoaParentRoute="yes",scopeGoaParentIncome="yes",scopeGoaSchool7="yes")
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    page.close();print("PASS Goa: official exception and foreign-born education requirement, no claimant age")
+    page,dlg=catalogue_check("Palanhar")
+    ans={"scopePalanharResidence":"yes","scopePalanharCategory":"yes","scopePalanharAge":"under2","scopePalanharIncome":"below"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans.update(scopePalanharAge="six17",scopePalanharAttendance="yes",scopePalanharIncome="equal")
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS Rajasthan Palanhar: child-specific age and attendance, equal income needs review")

@@ -11280,5 +11280,40 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "அரசு PICME பதிவிற்கு தொலைபேசி எண்; மாவட்டப் பட்டியலில் தாய்/கணவர் ஆதார்; தற்போதைய மாற்று சான்றுகளை VHN/UHN இடம் உறுதி; தாயின் வயது சான்று; ஆதார் இணைக்கப்பட்ட வங்கி கணக்கு சான்று; செவிலியர் அல்லது சுய பதிவில் RCH எண்; BPL அல்லது சிறப்பு பிரிவு சான்று; நடப்பு தவணை/விதிவிலக்கு முழு ஆவணங்கள் உறுதி இல்லை; செவிலியரிடம் கேட்கவும்.",
       "hi": "सरकारी PICME पंजीकरण हेतु फोन नंबर; जिला सूची में माँ और पति का आधार; वर्तमान विकल्प VHN/UHN से जाँचें; माँ का आयु प्रमाण; आधार-संबद्ध बैंक खाते का प्रमाण; स्वास्थ्य नर्स या स्वयं पंजीकरण का RCH नंबर; BPL या विशेष श्रेणी प्रमाण; वर्तमान किश्त/अपवाद की पूरी दस्तावेज सूची पुष्ट नहीं; नर्स से पूछें।"
     }
+  },
+  {
+    "scheme": "ga-laadli-laxmi",
+    "id": "ga-ll-2026-deadline",
+    "topics": [
+      "eligibility",
+      "apply",
+      "status"
+    ],
+    "url": "https://www.goa.gov.in/wp-content/uploads/2026/10/State-Schemes.pdf#page=2",
+    "section": "October 2026 WCD State Schemes, Laadli Laxmi conditions and application procedure",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "October 2026 Goan scheme booklet supports one year after civil marriage registration, consistent with the 2025 Gazette; older 2024 charter stated six months. Contact WCD promptly where timing is close. The applicant must be a married woman aged 18–45 and the ordinary residence, parental and income conditions apply; alternate exception proof is reviewed by the committee.",
+      "ta": "அக்டோபர் 2026 கோவா தொகுப்பு மற்றும் 2025 அரசிதழ் சட்டத் திருமணப் பதிவுக்குப் பின் ஓராண்டு; பழைய 2024 சாசனம் 6 மாதம். காலம் நெருங்கினால் உடனே WCD. 18–45 வயது திருமணமான பெண்; சாதாரண இருப்பு, பெற்றோர், வருமான விதிகள்; மாற்றுச் சான்று குழு ஆய்வு.",
+      "hi": "अक्टूबर 2026 गोवा पुस्तिका व 2025 राजपत्र में सिविल विवाह के बाद एक वर्ष; पुराना 2024 चार्टर छह माह। समय निकट हो तो WCD से तुरंत पुष्टि। 18–45 विवाहित महिला; सामान्य निवास, अभिभावक व आय शर्त, अपवाद समिति जाँचती है।"
+    }
+  },
+  {
+    "scheme": "rj-palanhar",
+    "id": "rj-pal-category-current-review",
+    "topics": [
+      "eligibility",
+      "age",
+      "income",
+      "apply"
+    ],
+    "url": "https://sje.rajasthan.gov.in/schemes/Palanhar.html",
+    "section": "SJE scheme description and linked amended orders; verify rates and category ceilings",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Palanhar supports children in care or specified vulnerable family categories, including orphans. The department describes ₹1.2 lakh annual caregiver household income cap, Anganwadi from age two, school from six, and support until eighteen. Some older category-specific orders use strict income below ₹1.2 lakh; at the boundary obtain officer confirmation. The annual renewal and category-specific child limits need official verification; current assistance amounts should not be inferred from the older page.",
+      "ta": "பாலன்ஹார் அனாதை உள்ளிட்ட அரசு அங்கீகரிக்கும் பராமரிப்பு குடும்பக் குழந்தைகளுக்கு. துறை ஆண்டு பாதுகாவலர் குடும்ப வருமான வரம்பு ₹1.2 லட்சம்; 2 வயதில் அங்கன்வாடி, 6 வயதில் பள்ளி, 18 வரை உதவி. பழைய சில பிரிவு விதிகள் ₹1.2 லட்சத்திற்குக் கீழ்; சம வருமானம் அதிகாரி உறுதி. வருட புதுப்பிப்பு, பிரிவு குழந்தை எண்ணிக்கை, நடப்பு தொகை உறுதி.",
+      "hi": "पालनहार अनाथ और मान्य देखभाल परिवार श्रेणी के बच्चों के लिए। विभाग वार्षिक पालक परिवार आय सीमा ₹1.2 लाख, दो वर्ष से आंगनवाड़ी, छह से स्कूल, अठारह तक सहायता बताता है। पुराने कुछ श्रेणी आदेशों में आय ₹1.2 लाख से कम; बराबर आय अधिकारी जाँचे। वार्षिक नवीनीकरण, श्रेणीवार बाल सीमा व वर्तमान राशि की पुष्टि।"
+    }
   }
 ];

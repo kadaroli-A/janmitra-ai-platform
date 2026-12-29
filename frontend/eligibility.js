@@ -684,6 +684,20 @@ function checkEligibility(profile, scheme, lang) {
         check('scopeMRMBSBirthOrder',['first','second'].includes(birth),['first','second'].includes(birth),null);
     }
 
+    if(scheme.id==='ga-laadli-laxmi'&&scheme.scopedScreening){
+        const route=profile.scopeGoaLaxmiRoute;
+        check('scopeGoaLaxmiRoute',['bornGoa','bornOutside','exception'].includes(route),['bornGoa','bornOutside','exception'].includes(route),null);
+        if(['bornGoa','bornOutside'].includes(route)){
+            for(const f of ['scopeGoa15Years','scopeGoaParentRoute','scopeGoaParentIncome',...(route==='bornOutside'?['scopeGoaSchool7']:[])])check(f,['yes','no'].includes(profile[f]),profile[f]==='yes',null);
+        }
+    }
+    if(scheme.id==='rj-palanhar'&&scheme.scopedScreening){
+        const age=profile.scopePalanharAge,income=profile.scopePalanharIncome;
+        check('scopePalanharAge',['under2','two5','six17','adult'].includes(age),['under2','two5','six17'].includes(age),null);
+        check('scopePalanharIncome',['below','above'].includes(income),income==='below',null);
+        if(['two5','six17'].includes(age))check('scopePalanharAttendance',['yes','no'].includes(profile.scopePalanharAttendance),profile.scopePalanharAttendance==='yes',null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

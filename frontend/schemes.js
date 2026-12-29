@@ -5845,3 +5845,231 @@ Object.assign(SCOPED_RULE_FIELDS,{
 });
 Object.assign(SCOPED_RULE_SCHEMES,{"tn-muthulakshmi-maternity": {"scopeMaternityBeneficiary": "yes", "scopeMRMBSTN": "yes", "scopeMRMBSAge": "yes"}});
 Object.assign(VERIFIED_SCHEMES["tn-muthulakshmi-maternity"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-muthulakshmi-maternity"],verify:["sourceRules"],verification:{"en": "VHN/UHN verifies BPL certification or special farmer/refugee route, RCH/PICME enrolment and current milestones, approved delivery facility, and first/second delivery restrictions in older guidance versus current non-primi wording. Migrant mothers may need early registration, medical certification and continued residence. PMMVY is co-branded; do not add both benefit totals as separate automatic payments or ask prenatal sex. Never delay care.", "ta": "VHN/UHN சான்றளித்த BPL அல்லது விவசாயி/அகதி வழி, RCH/PICME பதிவு, நடப்பு தவணை நிபந்தனை, அங்கீகரித்த மருத்துவமனை, பழைய முதல்/இரண்டாம் பிரசவ வரம்பு மற்றும் நடப்பு பிந்தைய பிரசவ விதி உறுதி. இடம்பெயர்ந்த தாய்களுக்கு ஆரம்ப பதிவு/மருத்துவச் சான்று/தொடர்ந்த வசிப்பு தேவைப்படலாம். PMMVY இணைத் திட்டம்; இரு தொகையையும் தனித்தனி உறுதியான பணமாகச் சேர்க்க வேண்டாம், பிறப்புக்கு முன் பாலினம் கேட்க வேண்டாம். சிகிச்சை தாமதிக்க வேண்டாம்.", "hi": "VHN/UHN प्रमाणित BPL या किसान/शरणार्थी मार्ग, RCH/PICME पंजीकरण, वर्तमान किश्तें, अनुमोदित प्रसव केंद्र और पुराने प्रथम/द्वितीय प्रसव नियम बनाम वर्तमान बाद के प्रसव भाषा जाँचे। प्रवासी माँ के लिए शीघ्र पंजीकरण, चिकित्सा प्रमाण और निरंतर निवास आवश्यक हो सकते हैं। PMMVY सह-ब्रांडेड है; दोनों कुल लाभ अलग सुनिश्चित भुगतान न जोड़ें, जन्म से पहले लिंग न पूछें। उपचार में देर नहीं।"},verifiedOn:"2026-12-30"});
+
+// Regional beneficiary-specific pre-screening from published government rules.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeGoaMarriage": {
+    "label": {
+      "en": "Married woman aged 18–45",
+      "ta": "18–45 வயது திருமணமான பெண்",
+      "hi": "18–45 वर्ष की विवाहित महिला"
+    },
+    "q": {
+      "en": "Is the woman seeking this benefit married and aged 18 to 45?",
+      "ta": "இந்த உதவி பெறும் பெண் திருமணமானவரா, வயது 18 முதல் 45 வரை உள்ளதா?",
+      "hi": "क्या लाभ माँगने वाली महिला विवाहित और 18 से 45 वर्ष की है?"
+    },
+    "scoped": true
+  },
+  "scopeGoaMarriageTime": {
+    "label": {
+      "en": "Civil registration within one year",
+      "ta": "ஓராண்டிற்குள் சட்டத் திருமணப் பதிவு",
+      "hi": "सिविल पंजीकरण एक वर्ष के भीतर"
+    },
+    "q": {
+      "en": "Was her civil marriage registered within the past year?",
+      "ta": "அவரது சட்டத் திருமணப் பதிவு கடந்த ஓராண்டிற்குள் நடந்ததா?",
+      "hi": "क्या उनका सिविल विवाह पंजीकरण पिछले एक वर्ष के भीतर हुआ?"
+    },
+    "scoped": true
+  },
+  "scopeGoaLaxmiRoute": {
+    "label": {
+      "en": "Goa Laadli Laxmi route",
+      "ta": "கோவா லாட்லி லட்சுமி வழி",
+      "hi": "गोवा लाडली लक्ष्मी मार्ग"
+    },
+    "q": {
+      "en": "Which route applies to this woman?",
+      "ta": "இந்தப் பெண்ணுக்கு எந்த வழி பொருந்தும்?",
+      "hi": "इस महिला पर कौन सा मार्ग लागू है?"
+    },
+    "scoped": true,
+    "options": {
+      "bornGoa": {
+        "en": "Born in Goa, ordinary route",
+        "ta": "கோவாவில் பிறந்தவர், சாதாரண வழி",
+        "hi": "गोवा में जन्म, सामान्य मार्ग"
+      },
+      "bornOutside": {
+        "en": "Born outside Goa, ordinary route",
+        "ta": "கோவாவுக்கு வெளியே பிறந்தவர், சாதாரண வழி",
+        "hi": "गोवा के बाहर जन्म, सामान्य मार्ग"
+      },
+      "exception": {
+        "en": "Parent documents unavailable, orphan or Tillari rehabilitation; official review",
+        "ta": "பெற்றோர் சான்று இல்லை, அனாதை அல்லது Tillari மறுவாழ்வு; அரசு ஆய்வு",
+        "hi": "अभिभावक दस्तावेज अनुपलब्ध, अनाथ या Tillari पुनर्वास; सरकारी जाँच"
+      }
+    }
+  },
+  "scopeGoa15Years": {
+    "label": {
+      "en": "Applicant Goa residence 15 years",
+      "ta": "பெண் 15 ஆண்டு கோவாவில் வசிப்பு",
+      "hi": "आवेदिका 15 वर्ष गोवा निवास"
+    },
+    "q": {
+      "en": "Has she lived in Goa for the past 15 years?",
+      "ta": "அவர் கடந்த 15 ஆண்டுகள் கோவாவில் வசித்தாரா?",
+      "hi": "क्या वह पिछले 15 वर्षों से गोवा में रहती हैं?"
+    },
+    "scoped": true
+  },
+  "scopeGoaParentRoute": {
+    "label": {
+      "en": "One qualifying parent",
+      "ta": "பொருந்தும் ஒரு பெற்றோர்",
+      "hi": "एक पात्र अभिभावक"
+    },
+    "q": {
+      "en": "Was either parent born in Goa and resident there for 15 years, or resident there for 25 years?",
+      "ta": "ஒரு பெற்றோர் கோவாவில் பிறந்து 15 ஆண்டுகள் அங்கு வசித்தாரா, அல்லது 25 ஆண்டுகள் அங்கு வசித்தாரா?",
+      "hi": "क्या कोई एक अभिभावक गोवा में जन्मा और 15 वर्ष वहीं रहा, या 25 वर्ष वहाँ रहा?"
+    },
+    "scoped": true
+  },
+  "scopeGoaParentIncome": {
+    "label": {
+      "en": "Combined parental income up to ₹3 lakh",
+      "ta": "பெற்றோர் கூட்டு வருமானம் ₹3 லட்சம் வரை",
+      "hi": "संयुक्त अभिभावक आय ₹3 लाख तक"
+    },
+    "q": {
+      "en": "Was the mother and father’s combined income last financial year ₹3 lakh or less?",
+      "ta": "கடந்த நிதியாண்டில் தாய் தந்தையின் மொத்த வருமானம் ₹3 லட்சம் அல்லது குறைவா?",
+      "hi": "क्या पिछले वित्त वर्ष में माता-पिता की संयुक्त आय ₹3 लाख या कम थी?"
+    },
+    "scoped": true
+  },
+  "scopeGoaSchool7": {
+    "label": {
+      "en": "Seven continuous years of Goa education",
+      "ta": "கோவாவில் தொடர்ச்சியான 7 ஆண்டு கல்வி",
+      "hi": "गोवा में लगातार सात वर्ष शिक्षा"
+    },
+    "q": {
+      "en": "Did she study in Goa for at least seven continuous years?",
+      "ta": "அவர் கோவாவில் குறைந்தது 7 ஆண்டுகள் தொடர்ந்து படித்தாரா?",
+      "hi": "क्या उसने गोवा में कम से कम सात वर्ष लगातार पढ़ाई की?"
+    },
+    "scoped": true
+  },
+  "scopePalanharResidence": {
+    "label": {
+      "en": "Child and caregiver Rajasthan residence",
+      "ta": "குழந்தை, பாதுகாவலர் ராஜஸ்தான் வசிப்பு",
+      "hi": "बच्चा और पालक राजस्थान निवास"
+    },
+    "q": {
+      "en": "Have both child and caregiver lived in Rajasthan for at least three years?",
+      "ta": "குழந்தையும் பாதுகாவலரும் ராஜஸ்தானில் குறைந்தது மூன்று ஆண்டுகள் வசித்தார்களா?",
+      "hi": "क्या बच्चा और पालक दोनों कम से कम तीन वर्ष से राजस्थान में रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopePalanharCategory": {
+    "label": {
+      "en": "Official child protection category",
+      "ta": "அரசு அங்கீகரிக்கும் குழந்தை பாதுகாப்புப் பிரிவு",
+      "hi": "सरकारी बाल संरक्षण श्रेणी"
+    },
+    "q": {
+      "en": "Is the child an orphan or in another Palanhar family situation recognized by Social Welfare?",
+      "ta": "குழந்தை அனாதையா அல்லது சமூக நலத்துறை ஏற்கும் வேறு பாலன்ஹார் குடும்ப நிலையா?",
+      "hi": "क्या बच्चा अनाथ है या समाज कल्याण की मान्य पालनहार परिवार श्रेणी में है?"
+    },
+    "scoped": true
+  },
+  "scopePalanharAge": {
+    "label": {
+      "en": "Child’s age range",
+      "ta": "குழந்தையின் வயதுப் பிரிவு",
+      "hi": "बच्चे की आयु श्रेणी"
+    },
+    "q": {
+      "en": "How old is the child receiving the support?",
+      "ta": "உதவி பெறும் குழந்தையின் வயது என்ன?",
+      "hi": "सहायता पाने वाले बच्चे की उम्र कितनी है?"
+    },
+    "scoped": true,
+    "options": {
+      "under2": {
+        "en": "Under 2 years",
+        "ta": "2 வயதிற்குக் கீழ்",
+        "hi": "2 वर्ष से कम"
+      },
+      "two5": {
+        "en": "2 to 5 years",
+        "ta": "2 முதல் 5 வயது",
+        "hi": "2 से 5 वर्ष"
+      },
+      "six17": {
+        "en": "6 to 17 years",
+        "ta": "6 முதல் 17 வயது",
+        "hi": "6 से 17 वर्ष"
+      },
+      "adult": {
+        "en": "18 years or older",
+        "ta": "18 வயது அல்லது அதற்கு மேல்",
+        "hi": "18 वर्ष या अधिक"
+      }
+    }
+  },
+  "scopePalanharIncome": {
+    "label": {
+      "en": "Caregiver household income below ₹1.2 lakh",
+      "ta": "பாதுகாவலர் குடும்ப வருமானம் ₹1.2 லட்சத்திற்குக் கீழ்",
+      "hi": "पालक परिवार आय ₹1.2 लाख से कम"
+    },
+    "q": {
+      "en": "What is the caregiver household’s annual income range?",
+      "ta": "பாதுகாவலர் குடும்பத்தின் ஆண்டு வருமான வரம்பு என்ன?",
+      "hi": "पालक परिवार की वार्षिक आय किस सीमा में है?"
+    },
+    "scoped": true,
+    "options": {
+      "below": {
+        "en": "Below ₹1.2 lakh",
+        "ta": "₹1.2 லட்சத்திற்குக் கீழ்",
+        "hi": "₹1.2 लाख से कम"
+      },
+      "equal": {
+        "en": "Exactly ₹1.2 lakh; verify category",
+        "ta": "சரியாக ₹1.2 லட்சம்; பிரிவை உறுதி",
+        "hi": "ठीक ₹1.2 लाख; श्रेणी जाँचें"
+      },
+      "above": {
+        "en": "Above ₹1.2 lakh",
+        "ta": "₹1.2 லட்சத்திற்கு மேல்",
+        "hi": "₹1.2 लाख से अधिक"
+      }
+    }
+  },
+  "scopePalanharAttendance": {
+    "label": {
+      "en": "Age-appropriate Anganwadi or school attendance",
+      "ta": "வயதுக்கேற்ற அங்கன்வாடி அல்லது பள்ளி பதிவு",
+      "hi": "आयु के अनुसार आंगनवाड़ी या स्कूल"
+    },
+    "q": {
+      "en": "Is the child enrolled in Anganwadi (age 2–5) or school (age 6–17), as appropriate?",
+      "ta": "வயதுக்கேற்ப குழந்தை அங்கன்வாடி (2–5) அல்லது பள்ளியில் (6–17) சேர்ந்துள்ளதா?",
+      "hi": "क्या बच्चा आयु अनुसार आंगनवाड़ी (2–5) या स्कूल (6–17) में दर्ज है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "ga-laadli-laxmi": {
+    "scopeGoaMarriage": "yes",
+    "scopeGoaMarriageTime": "yes"
+  },
+  "rj-palanhar": {
+    "scopePalanharResidence": "yes",
+    "scopePalanharCategory": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["ga-laadli-laxmi"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state": "goa"},profileChecks:SCOPED_RULE_SCHEMES["ga-laadli-laxmi"],verify:["sourceRules"],verification:{"en": "Goa WCD verifies marriage registration, residence and education records, parents’ qualifying route and previous financial year combined parental income. Gazette August 2025 and October 2026 scheme booklet: apply within one year; older 2024 charter says six months, so request current confirmation promptly. Exceptions including deceased parents, missing parent records and Tillari rehabilitation go through official review. No guaranteed sanction.", "ta": "கோவா WCD திருமணப் பதிவு, வசிப்பு/கல்வி, பெற்றோர் வழி, முந்தைய நிதியாண்டு கூட்டு வருமானம் உறுதி. 2025 அரசிதழ் மற்றும் அக்டோபர் 2026 தொகுப்பு: ஓராண்டு; பழைய 2024 சாசனம் 6 மாதம், நடப்பு காலத்தை உடனே உறுதி. இறந்த பெற்றோர், பெற்றோர் சான்று இல்லை, Tillari மறுவாழ்வு விதிவிலக்குக்கு அரசு ஆய்வு. உதவி உறுதி இல்லை.", "hi": "गोवा WCD विवाह पंजीकरण, निवास/शिक्षा, अभिभावक मार्ग और पिछले वित्त वर्ष की संयुक्त अभिभावक आय जाँचे। 2025 राजपत्र और अक्टूबर 2026 पुस्तिका: एक वर्ष; पुराना 2024 चार्टर छह महीने, वर्तमान समय तुरंत पुष्टि करें। मृत माता-पिता, दस्तावेज अनुपलब्ध और Tillari पुनर्वास का अपवाद सरकारी जाँच। स्वीकृति सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
+Object.assign(VERIFIED_SCHEMES["rj-palanhar"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state": "rajasthan"},profileChecks:SCOPED_RULE_SCHEMES["rj-palanhar"],verify:["sourceRules"],verification:{"en": "Social Justice officer verifies recognized child category, caregiver/child residence and income, age, category-specific maximum children, and Anganwadi/school enrolment and annual renewal. Some older category orders use income strictly below ₹1.2 lakh, while general guidance says no more than ₹1.2 lakh; equality needs official review. Do not infer child facts from caregiver age or ask health/justice details. Current rate and proof requirements require confirmation.", "ta": "சமூக நீதி அலுவலர் குழந்தைப் பிரிவு, பாதுகாவலர்/குழந்தை வசிப்பு, வருமானம், வயது, பிரிவு குழந்தை எண்ணிக்கை, அங்கன்வாடி/பள்ளி மற்றும் ஆண்டு புதுப்பிப்பு உறுதி. பழைய சில பிரிவுகள் ₹1.2 லட்சத்திற்குக் கீழ்; பொதுவிதி ₹1.2 லட்சம் வரை. சமமாக இருந்தால் அரசு ஆய்வு. பாதுகாவலர் வயதால் குழந்தை நிலை ஊகிக்க வேண்டாம்; மருத்துவ அல்லது நீதித்துறை விவரம் கேட்க வேண்டாம். நடப்பு தொகை/ஆவணத்தை உறுதி.", "hi": "सामाजिक न्याय अधिकारी बाल श्रेणी, पालक/बच्चे का निवास, आय, उम्र, श्रेणीवार बच्चों की सीमा, आंगनवाड़ी/स्कूल और वार्षिक नवीनीकरण जाँचे। कुछ पुराने श्रेणी आदेश ₹1.2 लाख से कम, सामान्य निर्देश ₹1.2 लाख तक; बराबर आय की सरकारी पुष्टि। पालक की उम्र से बच्चे की उम्र न मानें, स्वास्थ्य/न्याय विवरण न पूछें। वर्तमान राशि व प्रमाण की पुष्टि।"},verifiedOn:"2026-12-30"});
