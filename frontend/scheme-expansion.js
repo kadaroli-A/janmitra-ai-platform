@@ -8309,4 +8309,82 @@ const SCHEME_EXPANSION = [
   },
   "verifiedOn": "2026-12-29"
 }
+,
+{
+  "id": "vb-g-ram-g",
+  "state": "central",
+  "category": "employment",
+  "criteria": {
+    "minAge": 18,
+    "residence": "rural"
+  },
+  "browseOnly": false,
+  "officialUrl": "https://ncs.gov.in/viksitBharatScheme",
+  "statusSourceUrl": "https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511&lang=1&reg=6",
+  "documentsSourceUrl": "https://ncs.gov.in/viksitBharatScheme",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "NCS Required documents and PIB household registration FAQ; local checklist varies",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "vb g ram g",
+    "viksit bharat gramin rozgar",
+    "mgnrega",
+    "nrega",
+    "100 days work",
+    "125 days work",
+    "நூறு நாள் வேலை",
+    "125 நாள் வேலை",
+    "मनरेगा"
+  ],
+  "name": {
+    "en": "VB-G RAM G Rural Wage Employment Guarantee",
+    "ta": "VB-G RAM G ஊரக வேலை உறுதித் திட்டம்",
+    "hi": "VB-G RAM G ग्रामीण मजदूरी रोजगार गारंटी"
+  },
+  "description": {
+    "en": "From 1 July 2026, statutory 125 days of unskilled wage employment per eligible rural household in a financial year, replacing MGNREGA. Adult members must volunteer for work; wages and work availability follow official rules.",
+    "ta": "1 ஜூலை 2026 முதல் MGNREGAக்கு பதில் தகுதியான கிராமக் குடும்பத்திற்கு நிதியாண்டில் 125 நாள் திறன் தேவையற்ற ஊதிய வேலை. 18+ உறுப்பினர் வேலை விருப்பம் தெரிவிக்க வேண்டும்; அரசு விதிப்படி.",
+    "hi": "1 जुलाई 2026 से MGNREGA की जगह पात्र ग्रामीण परिवार को वित्त वर्ष में 125 दिन अकुशल मजदूरी कार्य की वैधानिक गारंटी। वयस्क काम हेतु इच्छुक हों; आधिकारिक नियम लागू।"
+  },
+  "documents": {
+    "en": [
+      "Names, ages and residential address of household members; residence proof for Gram Panchayat",
+      "Existing e-KYC verified MGNREGA job card if held (remains valid during transition)",
+      "Adult-member photos, bank/post-office details, Aadhaar if available and insurance details where requested; confirm local checklist"
+    ],
+    "ta": [
+      "குடும்ப உறுப்பினர் பெயர், வயது, வசிப்பிட முகவரி; ஊராட்சிக்கு வசிப்பிட சான்று",
+      "இருந்தால் e-KYC சரிபார்த்த பழைய MGNREGA வேலை அட்டை; மாற்றக் காலத்தில் செல்லும்",
+      "கேட்கப்பட்டால் பெரியோர் புகைப்படம், வங்கி/அஞ்சலக விவரம், இருந்தால் ஆதார், காப்பீடு; உள்ளாட்சி பட்டியல் உறுதி"
+    ],
+    "hi": [
+      "परिवार के नाम, आयु व निवास पता; ग्राम पंचायत के लिए निवास प्रमाण",
+      "यदि है तो e-KYC सत्यापित पुराना MGNREGA जॉब कार्ड; संक्रमण में मान्य",
+      "यदि मांगे जाएँ वयस्क फोटो, बैंक/डाकघर विवरण, उपलब्ध आधार व बीमा विवरण; स्थानीय सूची जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register at the Gram Panchayat with household details or use a still-valid verified old card.",
+      "Demand work orally, in writing on Form 6, or through authorised digital route. Keep the dated receipt.",
+      "Check work allocation and attendance; official MIS tracks wages and local office handles grievances."
+    ],
+    "ta": [
+      "ஊராட்சியில் குடும்ப விவரங்களுடன் பதிவு அல்லது சரிபார்த்த செல்லுபடியான பழைய அட்டை பயன்படுத்தவும்.",
+      "வாய்மொழி/எழுத்து Form 6/அனுமதித்த டிஜிட்டல் வழியில் வேலை கோரி தேதியிட்ட ரசீது வைத்துக்கொள்ளவும்.",
+      "வேலை ஒதுக்கீடு, வருகை சரிபார்க்கவும்; அரசு MIS ஊதியம், உள்ளாட்சி குறைதீர்."
+    ],
+    "hi": [
+      "ग्राम पंचायत में परिवार विवरण से पंजीकरण या मान्य सत्यापित पुराना कार्ड उपयोग करें।",
+      "मौखिक, लिखित फॉर्म 6 या अधिकृत डिजिटल माध्यम से काम मांगें; दिनांकित रसीद रखें।",
+      "काम आवंटन व हाजिरी जाँचें; आधिकारिक MIS मजदूरी व स्थानीय कार्यालय शिकायत।"
+    ]
+  },
+  "verification": {
+    "en": "Adult rural resident willing to undertake unskilled manual work; confirm household registration, remaining household days, demand and current local work availability. No income or occupation threshold.",
+    "ta": "18+ கிராமவாசி திறன் தேவையற்ற உடல் வேலைக்கு விருப்பம்; குடும்பப் பதிவு, மீதமுள்ள வேலை நாட்கள், கோரிக்கை, உள்ளூர் வேலை உறுதி. வருமான/தொழில் வரம்பில்லை.",
+    "hi": "वयस्क ग्रामीण निवासी अकुशल श्रम हेतु इच्छुक; परिवार पंजीकरण, शेष दिन, मांग व स्थानीय कार्य की पुष्टि। आय/व्यवसाय सीमा नहीं।"
+  },
+  "verifiedOn": "2026-12-29"
+}
 ];

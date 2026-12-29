@@ -3452,4 +3452,320 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "hi": "मंत्रालय का वर्तमान मार्गदर्शन: एकीकृत पोर्टल/ऐप, शर्तें पढ़ें, BLC/AHP/ISS चुनें, आधिकारिक पोर्टल पर सहमति सहित प्रमाणीकरण, विवरण भरें, जाँचें, जमा करें व रसीद रखें। CSC/नगर निकाय सहायता उपलब्ध।"
   }
 }
+,
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-benefit",
+    "topics": [
+      "benefits",
+      "age"
+    ],
+    "url": "https://tnahschemes.tn.gov.in/",
+    "section": "Goat scheme card",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Five goats or sheep with full subsidy for eligible applicants aged 18–60 in selected rural blocks. This is a livestock benefit, not automatic cash.",
+      "ta": "தேர்ந்தெடுக்கப்பட்ட கிராம வட்டாரங்களில் 18–60 வயது தகுதியானவருக்கு முழு மானியத்தில் ஐந்து ஆடு/செம்மறி; தானாக பண உதவி அல்ல.",
+      "hi": "चयनित ग्रामीण ब्लॉकों में पात्र 18–60 आयु आवेदकों को पूर्ण अनुदान पर पाँच बकरी/भेड़; स्वतः नकद नहीं।"
+    }
+  },
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-amendment",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/525_Ex_II_1_2026.pdf#page=1",
+    "section": "G.O. 171, 10 Dec 2026, notification I",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "December amendment identifies rural destitute widows, deserted women, transgender persons and persons with disabilities as target groups. Verify other portal conditions, including selected village.",
+      "ta": "டிசம்பர் திருத்தம் கிராமப்புற ஆதரவற்ற விதவை, கைவிடப்பட்ட பெண்கள், திருநங்கை, மாற்றுத்திறனாளிகளை இலக்காகக் குறிப்பிடுகிறது; தேர்ந்தெடுத்த கிராமம் உள்ளிட்ட விதிகளை உறுதி செய்யவும்.",
+      "hi": "दिसंबर संशोधन ग्रामीण निराश्रित विधवा, परित्यक्ता, ट्रांसजेंडर व दिव्यांग व्यक्तियों को लक्षित करता है; चयनित गांव सहित अन्य नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-assets",
+    "topics": [
+      "eligibility",
+      "exclusions",
+      "income"
+    ],
+    "url": "https://tnahschemes.tn.gov.in/",
+    "section": "Goat Eligibility Criteria modal",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Permanent resident of selected village, household income up to ₹2.5 lakh, no land except specified residential/government housing exceptions, no livestock except fewer than 100 poultry; no listed prior livelihood benefit or regular government-related employment.",
+      "ta": "தேர்ந்தெடுத்த கிராமத்தில் நிரந்தர வசிப்பு, குடும்ப வருமானம் ₹2.5 லட்சம் வரை, குடியிருப்பு/அரசு வீட்டு விதிவிலக்கு தவிர நிலமில்லை, 100க்குக் குறைவான கோழி தவிர கால்நடை இல்லை; குறிப்பிடப்பட்ட முன் உதவி/நிரந்தர அரசு சார்ந்த வேலை இல்லை.",
+      "hi": "चयनित गांव में स्थायी निवास, पारिवारिक आय ₹2.5 लाख तक, निर्दिष्ट आवास अपवाद को छोड़ भूमि नहीं, 100 से कम मुर्गियों को छोड़ पशु नहीं; निर्दिष्ट पूर्व लाभ/नियमित सरकारी-संबद्ध नौकरी नहीं।"
+    }
+  },
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/493_Ex_II_1_2026.pdf#page=1",
+    "section": "G.O. 149 notification I preamble",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Proof categories identified include age, income, land and livestock holdings, community and applicable widow/desertion/transgender/disability certificates. UDID 40%+ for relevant dependent-disability pathway; confirm exact uploads.",
+      "ta": "வயது, வருமானம், நிலம்/கால்நடை, சமுதாயம், பொருந்தும் விதவை/கைவிடப்பட்டவர்/திருநங்கை/மாற்றுத்திறன் சான்றுகள். சார்ந்தவர் மாற்றுத்திறன் வழிக்கு 40%+ UDID; சரியான பதிவேற்றம் உறுதி.",
+      "hi": "आयु, आय, भूमि/पशुधन, समुदाय और लागू विधवा/परित्यक्ता/ट्रांसजेंडर/दिव्यांगता प्रमाण। आश्रित दिव्यांगता मार्ग में 40%+ UDID; सटीक अपलोड जाँचें।"
+    }
+  },
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://tnahschemes.tn.gov.in/",
+    "section": "Application workflow and goat conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Start with family card and Aadhaar on the government portal or assisted block/district office. Documents and field conditions are checked, committee selects; selected beneficiaries maintain animals for two years and cooperate with veterinary care.",
+      "ta": "அரசுத் தளம்/வட்டார அல்லது மாவட்ட உதவி மூலம் குடும்ப அட்டை, ஆதாருடன் தொடங்கவும். ஆவணம்/கள ஆய்வு, குழுத் தேர்வு; தேர்வானவர் இரண்டு ஆண்டுகள் கால்நடை பராமரிப்பு, மருத்துவ சேவைக்கு ஒத்துழைப்பு.",
+      "hi": "सरकारी पोर्टल या ब्लॉक/जिला सहायता से परिवार कार्ड और आधार के साथ शुरुआत। दस्तावेज़/मैदानी जाँच और समिति चयन; चयनित लाभार्थी दो वर्ष पशु देखभाल व पशु चिकित्सा सहयोग करें।"
+    }
+  },
+  {
+    "scheme": "tn-free-milch-cow",
+    "id": "milch-cow-benefit",
+    "topics": [
+      "benefits",
+      "age",
+      "eligibility"
+    ],
+    "url": "https://tnahschemes.tn.gov.in/",
+    "section": "Cow scheme eligibility modal",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "One free milch cow for eligible rural women or transgender applicants aged 18–60. BPL, SC/ST and women-headed households are prioritised, not guaranteed.",
+      "ta": "18–60 வயது தகுதியான கிராமப்புற மகளிர்/திருநங்கைக்கு இலவச கறவை மாடு. BPL, SC/ST, பெண் தலைமை குடும்பங்களுக்கு முன்னுரிமை; உறுதி அல்ல.",
+      "hi": "पात्र ग्रामीण महिला/ट्रांसजेंडर आवेदक आयु 18–60 को एक निःशुल्क दुधारू गाय। BPL, SC/ST, महिला-प्रधान परिवार प्राथमिकता; गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-free-milch-cow",
+    "id": "milch-cow-amendment",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/525_Ex_II_1_2026.pdf#page=2",
+    "section": "G.O. 171, 10 Dec 2026, notification II",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The amended cow notification refers to rural women; the current portal also describes transgender applicants. Refer uncertain category cases to the department rather than inferring from gender.",
+      "ta": "திருத்தப்பட்ட மாடு அறிவிப்பு கிராமப்புற மகளிரைக் குறிப்பிடுகிறது; நடப்பு தளத்தில் திருநங்கையும் குறிப்பிடப்படுகிறது. பாலினத்தை ஊகிக்காமல் பிரிவுச் சந்தேகத்தைத் துறையில் உறுதி செய்யவும்.",
+      "hi": "संशोधित गाय अधिसूचना ग्रामीण महिलाओं को निर्दिष्ट करती है; वर्तमान पोर्टल ट्रांसजेंडर आवेदकों को भी बताता है। लिंग का अनुमान न लगाकर विभाग से श्रेणी स्पष्ट करें।"
+    }
+  },
+  {
+    "scheme": "tn-free-milch-cow",
+    "id": "milch-cow-assets",
+    "topics": [
+      "eligibility",
+      "income",
+      "exclusions"
+    ],
+    "url": "https://tnahschemes.tn.gov.in/",
+    "section": "Cow Eligibility Criteria modal",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Family income at most ₹2.5 lakh, land no more than 2.5 acres, no household milch animal, no listed past livelihood benefit or regular government/salaried or elected local-body employment. Sufficient housing, fodder and water needed.",
+      "ta": "குடும்ப வருமானம் ₹2.5 லட்சம் வரை, நிலம் 2.5 ஏக்கர் வரை, குடும்பத்தில் கறவை கால்நடை இல்லை; குறிப்பிடப்பட்ட முன் உதவி/நிரந்தர அரசு அல்லது உள்ளாட்சி ஊதிய/தேர்ந்தெடுக்கப்பட்ட பதவி இல்லை. கொட்டகை, தீவனம், நீர் தேவை.",
+      "hi": "पारिवारिक आय ₹2.5 लाख तक, भूमि 2.5 एकड़ तक, परिवार में दुधारू पशु नहीं; निर्दिष्ट पूर्व लाभ/नियमित सरकारी अथवा वेतनभोगी/निर्वाचित स्थानीय निकाय पद नहीं। आवास, चारा और पानी चाहिए।"
+    }
+  },
+  {
+    "scheme": "tn-free-milch-cow",
+    "id": "milch-cow-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/493_Ex_II_1_2026.pdf#page=5",
+    "section": "G.O. 149 notification II preamble",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age, income, land and livestock-holding certificates; community and vulnerability certificates when applicable. Confirm the cow-specific 2.5-acre and no-milch-animal proofs; dependent disability priority needs applicable UDID.",
+      "ta": "வயது, வருமானம், நிலம்/கால்நடை சான்றுகள்; பொருந்தும் சமுதாய/பாதிப்பு பிரிவுச் சான்றுகள். 2.5 ஏக்கர்/கறவை கால்நடை இல்லாத சான்று; சார்ந்தவர் மாற்றுத்திறன் முன்னுரிமைக்கு UDID.",
+      "hi": "आयु, आय, भूमि/पशुधन प्रमाण; लागू समुदाय व संवेदनशील श्रेणी प्रमाण। गाय के लिए 2.5 एकड़/दुधारू पशु न होने का प्रमाण जाँचें; आश्रित दिव्यांगता प्राथमिकता हेतु UDID।"
+    }
+  },
+  {
+    "scheme": "tn-free-milch-cow",
+    "id": "milch-cow-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://tnahschemes.tn.gov.in/",
+    "section": "Cow application and monitoring",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Select Free Milch Cow in the official portal or seek assisted block/district enrollment. Verify field arrangements and committee decision, agree to post-distribution monitoring and veterinary services.",
+      "ta": "அரசுத் தளத்தில் இலவச கறவை மாடு தேர்வு அல்லது வட்டார/மாவட்ட உதவி. கள ஏற்பாடுகள், குழுத் தேர்வு உறுதி; வழங்கிய பின் கண்காணிப்பு மற்றும் கால்நடை மருத்துவ சேவை ஒப்புதல்.",
+      "hi": "सरकारी पोर्टल पर निःशुल्क दुधारू गाय चुनें या ब्लॉक/जिला सहायता लें। मैदानी व्यवस्था व समिति चयन की पुष्टि; वितरण बाद निगरानी व पशु चिकित्सा सहयोग।"
+    }
+  },
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-aadhaar",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/493_Ex_II_1_2026.pdf#page=3",
+    "section": "G.O.149 identity verification, adult exception",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "If Aadhaar has not been assigned, the Gazette provides a checked enrolment ID (EID) plus one accepted photo identity document, and alternatives for authentication failure. Ask the official office; do not enter such identifiers into JanMitra.",
+      "ta": "ஆதார் வழங்கப்படவில்லை என்றால் அரசு அறிவிப்பில் சரிபார்க்கப்பட்ட EID மற்றும் ஏற்ற புகைப்பட அடையாளச் சான்று; அங்கீகாரம் தோல்விக்கு மாற்று வழி. அரசு அலுவலகத்தில் கேளுங்கள்; ஜனமித்ராவில் எண்களை உள்ளிட வேண்டாம்.",
+      "hi": "आधार न मिलने पर राजपत्र में सत्यापित EID व एक स्वीकृत फोटो पहचान, प्रमाणीकरण विफलता में विकल्प। सरकारी कार्यालय से पूछें; जनमित्र में नंबर न दें।"
+    }
+  },
+  {
+    "scheme": "tn-free-milch-cow",
+    "id": "milch-cow-aadhaar",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/493_Ex_II_1_2026.pdf#page=7",
+    "section": "G.O.149 identity verification, adult exception",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "If Aadhaar has not been assigned, the Gazette provides a checked enrolment ID (EID) plus one accepted photo identity document, and alternatives for authentication failure. Ask the official office; do not enter such identifiers into JanMitra.",
+      "ta": "ஆதார் வழங்கப்படவில்லை என்றால் அரசு அறிவிப்பில் சரிபார்க்கப்பட்ட EID மற்றும் ஏற்ற புகைப்பட அடையாளச் சான்று; அங்கீகாரம் தோல்விக்கு மாற்று வழி. அரசு அலுவலகத்தில் கேளுங்கள்; ஜனமித்ராவில் எண்களை உள்ளிட வேண்டாம்.",
+      "hi": "आधार न मिलने पर राजपत्र में सत्यापित EID व एक स्वीकृत फोटो पहचान, प्रमाणीकरण विफलता में विकल्प। सरकारी कार्यालय से पूछें; जनमित्र में नंबर न दें।"
+    }
+  },
+  {
+    "scheme": "vb-g-ram-g",
+    "id": "vbgramg-transition",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511&lang=1&reg=6",
+    "section": "FAQ commencement and transition",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "From 1 July 2026 VB-G RAM G replaced MGNREGA nationally; existing verified job cards remain valid until the new card is issued, and current works can transition.",
+      "ta": "1 ஜூலை 2026 முதல் நாடு முழுவதும் MGNREGAக்கு பதில் VB-G RAM G; புதிய அட்டை வரும் வரை சரிபார்த்த பழைய வேலை அட்டை செல்லும், நடப்பு வேலை மாற்றப்படும்.",
+      "hi": "1 जुलाई 2026 से देशभर में MGNREGA की जगह VB-G RAM G; सत्यापित पुराने जॉब कार्ड नए कार्ड तक मान्य, चालू कार्य स्थानांतरित।"
+    }
+  },
+  {
+    "scheme": "vb-g-ram-g",
+    "id": "vbgramg-eligibility",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://ncs.gov.in/viksitBharatScheme",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ordinarily resident rural household, at least one adult aged 18+ willing to do unskilled manual work. No income, education or BPL threshold; not for urban areas.",
+      "ta": "கிராமத்தில் வழக்கமாக வசிக்கும் குடும்பம், 18+ வயது திறன் தேவையற்ற உடல் உழைப்புக்கு விருப்பம். வருமானம்/கல்வி/BPL வரம்பில்லை; நகர்ப்புறம் அல்ல.",
+      "hi": "सामान्य ग्रामीण निवासी परिवार, 18+ वयस्क अकुशल श्रम हेतु इच्छुक। आय, शिक्षा या BPL सीमा नहीं; शहरी क्षेत्र नहीं।"
+    }
+  },
+  {
+    "scheme": "vb-g-ram-g",
+    "id": "vbgramg-benefit",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511&lang=1&reg=6",
+    "section": "FAQs employment guarantee",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "125 days of wage work per eligible household per financial year, not per person. Work within 15 days of demand; statutory unemployment allowance subject to rules if work not provided.",
+      "ta": "தகுதியான குடும்பத்திற்கு நிதியாண்டில் 125 நாள் ஊதிய வேலை; நபருக்கு அல்ல. கோரிய 15 நாளில் வேலை; இல்லையெனில் விதிப்படி வேலையின்மை உதவி.",
+      "hi": "प्रति पात्र परिवार वित्त वर्ष में 125 दिन मजदूरी कार्य, प्रति व्यक्ति नहीं। मांग के 15 दिन में काम; न मिलने पर नियम अनुसार बेरोजगारी भत्ता।"
+    }
+  },
+  {
+    "scheme": "vb-g-ram-g",
+    "id": "vbgramg-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://ncs.gov.in/viksitBharatScheme",
+    "section": "Required documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Household names, ages and address; residence proof and existing job card if applicable. Adult photos, bank/post-office details, Aadhaar if available or insurance details may be requested. Confirm local checklist.",
+      "ta": "குடும்ப உறுப்பினர் பெயர், வயது, முகவரி; வசிப்பிடச் சான்று, பொருந்தினால் பழைய வேலை அட்டை. புகைப்படம், வங்கி/அஞ்சலக விவரம், இருந்தால் ஆதார், காப்பீடு விவரம் கேட்கப்படலாம். உள்ளாட்சி பட்டியல் உறுதி.",
+      "hi": "परिवार के नाम, आयु, पता; निवास प्रमाण और लागू पुराना जॉब कार्ड। फोटो, बैंक/डाकघर विवरण, उपलब्ध आधार या बीमा विवरण मांगा जा सकता है। स्थानीय सूची जाँचें।"
+    }
+  },
+  {
+    "scheme": "vb-g-ram-g",
+    "id": "vbgramg-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511&lang=1&reg=6",
+    "section": "FAQs registration and work demand",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register at Gram Panchayat; request work orally, in writing/Form 6 or approved digital channel, retain dated receipt. Track wages in official MIS. Registration alone is not a job allocation.",
+      "ta": "ஊராட்சியில் பதிவு; வாய்மொழி/எழுத்து Form 6 அல்லது அனுமதித்த டிஜிட்டல் வழியில் வேலை கோரி தேதியிட்ட ரசீது வைத்துக்கொள்ளவும். ஊதியத்தை MISல் சரிபார்க்கவும்; பதிவு மட்டும் வேலை ஒதுக்கீடு அல்ல.",
+      "hi": "ग्राम पंचायत में पंजीकरण; मौखिक, लिखित फॉर्म 6 या अधिकृत डिजिटल माध्यम से काम मांगें, दिनांकित रसीद रखें। आधिकारिक MIS में मजदूरी देखें; पंजीकरण मात्र काम का आवंटन नहीं।"
+    }
+  },
+  {
+    "scheme": "vb-g-ram-g",
+    "id": "vbgramg-wages",
+    "topics": [
+      "benefits",
+      "apply"
+    ],
+    "url": "https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511&lang=1&reg=6",
+    "section": "FAQs wage and seasonal pause",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Wages paid to individual bank/post office account within prescribed time; rate depends on official state notification. State may notify peak agriculture no-work periods. Verify actual records at local office.",
+      "ta": "நியமிக்கப்பட்ட காலத்தில் தனிப்பட்ட வங்கி/அஞ்சலக கணக்கில் ஊதியம்; மாநில அரசு விகிதம் பொருந்தும். உச்ச விவசாய காலத்திற்கு வேலை நிறுத்த காலம் அறிவிக்கலாம்; உள்ளாட்சியில் பதிவு சரிபார்க்கவும்.",
+      "hi": "निर्धारित समय में बैंक/डाकघर खाते में मजदूरी; राज्य की अधिसूचित दर लागू। कृषि व्यस्त अवधि में राज्य काम रोक सकता है; स्थानीय रिकॉर्ड जाँचें।"
+    }
+  }
+,
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-district-window",
+    "topics": [
+      "benefits",
+      "apply"
+    ],
+    "url": "https://chengalpattu.nic.in/animal-husbandry-and-veterinary-services/",
+    "section": "Chengalpattu district first phase, Lathur Panchayat Union",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District notice specifies five goats/sheep valued ₹30,000, two-year insurance, ₹2,500 transport/feed and ₹2,000 incentive after proper one-year care; Lathur first phase. The 27 Nov–17 Dec 2026 intake ended; new window not confirmed.",
+      "ta": "செங்கல்பட்டு லத்தூர் முதல் கட்டம்: ₹30,000 மதிப்பு ஐந்து ஆடுகள், இரண்டு ஆண்டு காப்பீடு, ₹2,500 போக்குவரத்து/தீவனம், ஒரு ஆண்டு நல்ல பராமரிப்புக்கு ₹2,000. 27 நவம்பர்–17 டிசம்பர் 2026 காலம் முடிந்தது; புதிய காலம் உறுதி இல்லை.",
+      "hi": "चेंगलपट्टू लाथूर प्रथम चरण: ₹30,000 मूल्य पाँच बकरी/भेड़, दो वर्ष बीमा, ₹2,500 परिवहन/चारा, एक वर्ष उचित देखभाल पर ₹2,000 प्रोत्साहन। 27 नवंबर–17 दिसंबर 2026 आवेदन समाप्त; नई अवधि अपुष्ट।"
+    }
+  },
+  {
+    "scheme": "tn-free-milch-cow",
+    "id": "milch-cow-district-window",
+    "topics": [
+      "benefits",
+      "apply"
+    ],
+    "url": "https://chengalpattu.nic.in/animal-husbandry-and-veterinary-services/",
+    "section": "Chengalpattu district first phase, Lathur Panchayat Union",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Chengalpattu notice specifies cow valued ₹50,000, two-year insurance and ₹3,000 transport/fodder in first-phase Lathur. Intake 27 Nov–17 Dec 2026 ended; check next official district notice.",
+      "ta": "செங்கல்பட்டு லத்தூர் முதல் கட்டம்: ₹50,000 மதிப்பு மாடு, இரண்டாண்டு காப்பீடு, ₹3,000 போக்குவரத்து/தீவனம். 27 நவம்பர்–17 டிசம்பர் 2026 காலம் முடிந்தது; அடுத்த மாவட்ட அறிவிப்பு பார்க்கவும்.",
+      "hi": "चेंगलपट्टू लाथूर प्रथम चरण: ₹50,000 मूल्य गाय, दो वर्ष बीमा, ₹3,000 परिवहन/चारा। 27 नवंबर–17 दिसंबर 2026 आवेदन समाप्त; अगली जिला सूचना देखें।"
+    }
+  }
 ];

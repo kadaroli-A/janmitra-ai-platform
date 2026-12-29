@@ -2343,3 +2343,97 @@ Object.assign(SCHEME_GUIDES.pmay, {
     ]
   }
 });
+
+Object.assign(SCHEME_GUIDES["vetri-magalir-goats"], {
+  "documentsSourceUrl": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/493_Ex_II_1_2026.pdf#page=1",
+  "documentsSourceSection": "G.O. 149 proof categories and current official portal conditions; additional uploads subject to verification",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Family/smart ration card and Aadhaar for official enrollment",
+      "If Aadhaar not assigned: valid enrolment ID plus accepted photo ID, verified by the designated officer",
+      "Age and family income proof (up to ₹2.5 lakh)",
+      "Landholding and livestock certificates showing the goat scheme conditions, including applicable residential exceptions",
+      "Applicable destitute widow, deserted woman, transgender, community or disability certificate; UDID for qualifying dependent disability"
+    ],
+    "ta": [
+      "குடும்ப/ஸ்மார்ட் அட்டை மற்றும் அரசு பதிவுக்கு ஆதார்",
+      "ஆதார் வழங்கப்படாவிட்டால் சரிபார்க்கப்பட்ட EID மற்றும் ஏற்ற புகைப்படச் சான்று",
+      "வயது மற்றும் குடும்ப வருமானம் ₹2.5 லட்சம் வரை சான்று",
+      "ஆடு திட்ட நிலம்/கால்நடை நிபந்தனை சான்றுகள், குடியிருப்பு விதிவிலக்கு பொருந்தினால்",
+      "பொருந்தும் ஆதரவற்ற விதவை, கைவிடப்பட்டவர், திருநங்கை, சமுதாயம்/மாற்றுத்திறன் சான்று; சார்ந்தவர் மாற்றுத்திறனுக்கு UDID"
+    ],
+    "hi": [
+      "परिवार/स्मार्ट कार्ड और सरकारी पंजीकरण का आधार",
+      "आधार न मिलने पर सत्यापित EID व स्वीकृत फोटो पहचान",
+      "आयु व पारिवारिक आय ₹2.5 लाख तक का प्रमाण",
+      "बकरी योजना के भूमि/पशुधन प्रमाण, लागू आवास अपवाद सहित",
+      "लागू निराश्रित विधवा, परित्यक्ता, ट्रांसजेंडर, समुदाय/दिव्यांगता प्रमाण; आश्रित दिव्यांगता हेतु UDID"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Choose Vetri Magalir Goat Rearing on the department portal or ask designated Block/District staff to assist.",
+      "Submit the scheme-specific proofs on the official service. Confirm selected village, eligibility and any current intake limit.",
+      "Allow field verification and committee review; selected recipients must care for animals for two years."
+    ],
+    "ta": [
+      "துறை தளத்தில் வெற்றி மகளிர் ஆடு திட்டத்தைத் தேர்வு அல்லது வட்டார/மாவட்ட உதவி பெறவும்.",
+      "அரசு சேவையில் அந்தத் திட்டச் சான்றுகள்; தேர்ந்தெடுத்த கிராமம், தகுதி, நடப்பு வரம்பு உறுதி.",
+      "கள ஆய்வு, குழு பரிசீலனை; தேர்வானவர் இரண்டு ஆண்டு பராமரிக்க வேண்டும்."
+    ],
+    "hi": [
+      "पशुपालन पोर्टल पर वेट्री मगलिर बकरी योजना चुनें या ब्लॉक/जिला सहायता लें।",
+      "सरकारी सेवा में विशिष्ट प्रमाण दें; चयनित गांव, पात्रता व वर्तमान सीमा जाँचें।",
+      "मैदानी जाँच और समिति समीक्षा; चयनित लाभार्थी दो वर्ष देखभाल करें।"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-free-milch-cow"], {
+  "documentsSourceUrl": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/493_Ex_II_1_2026.pdf#page=5",
+  "documentsSourceSection": "G.O. 149 proof categories and current official portal conditions; additional uploads subject to verification",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Family/smart ration card and Aadhaar for official enrollment",
+      "If Aadhaar not assigned: valid EID plus accepted photo ID, verified by the designated officer",
+      "Age and family income proof (up to ₹2.5 lakh)",
+      "Landholding proof (at most 2.5 acres) and certificate showing no household milch animal",
+      "Applicable community/vulnerability certificate, UDID for relevant priority; verify MPCS membership if relevant"
+    ],
+    "ta": [
+      "குடும்ப/ஸ்மார்ட் அட்டை மற்றும் அரசு பதிவுக்கு ஆதார்",
+      "ஆதார் வழங்கப்படாவிட்டால் சரிபார்க்கப்பட்ட EID மற்றும் ஏற்ற புகைப்படச் சான்று",
+      "வயது மற்றும் குடும்ப வருமானம் ₹2.5 லட்சம் வரை சான்று",
+      "2.5 ஏக்கர் வரை நிலச்சான்று, குடும்பத்தில் கறவை கால்நடை இல்லை சான்று",
+      "பொருந்தும் சமுதாய/பாதிப்பு பிரிவு, UDID; பொருந்தினால் MPCS உறுப்பினர் சான்று உறுதி"
+    ],
+    "hi": [
+      "परिवार/स्मार्ट कार्ड और सरकारी पंजीकरण का आधार",
+      "आधार न मिलने पर सत्यापित EID व स्वीकृत फोटो पहचान",
+      "आयु व पारिवारिक आय ₹2.5 लाख तक का प्रमाण",
+      "2.5 एकड़ तक भूमि प्रमाण और परिवार में दुधारू पशु न होने का प्रमाण",
+      "लागू समुदाय/संवेदनशील श्रेणी, UDID; लागू MPCS सदस्यता जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Choose Free Milch Cow Distribution on the department portal or ask designated Block/District staff to assist.",
+      "Submit relevant evidence through the official service; confirm adequate housing, fodder and water, and local intake.",
+      "Field verification and committee review precede selection; cooperate with veterinary and post-distribution monitoring."
+    ],
+    "ta": [
+      "துறை தளத்தில் இலவச கறவை மாடு திட்டம் அல்லது வட்டார/மாவட்ட உதவி பெறவும்.",
+      "அரசுச் சேவையில் பொருந்தும் சான்று; கொட்டகை, தீவனம், நீர் மற்றும் நடப்பு விண்ணப்பம் உறுதி.",
+      "கள ஆய்வு, குழு பரிசீலனை பின் தேர்வு; கால்நடை மருத்துவம்/கண்காணிப்புக்கு ஒத்துழைக்கவும்."
+    ],
+    "hi": [
+      "पशुपालन पोर्टल पर निःशुल्क दुधारू गाय चुनें या ब्लॉक/जिला सहायता लें।",
+      "सरकारी सेवा में प्रमाण दें; आवास, चारा, पानी और वर्तमान आवेदन की पुष्टि करें।",
+      "मैदानी जाँच और समिति समीक्षा के बाद चयन; पशु चिकित्सा और निगरानी में सहयोग।"
+    ]
+  }
+});

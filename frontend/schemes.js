@@ -1083,6 +1083,19 @@ Object.assign(VERIFIED_SCHEMES.pmkvy, {
 });
 Object.assign(VERIFIED_SCHEMES.pmjdy,{officialUrl:'https://www.pmjdy.gov.in/scheme'});
 
+// Updated rural livestock terms from the department portal and December Gazette.
+Object.assign(VERIFIED_SCHEMES['vetri-magalir-goats'],{
+    criteria:{state:'tamil_nadu',minAge:18,maxAge:60,residence:'rural',maxAnnualIncome:250000},
+    statusSourceUrl:'https://chengalpattu.nic.in/animal-husbandry-and-veterinary-services/',verifiedOn:'2026-12-29'
+});
+Object.assign(VERIFIED_SCHEMES['tn-free-milch-cow'],{
+    criteria:{state:'tamil_nadu',gender:'female',minAge:18,maxAge:60,residence:'rural',maxAnnualIncome:250000},
+    discoveryOnly:true,
+    verification:{en:'No household milch animal; up to 2.5 acres; no excluded previous benefit or regular government/local-body employment; adequate care. Official portal also describes transgender applications; confirm category with the department. Priority is not approval.',ta:'குடும்பத்தில் கறவை கால்நடை இல்லை; 2.5 ஏக்கர் வரை; விலக்கப்பட்ட முன் உதவி/அரசு அல்லது உள்ளாட்சி பணி இல்லை; பராமரிப்பு வசதி. தளத்தில் திருநங்கை விண்ணப்பமும் உள்ளது; துறையில் உறுதி. முன்னுரிமை ஒப்புதல் அல்ல.',hi:'परिवार में दुधारू पशु नहीं; 2.5 एकड़ तक; अपवर्जित पूर्व लाभ या सरकारी/स्थानीय निकाय नौकरी नहीं; पर्याप्त देखभाल। पोर्टल ट्रांसजेंडर आवेदन भी बताता है; विभाग से पुष्टि। प्राथमिकता मंजूरी नहीं।'},
+    statusSourceUrl:'https://chengalpattu.nic.in/animal-husbandry-and-veterinary-services/',verifiedOn:'2026-12-29'
+});
+Object.assign(VERIFIED_SCHEMES['tn-free-milch-cow'],{description:{"en": "One free milch cow for eligible rural women and transgender applicants identified by the portal, aged 18–60. Priority for BPL, SC/ST and women-headed households; confirm category and selection with the department.", "ta": "18–60 வயது தகுதியான கிராமப்புற மகளிர் மற்றும் தளத்தில் குறிப்பிடப்பட்ட திருநங்கைக்கு கறவை மாடு. BPL, SC/ST, பெண் தலைமை குடும்பம் முன்னுரிமை; துறையில் பிரிவு மற்றும் தேர்வு உறுதி.", "hi": "18–60 आयु की पात्र ग्रामीण महिलाओं और पोर्टल में वर्णित ट्रांसजेंडर आवेदकों को एक दुधारू गाय। BPL, SC/ST, महिला-प्रधान परिवार प्राथमिकता; विभाग से श्रेणी व चयन की पुष्टि।"}});
+
 const SCHEME_ALIASES = {
     "pm kisan": "pm-kisan",
     "pmkisan": "pm-kisan",

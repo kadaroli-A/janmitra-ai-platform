@@ -6,8 +6,8 @@ for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-g
 const read=x=>vm.runInContext(x,ctx);
 test('retrieval orders exact role and state before unrelated records without dropping any',()=>{
  const result=read('RecommendationRetrieval.retrieve({state:"Tamil Nadu",occupation:"daily-wage-worker",name:"DO NOT RETRIEVE"},VERIFIED_SCHEMES,JANMITRA_OFFICIAL_EVIDENCE)');
- assert.equal(result.length,170);
- assert.equal(new Set(result.map(x=>x.id)).size,170);
+ assert.equal(result.length,171);
+ assert.equal(new Set(result.map(x=>x.id)).size,171);
  assert.equal(result[0].retrieval.roleMatch,true);
  assert.equal(result[0].retrieval.stateMatch,true);
  assert.equal(result.find(x=>x.id==='pm-kisan').retrieval.roleConflict,true);
@@ -20,7 +20,7 @@ test('retrieval never changes rule eligibility or removes screenable records acr
   const r=read('evaluateDemoSchemes('+JSON.stringify(p)+','+JSON.stringify(lang)+')');
   const expected=read('Object.entries(VERIFIED_SCHEMES).filter(([,s])=>!s.browseOnly).map(([id,s])=>({id,result:checkEligibility('+JSON.stringify(p)+',s,'+JSON.stringify(lang)+')}))');
   const flatten=[...r.eligible,...r.notEligible,...r.needsInfo,...r.verifyOfficial];
-  assert.equal(r.catalogCount,170);assert.equal(flatten.length,expected.length);
+  assert.equal(r.catalogCount,171);assert.equal(flatten.length,expected.length);
   assert.equal(r.evaluatedCount,expected.length);
   const a=new Map(flatten.map(x=>[x.id,x.result]));
   for(const e of expected) assert.equal(JSON.stringify(a.get(e.id)),JSON.stringify(e.result),occupation+' '+state+' '+e.id);
@@ -213,4 +213,28 @@ test('housing, banking, skill training and PM-JAY retrieve distinct verified fac
  assert.equal(read('SCHEME_GUIDES["ayushman-bharat"].variants.seniorPmjay.documentEvidence'),'published');
  assert.equal(read('checkEligibility({age:55},VERIFIED_SCHEMES.pmkvy,"en").status'),'verify_official');
  assert.equal(read('checkEligibility({age:60},VERIFIED_SCHEMES.pmkvy,"en").status'),'not_eligible');
+});
+
+test('current livestock Gazette and rural employment rules remain distinct and cautious',()=>{
+ const docs=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+'].documents.en.join(" ")');
+ assert.match(docs('vetri-magalir-goats'),/goat scheme conditions/);
+ assert.match(docs('tn-free-milch-cow'),/2\.5 acres/);
+ assert.match(docs('tn-free-milch-cow'),/no household milch animal/);
+ assert.match(docs('vb-g-ram-g'),/old card|job card/i);
+ for(const id of ['vetri-magalir-goats','tn-free-milch-cow','vb-g-ram-g']){
+  const passages=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.equal(passages.length,id==='vb-g-ram-g'?6:7);
+  assert.ok(passages.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+ }
+ const cow={age:42,state:'Tamil Nadu',gender:'female',occupation:'housewife',residence:'rural',annualFamilyIncome:240000};
+ const check=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+ assert.equal(check('tn-free-milch-cow',cow).status,'verify_official');
+ assert.equal(check('tn-free-milch-cow',cow).profile_match,false);
+ assert.equal(check('tn-free-milch-cow',{...cow,annualFamilyIncome:250001}).status,'not_eligible');
+ assert.equal(check('tn-free-milch-cow',{...cow,residence:'urban'}).status,'not_eligible');
+ assert.equal(check('vetri-magalir-goats',cow).status,'catalog_only');
+ assert.equal(check('vb-g-ram-g',{age:40,residence:'rural',annualFamilyIncome:999999,occupation:'daily-wage-worker'}).status,'verify_official');
+ assert.equal(check('vb-g-ram-g',{age:17,residence:'rural'}).status,'not_eligible');
+ assert.equal(check('vb-g-ram-g',{age:40,residence:'urban'}).status,'not_eligible');
+ assert.equal(read('findSchemeByName("MGNREGA").id'),'vb-g-ram-g');
 });

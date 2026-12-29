@@ -45,7 +45,7 @@ with sync_playwright() as p:
     catalog = page.locator("#local-scheme-catalog")
     assert catalog.is_visible()
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count() == 1
-    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 170')
+    assert catalog.get_by_role("status").inner_text().strip().endswith('/ 171')
     catalog.locator('#catalog-grouping').select_option('category')
     assert catalog.locator('.scheme-catalog-group > h4').filter(has_text='கல்வி').count() == 1
     assert not catalog.locator('.scheme-catalog-group > h4').filter(has_text='புதுச்சேரி').count()
@@ -110,6 +110,20 @@ with sync_playwright() as p:
         catalog.locator(".catalog-application-guide summary").tap()
         catalog.locator(".catalog-application-guide[open]").wait_for(state="visible", timeout=5000)
         assert witness in catalog.locator(".catalog-application-guide").inner_text(), query
+    catalog.locator("#catalog-state").select_option("central")
+    catalog.locator("#catalog-category").select_option("employment")
+    catalog.get_by_role("searchbox").fill("MGNREGA")
+    assert catalog.locator(".catalog-card").count() == 1
+    assert "125" in catalog.locator(".catalog-card").inner_text()
+    catalog.locator(".catalog-application-guide summary").tap()
+    assert "Form 6" in catalog.locator(".catalog-application-guide ol").inner_text()
+    catalog.locator("#catalog-state").select_option("tamil_nadu")
+    catalog.locator("#catalog-category").select_option("agriculture")
+    catalog.get_by_role("searchbox").fill("Free Milch Cow")
+    assert catalog.locator(".catalog-card").count() == 1
+    assert "17 டிசம்பர் 2026" in catalog.locator(".scheme-application-status").inner_text()
+    catalog.locator(".catalog-application-guide summary").tap()
+    assert "2.5 ஏக்கர்" in catalog.locator(".catalog-application-guide ul").inner_text()
     page.locator("#start-btn").tap()
     page.locator("#manual-mode-btn").tap()
     page.locator("#input-name").fill("மாதிரி")
