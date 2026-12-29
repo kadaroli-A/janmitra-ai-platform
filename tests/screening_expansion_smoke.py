@@ -345,4 +345,17 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeSolarElectric"]="yes"
     asked,out=answer_until_result(dlg,ans)
     assert out=="notMatched",(asked,out)
-    b.close();print("PASS solar pump: reliable water, no electricity, eligible diesel route, no sanction claim")
+    page.close();print("PASS solar pump: reliable water, no electricity, eligible diesel route, no sanction claim")
+    page,dlg=catalogue_check("Meghalaya Chief Minister")
+    ans={"scopeMeghalayaDomicile":"yes","scopeMeghalayaCourse":"yes"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    page.close();print("PASS Meghalaya scholarship: domicile not present study state")
+    page,dlg=catalogue_check("Ganga Swarupa")
+    ans={"state":"Gujarat","age":70,"scopeGangaNotRemarried":"yes","scopeGangaIncome":"ruralNo"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched",(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeGangaIncome"]="urbanYes"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and "scopeGangaIncome" in asked,(asked,out)
+    b.close();print("PASS Ganga Swarupa: distinct rural and urban incomes, no upper age limit")

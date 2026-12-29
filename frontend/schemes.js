@@ -4857,3 +4857,206 @@ Object.assign(VERIFIED_SCHEMES["tn-mannin-magal"],{browseOnly:false,scopedScreen
 Object.assign(VERIFIED_SCHEMES["tn-micro-irrigation"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-micro-irrigation"],verify:["sourceRules"],verification:{"en": "Horticulture/agriculture office verifies ownership or registered lease, crop suitability, irrigation, extent and small/marginal or FRA category. A prior charter required seven-year registered lease; confirm current rule. Subsidy and allocation are not guaranteed.", "ta": "தோட்டக்கலை/வேளாண்மை அலுவலகம் உரிமை அல்லது பதிவு குத்தகை, பயிர், பாசனம், பரப்பு, சிறு/குறு அல்லது FRA பிரிவை உறுதி செய்யும். முந்தைய சாசனத்தில் ஏழு ஆண்டு பதிவு குத்தகை; தற்போதைய விதியை உறுதி செய்யவும். மானியம் உறுதி இல்லை.", "hi": "बागवानी/कृषि कार्यालय स्वामित्व या पंजीकृत पट्टा, फसल, सिंचाई, क्षेत्रफल, लघु/सीमांत या FRA वर्ग जाँचे। पिछली चार्टर में सात वर्ष का पंजीकृत पट्टा था; वर्तमान नियम जाँचे। सब्सिडी सुनिश्चित नहीं।"},verifiedOn:"2026-12-29"});
 Object.assign(VERIFIED_SCHEMES["tn-solar-pumpset"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-solar-pumpset"],verify:["sourceRules"],verification:{"en": "Agricultural Engineering verifies groundwater firka, permitted existing diesel conversion, water reliability, electricity status, category and micro-irrigation undertaking. Standalone 3–15 HP; subsidy cap at 7.5 HP. Confirm intake and selection before payment.", "ta": "வேளாண்மைப் பொறியியல் துறை நிலத்தடி நீர் குறுவட்டம், அனுமதிக்கப்பட்ட டீசல் மாற்றம், நீராதாரம், மின் இணைப்பு, பிரிவு மற்றும் நுண்ணீர்ப்பாசன உறுதிமொழியை உறுதி செய்யும். 3–15 HP; மானிய வரம்பு 7.5 HP. பணம் செலுத்தும் முன் விண்ணப்பம்/தேர்வு உறுதி.", "hi": "कृषि अभियांत्रिकी भूजल फिरका, अनुमत डीजल बदलाव, जल विश्वसनीयता, बिजली स्थिति, वर्ग और सूक्ष्म सिंचाई वचन जाँचे। 3–15 HP; सब्सिडी 7.5 HP तक। भुगतान से पहले आवेदन और चयन की पुष्टि करें।"},verifiedOn:"2026-12-29"});
 Object.assign(VERIFIED_SCHEMES["tn-farm-mechanisation"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-farm-mechanisation"],verify:["sourceRules"],verification:{"en": "Individual own-land machinery route only. Agricultural Engineering confirms machine-specific subsidy ceiling, category, approved supplier, district allocation and selection/lottery. Other shared or group routes require office guidance. Do not purchase before sanction.", "ta": "தனி சொந்த நில இயந்திர வழி மட்டும். வேளாண்மைப் பொறியியல் துறை கருவி மானிய உச்சம், பிரிவு, விற்பனையாளர், மாவட்ட ஒதுக்கீடு மற்றும் தேர்வு/குலுக்கலை உறுதி செய்யும். குழு அல்லது பகிர்வு வழிகளுக்கு அலுவலக வழிகாட்டல் தேவை. அனுமதிக்கு முன் வாங்க வேண்டாம்.", "hi": "केवल व्यक्तिगत अपनी भूमि मशीनरी मार्ग। कृषि अभियांत्रिकी मशीन-विशिष्ट सीमा, वर्ग, अनुमोदित आपूर्तिकर्ता, जिला आवंटन और चयन/लॉटरी जाँचे। साझा या समूह मार्ग हेतु कार्यालय मार्गदर्शन। स्वीकृति से पहले खरीदें नहीं।"},verifiedOn:"2026-12-29"});
+
+// Source-backed regional scholarship, widow support and self-employment.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeMeghalayaDomicile": {
+    "label": {
+      "en": "Meghalaya permanent residence",
+      "ta": "மேகாலயா நிரந்தர குடியிருப்பு",
+      "hi": "मेघालय का स्थायी निवास"
+    },
+    "q": {
+      "en": "Are you a permanent resident of Meghalaya, even if studying in another state?",
+      "ta": "வேறு மாநிலத்தில் படித்தாலும், நீங்கள் மேகாலயாவின் நிரந்தர குடியிருப்பாளரா?",
+      "hi": "क्या आप मेघालय के स्थायी निवासी हैं, भले ही दूसरे राज्य में पढ़ रहे हों?"
+    },
+    "scoped": true
+  },
+  "scopeMeghalayaCourse": {
+    "label": {
+      "en": "Recognized full-time Class XI to PhD",
+      "ta": "அங்கீகரிக்கப்பட்ட முழுநேர 11ஆம் வகுப்பு முதல் முனைவர் வரை",
+      "hi": "मान्य पूर्णकालिक कक्षा XI से पीएचडी"
+    },
+    "q": {
+      "en": "Are you studying a full-time regular course from Class 11 to PhD at a recognized institution?",
+      "ta": "அங்கீகரிக்கப்பட்ட கல்வி நிறுவனத்தில் 11ஆம் வகுப்பு முதல் முனைவர் பட்டம் வரை முழுநேரப் படிப்பில் உள்ளீர்களா?",
+      "hi": "क्या आप किसी मान्यता प्राप्त संस्थान में कक्षा 11 से पीएचडी तक नियमित पूर्णकालिक पाठ्यक्रम कर रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeGangaNotRemarried": {
+    "label": {
+      "en": "Widowed and not remarried",
+      "ta": "விதவை, மறுமணம் செய்யவில்லை",
+      "hi": "विधवा और पुनर्विवाह नहीं"
+    },
+    "q": {
+      "en": "Are you a widow who has not remarried?",
+      "ta": "நீங்கள் மறுமணம் செய்யாத விதவையா?",
+      "hi": "क्या आप ऐसी विधवा हैं जिसने पुनर्विवाह नहीं किया है?"
+    },
+    "scoped": true
+  },
+  "scopeGangaIncome": {
+    "label": {
+      "en": "Rural/urban annual family income limit",
+      "ta": "கிராமம் அல்லது நகர குடும்ப ஆண்டு வருமான வரம்பு",
+      "hi": "ग्रामीण या शहरी वार्षिक पारिवारिक आय सीमा"
+    },
+    "q": {
+      "en": "Which annual family income situation applies?",
+      "ta": "உங்கள் குடும்ப ஆண்டு வருமானம் எந்த நிலைக்குப் பொருந்துகிறது?",
+      "hi": "आपकी वार्षिक पारिवारिक आय किस स्थिति में आती है?"
+    },
+    "scoped": true,
+    "options": {
+      "ruralYes": {
+        "en": "Rural: ₹1.2 lakh or less",
+        "ta": "கிராமம்: ₹1.2 லட்சம் அல்லது குறைவு",
+        "hi": "ग्रामीण: ₹1.2 लाख या कम"
+      },
+      "urbanYes": {
+        "en": "Urban: ₹1.5 lakh or less",
+        "ta": "நகரம்: ₹1.5 லட்சம் அல்லது குறைவு",
+        "hi": "शहरी: ₹1.5 लाख या कम"
+      },
+      "ruralNo": {
+        "en": "Rural: above ₹1.2 lakh",
+        "ta": "கிராமம்: ₹1.2 லட்சத்திற்கு மேல்",
+        "hi": "ग्रामीण: ₹1.2 लाख से अधिक"
+      },
+      "urbanNo": {
+        "en": "Urban: above ₹1.5 lakh",
+        "ta": "நகரம்: ₹1.5 லட்சத்திற்கு மேல்",
+        "hi": "शहरी: ₹1.5 लाख से अधिक"
+      }
+    }
+  },
+  "scopeSaranyaLive": {
+    "label": {
+      "en": "Live Kerala Employment Exchange registration",
+      "ta": "கேரள வேலைவாய்ப்பு அலுவலக செயலில் உள்ள பதிவு",
+      "hi": "केरल रोजगार कार्यालय का सक्रिय पंजीकरण"
+    },
+    "q": {
+      "en": "Is your Kerala Employment Exchange registration currently live?",
+      "ta": "கேரள வேலைவாய்ப்பு அலுவலகத்தில் உங்கள் பதிவு தற்போது செயலில் உள்ளதா?",
+      "hi": "क्या केरल रोजगार कार्यालय में आपका पंजीकरण अभी सक्रिय है?"
+    },
+    "scoped": true
+  },
+  "scopeSaranyaIncome": {
+    "label": {
+      "en": "Annual family income up to ₹1 lakh",
+      "ta": "குடும்ப ஆண்டு வருமானம் ஒரு லட்சம் வரை",
+      "hi": "वार्षिक पारिवारिक आय एक लाख तक"
+    },
+    "q": {
+      "en": "Is your annual family income one lakh rupees or less?",
+      "ta": "உங்கள் குடும்ப ஆண்டு வருமானம் ஒரு லட்சம் ரூபாய் அல்லது குறைவா?",
+      "hi": "क्या आपकी वार्षिक पारिवारिक आय एक लाख रुपये या कम है?"
+    },
+    "scoped": true
+  },
+  "scopeSaranyaProject": {
+    "label": {
+      "en": "Self-employment project proposed",
+      "ta": "திட்டமிட்ட சுயதொழில்",
+      "hi": "प्रस्तावित स्वरोजगार परियोजना"
+    },
+    "q": {
+      "en": "Are you planning to start a self-employment venture with this loan?",
+      "ta": "இந்தக் கடனுடன் சுயதொழில் தொடங்கத் திட்டமிட்டுள்ளீர்களா?",
+      "hi": "क्या आप इस ऋण से स्वरोजगार शुरू करने की योजना बना रही हैं?"
+    },
+    "scoped": true
+  },
+  "scopeSaranyaCategory": {
+    "label": {
+      "en": "Published priority category",
+      "ta": "வெளியிடப்பட்ட முன்னுரிமைப் பிரிவு",
+      "hi": "प्रकाशित प्राथमिकता श्रेणी"
+    },
+    "q": {
+      "en": "Which official Saranya category applies to you?",
+      "ta": "சரண்யா திட்டத்தின் எந்த அரசுப் பிரிவு உங்களுக்குப் பொருந்தும்?",
+      "hi": "सरन्या योजना की कौन सी सरकारी श्रेणी आप पर लागू होती है?"
+    },
+    "scoped": true,
+    "options": {
+      "widow": {
+        "en": "Widow, not remarried",
+        "ta": "மறுமணம் செய்யாத விதவை",
+        "hi": "विधवा, पुनर्विवाह नहीं"
+      },
+      "divorced": {
+        "en": "Divorced, not remarried",
+        "ta": "விவாகரத்து பெற்று மறுமணம் செய்யாதவர்",
+        "hi": "तलाकशुदा, पुनर्विवाह नहीं"
+      },
+      "deserted": {
+        "en": "Deserted or missing husband, official proof",
+        "ta": "கைவிடப்பட்ட அல்லது கணவர் காணாமல் போனவர், அரசு சான்று",
+        "hi": "परित्यक्ता या पति लापता, आधिकारिक प्रमाण"
+      },
+      "unmarried": {
+        "en": "Never married",
+        "ta": "திருமணம் செய்யாதவர்",
+        "hi": "अविवाहित"
+      },
+      "stMother": {
+        "en": "Scheduled Tribe unmarried mother",
+        "ta": "பழங்குடியின திருமணமாகாத தாய்",
+        "hi": "अनुसूचित जनजाति अविवाहित माता"
+      },
+      "disability": {
+        "en": "Woman with disability",
+        "ta": "மாற்றுத்திறனாளி பெண்",
+        "hi": "दिव्यांग महिला"
+      },
+      "bedridden": {
+        "en": "Wife of a bedridden patient",
+        "ta": "படுக்கையிலுள்ள நோயாளியின் மனைவி",
+        "hi": "बिस्तर पर रहने वाले रोगी की पत्नी"
+      },
+      "other": {
+        "en": "None of these",
+        "ta": "இவற்றில் எதுவும் இல்லை",
+        "hi": "इनमें से कोई नहीं"
+      }
+    }
+  },
+  "scopeSaranyaApr30": {
+    "label": {
+      "en": "Completed age 30 by 1 April",
+      "ta": "ஏப்ரல் 1க்குள் 30 வயது நிறைவு",
+      "hi": "1 अप्रैल तक 30 वर्ष पूरे"
+    },
+    "q": {
+      "en": "Had you completed age 30 by 1 April of the application year?",
+      "ta": "விண்ணப்ப ஆண்டின் ஏப்ரல் 1 அன்று உங்களுக்கு 30 வயது நிறைவடைந்ததா?",
+      "hi": "क्या आवेदन वर्ष की 1 अप्रैल तक आपकी उम्र 30 वर्ष पूरी हो चुकी थी?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "meghalaya-cm-scholarship": {
+    "scopeMeghalayaDomicile": "yes",
+    "scopeMeghalayaCourse": "yes"
+  },
+  "gj-ganga-swarupa": {
+    "scopeGangaNotRemarried": "yes"
+  },
+  "kl-saranya": {
+    "scopeSaranyaLive": "yes",
+    "scopeSaranyaIncome": "yes",
+    "scopeCurrentlyEmployed": "no",
+    "scopeSaranyaProject": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["meghalaya-cm-scholarship"],{browseOnly:false,scopedScreening:true,criteria:{"state": "meghalaya"},profileChecks:SCOPED_RULE_SCHEMES["meghalaya-cm-scholarship"],verify:["sourceRules"],verification:{"en": "The institution and DHTE verify domicile, recognized regular course, marksheet and bonafide. Other scholarships are allowed under the published rules. Check the current extended application notice; award not guaranteed.", "ta": "கல்வி நிறுவனம் மற்றும் DHTE குடியிருப்பு, அங்கீகரிக்கப்பட்ட முழுநேரப் படிப்பு, மதிப்பெண் மற்றும் பயிலும் சான்றை உறுதி செய்யும். வெளியிடப்பட்ட விதிகள்படி பிற உதவித்தொகைகளும் அனுமதிக்கப்படும். தற்போதைய நீட்டிக்கப்பட்ட அறிவிப்பைப் பார்க்கவும்; உதவித்தொகை உறுதி இல்லை.", "hi": "संस्थान और DHTE निवास, मान्य नियमित पाठ्यक्रम, अंकपत्र और बोनाफाइड जाँचे। प्रकाशित नियम में अन्य छात्रवृत्तियाँ अनुमत हैं। वर्तमान विस्तारित सूचना देखें; छात्रवृत्ति सुनिश्चित नहीं।"},verifiedOn:"2026-12-30",scopedServiceArea:true});
+Object.assign(VERIFIED_SCHEMES["gj-ganga-swarupa"],{browseOnly:false,scopedScreening:true,criteria:{"state": "gujarat", "minAge": 18},profileChecks:SCOPED_RULE_SCHEMES["gj-ganga-swarupa"],verify:["sourceRules"],verification:{"en": "Mamlatdar verifies widow/non-remarriage status, residence and applicable rural/urban family income. Current state page has no upper age; older district age wording differs. No son-age restriction; benefit and sanction require official confirmation.", "ta": "மம்லதார் விதவை/மறுமணம் செய்யாத நிலை, குடியிருப்பு, கிராமம்/நகர குடும்ப வருமானத்தைச் சரிபார்ப்பார். தற்போதைய மாநிலப் பக்கத்தில் அதிகபட்ச வயது இல்லை; பழைய மாவட்ட விதி வேறு. மகனின் வயது தடை இல்லை; உதவி அரசு உறுதி தேவை.", "hi": "मामलतदार विधवा/पुनर्विवाह न होने की स्थिति, निवास और ग्रामीण/शहरी परिवार आय जाँचे। वर्तमान राज्य पृष्ठ ऊपरी आयु नहीं बताता; पुराना जिला नियम भिन्न है। पुत्र की आयु सीमा नहीं; लाभ की आधिकारिक पुष्टि जरूरी।"},verifiedOn:"2026-12-30"});
+Object.assign(VERIFIED_SCHEMES["kl-saranya"],{browseOnly:false,scopedScreening:true,criteria:{"state": "kerala", "minAge": 18, "maxAge": 55, "gender": "female"},profileChecks:SCOPED_RULE_SCHEMES["kl-saranya"],verify:["sourceRules"],verification:{"en": "Employment Exchange verifies current registration, unemployment, category certificates, applicable age date and income. Deserted/missing husband qualifying period and newer disability/bedridden spouse proof require the office. Loan and subsidy depend on project and committee sanction.", "ta": "வேலைவாய்ப்பு அலுவலகம் செயலில் உள்ள பதிவு, வேலை இல்லாத நிலை, பிரிவுச் சான்று, வயது தேதி மற்றும் வருமானத்தை உறுதி செய்யும். கைவிடப்பட்ட/காணாமல் போன கணவர் கால விதி, மாற்றுத்திறன்/படுக்கையிலுள்ள துணை சான்று அலுவலகத்தில் உறுதி செய்ய வேண்டும். கடன் மற்றும் மானியம் திட்டம், குழு அனுமதியைப் பொறுத்தது.", "hi": "रोजगार कार्यालय सक्रिय पंजीकरण, बेरोजगारी, श्रेणी प्रमाण, आयु तिथि और आय जाँचे। परित्यक्ता/लापता पति की अवधि तथा दिव्यांग/बिस्तर पर पति के प्रमाण की कार्यालय पुष्टि जरूरी। ऋण और सब्सिडी परियोजना और समिति की स्वीकृति पर निर्भर हैं।"},verifiedOn:"2026-12-30"});

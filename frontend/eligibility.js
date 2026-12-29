@@ -625,6 +625,20 @@ function checkEligibility(profile, scheme, lang) {
         check('scopeSolarRoute',['safe','diesel'].includes(route),['safe','diesel'].includes(route),null);
     }
 
+    if(scheme.id==='gj-ganga-swarupa'&&scheme.scopedScreening&&profile.scopeGangaNotRemarried==='yes'){
+        const val=profile.scopeGangaIncome;
+        check('scopeGangaIncome',['ruralYes','urbanYes','ruralNo','urbanNo'].includes(val),['ruralYes','urbanYes'].includes(val),null);
+    }
+    if(scheme.id==='kl-saranya'&&scheme.scopedScreening){
+        const val=profile.scopeSaranyaCategory;
+        const supported=['widow','divorced','deserted','unmarried','stMother','disability','bedridden'];
+        check('scopeSaranyaCategory',[...supported,'other'].includes(val),supported.includes(val),null);
+        if(val==='unmarried'){
+            const age=profile.scopeSaranyaApr30;
+            check('scopeSaranyaApr30',['yes','no'].includes(age),age==='yes',null);
+        }
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

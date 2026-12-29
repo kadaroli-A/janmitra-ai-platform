@@ -218,7 +218,7 @@ test('expanded state and central programs are source-backed, unique, and not aut
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
-        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24','2026-12-28','2026-12-29'].includes(scheme.verifiedOn), r.id);
+        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24','2026-12-28','2026-12-29','2026-12-30'].includes(scheme.verifiedOn), r.id);
         assert.equal(assessed.eligible,false,r.id);
         assert.ok(!r.browseOnly || !assessed.profile_match,r.id);
         for (const language of ['en','ta','hi']) {
@@ -714,7 +714,7 @@ test('Kerala employment loan screening never guarantees bank sanction',()=>{
  assert.equal(check('kl-job-club',{...base,age:49}).status,'verify_official');
  assert.equal(check('kl-navajeevan',{...base,age:60}).status,'verify_official');
  assert.equal(check('kl-navajeevan',{...base,age:40}).status,'not_eligible');
- assert.equal(check('kl-saranya',base).status,'catalog_only');
+ assert.equal(check('kl-saranya',base).status,'need_more_info');
  assert.equal(check('kl-kaivalya',base).status,'need_more_info');
 });
 

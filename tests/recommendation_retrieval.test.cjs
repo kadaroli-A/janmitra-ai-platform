@@ -161,7 +161,7 @@ test('Kerala employment schemes distinguish individual, group, vulnerable and se
  assert.match(read('SCHEME_GUIDES["kl-job-club"].documents.en.join(" ")'),/partnership agreement/);
  assert.doesNotMatch(read('SCHEME_GUIDES["kl-kesru"].documents.en.join(" ")'),/partnership/);
  assert.match(read('SCHEME_GUIDES["kl-kasp"].documents.en.join(" ")'),/alternative accepted government/);
- assert.equal(read('VERIFIED_SCHEMES["kl-saranya"].browseOnly'),true);
+ assert.equal(read('VERIFIED_SCHEMES["kl-saranya"].browseOnly'),false);
  assert.equal(read('VERIFIED_SCHEMES["kl-kaivalya"].browseOnly'),false);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="kl-kaivalya-age-conflict").summary.en'),/21–55.*21–60/);
 });
@@ -472,15 +472,15 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('seventy-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('seventy-four newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,71);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),140);
+ assert.equal(Object.keys(rules).length,74);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),143);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(sourceRows.length,id);assert.ok(scheme.verify.includes('sourceRules'),id);
-  const base={age:scheme.criteria.minAge||19,state:scheme.criteria.state==='kerala'?'Kerala':scheme.criteria.state==='puducherry'?'Puducherry':'Tamil Nadu',gender:'female',occupation:scheme.criteria.occupation?.[0]||'other',annualFamilyIncome:50000};
+  const base={age:scheme.criteria.minAge||19,state:scheme.criteria.state==='kerala'?'Kerala':scheme.criteria.state==='puducherry'?'Puducherry':scheme.criteria.state==='gujarat'?'Gujarat':scheme.criteria.state==='meghalaya'?'Meghalaya':'Tamil Nadu',gender:'female',occupation:scheme.criteria.occupation?.[0]||'other',annualFamilyIncome:50000};
   for(const lang of ['en','ta','hi']){
    const assess=p=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
    const omitted=assess(base);assert.equal(omitted.status,'need_more_info',id);assert.equal(omitted.eligible,false,id);
@@ -493,7 +493,7 @@ test('seventy-one newly screenable records require all stated facts, never treat
     const unknown=assess({...base,...expected,[field]:'unsure'});
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
-   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:id==='tn-disability-student-scholarship'?{scopeStudentDisabilityCourse:'class1to9'}:id==='tn-mannin-magal'?{scopeManninApplicant:'woman'}:id==='tn-solar-pumpset'?{scopeSolarRoute:'safe'}:{};
+   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:id==='tn-disability-student-scholarship'?{scopeStudentDisabilityCourse:'class1to9'}:id==='tn-mannin-magal'?{scopeManninApplicant:'woman'}:id==='tn-solar-pumpset'?{scopeSolarRoute:'safe'}:id==='gj-ganga-swarupa'?{scopeGangaIncome:'ruralYes'}:id==='kl-saranya'?{scopeSaranyaCategory:'widow'}:{};
    const yes=assess({...base,...expected,...extra});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
    assert.equal(assess({...base,...expected,...extra,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(scheme.scopedServiceArea||!scheme.criteria.state)?'verify_official':'not_eligible',id);
   }
@@ -524,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,194);
+ assert.equal(Object.keys(fields).length,203);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -571,8 +571,9 @@ test('new pension and marriage-scheme evidence keeps official exceptions, distin
   const s=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']'), g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   const result=read('checkEligibility({state:VERIFIED_SCHEMES['+JSON.stringify(id)+'].criteria.state,age:65,gender:"female"},VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
   assert.equal(result.eligible,false,id+' never treats age and state as approval');
-  assert.ok(['catalog_only','verify_official','not_eligible'].includes(result.status));
-  if(['ga-laadli-laxmi','gj-ganga-swarupa'].includes(id))assert.ok(s.browseOnly,id+' remains guidance only');
+  assert.ok(['catalog_only','verify_official','not_eligible','need_more_info'].includes(result.status));
+  if(id==='ga-laadli-laxmi')assert.ok(s.browseOnly,id+' remains guidance only');
+  if(id==='gj-ganga-swarupa')assert.equal(result.status,'need_more_info',id);
   assert.ok(g.documentsSourceUrl.startsWith('https://'));
   const e=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(e.length>=3);
@@ -934,5 +935,24 @@ test('agricultural and disability checks preserve actual study, land and water c
   assert.equal(assess('tn-solar-pumpset',{...solar,scopeSolarRoute:'safe',scopeSolarElectric:'yes'},l).status,'not_eligible');
   assert.equal(assess('tn-micro-irrigation',{state:'Tamil Nadu',scopeFarmOwnLease:'yes',scopeFarmPumping:'yes',occupation:'other'},l).status,'verify_official');
   assert.equal(assess('tn-farm-mechanisation',{state:'Tamil Nadu',scopeMechanisationOwnLand:'yes'},l).status,'need_more_info');
+ }
+});
+
+test('regional scholarship and women checks use honest domicile, income and category facts',()=>{
+ const assess=(id,p,l)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(l)+')');
+ for(const l of ['en','ta','hi']){
+  const ml={state:'Tamil Nadu',occupation:'student',scopeMeghalayaDomicile:'yes',scopeMeghalayaCourse:'yes'};
+  assert.equal(assess('meghalaya-cm-scholarship',ml,l).status,'verify_official');
+  assert.equal(assess('meghalaya-cm-scholarship',{...ml,scopeMeghalayaDomicile:'no'},l).status,'not_eligible');
+  const gj={state:'Gujarat',age:70,gender:'female',scopeGangaNotRemarried:'yes'};
+  assert.equal(assess('gj-ganga-swarupa',gj,l).status,'need_more_info');
+  assert.equal(assess('gj-ganga-swarupa',{...gj,scopeGangaIncome:'urbanYes'},l).status,'verify_official');
+  assert.equal(assess('gj-ganga-swarupa',{...gj,scopeGangaIncome:'ruralNo'},l).status,'not_eligible');
+  const kl={state:'Kerala',age:30,gender:'female',scopeSaranyaLive:'yes',scopeSaranyaIncome:'yes',scopeCurrentlyEmployed:'no',scopeSaranyaProject:'yes',scopeSaranyaCategory:'unmarried'};
+  assert.equal(assess('kl-saranya',kl,l).status,'need_more_info');
+  assert.equal(assess('kl-saranya',{...kl,scopeSaranyaApr30:'no'},l).status,'not_eligible');
+  assert.equal(assess('kl-saranya',{...kl,scopeSaranyaApr30:'yes'},l).status,'verify_official');
+  assert.equal(assess('kl-saranya',{...kl,scopeSaranyaCategory:'disability'},l).status,'verify_official');
+  assert.equal(assess('kl-saranya',{...kl,gender:'male',scopeSaranyaCategory:'widow'},l).status,'not_eligible');
  }
 });

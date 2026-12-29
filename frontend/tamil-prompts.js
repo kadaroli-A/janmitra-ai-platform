@@ -281,5 +281,14 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "கிணறு மற்றும் பம்பு தொடர்பாக எந்த நிலை பொருந்தும்?": "assets/audio/ta/scope-scopesolarroute.mp3?v=20261229scoped",
   "திட்டமிட்ட தனித்த சூரிய பம்பு 3 முதல் 15 HP வரையிலா?": "assets/audio/ta/scope-scopesolarcapacity.mp3?v=20261229scoped",
   "உங்களுக்குச் சொந்தமான விவசாய நிலத்தில் விவசாயம் செய்கிறீர்களா?": "assets/audio/ta/scope-scopemechanisationownland.mp3?v=20261229scoped",
-  "கருவியும் உற்பத்தியாளரும் தற்போதைய அரசு அங்கீகரித்த பட்டியலில் உள்ளனவா?": "assets/audio/ta/scope-scopemechanisationapproved.mp3?v=20261229scoped"
+  "கருவியும் உற்பத்தியாளரும் தற்போதைய அரசு அங்கீகரித்த பட்டியலில் உள்ளனவா?": "assets/audio/ta/scope-scopemechanisationapproved.mp3?v=20261229scoped",
+  "வேறு மாநிலத்தில் படித்தாலும், நீங்கள் மேகாலயாவின் நிரந்தர குடியிருப்பாளரா?": "assets/audio/ta/scope-scopemeghalayadomicile.mp3?v=20261229scoped",
+  "அங்கீகரிக்கப்பட்ட கல்வி நிறுவனத்தில் 11ஆம் வகுப்பு முதல் முனைவர் பட்டம் வரை முழுநேரப் படிப்பில் உள்ளீர்களா?": "assets/audio/ta/scope-scopemeghalayacourse.mp3?v=20261229scoped",
+  "நீங்கள் மறுமணம் செய்யாத விதவையா?": "assets/audio/ta/scope-scopeganganotremarried.mp3?v=20261229scoped",
+  "உங்கள் குடும்ப ஆண்டு வருமானம் எந்த நிலைக்குப் பொருந்துகிறது?": "assets/audio/ta/scope-scopegangaincome.mp3?v=20261229scoped",
+  "கேரள வேலைவாய்ப்பு அலுவலகத்தில் உங்கள் பதிவு தற்போது செயலில் உள்ளதா?": "assets/audio/ta/scope-scopesaranyalive.mp3?v=20261229scoped",
+  "உங்கள் குடும்ப ஆண்டு வருமானம் ஒரு லட்சம் ரூபாய் அல்லது குறைவா?": "assets/audio/ta/scope-scopesaranyaincome.mp3?v=20261229scoped",
+  "இந்தக் கடனுடன் சுயதொழில் தொடங்கத் திட்டமிட்டுள்ளீர்களா?": "assets/audio/ta/scope-scopesaranyaproject.mp3?v=20261229scoped",
+  "சரண்யா திட்டத்தின் எந்த அரசுப் பிரிவு உங்களுக்குப் பொருந்தும்?": "assets/audio/ta/scope-scopesaranyacategory.mp3?v=20261229scoped",
+  "விண்ணப்ப ஆண்டின் ஏப்ரல் 1 அன்று உங்களுக்கு 30 வயது நிறைவடைந்ததா?": "assets/audio/ta/scope-scopesaranyaapr30.mp3?v=20261229scoped"
 });
