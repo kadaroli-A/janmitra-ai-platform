@@ -6763,3 +6763,103 @@ Object.assign(SCOPED_RULE_FIELDS,{
 });
 Object.assign(SCOPED_RULE_SCHEMES,{"punjab-aashirwad":{"scopePunjabBride18":"yes","scopePunjabDomicile":"yes"}});
 Object.assign(VERIFIED_SCHEMES["punjab-aashirwad"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"punjab"},profileChecks:SCOPED_RULE_SCHEMES["punjab-aashirwad"],verify:["sourceRules"],officialUrl:"https://punjab.gov.in/aashirwad-scheme/",statusSourceUrl:"https://cdnbbsr.s3waas.gov.in/s3f8bf09f5fceaea80e1f864a1b48938bf/uploads/2026/11/2026111265.pdf#page=44",verification:{"en": "NIC Punjab October 2026 lists bride age 18+, permanent Punjab domicile and annual applicant income no more than ₹32,790. Older family-income forms differ at the exact boundary; official confirmation is required there. Older categories include SC, Christian, BC, economically disadvantaged brides, widows’ daughters, and SC widows/divorced women remarrying; the current department must confirm category, family benefit limit, any BPL rules and filing window. Historical 30-day timing must not be treated as current. The ₹51,000 aid is subject to official sanction.", "ta": "NIC பஞ்சாப் அக்டோபர் 2026: மணப்பெண் 18+, நிரந்தர பஞ்சாப் இருப்பு, ஆண்டு வருமானம் ₹32,790க்கு மிகாமல். பழைய குடும்ப வருமானப் படிவங்களில் சரியான வரம்பில் முரண்பாடு; அலுவலர் உறுதி தேவை. பழைய பிரிவுகள் SC, கிறிஸ்தவர், BC, பொருளாதாரத்தில் பின்தங்கிய மணப்பெண்கள், விதவையின் மகள், மறுமணம் செய்யும் SC விதவை/விவாகரத்தானவர்; நடப்பு பிரிவு, குடும்ப உதவி வரம்பு, BPL, விண்ணப்ப காலம் துறையில் உறுதி. பழைய 30 நாள் விதி நடப்பு எனக் கருத வேண்டாம். ₹51,000 அதிகாரப்பூர்வ ஒப்புதலுக்கு உட்பட்டது.", "hi": "NIC पंजाब अक्टूबर 2026: वधू 18+, स्थायी पंजाब निवास, वार्षिक आय ₹32,790 से अधिक नहीं। पुराने परिवार आय फॉर्म में ठीक सीमा पर अंतर है; अधिकारी पुष्टि। पुराने वर्ग SC, ईसाई, BC, आर्थिक रूप से कमजोर वधू, विधवा की बेटी, पुनर्विवाह करने वाली SC विधवा/तलाकशुदा महिला; वर्तमान श्रेणी, परिवार लाभ सीमा, BPL और आवेदन अवधि विभाग से जाँचें। पुरानी 30 दिन की अवधि वर्तमान न मानें। ₹51,000 सरकारी मंजूरी पर निर्भर है।"},verifiedOn:"2026-12-30"});
+
+// Home garden portal terms: self-reported pre-screening, not stock or government allocation.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeGardenResident": {
+    "label": {
+      "en": "Permanent Tamil Nadu resident",
+      "ta": "தமிழ்நாட்டில் நிரந்தர வசிப்பு",
+      "hi": "तमिलनाडु स्थायी निवास"
+    },
+    "q": {
+      "en": "Is the kit applicant a permanent resident of Tamil Nadu?",
+      "ta": "தோட்டத் தொகுப்பு விண்ணப்பதாரர் தமிழ்நாட்டின் நிரந்தர குடியிருப்பாளரா?",
+      "hi": "क्या किट आवेदक तमिलनाडु का स्थायी निवासी है?"
+    },
+    "scoped": true
+  },
+  "scopeGardenHomeUse": {
+    "label": {
+      "en": "Applicant own home use",
+      "ta": "விண்ணப்பதாரரின் வீட்டு பயன்பாடு",
+      "hi": "आवेदक के अपने घर में उपयोग"
+    },
+    "q": {
+      "en": "Will the kit be used at the applicant’s own home, not sold or rented?",
+      "ta": "தொகுப்பை விற்காமல் வாடகைக்கு விடாமல் உங்கள் வீட்டிலேயே பயன்படுத்துவீர்களா?",
+      "hi": "क्या किट आवेदक के अपने घर में इस्तेमाल होगी, बेची या किराये पर नहीं दी जाएगी?"
+    },
+    "scoped": true
+  },
+  "scopeGardenOwnContact": {
+    "label": {
+      "en": "Own Aadhaar and personal mobile",
+      "ta": "சொந்த ஆதார், தனிப்பட்ட கைபேசி",
+      "hi": "अपना आधार और निजी मोबाइल"
+    },
+    "q": {
+      "en": "Does the applicant have their own Aadhaar and personal mobile number?",
+      "ta": "விண்ணப்பதாரருக்குச் சொந்த ஆதார், தனிப்பட்ட கைபேசி எண் உள்ளதா?",
+      "hi": "क्या आवेदक के पास अपना आधार और निजी मोबाइल नंबर है?"
+    },
+    "scoped": true
+  },
+  "scopeGardenKit": {
+    "label": {
+      "en": "Selected gardening kit type",
+      "ta": "தேர்ந்த தோட்டத் தொகுப்பு",
+      "hi": "चुनी बागवानी किट"
+    },
+    "q": {
+      "en": "Which kit is being requested?",
+      "ta": "எந்தத் தோட்டத் தொகுப்பு வேண்டும்?",
+      "hi": "कौन सी किट चाहिए?"
+    },
+    "scoped": true,
+    "options": {
+      "standard": {
+        "en": "Terrace garden or another kit, not shade net",
+        "ta": "மாடித்தோட்டம் அல்லது பிற தொகுப்பு; நிழல்வலை அல்ல",
+        "hi": "छत बागवानी या अन्य किट, शेड नेट नहीं"
+      },
+      "shade": {
+        "en": "Shade net kit",
+        "ta": "நிழல்வலை தொகுப்பு",
+        "hi": "शेड नेट किट"
+      }
+    }
+  },
+  "scopeGardenPrereq": {
+    "label": {
+      "en": "Prerequisite kit application",
+      "ta": "முன் தொகுப்பு விண்ணப்பம்",
+      "hi": "पूर्व किट आवेदन"
+    },
+    "q": {
+      "en": "Have you already applied for a terrace garden or microgreens kit?",
+      "ta": "மாடித்தோட்டம் அல்லது மைக்ரோகிரீன்ஸ் தொகுப்புக்கு ஏற்கெனவே விண்ணப்பித்தீர்களா?",
+      "hi": "क्या आपने छत बागवानी या माइक्रोग्रीन्स किट के लिए पहले आवेदन किया है?"
+    },
+    "scoped": true,
+    "options": {
+      "received": {
+        "en": "Already received terrace or microgreens kit",
+        "ta": "மாடித்தோட்டம்/மைக்ரோகிரீன்ஸ் தொகுப்பு ஏற்கெனவே பெற்றேன்",
+        "hi": "छत या माइक्रोग्रीन्स किट पहले मिली"
+      },
+      "applied": {
+        "en": "Applied but not received yet; official check",
+        "ta": "விண்ணப்பித்தேன்; இன்னும் பெறவில்லை; அரசு உறுதி",
+        "hi": "आवेदन किया, अभी नहीं मिली; अधिकारी पुष्टि"
+      },
+      "none": {
+        "en": "Not applied for either kit",
+        "ta": "இரண்டிற்கும் விண்ணப்பிக்கவில்லை",
+        "hi": "किसी भी किट के लिए आवेदन नहीं किया"
+      }
+    }
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"tn-vetri-illatharasi-home-garden":{"scopeGardenResident":"yes","scopeGardenHomeUse":"yes"}});
+Object.assign(VERIFIED_SCHEMES["tn-vetri-illatharasi-home-garden"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-vetri-illatharasi-home-garden"],verify:["sourceRules"],statusSourceUrl:"https://tnhorticulture.tn.gov.in/kit/public/page/terms?lang=en",verification:{"en": "Official terms require permanent Tamil Nadu residence, own Aadhaar and personal mobile (never enter them in JanMitra), and own-home use without sale, rent or transfer. Shade-net terms require a previous terrace/microgreens application while the home page says recipients only; application without receipt must be reviewed, not automatically approved. Each kit per-Aadhaar limit and block quota must be checked on the official portal; registrations stop when the block target is reached. The department verifies each registration, and payment is not guaranteed allotment. Beneficiary contribution and platform fee are payable on the official portal; kit collection in person. No gender or income restriction is specified in the portal terms; do not infer one.", "ta": "அரசு விதி: தமிழ்நாடு நிரந்தர வசிப்பு, சொந்த ஆதார், கைபேசி (JanMitraவில் அளிக்க வேண்டாம்), சொந்த வீட்டுப் பயன்பாடு; விற்பனை, வாடகை, மாற்றம் கூடாது. நிழல்வலைக்கு முன் மாடித்தோட்டம்/மைக்ரோகிரீன்ஸ் விண்ணப்பம் என விதி; முகப்பு பெற்றவர்களுக்கு மட்டும் என்கிறது. விண்ணப்பித்து பெறாதவர்கள் அலுவலர் உறுதி. ஆதார் ஒன்றுக்கான வரம்பு, வட்டார ஒதுக்கீடு அரசு தளத்தில் உறுதி; இலக்கு எட்டினால் பதிவு நிற்கும். துறை சரிபார்க்கும்; பணம் செலுத்தினால் ஒதுக்கீடு உறுதி அல்ல. அரசு தளத்தில் பங்களிப்பு/சேவைக் கட்டணம்; நேரில் பெறவும். இவ்விதிகளில் பாலினம் அல்லது வருமான வரம்பு இல்லை; ஊகிக்க வேண்டாம்.", "hi": "सरकारी शर्तें: तमिलनाडु स्थायी निवास, अपना आधार व निजी मोबाइल (JanMitra में नंबर न दें), अपने घर में उपयोग, बिक्री/किराया/हस्तांतरण नहीं। शर्त में पहले छत/माइक्रोग्रीन्स आवेदन, मुखपृष्ठ में प्राप्तकर्ता ही। आवेदन किया पर नहीं मिली तो अधिकारी पुष्टि। आधार-प्रति किट सीमा व ब्लॉक कोटा सरकारी पोर्टल पर जाँचें; लक्ष्य पूरा होने पर पंजीकरण बंद। विभाग सत्यापन करता है; भुगतान आवंटन की गारंटी नहीं। सरकारी पोर्टल पर अंशदान व मंच शुल्क; किट स्वयं लें। शर्तों में लिंग या आय सीमा नहीं बताई गई; अनुमान न लगाएँ।"},verifiedOn:"2026-12-30"});

@@ -752,6 +752,18 @@ function checkEligibility(profile, scheme, lang) {
         check('scopePunjabIncome',['below','above'].includes(income),income==='below',null);
     }
 
+    if(scheme.id==='tn-vetri-illatharasi-home-garden'&&scheme.scopedScreening){
+        const identity=profile.scopeGardenOwnContact,kit=profile.scopeGardenKit;
+        // No Aadhaar/mobile number is requested; no alternate identity is inferred.
+        check('scopeGardenOwnContact',identity==='yes',identity==='yes',null);
+        check('scopeGardenKit',['standard','shade'].includes(kit),['standard','shade'].includes(kit),null);
+        if(kit==='shade'){
+            const previous=profile.scopeGardenPrereq;
+            // Portal home says recipients only while terms say prior application.
+            check('scopeGardenPrereq',['received','none'].includes(previous),previous==='received',null);
+        }
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

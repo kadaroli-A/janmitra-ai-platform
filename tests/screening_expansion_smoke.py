@@ -470,4 +470,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopePunjabIncome"]="below"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS Aashirwad: verified bride age and domicile, income boundary pending, no automatic sanction")
+    page.close();print("PASS Aashirwad: verified bride age and domicile, income boundary pending, no automatic sanction")
+    page,dlg=catalogue_check("Vetri Illatharasi Home Garden")
+    ans={"scopeGardenResident":"yes","scopeGardenHomeUse":"yes","scopeGardenOwnContact":"yes","scopeGardenKit":"shade","scopeGardenPrereq":"applied"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeGardenPrereq"]="received"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS garden: shade-net application vs receipt, no allotment or personal identifier collection")

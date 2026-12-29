@@ -11695,5 +11695,82 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "UDID அட்டை, ஆதார், குடும்ப அட்டை (கடலூர் அரசு சரிபார்ப்பு பட்டியல்); பொருந்தும் பயணத்திற்கு வேலை/படிப்புச் சான்று; கடலூர் பட்டியலில் பார்வை மாற்றுத்திறனாளிகளுக்கு இந்த குறிப்பிட்ட சான்று விலக்கு; நடப்பு மாற்றுத்திறன், பேருந்து வகை, பயண வழி, தூரம், துணைவர் மற்றும் சிகிச்சை/பயிற்சி ஆதாரம் மாவட்ட அலுவலரில் உறுதி. எல்லா வழிகளும் இலவசம் எனக் கருத வேண்டாம்.",
       "hi": "UDID कार्ड, आधार और परिवार राशन कार्ड (कडलूर सरकारी सूची); लागू यात्रा के लिए काम या अध्ययन प्रमाण; कडलूर सूची में दृष्टिबाधित व्यक्ति इस विशेष आवश्यकता से मुक्त; नवीनतम दिव्यांगता, बस प्रकार, मार्ग, दूरी, सहायक और उपचार/प्रशिक्षण प्रमाण जिला अधिकारी से पुष्टि। सभी मार्ग मुफ्त न मानें।"
     }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "garden-portal-terms-eligibility",
+    "topics": [
+      "eligibility",
+      "apply",
+      "status",
+      "documents"
+    ],
+    "preferredTopics": [
+      "eligibility",
+      "status",
+      "documents"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/kit/public/page/terms?lang=en",
+    "section": "State Horticulture Development Scheme terms, residence, own identity, home-only use, shade-net prerequisite and block target",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Official terms require permanent Tamil Nadu residence, own Aadhaar and personal mobile (never enter them in JanMitra), and own-home use without sale, rent or transfer. Terms say previous application for terrace/microgreens; the portal home says recipients only. Application without receipt needs official review. Each kit per-Aadhaar limit and block quota must be checked on the official portal; registrations stop when the block target is reached. The department verifies each registration, and payment is not guaranteed allotment. Beneficiary contribution and platform fee are payable on the official portal; kit collection in person. No gender or income restriction is specified in the portal terms; do not infer one.",
+      "ta": "அரசு விதி: தமிழ்நாடு நிரந்தர வசிப்பு, சொந்த ஆதார், கைபேசி (JanMitraவில் அளிக்க வேண்டாம்), சொந்த வீட்டுப் பயன்பாடு; விற்பனை, வாடகை, மாற்றம் கூடாது. நிழல்வலைக்கு முன் மாடித்தோட்டம்/மைக்ரோகிரீன்ஸ் விண்ணப்பம் என விதி; முகப்பு பெற்றவர் மட்டும். விண்ணப்பித்து பெறாதவர் அரசு உறுதி. ஆதார் ஒன்றுக்கான வரம்பு, வட்டார ஒதுக்கீடு அரசு தளத்தில் உறுதி; இலக்கு எட்டினால் பதிவு நிற்கும். துறை சரிபார்க்கும்; பணம் செலுத்தினால் ஒதுக்கீடு உறுதி அல்ல. அரசு தளத்தில் பங்களிப்பு/சேவைக் கட்டணம்; நேரில் பெறவும். இவ்விதிகளில் பாலினம் அல்லது வருமான வரம்பு இல்லை; ஊகிக்க வேண்டாம்.",
+      "hi": "सरकारी शर्तें: तमिलनाडु स्थायी निवास, अपना आधार व निजी मोबाइल (JanMitra में नंबर न दें), अपने घर में उपयोग, बिक्री/किराया/हस्तांतरण नहीं। शर्त पहले छत/माइक्रोग्रीन्स आवेदन, मुखपृष्ठ प्राप्तकर्ता ही। आवेदन किया पर नहीं मिली तो अधिकारी पुष्टि। आधार-प्रति किट सीमा व ब्लॉक कोटा सरकारी पोर्टल पर जाँचें; लक्ष्य पूरा होने पर पंजीकरण बंद। विभाग सत्यापन करता है; भुगतान आवंटन की गारंटी नहीं। सरकारी पोर्टल पर अंशदान व मंच शुल्क; किट स्वयं लें। शर्तों में लिंग या आय सीमा नहीं बताई गई; अनुमान न लगाएँ।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "garden-portal-fee-collection",
+    "topics": [
+      "fee",
+      "benefit",
+      "apply",
+      "status"
+    ],
+    "preferredTopics": [
+      "fee",
+      "apply"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/kit/public/page/terms?lang=en",
+    "section": "Terms: contribution, platform fee and block approval; subsidy paid to supplier",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Beneficiary contribution and platform fee are payable on the official gateway; each registration is verified by the block, not guaranteed. Collect approved kits in person; subsidy goes to supplier, not the citizen as cash. Check kit-specific current cost, limit and allocation.",
+      "ta": "பங்களிப்பு, இணைய சேவைக் கட்டணம் அரசு நுழைவாயிலில்; வட்டார ஆய்வு செய்யும், ஒதுக்கீடு உறுதி அல்ல. ஒப்புதல் கிட் நேரில்; மானியம் விற்பனையாளருக்கு, ரொக்கமாக அல்ல. தொகுப்பு விலை, வரம்பு, நடப்பு ஒதுக்கீடு உறுதி.",
+      "hi": "अंशदान व मंच शुल्क सरकारी गेटवे पर; ब्लॉक सत्यापन, आवंटन निश्चित नहीं। मंजूर किट स्वयं लें; सब्सिडी आपूर्तिकर्ता को, नागरिक को नकद नहीं। किट कीमत, सीमा व वर्तमान आवंटन जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "garden-portal-refund",
+    "topics": [
+      "fee",
+      "status"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/kit/public/page/refund?lang=en",
+    "section": "Department cancellation/refund policy",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The contribution for rejected/unapproved quantities is refundable under the official policy excluding non-refundable platform fees. Cancellation before approval is through block officer with registration and transaction references; after approval or issue, cancellation/refund is not allowed. Check policy before payment.",
+      "ta": "நிராகரிக்கப்பட்ட/ஒப்புதல் இல்லாத அளவின் பங்களிப்பு அரசு விதிப்படி திரும்பும்; சேவைக் கட்டணம் திரும்பாது. ஒப்புதலுக்கு முன் பதிவெண்/பரிவர்த்தனை விவரத்துடன் வட்டார அலுவலர்; ஒப்புதல்/வழங்கலுக்குப் பின் ரத்து/பணத்திருப்பம் இல்லை. கட்டணத்திற்கு முன் விதி பாருங்கள்.",
+      "hi": "अस्वीकृत/अमंजूर मात्रा का अंशदान सरकारी नीति के अनुसार वापस होता है, गैर-वापसी मंच शुल्क छोड़कर। मंजूरी पहले पंजीकरण/लेनदेन संदर्भ से ब्लॉक अधिकारी; मंजूरी/वितरण के बाद रद्द/रिफंड नहीं। भुगतान से पहले नीति पढ़ें।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "garden-shade-receipt-conflict",
+    "topics": [
+      "eligibility",
+      "apply"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/kit/public/",
+    "section": "Official application home, kit 7 (shade net); compare Terms & Conditions",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Kit 7 is labelled for terrace garden or microgreens kit recipients; the registration terms say a prior application. Do not treat pending application alone as verified access. Ask the block horticulture officer.",
+      "ta": "தொகுப்பு 7 மாடித்தோட்டம்/மைக்ரோகிரீன்ஸ் பெற்றவர்களுக்கு என முகப்பு; விதி முன் விண்ணப்பம் என்கிறது. நிலுவை விண்ணப்பம் மட்டும் உறுதியான தகுதி அல்ல. வட்டார தோட்டக்கலை அலுவலர் உறுதி.",
+      "hi": "मुखपृष्ठ किट 7 छत/माइक्रोग्रीन्स प्राप्तकर्ताओं की बताता है; पंजीकरण शर्त पहले आवेदन कहती है। लंबित आवेदन से पात्रता पुष्ट नहीं; ब्लॉक बागवानी अधिकारी से जाँचें।"
+    }
   }
 ];

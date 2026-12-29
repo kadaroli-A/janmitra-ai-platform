@@ -376,5 +376,10 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "மணப்பெண்ணுக்கு 18 வயது அல்லது அதற்கு மேலா?": "assets/audio/ta/scope-scopepunjabbride18.mp3?v=20261229scoped",
   "விண்ணப்பதாரர் பஞ்சாபில் நிரந்தரமாக வசிப்பவரா?": "assets/audio/ta/scope-scopepunjabdomicile.mp3?v=20261229scoped",
   "மணப்பெண் பட்டியலிட்ட திருமணப் பிரிவில் உள்ளவரா?": "assets/audio/ta/scope-scopepunjabmarriageroute.mp3?v=20261229scoped",
-  "விண்ணப்பதாரர் குடும்பத்தின் ஆண்டு வருமானம் எவ்வளவு?": "assets/audio/ta/scope-scopepunjabincome.mp3?v=20261229scoped"
+  "விண்ணப்பதாரர் குடும்பத்தின் ஆண்டு வருமானம் எவ்வளவு?": "assets/audio/ta/scope-scopepunjabincome.mp3?v=20261229scoped",
+  "தோட்டத் தொகுப்பு விண்ணப்பதாரர் தமிழ்நாட்டின் நிரந்தர குடியிருப்பாளரா?": "assets/audio/ta/scope-scopegardenresident.mp3?v=20261229scoped",
+  "தொகுப்பை விற்காமல் வாடகைக்கு விடாமல் உங்கள் வீட்டிலேயே பயன்படுத்துவீர்களா?": "assets/audio/ta/scope-scopegardenhomeuse.mp3?v=20261229scoped",
+  "விண்ணப்பதாரருக்குச் சொந்த ஆதார், தனிப்பட்ட கைபேசி எண் உள்ளதா?": "assets/audio/ta/scope-scopegardenowncontact.mp3?v=20261229scoped",
+  "எந்தத் தோட்டத் தொகுப்பு வேண்டும்?": "assets/audio/ta/scope-scopegardenkit.mp3?v=20261229scoped",
+  "மாடித்தோட்டம் அல்லது மைக்ரோகிரீன்ஸ் தொகுப்புக்கு ஏற்கெனவே விண்ணப்பித்தீர்களா?": "assets/audio/ta/scope-scopegardenprereq.mp3?v=20261229scoped"
 });
