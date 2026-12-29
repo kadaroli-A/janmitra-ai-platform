@@ -366,4 +366,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeAnnanVehicle"]="yes"
     asked,out=answer_until_result(dlg,ans)
     assert out=="notMatched",(asked,out)
-    b.close();print("PASS Annan Seer: bride/groom facts, no personal claimant age, asset exclusion and official verification")
+    page.close();print("PASS Annan Seer: bride/groom facts, no personal claimant age, asset exclusion and official verification")
+    page,dlg=catalogue_check("Vetri Magalir Goat Rearing Scheme")
+    ans={"state":"Tamil Nadu","age":40,"residence":"rural","income":240000,"scopeLivestockVillage":"yes","scopeLivestockPrior":"no","scopeLivestockEmployment":"no","scopeGoatNoLivestock":"no","scopeGoatCategory":"transgender","scopeGoatLand":"home","scopeLivestockPoultry":"under"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeGoatLand"]="other"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched",(asked,out)
+    b.close();print("PASS Vetri goats: explicit beneficiary category, house exception pending official review, other land excluded")

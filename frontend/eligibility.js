@@ -639,6 +639,22 @@ function checkEligibility(profile, scheme, lang) {
         }
     }
 
+    if(scheme.id==='vetri-magalir-goats'&&scheme.scopedScreening){
+        const category=profile.scopeGoatCategory,land=profile.scopeGoatLand;
+        const cats=['widow','deserted','transgender','disability','familyDisability'];
+        check('scopeGoatCategory',[...cats,'none'].includes(category),cats.includes(category),null);
+        check('scopeGoatLand',['none','home','other'].includes(land),['none','home'].includes(land),null);
+    }
+    if(scheme.id==='tn-free-milch-cow'&&scheme.scopedScreening){
+        const category=profile.scopeCowCategory;
+        check('scopeCowCategory',['woman','transgender','other'].includes(category),['woman','transgender'].includes(category),null);
+    }
+    if(['vetri-magalir-goats','tn-free-milch-cow'].includes(scheme.id)&&scheme.scopedScreening){
+        const count=profile.scopeLivestockPoultry;
+        // District wording differs exactly at 100, so keep that case pending.
+        check('scopeLivestockPoultry',['under','over'].includes(count),count==='under',null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

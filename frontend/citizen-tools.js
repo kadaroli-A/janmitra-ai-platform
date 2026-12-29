@@ -208,6 +208,19 @@ const CHAT_TOPICS = [
 ];
 const chatText = (lang,en,ta,hi) => ({en,ta,hi})[lang] || en;
 const chatCategory = scheme => scheme.category||LEGACY_SCHEME_CATEGORIES[scheme.id]||'other';
+// Never expose JS keys such as scopeLivestockVillage to citizens. Scoped facts
+// can be answered inside the scheme-specific check, not the primary profile.
+function chatFieldLabel(field,lang) {
+    const scoped=typeof SCOPED_RULE_FIELDS!=='undefined'?SCOPED_RULE_FIELDS[field]:null;
+    return scoped?.label?.[lang] || scoped?.label?.en || guideCopy(lang).labels[field] ||
+        FOLLOW_FIELDS[field]?.q?.[lang] || FOLLOW_FIELDS[field]?.q?.en ||
+        chatText(lang,'Additional scheme condition','கூடுதல் திட்ட நிபந்தனை','अतिरिक्त योजना शर्त');
+}
+function chatScopedHint(fields,lang) {
+    return fields.some(f=>typeof SCOPED_RULE_FIELDS!=='undefined'&&SCOPED_RULE_FIELDS[f]) ?
+      ' '+chatText(lang,'Open this scheme in the catalogue and choose Check My Eligibility to answer its extra questions.','இந்தத் திட்டத்தை பட்டியலில் திறந்து தனிப்பட்ட தகுதி சரிபார்ப்பைத் தேர்ந்தெடுத்து கூடுதல் கேள்விகளுக்கு பதில் அளிக்கவும்.','योजना को सूची में खोलें और अतिरिक्त प्रश्नों के लिए मेरी पात्रता जाँचें चुनें।') : '';
+}
+
 function chatDiscovery(query,lang,topic) {
     const copy=citizenCopy(lang);
     if(/\b(?:i am|i'm|my age|my income|my annual income|i live|i study)\b.*(?:\d|student|farmer|unemployed|kerala|tamil nadu)|\b(?:age|aged)\s*[:=]?\s*\d|\d+\s*(?:years? old|வயது|साल)/iu.test(query))return chatText(lang,'Please confirm those details in the eligibility form so your results use the correct profile.','சரியான முடிவுக்கு அந்த விவரங்களைத் தகுதி படிவத்தில் உறுதி செய்யுங்கள்.','सही नतीजों के लिए वे विवरण पात्रता फ़ॉर्म में पुष्ट करें।');
@@ -224,12 +237,12 @@ function chatDiscovery(query,lang,topic) {
     const pending=evaluated.needsInfo.filter(e=>!e.scheme.discoveryOnly&&e.result.match_fields.some(f=>f!=='age')&&filter(e));
     const name=e=>e.scheme.name[lang]||e.scheme.name.en;
     const format=e=>{
-        const missing=e.result.criterion_results.filter(c=>c.status==='missing').map(c=>guideCopy(lang).labels[c.field]||c.field);
+        const missing=e.result.criterion_results.filter(c=>c.status==='missing').map(c=>chatFieldLabel(c.field,lang));
         return '• '+name(e)+' — '+(e.result.status==='eligible'?copy.match:copy.verify)+(missing.length?' ('+copy.need+' '+missing.join(', ')+')':'');
     };
     const parts=[matchLabel(lang)+(topic?' · '+directoryLabel(SCHEME_DIRECTORY_CATEGORIES[topic],lang):'')+':'];
     parts.push(matched.length?matched.map(format).join('\n'):chatText(lang,'No confirmed profile matches in this category yet.','இந்தப் பிரிவில் இன்னும் உறுதியான பொருத்தம் இல்லை.','इस श्रेणी में अभी कोई पुष्ट मेल नहीं है।'));
-    if(pending.length)parts.push(copy.need+'\n'+pending.map(e=>'• '+name(e)+' — '+e.result.missing_fields.map(f=>guideCopy(lang).labels[f]||f).join(', ')).join('\n'));
+    if(pending.length)parts.push(copy.need+'\n'+pending.map(e=>'• '+name(e)+' — '+e.result.missing_fields.map(f=>chatFieldLabel(f,lang)).join(', ')).join('\n')+chatScopedHint(pending.flatMap(e=>e.result.missing_fields),lang));
     parts.push(demoDisclaimer(lang));
     return parts.join('\n\n');
 }
@@ -261,10 +274,10 @@ function chatCriterionAnswer(scheme,result,lang,intent) {
     for(const c of result.criterion_results||[]){
         if(intent!=='eligibility'&&c.field!==intent&&!(intent==='income'&&c.field==='parentIncomeBelow8L'))continue;
         if(c.status==='official_check')continue;
-        lines.push('• '+(labels[c.field]||c.field)+' — '+guide[c.status]+(c.reason?': '+c.reason:''));
+        lines.push('• '+chatFieldLabel(c.field,lang)+' — '+guide[c.status]+(c.reason?': '+c.reason:''));
     }
     // The official exceptions are relevant even if a single age or income rule matches.
-    return lines.filter(Boolean).join('\n');
+    return lines.filter(Boolean).join('\n')+chatScopedHint(result.missing_fields||[],lang);
 }
 function localSchemeAnswer(query,lang) {
     lastGroundedAnswer=null;

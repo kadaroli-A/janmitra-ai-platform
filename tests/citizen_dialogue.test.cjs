@@ -196,7 +196,12 @@ test('discovery separates profile matches, official checks, missing facts and pe
     assert.match(answer,/official conditions still need verification/i);
     assert.doesNotMatch(answer,/PM-Kisan/);
     assert.match(h.ask('which schemes for farmers?'),/Agriculture/);
-    assert.doesNotMatch(h.ask('which schemes for farmers?'),/Vetri/);
+    const farmers=h.ask('which schemes for farmers?');
+    assert.match(farmers,/No confirmed profile matches/);
+    assert.match(farmers,/More details are needed/);
+    assert.match(farmers,/Vetri Magalir Goat Rearing Scheme.*Selected rural scheme village/);
+    assert.match(farmers,/Check My Eligibility/);
+    assert.doesNotMatch(farmers,/\bscope[A-Z]/);
     assert.match(h.ask('can my mother get PM-KISAN scheme?'),/another person/);
     assert.equal(h.scheme(),null);
     assert.match(h.ask('I am 70 years old, am I eligible for Ayushman Bharat?'),/confirm these new details/);
@@ -257,4 +262,16 @@ test('expanded evidence is source-specific and preserves approval boundary',()=>
  assert.match(h.ask('AICTE TFW income limit'),/strictly below ₹8 lakh/i);
  assert.doesNotMatch(h.ask('PM-KISAN registration fee'),/claim services are free/i);
  assert.match(h.ask('worker spectacles fee','ta'),/இலவசம்/);
+});
+
+test('chat discovery and named eligibility localize every scoped field and tell citizens how to answer',()=>{
+ const h=harness();
+ h.read('analysisResults=evaluateDemoSchemes({age:40,gender:"female",occupation:"farmer",state:"Tamil Nadu",annualFamilyIncome:200000,residence:"rural"},"en")');
+ for(const [lang,query] of [['en','which schemes for farmers?'],['ta','விவசாயிகளுக்கான திட்டங்கள்'],['hi','किसानों के लिए योजनाएं']]){
+   const a=h.ask(query,lang);
+   assert.doesNotMatch(a,/\bscope[A-Z]/);
+ }
+ const a=h.ask('Vetri Magalir Goat Rearing Scheme eligibility','en');
+ assert.doesNotMatch(a,/\bscope[A-Z]/);
+ assert.match(a,/Selected rural scheme village|Check My Eligibility/);
 });

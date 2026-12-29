@@ -5209,3 +5209,254 @@ Object.assign(SCOPED_RULE_SCHEMES,{
   }
 });
 Object.assign(VERIFIED_SCHEMES["tn-annan-seer"],{browseOnly:false,scopedScreening:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-annan-seer"],verify:["sourceRules"],verification:{"en": "Social Welfare and e-Sevai verify the bride’s household facts, legal marriage age, ration card, scheme window and previous aid, including the exact government body and elected-member exceptions. District rules combine income/professional tax exclusions with income over ₹2.5 lakh; lower income taxpayers are not automatically rejected by this check. Invitation and marriage registration are officially checked; no gold or saree sanction guaranteed.", "ta": "சமூக நலத்துறை/இ-சேவை மணமகள் குடும்பத் தகவல், சட்ட வயது, குடும்ப அட்டை, விண்ணப்ப காலம், முந்தைய உதவி, அரசு நிறுவனம் மற்றும் மக்கள் பிரதிநிதி விதிவிலக்கைச் சரிபார்க்கும். மாவட்ட விதியில் வருமான/தொழில் வரி விலக்கு இரண்டரை லட்சத்துக்கு மேல் வருமானத்துடன் இணைந்துள்ளது; குறைந்த வருமான வரி செலுத்துபவரை இந்தச் சரிபார்ப்பு தானாக நிராகரிக்காது. அழைப்பிதழ், திருமணப் பதிவு அரசு உறுதி; தங்கம்/புடவை அனுமதி உறுதி இல்லை.", "hi": "समाज कल्याण और ई-सेवा वधू परिवार, कानूनी आयु, राशन कार्ड, आवेदन अवधि, पूर्व सहायता तथा सरकारी संस्था/निर्वाचित सदस्य अपवाद जाँचे। जिला नियम में आय/पेशेवर कर की रोक ₹2.5 लाख से अधिक आय के साथ जुड़ी है; कम आय वाले करदाता स्वतः अपात्र नहीं। निमंत्रण और विवाह पंजीकरण आधिकारिक रूप से जाँचे; सोना/साड़ी मंजूरी सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
+
+// Individual livestock checks, with district/portal exceptions kept for official verification.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeLivestockVillage": {
+    "label": {
+      "en": "Selected rural scheme village",
+      "ta": "திட்டம் தேர்ந்தெடுத்த கிராமம்",
+      "hi": "योजना का चयनित ग्रामीण गांव"
+    },
+    "q": {
+      "en": "Are you a permanent resident of a village currently selected for this livestock scheme?",
+      "ta": "இந்த கால்நடை திட்டத்திற்கு தற்போது தேர்ந்தெடுக்கப்பட்ட கிராமத்தின் நிரந்தர குடியிருப்பாளரா?",
+      "hi": "क्या आप इस पशुधन योजना के वर्तमान चयनित गांव के स्थायी निवासी हैं?"
+    },
+    "scoped": true
+  },
+  "scopeLivestockPrior": {
+    "label": {
+      "en": "No excluded earlier livestock livelihood benefit",
+      "ta": "விலக்கப்பட்ட முந்தைய கால்நடை வாழ்வாதார உதவி இல்லை",
+      "hi": "अपवर्जित पिछला पशुधन आजीविका लाभ नहीं"
+    },
+    "q": {
+      "en": "Have you previously received livestock or a listed livelihood grant that this scheme excludes?",
+      "ta": "இந்தத் திட்டத்தில் விலக்கப்பட்ட கால்நடை அல்லது வாழ்வாதார உதவியை முன்பு பெற்றுள்ளீர்களா?",
+      "hi": "क्या आपने पहले पशुधन या ऐसा आजीविका लाभ लिया है जिसे यह योजना अपात्र मानती है?"
+    },
+    "scoped": true
+  },
+  "scopeLivestockEmployment": {
+    "label": {
+      "en": "No excluded government or local-body employment",
+      "ta": "விலக்கப்பட்ட அரசு அல்லது உள்ளாட்சி பணி இல்லை",
+      "hi": "अपवर्जित सरकारी या स्थानीय निकाय रोजगार नहीं"
+    },
+    "q": {
+      "en": "Are you in a regular government or government-body job, or an elected local-body position?",
+      "ta": "நீங்கள் அரசு அல்லது அரசு சார்ந்த நிறுவனத்தில் நிரந்தர பணியிலா, அல்லது உள்ளாட்சி அமைப்பின் தேர்ந்தெடுக்கப்பட்ட பதவியிலா?",
+      "hi": "क्या आप नियमित सरकारी या सरकारी संस्था की नौकरी में हैं या निर्वाचित स्थानीय निकाय पद पर हैं?"
+    },
+    "scoped": true
+  },
+  "scopeGoatCategory": {
+    "label": {
+      "en": "Eligible goat scheme beneficiary category",
+      "ta": "ஆடு திட்ட தகுதியான பயனாளர் பிரிவு",
+      "hi": "बकरी योजना की पात्र लाभार्थी श्रेणी"
+    },
+    "q": {
+      "en": "Which category applies to you for the Vetri Magalir goat scheme?",
+      "ta": "வெற்றி மகளிர் ஆடு திட்டத்தில் எந்தப் பிரிவு உங்களுக்குப் பொருந்தும்?",
+      "hi": "वेट्री मगलिर बकरी योजना की कौन सी श्रेणी आप पर लागू होती है?"
+    },
+    "scoped": true,
+    "options": {
+      "widow": {
+        "en": "Destitute widow",
+        "ta": "ஆதரவற்ற விதவை",
+        "hi": "निराश्रित विधवा"
+      },
+      "deserted": {
+        "en": "Deserted woman",
+        "ta": "கணவரால் கைவிடப்பட்ட பெண்",
+        "hi": "परित्यक्ता महिला"
+      },
+      "transgender": {
+        "en": "Transgender person",
+        "ta": "திருநர்",
+        "hi": "ट्रांसजेंडर व्यक्ति"
+      },
+      "disability": {
+        "en": "Woman with disability",
+        "ta": "மாற்றுத்திறனாளி பெண்",
+        "hi": "दिव्यांग महिला"
+      },
+      "familyDisability": {
+        "en": "Woman with qualifying disabled child or family member",
+        "ta": "தகுதியான மாற்றுத்திறன் குழந்தை அல்லது குடும்ப உறுப்பினர் உள்ள பெண்",
+        "hi": "पात्र दिव्यांग बच्चे या परिवार सदस्य वाली महिला"
+      },
+      "none": {
+        "en": "None of these",
+        "ta": "இவற்றில் எதுவும் இல்லை",
+        "hi": "इनमें से कोई नहीं"
+      }
+    }
+  },
+  "scopeGoatLand": {
+    "label": {
+      "en": "Landless or possible residential exception",
+      "ta": "நிலமற்றவர் அல்லது குடியிருப்பு விதிவிலக்கு",
+      "hi": "भूमिहीन या संभावित आवास अपवाद"
+    },
+    "q": {
+      "en": "Do you or your family hold any land?",
+      "ta": "உங்கள் அல்லது குடும்ப உறுப்பினர்களின் பெயரில் நிலம் உள்ளதா?",
+      "hi": "क्या आपके या परिवार के नाम जमीन है?"
+    },
+    "scoped": true,
+    "options": {
+      "none": {
+        "en": "No land",
+        "ta": "நிலம் இல்லை",
+        "hi": "भूमि नहीं"
+      },
+      "home": {
+        "en": "Only a residential plot or government housing exception",
+        "ta": "குடியிருப்பு நிலம் அல்லது அரசு வீட்டு விதிவிலக்கு மட்டும்",
+        "hi": "केवल आवासीय भूखंड या सरकारी आवास अपवाद"
+      },
+      "other": {
+        "en": "Other landholding",
+        "ta": "பிற நிலம்",
+        "hi": "अन्य भूमि"
+      }
+    }
+  },
+  "scopeGoatNoLivestock": {
+    "label": {
+      "en": "No household livestock other than permitted poultry",
+      "ta": "அனுமதிக்கப்பட்ட கோழி தவிர குடும்பத்தில் கால்நடை இல்லை",
+      "hi": "अनुमत मुर्गियों के अलावा परिवार में पशुधन नहीं"
+    },
+    "q": {
+      "en": "Does your household already keep goats, sheep, cattle or other livestock apart from poultry?",
+      "ta": "கோழிகளைத் தவிர உங்கள் குடும்பம் ஏற்கெனவே ஆடு, மாடு அல்லது பிற கால்நடைகள் வைத்துள்ளதா?",
+      "hi": "क्या परिवार में मुर्गियों के अलावा बकरी, भेड़, मवेशी या अन्य पशुधन पहले से है?"
+    },
+    "scoped": true
+  },
+  "scopeLivestockPoultry": {
+    "label": {
+      "en": "Poultry count within published limit",
+      "ta": "வெளியிடப்பட்ட கோழி எண்ணிக்கை வரம்பு",
+      "hi": "प्रकाशित मुर्गी संख्या सीमा"
+    },
+    "q": {
+      "en": "How many poultry birds does the household keep?",
+      "ta": "குடும்பத்தில் எத்தனை கோழிகள் உள்ளன?",
+      "hi": "परिवार में कितने मुर्गी पक्षी हैं?"
+    },
+    "scoped": true,
+    "options": {
+      "under": {
+        "en": "None or fewer than 100",
+        "ta": "இல்லை அல்லது 100க்கு குறைவு",
+        "hi": "कोई नहीं या 100 से कम"
+      },
+      "exact": {
+        "en": "Exactly 100",
+        "ta": "சரியாக 100",
+        "hi": "ठीक 100"
+      },
+      "over": {
+        "en": "More than 100",
+        "ta": "100க்கு மேல்",
+        "hi": "100 से अधिक"
+      }
+    }
+  },
+  "scopeCowCategory": {
+    "label": {
+      "en": "Rural woman or portal-listed transgender route",
+      "ta": "கிராமப்புற பெண் அல்லது தளத்தில் குறிப்பிடப்பட்ட திருநர் பிரிவு",
+      "hi": "ग्रामीण महिला या पोर्टल का ट्रांसजेंडर मार्ग"
+    },
+    "q": {
+      "en": "Which applicant category applies for the free milch cow scheme?",
+      "ta": "இலவச கறவை மாடு திட்டத்திற்கு எந்த விண்ணப்பதாரர் பிரிவு பொருந்தும்?",
+      "hi": "निःशुल्क दुधारू गाय योजना के लिए कौन सी आवेदक श्रेणी लागू है?"
+    },
+    "scoped": true,
+    "options": {
+      "woman": {
+        "en": "Rural woman",
+        "ta": "கிராமப்புற பெண்",
+        "hi": "ग्रामीण महिला"
+      },
+      "transgender": {
+        "en": "Transgender applicant, department must confirm route",
+        "ta": "திருநர் விண்ணப்பதாரர், துறை பிரிவை உறுதி செய்ய வேண்டும்",
+        "hi": "ट्रांसजेंडर आवेदक, विभाग मार्ग की पुष्टि करे"
+      },
+      "other": {
+        "en": "Other",
+        "ta": "வேறு",
+        "hi": "अन्य"
+      }
+    }
+  },
+  "scopeCowLand": {
+    "label": {
+      "en": "Applicant land up to 2.5 acres",
+      "ta": "விண்ணப்பதாரர் நிலம் 2.5 ஏக்கர் வரை",
+      "hi": "आवेदक भूमि ढाई एकड़ तक"
+    },
+    "q": {
+      "en": "Do you own more than two and a half acres of land?",
+      "ta": "உங்கள் பெயரில் இரண்டரை ஏக்கருக்கு மேல் நிலம் உள்ளதா?",
+      "hi": "क्या आपके नाम ढाई एकड़ से अधिक जमीन है?"
+    },
+    "scoped": true
+  },
+  "scopeCowMilch": {
+    "label": {
+      "en": "No household milch animal",
+      "ta": "குடும்பத்தில் கறவை கால்நடை இல்லை",
+      "hi": "परिवार में दुधारू पशु नहीं"
+    },
+    "q": {
+      "en": "Does your household already have a milch animal?",
+      "ta": "உங்கள் குடும்பத்தில் ஏற்கெனவே கறவை கால்நடை உள்ளதா?",
+      "hi": "क्या आपके परिवार में पहले से दुधारू पशु है?"
+    },
+    "scoped": true
+  },
+  "scopeCowCare": {
+    "label": {
+      "en": "Space fodder and water for cow",
+      "ta": "மாட்டிற்கு இடம் தீவனம் மற்றும் நீர்",
+      "hi": "गाय के लिए स्थान चारा और पानी"
+    },
+    "q": {
+      "en": "Can you provide suitable housing, fodder and water for the cow?",
+      "ta": "மாட்டிற்கு தேவையான இடம், தீவனம் மற்றும் தண்ணீர் வழங்க முடியுமா?",
+      "hi": "क्या आप गाय के लिए उचित जगह, चारा और पानी दे सकते हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "vetri-magalir-goats": {
+    "scopeLivestockVillage": "yes",
+    "scopeLivestockPrior": "no",
+    "scopeLivestockEmployment": "no",
+    "scopeGoatNoLivestock": "no"
+  },
+  "tn-free-milch-cow": {
+    "scopeLivestockVillage": "yes",
+    "scopeLivestockPrior": "no",
+    "scopeLivestockEmployment": "no",
+    "scopeCowLand": "no",
+    "scopeCowMilch": "no",
+    "scopeCowCare": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["vetri-magalir-goats"],{browseOnly:false,discoveryOnly:false,scopedScreening:true,criteria:{"state":"tamil_nadu","minAge":18,"maxAge":60,"residence":"rural","maxAnnualIncome":250000},profileChecks:SCOPED_RULE_SCHEMES["vetri-magalir-goats"],verify:["sourceRules"],verification:{"en": "Department verifies selected village, beneficiary category and disability proof if applicable, land and residential exception, poultry count at exactly 100, previous benefit, employment exclusions and animal care. District timings differ; Thoothukudi webpage lists 31 December but linked PDF says 17 December. Ask the department, do not infer open intake. Selection not guaranteed.", "ta": "துறை கிராமம், பயனாளர் பிரிவு, பொருந்தும் மாற்றுத்திறன் சான்று, நிலம்/குடியிருப்பு விதிவிலக்கு, சரியாக 100 கோழி, முந்தைய உதவி, பணி விலக்கு மற்றும் கால்நடை பராமரிப்பை உறுதி செய்யும். மாவட்ட தேதிகள் வேறு; தூத்துக்குடி பக்கம் 31 டிசம்பர், PDF 17 டிசம்பர். துறையில் உறுதி செய்யவும்; விண்ணப்பம் திறந்திருப்பதாக கருத வேண்டாம். தேர்வு உறுதி இல்லை.", "hi": "विभाग चयनित गांव, लाभार्थी श्रेणी और लागू दिव्यांग प्रमाण, भूमि/आवास अपवाद, ठीक 100 मुर्गियों की सीमा, पूर्व लाभ, रोजगार रोक और पशु देखभाल जाँचे। जिला तिथियाँ अलग; तूतीकोरिन पृष्ठ 31 दिसंबर, PDF 17 दिसंबर। विभाग से पूछें; आवेदन खुला होने का दावा नहीं। चयन सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
+Object.assign(VERIFIED_SCHEMES["tn-free-milch-cow"],{browseOnly:false,discoveryOnly:false,scopedScreening:true,criteria:{"state":"tamil_nadu","minAge":18,"maxAge":60,"residence":"rural","maxAnnualIncome":250000},profileChecks:SCOPED_RULE_SCHEMES["tn-free-milch-cow"],verify:["sourceRules"],verification:{"en": "Department verifies selected village, current category (portal describes transgender applicants; amended Gazette refers to rural women), land, household milch animal, fewer than 100 poultry and other excluded livestock if applicable, prior benefit, employment, animal care and allocation. BPL/SC/ST/women-headed household are priorities, not automatic approval. Current district intake must be confirmed.", "ta": "துறை தேர்ந்தெடுத்த கிராமம், நடப்பு பிரிவு (தளத்தில் திருநர், திருத்திய அரசிதழில் கிராமப் பெண்கள்), நிலம், குடும்ப கறவை கால்நடை, 100க்கு குறைவான கோழிகள் மற்றும் பொருந்தும் பிற கால்நடை விலக்கு, முந்தைய உதவி, பணி, பராமரிப்பு, ஒதுக்கீட்டை உறுதி செய்யும். BPL/SC/ST/பெண் தலைமை குடும்பம் முன்னுரிமை மட்டும். மாவட்ட விண்ணப்ப காலம் உறுதி தேவை.", "hi": "विभाग चयनित गांव, वर्तमान श्रेणी (पोर्टल ट्रांसजेंडर, संशोधित राजपत्र ग्रामीण महिला), भूमि, परिवार दुधारू पशु, 100 से कम मुर्गियाँ और लागू अन्य पशुधन रोक, पूर्व लाभ, रोजगार, देखभाल और आवंटन जाँचे। BPL/SC/ST/महिला मुखिया परिवार प्राथमिकता हैं, स्वतः स्वीकृति नहीं। जिला आवेदन अवधि पुष्टि जरूरी।"},verifiedOn:"2026-12-30"});
+
+Object.assign(SCOPED_RULE_FIELDS,{"scopeCowOtherAnimals": {"label": {"en": "Applicant has no existing livestock other than permitted poultry", "ta": "அனுமதிக்கப்பட்ட கோழி தவிர விண்ணப்பதாரரிடம் கால்நடை இல்லை", "hi": "अनुमत मुर्गियों के अलावा आवेदक के पास पशुधन नहीं"}, "q": {"en": "Do you already own cattle, goats, sheep or other livestock apart from poultry?", "ta": "கோழிகளைத் தவிர உங்களிடம் ஏற்கெனவே மாடு, ஆடு அல்லது பிற கால்நடைகள் உள்ளனவா?", "hi": "क्या आपके पास मुर्गियों के अलावा पहले से मवेशी, बकरी, भेड़ या अन्य पशुधन है?"}, "scoped": true}});
+Object.assign(SCOPED_RULE_SCHEMES["tn-free-milch-cow"],{scopeCowOtherAnimals:"no"});

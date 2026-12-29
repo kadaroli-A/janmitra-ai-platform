@@ -11119,9 +11119,43 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "section": "District notice 27 Nov–31 Dec 2026, current-year blocks",
     "checked": "2026-12-30",
     "summary": {
-      "en": "Thoothukudi district lists current-year goat scheme in Kovilpatti (333), Ottapidaram (506), Kayathar (370), Vilathikulam (420) and Pudur (356) beneficiary allocations, district notice closing 31 December 2026. Other districts list different phases and dates; no statewide open-window claim. Confirm current intake with the department.",
-      "ta": "தூத்துக்குடி மாவட்ட நடப்பு ஆண்டு ஆடு திட்டம் கோவில்பட்டி (333), ஓட்டப்பிடாரம் (506), கயத்தாறு (370), விளாத்திகுளம் (420), புதூர் (356) பயனாளி ஒதுக்கீடு; மாவட்ட அறிவிப்பு நிறைவு 31 டிசம்பர் 2026. பிற மாவட்டங்களில் வேறு கட்டம்/தேதி; மாநிலம் முழுவதும் திறந்ததாக கூறவில்லை. துறையில் நடப்பு விண்ணப்ப காலம் உறுதி.",
-      "hi": "तूतीकोरिन जिले में वर्तमान वर्ष कोविलपट्टी (333), ओट्टापिडारम (506), कायथार (370), विलाथिकुलम (420), पुदूर (356) आवंटन; जिला सूचना की अंतिम तारीख 31 दिसंबर 2026। अन्य जिलों के चरण/तारीख अलग; पूरे राज्य में खुला होने का दावा नहीं। विभाग से वर्तमान अवधि जाँचें।"
+      "en": "Thoothukudi district webpage lists 31 December 2026 for current-year Kovilpatti, Ottapidaram, Kayathar, Vilathikulam and Pudur block allocations, but the linked collector PDF says 17 December 2026. Ask the department which date governs. Do not assume intake open or a statewide date.",
+      "ta": "தூத்துக்குடி இணையப்பக்கம் கோவில்பட்டி, ஓட்டப்பிடாரம், கயத்தாறு, விளாத்திகுளம், புதூர் வட்டாரங்களுக்கு 31 டிசம்பர் 2026 எனக் காட்டுகிறது; இணைக்கப்பட்ட ஆட்சியர் PDF 17 டிசம்பர் என்கிறது. எந்த தேதி பொருந்தும் என துறையில் கேட்கவும்; விண்ணப்பம் திறந்திருப்பதாக அல்லது மாநிலத் தேதி என கருத வேண்டாம்.",
+      "hi": "तूतीकोरिन जिला पृष्ठ कोविलपट्टी, ओट्टापिडारम, कायथार, विलाथिकुलम और पुदूर के लिए 31 दिसंबर 2026 दिखाता है, पर जुड़ा कलेक्टर PDF 17 दिसंबर कहता है। विभाग से सही तिथि पूछें; खुला आवेदन या पूरे राज्य की तिथि न मानें।"
+    }
+  },
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-district-eligibility-precise",
+    "topics": [
+      "eligibility",
+      "income",
+      "apply"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3019d385eb67632a7e958e23f24bd07d7/uploads/2026/11/17957732185343.pdf",
+    "section": "Thoothukudi Collector press release, page 1",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "District press release specifies ages 18–60, destitute widow/deserted woman/transgender/woman with disability or qualifying disabled family member. Excludes landholding family, income over ₹2.5 lakh, existing livestock, prior livestock grant, and over 100 poultry. Department portal residential exceptions and exact boundary need confirmation. Linked PDF gives 17 December; district webpage gives 31 December.",
+      "ta": "மாவட்ட அறிவிப்பு வயது 18–60, ஆதரவற்ற விதவை/கைவிடப்பட்ட பெண்/திருநர்/மாற்றுத்திறன் பெண் அல்லது தகுதியான மாற்றுத்திறன் குடும்ப உறுப்பினர். நிலம், ₹2.5 லட்சம் மேல் வருமானம், கால்நடை, முந்தைய கால்நடை உதவி, 100க்கு மேல் கோழி விலக்கு. தளத்தில் குடியிருப்பு விதிவிலக்கு மற்றும் சரியான எண்ணிக்கை எல்லை உறுதி. PDF 17 டிசம்பர்; பக்கம் 31 டிசம்பர்.",
+      "hi": "जिला विज्ञप्ति आयु 18–60, निराश्रित विधवा/परित्यक्ता/ट्रांसजेंडर/दिव्यांग महिला या पात्र दिव्यांग परिवार सदस्य। भूमि, ₹2.5 लाख से अधिक आय, मौजूदा पशुधन, पूर्व पशुधन लाभ, 100 से अधिक मुर्गियाँ अपात्र। आवास अपवाद और सटीक सीमा की पुष्टि। PDF 17 दिसंबर, पृष्ठ 31 दिसंबर।"
+    }
+  },
+  {
+    "scheme": "tn-free-milch-cow",
+    "id": "milch-cow-kallakurichi-current-criteria",
+    "topics": [
+      "eligibility",
+      "income",
+      "apply"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3c7e1249ffc03eb9ded908c236bd1996d/uploads/2026/11/17956895274203.pdf",
+    "section": "Kallakurichi district cow programme notification pages 1–2",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "District notification for 2026–27 lists ages 18–60, eligible permanent resident selected village, land up to 2.5 acres, family income up to ₹2.5 lakh, fewer than 100 poultry and no existing specified livestock/milch cow, no previous listed livelihood benefit or excluded government/local body employment, monitoring/care undertaking. Confirm conflicting portal category wording and district availability.",
+      "ta": "2026–27 மாவட்ட அறிவிப்பு வயது 18–60, தேர்ந்தெடுத்த கிராம நிரந்தர குடியிருப்பு, 2.5 ஏக்கர் வரை நிலம், ₹2.5 லட்சம் வரை குடும்ப வருமானம், 100க்கு குறைவான கோழி, குறிப்பிட்ட கால்நடை/கறவை மாடு இல்லை, முந்தைய பட்டியலிட்ட உதவி அல்லது விலக்கு அரசு/உள்ளாட்சி பணி இல்லை, பராமரிப்பு உறுதிமொழி. தளப் பிரிவு வேறுபாடு மற்றும் மாவட்ட வாய்ப்பை உறுதி.",
+      "hi": "2026–27 जिला सूचना आयु 18–60, चयनित गांव स्थायी निवास, 2.5 एकड़ तक भूमि, ₹2.5 लाख तक परिवार आय, 100 से कम मुर्गियाँ और निर्दिष्ट मौजूदा पशुधन/दुधारू गाय नहीं, पूर्व सूचीबद्ध लाभ या अपवर्जित सरकारी/स्थानीय नौकरी नहीं, देखभाल वचन। पोर्टल श्रेणी व जिला उपलब्धता की पुष्टि।"
     }
   }
 ];
