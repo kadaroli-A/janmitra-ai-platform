@@ -1773,7 +1773,7 @@ const CIVIC_RESULT_COPY = {
 };
 function relevantMissingSchemes() {
     return (analysisResults?.needsInfo || []).filter(({scheme,result}) =>
-        !scheme.browseOnly && !scheme.discoveryOnly && result.match_fields.some(field => field !== 'age') &&
+        !scheme.browseOnly && !scheme.discoveryOnly && !scheme.scopedScreening && result.match_fields.some(field => field !== 'age') &&
         answerableMissingFields(result).length > 0);
 }
 function makeResultSummary(entries, lang) {
@@ -2114,7 +2114,7 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     if (typeof makeSchemeCheckCatalog === 'function') container.appendChild(makeSchemeCheckCatalog(lang));
     const credits = makeImageCredits(lang, entries.map(entry => entry.scheme));
     if (credits) container.appendChild(credits);
-    const fields = [...new Set(analysisResults.needsInfo.flatMap(({ result }) => answerableMissingFields(result)))];
+    const fields = [...new Set(analysisResults.needsInfo.filter(e=>!e.scheme.scopedScreening).flatMap(({ result }) => answerableMissingFields(result)))];
     if (fields.length) {
         const missing = document.createElement('p');
         missing.id = 'eligibility-missing-info';

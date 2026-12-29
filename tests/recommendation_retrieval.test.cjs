@@ -520,3 +520,17 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
   assert.equal(assess('vidiyal-payanam',{state:'Tamil Nadu',gender:'female',scopeBusIdentity:'yes',scopeOrdinaryBus:'no'},lang).status,'not_eligible');
  }
 });
+
+test('every new scoped Tamil question has original and both playable variant assets',()=>{
+ const fields=read('SCOPED_RULE_FIELDS');
+ assert.equal(Object.keys(fields).length,39);
+ for(const [id,field] of Object.entries(fields)){
+  const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
+  assert.ok(url?.includes('scope-'),id);
+  const file='frontend/'+url.split('?')[0];
+  const a=file.replace('/ta/','/ta-a/'),b=file.replace('/ta/','/ta-b/');
+  assert.ok(fs.statSync(file).size>1000,id);
+  assert.deepEqual(fs.readFileSync(file),fs.readFileSync(a),id);
+  assert.notDeepEqual(fs.readFileSync(a),fs.readFileSync(b),id);
+ }
+});

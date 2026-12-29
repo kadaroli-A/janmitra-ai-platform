@@ -91,4 +91,28 @@ with sync_playwright() as p:
     assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
     assert dlg.locator(".scheme-check-question[data-field=scopeOwnIncome300k]").count()==0
     assert page.evaluate("analysisResults") is None
-    b.close();print("PASS DAPS: unemployed route does not ask income; private high income rejected")
+    page.close();print("PASS DAPS: unemployed route does not ask income; private high income rejected")
+    # Tamil B must speak the newly added question with no usable native voice.
+    page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+    page.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel:()=>{},speak:()=>{throw Error('Unexpected native voice')}}})")
+    page.goto(BASE,wait_until="domcontentloaded")
+    page.locator("#lang-card-ta").click()
+    page.locator("#tamil-voice-tone").select_option("b")
+    page.locator("#home-official-scheme > details > summary").click()
+    cat=page.locator("#local-scheme-catalog")
+    cat.locator("input[type=search]").fill("Free Bicycle for Class XI Students")
+    assert cat.locator(".catalog-card").count()==1
+    cat.locator(".catalog-application-guide > summary").click()
+    cat.locator(".scheme-specific-check-button").click()
+    dlg=page.locator("#scheme-specific-check[open]")
+    dlg.locator("#scheme-check-answer").select_option("student")
+    dlg.locator(".scheme-check-confirm").click()
+    dlg.locator("#scheme-check-answer").select_option("Tamil Nadu")
+    dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="scopeClassXI"
+    dlg.locator(".scheme-check-listen").click()
+    page.wait_for_function("currentAudio?.src.includes('/ta-b/scope-scopeclassxi.mp3') && currentAudio.currentTime>0.15 && !currentAudio.paused",timeout=15000)
+    dlg.locator(".scheme-check-stop").click()
+    assert page.evaluate("currentAudio===null")
+    b.close();print("PASS real Tamil B local audio for new scheme question and Stop")

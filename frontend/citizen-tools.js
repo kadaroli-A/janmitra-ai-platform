@@ -59,7 +59,7 @@ function makeSmartFollowUp(lang) {
     // original decision bucket so an optional question cannot jump ahead.
     const order = new Map(Object.keys(VERIFIED_SCHEMES).map((id,i)=>[id,i]));
     const originalOrder = (a,b) => (order.get(a.id)??Infinity)-(order.get(b.id)??Infinity);
-    const matched = personalizedSchemes();
+    const matched = personalizedSchemes().filter(e=>!e.scheme.scopedScreening);
     const followupEntries = [
         ...relevantMissingSchemes().slice().sort(originalOrder),
         ...matched.filter(e=>e.result.status==='eligible').sort(originalOrder),

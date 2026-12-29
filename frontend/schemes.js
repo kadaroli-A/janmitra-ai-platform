@@ -1887,9 +1887,9 @@ Object.assign(SCOPED_RULE_FIELDS,{
       "hi": "वर्तमान रोजगार"
     },
     "q": {
-      "en": "Which describes your current employment?",
-      "ta": "உங்கள் தற்போதைய வேலை நிலை எது?",
-      "hi": "आपका वर्तमान रोजगार कौन-सा है?"
+      "en": "Which describes your current employment: unemployed, private employee, self-employed or other?",
+      "ta": "உங்கள் வேலை நிலை எது? வேலையில்லாதவர், தனியார் ஊழியர், சுயதொழில் அல்லது பிற வேலை?",
+      "hi": "आपका वर्तमान रोजगार कौन-सा है: बेरोजगार, निजी कर्मचारी, स्वरोजगार या अन्य?"
     },
     "scoped": true,
     "options": {
