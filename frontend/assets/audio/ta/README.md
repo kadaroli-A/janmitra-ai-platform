@@ -34,3 +34,8 @@ speaker 2. No paid calls and no applicant data. Existing original clips unchange
 Further screening: 11 additional Tamil questions for pension, disability employment
 and education checks, generated with the same pinned local model, license and
 speaker variants; each validated for actual non-silent audio.
+
+Third screening batch: 11 Tamil prompts for TABCEDCO enterprise loans and
+certified high-support caregiver assistance. Same pinned local Piper model,
+CC BY-SA attribution and two speaker variants. All 22 clips decoded and
+non-silent; no metered services and no applicant data.

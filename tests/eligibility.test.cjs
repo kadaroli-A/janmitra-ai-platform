@@ -382,12 +382,13 @@ test('Dec 24 worker, ADW and irrigation guides cannot infer eligibility', () => 
     assert.match(read('SCHEME_GUIDES["tn-adw-occupational-tools"].documents.en[0]'),/training/);
 });
 
-test('new TABCEDCO loans and hostel assistance remain browse-only and substantively distinct', () => {
+test('TABCEDCO loans require verified scheme-specific criteria; hostel assistance stays browse-only', () => {
     const ids=['tn-tabcedco-individual','tn-tabcedco-group','tn-tabcedco-milch','tn-bc-welfare-hostels','tn-adw-welfare-hostels','tn-yasasvi-prematric-girls'];
     for(const id of ids) {
         for(const occupation of ['farmer','worker','student']) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:25,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,'catalog_only',id);
+            assert.equal(r.status,id.startsWith('tn-tabcedco-')?'need_more_info':'catalog_only',id);
+            assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }
     }

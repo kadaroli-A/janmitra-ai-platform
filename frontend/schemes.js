@@ -2237,3 +2237,179 @@ Object.assign(VERIFIED_SCHEMES["rj-palanhar"], {
   "verifiedOn": "2026-12-29",
   "statusSourceUrl": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402191521248425.pdf#page=2"
 });
+
+// Third verified screening batch: eligibility screening only, official loan/caregiver approval remains mandatory.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeTabFamilyLoanClear": {
+    "label": {
+      "en": "One loan per family",
+      "ta": "குடும்பத்திற்கு ஒரு கடன்",
+      "hi": "परिवार में एक ऋण"
+    },
+    "q": {
+      "en": "Is this the only TABCEDCO loan sought by your family, with no other family member receiving one?",
+      "ta": "குடும்பத்தில் மற்றொருவர் TABCEDCO கடன் பெறாமல், இந்தக் கடன் மட்டும் கோருகிறீர்களா?",
+      "hi": "क्या परिवार में कोई अन्य सदस्य TABCEDCO ऋण नहीं ले रहा और केवल यही ऋण माँगा जा रहा है?"
+    },
+    "scoped": true
+  },
+  "scopeTabOneScheme": {
+    "label": {
+      "en": "One loan scheme at a time",
+      "ta": "ஒரு நேரத்தில் ஒரு கடன் திட்டம்",
+      "hi": "एक समय में एक ऋण योजना"
+    },
+    "q": {
+      "en": "Are you applying under only this TABCEDCO loan scheme, not another scheme at the same time?",
+      "ta": "ஒரே நேரத்தில் வேறு TABCEDCO கடன் திட்டத்தில் இல்லாமல் இந்தத் திட்டத்தில் மட்டும் விண்ணப்பிக்கிறீர்களா?",
+      "hi": "क्या आप एक ही समय में दूसरी TABCEDCO ऋण योजना के बजाय केवल इस योजना में आवेदन कर रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeTabIncomeActivity": {
+    "label": {
+      "en": "Income-generating activity",
+      "ta": "வருமானம் தரும் தொழில்",
+      "hi": "आय अर्जक गतिविधि"
+    },
+    "q": {
+      "en": "Do you plan to use this loan for an income-generating trade or business?",
+      "ta": "வருமானம் தரும் தொழில் அல்லது வணிகத்துக்கு இந்தக் கடனைப் பயன்படுத்தத் திட்டமிடுகிறீர்களா?",
+      "hi": "क्या आप इस ऋण का उपयोग आय अर्जक काम या व्यवसाय में करेंगे?"
+    },
+    "scoped": true
+  },
+  "scopeTabSHG": {
+    "label": {
+      "en": "Self-help group membership",
+      "ta": "சுய உதவிக்குழு உறுப்பினர்",
+      "hi": "स्वयं सहायता समूह सदस्य"
+    },
+    "q": {
+      "en": "Are you applying as a member of a self-help group?",
+      "ta": "சுய உதவிக்குழு உறுப்பினராக விண்ணப்பிக்கிறீர்களா?",
+      "hi": "क्या आप स्वयं सहायता समूह के सदस्य के रूप में आवेदन कर रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeTabSHGSize": {
+    "label": {
+      "en": "Group has at most 20 members",
+      "ta": "குழுவில் 20 பேர் வரை",
+      "hi": "समूह में अधिकतम 20 सदस्य"
+    },
+    "q": {
+      "en": "Does your self-help group have 20 or fewer members?",
+      "ta": "உங்கள் சுய உதவிக்குழுவில் 20 அல்லது அதற்குக் குறைவான உறுப்பினர்கள் உள்ளனரா?",
+      "hi": "क्या आपके स्वयं सहायता समूह में 20 या कम सदस्य हैं?"
+    },
+    "scoped": true
+  },
+  "scopeTabSHGAge": {
+    "label": {
+      "en": "Group at least six months old",
+      "ta": "குழு குறைந்தது ஆறு மாதம்",
+      "hi": "समूह कम से कम छह माह पुराना"
+    },
+    "q": {
+      "en": "Has your self-help group existed for at least six months?",
+      "ta": "உங்கள் சுய உதவிக்குழு தொடங்கி குறைந்தது ஆறு மாதங்கள் ஆகிவிட்டதா?",
+      "hi": "क्या आपके स्वयं सहायता समूह को बने कम से कम छह महीने हुए हैं?"
+    },
+    "scoped": true
+  },
+  "scopeTabSHGShare": {
+    "label": {
+      "en": "At least 60% BC/MBC/DNC membership",
+      "ta": "குழுவில் குறைந்தது 60% BC/MBC/DNC",
+      "hi": "समूह में कम से कम 60% BC/MBC/DNC"
+    },
+    "q": {
+      "en": "Do at least 60 percent of your group members belong to BC, MBC or DNC communities?",
+      "ta": "குழு உறுப்பினர்களில் குறைந்தது 60 சதவீதம் BC, MBC அல்லது DNC பிரிவைச் சேர்ந்தவர்களா?",
+      "hi": "क्या समूह के कम से कम 60 प्रतिशत सदस्य BC, MBC या DNC वर्ग से हैं?"
+    },
+    "scoped": true
+  },
+  "scopeTabMilkMember": {
+    "label": {
+      "en": "Milk producers society member",
+      "ta": "பால் உற்பத்தியாளர் சங்க உறுப்பினர்",
+      "hi": "दुग्ध उत्पादक समिति सदस्य"
+    },
+    "q": {
+      "en": "Are you a member of a Tamil Nadu milk producers society?",
+      "ta": "தமிழ்நாடு பால் உற்பத்தியாளர் கூட்டுறவுச் சங்க உறுப்பினரா?",
+      "hi": "क्या आप तमिलनाडु दुग्ध उत्पादक समिति के सदस्य हैं?"
+    },
+    "scoped": true
+  },
+  "scopeTabDairySkill": {
+    "label": {
+      "en": "Basic dairy knowledge",
+      "ta": "அடிப்படை பால் பண்ணை அறிவு",
+      "hi": "डेयरी का बुनियादी ज्ञान"
+    },
+    "q": {
+      "en": "Do you have basic dairy farming knowledge and plan to buy at most two milch animals?",
+      "ta": "பால் பண்ணை அடிப்படை அறிவும் அதிகபட்சம் இரண்டு கறவை மாடுகள் வாங்கும் திட்டமும் உள்ளதா?",
+      "hi": "क्या आपको डेयरी का बुनियादी ज्ञान है और अधिकतम दो दुधारू पशु खरीदने की योजना है?"
+    },
+    "scoped": true
+  },
+  "scopeHighSupportCertificate": {
+    "label": {
+      "en": "Certified high support need",
+      "ta": "அதிக உதவி தேவை சான்று",
+      "hi": "उच्च सहायता आवश्यकता का प्रमाण"
+    },
+    "q": {
+      "en": "Has the official Assessment Board certified the person needing care as having high support needs?",
+      "ta": "பராமரிப்பு தேவைப்படும் நபருக்கு அதிக உதவி தேவை என அரசு மதிப்பீட்டுக் குழு சான்றளித்துள்ளதா?",
+      "hi": "क्या आधिकारिक मूल्यांकन बोर्ड ने देखभाल वाले व्यक्ति की उच्च सहायता आवश्यकता प्रमाणित की है?"
+    },
+    "scoped": true
+  },
+  "scopeHighSupportCare": {
+    "label": {
+      "en": "Caregiver assistance route",
+      "ta": "பராமரிப்பாளர் உதவி வழி",
+      "hi": "देखभालकर्ता सहायता मार्ग"
+    },
+    "q": {
+      "en": "Are you seeking assistance for a caregiver supporting this person?",
+      "ta": "இந்த நபருக்கு உதவும் பராமரிப்பாளருக்கான உதவி கோருகிறீர்களா?",
+      "hi": "क्या आप इस व्यक्ति की देखभाल करने वाले के लिए सहायता चाहते हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-tabcedco-individual": {
+    "scopeTabFamilyLoanClear": "yes",
+    "scopeTabOneScheme": "yes",
+    "bcCommunity": "yes",
+    "scopeTabIncomeActivity": "yes"
+  },
+  "tn-tabcedco-group": {
+    "scopeTabFamilyLoanClear": "yes",
+    "scopeTabOneScheme": "yes",
+    "scopeTabSHG": "yes",
+    "scopeTabSHGSize": "yes",
+    "scopeTabSHGAge": "yes",
+    "scopeTabSHGShare": "yes",
+    "scopeTabIncomeActivity": "yes"
+  },
+  "tn-tabcedco-milch": {
+    "scopeTabFamilyLoanClear": "yes",
+    "scopeTabOneScheme": "yes",
+    "bcCommunity": "yes",
+    "scopeTabMilkMember": "yes",
+    "scopeTabDairySkill": "yes"
+  },
+  "tn-high-support-caregiver": {
+    "scopeHighSupportCertificate": "yes",
+    "scopeHighSupportCare": "yes"
+  }
+});
+for(const id of ["tn-tabcedco-individual", "tn-tabcedco-group", "tn-tabcedco-milch", "tn-high-support-caregiver"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});if(id.startsWith("tn-tabcedco"))s.criteria={state:"tamil_nadu",minAge:18,maxAge:60,maxAnnualIncome:500000};}

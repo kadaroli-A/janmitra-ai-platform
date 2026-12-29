@@ -137,5 +137,16 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "தற்போது பள்ளி அல்லது கல்லூரியில் முறையாகப் படிக்கிறீர்களா?": "assets/audio/ta/scope-scopecurrentlystudent.mp3?v=20261229scoped",
   "தற்போது அரசு, தனியார் வேலை அல்லது சுயதொழில் செய்கிறீர்களா?": "assets/audio/ta/scope-scopecurrentlyemployed.mp3?v=20261229scoped",
   "45 வயதுக்கு மேற்பட்டவரா?": "assets/audio/ta/scope-scopeageover45.mp3?v=20261229scoped",
-  "தற்போது மாற்றுத்திறனாளர் ஓய்வூதியம் பெறுகிறீர்களா?": "assets/audio/ta/scope-scopedisabilitypensionnow.mp3?v=20261229scoped"
+  "தற்போது மாற்றுத்திறனாளர் ஓய்வூதியம் பெறுகிறீர்களா?": "assets/audio/ta/scope-scopedisabilitypensionnow.mp3?v=20261229scoped",
+  "குடும்பத்தில் மற்றொருவர் TABCEDCO கடன் பெறாமல், இந்தக் கடன் மட்டும் கோருகிறீர்களா?": "assets/audio/ta/scope-scopetabfamilyloanclear.mp3?v=20261229scoped",
+  "ஒரே நேரத்தில் வேறு TABCEDCO கடன் திட்டத்தில் இல்லாமல் இந்தத் திட்டத்தில் மட்டும் விண்ணப்பிக்கிறீர்களா?": "assets/audio/ta/scope-scopetabonescheme.mp3?v=20261229scoped",
+  "வருமானம் தரும் தொழில் அல்லது வணிகத்துக்கு இந்தக் கடனைப் பயன்படுத்தத் திட்டமிடுகிறீர்களா?": "assets/audio/ta/scope-scopetabincomeactivity.mp3?v=20261229scoped",
+  "சுய உதவிக்குழு உறுப்பினராக விண்ணப்பிக்கிறீர்களா?": "assets/audio/ta/scope-scopetabshg.mp3?v=20261229scoped",
+  "உங்கள் சுய உதவிக்குழுவில் 20 அல்லது அதற்குக் குறைவான உறுப்பினர்கள் உள்ளனரா?": "assets/audio/ta/scope-scopetabshgsize.mp3?v=20261229scoped",
+  "உங்கள் சுய உதவிக்குழு தொடங்கி குறைந்தது ஆறு மாதங்கள் ஆகிவிட்டதா?": "assets/audio/ta/scope-scopetabshgage.mp3?v=20261229scoped",
+  "குழு உறுப்பினர்களில் குறைந்தது 60 சதவீதம் BC, MBC அல்லது DNC பிரிவைச் சேர்ந்தவர்களா?": "assets/audio/ta/scope-scopetabshgshare.mp3?v=20261229scoped",
+  "தமிழ்நாடு பால் உற்பத்தியாளர் கூட்டுறவுச் சங்க உறுப்பினரா?": "assets/audio/ta/scope-scopetabmilkmember.mp3?v=20261229scoped",
+  "பால் பண்ணை அடிப்படை அறிவும் அதிகபட்சம் இரண்டு கறவை மாடுகள் வாங்கும் திட்டமும் உள்ளதா?": "assets/audio/ta/scope-scopetabdairyskill.mp3?v=20261229scoped",
+  "பராமரிப்பு தேவைப்படும் நபருக்கு அதிக உதவி தேவை என அரசு மதிப்பீட்டுக் குழு சான்றளித்துள்ளதா?": "assets/audio/ta/scope-scopehighsupportcertificate.mp3?v=20261229scoped",
+  "இந்த நபருக்கு உதவும் பராமரிப்பாளருக்கான உதவி கோருகிறீர்களா?": "assets/audio/ta/scope-scopehighsupportcare.mp3?v=20261229scoped"
 });

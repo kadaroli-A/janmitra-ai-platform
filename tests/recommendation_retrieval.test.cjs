@@ -339,7 +339,7 @@ test('disability maintenance, caregiver, air-bed, education and reader guidance 
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),id!=='tn-visual-reader-allowance');
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-visual-reader-allowance','tn-high-support-caregiver'].includes(id));
  }
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-disability-maintenance-conflict").summary.en'),/inclusive thresholds/);
  assert.match(read('SCHEME_GUIDES["tn-disability-maintenance"].documents.en.join(" ")'),/joint bank passbook/);
@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('twenty-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('twenty-five newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,21);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),90);
+ assert.equal(Object.keys(rules).length,25);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),94);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -523,7 +523,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,50);
+ assert.equal(Object.keys(fields).length,61);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -612,4 +612,22 @@ test('all 172 catalogue schemes now have localized official evidence; last seven
  assert.match(g('rj-palanhar').documents.en.join(),/orphan death/);
  assert.match(evidence.find(x=>x.id==='ml-cm-window').summary.en,/extension/);
  assert.match(evidence.find(x=>x.id==='jh-ms-benefit').summary.en,/2,500/);
+});
+
+test('TABCEDCO schemes ask different group and dairy facts; no automatic loan or caregiver approval',()=>{
+ const base={state:'Tamil Nadu',age:60,annualFamilyIncome:500000,scopeTabFamilyLoanClear:'yes',scopeTabOneScheme:'yes',scopeTabIncomeActivity:'yes'};
+ for(const lang of ['en','ta','hi']){
+  const a=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+  assert.equal(a('tn-tabcedco-individual',{...base,bcCommunity:'yes'}).status,'verify_official');
+  assert.equal(a('tn-tabcedco-individual',{...base,bcCommunity:'no'}).status,'not_eligible');
+  assert.equal(a('tn-tabcedco-individual',{...base,bcCommunity:'yes',annualFamilyIncome:500001}).status,'not_eligible');
+  const group={...base,bcCommunity:'no',scopeTabSHG:'yes',scopeTabSHGSize:'yes',scopeTabSHGAge:'yes',scopeTabSHGShare:'yes'};
+  assert.equal(a('tn-tabcedco-group',group).status,'verify_official');
+  assert.equal(a('tn-tabcedco-group',{...group,scopeTabSHGShare:'no'}).status,'not_eligible');
+  assert.equal(a('tn-tabcedco-group',{...group,scopeTabSHGAge:'unsure'}).status,'need_more_info');
+  assert.equal(a('tn-tabcedco-milch',{...base,bcCommunity:'yes',scopeTabDairySkill:'yes'}).status,'need_more_info');
+  assert.equal(a('tn-tabcedco-milch',{...base,bcCommunity:'yes',scopeTabDairySkill:'yes',scopeTabMilkMember:'yes'}).status,'verify_official');
+  assert.equal(a('tn-high-support-caregiver',{state:'Tamil Nadu',age:25,scopeDisability80:'yes',scopeHighSupportCare:'yes'}).status,'need_more_info');
+  assert.equal(a('tn-high-support-caregiver',{state:'Tamil Nadu',age:25,scopeHighSupportCertificate:'yes',scopeHighSupportCare:'yes'}).status,'verify_official');
+ }
 });

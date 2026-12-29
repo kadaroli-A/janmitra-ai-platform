@@ -10075,5 +10075,71 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ராஜஸ்தான் SSO Palanhaar அல்லது e-Mitra. புதிய/புதுப்பிப்பு, பாதுகாவலர், குழந்தை பதிவு, பிரிவுச் சான்று அளித்து ஒப்புகை; குறை திருத்தம், புதுப்பிப்பு விதி பின்பற்றவும்.",
       "hi": "राजस्थान SSO पालनहार या ई-मित्र से नया/नवीनीकरण, पालक-बच्चे रिकॉर्ड और श्रेणी प्रमाण दें, पावती रखें; आपत्ति व नवीनीकरण निर्देश अपनाएँ।"
     }
+  },
+  {
+    "scheme": "tn-tabcedco-individual",
+    "id": "tab-ils-screen",
+    "topics": [
+      "eligibility",
+      "income",
+      "age"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+    "section": "Current Eligibility Criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age 18–60, BC/MBC/DNC community, family income up to ₹5 lakh, one loan per family and one scheme at a time, income-generating activity. Bank decides sanction.",
+      "ta": "18–60 வயது, BC/MBC/DNC, குடும்ப ஆண்டு வருமானம் ₹5 லட்சம் வரை, குடும்பத்திற்கு ஒரு கடன், ஒரே நேரத்தில் ஒரு திட்டம், வருமானத் தொழில். வங்கி ஒப்புதல் தேவை.",
+      "hi": "18–60 वर्ष, BC/MBC/DNC, परिवार आय ₹5 लाख तक, परिवार में एक ऋण और एक समय एक योजना, आय अर्जक गतिविधि। बैंक मंजूरी आवश्यक।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-group",
+    "id": "tab-gls-screen",
+    "topics": [
+      "eligibility",
+      "income",
+      "age"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/GLS",
+    "section": "Group formation and grading",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "SHG at most 20 members, age of group at least six months, at least 60% members BC/MBC/DNC; other communities may join qualifying groups. Project Officer grading and official loan sanction required.",
+      "ta": "குழுவில் 20 பேர் வரை, குறைந்தது ஆறு மாதம், BC/MBC/DNC குறைந்தது 60%; பொருந்தும் குழுவில் பிற பிரிவும் சேரலாம். திட்ட அதிகாரி தரமதிப்பீடு, கடன் ஒப்புதல் தேவை.",
+      "hi": "समूह अधिकतम 20, कम से कम छह माह पुराना, BC/MBC/DNC कम से कम 60%; पात्र समूह में अन्य वर्ग भी। परियोजना अधिकारी ग्रेडिंग व ऋण मंजूरी जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-milch",
+    "id": "tab-milch-screen",
+    "topics": [
+      "eligibility",
+      "income",
+      "age"
+    ],
+    "url": "https://tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH",
+    "section": "Membership and dairy knowledge",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Milk producers society members with basic dairy knowledge, recommended by the union/federation for up to two animals; general age, family income, community and one-loan limits apply.",
+      "ta": "பால் சங்க உறுப்பினர், அடிப்படை பால் பண்ணை அறிவு, சங்கம்/இணையம் பரிந்துரை, இரண்டு கறவை மாடுகள் வரை; பொதுவான வயது, வருமானம், பிரிவு, ஒரே கடன் விதி.",
+      "hi": "दुग्ध समिति सदस्य, बुनियादी डेयरी ज्ञान, संघ की सिफारिश पर अधिकतम दो पशु; सामान्य आयु, परिवार आय, वर्ग और एक ऋण शर्त लागू।"
+    }
+  },
+  {
+    "scheme": "tn-high-support-caregiver",
+    "id": "tn-high-support-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=65",
+    "section": "Policy Note §16.2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Caregiver assistance depends on official Assessment Board certification of high support needs. A self-reported disability percentage alone does not establish eligibility.",
+      "ta": "அதிக உதவி தேவையென அரசு மதிப்பீட்டுக் குழு சான்று அவசியம். சுயமாகக் கூறும் மாற்றுத்திறன் சதவீதம் மட்டும் தகுதியை உறுதி செய்யாது.",
+      "hi": "देखभाल सहायता के लिए उच्च सहायता आवश्यकता का आधिकारिक मूल्यांकन बोर्ड प्रमाण चाहिए; केवल स्वयं बताया दिव्यांगता प्रतिशत पर्याप्त नहीं।"
+    }
   }
 ];
