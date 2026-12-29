@@ -311,7 +311,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),172);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),173);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {

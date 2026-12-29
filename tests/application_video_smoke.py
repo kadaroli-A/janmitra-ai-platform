@@ -20,6 +20,7 @@ SOURCES={
     'pm-surya-ghar':'https://www.youtube.com/watch?v=ybAm15bn6ok',
     'pm-employment-generation':'https://www.youtube.com/watch?v=7ngtHGNQvcM',
     'pm-vishwakarma':'https://www.youtube.com/watch?v=eDbqRJLA7yA',
+    'pm-fasal-bima':'https://pmfby.gov.in/lms/',
 }
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('JANMITRA_TEST_CHROMIUM'),args=['--no-sandbox','--disable-gpu'])
@@ -163,5 +164,5 @@ with sync_playwright() as p:
         assert card.locator('.application-video-guide,video,iframe').count()==0
         assert len(requests)==before
         page.close()
-        print(f'PASS {lang}: NSP source MP4 + YouTube routing; thirteen source mappings including localized official PM Vishwakarma, no invented video, opt-in media, mobile order and navigation cleanup')
+        print(f'PASS {lang}: NSP source MP4 + YouTube routing; fourteen source mappings including localized official PM Vishwakarma, no invented video, opt-in media, mobile order and navigation cleanup')
     browser.close()

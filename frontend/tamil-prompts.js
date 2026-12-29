@@ -381,5 +381,9 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "தொகுப்பை விற்காமல் வாடகைக்கு விடாமல் உங்கள் வீட்டிலேயே பயன்படுத்துவீர்களா?": "assets/audio/ta/scope-scopegardenhomeuse.mp3?v=20261229scoped",
   "விண்ணப்பதாரருக்குச் சொந்த ஆதார், தனிப்பட்ட கைபேசி எண் உள்ளதா?": "assets/audio/ta/scope-scopegardenowncontact.mp3?v=20261229scoped",
   "எந்தத் தோட்டத் தொகுப்பு வேண்டும்?": "assets/audio/ta/scope-scopegardenkit.mp3?v=20261229scoped",
-  "மாடித்தோட்டம் அல்லது மைக்ரோகிரீன்ஸ் தொகுப்புக்கு ஏற்கெனவே விண்ணப்பித்தீர்களா?": "assets/audio/ta/scope-scopegardenprereq.mp3?v=20261229scoped"
+  "மாடித்தோட்டம் அல்லது மைக்ரோகிரீன்ஸ் தொகுப்புக்கு ஏற்கெனவே விண்ணப்பித்தீர்களா?": "assets/audio/ta/scope-scopegardenprereq.mp3?v=20261229scoped",
+  "பயிரில் பொருளாதாரப் பங்கு கொண்ட விவசாயி, குத்தகை அல்லது பங்குச் சாகுபடியாளரா?": "assets/audio/ta/scope-scopecropinsurable.mp3?v=20261229scoped",
+  "நடப்பு PMFBY அரசு பருவ அறிவிப்பில் உங்கள் பயிரும் பகுதியும் உள்ளதா?": "assets/audio/ta/scope-scopecropnotified.mp3?v=20261229scoped",
+  "இந்தப் பயிர், பகுதிக்கான அரசு பதிவுக் காலம் இன்னும் திறந்துள்ளதா?": "assets/audio/ta/scope-scopecropwithin.mp3?v=20261229scoped",
+  "மாநிலம் கோரும் நிலம், குத்தகை அல்லது சாகுபடி மற்றும் விதைப்பு ஆதாரம் அளிக்க முடியுமா?": "assets/audio/ta/scope-scopecropproof.mp3?v=20261229scoped"
 });

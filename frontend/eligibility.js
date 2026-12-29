@@ -764,6 +764,12 @@ function checkEligibility(profile, scheme, lang) {
         }
     }
 
+    if(scheme.id==='pm-fasal-bima'&&scheme.scopedScreening){
+        // Missing paperwork may be obtained through the applicable official route.
+        const proof=profile.scopeCropProof;
+        check('scopeCropProof',proof==='yes',proof==='yes',null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

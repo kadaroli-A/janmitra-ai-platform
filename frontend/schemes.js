@@ -6863,3 +6863,61 @@ Object.assign(SCOPED_RULE_FIELDS,{
 });
 Object.assign(SCOPED_RULE_SCHEMES,{"tn-vetri-illatharasi-home-garden":{"scopeGardenResident":"yes","scopeGardenHomeUse":"yes"}});
 Object.assign(VERIFIED_SCHEMES["tn-vetri-illatharasi-home-garden"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-vetri-illatharasi-home-garden"],verify:["sourceRules"],statusSourceUrl:"https://tnhorticulture.tn.gov.in/kit/public/page/terms?lang=en",verification:{"en": "Official terms require permanent Tamil Nadu residence, own Aadhaar and personal mobile (never enter them in JanMitra), and own-home use without sale, rent or transfer. Shade-net terms require a previous terrace/microgreens application while the home page says recipients only; application without receipt must be reviewed, not automatically approved. Each kit per-Aadhaar limit and block quota must be checked on the official portal; registrations stop when the block target is reached. The department verifies each registration, and payment is not guaranteed allotment. Beneficiary contribution and platform fee are payable on the official portal; kit collection in person. No gender or income restriction is specified in the portal terms; do not infer one.", "ta": "அரசு விதி: தமிழ்நாடு நிரந்தர வசிப்பு, சொந்த ஆதார், கைபேசி (JanMitraவில் அளிக்க வேண்டாம்), சொந்த வீட்டுப் பயன்பாடு; விற்பனை, வாடகை, மாற்றம் கூடாது. நிழல்வலைக்கு முன் மாடித்தோட்டம்/மைக்ரோகிரீன்ஸ் விண்ணப்பம் என விதி; முகப்பு பெற்றவர்களுக்கு மட்டும் என்கிறது. விண்ணப்பித்து பெறாதவர்கள் அலுவலர் உறுதி. ஆதார் ஒன்றுக்கான வரம்பு, வட்டார ஒதுக்கீடு அரசு தளத்தில் உறுதி; இலக்கு எட்டினால் பதிவு நிற்கும். துறை சரிபார்க்கும்; பணம் செலுத்தினால் ஒதுக்கீடு உறுதி அல்ல. அரசு தளத்தில் பங்களிப்பு/சேவைக் கட்டணம்; நேரில் பெறவும். இவ்விதிகளில் பாலினம் அல்லது வருமான வரம்பு இல்லை; ஊகிக்க வேண்டாம்.", "hi": "सरकारी शर्तें: तमिलनाडु स्थायी निवास, अपना आधार व निजी मोबाइल (JanMitra में नंबर न दें), अपने घर में उपयोग, बिक्री/किराया/हस्तांतरण नहीं। शर्त में पहले छत/माइक्रोग्रीन्स आवेदन, मुखपृष्ठ में प्राप्तकर्ता ही। आवेदन किया पर नहीं मिली तो अधिकारी पुष्टि। आधार-प्रति किट सीमा व ब्लॉक कोटा सरकारी पोर्टल पर जाँचें; लक्ष्य पूरा होने पर पंजीकरण बंद। विभाग सत्यापन करता है; भुगतान आवंटन की गारंटी नहीं। सरकारी पोर्टल पर अंशदान व मंच शुल्क; किट स्वयं लें। शर्तों में लिंग या आय सीमा नहीं बताई गई; अनुमान न लगाएँ।"},verifiedOn:"2026-12-30"});
+
+// PMFBY: notified crop/area/season and insurable interest; not individual coverage confirmation.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeCropInsurable": {
+    "label": {
+      "en": "Farmer with financial interest in crop",
+      "ta": "பயிரில் பொருளாதார இழப்பு உரிமை உள்ள விவசாயி",
+      "hi": "फसल में आर्थिक बीमा हित वाला किसान"
+    },
+    "q": {
+      "en": "Do you grow or plan to grow a crop as a farmer, tenant or sharecropper with a financial stake in it?",
+      "ta": "பயிரில் பொருளாதாரப் பங்கு கொண்ட விவசாயி, குத்தகை அல்லது பங்குச் சாகுபடியாளரா?",
+      "hi": "क्या आप फसल में आर्थिक हित वाले किसान, किरायेदार या बटाईदार हैं?"
+    },
+    "scoped": true
+  },
+  "scopeCropNotified": {
+    "label": {
+      "en": "Notified crop, area and season",
+      "ta": "அறிவிக்கப்பட்ட பயிர், பகுதி, பருவம்",
+      "hi": "अधिसूचित फसल, क्षेत्र व मौसम"
+    },
+    "q": {
+      "en": "Is your crop and area listed in the current official PMFBY season notification?",
+      "ta": "நடப்பு PMFBY அரசு பருவ அறிவிப்பில் உங்கள் பயிரும் பகுதியும் உள்ளதா?",
+      "hi": "क्या आपकी फसल और क्षेत्र वर्तमान सरकारी PMFBY मौसम अधिसूचना में हैं?"
+    },
+    "scoped": true
+  },
+  "scopeCropWithin": {
+    "label": {
+      "en": "Current enrolment period",
+      "ta": "நடப்பு பதிவுக் காலம்",
+      "hi": "वर्तमान नामांकन अवधि"
+    },
+    "q": {
+      "en": "Is the official enrolment period still open for this crop and area?",
+      "ta": "இந்தப் பயிர், பகுதிக்கான அரசு பதிவுக் காலம் இன்னும் திறந்துள்ளதா?",
+      "hi": "क्या इस फसल व क्षेत्र की सरकारी नामांकन अवधि अभी खुली है?"
+    },
+    "scoped": true
+  },
+  "scopeCropProof": {
+    "label": {
+      "en": "State-accepted crop and cultivation proof",
+      "ta": "மாநிலம் ஏற்கும் பயிர்/சாகுபடி சான்று",
+      "hi": "राज्य-मान्य फसल व खेती प्रमाण"
+    },
+    "q": {
+      "en": "Can you provide the state-required land, tenancy or cultivation and sowing proof?",
+      "ta": "மாநிலம் கோரும் நிலம், குத்தகை அல்லது சாகுபடி மற்றும் விதைப்பு ஆதாரம் அளிக்க முடியுமா?",
+      "hi": "क्या आप राज्य द्वारा माँगा भूमि, किराया या खेती व बुवाई प्रमाण दे सकते हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"pm-fasal-bima":{"scopeCropInsurable":"yes","scopeCropNotified":"yes","scopeCropWithin":"yes"}});
+Object.assign(VERIFIED_SCHEMES["pm-fasal-bima"],{scopedScreening:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["pm-fasal-bima"],verify:["sourceRules"]});

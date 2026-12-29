@@ -478,4 +478,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeGardenPrereq"]="received"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS garden: shade-net application vs receipt, no allotment or personal identifier collection")
+    page.close();print("PASS garden: shade-net application vs receipt, no allotment or personal identifier collection")
+    page,dlg=catalogue_check("Pradhan Mantri Fasal Bima Yojana")
+    ans={"scopeCropInsurable":"yes","scopeCropNotified":"yes","scopeCropWithin":"yes","scopeCropProof":"no"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeCropProof"]="yes"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS PMFBY: notified crop and season, tenant/sharecropper included, no automatic coverage")

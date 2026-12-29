@@ -11772,5 +11772,82 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "தொகுப்பு 7 மாடித்தோட்டம்/மைக்ரோகிரீன்ஸ் பெற்றவர்களுக்கு என முகப்பு; விதி முன் விண்ணப்பம் என்கிறது. நிலுவை விண்ணப்பம் மட்டும் உறுதியான தகுதி அல்ல. வட்டார தோட்டக்கலை அலுவலர் உறுதி.",
       "hi": "मुखपृष्ठ किट 7 छत/माइक्रोग्रीन्स प्राप्तकर्ताओं की बताता है; पंजीकरण शर्त पहले आवेदन कहती है। लंबित आवेदन से पात्रता पुष्ट नहीं; ब्लॉक बागवानी अधिकारी से जाँचें।"
     }
+  },
+  {
+    "scheme": "pm-fasal-bima",
+    "id": "pmfby-eligibility-2026",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2304549&lang=1&reg=48",
+    "section": "PIB 29 Aug 2026, inclusive coverage",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "PIB 29 Aug 2026 confirms insurable interest, state-accepted land/tenure/sowing evidence, notified crop/area and enrolment timeframe. Insurer must verify specific crop, plot, season, premium, policy/duplicate status and current state rules; matching conditions does not mean the crop is insured or a claim is approved. Loan is not an eligibility requirement; opt-in/out and existing coverage should be checked with bank.",
+      "ta": "29 ஆகஸ்ட் 2026 PIB: பயிரில் பொருளாதார இழப்பு உரிமை, மாநிலம் ஏற்கும் நில/குத்தகை/விதைப்பு ஆதாரம், அறிவிக்கப்பட்ட பயிர்/பகுதி, பதிவுக் காலம். பயிர், நிலம், பருவம், பிரீமியம், பாலிசி/இரட்டைப் பதிவு, நடப்பு விதி காப்பீட்டாளர் உறுதி; தகுதி பொருந்துவது காப்பீடு/கோரிக்கை ஒப்புதல் அல்ல. கடன் கட்டாயத் தகுதி இல்லை; வங்கியில் தேர்வு/பதிவு உறுதி.",
+      "hi": "29 अगस्त 2026 PIB: आर्थिक बीमा हित, राज्य-मान्य भूमि/किराया/बुवाई प्रमाण, अधिसूचित फसल/क्षेत्र व नामांकन अवधि। बीमाकर्ता फसल, भूमि, मौसम, प्रीमियम, पॉलिसी/दोहरा आवेदन और वर्तमान राज्य नियम जाँचे। मानदंड का मेल बीमा या दावा मंजूरी नहीं। ऋण अनिवार्य नहीं; बैंक से विकल्प/मौजूदा कवरेज जाँचें।"
+    }
+  },
+  {
+    "scheme": "pm-fasal-bima",
+    "id": "pmfby-current-operation",
+    "topics": [
+      "status",
+      "benefit"
+    ],
+    "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2353221&lang=1&reg=48",
+    "section": "PIB 22 Dec 2026, risk cover for notified crops/areas",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Voluntary crop insurance for farmers, including eligible tenant farmers and sharecroppers, with financial interest in a notified crop and area during the notified season. Farmer premium and electronic enrolment must be completed within applicable official timelines. 2026–27 programme continues; exact crop, area, premium, insurer and closing date depend on the state notification. This is not an unconditional cash grant or coverage for past losses.",
+      "ta": "அறிவிக்கப்பட்ட பயிர், பகுதி, பருவத்தில் பொருளாதார இழப்பு ஏற்படக்கூடிய விவசாயி (தகுதியான குத்தகை, பங்குச் சாகுபடியாளரும்) விருப்பப் பயிர்க் காப்பீடு. அரசு காலத்திற்குள் விவசாயி பிரீமியம், இணையப் பதிவு. 2026–27 திட்டம் தொடர்கிறது; பயிர், பகுதி, பிரீமியம், காப்பீட்டாளர், கடைசி நாள் மாநில அறிவிப்பைப் பொறுத்தது. நிபந்தனையற்ற ரொக்கம்/பழைய இழப்புக்கான காப்பீடு அல்ல.",
+      "hi": "अधिसूचित फसल, क्षेत्र व मौसम में आर्थिक हित वाले किसानों, पात्र किरायेदार व बटाईदारों सहित, के लिए स्वैच्छिक फसल बीमा। किसान प्रीमियम व इलेक्ट्रॉनिक पंजीकरण निर्धारित अवधि में। 2026–27 योजना जारी; फसल, क्षेत्र, प्रीमियम, बीमाकर्ता व अंतिम तिथि राज्य अधिसूचना पर। यह बिना शर्त नकद सहायता या पुरानी हानि का बीमा नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-fasal-bima",
+    "id": "pmfby-docs-guidelines",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf#page=79",
+    "section": "Operational guidelines, section 35.10 enrolment evidence; confirm current state-specific notification",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Current notified crop, plot/land record and crop area; tenant/sharecropper: applicable state-accepted tenancy, cultivation or other proof (ownership is not universally required); Sowing certificate or self-declaration of intended crop as permitted by the current state notification; Official registration identity (Aadhaar or applicable enrolment proof under guidelines), mobile and bank passbook/IFSC; give numbers only to the official bank/CSC/portal; Current premium and enrolment receipt; verify crop, area, season, insurer and deadline. The detailed list and identity alternatives depend on state notification; no universal complete current checklist.",
+      "ta": "நடப்பு அறிவித்த பயிர், நிலப் பதிவு/பரப்பு; குத்தகை/பங்குச் சாகுபடிக்கு மாநிலம் ஏற்கும் குத்தகை, சாகுபடி அல்லது பிற சான்று (நில உரிமை எல்லோருக்கும் கட்டாயமல்ல); நடப்பு மாநில அறிவிப்பின்படி விதைத்த சான்று அல்லது விதைக்க உள்ள பயிர் சுய உறுதி; அரசு பதிவுக்கான அடையாளம் (வழிகாட்டிப்படி ஆதார்/பொருந்தும் பதிவுச் சான்று), கைபேசி, வங்கி புத்தகம்/IFSC; எண்களை அரசு வங்கி/CSC/தளத்தில் மட்டும் அளிக்கவும்; நடப்பு பிரீமியம், பதிவுச் ரசீது; பயிர், பரப்பு, பருவம், காப்பீட்டாளர், கடைசி நாள் உறுதி. முழுப் பட்டியல், மாற்று ID மாநில அறிவிப்பைப் பொறுத்தது.",
+      "hi": "वर्तमान अधिसूचित फसल, भूमि रिकॉर्ड/क्षेत्रफल; किरायेदार/बटाईदार के लिए राज्य-मान्य किराया, खेती या अन्य प्रमाण (सभी को स्वामित्व अनिवार्य नहीं); राज्य अधिसूचना के अनुसार बुवाई प्रमाण या प्रस्तावित फसल की स्वघोषणा; सरकारी पहचान (निर्देश अनुसार आधार/लागू नामांकन प्रमाण), मोबाइल व बैंक पासबुक/IFSC; नंबर केवल सरकारी बैंक/CSC/पोर्टल में दें; वर्तमान प्रीमियम व पंजीकरण रसीद; फसल, क्षेत्र, मौसम, बीमाकर्ता व अंतिम तिथि जाँचें। पूरा दस्तावेज सूची व पहचान विकल्प राज्य अधिसूचना पर निर्भर।"
+    }
+  },
+  {
+    "scheme": "pm-fasal-bima",
+    "id": "pmfby-official-register",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://www.pmfby.gov.in/farmerRegistrationForm",
+    "section": "Official farmer registration form, last updated Dec 25 2026",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Government farmer registration requests identity, state/location and bank information; farmer should only use the official portal or approved assisted route. No payment or ID is collected by JanMitra. Confirm current crop notification and insurer.",
+      "ta": "அரசு விவசாயி பதிவில் அடையாளம், மாநிலம்/இடம், வங்கி விவரம் கேட்கப்படுகிறது; அரசு தளம் அல்லது அங்கீகரித்த உதவி வழி மட்டும். JanMitra பணம்/ID பெறாது. நடப்பு பயிர் அறிவிப்பு/காப்பீட்டாளர் உறுதி.",
+      "hi": "सरकारी किसान पंजीकरण में पहचान, राज्य/स्थान व बैंक जानकारी माँगी जाती है; सरकारी पोर्टल या अधिकृत सहायता मार्ग ही। JanMitra भुगतान/ID नहीं लेता। वर्तमान फसल अधिसूचना व बीमाकर्ता जाँचें।"
+    }
+  },
+  {
+    "scheme": "pm-fasal-bima",
+    "id": "pmfby-application-lms",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://pmfby.gov.in/lms/",
+    "section": "Official LMS farmer self-enrolment and Crop Insurance Mobile App tutorial catalogue",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Official LMS lists a Hindi NCIP farmer self-enrolment course and a step-by-step PMFBY mobile app tutorial. The course page may require registration/login; direct media playback has not been verified. Check current notification and apply via official Farmer Corner, not a training course as the actual submission.",
+      "ta": "அரசு LMS-ல் இந்தி NCIP விவசாயி சுய பதிவு பாடம் மற்றும் PMFBY கைபேசி செயலி படிப்படியான வழிகாட்டி உள்ளது. பாடத்திற்கு பதிவு/உள்நுழைவு தேவைப்படலாம்; நேரடி வீடியோ இயக்கம் உறுதி இல்லை. நடப்பு அறிவிப்பு உறுதி செய்து அரசு Farmer Corner வழி உண்மையான விண்ணப்பம்; பயிற்சி பாடம் விண்ணப்பம் அல்ல.",
+      "hi": "सरकारी LMS में हिन्दी NCIP किसान स्वयं-नामांकन पाठ्यक्रम और PMFBY मोबाइल ऐप चरणबद्ध ट्यूटोरियल है। पाठ्यक्रम में पंजीकरण/लॉगिन लग सकता है; प्रत्यक्ष वीडियो प्लेबैक पुष्ट नहीं। वर्तमान अधिसूचना जाँचें और सरकारी Farmer Corner से वास्तविक आवेदन करें, प्रशिक्षण को आवेदन न मानें।"
+    }
   }
 ];

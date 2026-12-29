@@ -8812,4 +8812,78 @@ const SCHEME_EXPANSION = [
   },
   "verifiedOn": "2026-12-29"
 }
+,
+{
+  "id": "pm-fasal-bima",
+  "state": "central",
+  "category": "agriculture",
+  "criteria": {},
+  "browseOnly": false,
+  "officialUrl": "https://www.pmfby.gov.in/",
+  "statusSourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2353221&lang=1&reg=48",
+  "documentsSourceUrl": "https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf#page=79",
+  "documentEvidence": "partial",
+  "documentsChecked": "2026-12-30",
+  "documentsSourceSection": "Central operational documentation and 2026 official eligibility/registration; state-specific requirements and notified window must be checked",
+  "aliases": [
+    "pmfby",
+    "fasal bima",
+    "crop insurance",
+    "பயிர் காப்பீடு",
+    "फसल बीमा"
+  ],
+  "name": {
+    "en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "ta": "பிரதமர் பயிர்க் காப்பீட்டுத் திட்டம் (PMFBY)",
+    "hi": "प्रधानमंत्री फसल बीमा योजना (PMFBY)"
+  },
+  "description": {
+    "en": "Voluntary crop insurance for farmers, including eligible tenant farmers and sharecroppers, with financial interest in a notified crop and area during the notified season. Farmer premium and electronic enrolment must be completed within applicable official timelines. 2026–27 programme continues; exact crop, area, premium, insurer and closing date depend on the state notification. This is not an unconditional cash grant or coverage for past losses.",
+    "ta": "அறிவிக்கப்பட்ட பயிர், பகுதி, பருவத்தில் பொருளாதார இழப்பு ஏற்படக்கூடிய விவசாயி (தகுதியான குத்தகை, பங்குச் சாகுபடியாளரும்) விருப்பப் பயிர்க் காப்பீடு. அரசு காலத்திற்குள் விவசாயி பிரீமியம், இணையப் பதிவு. 2026–27 திட்டம் தொடர்கிறது; பயிர், பகுதி, பிரீமியம், காப்பீட்டாளர், கடைசி நாள் மாநில அறிவிப்பைப் பொறுத்தது. நிபந்தனையற்ற ரொக்கம்/பழைய இழப்புக்கான காப்பீடு அல்ல.",
+    "hi": "अधिसूचित फसल, क्षेत्र व मौसम में आर्थिक हित वाले किसानों, पात्र किरायेदार व बटाईदारों सहित, के लिए स्वैच्छिक फसल बीमा। किसान प्रीमियम व इलेक्ट्रॉनिक पंजीकरण निर्धारित अवधि में। 2026–27 योजना जारी; फसल, क्षेत्र, प्रीमियम, बीमाकर्ता व अंतिम तिथि राज्य अधिसूचना पर। यह बिना शर्त नकद सहायता या पुरानी हानि का बीमा नहीं।"
+  },
+  "documents": {
+    "en": [
+      "Current notified crop, plot/land record and crop area; tenant/sharecropper: applicable state-accepted tenancy, cultivation or other proof (ownership is not universally required)",
+      "Sowing certificate or self-declaration of intended crop as permitted by the current state notification",
+      "Official registration identity (Aadhaar or applicable enrolment proof under guidelines), mobile and bank passbook/IFSC; give numbers only to the official bank/CSC/portal",
+      "Current premium and enrolment receipt; verify crop, area, season, insurer and deadline. The detailed list and identity alternatives depend on state notification; no universal complete current checklist."
+    ],
+    "ta": [
+      "நடப்பு அறிவித்த பயிர், நிலப் பதிவு/பரப்பு; குத்தகை/பங்குச் சாகுபடிக்கு மாநிலம் ஏற்கும் குத்தகை, சாகுபடி அல்லது பிற சான்று (நில உரிமை எல்லோருக்கும் கட்டாயமல்ல)",
+      "நடப்பு மாநில அறிவிப்பின்படி விதைத்த சான்று அல்லது விதைக்க உள்ள பயிர் சுய உறுதி",
+      "அரசு பதிவுக்கான அடையாளம் (வழிகாட்டிப்படி ஆதார்/பொருந்தும் பதிவுச் சான்று), கைபேசி, வங்கி புத்தகம்/IFSC; எண்களை அரசு வங்கி/CSC/தளத்தில் மட்டும் அளிக்கவும்",
+      "நடப்பு பிரீமியம், பதிவுச் ரசீது; பயிர், பரப்பு, பருவம், காப்பீட்டாளர், கடைசி நாள் உறுதி. முழுப் பட்டியல், மாற்று ID மாநில அறிவிப்பைப் பொறுத்தது."
+    ],
+    "hi": [
+      "वर्तमान अधिसूचित फसल, भूमि रिकॉर्ड/क्षेत्रफल; किरायेदार/बटाईदार के लिए राज्य-मान्य किराया, खेती या अन्य प्रमाण (सभी को स्वामित्व अनिवार्य नहीं)",
+      "राज्य अधिसूचना के अनुसार बुवाई प्रमाण या प्रस्तावित फसल की स्वघोषणा",
+      "सरकारी पहचान (निर्देश अनुसार आधार/लागू नामांकन प्रमाण), मोबाइल व बैंक पासबुक/IFSC; नंबर केवल सरकारी बैंक/CSC/पोर्टल में दें",
+      "वर्तमान प्रीमियम व पंजीकरण रसीद; फसल, क्षेत्र, मौसम, बीमाकर्ता व अंतिम तिथि जाँचें। पूरा दस्तावेज सूची व पहचान विकल्प राज्य अधिसूचना पर निर्भर।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Open official PMFBY Farmer Corner; check notified crop, village/insurance unit, season, current enrolment cut-off and premium. Ask local agriculture officer if unsure.",
+      "Eligible farmers can apply through farmer portal/app, authorised CSC, bank or authorised intermediary. Loanee farmers should check existing bank enrolment/opt-out before duplicating a proposal.",
+      "Submit required official documents and premium only through authorised channel; retain acknowledgement/policy number and check acceptance. Crop loss intimation and claim conditions are separate. KRPH helpline 14447."
+    ],
+    "ta": [
+      "அரசு PMFBY விவசாயி தளத்தில் அறிவிக்கப்பட்ட பயிர், கிராமம்/காப்பீட்டு அலகு, பருவம், பதிவு கடைசி நாள், பிரீமியம் உறுதி; தெரியாவிட்டால் உள்ளூர் வேளாண் அலுவலரிடம் கேளுங்கள்.",
+      "அரசு தளம்/செயலி, அங்கீகரித்த CSC, வங்கி அல்லது இடைத்தரகர் மூலம் விண்ணப்பம். கடன் விவசாயி இரட்டைப் பதிவு செய்வதற்கு முன் வங்கி பதிவு/விலகல் உறுதி.",
+      "அரசு அங்கீகரித்த வழியில் மட்டும் ஆவணம்/பிரீமியம்; ஒப்புகை/பாலிசி எண் பாதுகாத்து ஏற்றதா உறுதி. பயிர் இழப்பு அறிவிப்பு/கோரிக்கை வேறு. KRPH 14447."
+    ],
+    "hi": [
+      "सरकारी PMFBY Farmer Corner में अधिसूचित फसल, गाँव/बीमा इकाई, मौसम, अंतिम तिथि व प्रीमियम जाँचें; स्थानीय कृषि अधिकारी से पूछें।",
+      "सरकारी पोर्टल/ऐप, अधिकृत CSC, बैंक या मध्यस्थ से आवेदन। ऋणी किसान दोहरा प्रस्ताव देने से पहले बैंक पंजीकरण/ऑप्ट-आउट जाँचें।",
+      "दस्तावेज और प्रीमियम केवल अधिकृत मार्ग में दें; पावती/पॉलिसी नंबर रखें व स्वीकृति जाँचें। फसल हानि सूचना व दावा अलग। KRPH 14447।"
+    ]
+  },
+  "verification": {
+    "en": "PIB 29 Aug 2026 confirms insurable interest, state-accepted land/tenure/sowing evidence, notified crop/area and enrolment timeframe. Insurer must verify specific crop, plot, season, premium, policy/duplicate status and current state rules; matching conditions does not mean the crop is insured or a claim is approved. Loan is not an eligibility requirement; opt-in/out and existing coverage should be checked with bank.",
+    "ta": "29 ஆகஸ்ட் 2026 PIB: பயிரில் பொருளாதார இழப்பு உரிமை, மாநிலம் ஏற்கும் நில/குத்தகை/விதைப்பு ஆதாரம், அறிவிக்கப்பட்ட பயிர்/பகுதி, பதிவுக் காலம். பயிர், நிலம், பருவம், பிரீமியம், பாலிசி/இரட்டைப் பதிவு, நடப்பு விதி காப்பீட்டாளர் உறுதி; தகுதி பொருந்துவது காப்பீடு/கோரிக்கை ஒப்புதல் அல்ல. கடன் கட்டாயத் தகுதி இல்லை; வங்கியில் தேர்வு/பதிவு உறுதி.",
+    "hi": "29 अगस्त 2026 PIB: आर्थिक बीमा हित, राज्य-मान्य भूमि/किराया/बुवाई प्रमाण, अधिसूचित फसल/क्षेत्र व नामांकन अवधि। बीमाकर्ता फसल, भूमि, मौसम, प्रीमियम, पॉलिसी/दोहरा आवेदन और वर्तमान राज्य नियम जाँचे। मानदंड का मेल बीमा या दावा मंजूरी नहीं। ऋण अनिवार्य नहीं; बैंक से विकल्प/मौजूदा कवरेज जाँचें।"
+  },
+  "verifiedOn": "2026-12-30"
+}
 ];

@@ -50,7 +50,7 @@ class RecommendationRagTests(unittest.TestCase):
 
     def test_live_corpus_status(self):
         result=self.client.get("/knowledge-base-status").json()
-        self.assertEqual(result,{"passages": 753, "schemes": 172, "latest_review": "2026-12-30"})
+        self.assertEqual(result,{"passages": 758, "schemes": 173, "latest_review": "2026-12-30"})
 
     def test_local_provider_remains_opt_in_and_auth_guarded(self):
         env={"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"1","JANMITRA_RECOMMENDATION_GENERATION_TOKEN":"local-test-only",
@@ -230,7 +230,7 @@ const c=vm.createContext({window:{},document:{addEventListener(){},getElementByI
 for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-guides','i18n','scheme-images','tamil-prompts','evidence-index','recommendation-retrieval','citizen-tools','app'])vm.runInContext(fs.readFileSync('frontend/'+name+'.js','utf8'),c);
 console.log(JSON.stringify(vm.runInContext('Object.fromEntries(Object.keys(VERIFIED_SCHEMES).map(id=>[id,Object.fromEntries(["en","ta","hi"].map(l=>[l,mainRagRows({retrieval:{passages:JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme===id)}},l).map(r=>r.id)]))]))',c)));"""
         frontend=json.loads(subprocess.check_output(["node","-e",js],cwd=root,text=True))
-        self.assertEqual(len(frontend),172)
+        self.assertEqual(len(frontend),173)
         for scheme,locales in frontend.items():
             for lang,ids in locales.items():
                 backend=[r["id"] for r in recommendation_passages(RecommendationQuery(scheme_id=scheme,language=lang))]
