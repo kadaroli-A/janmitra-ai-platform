@@ -408,7 +408,7 @@ test('education and transport retrieval distinguishes closed intake, fee receipt
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.ok(rows.length>=4,id);assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-tholkudi-fellowship','tn-bc-premier-institution','tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-yasasvi-prematric-girls'].includes(id),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-tholkudi-fellowship','tn-bc-premier-institution','tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-yasasvi-prematric-girls','tn-rural-girls-incentive'].includes(id),id);
  }
  assert.match(read('VERIFIED_SCHEMES["tn-bc-premier-institution"].description.en'),/30 Nov 2026 have passed.*15 Jan 2027/);
  assert.match(read('SCHEME_GUIDES["tn-bc-premier-institution"].documents.en.join(" ")'),/Fresh 2026–27.*1 April 2026/);
@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('fifty-two newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('fifty-seven newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,52);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),121);
+ assert.equal(Object.keys(rules).length,57);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),126);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -493,7 +493,7 @@ test('fifty-two newly screenable records require all stated facts, never treat u
     const unknown=assess({...base,...expected,[field]:'unsure'});
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
-   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:{};
+   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:{};
    const yes=assess({...base,...expected,...extra});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
    assert.equal(assess({...base,...expected,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(id==='vidiyal-payanam'||!scheme.criteria.state)?'verify_official':'not_eligible',id);
   }
@@ -524,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,131);
+ assert.equal(Object.keys(fields).length,152);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -823,4 +823,41 @@ test('PMAY and UYEGP official form checklists retain scheme-specific and conditi
   const second=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="uyegp-online-photo-affidavit")');
   assert.equal(first.summary[lang]+'; '+second.summary[lang],u.documents[lang].join('; '));
  }
+});
+
+test('five additional enterprise and education schemes keep conditional criteria, source conflicts and occupation scope',()=>{
+ const assess=(id,p,lang)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+ const fields=read('SCOPED_RULE_FIELDS');
+ assert.equal(Object.keys(fields.scopeKKTTrade.options).length,26);
+ for(const lang of ['en','ta','hi']){
+  for(const label of Object.values(fields.scopeKKTTrade.options))assert.ok(label[lang]);
+  const kkt={state:'Tamil Nadu',age:35,occupation:'private-employee',scopeKKTExperience5:'yes',scopeKKTFamily:'yes',scopeKKTPriorSubsidy:'no',scopeKKTProjectCost:'yes'};
+  assert.equal(assess('tn-kalaignar-kaivinai',kkt,lang).status,'need_more_info');
+  assert.equal(assess('tn-kalaignar-kaivinai',{...kkt,scopeKKTTrade:'tailoring'},lang).status,'verify_official');
+  assert.equal(assess('tn-kalaignar-kaivinai',{...kkt,scopeKKTTrade:'none'},lang).status,'not_eligible');
+  assert.equal(assess('tn-kalaignar-kaivinai',{...kkt,scopeKKTTrade:'tailoring',scopeKKTPriorSubsidy:'yes'},lang).status,'not_eligible');
+  const a={state:'Tamil Nadu',age:60,scopeSCST:'yes',scopeAABCSFullOwnership:'yes',scopeAABCSActivity:'service'};
+  assert.equal(assess('tn-aabcs',{...a,scopeAABCSRoute:'new'},lang).status,'not_eligible');
+  assert.equal(assess('tn-aabcs',{...a,scopeAABCSRoute:'expansion'},lang).status,'verify_official');
+  assert.equal(assess('tn-aabcs',{...a,age:35,scopeAABCSRoute:'new',scopeAABCSActivity:'trade'},lang).status,'need_more_info');
+  assert.equal(assess('tn-aabcs',{...a,age:35,scopeAABCSRoute:'new',scopeAABCSActivity:'trade',scopeAABCSTradeThreshold:'no'},lang).status,'not_eligible');
+  assert.equal(assess('tn-aabcs',{...a,age:35,scopeAABCSRoute:'new',scopeAABCSActivity:'trade',scopeAABCSTradeThreshold:'yes'},lang).status,'verify_official');
+  const n={state:'Tamil Nadu',age:46,scopeNEEDSFirstGeneration:'yes',scopeNEEDSNewProject:'yes',scopeNEEDSEducation:'yes',scopeNEEDSResidence3:'yes',scopeNEEDSProject10L5Cr:'yes'};
+  assert.equal(assess('tn-needs',n,lang).status,'need_more_info');
+  assert.equal(assess('tn-needs',{...n,scopeNEEDSSpecialCategory:'yes'},lang).status,'verify_official');
+  assert.equal(assess('tn-needs',{...n,scopeNEEDSSpecialCategory:'no'},lang).status,'not_eligible');
+  assert.equal(assess('tn-needs',{...n,age:45},lang).status,'verify_official');
+  const r={state:'Tamil Nadu',gender:'female',occupation:'student',age:10,annualFamilyIncome:1000,scopeMBCDNC:'yes',scopeRuralGirlsGrade3to6:'yes',scopeRuralGovtSchool:'yes'};
+  assert.equal(assess('tn-rural-girls-incentive',r,lang).status,'need_more_info'); // household income is not parents' income
+  assert.equal(assess('tn-rural-girls-incentive',{...r,scopeParentIncome100k:'yes'},lang).status,'verify_official');
+  assert.equal(assess('tn-rural-girls-incentive',{...r,scopeParentIncome100k:'yes',scopeMBCDNC:'no'},lang).status,'not_eligible');
+  const bc={state:'Tamil Nadu',occupation:'student',bcCommunity:'yes',parentIncomeAtMost250k:'yes',scopeBCPostCourse:'yes',scopeBCPostInstitution:'yes'};
+  assert.equal(assess('tn-bc-postmatric',bc,lang).status,'verify_official');
+  assert.equal(assess('tn-bc-postmatric',{...bc,scopeBCPostInstitution:'no'},lang).status,'not_eligible');
+ }
+});
+test('KKT official district booklet gives PAN, photograph, GST and project-specific supporting records',()=>{
+ const g=read('SCHEME_GUIDES["tn-kalaignar-kaivinai"]');
+ assert.match(g.documents.en.join(' '),/PAN/);assert.match(g.documents.en.join(' '),/photograph/);assert.match(g.documents.en.join(' '),/Project report/);
+ assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(s=>s.id==="kkt-dic-form-documents"&&s.url.includes("2025012184.pdf"))'));
 });

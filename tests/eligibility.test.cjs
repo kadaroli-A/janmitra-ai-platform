@@ -656,7 +656,8 @@ test('BC free education routes use exact tracks, parental income, first graduate
  assert.equal(check('tn-bc-professional-free',{...prof,governmentQuota:'no'}).status,'not_eligible');
  assert.equal(check('tn-bc-professional-free',{...prof,governmentQuota:'yes'}).status,'verify_official');
  assert.equal(check('tn-bc-professional-free',{...prof,governmentQuota:'yes',state:'Kerala'}).status,'not_eligible');
- assert.equal(check('tn-bc-postmatric',prof).status,'catalog_only');
+ assert.equal(check('tn-bc-postmatric',prof).status,'need_more_info');
+ assert.equal(check('tn-bc-postmatric',{...prof,scopeBCPostCourse:'yes',scopeBCPostInstitution:'yes'}).status,'verify_official');
 });
 test('handloom schemes use verified membership, no guess from occupation or age',()=>{
  const p={age:64,state:'Tamil Nadu',occupation:'retired'};

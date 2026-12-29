@@ -6228,3 +6228,37 @@ for(const [id,verified] of Object.entries({
     }
   }
 }))Object.assign(SCHEME_GUIDES[id],verified);
+
+// KKT published district checklist adds the exact identity and project evidence.
+Object.assign(SCHEME_GUIDES["tn-kalaignar-kaivinai"],{
+  "documentsSourceUrl": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2025/01/2025012184.pdf#page=6",
+  "documentsSourceSection": "DIC scheme booklet 2024–25 p.6; current Cuddalore DIC notes community certificate and Erode notes self-certification",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Applicant passport-size photograph.",
+      "Aadhaar, PAN and ration card (official application only).",
+      "Project report and quotation in applicant name with GST number.",
+      "Bank passbook.",
+      "Welfare Board registration card only if already a member.",
+      "Current district guidance also lists community certificate and five-year trade experience self-certification; confirm current DIC instructions."
+    ],
+    "ta": [
+      "விண்ணப்பதாரரின் பாஸ்போர்ட் அளவு புகைப்படம்.",
+      "ஆதார், PAN மற்றும் குடும்ப அட்டை (அரசு விண்ணப்பத்தில் மட்டும்).",
+      "திட்ட அறிக்கை, விண்ணப்பதாரர் பெயரில் GST எண் உள்ள விலைப்புள்ளி.",
+      "வங்கி கணக்குப் புத்தகம்.",
+      "நல வாரியத்தில் உறுப்பினராக இருந்தால் மட்டும் பதிவு அட்டை.",
+      "நடப்பு மாவட்ட வழிகாட்டியில் சமூகச் சான்று, ஐந்து ஆண்டு அனுபவ சுயச்சான்றும் உள்ளது; DIC நடப்பு வழிமுறைகளை உறுதி செய்யவும்."
+    ],
+    "hi": [
+      "आवेदक का पासपोर्ट आकार फोटो।",
+      "आधार, PAN और राशन कार्ड (केवल सरकारी आवेदन में)।",
+      "परियोजना रिपोर्ट और आवेदक के नाम GST संख्या वाला कोटेशन।",
+      "बैंक पासबुक।",
+      "कल्याण बोर्ड पंजीकरण कार्ड केवल पहले से सदस्य होने पर।",
+      "वर्तमान जिला मार्गदर्शन में समुदाय प्रमाण और पाँच वर्ष के अनुभव का स्व-प्रमाण भी है; DIC के वर्तमान निर्देश जाँचें।"
+    ]
+  }
+});

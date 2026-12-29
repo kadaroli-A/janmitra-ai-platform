@@ -547,6 +547,29 @@ function checkEligibility(profile, scheme, lang) {
         }
     }
 
+    if(scheme.id==='tn-needs'&&scheme.scopedScreening&&Number.isInteger(profile.age)&&profile.age>45){
+        const val=profile.scopeNEEDSSpecialCategory;check('scopeNEEDSSpecialCategory',['yes','no'].includes(val),val==='yes',null);
+    }
+    if(scheme.id==='tn-aabcs'&&scheme.scopedScreening&&profile.scopeSCST==='yes'&&profile.scopeAABCSFullOwnership==='yes'){
+        const route=profile.scopeAABCSRoute,activity=profile.scopeAABCSActivity;
+        check('scopeAABCSRoute',['new','expansion','none'].includes(route),['new','expansion'].includes(route),null);
+        if(route==='new'){
+            const age=profile.age,known=Number.isInteger(age)&&age>=0&&age<=120;
+            check('age',known,known&&age<=55,!known?getAgeMissingMessage(lang):age>55?getAgeFailMessage(lang,age,55,'max'):getAgePassMessage(lang,age));
+        }
+        if(['new','expansion'].includes(route)){
+            check('scopeAABCSActivity',['manufacturing','service','trade','other'].includes(activity),['manufacturing','service','trade'].includes(activity),null);
+            if(activity==='trade'){
+                const val=profile.scopeAABCSTradeThreshold;check('scopeAABCSTradeThreshold',['yes','no'].includes(val),val==='yes',null);
+            }
+        }
+    }
+    if(scheme.id==='tn-kalaignar-kaivinai'&&scheme.scopedScreening){
+        const trade=profile.scopeKKTTrade,opts=SCOPED_RULE_FIELDS.scopeKKTTrade.options;
+        const known=typeof trade==='string'&&Object.prototype.hasOwnProperty.call(opts,trade);
+        check('scopeKKTTrade',known,known&&trade!=='none',null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

@@ -10866,5 +10866,95 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ஆன்லைன் படிவ வழிகாட்டி: 50 KB-க்கு மிகாத JPEG புகைப்படம், குடும்ப வருமான உறுதிமொழி; நடப்புப் படிவம் மற்றும் கூடுதல் DIC ஆவணம் உறுதி செய்யவும்.; வேலைவாய்ப்பு அலுவலகத்தில் பதிவு செய்திருந்தால் அல்லது பயிற்சி பெற்றிருந்தால் மட்டும் அந்த விவரங்களைத் தயாராக வைத்திருக்கவும்.",
       "hi": "ऑनलाइन गाइड: अधिकतम 50 KB JPEG फोटो और पारिवारिक आय शपथपत्र; वर्तमान फॉर्म व अतिरिक्त DIC संलग्नक की पुष्टि करें।; रोजगार कार्यालय पंजीकरण या प्रशिक्षण किया हो तो ही उसका विवरण तैयार रखें।"
     }
+  },
+  {
+    "scheme": "tn-rural-girls-incentive",
+    "id": "rural-girls-current-school",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://ariyalur.nic.in/departments/bc-mbc-dnc-and-minorities-welfare/",
+    "section": "Rural Girls’ Incentive Scheme",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "MBC/DNC girls in classes III–VI of rural government or government-aided schools, parent income up to ₹1 lakh since 2021–22. Preference for widows/destitute women’s daughters, not a mandatory exclusion. Apply via school headmaster.",
+      "ta": "கிராம அரசு/உதவிபெறும் பள்ளி 3–6 வகுப்பு MBC/DNC மாணவிகள், 2021–22 முதல் பெற்றோர் வருமானம் ₹1 லட்சம் வரை. விதவை/ஆதரவற்றவர் மகளுக்கு முன்னுரிமை மட்டுமே. தலைமை ஆசிரியர் வழி விண்ணப்பம்.",
+      "hi": "ग्रामीण सरकारी/सहायता प्राप्त स्कूल में कक्षा 3–6 की MBC/DNC छात्रा, 2021–22 से अभिभावक आय ₹1 लाख तक। विधवा/निराश्रित की बेटी को प्राथमिकता, अनिवार्य शर्त नहीं। प्रधानाध्यापक से आवेदन।"
+    }
+  },
+  {
+    "scheme": "tn-bc-postmatric",
+    "id": "bc-post-course-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-matric college scholarship and table",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC ITI, polytechnic diploma, postgraduate, professional or PhD study; parent income at most ₹2.5 lakh. Government/aided or government-quota self-financing: college confirms exact other-course/non-first-graduate classification versus separate free education.",
+      "ta": "BC/MBC/DNC ITI, பாலிடெக்னிக் டிப்ளமோ, முதுநிலை, தொழில்முறை அல்லது PhD; பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை. அரசு/உதவி அல்லது சுயநிதி அரசு ஒதுக்கீடு: தனி இலவசக் கல்வியிலிருந்து மற்ற படிப்பு/முதல் பட்டதாரி அல்லாத பிரிவை கல்லூரி உறுதி.",
+      "hi": "BC/MBC/DNC ITI, पॉलिटेक्निक डिप्लोमा, स्नातकोत्तर, व्यावसायिक या PhD; अभिभावक आय ₹2.5 लाख तक। सरकारी/सहायता प्राप्त या स्ववित्तपोषित सरकारी कोटा; कॉलेज अन्य पाठ्यक्रम/गैर-प्रथम स्नातक मार्ग बनाम निःशुल्क शिक्षा जाँचे।"
+    }
+  },
+  {
+    "scheme": "tn-needs",
+    "id": "needs-current-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "DIC NEEDS row (current district criteria)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "First-generation new manufacturing/service enterprise, age 21–45 general and 21–55 special, Class 12/vocational/ITI/diploma qualification, ₹10 lakh–₹5 crore project. Older state PDF has differing age and project rules; confirm governing order and 3-year residency with DIC.",
+      "ta": "முதல் தலைமுறை புதிய உற்பத்தி/சேவைத் தொழில், பொது வயது 21–45, சிறப்பு 21–55; 12 ஆம் வகுப்பு/தொழிற்பயிற்சி/ITI/டிப்ளமோ; திட்டம் ₹10 லட்சம்–₹5 கோடி. பழைய PDF வேறுபாடு; நடப்பு ஆணை, மூன்று ஆண்டு வசிப்பை DIC உறுதி.",
+      "hi": "पहली पीढ़ी का नया विनिर्माण/सेवा उद्यम, सामान्य आयु 21–45, विशेष 21–55, 12वीं/व्यावसायिक/ITI/डिप्लोमा, ₹10 लाख–₹5 करोड़। पुराना राज्य PDF अलग है; लागू आदेश और तीन वर्ष निवास DIC जाँचे।"
+    }
+  },
+  {
+    "scheme": "tn-aabcs",
+    "id": "aabcs-trade-route",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://chengalpattu.nic.in/annal-ambedkar-business-champions-scheme/",
+    "section": "AABCS ownership, expansion and trading rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Wholly SC/ST-owned new or expanding enterprise; manufacturing, services and trading above current UYEGP limit; new applicants up to 55. Expansion age treatment and subsidy ceiling differ between district sources; DIC must verify.",
+      "ta": "முழுமையாக SC/ST உரிமை கொண்ட புதிய/விரிவாக்க நிறுவனம்; உற்பத்தி, சேவை, நடப்பு UYEGP வரம்புக்கு மேல் வணிகம்; புதியவர் 55 வரை. விரிவாக்க வயது மற்றும் மானிய உச்சம் மாவட்ட ஆதாரத்தில் வேறு; DIC உறுதி.",
+      "hi": "पूर्ण SC/ST स्वामित्व वाला नया या विस्तार उद्यम; विनिर्माण, सेवा और वर्तमान UYEGP सीमा से अधिक व्यापार; नए आवेदक 55 तक। विस्तार आयु और सब्सिडी सीमा जिला स्रोतों में अलग; DIC जाँचे।"
+    }
+  },
+  {
+    "scheme": "tn-kalaignar-kaivinai",
+    "id": "kkt-trades-exclusions",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2025/01/2025012184.pdf#page=6",
+    "section": "District Industries Centre scheme 2024–25; 25 trades and exclusion rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "KKT supports new/expanding artisans in 25 listed trades; one person per family and no prior subsidy above ₹1.5 lakh under NEEDS, AABCS, UYEGP or CM-ARISE. Official Erode current guidance adds five years experience, age 35+, project up to ₹3 lakh. DIC verifies.",
+      "ta": "25 பட்டியலிட்ட கைவினைகளில் புதிய/விரிவாக்க தொழில்; குடும்பத்திற்கு ஒருவர், NEEDS/AABCS/UYEGP/CM-ARISE ₹1.5 லட்சத்திற்கு மேல் முந்தைய மானியம் இல்லை. நடப்பு ஈரோடு வழிகாட்டியில் ஐந்து ஆண்டு அனுபவம், 35+ வயது, ₹3 லட்சம் வரை திட்டம்; DIC உறுதி.",
+      "hi": "25 सूचीबद्ध शिल्प में नया/विस्तार उद्यम; परिवार में एक, NEEDS/AABCS/UYEGP/CM-ARISE में ₹1.5 लाख से अधिक पूर्व सब्सिडी नहीं। वर्तमान ईरोड मार्गदर्शन पाँच वर्ष अनुभव, 35+ आयु, ₹3 लाख तक परियोजना; DIC जाँचे।"
+    }
+  },
+  {
+    "scheme": "tn-kalaignar-kaivinai",
+    "id": "kkt-dic-form-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2025/01/2025012184.pdf#page=6",
+    "section": "DIC scheme booklet p.6 documents required",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant passport-size photograph.; Aadhaar, PAN and ration card (official application only).; Project report and quotation in applicant name with GST number.; Bank passbook.; Welfare Board registration card only if already a member.",
+      "ta": "விண்ணப்பதாரரின் பாஸ்போர்ட் அளவு புகைப்படம்.; ஆதார், PAN மற்றும் குடும்ப அட்டை (அரசு விண்ணப்பத்தில் மட்டும்).; திட்ட அறிக்கை, விண்ணப்பதாரர் பெயரில் GST எண் உள்ள விலைப்புள்ளி.; வங்கி கணக்குப் புத்தகம்.; நல வாரியத்தில் உறுப்பினராக இருந்தால் மட்டும் பதிவு அட்டை.",
+      "hi": "आवेदक का पासपोर्ट आकार फोटो।; आधार, PAN और राशन कार्ड (केवल सरकारी आवेदन में)।; परियोजना रिपोर्ट और आवेदक के नाम GST संख्या वाला कोटेशन।; बैंक पासबुक।; कल्याण बोर्ड पंजीकरण कार्ड केवल पहले से सदस्य होने पर।"
+    }
   }
 ];

@@ -3516,3 +3516,487 @@ VERIFIED_SCHEMES["py-disability-scholarship"].criteria={state:"puducherry",minAg
 VERIFIED_SCHEMES["tn-adw-occupational-tools"].criteria={state:"tamil_nadu",minAge:25,maxAge:60};
 VERIFIED_SCHEMES["tn-bc-welfare-hostels"].criteria={state:"tamil_nadu"};
 VERIFIED_SCHEMES["kl-kaivalya"].description={"en": "Vocational guidance, training and coaching plus a self-employment loan. This screening checks the loan route only. Scheme page age 21–60 and family income ≤₹2 lakh; charter age ceiling 55 differs. Ask Employment Exchange about coaching, current loan age rule and official sanction. Loan ₹50,000 basic, up to ₹1 lakh subject to viability, 50% subsidy.", "ta": "தொழில் வழிகாட்டல், பயிற்சி, தேர்வு பயிற்சி மற்றும் சுயதொழில் கடன். இந்த சரிபார்ப்பு கடனுக்கு மட்டும். திட்டப் பக்கம் 21–60 வயது, குடும்ப வருமானம் ₹2 லட்சம் வரை; குடிமக்கள் சாசனம் 55 வரை. பயிற்சி மற்றும் கடன் விதியை வேலைவாய்ப்பு அலுவலகத்தில் உறுதி செய்யுங்கள். ₹50,000 அடிப்படை கடன், சாத்தியமெனில் ₹1 லட்சம் வரை, 50% மானியம்.", "hi": "व्यावसायिक मार्गदर्शन, प्रशिक्षण, कोचिंग और स्वरोजगार ऋण। यहाँ केवल ऋण मार्ग की जाँच है। योजना 21–60 वर्ष, आय ₹2 लाख तक; नागरिक चार्टर में अधिकतम 55 अलग है। प्रशिक्षण और वर्तमान ऋण नियम रोजगार कार्यालय से जाँचें। मूल ऋण ₹50,000, व्यवहार्यता पर ₹1 लाख तक, 50% सब्सिडी।"};
+
+// Verified rural education and enterprise screening; final decisions remain official.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeMBCDNC": {
+    "label": {
+      "en": "MBC/DNC community",
+      "ta": "MBC/DNC சமூகப் பிரிவு",
+      "hi": "MBC/DNC वर्ग"
+    },
+    "q": {
+      "en": "Does the girl student belong to MBC or DNC?",
+      "ta": "மாணவி MBC அல்லது DNC பிரிவைச் சேர்ந்தவரா?",
+      "hi": "क्या छात्रा MBC या DNC वर्ग की है?"
+    },
+    "scoped": true
+  },
+  "scopeRuralGirlsGrade3to6": {
+    "label": {
+      "en": "Class III–VI",
+      "ta": "3 முதல் 6 வகுப்பு",
+      "hi": "कक्षा 3 से 6"
+    },
+    "q": {
+      "en": "Is the girl student in class 3, 4, 5 or 6?",
+      "ta": "மாணவி 3, 4, 5 அல்லது 6 ஆம் வகுப்பில் படிக்கிறாரா?",
+      "hi": "क्या छात्रा कक्षा 3, 4, 5 या 6 में है?"
+    },
+    "scoped": true
+  },
+  "scopeRuralGovtSchool": {
+    "label": {
+      "en": "Rural government or aided school",
+      "ta": "கிராமப்புற அரசு அல்லது உதவிபெறும் பள்ளி",
+      "hi": "ग्रामीण सरकारी या सहायता प्राप्त स्कूल"
+    },
+    "q": {
+      "en": "Is her school government or government-aided, in a rural area?",
+      "ta": "அவர் படிக்கும் பள்ளி கிராமப்புற அரசு அல்லது அரசு உதவி பெறும் பள்ளியா?",
+      "hi": "क्या उसका स्कूल ग्रामीण क्षेत्र में सरकारी या सरकारी सहायता प्राप्त है?"
+    },
+    "scoped": true
+  },
+  "scopeParentIncome100k": {
+    "label": {
+      "en": "Parents’ income up to ₹1 lakh",
+      "ta": "பெற்றோர் ஆண்டு வருமானம் ₹1 லட்சம் வரை",
+      "hi": "अभिभावक आय ₹1 लाख तक"
+    },
+    "q": {
+      "en": "Is her parents’ annual income ₹1 lakh or less?",
+      "ta": "அவரது பெற்றோரின் ஆண்டு வருமானம் ஒரு லட்சம் ரூபாய் அல்லது குறைவா?",
+      "hi": "क्या उसके माता-पिता की सालाना आय एक लाख रुपये या कम है?"
+    },
+    "scoped": true
+  },
+  "scopeBCPostCourse": {
+    "label": {
+      "en": "Covered post-matric course",
+      "ta": "திட்டத்தில் உள்ள மேல்படிப்பு",
+      "hi": "योजना में शामिल उच्च अध्ययन"
+    },
+    "q": {
+      "en": "Are you studying ITI, polytechnic diploma, postgraduate, professional or PhD courses?",
+      "ta": "ITI, பாலிடெக்னிக் டிப்ளமோ, முதுநிலை, தொழில்முறை அல்லது PhD படிக்கிறீர்களா?",
+      "hi": "क्या आप ITI, पॉलिटेक्निक डिप्लोमा, स्नातकोत्तर, व्यावसायिक या PhD पाठ्यक्रम में हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBCPostInstitution": {
+    "label": {
+      "en": "Eligible institution/quota",
+      "ta": "தகுதியான நிறுவனம் அல்லது அரசு ஒதுக்கீடு",
+      "hi": "पात्र संस्था या सरकारी कोटा"
+    },
+    "q": {
+      "en": "Are you in a government or aided institution, or a government-quota seat at a self-financing institution?",
+      "ta": "அரசு, அரசு உதவிபெறும் நிறுவனத்தில் அல்லது சுயநிதி நிறுவனத்தில் அரசு ஒதுக்கீட்டு இடத்தில் படிக்கிறீர்களா?",
+      "hi": "क्या आप सरकारी, सरकारी सहायता प्राप्त संस्था या स्ववित्तपोषित संस्था की सरकारी कोटा सीट में पढ़ते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeNEEDSFirstGeneration": {
+    "label": {
+      "en": "First-generation entrepreneur",
+      "ta": "முதல் தலைமுறை தொழில்முனைவோர்",
+      "hi": "पहली पीढ़ी के उद्यमी"
+    },
+    "q": {
+      "en": "Are you a first-generation entrepreneur?",
+      "ta": "நீங்கள் முதல் தலைமுறை தொழில்முனைவோரா?",
+      "hi": "क्या आप पहली पीढ़ी के उद्यमी हैं?"
+    },
+    "scoped": true
+  },
+  "scopeNEEDSNewProject": {
+    "label": {
+      "en": "First new manufacturing/service project",
+      "ta": "முதல் புதிய உற்பத்தி அல்லது சேவைத் தொழில்",
+      "hi": "पहली नई विनिर्माण या सेवा परियोजना"
+    },
+    "q": {
+      "en": "Is this your first new manufacturing or service enterprise, not a trading-only business?",
+      "ta": "இது உங்கள் முதல் புதிய உற்பத்தி அல்லது சேவைத் தொழிலா, வெறும் வியாபாரம் அல்லவா?",
+      "hi": "क्या यह आपका पहला नया विनिर्माण या सेवा उद्यम है, केवल व्यापार नहीं?"
+    },
+    "scoped": true
+  },
+  "scopeNEEDSEducation": {
+    "label": {
+      "en": "Class 12 or recognized training/qualification",
+      "ta": "12 ஆம் வகுப்பு அல்லது அங்கீகரிக்கப்பட்ட பயிற்சி",
+      "hi": "12वीं या मान्यता प्राप्त योग्यता"
+    },
+    "q": {
+      "en": "Have you passed class 12 or a recognized degree, diploma, ITI or vocational course?",
+      "ta": "12 ஆம் வகுப்பு அல்லது அங்கீகரிக்கப்பட்ட பட்டம், டிப்ளமோ, ITI அல்லது தொழிற்பயிற்சி முடித்துள்ளீர்களா?",
+      "hi": "क्या आपने 12वीं या मान्यता प्राप्त डिग्री, डिप्लोमा, ITI या व्यावसायिक प्रशिक्षण पूरा किया है?"
+    },
+    "scoped": true
+  },
+  "scopeNEEDSResidence3": {
+    "label": {
+      "en": "Tamil Nadu residence at least 3 years",
+      "ta": "தமிழ்நாட்டில் குறைந்தது மூன்று ஆண்டு வசிப்பு",
+      "hi": "तमिलनाडु में कम से कम तीन वर्ष निवास"
+    },
+    "q": {
+      "en": "Have you lived in Tamil Nadu for at least three years?",
+      "ta": "தமிழ்நாட்டில் குறைந்தது மூன்று ஆண்டுகளாக வசிக்கிறீர்களா?",
+      "hi": "क्या आप कम से कम तीन साल से तमिलनाडु में रह रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeNEEDSProject10L5Cr": {
+    "label": {
+      "en": "Current district project range",
+      "ta": "நடப்பு மாவட்ட வழிகாட்டி திட்ட மதிப்பு",
+      "hi": "वर्तमान जिला मार्गदर्शन परियोजना सीमा"
+    },
+    "q": {
+      "en": "Is your project cost between ₹10 lakh and ₹5 crore under the current district guidance?",
+      "ta": "நடப்பு மாவட்ட வழிகாட்டிப்படி திட்ட மதிப்பு பத்து லட்சம் முதல் ஐந்து கோடி ரூபாய்க்குள் உள்ளதா?",
+      "hi": "क्या वर्तमान जिला मार्गदर्शन के अनुसार परियोजना लागत दस लाख से पाँच करोड़ रुपये के बीच है?"
+    },
+    "scoped": true
+  },
+  "scopeNEEDSSpecialCategory": {
+    "label": {
+      "en": "Special age-relaxation category",
+      "ta": "சிறப்புப் பிரிவு வயது சலுகை",
+      "hi": "विशेष आयु छूट वर्ग"
+    },
+    "q": {
+      "en": "Do you belong to an official special category: woman, SC/ST, BC/MBC, minority, ex-serviceman, transgender or person with a disability?",
+      "ta": "பெண், SC/ST, BC/MBC, சிறுபான்மையினர், முன்னாள் படைவீரர், திருநங்கை அல்லது மாற்றுத்திறனாளர் சிறப்புப் பிரிவில் உள்ளீர்களா?",
+      "hi": "क्या आप महिला, SC/ST, BC/MBC, अल्पसंख्यक, पूर्व सैनिक, ट्रांसजेंडर या दिव्यांग विशेष वर्ग में आते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeAABCSFullOwnership": {
+    "label": {
+      "en": "Enterprise wholly SC/ST-owned",
+      "ta": "முழுமையாக SC/ST உரிமையுள்ள நிறுவனம்",
+      "hi": "उद्यम पूर्णतः SC/ST स्वामित्व वाला"
+    },
+    "q": {
+      "en": "Will the enterprise be fully owned by SC/ST persons?",
+      "ta": "நிறுவனம் முழுமையாக SC அல்லது ST நபர்களுக்குச் சொந்தமானதா?",
+      "hi": "क्या उद्यम पूरी तरह SC या ST व्यक्तियों के स्वामित्व में होगा?"
+    },
+    "scoped": true
+  },
+  "scopeAABCSRoute": {
+    "label": {
+      "en": "New or expansion enterprise",
+      "ta": "புதிய நிறுவனம் அல்லது விரிவாக்கம்",
+      "hi": "नया उद्यम या विस्तार"
+    },
+    "q": {
+      "en": "Are you starting a new enterprise or expanding an existing enterprise?",
+      "ta": "புதிய தொழில் தொடங்குகிறீர்களா அல்லது தற்போதைய தொழிலை விரிவாக்குகிறீர்களா?",
+      "hi": "क्या आप नया उद्यम शुरू कर रहे हैं या मौजूदा उद्यम का विस्तार कर रहे हैं?"
+    },
+    "scoped": true,
+    "options": {
+      "new": {
+        "en": "New enterprise",
+        "ta": "புதிய தொழில்",
+        "hi": "नया उद्यम"
+      },
+      "expansion": {
+        "en": "Expansion",
+        "ta": "விரிவாக்கம்",
+        "hi": "विस्तार"
+      },
+      "none": {
+        "en": "Neither",
+        "ta": "இரண்டும் இல்லை",
+        "hi": "दोनों नहीं"
+      }
+    }
+  },
+  "scopeAABCSActivity": {
+    "label": {
+      "en": "Enterprise activity",
+      "ta": "தொழில் வகை",
+      "hi": "उद्यम गतिविधि"
+    },
+    "q": {
+      "en": "Which activity will the enterprise perform?",
+      "ta": "நிறுவனத்தின் தொழில் வகை என்ன?",
+      "hi": "उद्यम किस प्रकार की गतिविधि करेगा?"
+    },
+    "scoped": true,
+    "options": {
+      "manufacturing": {
+        "en": "Manufacturing",
+        "ta": "உற்பத்தி",
+        "hi": "विनिर्माण"
+      },
+      "service": {
+        "en": "Service",
+        "ta": "சேவை",
+        "hi": "सेवा"
+      },
+      "trade": {
+        "en": "Trading",
+        "ta": "வணிகம்",
+        "hi": "व्यापार"
+      },
+      "other": {
+        "en": "Direct agriculture or other",
+        "ta": "நேரடி விவசாயம் அல்லது பிற",
+        "hi": "प्रत्यक्ष कृषि या अन्य"
+      }
+    }
+  },
+  "scopeAABCSTradeThreshold": {
+    "label": {
+      "en": "Trading project above UYEGP limit",
+      "ta": "UYEGP வரம்புக்கு மேற்பட்ட வணிகத் திட்டம்",
+      "hi": "UYEGP सीमा से अधिक व्यापार परियोजना"
+    },
+    "q": {
+      "en": "Is your trading project above the current UYEGP project limit of ₹15 lakh?",
+      "ta": "உங்கள் வணிகத் திட்ட மதிப்பு நடப்பு UYEGP வரம்பான பதினைந்து லட்சம் ரூபாயை விட அதிகமா?",
+      "hi": "क्या आपकी व्यापार परियोजना वर्तमान UYEGP सीमा पंद्रह लाख रुपये से अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeKKTTrade": {
+    "label": {
+      "en": "Recognized KKT artisan trade",
+      "ta": "KKT அங்கீகரித்த கைவினைத் தொழில்",
+      "hi": "KKT मान्यता प्राप्त कारीगर कार्य"
+    },
+    "q": {
+      "en": "Which of these traditional trades do you work in?",
+      "ta": "இந்தக் கைவினைத் தொழில்களில் எதைச் செய்கிறீர்கள்?",
+      "hi": "इन पारंपरिक कामों में आप कौन-सा काम करते हैं?"
+    },
+    "scoped": true,
+    "options": {
+      "carpentry": {
+        "en": "Carpentry",
+        "ta": "தச்சு வேலை",
+        "hi": "बढ़ईगीरी"
+      },
+      "metal": {
+        "en": "Metal and tool work",
+        "ta": "உலோக மற்றும் கருவி வேலை",
+        "hi": "धातु और औजार कार्य"
+      },
+      "masonry": {
+        "en": "Masonry",
+        "ta": "கொத்தனார் வேலை",
+        "hi": "राजमिस्त्री कार्य"
+      },
+      "painting": {
+        "en": "Painting",
+        "ta": "வண்ணம் பூசுதல்",
+        "hi": "रंगाई"
+      },
+      "glass": {
+        "en": "Glasswork",
+        "ta": "கண்ணாடி வேலை",
+        "hi": "काँच का काम"
+      },
+      "stucco": {
+        "en": "Stucco work",
+        "ta": "சுதை வேலை",
+        "hi": "स्टुको कार्य"
+      },
+      "boat": {
+        "en": "Boat making",
+        "ta": "படகு தயாரித்தல்",
+        "hi": "नाव बनाना"
+      },
+      "lock": {
+        "en": "Lock making",
+        "ta": "பூட்டு தயாரித்தல்",
+        "hi": "ताला बनाना"
+      },
+      "sculpture": {
+        "en": "Sculpting or stone carving",
+        "ta": "சிற்பம் அல்லது கல் செதுக்குதல்",
+        "hi": "मूर्तिकला या पत्थर तराशी"
+      },
+      "pottery": {
+        "en": "Pottery and terracotta",
+        "ta": "மண்பாண்டம் மற்றும் சுடுமண் வேலை",
+        "hi": "मिट्टी के बर्तन और टेराकोटा"
+      },
+      "basket": {
+        "en": "Basket, mat, broom or rope making",
+        "ta": "கூடை, பாய், துடைப்பம் அல்லது கயிறு தயாரித்தல்",
+        "hi": "टोकरी, चटाई, झाड़ू या रस्सी बनाना"
+      },
+      "toy": {
+        "en": "Doll or toy making",
+        "ta": "பொம்மை தயாரித்தல்",
+        "hi": "गुड़िया या खिलौने बनाना"
+      },
+      "garland": {
+        "en": "Garland making",
+        "ta": "மாலை கட்டுதல்",
+        "hi": "माला बनाना"
+      },
+      "fishnet": {
+        "en": "Fishnet making",
+        "ta": "மீன்பிடி வலை தயாரித்தல்",
+        "hi": "मछली पकड़ने का जाल बनाना"
+      },
+      "tailoring": {
+        "en": "Tailoring",
+        "ta": "தையல்",
+        "hi": "सिलाई"
+      },
+      "jewel": {
+        "en": "Jewellery making",
+        "ta": "நகை தயாரித்தல்",
+        "hi": "आभूषण बनाना"
+      },
+      "hair": {
+        "en": "Hair designing and grooming",
+        "ta": "முடி அலங்காரம்",
+        "hi": "बाल सजाना और संवारना"
+      },
+      "laundry": {
+        "en": "Washing, ironing and laundry",
+        "ta": "துணி துவைத்தல் மற்றும் தேய்த்தல்",
+        "hi": "धुलाई और इस्त्री"
+      },
+      "leather": {
+        "en": "Leather crafts and footwear",
+        "ta": "தோல் கைவினை மற்றும் காலணி",
+        "hi": "चमड़ा शिल्प और जूते"
+      },
+      "instrument": {
+        "en": "Traditional musical instruments",
+        "ta": "பாரம்பரிய இசைக்கருவி தயாரித்தல்",
+        "hi": "पारंपरिक वाद्ययंत्र बनाना"
+      },
+      "weaving": {
+        "en": "Weaving and embroidery",
+        "ta": "நெசவு மற்றும் எம்பிராய்டரி",
+        "hi": "बुनाई और कढ़ाई"
+      },
+      "printing": {
+        "en": "Traditional textile printing",
+        "ta": "பாரம்பரிய துணி அச்சிடுதல்",
+        "hi": "पारंपरिक वस्त्र छपाई"
+      },
+      "beads": {
+        "en": "Beadwork",
+        "ta": "மணி வேலை",
+        "hi": "मनके का काम"
+      },
+      "bamboo": {
+        "en": "Bamboo, cane, jute and palm-leaf work",
+        "ta": "மூங்கில், பிரம்பு, சணல் மற்றும் ஓலை வேலை",
+        "hi": "बाँस, बेंत, जूट और ताड़ पत्ते का काम"
+      },
+      "tribal": {
+        "en": "Tribal natural harvests and crafts",
+        "ta": "பழங்குடி இயற்கை விளைபொருட்கள் மற்றும் கைவினை",
+        "hi": "जनजातीय प्राकृतिक उपज और शिल्प"
+      },
+      "none": {
+        "en": "None of these",
+        "ta": "இவற்றில் எதுவும் இல்லை",
+        "hi": "इनमें से कोई नहीं"
+      }
+    }
+  },
+  "scopeKKTExperience5": {
+    "label": {
+      "en": "At least five years of trade experience",
+      "ta": "குறைந்தது ஐந்து ஆண்டுகள் தொழில் அனுபவம்",
+      "hi": "कम से कम पाँच वर्ष का अनुभव"
+    },
+    "q": {
+      "en": "Do you have at least five years of experience in your trade?",
+      "ta": "உங்கள் தொழிலில் குறைந்தது ஐந்து ஆண்டு அனுபவம் உள்ளதா?",
+      "hi": "क्या आपको अपने काम में कम से कम पाँच साल का अनुभव है?"
+    },
+    "scoped": true
+  },
+  "scopeKKTFamily": {
+    "label": {
+      "en": "One recipient per family",
+      "ta": "ஒரு குடும்பத்திற்கு ஒரு பயனாளர்",
+      "hi": "एक परिवार में एक लाभार्थी"
+    },
+    "q": {
+      "en": "Is this the only KKT application or beneficiary in your family?",
+      "ta": "உங்கள் குடும்பத்தில் KKT உதவி கோரும் ஒரே நபர் நீங்கள்தானா?",
+      "hi": "क्या आपके परिवार में KKT के आप ही एकमात्र आवेदक या लाभार्थी हैं?"
+    },
+    "scoped": true
+  },
+  "scopeKKTPriorSubsidy": {
+    "label": {
+      "en": "No disqualifying previous subsidy",
+      "ta": "தகுதி நீக்கும் முந்தைய மானியம் இல்லை",
+      "hi": "अपात्र करने वाली पूर्व सब्सिडी नहीं"
+    },
+    "q": {
+      "en": "Have you received more than ₹1.5 lakh subsidy under NEEDS, AABCS, UYEGP or CM-ARISE?",
+      "ta": "NEEDS, AABCS, UYEGP அல்லது CM-ARISE திட்டத்தில் ஒன்றரை லட்சம் ரூபாய்க்கு மேல் மானியம் பெற்றிருக்கிறீர்களா?",
+      "hi": "क्या NEEDS, AABCS, UYEGP या CM-ARISE में डेढ़ लाख रुपये से अधिक सब्सिडी ली है?"
+    },
+    "scoped": true
+  },
+  "scopeKKTProjectCost": {
+    "label": {
+      "en": "Project cost at most ₹3 lakh",
+      "ta": "திட்ட மதிப்பு ₹3 லட்சம் வரை",
+      "hi": "परियोजना लागत ₹3 लाख तक"
+    },
+    "q": {
+      "en": "Is your KKT project cost ₹3 lakh or less?",
+      "ta": "KKT திட்ட மதிப்பு மூன்று லட்சம் ரூபாய் அல்லது குறைவா?",
+      "hi": "क्या आपकी KKT परियोजना लागत तीन लाख रुपये या कम है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-rural-girls-incentive": {
+    "scopeMBCDNC": "yes",
+    "scopeRuralGirlsGrade3to6": "yes",
+    "scopeRuralGovtSchool": "yes",
+    "scopeParentIncome100k": "yes"
+  },
+  "tn-bc-postmatric": {
+    "bcCommunity": "yes",
+    "parentIncomeAtMost250k": "yes",
+    "scopeBCPostCourse": "yes",
+    "scopeBCPostInstitution": "yes"
+  },
+  "tn-needs": {
+    "scopeNEEDSFirstGeneration": "yes",
+    "scopeNEEDSNewProject": "yes",
+    "scopeNEEDSEducation": "yes",
+    "scopeNEEDSResidence3": "yes",
+    "scopeNEEDSProject10L5Cr": "yes"
+  },
+  "tn-aabcs": {
+    "scopeSCST": "yes",
+    "scopeAABCSFullOwnership": "yes"
+  },
+  "tn-kalaignar-kaivinai": {
+    "scopeKKTExperience5": "yes",
+    "scopeKKTFamily": "yes",
+    "scopeKKTPriorSubsidy": "no",
+    "scopeKKTProjectCost": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["tn-rural-girls-incentive"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "gender": "female", "occupation": ["student"]},profileChecks:SCOPED_RULE_SCHEMES["tn-rural-girls-incentive"],verify:["sourceRules"],verification:{"en": "Rural government/aided school enrolment, MBC/DNC and parent income proof; school confirms current intake, preference for girls of widows or destitute women.", "ta": "கிராமப்புற அரசு/உதவிப் பள்ளிச் சேர்க்கை, MBC/DNC மற்றும் பெற்றோர் வருமானச் சான்று; நடப்பு சேர்க்கை, விதவை/ஆதரவற்றவர் மகள்களுக்கு முன்னுரிமை பள்ளி உறுதி.", "hi": "ग्रामीण सरकारी/सहायता प्राप्त स्कूल नामांकन, MBC/DNC और अभिभावक आय प्रमाण; वर्तमान आवेदन और विधवा/निराश्रित की बेटियों की प्राथमिकता स्कूल से जाँचें।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-bc-postmatric"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "occupation": ["student"]},profileChecks:SCOPED_RULE_SCHEMES["tn-bc-postmatric"],verify:["sourceRules"],verification:{"en": "College/USSP must confirm the exact other-course/non-first-graduate classification versus free-education route, government quota, current intake and bank/UMIS records.", "ta": "மற்ற படிப்பு/முதல் பட்டதாரி அல்லாத பிரிவு அல்லது இலவசக் கல்வி வழி, அரசு ஒதுக்கீடு, நடப்பு சேர்க்கை, வங்கி/UMIS பதிவுகளை கல்லூரி/USSP உறுதி செய்ய வேண்டும்.", "hi": "कॉलेज/USSP अन्य पाठ्यक्रम या गैर-प्रथम-स्नातक मार्ग बनाम निःशुल्क शिक्षा, सरकारी कोटा, वर्तमान आवेदन और बैंक/UMIS रिकॉर्ड की पुष्टि करे।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-needs"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "minAge": 21, "maxAge": 55},profileChecks:SCOPED_RULE_SCHEMES["tn-needs"],verify:["sourceRules"],verification:{"en": "District DIC current guidance uses 21–45/general, 21–55/special, class 12 or recognized training, ₹10 lakh–₹5 crore; older state PDFs differ. DIC must confirm controlling order, disqualifications, project viability, training and contribution.", "ta": "மாவட்ட நடப்பு வழிகாட்டியில் பொது 21–45, சிறப்பு 21–55, 12 ஆம் வகுப்பு அல்லது அங்கீகரிக்கப்பட்ட பயிற்சி, ₹10 லட்சம்–₹5 கோடி; பழைய அரசு PDF வேறுபடுகிறது. நடப்பு ஆணை, விலக்குகள், திட்ட சாத்தியம், பயிற்சி, முதலீட்டை DIC உறுதி செய்யும்.", "hi": "वर्तमान जिला मार्गदर्शन सामान्य 21–45, विशेष 21–55, 12वीं या मान्यता प्राप्त प्रशिक्षण, ₹10 लाख–₹5 करोड़; पुराने सरकारी PDF अलग हैं। DIC लागू आदेश, अपात्रता, परियोजना व्यवहार्यता, प्रशिक्षण और योगदान जाँचे।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-aabcs"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-aabcs"],verify:["sourceRules"],verification:{"en": "DIC verifies SC/ST ownership, new/expansion age rules (district sources differ on expansion), eligible activity, trading threshold, current sector-specific cap and project costs; no sanction promised.", "ta": "SC/ST உரிமை, புதிய/விரிவாக்க வயது விதி (விரிவாக்கத்தில் மாவட்ட ஆதாரங்கள் வேறு), தொழில் வகை, வணிக வரம்பு, நடப்பு மானிய உச்சம் மற்றும் திட்டச் செலவு DIC உறுதி. ஒப்புதல் உத்தரவாதமில்லை.", "hi": "DIC SC/ST स्वामित्व, नया/विस्तार आयु नियम (विस्तार पर जिला स्रोत अलग), पात्र गतिविधि, व्यापार सीमा, वर्तमान सब्सिडी सीमा और लागत जाँचे। मंजूरी की गारंटी नहीं।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-kalaignar-kaivinai"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "minAge": 35},profileChecks:SCOPED_RULE_SCHEMES["tn-kalaignar-kaivinai"],verify:["sourceRules"],verification:{"en": "DIC verifies trade classification, self-certified experience, one recipient per family, earlier subsidy exclusions, current project and mandatory training; funding approval remains official.", "ta": "தொழில் வகை, சுயச்சான்றளித்த அனுபவம், குடும்பத்திற்கு ஒரே பயனாளர், முந்தைய மானிய விலக்கு, நடப்பு திட்டம் மற்றும் கட்டாயப் பயிற்சி DIC உறுதி. நிதி ஒப்புதல் அரசு சார்ந்தது.", "hi": "DIC कार्य वर्ग, स्व-प्रमाणित अनुभव, परिवार में एक लाभार्थी, पूर्व सब्सिडी अपात्रता, वर्तमान परियोजना और अनिवार्य प्रशिक्षण जाँचे। वित्तीय मंजूरी आधिकारिक है।"},verifiedOn:"2026-12-29"});

@@ -278,4 +278,29 @@ with sync_playwright() as p:
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and "scopeADWSewingTraining" not in asked,(asked,out)
     assert page.evaluate("analysisResults") is None
-    b.close();print("PASS ADW tools: choose sewing or ironing, narrower age only for sewing, training not required for ironing")
+    page.close();print("PASS ADW tools: choose sewing or ironing, narrower age only for sewing, training not required for ironing")
+    page,dlg=catalogue_check("Kalaignar Kaivinai")
+    ans={"state":"Tamil Nadu","age":35,"scopeKKTExperience5":"yes","scopeKKTFamily":"yes","scopeKKTPriorSubsidy":"no","scopeKKTProjectCost":"yes"}
+    # Verify the exact official 25 trade choices plus None and Not sure.
+    for _ in range(len(ans)):
+        field=dlg.locator(".scheme-check-question").get_attribute("data-field")
+        assert field in ans,field
+        control=dlg.locator("#scheme-check-answer")
+        if field=="age":control.fill(str(ans[field]))
+        else:control.select_option(ans[field])
+        dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="scopeKKTTrade"
+    assert dlg.locator("#scheme-check-answer option").count()==27
+    dlg.locator("#scheme-check-answer").select_option("tailoring");dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
+    assert page.evaluate("analysisResults") is None
+    page.close();print("PASS KKT: 25 official trades, no forced occupation, official verification")
+    page,dlg=catalogue_check("Annal Ambedkar")
+    ans={"state":"Tamil Nadu","scopeSCST":"yes","scopeAABCSFullOwnership":"yes","scopeAABCSRoute":"new","age":60,"scopeAABCSActivity":"service"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched" and "age" in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeAABCSRoute"]="expansion"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and "age" not in asked,(asked,out)
+    assert page.evaluate("analysisResults") is None
+    b.close();print("PASS AABCS: new age cap, expansion conflict stays official, no forced occupation")
