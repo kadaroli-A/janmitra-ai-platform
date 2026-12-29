@@ -4714,4 +4714,629 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "hi": "ई-सेवा CMUPT कार्ड, फोटो, आधार/सहमति, पता/राशन, घोषणा, पासबुक, अन्य पहचान; आयु, भूमिहीन/निराश्रित, संपत्ति प्रमाण राजस्व कार्यालय जाँचे।"
     }
   }
+,
+
+  {
+    "scheme": "tn-needs",
+    "id": "needs-new-unit",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://erode.nic.in/district-industries-centre/",
+    "section": "DIC NEEDS eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "First-generation entrepreneurs starting a new manufacturing or service enterprise; not a trading-only activity. DIC and bank verify project and repayment.",
+      "ta": "முதல் தலைமுறை புதிய உற்பத்தி/சேவை தொழில்; வணிகம் மட்டும் அல்ல. மாவட்ட தொழில் மையம், வங்கி திட்டம்/திருப்பிச் செலுத்துதல் சரிபார்க்கும்.",
+      "hi": "पहली पीढ़ी के नए विनिर्माण/सेवा उद्यमी; केवल व्यापार नहीं। DIC और बैंक परियोजना/पुनर्भुगतान जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-needs",
+    "id": "needs-current-age",
+    "topics": [
+      "age",
+      "eligibility",
+      "income"
+    ],
+    "url": "https://erode.nic.in/district-industries-centre/",
+    "section": "DIC NEEDS current guidance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District guidance 21–45 general, special categories up to 55; minimum class 12 or recognized degree/diploma/ITI/vocational training; no family income ceiling.",
+      "ta": "மாவட்ட வழிகாட்டி பொதுப் பிரிவு 21–45, சிறப்புப் பிரிவு 55 வரை; 12ஆம் வகுப்பு அல்லது பட்டம்/பட்டயம்/ITI/தொழிற்பயிற்சி; குடும்ப வருமான வரம்பு இல்லை.",
+      "hi": "जिला मार्गदर्शन सामान्य 21–45, विशेष 55 तक; 12वीं या मान्य डिग्री/डिप्लोमा/ITI/व्यावसायिक प्रशिक्षण; आय सीमा नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-needs",
+    "id": "needs-project",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://erode.nic.in/district-industries-centre/",
+    "section": "DIC NEEDS finance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District guidance project ₹10 lakh–₹5 crore, 25% eligible capital subsidy up to ₹75 lakh, 3% interest subvention; applicant share 10% general/5% special. Additional 10% for SC/ST/disability listed; confirm cap.",
+      "ta": "மாவட்ட வழிகாட்டி ₹10 லட்சம்–₹5 கோடி திட்டம், 25% மூலதன மானியம் ₹75 லட்சம் வரை, 3% வட்டி உதவி; பொதுப் பங்கு 10%/சிறப்பு 5%. SC/ST/மாற்றுத்திறன் கூடுதல் 10% குறிப்பிடப்பட்டுள்ளது; வரம்பு உறுதி.",
+      "hi": "जिला मार्गदर्शन ₹10 लाख–₹5 करोड़ परियोजना, 25% पूंजी सहायता ₹75 लाख तक, 3% ब्याज सहायता; स्वयं अंश सामान्य 10%/विशेष 5%। SC/ST/दिव्यांग अतिरिक्त 10% सूचीबद्ध; सीमा पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-needs",
+    "id": "needs-source-conflict",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://msmeonline.tn.gov.in/needs/pdf/check_your_eligibility.pdf",
+    "section": "Older NEEDS portal eligibility PDF",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Older PDF lists 21–35/45 age, degree/diploma/ITI/vocational, 3 years TN residence and ₹5 lakh–₹1 crore project. District pages show revised limits; ask DIC for controlling order, not automatic rejection.",
+      "ta": "பழைய PDF 21–35/45 வயது, பட்டம்/பட்டயம்/ITI, 3 ஆண்டு தமிழக வசிப்பு, ₹5 லட்சம்–₹1 கோடி. மாவட்டப் பக்கங்களில் மாற்றிய வரம்பு; நடப்பு ஆணையை DICயில் உறுதி, தானியங்கி நிராகரிப்பு இல்லை.",
+      "hi": "पुराना PDF 21–35/45 आयु, डिग्री/डिप्लोमा/ITI, 3 वर्ष तमिलनाडु निवास, ₹5 लाख–₹1 करोड़। जिला पृष्ठ संशोधित सीमा बताते हैं; DIC से लागू आदेश पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-needs",
+    "id": "needs-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore MSME NEEDS row",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Transfer certificate/record sheet, HSC/diploma/ITI/degree evidence, ration card or Aadhaar/voter ID, project report, GST quotation, community and special category proof where applicable.",
+      "ta": "TC/பதிவுத்தாள், HSC/பட்டயம்/ITI/பட்டச் சான்று, குடும்ப அட்டை அல்லது ஆதார்/வாக்காளர் ID, திட்ட அறிக்கை, GST விலைப்புள்ளி, பொருந்தும் சமூக/சிறப்புச் சான்று.",
+      "hi": "TC/रिकॉर्ड शीट, HSC/डिप्लोमा/ITI/डिग्री, राशन या आधार/मतदाता ID, परियोजना रिपोर्ट, GST कोटेशन, लागू समुदाय/विशेष प्रमाण।"
+    }
+  },
+  {
+    "scheme": "tn-needs",
+    "id": "needs-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore MSME NEEDS row",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use official NEEDS portal, confirm current intake and limits with DIC, then submit project and evidence; training, bank appraisal and sanction precede subsidy.",
+      "ta": "NEEDS அரசு தளம்; நடப்பு விண்ணப்பம், வரம்பு DIC உறுதி; திட்டம், சான்று சமர்ப்பித்து பயிற்சி, வங்கி மதிப்பீடு/ஒப்புதல் பின் மானியம்.",
+      "hi": "सरकारी NEEDS पोर्टल; DIC से वर्तमान आवेदन व सीमा पुष्टि, परियोजना व प्रमाण जमा; प्रशिक्षण, बैंक मूल्यांकन/मंजूरी बाद सहायता।"
+    }
+  },
+  {
+    "scheme": "tn-aabcs",
+    "id": "aabcs-owner",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://chengalpattu.nic.in/annal-ambedkar-business-champions-scheme/",
+    "section": "Chengalpattu scheme conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Enterprise entirely SC/ST owned; new and expansion allowed, manufacturing/services and eligible trading above UYEGP threshold. New age up to 55, no minimum education; Erode lists expansion no upper age.",
+      "ta": "முழு SC/ST உரிமையுள்ள புதிய/விரிவாக்க உற்பத்தி, சேவை, UYEGP அளவை மீறும் தகுதியான வணிகம். புதியதற்கு வயது 55 வரை, குறைந்த கல்வித் தகுதி இல்லை; ஈரோடு விரிவாக்கத்தில் உச்ச வயது இல்லை என்கிறது.",
+      "hi": "पूर्ण SC/ST स्वामित्व; नया/विस्तार, विनिर्माण, सेवा, UYEGP सीमा से ऊपर पात्र व्यापार। नया 55 तक, शिक्षा न्यूनतम नहीं; ईरोड विस्तार हेतु अधिकतम आयु नहीं बताता।"
+    }
+  },
+  {
+    "scheme": "tn-aabcs",
+    "id": "aabcs-caps",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://erode.nic.in/district-industries-centre/",
+    "section": "Erode DIC AABCS sector caps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Erode lists 35% with manufacturing cap ₹1 crore, service ₹75 lakh, trade ₹50 lakh. Chengalpattu lists ₹1.5 crore general cap; confirm current applicable GO with DIC, no guaranteed amount.",
+      "ta": "ஈரோடு 35%: உற்பத்தி ₹1 கோடி, சேவை ₹75 லட்சம், வணிகம் ₹50 லட்சம். செங்கல்பட்டு பொதுவாக ₹1.5 கோடி என்கிறது; நடப்பு அரசாணை DICயில் உறுதி, தொகை உறுதி இல்லை.",
+      "hi": "ईरोड 35%: विनिर्माण ₹1 करोड़, सेवा ₹75 लाख, व्यापार ₹50 लाख। चेंगलपट्टू सामान्य ₹1.5 करोड़ बताता; लागू आदेश DIC से पुष्टि, गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-aabcs",
+    "id": "aabcs-interest",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://chengalpattu.nic.in/annal-ambedkar-business-champions-scheme/",
+    "section": "Chengalpattu financing conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "6% interest subvention for machinery/equipment loan up to ten years; sanctioned working capital up to two years. Non-credit-linked projects may receive back-ended subsidy; lender assesses applicable terms.",
+      "ta": "இயந்திர/கருவி கடனுக்கு 6% வட்டி உதவி 10 ஆண்டு வரை; அங்கீகரிக்கப்பட்ட நடைமுறை மூலதனத்திற்கு 2 ஆண்டு வரை. கடன் இல்லாத திட்டத்திற்கு பின்புற மானியம்; உரிய நிதி விதி உறுதி.",
+      "hi": "मशीनरी/उपकरण ऋण पर 6% ब्याज सहायता 10 वर्ष तक; स्वीकृत कार्यशील पूंजी 2 वर्ष तक। बिना ऋण परियोजना में बाद में सब्सिडी; लागू शर्त पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-aabcs",
+    "id": "aabcs-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore AABCS row",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "SC/ST community certificate, ration card or Aadhaar/voter ID, project report original and duplicate, GST vendor quotations. Confirm full ownership evidence with DIC; some AABCS portal PDF links wrongly describe NEEDS/UYEGP.",
+      "ta": "SC/ST சமூகச் சான்று, குடும்ப அட்டை அல்லது ஆதார்/வாக்காளர் ID, திட்ட அறிக்கை அசல்/நகல், GST விலைப்புள்ளி. முழு உரிமை சான்று DIC உறுதி; சில AABCS PDFகள் தவறாக NEEDS/UYEGP பற்றி.",
+      "hi": "SC/ST प्रमाणपत्र, राशन या आधार/मतदाता ID, परियोजना रिपोर्ट मूल/प्रति, GST कोटेशन। स्वामित्व प्रमाण DIC से पूछें; कुछ AABCS PDF गलत NEEDS/UYEGP बताते हैं।"
+    }
+  },
+  {
+    "scheme": "tn-aabcs",
+    "id": "aabcs-status",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://msmeonline.tn.gov.in/aabcs/",
+    "section": "FY 2026–27 scheme dashboard",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Dashboard shows FY 2026–27 activity and New Application link. Confirm current intake with DIC; online submit to AABCS only, district review and applicable training/finance before approval.",
+      "ta": "2026–27 செயல்பாடு, புதிய விண்ணப்ப இணைப்பு தளத்தில். நடப்பு விண்ணப்பம் DIC உறுதி; AABCS தளத்தில் மட்டும், மாவட்ட ஆய்வு, பயிற்சி/நிதி பின் ஒப்புதல்.",
+      "hi": "2026–27 डैशबोर्ड सक्रियता व नया आवेदन लिंक। वर्तमान आवेदन DIC से जाँचें; AABCS में ही ऑनलाइन जमा, जिला समीक्षा व प्रशिक्षण/वित्त के बाद मंजूरी।"
+    }
+  },
+  {
+    "scheme": "tn-kalaignar-kaivinai",
+    "id": "kkt-eligibility",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://erode.nic.in/district-industries-centre/",
+    "section": "Erode KKT eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age 35+ with five years self-certified work experience in one of 25 identified artisan trades; no upper age, education or income limit listed.",
+      "ta": "35+ வயது, 25 பட்டியல் கைவினைகளில் 5 ஆண்டு சுய உறுதி அனுபவம்; உச்ச வயது, கல்வி, வருமான வரம்பு இல்லை.",
+      "hi": "35+ आयु, 25 सूचीबद्ध शिल्पों में पाँच वर्ष स्व-प्रमाणित अनुभव; अधिकतम आयु, शिक्षा, आय सीमा नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-kalaignar-kaivinai",
+    "id": "kkt-loan",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://erode.nic.in/district-industries-centre/",
+    "section": "Erode KKT financial assistance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Project up to ₹3 lakh; 25% of sanctioned loan capped at ₹50,000 subsidy, no promoter contribution or collateral listed. Remaining loan repayable; sanction not guaranteed.",
+      "ta": "₹3 லட்சம் வரை திட்டம்; அனுமதிக்கப்பட்ட கடனில் 25% மானியம் ₹50,000 வரை, சொந்த பங்கு/பிணை இல்லை என்கிறது. மீதி கடன் திருப்பிச் செலுத்த வேண்டும்.",
+      "hi": "₹3 लाख तक परियोजना; मंजूर ऋण पर 25% अधिकतम ₹50,000 सब्सिडी, स्वयं अंश/जमानत नहीं सूचीबद्ध। शेष ऋण चुकाना है।"
+    }
+  },
+  {
+    "scheme": "tn-kalaignar-kaivinai",
+    "id": "kkt-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore KKT row",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar, ration card, community certificate, vendor GST quotation, bank passbook, welfare board registration if member; self-certify trade experience under district guidance.",
+      "ta": "ஆதார், குடும்ப அட்டை, சமூகச் சான்று, GST விலைப்புள்ளி, வங்கி புத்தகம், நலவாரிய உறுப்பினரெனில் பதிவு அட்டை; தொழில் அனுபவ சுய உறுதி.",
+      "hi": "आधार, राशन, समुदाय प्रमाण, GST कोटेशन, बैंक पासबुक, कल्याण बोर्ड सदस्य हो तो कार्ड; अनुभव स्व-प्रमाणन।"
+    }
+  },
+  {
+    "scheme": "tn-kalaignar-kaivinai",
+    "id": "kkt-training",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://erode.nic.in/district-industries-centre/",
+    "section": "Erode KKT training",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Confirm trade and intake at DIC; use KKT portal, submit evidence and complete mandatory trade-specific skill/enterprise training.",
+      "ta": "கைவினை/விண்ணப்பம் DIC உறுதி; KKT தளத்தில் சான்று, கட்டாய தொழிற்திறன்/தொழில்முனைவு பயிற்சி.",
+      "hi": "शिल्प व आवेदन DIC से पुष्टि; KKT पोर्टल में प्रमाण व अनिवार्य शिल्प-कौशल/उद्यम प्रशिक्षण।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-individual",
+    "id": "tab-ils-eligibility",
+    "topics": [
+      "age",
+      "income",
+      "eligibility"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+    "section": "Loan eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC, TN resident, 18–60, family income <=₹5 lakh; one family loan and one scheme at a time.",
+      "ta": "BC/MBC/DNC, தமிழகம், 18–60, குடும்ப வருமானம் ₹5 லட்சம் வரை; குடும்பத்திற்கு ஒரு கடன், ஒரு நேரத்தில் ஒரு திட்டம்.",
+      "hi": "BC/MBC/DNC, तमिलनाडु निवासी, 18–60, आय ₹5 लाख तक; परिवार में एक ऋण और एक समय एक योजना।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-individual",
+    "id": "tab-ils-loan",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/ILS",
+    "section": "ILS finance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Repayable business loan up to ₹25 lakh, 7–8% interest by slab, 1.5–6 years repayment; 85% NBCFDC/10% TABCEDCO/5% applicant.",
+      "ta": "திருப்பிச் செலுத்தும் தொழில் கடன் ₹25 லட்சம் வரை, 7–8% வட்டி, 1.5–6 ஆண்டு; 85% NBCFDC/10% TABCEDCO/5% மனுதாரர்.",
+      "hi": "चुकाने योग्य व्यवसाय ऋण ₹25 लाख तक, स्लैब अनुसार 7–8%, 1.5–6 वर्ष; 85% NBCFDC/10% TABCEDCO/5% आवेदक।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-individual",
+    "id": "tab-ils-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+    "section": "Official documents list",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar, PAN, community, income, nativity, smart family card, photo, project scan and quotation; driving licence only transport, hypothecation/mortgage as bank requires.",
+      "ta": "ஆதார், PAN, சமூக, வருமான, பூர்வீகம், குடும்ப அட்டை, படம், திட்ட நகல், விலைப்புள்ளி; போக்குவரத்திற்கு மட்டும் ஓட்டுநர் உரிமம், வங்கி கோரும் பிணை/அடமானம்.",
+      "hi": "आधार, PAN, समुदाय, आय, मूल निवास, स्मार्ट परिवार कार्ड, फोटो, परियोजना व कोटेशन; परिवहन हेतु लाइसेंस, बैंक अनुसार बंधक दस्तावेज।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-individual",
+    "id": "tab-ils-project",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/INFO/FAQ",
+    "section": "FAQ 24",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Project report required for individual loan above ₹1 lakh. Check portal and lender documentation for smaller requests.",
+      "ta": "₹1 லட்சத்துக்கு மேற்பட்ட தனிநபர் கடனுக்கு திட்ட அறிக்கை கட்டாயம்; குறைந்த கடனுக்கு தளம்/வங்கி உறுதி.",
+      "hi": "₹1 लाख से अधिक व्यक्तिगत ऋण हेतु परियोजना रिपोर्ट जरूरी; कम ऋण हेतु पोर्टल/बैंक से पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-individual",
+    "id": "tab-ils-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/INFO/FAQ",
+    "section": "FAQ 7, 13, 20–21",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register once, choose ILS, retain beneficiary ID; FAQ says submit online only/e-Sevai assistance although eligibility page offers offline form. Confirm route with district; bank sanctions, not guaranteed.",
+      "ta": "ஒருமுறை பதிவு, ILS தேர்வு, பயனாளர் ID பாதுகாப்பு; FAQ இணையம்/e-Sevai உதவி என்கிறது, தகுதி பக்கம் offline படிவமும் தருகிறது. மாவட்டத்தில் உறுதி; வங்கி ஒப்புதல் உறுதி இல்லை.",
+      "hi": "एक बार पंजीकरण, ILS चुनें, ID रखें; FAQ केवल ऑनलाइन/e-Sevai बताता, पात्रता पृष्ठ ऑफलाइन फॉर्म भी देता। जिला से पुष्टि; बैंक मंजूरी गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-group",
+    "id": "tab-gls-group",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/GLS",
+    "section": "GLS group rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "SHG up to 20 members, formed at least six months, at least 60% BC/MBC/DNC and Mahalir Thittam grading; other eligible communities may participate.",
+      "ta": "சுய உதவிக் குழு 20 பேர் வரை, 6 மாதம் குறைந்தபட்சம், 60% BC/MBC/DNC மற்றும் மகளிர் திட்ட தரமதிப்பீடு; பிற தகுதி சமூகமும் சேரலாம்.",
+      "hi": "SHG अधिकतम 20 सदस्य, कम से कम छह माह, 60% BC/MBC/DNC व महलिर थिट्टम ग्रेडिंग; अन्य पात्र समुदाय भी।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-group",
+    "id": "tab-gls-person",
+    "topics": [
+      "age",
+      "income",
+      "eligibility"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+    "section": "Eligibility criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Beneficiary 18–60, family income <=₹5 lakh, one loan per family and one scheme at a time. Group composition is separate from individual eligibility.",
+      "ta": "பயனாளர் 18–60, குடும்ப வருமானம் ₹5 லட்சம் வரை, குடும்பம் ஒரு கடன், ஒரு நேரம் ஒரு திட்டம். குழு அமைப்பு தனிநபர் தகுதியில் இருந்து வேறு.",
+      "hi": "लाभार्थी 18–60, आय ₹5 लाख तक, एक परिवार एक ऋण, एक समय एक योजना। समूह रचना व्यक्तिगत पात्रता से अलग।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-group",
+    "id": "tab-gls-caps",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/GLS",
+    "section": "GLS loan terms; compare FAQ 18",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹1.25 lakh per member, 6% interest, 2.5-year repayment, zero beneficiary contribution listed. Scheme page group cap ₹15 lakh, FAQ ₹25 lakh; confirm exact sanction limit.",
+      "ta": "உறுப்பினர் ₹1.25 லட்சம் வரை, 6% வட்டி, 2.5 ஆண்டு, பயனாளர் பங்கு 0%. திட்ட பக்கம் குழு ₹15 லட்சம், FAQ ₹25 லட்சம்; சரியான வரம்பு உறுதி.",
+      "hi": "₹1.25 लाख प्रति सदस्य, 6%, 2.5 वर्ष, स्वयं अंश शून्य। योजना पृष्ठ समूह सीमा ₹15 लाख, FAQ ₹25 लाख; सटीक सीमा पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-group",
+    "id": "tab-gls-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+    "section": "Loan documents and GLS grading",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Member Aadhaar/PAN/community/income/nativity/family card/photo, group project and GST quotations; group membership and grading verification required. Exact group form and bank security documents confirm with district.",
+      "ta": "உறுப்பினர் ஆதார்/PAN/சமூக/வருமான/பூர்வீகம்/குடும்ப அட்டை/படம், குழு திட்டம்/விலைப்புள்ளி; உறுப்பினர்/தரமதிப்பீடு உறுதி. குழு படிவம், வங்கி பிணை மாவட்டத்தில் உறுதி.",
+      "hi": "सदस्य आधार/PAN/समुदाय/आय/निवास/परिवार कार्ड/फोटो, समूह परियोजना/कोटेशन; सदस्यता व ग्रेडिंग जाँच। समूह फॉर्म व बैंक सुरक्षा जिला से पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-group",
+    "id": "tab-gls-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/ONLINE/",
+    "section": "GLS online registration",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Team leader registers group and members through official portal; verify actual intake, grading and lender terms through district/cooperative bank.",
+      "ta": "குழுத் தலைவர் அரசு தளத்தில் குழு/உறுப்பினர் பதிவு; நடப்பு விண்ணப்பம், தரமதிப்பீடு, கடன் விதி மாவட்டம்/கூட்டுறவு வங்கியில் உறுதி.",
+      "hi": "समूह प्रमुख सरकारी पोर्टल पर समूह/सदस्य पंजीकृत करे; वर्तमान आवेदन, ग्रेडिंग, बैंक शर्त जिला/सहकारी बैंक से पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-milch",
+    "id": "tab-milk-eligibility",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH",
+    "section": "Milk producer society selection",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC with dairy knowledge, milk society member and union/federation recommendation. Also 18–60 and family income <=₹5 lakh under eligibility page.",
+      "ta": "BC/MBC/DNC, பால் தொழில் அறிவு, பால் சங்க உறுப்பினர்/ஒன்றிய பரிந்துரை; தகுதி பக்கத்தில் 18–60, குடும்ப வருமானம் ₹5 லட்சம் வரை.",
+      "hi": "BC/MBC/DNC, डेयरी ज्ञान, दुग्ध समिति सदस्य व संघ अनुशंसा; पात्रता पृष्ठ अनुसार 18–60 व आय ₹5 लाख तक।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-milch",
+    "id": "tab-milk-loan",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH",
+    "section": "Milch loan finance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Repayable loan up to ₹1.20 lakh for maximum two cows/buffaloes, 7% interest, three years, applicant share 5%. Not a free milch animal scheme.",
+      "ta": "இரண்டு மாடு/எருமை வரை ₹1.20 லட்சம் திருப்பிச் செலுத்தும் கடன்; 7% வட்டி, 3 ஆண்டு, சொந்தப் பங்கு 5%. இலவச மாடு அல்ல.",
+      "hi": "अधिकतम दो गाय/भैंस हेतु ₹1.20 लाख चुकाने योग्य ऋण; 7%, तीन वर्ष, 5% स्वयं अंश। मुफ्त पशु योजना नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-milch",
+    "id": "tab-milk-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+    "section": "Loan documents; milk society verification",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Milk society membership and recommendation, applicant Aadhaar/PAN/community/income/nativity/family card/photo, animal purchase quotation and lender security papers if required.",
+      "ta": "பால் சங்க உறுப்பினர்/பரிந்துரை, ஆதார்/PAN/சமூக/வருமான/பூர்வீகம்/குடும்ப அட்டை/படம், கால்நடை விலைப்புள்ளி, தேவைப்பட்டால் பிணை.",
+      "hi": "दुग्ध समिति सदस्यता/अनुशंसा, आधार/PAN/समुदाय/आय/निवास/परिवार कार्ड/फोटो, पशु खरीद कोटेशन, आवश्यक ऋण सुरक्षा।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-milch",
+    "id": "tab-milk-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/SANCTION",
+    "section": "Milch sub-channelizing agencies",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Start with milk producer society or union, then official TABCEDCO registration; confirm one-loan-per-family and repayment capacity before sanction.",
+      "ta": "பால் உற்பத்தியாளர் சங்கம்/ஒன்றியம் முதல், பின் அரசு டாப்செட்கோ பதிவு; குடும்பத்திற்கு ஒரு கடன், திருப்பிச் செலுத்தும் திறன் உறுதி.",
+      "hi": "दुग्ध समिति/संघ से शुरू, फिर सरकारी TABCEDCO पंजीकरण; परिवार में एक ऋण व चुकाने की क्षमता जाँच।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-thozhil-munaivor",
+    "id": "vetri-enterprise-eligibility",
+    "topics": [
+      "eligibility",
+      "income",
+      "age"
+    ],
+    "url": "https://tiruvallur.nic.in/departments/tahdco/",
+    "section": "TAHDCO Vetri eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "SC/ST first-generation entrepreneurs, 18–55, annual family income <=₹3 lakh. Distinct from AABCS; TAHDCO verifies.",
+      "ta": "SC/ST முதல் தலைமுறை தொழில்முனைவோர் 18–55, குடும்ப வருமானம் ₹3 லட்சம் வரை. AABCS வேறு; TAHDCO சரிபார்ப்பு.",
+      "hi": "SC/ST प्रथम पीढ़ी उद्यमी 18–55, पारिवारिक आय ₹3 लाख तक। AABCS अलग; TAHDCO सत्यापन।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-thozhil-munaivor",
+    "id": "vetri-enterprise-benefit",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://tiruvallur.nic.in/departments/tahdco/",
+    "section": "TAHDCO Vetri subsidy",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "35% of project cost up to ₹3.5 lakh and 6% interest subsidy; subject to project and loan approval.",
+      "ta": "திட்ட மதிப்பில் 35%, ₹3.5 லட்சம் வரை, 6% வட்டி மானியம்; திட்டம்/கடன் ஒப்புதலுக்கு உட்பட்டது.",
+      "hi": "परियोजना लागत का 35% ₹3.5 लाख तक और 6% ब्याज सहायता; परियोजना/ऋण मंजूरी पर।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-thozhil-munaivor",
+    "id": "vetri-enterprise-status",
+    "topics": [
+      "status"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=106",
+    "section": "Social Justice 2026–27 policy note p101",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹75 crore allocated for FY 2026–27; allocation confirms programme, not individual application window or approval.",
+      "ta": "2026–27க்கு ₹75 கோடி ஒதுக்கீடு; திட்டத்தை உறுதி செய்கிறது, தனிநபர் விண்ணப்ப காலம்/ஒப்புதல் அல்ல.",
+      "hi": "2026–27 में ₹75 करोड़ आवंटन; कार्यक्रम की पुष्टि, व्यक्तिगत आवेदन अवधि/मंजूरी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-thozhil-munaivor",
+    "id": "vetri-enterprise-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "TAHDCO Vetri row",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Community, income, nativity, ration and Aadhaar, photo, GST quotation and project report; licence with badge for vehicle projects only. Apply TAHDCO portal, district verifies.",
+      "ta": "சமூக, வருமான, பூர்வீகம், குடும்ப அட்டை, ஆதார், படம், GST விலைப்புள்ளி, திட்ட அறிக்கை; வாகனத்திற்கு மட்டும் உரிமம்/பேட்ஜ். TAHDCO தளம், மாவட்ட சரிபார்ப்பு.",
+      "hi": "समुदाय, आय, निवास, राशन, आधार, फोटो, GST कोटेशन, परियोजना रिपोर्ट; केवल वाहन हेतु लाइसेंस/बैज। TAHDCO पोर्टल, जिला सत्यापन।"
+    }
+  },
+  {
+    "scheme": "tn-mannin-magal",
+    "checked": "2026-12-29",
+    "id": "mannin-eligibility",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/mannin-magal.pdf#page=3",
+    "section": "GO Ms 80, 16 Oct 2026 Annex eligibility",
+    "summary": {
+      "en": "Landless SC/ST women agricultural labourers aged 18–55, annual family income up to ₹3 lakh. GO allows husband or male heir in families without women; authority must verify this exception.",
+      "ta": "நிலமற்ற SC/ST பெண் விவசாயத் தொழிலாளர் 18–55, ஆண்டு குடும்ப வருமானம் ₹3 லட்சம் வரை. மகளிர் இல்லாத குடும்பத்தில் கணவர் அல்லது ஆண் வாரிசுக்கு அரசாணை அனுமதி; அதிகாரி உறுதி.",
+      "hi": "भूमिहीन SC/ST महिला कृषि मजदूर 18–55, वार्षिक आय ₹3 लाख तक। महिला रहित परिवार में पति या पुरुष वारिस का अपवाद; अधिकारी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-mannin-magal",
+    "checked": "2026-12-29",
+    "id": "mannin-subsidy",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/mannin-magal.pdf#page=3",
+    "section": "GO Ms 80 Annex conditions",
+    "summary": {
+      "en": "Eligible project value is the lower of market and government guideline value; 50% subsidy capped ₹5 lakh. Full stamp duty and registration charge exemption. Applicant may use bank loan or own contribution.",
+      "ta": "சந்தை மதிப்பு அல்லது அரசு வழிகாட்டி மதிப்பில் குறைவானது திட்ட மதிப்பு; 50% மானியம் ₹5 லட்சம் வரை. முத்திரை/பதிவு கட்டணம் முழு விலக்கு. வங்கி கடன் அல்லது சொந்த பங்கு.",
+      "hi": "बाजार व सरकारी गाइडलाइन मूल्य में कम परियोजना मूल्य; 50% सहायता ₹5 लाख तक। स्टाम्प/पंजीकरण शुल्क पूरी छूट; बैंक ऋण या स्वयं अंश।"
+    }
+  },
+  {
+    "scheme": "tn-mannin-magal",
+    "checked": "2026-12-29",
+    "id": "mannin-land",
+    "topics": [
+      "eligibility",
+      "exclusions"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/mannin-magal.pdf#page=3",
+    "section": "GO Ms 80 Annex land conditions",
+    "summary": {
+      "en": "Applicant chooses land; non-SC/ST seller and no SC/ST registration of that land in preceding five years. Up to 2.5 acres wet or 5 acres dry land, no sale for ten years.",
+      "ta": "மனுதாரர் நிலம் தேர்வு; விற்பவர் SC/ST அல்ல, கடந்த 5 ஆண்டில் SC/ST பெயரில் பதிவு இருக்கக்கூடாது. நஞ்சை 2.5 அல்லது புஞ்சை 5 ஏக்கர் வரை; 10 ஆண்டு விற்பனை தடை.",
+      "hi": "आवेदक भूमि चुने; विक्रेता गैर-SC/ST, पिछले पाँच वर्ष उस भूमि का SC/ST नाम पंजीकरण न हो। सिंचित 2.5 या शुष्क 5 एकड़ तक; दस वर्ष बिक्री रोक।"
+    }
+  },
+  {
+    "scheme": "tn-mannin-magal",
+    "checked": "2026-12-29",
+    "id": "mannin-lien",
+    "topics": [
+      "apply",
+      "documents",
+      "status"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/mannin-magal.pdf#page=4",
+    "section": "GO Ms 80 asset creation",
+    "summary": {
+      "en": "District TAHDCO manager informs registration office to place ten-year lien. Within 15 days of subsidy release manager verifies title registered to applicant and uploads lien and asset documents; not a promised application timeline.",
+      "ta": "மாவட்ட TAHDCO மேலாளர் பதிவகத்தில் 10 ஆண்டு வில்லங்கம் ஏற்படுத்துவார். மானியம் விடுவித்த 15 நாளில் மனுதாரர் பெயர் பதிவு உறுதி, வில்லங்க/சொத்து ஆவண பதிவேற்றம்; விண்ணப்ப கால உறுதி அல்ல.",
+      "hi": "जिला TAHDCO प्रबंधक पंजीकरण कार्यालय में दस वर्ष का lien स्थापित करे। सहायता जारी होने के 15 दिन में आवेदक के नाम पंजीकरण व lien/संपत्ति दस्तावेज अपलोड; आवेदन समय की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-mannin-magal",
+    "checked": "2026-12-29",
+    "id": "mannin-budget",
+    "topics": [
+      "status",
+      "benefits"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=106",
+    "section": "Social Justice 2026–27 policy note p101",
+    "summary": {
+      "en": "FY 2026–27 allocation ₹20 crore and modern agricultural training; this is programme-level, not guaranteed individual approval or open intake.",
+      "ta": "2026–27 ஒதுக்கீடு ₹20 கோடி, நவீன விவசாயப் பயிற்சி; திட்ட அளவு, தனிநபர் ஒப்புதல் அல்லது திறந்த விண்ணப்ப உறுதி அல்ல.",
+      "hi": "2026–27 आवंटन ₹20 करोड़ और आधुनिक कृषि प्रशिक्षण; कार्यक्रम स्तर, व्यक्तिगत मंजूरी या खुला आवेदन निश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-mannin-magal",
+    "id": "mannin-applicant-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore applicant and seller checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicant community, income, nativity, ration card, Aadhaar and photo; seller agreement, seller community certificate, passbook and ration card.",
+      "ta": "மனுதாரர் சமூக/வருமான/பூர்வீகம்/குடும்ப அட்டை/ஆதார்/படம்; விற்பவர் ஒப்பந்தம், சமூகச் சான்று, வங்கி புத்தகம், குடும்ப அட்டை.",
+      "hi": "आवेदक समुदाय/आय/निवास/राशन/आधार/फोटो; विक्रेता समझौता, समुदाय प्रमाण, पासबुक, राशन।"
+    }
+  },
+  {
+    "scheme": "tn-mannin-magal",
+    "id": "mannin-land-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore land documentation",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Patta, chitta, A-register, FMB survey, adangal, encumbrance certificate, title papers and guideline valuation. Ask district TAHDCO before payment or agreement; use official portal.",
+      "ta": "பட்டா, சிட்டா, A-register, FMB, அடங்கல், வில்லங்கச் சான்று, நில ஆவணம், வழிகாட்டி மதிப்பு. பணம்/ஒப்பந்தம் முன் மாவட்ட TAHDCO உறுதி; அரசு தளம்.",
+      "hi": "पट्टा, चिट्टा, A-रजिस्टर, FMB, अडंगल, भारमुक्ति प्रमाण, शीर्षक, गाइडलाइन मूल्य। भुगतान/समझौते से पहले जिला TAHDCO पुष्टि; सरकारी पोर्टल।"
+    }
+  }
 ];

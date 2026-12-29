@@ -287,3 +287,21 @@ test('seven student, employment, maternity and pension routes get official detai
  assert.match(read('SCHEME_GUIDES["tn-uzhavar-old-age-pension"].documents.en.join(" ")'),/CMUPT membership card/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-igndaps-eligibility").summary.en'),/80%/);
 });
+
+test('eight business, artisan, SHG and agricultural programmes have separate official evidence and preserve conflicts',()=>{
+ const ids=['tn-needs','tn-aabcs','tn-kalaignar-kaivinai','tn-tabcedco-individual','tn-tabcedco-group','tn-tabcedco-milch','tn-vetri-thozhil-munaivor','tn-mannin-magal'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(rows.length>=4,id);
+  assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+ }
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="needs-source-conflict").summary.en'),/revised limits/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="aabcs-caps").summary.en'),/₹1.5 crore.*confirm/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tab-gls-caps").summary.en'),/₹15 lakh.*₹25 lakh/);
+ assert.match(read('SCHEME_GUIDES["tn-tabcedco-milch"].documents.en.join(" ")'),/Milk society membership/);
+ assert.match(read('SCHEME_GUIDES["tn-mannin-magal"].documents.en.join(" ")'),/preceding five years/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="mannin-eligibility").summary.en'),/male heir/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="mannin-subsidy").summary.en'),/lower of market and government guideline value/);
+ assert.equal(read('VERIFIED_SCHEMES["tn-mannin-magal"].browseOnly'),true);
+ assert.equal(read('VERIFIED_SCHEMES["tn-mannin-magal"].criteria.gender'),undefined);
+});

@@ -2684,3 +2684,205 @@ Object.assign(SCHEME_GUIDES["tn-uzhavar-old-age-pension"], {
     ]
   }
 });
+
+Object.assign(SCHEME_GUIDES["tn-needs"], {
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "documentsSourceSection": "Cuddalore DIC NEEDS row",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "School/college transfer certificate or record sheet; HSC/diploma/ITI/degree certificate",
+      "Ration card or Aadhaar/voter ID copy, residence evidence",
+      "Project report and vendor GST quotations",
+      "Community and applicable ex-service/disability/transgender certificate"
+    ],
+    "ta": [
+      "பள்ளி/கல்லூரி TC அல்லது பதிவுத்தாள்; HSC/பட்டயம்/ITI/பட்டம்",
+      "குடும்ப அட்டை அல்லது ஆதார்/வாக்காளர் ID, வசிப்புச் சான்று",
+      "திட்ட அறிக்கை, GST விலைப்புள்ளிகள்",
+      "சமூக மற்றும் பொருந்தும் முன்னாள் படைவீரர்/மாற்றுத்திறன்/திருநங்கை சான்று"
+    ],
+    "hi": [
+      "स्कूल/कॉलेज TC या रिकॉर्ड; HSC/डिप्लोमा/ITI/डिग्री प्रमाण",
+      "राशन या आधार/मतदाता ID, निवास प्रमाण",
+      "परियोजना रिपोर्ट और GST कोटेशन",
+      "समुदाय एवं लागू पूर्व सैनिक/दिव्यांग/ट्रांसजेंडर प्रमाण"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-aabcs"], {
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "documentsSourceSection": "Cuddalore DIC AABCS row (avoid wrong-scheme portal PDFs)",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "SC/ST community certificate and ownership evidence as DIC requests",
+      "Ration card or Aadhaar/voter ID copy",
+      "Project report original and duplicate; vendor quotation with GST number"
+    ],
+    "ta": [
+      "SC/ST சமூகச் சான்று, DIC கோரும் உரிமை சான்று",
+      "குடும்ப அட்டை அல்லது ஆதார்/வாக்காளர் ID நகல்",
+      "திட்ட அறிக்கை அசல்/நகல்; GST விலைப்புள்ளி"
+    ],
+    "hi": [
+      "SC/ST समुदाय प्रमाण, DIC द्वारा माँगा स्वामित्व प्रमाण",
+      "राशन या आधार/मतदाता ID प्रति",
+      "परियोजना रिपोर्ट मूल/प्रति; विक्रेता GST कोटेशन"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-kalaignar-kaivinai"], {
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "documentsSourceSection": "Cuddalore KKT; Erode DIC experience criterion",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Aadhaar, ration card and community certificate",
+      "Vendor quotation with GST number; bank passbook",
+      "Welfare board registration card if member; five-year trade experience self-certification"
+    ],
+    "ta": [
+      "ஆதார், குடும்ப அட்டை, சமூகச் சான்று",
+      "GST விலைப்புள்ளி; வங்கி புத்தகம்",
+      "உறுப்பினர் இருந்தால் நலவாரிய அட்டை; 5 ஆண்டு தொழில் அனுபவ சுய உறுதி"
+    ],
+    "hi": [
+      "आधार, राशन, समुदाय प्रमाण",
+      "GST कोटेशन; बैंक पासबुक",
+      "सदस्य हों तो कल्याण बोर्ड कार्ड; पाँच वर्ष अनुभव स्व-प्रमाणन"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-tabcedco-individual"], {
+  "documentsSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+  "documentsSourceSection": "Official loan checklist and FAQ 24",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Aadhaar, PAN, community, income and nativity certificates; smart family card",
+      "Passport-size photograph; project report mandatory above ₹1 lakh; GST/equipment quotation as applicable",
+      "Driving licence for transport loans only; lender-requested hypothecation/mortgage proof"
+    ],
+    "ta": [
+      "ஆதார், PAN, சமூக, வருமான, பூர்வீகச் சான்று; குடும்ப அட்டை",
+      "பாஸ்போர்ட் படம்; ₹1 லட்சத்துக்கு மேல் திட்ட அறிக்கை கட்டாயம்; பொருந்தும் விலைப்புள்ளி",
+      "போக்குவரத்து கடனுக்கு மட்டும் ஓட்டுநர் உரிமம்; வங்கி கோரும் பிணை/அடமானம்"
+    ],
+    "hi": [
+      "आधार, PAN, समुदाय, आय, निवास प्रमाण; स्मार्ट परिवार कार्ड",
+      "पासपोर्ट फोटो; ₹1 लाख से ऊपर परियोजना रिपोर्ट अनिवार्य; लागू कोटेशन",
+      "केवल परिवहन ऋण हेतु लाइसेंस; बैंक माँगे बंधक दस्तावेज"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-tabcedco-group"], {
+  "documentsSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+  "documentsSourceSection": "Loan checklist plus GLS scheme membership/grading",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "SHG membership and Mahalir Thittam grading; confirm required group form",
+      "Member Aadhaar/PAN, community, income, nativity, family card, photo as applicable",
+      "Group project proposal and vendor quotation; lender security and group checklist confirm"
+    ],
+    "ta": [
+      "குழு உறுப்பினர் மற்றும் மகளிர் திட்ட தரமதிப்பீடு; குழு படிவம் உறுதி",
+      "பொருந்தும் உறுப்பினர் ஆதார்/PAN, சமூக, வருமானம், பூர்வீகம், குடும்ப அட்டை, படம்",
+      "குழு திட்டம், விலைப்புள்ளி; வங்கி பிணை, குழு பட்டியல் உறுதி"
+    ],
+    "hi": [
+      "SHG सदस्यता व महलिर थिट्टम ग्रेडिंग; समूह फॉर्म पुष्टि",
+      "लागू सदस्य आधार/PAN, समुदाय, आय, निवास, परिवार कार्ड, फोटो",
+      "समूह परियोजना व कोटेशन; बैंक सुरक्षा और समूह सूची पुष्टि"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-tabcedco-milch"], {
+  "documentsSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+  "documentsSourceSection": "Loan checklist and milk society recommendation",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Milk society membership and union recommendation; animal purchase quotation",
+      "Aadhaar, PAN, community, income, nativity, smart family card and photograph",
+      "Dairy project and any security documents requested by union/lender"
+    ],
+    "ta": [
+      "பால் சங்க உறுப்பினர்/ஒன்றிய பரிந்துரை; கால்நடை விலைப்புள்ளி",
+      "ஆதார், PAN, சமூக, வருமான, பூர்வீகம், குடும்ப அட்டை, படம்",
+      "பால் தொழில் திட்டம், ஒன்றியம்/வங்கி கோரும் பிணை ஆவணம்"
+    ],
+    "hi": [
+      "दुग्ध समिति सदस्यता/संघ अनुशंसा; पशु खरीद कोटेशन",
+      "आधार, PAN, समुदाय, आय, निवास, परिवार कार्ड, फोटो",
+      "डेयरी परियोजना और संघ/बैंक द्वारा माँगे सुरक्षा दस्तावेज"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-vetri-thozhil-munaivor"], {
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "documentsSourceSection": "Cuddalore TAHDCO Vetri row",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "SC/ST community, income and nativity certificates, ration card",
+      "Aadhaar and applicant photo",
+      "Project report and GST quotation; licence with badge for vehicle only"
+    ],
+    "ta": [
+      "SC/ST சமூக, வருமான, பூர்வீகம், குடும்ப அட்டை",
+      "ஆதார் மற்றும் மனுதாரர் படம்",
+      "திட்ட அறிக்கை, GST விலைப்புள்ளி; வாகனத்திற்கு மட்டும் உரிமம்/பேட்ஜ்"
+    ],
+    "hi": [
+      "SC/ST समुदाय, आय, निवास प्रमाण, राशन कार्ड",
+      "आधार व आवेदक फोटो",
+      "परियोजना रिपोर्ट, GST कोटेशन; वाहन हेतु ही लाइसेंस/बैज"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-mannin-magal"], {
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "documentsSourceSection": "Cuddalore TAHDCO Mannin Magal row",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Applicant SC/ST community, income, nativity, ration card, Aadhaar and photo",
+      "Land seller agreement, seller community certificate, bank passbook and ration card",
+      "Patta, chitta, A-register, FMB, adangal, encumbrance certificate and title documents",
+      "Land guideline value and market valuation for TAHDCO verification before purchase"
+    ],
+    "ta": [
+      "மனுதாரர் SC/ST சமூக, வருமான, பூர்வீகம், குடும்ப அட்டை, ஆதார், படம்",
+      "விற்பவர் ஒப்பந்தம், சமூகச் சான்று, வங்கி புத்தகம், குடும்ப அட்டை",
+      "பட்டா, சிட்டா, A-register, FMB, அடங்கல், வில்லங்கச் சான்று, உரிமை ஆவணங்கள்",
+      "வாங்கும் முன் TAHDCO சரிபார்ப்பிற்கு வழிகாட்டி மதிப்பு, சந்தை மதிப்பு"
+    ],
+    "hi": [
+      "आवेदक SC/ST समुदाय, आय, निवास, राशन, आधार, फोटो",
+      "विक्रेता समझौता, समुदाय प्रमाण, पासबुक, राशन",
+      "पट्टा, चिट्टा, A-रजिस्टर, FMB, अडंगल, भारमुक्ति व शीर्षक दस्तावेज",
+      "खरीद से पहले TAHDCO जाँच हेतु गाइडलाइन व बाजार मूल्य"
+    ]
+  }
+});
+
+SCHEME_GUIDES["tn-mannin-magal"].documents.en.push("Land registration history for preceding five years; district TAHDCO confirms ten-year lien and title registration after approval.");
+SCHEME_GUIDES["tn-mannin-magal"].documents.ta.push("கடந்த 5 ஆண்டு நிலப் பதிவு வரலாறு; ஒப்புதலுக்குப் பின் 10 ஆண்டு வில்லங்கம் மற்றும் உரிமைப் பதிவை மாவட்ட TAHDCO உறுதி.");
+SCHEME_GUIDES["tn-mannin-magal"].documents.hi.push("पिछले पाँच वर्ष के भूमि पंजीकरण का इतिहास; मंजूरी बाद दस वर्ष lien और नाम पंजीकरण जिला TAHDCO सत्यापित करे।");

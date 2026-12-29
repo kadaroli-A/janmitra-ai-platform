@@ -1256,3 +1256,10 @@ Object.assign(VERIFIED_SCHEMES['wb-kanyashree'], {
     officialUrl:'https://kanyashree.wb.gov.in/', verifiedOn:'2026-12-29',
     description:{en:'K1 annual ₹1,000 and K2 one-time ₹25,000 for qualifying unmarried West Bengal students. Institution verifies age band, education, unmarried status and current income rule.',ta:'தகுதியுள்ள திருமணமாகாத மேற்கு வங்க மாணவிகளுக்கு K1 ஆண்டு ₹1,000, K2 ஒருமுறை ₹25,000. வயது, கல்வி, திருமண நிலை, நடப்பு வருமான விதி நிறுவனம் உறுதி.',hi:'पात्र अविवाहित पश्चिम बंगाल छात्राओं को K1 वार्षिक ₹1,000, K2 एकमुश्त ₹25,000। संस्था आयु, शिक्षा, वैवाहिक स्थिति और वर्तमान आय नियम जाँचे।'}
 });
+
+// Current October 2026 Mannin Magal order: limited male-heir exception is not an automatic match.
+delete VERIFIED_SCHEMES['tn-mannin-magal'].criteria.gender;
+Object.assign(VERIFIED_SCHEMES['tn-mannin-magal'], {
+    verifiedOn:'2026-12-29',statusSourceUrl:'https://tahdco.com/assets/documents/goforms/mannin-magal.pdf',
+    description:{en:'Land purchase support primarily for landless SC/ST women agricultural labourers aged 18–55, family income up to ₹3 lakh. GO 80 (16 October 2026) provides a limited husband/male heir exception for families without women; official verification required. 50% of lower market/guideline land value up to ₹5 lakh, with seller/history and ten-year lien conditions.',ta:'நிலமற்ற SC/ST பெண் விவசாயத் தொழிலாளர்கள் 18–55, குடும்ப வருமானம் ₹3 லட்சம் வரை. அரசாணை 80 (16.10.2026) மகளிர் இல்லாத குடும்பத்தில் கணவர்/ஆண் வாரிசுக்கு வரையறுக்கப்பட்ட விதிவிலக்கு; அரசு சரிபார்ப்பு. சந்தை/வழிகாட்டி மதிப்பில் குறைவானதில் 50% ₹5 லட்சம் வரை; விற்பவர்/நில வரலாறு மற்றும் 10 ஆண்டு வில்லங்கம்.',hi:'भूमिहीन SC/ST महिला कृषि मजदूर 18–55, परिवार आय ₹3 लाख तक। GO 80 (16 अक्टूबर 2026) महिला रहित परिवार में पति/पुरुष वारिस का सीमित अपवाद; सरकारी जाँच जरूरी। बाजार/गाइडलाइन में कम मूल्य का 50% ₹5 लाख तक; विक्रेता/भूमि इतिहास और दस वर्ष lien की शर्तें।'}
+});
