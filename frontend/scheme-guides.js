@@ -6262,3 +6262,8 @@ Object.assign(SCHEME_GUIDES["tn-kalaignar-kaivinai"],{
     ]
   }
 });
+
+// Exact district intake notice; do not generalize statewide.
+SCHEME_GUIDES["vetri-magalir-goats"].apply["en"].splice(1,0,"Thoothukudi district notice lists 31 Dec 2026 for the five named blocks; other districts differ. Confirm current intake at https://thoothukudi.nic.in/notice/vetri-magalir-goat-rearing-scheme/");
+SCHEME_GUIDES["vetri-magalir-goats"].apply["ta"].splice(1,0,"தூத்துக்குடி மாவட்டத்தின் ஐந்து வட்டாரங்களுக்கு 31 டிசம்பர் 2026 அறிவிப்பு; பிற மாவட்டங்களில் வேறு தேதி. நடப்பு விண்ணப்பம் மாவட்டத் தளத்தில் பார்க்கவும்.");
+SCHEME_GUIDES["vetri-magalir-goats"].apply["hi"].splice(1,0,"तूतीकोरिन के पाँच ब्लॉक की सूचना 31 दिसंबर 2026 तक; अन्य जिलों की तारीख अलग। जिला सूचना पर वर्तमान आवेदन जाँचें।");

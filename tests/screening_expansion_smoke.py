@@ -358,4 +358,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeGangaIncome"]="urbanYes"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and "scopeGangaIncome" in asked,(asked,out)
-    b.close();print("PASS Ganga Swarupa: distinct rural and urban incomes, no upper age limit")
+    page.close();print("PASS Ganga Swarupa: distinct rural and urban incomes, no upper age limit")
+    page,dlg=catalogue_check("Annan Seer")
+    ans={"state":"Tamil Nadu","scopeAnnanLegalAge":"yes","scopeAnnanCard":"yes","scopeAnnanIncome":"yes","scopeAnnanPrior":"no","scopeAnnanVehicle":"no","scopeAnnanLand":"no","scopeAnnanElectricity":"no","scopeAnnanGovFamily":"no","scopeAnnanGST":"no","scopeAnnanWindow":"yes"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans) and "age" not in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeAnnanVehicle"]="yes"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched",(asked,out)
+    b.close();print("PASS Annan Seer: bride/groom facts, no personal claimant age, asset exclusion and official verification")

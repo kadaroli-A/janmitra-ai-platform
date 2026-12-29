@@ -5060,3 +5060,152 @@ Object.assign(SCOPED_RULE_SCHEMES,{
 Object.assign(VERIFIED_SCHEMES["meghalaya-cm-scholarship"],{browseOnly:false,scopedScreening:true,criteria:{"state": "meghalaya"},profileChecks:SCOPED_RULE_SCHEMES["meghalaya-cm-scholarship"],verify:["sourceRules"],verification:{"en": "The institution and DHTE verify domicile, recognized regular course, marksheet and bonafide. Other scholarships are allowed under the published rules. Check the current extended application notice; award not guaranteed.", "ta": "கல்வி நிறுவனம் மற்றும் DHTE குடியிருப்பு, அங்கீகரிக்கப்பட்ட முழுநேரப் படிப்பு, மதிப்பெண் மற்றும் பயிலும் சான்றை உறுதி செய்யும். வெளியிடப்பட்ட விதிகள்படி பிற உதவித்தொகைகளும் அனுமதிக்கப்படும். தற்போதைய நீட்டிக்கப்பட்ட அறிவிப்பைப் பார்க்கவும்; உதவித்தொகை உறுதி இல்லை.", "hi": "संस्थान और DHTE निवास, मान्य नियमित पाठ्यक्रम, अंकपत्र और बोनाफाइड जाँचे। प्रकाशित नियम में अन्य छात्रवृत्तियाँ अनुमत हैं। वर्तमान विस्तारित सूचना देखें; छात्रवृत्ति सुनिश्चित नहीं।"},verifiedOn:"2026-12-30",scopedServiceArea:true});
 Object.assign(VERIFIED_SCHEMES["gj-ganga-swarupa"],{browseOnly:false,scopedScreening:true,criteria:{"state": "gujarat", "minAge": 18},profileChecks:SCOPED_RULE_SCHEMES["gj-ganga-swarupa"],verify:["sourceRules"],verification:{"en": "Mamlatdar verifies widow/non-remarriage status, residence and applicable rural/urban family income. Current state page has no upper age; older district age wording differs. No son-age restriction; benefit and sanction require official confirmation.", "ta": "மம்லதார் விதவை/மறுமணம் செய்யாத நிலை, குடியிருப்பு, கிராமம்/நகர குடும்ப வருமானத்தைச் சரிபார்ப்பார். தற்போதைய மாநிலப் பக்கத்தில் அதிகபட்ச வயது இல்லை; பழைய மாவட்ட விதி வேறு. மகனின் வயது தடை இல்லை; உதவி அரசு உறுதி தேவை.", "hi": "मामलतदार विधवा/पुनर्विवाह न होने की स्थिति, निवास और ग्रामीण/शहरी परिवार आय जाँचे। वर्तमान राज्य पृष्ठ ऊपरी आयु नहीं बताता; पुराना जिला नियम भिन्न है। पुत्र की आयु सीमा नहीं; लाभ की आधिकारिक पुष्टि जरूरी।"},verifiedOn:"2026-12-30"});
 Object.assign(VERIFIED_SCHEMES["kl-saranya"],{browseOnly:false,scopedScreening:true,criteria:{"state": "kerala", "minAge": 18, "maxAge": 55, "gender": "female"},profileChecks:SCOPED_RULE_SCHEMES["kl-saranya"],verify:["sourceRules"],verification:{"en": "Employment Exchange verifies current registration, unemployment, category certificates, applicable age date and income. Deserted/missing husband qualifying period and newer disability/bedridden spouse proof require the office. Loan and subsidy depend on project and committee sanction.", "ta": "வேலைவாய்ப்பு அலுவலகம் செயலில் உள்ள பதிவு, வேலை இல்லாத நிலை, பிரிவுச் சான்று, வயது தேதி மற்றும் வருமானத்தை உறுதி செய்யும். கைவிடப்பட்ட/காணாமல் போன கணவர் கால விதி, மாற்றுத்திறன்/படுக்கையிலுள்ள துணை சான்று அலுவலகத்தில் உறுதி செய்ய வேண்டும். கடன் மற்றும் மானியம் திட்டம், குழு அனுமதியைப் பொறுத்தது.", "hi": "रोजगार कार्यालय सक्रिय पंजीकरण, बेरोजगारी, श्रेणी प्रमाण, आयु तिथि और आय जाँचे। परित्यक्ता/लापता पति की अवधि तथा दिव्यांग/बिस्तर पर पति के प्रमाण की कार्यालय पुष्टि जरूरी। ऋण और सब्सिडी परियोजना और समिति की स्वीकृति पर निर्भर हैं।"},verifiedOn:"2026-12-30"});
+
+// Official Tirupathur Annan Seer rules, including exact window and thresholds.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeAnnanLegalAge": {
+    "label": {
+      "en": "Bride and groom meet legal marriage age",
+      "ta": "மணமகள் மற்றும் மணமகன் சட்டப்பூர்வ திருமண வயது",
+      "hi": "वधू और वर की कानूनी विवाह आयु"
+    },
+    "q": {
+      "en": "At the marriage date, is the bride at least 18 and the groom at least 21 years old?",
+      "ta": "திருமண நாளில் மணமகளுக்கு 18 வயதும் மணமகனுக்கு 21 வயதும் நிறைவடைந்திருக்குமா?",
+      "hi": "विवाह की तारीख पर क्या वधू कम से कम 18 और वर कम से कम 21 वर्ष के होंगे?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanCard": {
+    "label": {
+      "en": "Bride listed on active TN ration card",
+      "ta": "செயலில் உள்ள தமிழக குடும்ப அட்டையில் மணமகள் பெயர்",
+      "hi": "सक्रिय तमिलनाडु राशन कार्ड में वधू का नाम"
+    },
+    "q": {
+      "en": "Is the bride named in an active Tamil Nadu family ration card?",
+      "ta": "செயலில் உள்ள தமிழ்நாடு குடும்ப அட்டையில் மணமகளின் பெயர் உள்ளதா?",
+      "hi": "क्या वधू का नाम सक्रिय तमिलनाडु परिवार राशन कार्ड में है?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanIncome": {
+    "label": {
+      "en": "Bride family annual income up to ₹2.5 lakh",
+      "ta": "மணமகள் குடும்ப ஆண்டு வருமானம் ₹2.5 லட்சம் வரை",
+      "hi": "वधू परिवार की वार्षिक आय ₹2.5 लाख तक"
+    },
+    "q": {
+      "en": "Is the bride’s family annual income two and a half lakh rupees or less?",
+      "ta": "மணமகளின் குடும்ப ஆண்டு வருமானம் இரண்டரை லட்சம் ரூபாய் அல்லது குறைவா?",
+      "hi": "क्या वधू के परिवार की सालाना आय ढाई लाख रुपये या कम है?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanPrior": {
+    "label": {
+      "en": "No previous marriage assistance",
+      "ta": "முன்னர் திருமண உதவி பெறவில்லை",
+      "hi": "पहले विवाह सहायता नहीं मिली"
+    },
+    "q": {
+      "en": "Has the bride already received marriage assistance from another government department or welfare board?",
+      "ta": "மணமகள் வேறு அரசு துறை அல்லது நல வாரியத்திலிருந்து திருமண உதவி ஏற்கெனவே பெற்றுள்ளாரா?",
+      "hi": "क्या वधू पहले किसी अन्य सरकारी विभाग या कल्याण बोर्ड से विवाह सहायता पा चुकी है?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanVehicle": {
+    "label": {
+      "en": "No personal four-wheeler",
+      "ta": "சொந்த பயன்பாட்டிற்கு நான்கு சக்கர வாகனம் இல்லை",
+      "hi": "निजी उपयोग का चारपहिया नहीं"
+    },
+    "q": {
+      "en": "Does the bride’s family own a four-wheeler for personal use?",
+      "ta": "மணமகள் குடும்பத்தில் சொந்த பயன்பாட்டிற்கு நான்கு சக்கர வாகனம் உள்ளதா?",
+      "hi": "क्या वधू के परिवार के पास निजी उपयोग का चारपहिया वाहन है?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanLand": {
+    "label": {
+      "en": "Land within wet/dry acreage limits",
+      "ta": "நன்செய் புன்செய் நில வரம்புக்குள்",
+      "hi": "सिंचित शुष्क भूमि सीमा के भीतर"
+    },
+    "q": {
+      "en": "Does the bride’s family own more than five acres of wet land or ten acres of dry land?",
+      "ta": "மணமகள் குடும்பத்தில் ஐந்து ஏக்கர் நன்செய் அல்லது பத்து ஏக்கர் புன்செய் நிலத்திற்கு மேல் உள்ளதா?",
+      "hi": "क्या वधू के परिवार की सिंचित भूमि पाँच एकड़ से अधिक या शुष्क भूमि दस एकड़ से अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanElectricity": {
+    "label": {
+      "en": "Household annual electricity up to 3,600 units",
+      "ta": "குடும்ப ஆண்டு மின் பயன்பாடு 3,600 யூனிட் வரை",
+      "hi": "परिवार की सालाना बिजली खपत 3,600 यूनिट तक"
+    },
+    "q": {
+      "en": "Does the bride’s household use more than 3,600 units of electricity in a year?",
+      "ta": "மணமகள் வீட்டின் ஆண்டு மின் பயன்பாடு 3,600 யூனிட்டுகளுக்கு மேலா?",
+      "hi": "क्या वधू के घर की सालाना बिजली खपत 3,600 यूनिट से अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanGovFamily": {
+    "label": {
+      "en": "No excluded government or elected family member",
+      "ta": "விலக்கப்பட்ட அரசு ஊழியர் அல்லது மக்கள் பிரதிநிதி குடும்பத்தில் இல்லை",
+      "hi": "अपात्र सरकारी या निर्वाचित परिवार सदस्य नहीं"
+    },
+    "q": {
+      "en": "Is anyone in the bride’s family a government employee, government pensioner or elected representative other than a village panchayat council member?",
+      "ta": "மணமகள் குடும்பத்தில் அரசு ஊழியர், அரசு ஓய்வூதியர் அல்லது கிராம ஊராட்சி மன்ற உறுப்பினர் அல்லாத தேர்ந்தெடுக்கப்பட்ட பிரதிநிதி உள்ளாரா?",
+      "hi": "क्या वधू के परिवार में सरकारी कर्मचारी, सरकारी पेंशनर या ग्राम पंचायत सदस्य के अलावा निर्वाचित प्रतिनिधि है?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanGST": {
+    "label": {
+      "en": "No GST business over ₹50 lakh turnover",
+      "ta": "₹50 லட்சத்திற்கு மேல் விற்றுமுதல் உள்ள GST வணிகம் இல்லை",
+      "hi": "₹50 लाख से अधिक कारोबार वाला GST व्यवसाय नहीं"
+    },
+    "q": {
+      "en": "Does the bride’s family have a GST-paying business with yearly turnover above fifty lakh rupees?",
+      "ta": "மணமகள் குடும்பத்தில் ஆண்டு விற்றுமுதல் ஐம்பது லட்சம் ரூபாய்க்கு மேல் உள்ள GST செலுத்தும் தொழில் இருக்கிறதா?",
+      "hi": "क्या वधू के परिवार का कोई GST देने वाला कारोबार सालाना पचास लाख रुपये से अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeAnnanWindow": {
+    "label": {
+      "en": "Application in ordinary or special period",
+      "ta": "வழக்கமான அல்லது சிறப்பு விண்ணப்ப காலம்",
+      "hi": "सामान्य या विशेष आवेदन अवधि"
+    },
+    "q": {
+      "en": "Are you applying within 60 days before the wedding through the wedding day, or in the special window for weddings 5 October 2026 to 15 January 2027, by 15 January 2027?",
+      "ta": "திருமணத்திற்கு முன் 60 நாட்களிலிருந்து திருமண நாள் வரை விண்ணப்பிக்கிறீர்களா? அல்லது 2026 அக்டோபர் 5 முதல் 2027 ஜனவரி 15 திருமணங்களுக்கு, 2027 ஜனவரி 15க்குள் விண்ணப்பிக்கிறீர்களா?",
+      "hi": "क्या आवेदन विवाह से 60 दिन पहले से विवाह के दिन तक है, या 5 अक्टूबर 2026 से 15 जनवरी 2027 के विवाह हेतु 15 जनवरी 2027 तक विशेष अवधि में है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-annan-seer": {
+    "scopeAnnanLegalAge": "yes",
+    "scopeAnnanCard": "yes",
+    "scopeAnnanIncome": "yes",
+    "scopeAnnanPrior": "no",
+    "scopeAnnanVehicle": "no",
+    "scopeAnnanLand": "no",
+    "scopeAnnanElectricity": "no",
+    "scopeAnnanGovFamily": "no",
+    "scopeAnnanGST": "no",
+    "scopeAnnanWindow": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["tn-annan-seer"],{browseOnly:false,scopedScreening:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-annan-seer"],verify:["sourceRules"],verification:{"en": "Social Welfare and e-Sevai verify the bride’s household facts, legal marriage age, ration card, scheme window and previous aid, including the exact government body and elected-member exceptions. District rules combine income/professional tax exclusions with income over ₹2.5 lakh; lower income taxpayers are not automatically rejected by this check. Invitation and marriage registration are officially checked; no gold or saree sanction guaranteed.", "ta": "சமூக நலத்துறை/இ-சேவை மணமகள் குடும்பத் தகவல், சட்ட வயது, குடும்ப அட்டை, விண்ணப்ப காலம், முந்தைய உதவி, அரசு நிறுவனம் மற்றும் மக்கள் பிரதிநிதி விதிவிலக்கைச் சரிபார்க்கும். மாவட்ட விதியில் வருமான/தொழில் வரி விலக்கு இரண்டரை லட்சத்துக்கு மேல் வருமானத்துடன் இணைந்துள்ளது; குறைந்த வருமான வரி செலுத்துபவரை இந்தச் சரிபார்ப்பு தானாக நிராகரிக்காது. அழைப்பிதழ், திருமணப் பதிவு அரசு உறுதி; தங்கம்/புடவை அனுமதி உறுதி இல்லை.", "hi": "समाज कल्याण और ई-सेवा वधू परिवार, कानूनी आयु, राशन कार्ड, आवेदन अवधि, पूर्व सहायता तथा सरकारी संस्था/निर्वाचित सदस्य अपवाद जाँचे। जिला नियम में आय/पेशेवर कर की रोक ₹2.5 लाख से अधिक आय के साथ जुड़ी है; कम आय वाले करदाता स्वतः अपात्र नहीं। निमंत्रण और विवाह पंजीकरण आधिकारिक रूप से जाँचे; सोना/साड़ी मंजूरी सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});

@@ -11091,5 +11091,37 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "அரசு மருத்துவமனையில் இலவசப் பிரசவம், சிசேரியன் உட்பட; கர்ப்பம்/பிரசவத்திற்குப் பின் சிக்கல், ஒரு வயது வரை நோயுற்ற சிசு சிகிச்சை. வருமான நிபந்தனை குறிப்பிடவில்லை. அரசு மருத்துவமனை/பரிந்துரை போக்குவரத்து சேவைகள் உறுதி; அவசர சிகிச்சை தாமதிக்க வேண்டாம்.",
       "hi": "सार्वजनिक केंद्र निःशुल्क प्रसव, सिजेरियन सहित; गर्भ/प्रसवोत्तर जटिलता और एक वर्ष तक बीमार शिशु देखभाल। आय वर्ग नियम नहीं। केंद्र व रेफरल परिवहन सेवाएँ जाँचें; तत्काल उपचार में देर नहीं।"
     }
+  },
+  {
+    "scheme": "tn-annan-seer",
+    "id": "annan-precise-tax-and-assets",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
+    "section": "Beneficiary, 1 December 2026, district page updated 4 December",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Bride family income ceiling ₹2.5 lakh. Income-tax return or professional-tax exclusions in the district page apply to families above ₹2.5 lakh, not every taxpayer. Personal four-wheeler, >5 wet or >10 dry acres, >3,600 yearly household electricity units, government employee/pensioner, elected representative except village panchayat council members, GST-paying business >₹50 lakh annual turnover and prior marriage assistance are exclusions.",
+      "ta": "மணமகள் குடும்ப ஆண்டு வருமானம் ₹2.5 லட்சம் வரை. மாவட்டப் பக்கத்தின் வருமான வரி/தொழில் வரி விலக்கு ₹2.5 லட்சம் மேல் குடும்பங்களுக்கே; எல்லா வரி செலுத்துபவருக்கும் அல்ல. சொந்த நான்கு சக்கர வாகனம், 5 நன்செய்/10 புன்செய் ஏக்கருக்கு மேல், ஆண்டு 3,600 யூனிட் மேல், அரசு பணியாளர்/ஓய்வூதியர், ஊராட்சி மன்ற உறுப்பினர் தவிர பிரதிநிதி, ₹50 லட்சம் மேல் GST தொழில், முந்தைய திருமண உதவி விலக்குகள்.",
+      "hi": "वधू परिवार की आय सीमा ₹2.5 लाख। जिला पृष्ठ में आयकर रिटर्न/पेशेवर कर रोक ₹2.5 लाख से अधिक आय वाले परिवार पर है, हर करदाता पर नहीं। निजी चारपहिया, >5 सिंचित या >10 शुष्क एकड़, >3,600 वार्षिक बिजली यूनिट, सरकारी कर्मचारी/पेंशनर, ग्राम पंचायत सदस्य को छोड़ निर्वाचित प्रतिनिधि, ₹50 लाख से अधिक GST कारोबार और पूर्व विवाह सहायता अपात्रता हैं।"
+    }
+  },
+  {
+    "scheme": "vetri-magalir-goats",
+    "id": "vetri-goat-thoothukudi-window",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://thoothukudi.nic.in/notice/vetri-magalir-goat-rearing-scheme/",
+    "section": "District notice 27 Nov–31 Dec 2026, current-year blocks",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Thoothukudi district lists current-year goat scheme in Kovilpatti (333), Ottapidaram (506), Kayathar (370), Vilathikulam (420) and Pudur (356) beneficiary allocations, district notice closing 31 December 2026. Other districts list different phases and dates; no statewide open-window claim. Confirm current intake with the department.",
+      "ta": "தூத்துக்குடி மாவட்ட நடப்பு ஆண்டு ஆடு திட்டம் கோவில்பட்டி (333), ஓட்டப்பிடாரம் (506), கயத்தாறு (370), விளாத்திகுளம் (420), புதூர் (356) பயனாளி ஒதுக்கீடு; மாவட்ட அறிவிப்பு நிறைவு 31 டிசம்பர் 2026. பிற மாவட்டங்களில் வேறு கட்டம்/தேதி; மாநிலம் முழுவதும் திறந்ததாக கூறவில்லை. துறையில் நடப்பு விண்ணப்ப காலம் உறுதி.",
+      "hi": "तूतीकोरिन जिले में वर्तमान वर्ष कोविलपट्टी (333), ओट्टापिडारम (506), कायथार (370), विलाथिकुलम (420), पुदूर (356) आवंटन; जिला सूचना की अंतिम तारीख 31 दिसंबर 2026। अन्य जिलों के चरण/तारीख अलग; पूरे राज्य में खुला होने का दावा नहीं। विभाग से वर्तमान अवधि जाँचें।"
+    }
   }
 ];

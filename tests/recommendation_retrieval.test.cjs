@@ -135,16 +135,16 @@ test('student assistance evidence distinguishes source-specific proof and verifi
   assert.match(read('SCHEME_GUIDES["thozhi-hostel"].documents.en.join(" ")'),/Original ID/);
   assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="bc-hostel-rules").summary.en'),/girls are exempt/);
 });
-test('Annan Seer is official catalogue guidance, not inferred marriage eligibility',()=>{
+test('Annan Seer uses source-backed checks, not inferred marriage eligibility',()=>{
   const scheme=read('VERIFIED_SCHEMES["tn-annan-seer"]');
-  assert.equal(scheme.browseOnly,true);
+  assert.equal(scheme.browseOnly,false);
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==="tn-annan-seer")');
-  assert.equal(rows.length,5);
+  assert.equal(rows.length,6);
   assert.match(rows.find(r=>r.id==='annan-window').summary.en,/5 October 2026–15 January 2027/);
   assert.match(rows.find(r=>r.id==='annan-window').summary.en,/60 days/);
   assert.match(rows.find(r=>r.id==='annan-benefit').summary.en,/not cash/);
   assert.match(read('SCHEME_GUIDES["tn-annan-seer"].documents.en.join(" ")'),/Marriage invitation/);
-  assert.equal(read('checkEligibility({age:25,gender:"female",state:"Tamil Nadu",annualFamilyIncome:50000},VERIFIED_SCHEMES["tn-annan-seer"],"en").status'),'catalog_only');
+  assert.equal(read('checkEligibility({age:25,gender:"female",state:"Tamil Nadu",annualFamilyIncome:50000},VERIFIED_SCHEMES["tn-annan-seer"],"en").status'),'need_more_info');
 });
 
 test('Kerala employment schemes distinguish individual, group, vulnerable and senior routes',()=>{
@@ -223,8 +223,8 @@ test('current livestock Gazette and rural employment rules remain distinct and c
  assert.match(docs('vb-g-ram-g'),/old card|job card/i);
  for(const id of ['vetri-magalir-goats','tn-free-milch-cow','vb-g-ram-g']){
   const passages=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
-  assert.equal(passages.length,id==='vb-g-ram-g'?6:7);
-  assert.ok(passages.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.equal(passages.length,id==='vb-g-ram-g'?6:id==='vetri-magalir-goats'?8:7);
+  assert.ok(passages.every(x=>(x.checked==='2026-12-29'||(x.id==='vetri-goat-thoothukudi-window'&&x.checked==='2026-12-30'))&&x.summary.en&&x.summary.ta&&x.summary.hi));
  }
  const cow={age:42,state:'Tamil Nadu',gender:'female',occupation:'housewife',residence:'rural',annualFamilyIncome:240000};
  const check=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('seventy-four newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('seventy-five newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,74);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),143);
+ assert.equal(Object.keys(rules).length,75);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),144);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -524,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,203);
+ assert.equal(Object.keys(fields).length,213);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -955,4 +955,20 @@ test('regional scholarship and women checks use honest domicile, income and cate
   assert.equal(assess('kl-saranya',{...kl,scopeSaranyaCategory:'disability'},l).status,'verify_official');
   assert.equal(assess('kl-saranya',{...kl,gender:'male',scopeSaranyaCategory:'widow'},l).status,'not_eligible');
  }
+});
+
+test('Annan Seer uses actual bride family facts and district goat notice does not imply statewide intake',()=>{
+ const id='tn-annan-seer';const all=read('SCOPED_RULE_SCHEMES["tn-annan-seer"]');
+ for(const l of ['en','ta','hi']){
+  const check=p=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES["tn-annan-seer"],'+JSON.stringify(l)+')');
+  assert.equal(check({state:'Tamil Nadu',age:25,annualFamilyIncome:100000,gender:'female'}).status,'need_more_info');
+  assert.equal(check({state:'Tamil Nadu',age:55,gender:'male',...all,incomeTaxpayer:'yes'}).status,'verify_official');
+  assert.equal(check({state:'Tamil Nadu',...all,scopeAnnanLegalAge:'no'}).status,'not_eligible');
+  assert.equal(check({state:'Tamil Nadu',...all,scopeAnnanWindow:'no'}).status,'not_eligible');
+  assert.equal(check({state:'Tamil Nadu',...all,scopeAnnanGovFamily:'unsure'}).status,'need_more_info');
+ }
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="annan-precise-tax-and-assets").summary.en'),/not every taxpayer/);
+ const goat=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="vetri-goat-thoothukudi-window")');
+ assert.match(goat.summary.en,/31 December 2026.*Other districts/);
+ assert.match(goat.url,/thoothukudi.nic.in/);
 });

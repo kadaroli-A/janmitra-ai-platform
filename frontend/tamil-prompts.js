@@ -290,5 +290,15 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "உங்கள் குடும்ப ஆண்டு வருமானம் ஒரு லட்சம் ரூபாய் அல்லது குறைவா?": "assets/audio/ta/scope-scopesaranyaincome.mp3?v=20261229scoped",
   "இந்தக் கடனுடன் சுயதொழில் தொடங்கத் திட்டமிட்டுள்ளீர்களா?": "assets/audio/ta/scope-scopesaranyaproject.mp3?v=20261229scoped",
   "சரண்யா திட்டத்தின் எந்த அரசுப் பிரிவு உங்களுக்குப் பொருந்தும்?": "assets/audio/ta/scope-scopesaranyacategory.mp3?v=20261229scoped",
-  "விண்ணப்ப ஆண்டின் ஏப்ரல் 1 அன்று உங்களுக்கு 30 வயது நிறைவடைந்ததா?": "assets/audio/ta/scope-scopesaranyaapr30.mp3?v=20261229scoped"
+  "விண்ணப்ப ஆண்டின் ஏப்ரல் 1 அன்று உங்களுக்கு 30 வயது நிறைவடைந்ததா?": "assets/audio/ta/scope-scopesaranyaapr30.mp3?v=20261229scoped",
+  "திருமண நாளில் மணமகளுக்கு 18 வயதும் மணமகனுக்கு 21 வயதும் நிறைவடைந்திருக்குமா?": "assets/audio/ta/scope-scopeannanlegalage.mp3?v=20261229scoped",
+  "செயலில் உள்ள தமிழ்நாடு குடும்ப அட்டையில் மணமகளின் பெயர் உள்ளதா?": "assets/audio/ta/scope-scopeannancard.mp3?v=20261229scoped",
+  "மணமகளின் குடும்ப ஆண்டு வருமானம் இரண்டரை லட்சம் ரூபாய் அல்லது குறைவா?": "assets/audio/ta/scope-scopeannanincome.mp3?v=20261229scoped",
+  "மணமகள் வேறு அரசு துறை அல்லது நல வாரியத்திலிருந்து திருமண உதவி ஏற்கெனவே பெற்றுள்ளாரா?": "assets/audio/ta/scope-scopeannanprior.mp3?v=20261229scoped",
+  "மணமகள் குடும்பத்தில் சொந்த பயன்பாட்டிற்கு நான்கு சக்கர வாகனம் உள்ளதா?": "assets/audio/ta/scope-scopeannanvehicle.mp3?v=20261229scoped",
+  "மணமகள் குடும்பத்தில் ஐந்து ஏக்கர் நன்செய் அல்லது பத்து ஏக்கர் புன்செய் நிலத்திற்கு மேல் உள்ளதா?": "assets/audio/ta/scope-scopeannanland.mp3?v=20261229scoped",
+  "மணமகள் வீட்டின் ஆண்டு மின் பயன்பாடு 3,600 யூனிட்டுகளுக்கு மேலா?": "assets/audio/ta/scope-scopeannanelectricity.mp3?v=20261229scoped",
+  "மணமகள் குடும்பத்தில் அரசு ஊழியர், அரசு ஓய்வூதியர் அல்லது கிராம ஊராட்சி மன்ற உறுப்பினர் அல்லாத தேர்ந்தெடுக்கப்பட்ட பிரதிநிதி உள்ளாரா?": "assets/audio/ta/scope-scopeannangovfamily.mp3?v=20261229scoped",
+  "மணமகள் குடும்பத்தில் ஆண்டு விற்றுமுதல் ஐம்பது லட்சம் ரூபாய்க்கு மேல் உள்ள GST செலுத்தும் தொழில் இருக்கிறதா?": "assets/audio/ta/scope-scopeannangst.mp3?v=20261229scoped",
+  "திருமணத்திற்கு முன் 60 நாட்களிலிருந்து திருமண நாள் வரை விண்ணப்பிக்கிறீர்களா? அல்லது 2026 அக்டோபர் 5 முதல் 2027 ஜனவரி 15 திருமணங்களுக்கு, 2027 ஜனவரி 15க்குள் விண்ணப்பிக்கிறீர்களா?": "assets/audio/ta/scope-scopeannanwindow.mp3?v=20261229scoped"
 });
