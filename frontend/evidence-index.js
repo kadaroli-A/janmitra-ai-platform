@@ -5960,5 +5960,483 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "வாசிப்பாளர் உதவிக்கு தனிப் படிவம் கடலூர் மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் நேரில். ஜனவரி31 ஆன்லைன் கல்வி உதவிக்கான வரி; வாசிப்பாளர் கடைசி தேதியை தனியாக உறுதி.",
       "hi": "रीडर भत्ते का अलग फॉर्म कुड्डालोर जिला दिव्यांग कल्याण कार्यालय में सीधे दें। 31 जनवरी वाक्य ऑनलाइन शिक्षा छात्रवृत्ति के लिए; रीडर की तारीख अलग से जाँचें।"
     }
+  },
+  {
+    "scheme": "tn-uzhavar-incapacity",
+    "id": "uzh-incap-membership",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://cra.tn.gov.in/CM_UPT_t.php",
+    "section": "CRA membership and benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Registered main member aged 18–65, agricultural or allied worker, or qualifying cultivating tenant/small farmer: up to 2.5 acres wet or 5 acres dry, direct cultivation. Medical condition must prevent work temporarily.",
+      "ta": "18–65 வயது பதிவு முதன்மை விவசாய/சார்ந்த தொழிலாளர் அல்லது நேரடியாக பயிரிடும் குத்தகை/சிறு விவசாயி: நன்செய் 2.5 அல்லது புன்செய் 5 ஏக்கர் வரை. மருத்துவக் காரணமாக தற்காலிக வேலை இயலாமை.",
+      "hi": "18–65 पंजीकृत मुख्य कृषि/संबद्ध श्रमिक या पात्र स्वयं खेती करने वाला किरायेदार/छोटा किसान: अधिकतम 2.5 एकड़ सिंचित या 5 सूखी; चिकित्सा कारण से अस्थायी काम अक्षमता।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-incapacity",
+    "id": "uzh-incap-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://cra.tn.gov.in/CM_UPT_t.php",
+    "section": "CRA temporary incapacity row",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹1,000 monthly during certified incapacity. This is not the ₹1,200 old age pension or a permanent guaranteed payment.",
+      "ta": "சான்றளித்த இயலாமை காலத்தில் மாதம் ₹1,000. ₹1,200 முதியோர் ஓய்வூதியம் அல்லது நிரந்தர உறுதி அல்ல.",
+      "hi": "प्रमाणित अक्षमता अवधि में ₹1,000 मासिक। ₹1,200 वृद्धावस्था पेंशन या स्थायी भुगतान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-incapacity",
+    "id": "uzh-incap-health",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://cra.tn.gov.in/CM_UPT_t.php",
+    "section": "CRA current listed illnesses",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Covered categories include TB, cancer, HIV/AIDS, dialysis, limb fracture/joint dislocation, neurological or spinal cord conditions, heart disease, vision loss, liver/kidney disease, mental illness, sickle cell anaemia, thalassemia and haemophilia. Doctor confirms applicability.",
+      "ta": "காசநோய், புற்றுநோய், HIV/AIDS, டயாலிசிஸ், கை/கால் முறிவு/மூட்டு விலகல், நரம்பு/முதுகுத்தண்டு நோய், இதயம், பார்வை இழப்பு, கல்லீரல்/சிறுநீரக நோய், மனநிலை பாதிப்பு, சிக்கில் செல், தலசீமியா, ஹீமோபிலியா. மருத்துவர் பொருந்துதலை உறுதி.",
+      "hi": "टीबी, कैंसर, HIV/AIDS, डायलिसिस, अंग फ्रैक्चर/जोड़ खिसकना, तंत्रिका/रीढ़ रोग, हृदय, दृष्टि हानि, यकृत/गुर्दा, मानसिक रोग, सिकल सेल, थैलेसीमिया, हीमोफीलिया। डॉक्टर पात्रता जाँचे।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-incapacity",
+    "id": "uzh-incap-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=3",
+    "section": "Executive instructions §2 and §3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government Medical Officer prescribed certificate and copy of CMUPT token/identity card. Private-treatment records may support the government doctor’s assessment; private certificate alone is not accepted under these instructions.",
+      "ta": "அரசு மருத்துவ அலுவலரின் உரிய சான்று, CMUPT டோக்கன்/அட்டை நகல். தனியார் சிகிச்சை பதிவுகள் அரசு மருத்துவர் மதிப்பீட்டிற்கு உதவும்; தனியார் சான்று மட்டும் போதாது.",
+      "hi": "सरकारी चिकित्सा अधिकारी का निर्धारित प्रमाण तथा CMUPT टोकन/ID की प्रति। निजी उपचार रिकॉर्ड सहायक हैं; निजी डॉक्टर का प्रमाण अकेले स्वीकार नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-incapacity",
+    "id": "uzh-incap-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=4",
+    "section": "Executive instructions §3–4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Submit the certified claim through VAO/Revenue Inspector or directly to Special Tahsildar (Social Security Scheme) in taluk. Tahsildar sanctions for the period certified by government doctor; avoid the back-office login.",
+      "ta": "VAO/வருவாய் ஆய்வாளர் அல்லது வட்ட அலுவலக சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியரிடம் சான்றுடன் மனு. அரசு மருத்துவர் கூறிய காலத்திற்கு வட்டாட்சியர் ஒப்புதல்; உள் தளத்தை பயன்படுத்த வேண்டாம்.",
+      "hi": "VAO/राजस्व निरीक्षक या तालुक के विशेष तहसीलदार (सामाजिक सुरक्षा) को प्रमाण सहित दावा दें। सरकारी डॉक्टर की प्रमाणित अवधि हेतु मंजूरी; बैक-ऑफिस लॉगिन नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-incapacity",
+    "id": "uzh-incap-review",
+    "topics": [
+      "status"
+    ],
+    "url": "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=5",
+    "section": "Executive instructions §5–6",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Medical Officer reviews ongoing cases at three-month intervals; payment can cease on recovery, noncompliance or death. Continued incapacity may require renewed certification. No generic deadline or automatic renewal promised.",
+      "ta": "அரசு மருத்துவர் மூன்று மாத இடைவெளியில் பரிசீலிப்பார்; குணமடைதல்/மருத்துவ விதி பின்பற்றாமை/இறப்பில் உதவி நிறுத்தப்படலாம். தொடர்ந்த இயலாமைக்கு புதுச் சான்று தேவைப்படலாம்.",
+      "hi": "सरकारी डॉक्टर हर तीन माह समीक्षा करे; सुधार, उपचार अनुपालन न होना या मृत्यु पर भुगतान रुक सकता है। जारी अक्षमता में नया प्रमाण लग सकता है।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "uzh-edu-dependent",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://cra.tn.gov.in/CM_UPT_t.php",
+    "section": "CRA membership and dependent benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Non-earning registered dependent of eligible main member; their education support is not available from occupation alone. Confirm family relationship and dependent registration with VAO.",
+      "ta": "தகுதியான முதன்மை உறுப்பினரை சார்ந்த வருமானமில்லா பதிவு சார்பாளர்; தொழில் மட்டும் தகுதி அல்ல. உறவு/பதிவை VAOவிடம் உறுதி.",
+      "hi": "पात्र मुख्य सदस्य का आय न कमाने वाला पंजीकृत आश्रित; केवल पेशा पर्याप्त नहीं। संबंध व आश्रित पंजीकरण VAO से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "uzh-edu-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://cra.tn.gov.in/CM_UPT_t.php",
+    "section": "CRA dependent assistance row",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Annual ₹1,250–₹6,750 for eligible ITI/polytechnic through postgraduate professional courses; exact rate depends on course and other category. Confirm with taluk, not a flat ₹6,750 for everyone.",
+      "ta": "ITI/பாலிடெக்னிக் முதல் முதுகலை தொழில்முறை வரை ஆண்டுக்கு ₹1,250–₹6,750; சரியான தொகை படிப்பு/வகை சார்ந்தது. வட்ட அலுவலகத்தில் உறுதி; அனைவருக்கும் ₹6,750 அல்ல.",
+      "hi": "ITI/पॉलिटेक्निक से PG व्यावसायिक तक ₹1,250–₹6,750 वार्षिक; दर पाठ्यक्रम/श्रेणी पर निर्भर। सभी को ₹6,750 नहीं; तालुक से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "uzh-edu-deadline",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://www.landreforms.tn.gov.in/GOs/GO_333.pdf#page=3",
+    "section": "GO Ms 255 05 Aug 2014 table I",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "File education claim within six months of commencement of the academic year under this GO. The start date varies by institution; confirm whether a later order applies.",
+      "ta": "இந்த அரசாணைப்படி கல்வியாண்டு தொடங்கிய 6 மாதத்திற்குள் மனு. தொடக்க தேதி நிறுவனம் சார்ந்தது; பிந்தைய ஆணை உள்ளதா உறுதி.",
+      "hi": "इस GO के अनुसार शैक्षणिक वर्ष शुरू होने के छह माह में दावा। आरंभ संस्थान पर निर्भर; नया आदेश लागू है या नहीं जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "uzh-edu-late",
+    "topics": [
+      "status"
+    ],
+    "url": "https://www.landreforms.tn.gov.in/GOs/GO_333.pdf#page=3",
+    "section": "GO Ms 255 table II",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Reasoned late claims: RDO up to 3 months late, DRO over 3 to 6 months, Collector over 6 months to one year after regular time limit. Approval is discretionary, not an extension for everyone.",
+      "ta": "நியாயமான தாமதத்தில் இயல்பு காலம் கடந்தபின் RDO 3 மாதம் வரை, DRO 3–6 மாதம், ஆட்சியர் 6 மாதம்–1 ஆண்டு; அனைவருக்கும் நீட்டிப்பு அல்ல.",
+      "hi": "कारण सहित विलंबित दावा: सामान्य सीमा के बाद RDO 3 माह तक, DRO 3–6 माह, कलेक्टर 6 माह–1 वर्ष। स्वतः विस्तार नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "uzh-edu-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai service row 87 CMUPT (general)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "CMUPT general e-Sevai checklist lists member card, photo, Aadhaar/consent, ration or address proof, self-declaration, bank passbook, identity proof. Education-specific full list not published here: confirm course, dependent and hostel proof locally.",
+      "ta": "CMUPT பொது இ-சேவை பட்டியல்: உறுப்பினர் அட்டை, படம், ஆதார்/ஒப்புதல், குடும்ப அட்டை/முகவரி, உறுதிமொழி, வங்கி புத்தகம், அடையாளம். கல்விக்கான முழுப் பட்டியல் இல்லை; படிப்பு, சார்பாளர்/விடுதி ஆதாரம் உறுதி.",
+      "hi": "CMUPT सामान्य ई-सेवई: सदस्य कार्ड, फोटो, आधार/सहमति, राशन/पता, घोषणा, बैंक पासबुक, पहचान। शिक्षा की पूर्ण सूची यहाँ नहीं; पाठ्यक्रम, आश्रित/छात्रावास प्रमाण जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "uzh-edu-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.landreforms.tn.gov.in/GOs/GO_333.pdf#page=3",
+    "section": "GO Ms 255 table I and II",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Submit education claim to VAO/RI/taluk; ask for the currently prescribed form, rate category and documents. The CMUPT back-office login is not a citizen application route.",
+      "ta": "VAO/RI/வட்ட அலுவலகத்தில் கல்வி மனு; நடப்பு படிவம், தொகைப் பிரிவு, ஆவணங்களை உறுதி. CMUPT உள் நுழைவு குடிமக்கள் விண்ணப்பம் அல்ல.",
+      "hi": "VAO/RI/तालुक में शिक्षा दावा; वर्तमान फॉर्म, दर श्रेणी और दस्तावेज जाँचें। CMUPT बैक-ऑफिस नागरिक आवेदन नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-funeral",
+    "id": "adw-funeral-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+    "section": "Directorate eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Adi Dravidar, Tribal or converted Christian Adi Dravidar family facing bereavement; annual family income ₹72,000 or less, both rural and urban.",
+      "ta": "ஆதிதிராவிடர்/பழங்குடியினர்/மதம் மாறிய கிறித்துவ ஆதிதிராவிடர் குடும்பத் துக்கம்; கிராமம்/நகரம் ஆண்டு குடும்ப வருமானம் ₹72,000 வரை.",
+      "hi": "आदि द्रविड़, जनजातीय या धर्मांतरित ईसाई आदि द्रविड़ परिवार में मृत्यु; ग्रामीण/शहरी वार्षिक परिवार आय ₹72,000 तक।"
+    }
+  },
+  {
+    "scheme": "tn-adw-funeral",
+    "id": "adw-funeral-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=39",
+    "section": "2026–27 policy note §6.5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹5,000 assistance toward funeral expenses confirmed in 2026–27 policy note; not a monthly grant.",
+      "ta": "2026–27 கொள்கைக் குறிப்பில் ஈமச்சடங்கிற்கு ₹5,000; மாதாந்திர உதவி அல்ல.",
+      "hi": "2026–27 नीति में अंतिम संस्कार हेतु ₹5,000; मासिक सहायता नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-funeral",
+    "id": "adw-funeral-conflict",
+    "topics": [
+      "status"
+    ],
+    "url": "https://pudukkottai.nic.in/adi-dravidar-and-tribal-welfare/",
+    "section": "District older scheme listing",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Some district pages still show ₹2,500 and lower rural/urban ceilings. Current Directorate and 2026–27 policy note specify ₹5,000; verify current district process and avoid assuming old rates.",
+      "ta": "சில மாவட்டப் பக்கங்களில் ₹2,500, குறைந்த கிராம/நகர வரம்பு. நடப்பு துறை/2026–27 கொள்கை ₹5,000; மாவட்டச் செயல்முறை உறுதி.",
+      "hi": "कुछ जिला पृष्ठ ₹2,500 व कम ग्रामीण/शहरी सीमा बताते हैं। वर्तमान निदेशालय व 2026–27 नीति ₹5,000; जिला प्रक्रिया पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-funeral",
+    "id": "adw-funeral-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+    "section": "Directorate eligibility and application",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Scheme page does not publish exact documents. Ask administering office what proof of bereavement, community and family income is prescribed; do not rely on generic document list.",
+      "ta": "திட்டப் பக்கத்தில் துல்லிய ஆவணப் பட்டியல் இல்லை. இறப்பு, சமூகப் பிரிவு, குடும்ப வருமான ஆதாரம் எது தேவை என்று அலுவலகத்தில் கேளுங்கள்.",
+      "hi": "योजना पृष्ठ सही दस्तावेज सूची नहीं देता। मृत्यु, समुदाय और परिवार आय के लिए निर्धारित प्रमाण कार्यालय से पूछें; सामान्य सूची पर निर्भर न हों।"
+    }
+  },
+  {
+    "scheme": "tn-adw-funeral",
+    "id": "adw-funeral-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+    "section": "How to apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Contact BDO/Panchayat Union, town panchayat Executive Officer, municipality/corporation Commissioner or district ADW officer according to location. No verified uniform deadline.",
+      "ta": "இடத்திற்கேற்ப BDO/ஊராட்சி ஒன்றியம், பேரூராட்சி செயல் அலுவலர், நகராட்சி/மாநகராட்சி ஆணையர் அல்லது மாவட்ட ADW அலுவலர். பொதுக் கடைசி தேதி உறுதி இல்லை.",
+      "hi": "स्थान के अनुसार BDO/पंचायत संघ, टाउन पंचायत अधिकारी, नगर/निगम आयुक्त या जिला ADW अधिकारी। समान अंतिम तिथि सत्यापित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-occupational-tools",
+    "id": "adw-tools-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+    "section": "Directorate eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "AD/ST/converted Christian AD below poverty line, interested in livelihood/self employment. Directorate lists ₹1 lakh income criterion; confirm income period and proof locally rather than assuming monthly or annual.",
+      "ta": "வறுமைக் கோட்டுக்குக் கீழ் AD/ST/மதம் மாறிய கிறித்துவ AD சுயதொழில் ஆர்வம். வருமான நிபந்தனை ₹1 லட்சம்; வருமானக் காலம்/ஆதாரம் மாவட்டத்தில் உறுதி.",
+      "hi": "गरीबी रेखा से नीचे AD/ST/धर्मांतरित ईसाई AD, स्वरोजगार रुचि। ₹1 लाख आय शर्त; अवधि व प्रमाण जिले से पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-occupational-tools",
+    "id": "adw-tools-sewing",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+    "section": "Sewing machine component",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Sewing machine age 25–45, sewing training certificate compulsory; widow, person with disability or deserted woman given priority. Priority is not exclusive eligibility.",
+      "ta": "தையல் இயந்திரம் வயது 25–45, பயிற்சிச் சான்று கட்டாயம்; விதவை/மாற்றுத்திறனாளி/கைவிடப்பட்ட பெண் முன்னுரிமை; முன்னுரிமை மட்டுமே.",
+      "hi": "सिलाई मशीन आयु 25–45, प्रशिक्षण प्रमाण अनिवार्य; विधवा, दिव्यांग या परित्यक्ता महिला को प्राथमिकता, केवल इन्हीं तक सीमित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-occupational-tools",
+    "id": "adw-tools-ironing",
+    "topics": [
+      "eligibility",
+      "age",
+      "benefit"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+    "section": "Ironing box component",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ironing box age 25–60; page specifies no training or priority requirement. Free occupational tool, not cash payment.",
+      "ta": "தேய்ப்பு பெட்டி வயது 25–60; துறைப் பக்கம் பயிற்சி/முன்னுரிமை குறிப்பிடவில்லை. இலவச கருவி; பண உதவி அல்ல.",
+      "hi": "इस्त्री आयु 25–60; पृष्ठ प्रशिक्षण/प्राथमिकता निर्दिष्ट नहीं करता। मुफ्त उपकरण, नकद नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-occupational-tools",
+    "id": "adw-tools-docs",
+    "topics": [
+      "documents",
+      "eligibility"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+    "section": "Both components: duplicate and repeat conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Sewing: training certificate. Each tool requires certificate of no duplicate free tool from another scheme; reapplication after seven years from receipt. Remaining document checklist must be confirmed with district.",
+      "ta": "தையல்: பயிற்சிச் சான்று. ஒவ்வொரு கருவிக்கும் வேறு திட்டத்தில் அதே இலவச கருவி பெறாத சான்று; பெற்ற 7 ஆண்டுக்குப் பின் மீண்டும் விண்ணப்பம். மீதி பட்டியல் மாவட்டத்தில் உறுதி.",
+      "hi": "सिलाई: प्रशिक्षण प्रमाण। दोनों में अन्य योजना से समान मुफ्त औजार न लेने का प्रमाण; प्राप्ति के सात वर्ष बाद पुनः आवेदन। शेष सूची जिला पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-adw-occupational-tools",
+    "id": "adw-tools-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+    "section": "How to apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ask District Collector or District Adi Dravidar and Tribal Welfare Officer about current distribution and tool-specific form. No current application date or quantity verified.",
+      "ta": "நடப்பு கருவி விநியோகம்/உரிய படிவம் குறித்து மாவட்ட ஆட்சியர் அல்லது DADWOவிடம் உறுதி. நடப்பு தேதி/எண்ணிக்கை உறுதி இல்லை.",
+      "hi": "जिला कलेक्टर या जिला ADW अधिकारी से वर्तमान वितरण व औजार फॉर्म पूछें। तारीख/संख्या सत्यापित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "Claims SOP general and §§10–11",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ordinary board claim requires live registration at event; accident disability must occur arising out of/in course of employment. Separate construction worksite claim covers registered and unregistered construction workers; deceased in ESI/PF-covered establishment excluded per SOP.",
+      "ta": "சாதாரண வாரிய மனுவில் நிகழ்வின்போது பதிவு நடப்பில்; விபத்து ஊனம் பணிசார்ந்ததாக வேண்டும். தனி கட்டுமான பணியிட மனு பதிவு உள்ள/இல்லாத கட்டுமானத் தொழிலாளருக்கு; ESI/PF நிறுவனத்தில் பணிபுரிந்த இறந்தவர் விலக்கு.",
+      "hi": "सामान्य दावा घटना के समय सक्रिय पंजीकरण व कार्य-संबंधी दुर्घटना दिव्यांगता। अलग निर्माण कार्यस्थल दावा पंजीकृत/अपंजीकृत निर्माण श्रमिक हेतु; ESI/PF प्रतिष्ठान में मृतक अपवर्जित।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-death-rates",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2025_26.pdf#page=51",
+    "section": "2025–26 labour policy Table 4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Construction worksite accidental death ₹5 lakh incl unregistered; other accidental death construction/driver boards ₹2 lakh, manual and 17 boards ₹1.25 lakh, fire/match workers ₹2 lakh. Confirm board-specific current rate.",
+      "ta": "கட்டுமான பணியிட விபத்து மரணம் ₹5 லட்சம் பதிவு இல்லாதவரும்; பிற விபத்து மரணம் கட்டுமான/ஓட்டுநர் ₹2 லட்சம், உடலுழைப்பு+17 வாரியம் ₹1.25 லட்சம், தீப்பெட்டி ₹2 லட்சம். நடப்பு வாரியத் தொகை உறுதி.",
+      "hi": "निर्माण कार्यस्थल मृत्यु ₹5 लाख अपंजीकृत भी; अन्य दुर्घटना मृत्यु निर्माण/चालक ₹2 लाख, मैनुअल+17 बोर्ड ₹1.25 लाख, फायर/माचिस ₹2 लाख। वर्तमान दर जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-disability-rate",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2025_26.pdf#page=51",
+    "section": "2025–26 labour policy Table 4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Accident disability assistance up to ₹1 lakh depending on extent across listed boards, not a flat award. SOP allows applicable artificial limb/wheelchair claim with disability claim.",
+      "ta": "பட்டியலிட்ட வாரியங்களுக்கு விபத்து ஊனம் அளவுப்படி ₹1 லட்சம் வரை; ஒரே நிர்ணயத் தொகை அல்ல. பொருந்தினால் ஊன மனுவுடன் செயற்கை உறுப்பு/சக்கர நாற்காலி மனு.",
+      "hi": "सूचीबद्ध बोर्ड में दुर्घटना दिव्यांगता की सीमा अनुसार ₹1 लाख तक; निश्चित राशि नहीं। लागू कृत्रिम अंग/व्हीलचेयर दावा साथ दें।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-forms",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "Claims SOP section 10",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ordinary accident claim: construction Form C, drivers VIII, other manual VII. Intimation drivers VII or manual VI within three days for manual/driver boards; this is an accident notice deadline, not all claim deadlines.",
+      "ta": "சாதாரண மனு கட்டுமான C, ஓட்டுநர் VIII, மற்ற உடலுழைப்பு VII. ஓட்டுநர் VII/உடலுழைப்பு VI விபத்து அறிக்கை 3 நாளில். இது அறிவிப்பு காலம்; எல்லா மனு கடைசி தேதி அல்ல.",
+      "hi": "सामान्य दावा निर्माण C, चालक VIII, अन्य मैनुअल VII। चालक VII/मैनुअल VI दुर्घटना सूचना तीन दिन में। यह सूचना अवधि है, सभी दावा अंतिम तिथि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-death-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "Claims SOP section 10 death",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Death route: original death certificate, legal heir certificate if no nominee, valid/attested post-mortem report, jurisdiction police-inspector-attested FIR and accident intimation. Funeral claim accompanies death claim.",
+      "ta": "மரண மனு: அசல் இறப்பு, நியமனதாரர் இல்லாவிட்டால் வாரிசு, உண்மை/சான்றொப்ப பிரேதப் பரிசோதனை, காவல் ஆய்வாளர் சான்றொப்ப FIR, விபத்து அறிக்கை. ஈமச்சடங்கு மனுவும் சேர்த்து.",
+      "hi": "मृत्यु दावा: मूल मृत्यु प्रमाण, नामांकन न हो तो उत्तराधिकारी, सही/प्रमाणित पोस्टमार्टम, संबंधित पुलिस निरीक्षक प्रमाणित FIR और दुर्घटना सूचना। अंतिम संस्कार दावा साथ।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-disability-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "Claims SOP section 10 disability",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Disability route: FIR/intimation, discharge summary and govt hospital Medical Officer at least Civil Assistant Surgeon disability certificate with percentage, registration number and seal. Confirm claimant for disability route with board; do not ask living worker for death certificate.",
+      "ta": "ஊன மனு: FIR/விபத்து அறிக்கை, டிஸ்சார்ஜ் சுருக்கம், அரசு மருத்துவமனை குறைந்தது உதவி சிவில் சர்ஜன் சான்று சதவீதம்/பதிவு எண்/முத்திரையுடன். மனுதாரரை வாரியத்தில் உறுதி; உயிருடன் உள்ளவருக்கு இறப்புச் சான்று கேட்க வேண்டாம்.",
+      "hi": "दिव्यांगता दावा: FIR/सूचना, डिस्चार्ज सारांश, सरकारी अस्पताल कम से कम सिविल सहायक सर्जन का प्रतिशत, पंजीकरण, मुहर सहित प्रमाण। दावेदार बोर्ड से जाँचें; जीवित श्रमिक के लिए मृत्यु प्रमाण नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-worksite",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "Claims SOP section 11 worksite",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Construction worksite Form B1 and employer accident intimation Form B. Registered workers include board ID; family card, Aadhaar and passbook per checklist. Death documents only for death; disability certificate/discharge for disability.",
+      "ta": "கட்டுமான பணியிட B1 மனு, முதலாளி B விபத்து அறிக்கை. பதிவு உறுப்பினருக்கு வாரிய அட்டை; குடும்ப அட்டை, ஆதார், வங்கி புத்தகம். மரணத்திற்கு மட்டும் இறப்பு ஆவணம்; ஊனத்திற்கு மருத்துவச் சான்று/டிஸ்சார்ஜ்.",
+      "hi": "निर्माण कार्यस्थल B1 दावा, नियोक्ता B सूचना। पंजीकृत के लिए बोर्ड ID; राशन, आधार, पासबुक। मृत्यु के लिए मृत्यु दस्तावेज; दिव्यांगता के लिए चिकित्सा प्रमाण/डिस्चार्ज।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-general",
+    "topics": [
+      "documents",
+      "fee"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "Claims SOP general",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "General registered claims: all pages of board card, ration card, first/last transaction passbook page with preceding six months transactions and MICR, Aadhaar. Board states registration, renewal and claims free.",
+      "ta": "பதிவு மனுக்களுக்கு வாரிய அட்டை அனைத்து பக்கங்கள், குடும்ப அட்டை, வங்கி முதல்/கடைசி பரிவர்த்தனை பக்கம் (6 மாதம், MICR), ஆதார். பதிவு/புதுப்பிப்பு/மனு கட்டணம் இல்லை.",
+      "hi": "पंजीकृत दावे: बोर्ड कार्ड सभी पृष्ठ, राशन, पासबुक पहला/अंतिम लेनदेन पृष्ठ (6 माह, MICR), आधार। पंजीकरण, नवीनीकरण व दावा निःशुल्क।"
+    }
+  },
+{
+  "scheme": "tn-uzhavar-dependent-education",
+  "id": "uzh-edu-other-scholarship",
+  "topics": [
+    "eligibility"
+  ],
+  "url": "https://landreforms.tn.gov.in/UPT.html",
+  "section": "Land Reforms scheme novel features",
+  "checked": "2026-12-29",
+  "summary": {
+    "en": "Land Reforms scheme summary permits education assistance even if another scholarship is received and continues dependent support after main member death; confirm current dependent status with taluk.",
+    "ta": "பிற உதவித்தொகை பெற்றாலும் கல்வி உதவி, முதன்மை உறுப்பினர் இறந்தபின்பும் சார்பாளர் உதவி தொடரும் என நிலச் சீர்திருத்தத் துறை குறிப்பிடுகிறது; பதிவு நிலை வட்டத்தில் உறுதி.",
+    "hi": "भूमि सुधार योजना में अन्य छात्रवृत्ति के साथ शिक्षा सहायता तथा मुख्य सदस्य की मृत्यु के बाद आश्रित सहायता जारी रखने का उल्लेख; तालुक से पंजीकरण स्थिति जाँचें।"
   }
+}
 ];

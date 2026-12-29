@@ -3261,3 +3261,210 @@ SCHEME_GUIDES["tn-visual-reader-allowance"] = {
     ]
   }
 };
+
+SCHEME_GUIDES["tn-uzhavar-incapacity"] = {
+  "sourceUrl": "https://cra.tn.gov.in/CM_UPT_t.php",
+  "documentsSourceUrl": "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=3",
+  "documentsSourceSection": "Executive instructions §§2–3 plus general e-Sevai route if directed",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "CMUPT membership token/identity card copy",
+      "Prescribed certificate from Government Medical Officer with period of incapacity",
+      "Private-treatment medical records if applicable, for government doctor review",
+      "Ask VAO about any additional payment identity/account evidence; do not share it in JanMitra"
+    ],
+    "ta": [
+      "CMUPT உறுப்பினர் டோக்கன்/அட்டை நகல்",
+      "இயலாமை காலம் குறிப்பிட்ட அரசு மருத்துவ அலுவலர் சான்று",
+      "தனியார் சிகிச்சை பதிவுகள் பொருந்தினால் அரசு மருத்துவர் மதிப்பீட்டிற்கு",
+      "கூடுதல் வங்கி/அடையாள ஆதாரத்தை VAOவிடம் உறுதி; இங்கு பகிர வேண்டாம்"
+    ],
+    "hi": [
+      "CMUPT सदस्य टोकन/ID प्रति",
+      "अक्षमता अवधि सहित सरकारी चिकित्सा अधिकारी प्रमाण",
+      "निजी उपचार रिकॉर्ड लागू हो तो सरकारी डॉक्टर समीक्षा हेतु",
+      "अतिरिक्त खाता/पहचान प्रमाण VAO से जाँचें; JanMitra में न दें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Take membership proof and medical records to Government Medical Officer for prescribed certificate.",
+      "Submit claim and certificate through VAO/RI or directly to Special Tahsildar for Social Security.",
+      "Confirm sanction period and later review; only approved certified period is covered."
+    ],
+    "ta": [
+      "உறுப்பினர் ஆதாரம், மருத்துவப் பதிவுடன் அரசு மருத்துவ அலுவலரிடம் உரிய சான்று பெறவும்.",
+      "VAO/RI அல்லது சமூகப் பாதுகாப்பு சிறப்பு வட்டாட்சியரிடம் மனு, சான்று சமர்ப்பிக்கவும்.",
+      "ஒப்புதல் காலம், பிந்தைய பரிசீலனை உறுதி; சான்றளித்த ஒப்புதல் காலம் மட்டுமே."
+    ],
+    "hi": [
+      "सदस्य प्रमाण और चिकित्सा रिकॉर्ड से सरकारी डॉक्टर का निर्धारित प्रमाण लें।",
+      "VAO/RI या सामाजिक सुरक्षा विशेष तहसीलदार को दावा और प्रमाण दें।",
+      "मंजूरी अवधि और बाद की समीक्षा की पुष्टि; केवल प्रमाणित पात्र अवधि।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-uzhavar-dependent-education"] = {
+  "sourceUrl": "https://cra.tn.gov.in/CM_UPT_t.php",
+  "documentsSourceUrl": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+  "documentsSourceSection": "General CMUPT e-Sevai row 87; education-specific proof to confirm",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "CMUPT member card and registered dependent relationship/course proof as confirmed by VAO",
+      "General CMUPT service: applicant photo, Aadhaar and consent, ration/address proof, self-declaration, bank passbook and ID",
+      "Ask for education-specific current bonafide/course, hostel and dependent records; complete list not verified"
+    ],
+    "ta": [
+      "CMUPT அட்டை; பதிவு சார்பாளர் உறவு/படிப்பு ஆதாரம் VAO உறுதி",
+      "பொது CMUPT சேவை: படம், ஆதார்/ஒப்புதல், குடும்ப அட்டை/முகவரி, உறுதிமொழி, வங்கி புத்தகம், அடையாளம்",
+      "கல்விக்கான நடப்பு பயிலும்/படிப்பு, விடுதி, சார்பாளர் ஆதாரப் பட்டியல் உறுதி"
+    ],
+    "hi": [
+      "CMUPT कार्ड, पंजीकृत आश्रित संबंध/पाठ्यक्रम प्रमाण VAO से जाँचें",
+      "सामान्य CMUPT सेवा: फोटो, आधार/सहमति, राशन/पता, घोषणा, बैंक पासबुक और ID",
+      "शिक्षा हेतु वर्तमान बोनाफाइड/पाठ्यक्रम, छात्रावास व आश्रित रिकॉर्ड सूची जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Verify main member and dependent status, course and current rate with VAO.",
+      "File the education claim with VAO/RI/taluk within six months of academic year start as prescribed in GO 255; ask about late claim process if needed."
+    ],
+    "ta": [
+      "முதன்மை/சார்பாளர் பதிவு, படிப்பு, நடப்பு தொகை VAO உறுதி.",
+      "GO255ப்படி கல்வியாண்டு தொடங்கிய 6 மாதத்தில் VAO/RI/வட்டத்தில் மனு; தேவைப்பட்டால் தாமத மனு வழி கேளுங்கள்."
+    ],
+    "hi": [
+      "VAO से मुख्य/आश्रित पंजीकरण, पाठ्यक्रम, दर जाँचें।",
+      "GO 255 अनुसार शैक्षणिक वर्ष शुरू होने के छह माह में VAO/RI/तालुक में दावा; विलंब प्रक्रिया पूछें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-adw-funeral"] = {
+  "sourceUrl": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+  "documentsSourceSection": "Directorate criteria; exact document checklist not published",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Ask the administering office which proof of death/bereavement is required",
+      "Ask for prescribed community and annual family income proof; full checklist not published"
+    ],
+    "ta": [
+      "இறப்பு/துக்க நிகழ்வு ஆதாரம் எது தேவை அலுவலகத்தில் கேளுங்கள்",
+      "சமூகப் பிரிவு, குடும்ப ஆண்டு வருமான ஆதாரம் எது தேவை உறுதி; முழுப் பட்டியல் இல்லை"
+    ],
+    "hi": [
+      "मृत्यु के लिए कौन सा प्रमाण चाहिए, कार्यालय से पूछें",
+      "समुदाय और वार्षिक आय का निर्धारित प्रमाण पूछें; पूर्ण सूची प्रकाशित नहीं"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Contact local BDO or town/municipal/corporation office or DADWO for form and current process.",
+      "Confirm applicable deadline and documents, then submit through instructed official route."
+    ],
+    "ta": [
+      "உள்ளூர் BDO அல்லது பேரூராட்சி/நகராட்சி/மாநகராட்சி அலுவலகம்/DADWOவில் படிவம் கேளுங்கள்.",
+      "பொருந்தும் கடைசி தேதி/ஆவணம் உறுதி செய்து அரசு வழியில் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "स्थानीय BDO या नगर निकाय/DADWO से फॉर्म और वर्तमान प्रक्रिया पूछें।",
+      "लागू अंतिम तिथि व दस्तावेज जाँचकर सरकारी मार्ग पर जमा करें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-adw-occupational-tools"] = {
+  "sourceUrl": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+  "documentsSourceSection": "Directorate component-specific certificates; remaining checklist partial",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Sewing machine only: sewing training certificate",
+      "For requested tool, certificate of not receiving same free tool under another scheme",
+      "If previous receipt: confirm seven-year interval and current age/community/income documentation with district"
+    ],
+    "ta": [
+      "தையல் இயந்திரத்திற்கு மட்டும் தையல் பயிற்சிச் சான்று",
+      "கோரிய கருவியை வேறு திட்டத்தில் இலவசமாக பெறாத சான்று",
+      "முன்பு பெற்றிருந்தால் 7 ஆண்டு இடைவெளி; வயது/சமூகம்/வருமான ஆவணம் உறுதி"
+    ],
+    "hi": [
+      "केवल सिलाई मशीन हेतु प्रशिक्षण प्रमाण",
+      "माँगे औजार का अन्य योजना से मुफ्त लाभ न लेने का प्रमाण",
+      "पहले मिला हो तो सात वर्ष अंतर; आयु/समुदाय/आय प्रमाण जिला पुष्टि"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Contact DADWO or District Collector and choose sewing (25–45) or ironing (25–60) component.",
+      "Submit the correct certificate for the selected tool and verify current distribution."
+    ],
+    "ta": [
+      "DADWO/மாவட்ட ஆட்சியரிடம் தையல் 25–45 அல்லது தேய்ப்பு 25–60 பிரிவை உறுதி.",
+      "தேர்ந்தெடுத்த கருவிக்கான உரிய சான்று சமர்ப்பித்து நடப்பு விநியோகம் உறுதி."
+    ],
+    "hi": [
+      "DADWO/कलेक्टर से सिलाई 25–45 या इस्त्री 25–60 श्रेणी जाँचें।",
+      "चुने औजार का सही प्रमाण जमा करें और वितरण जाँचें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-uwwb-accident"] = {
+  "sourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+  "documentsSourceSection": "Claims SOP §§10–11 and general registered claims",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Accident intimation: drivers Form VII, manual Form VI; construction worksite employer Form B. Confirm applicable board.",
+      "FIR attested by jurisdiction police inspector",
+      "Death only: original death certificate, legal heir if no nominee, attested post-mortem (chemical analysis report if pending in worksite case)",
+      "Disability only: govt hospital Civil Assistant Surgeon or above certificate with percentage, seal and registration number; discharge summary",
+      "Registered route: board ID all pages, family card, Aadhaar, bank passbook first/last transaction pages with six months transactions and MICR; unregistered worksite uses route-specific checklist"
+    ],
+    "ta": [
+      "விபத்து அறிக்கை: ஓட்டுநர் VII, உடலுழைப்பு VI; கட்டுமான பணியிட முதலாளி B. வாரியம் உறுதி.",
+      "சம்பந்தப்பட்ட காவல் ஆய்வாளர் சான்றொப்ப FIR",
+      "மரணத்திற்கு மட்டும் இறப்புச் சான்று, நியமனதாரர் இல்லையெனில் வாரிசு, சான்றொப்ப பிரேத பரிசோதனை (பணியிடத்தில் தேங்கியிருந்தால் இரசாயன அறிக்கை)",
+      "ஊனத்திற்கு மட்டும் அரசு மருத்துவமனை உதவி சிவில் சர்ஜன் அல்லது மேல் சான்று சதவீதம்/முத்திரை/பதிவு எண்; டிஸ்சார்ஜ் அறிக்கை",
+      "பதிவு வழி: வாரிய அட்டை அனைத்துப் பக்கம், குடும்ப அட்டை, ஆதார், வங்கி முதல்/கடைசி பக்கம் 6 மாதம் மற்றும் MICR; பதிவு இல்லா பணியிடத்திற்கு தனிப் பட்டியல்"
+    ],
+    "hi": [
+      "दुर्घटना सूचना: चालक VII, मैनुअल VI; निर्माण कार्यस्थल नियोक्ता B। बोर्ड पुष्टि",
+      "संबंधित पुलिस निरीक्षक प्रमाणित FIR",
+      "केवल मृत्यु: मूल मृत्यु प्रमाण, नामांकन न हो उत्तराधिकारी, प्रमाणित पोस्टमार्टम (कार्यस्थल मामले में लंबित रासायनिक रिपोर्ट)",
+      "केवल दिव्यांगता: सरकारी अस्पताल सिविल सहायक सर्जन या उच्च प्रमाण प्रतिशत/मुहर/पंजीकरण; डिस्चार्ज",
+      "पंजीकृत: बोर्ड ID सभी पृष्ठ, परिवार कार्ड, आधार, पासबुक पहला/अंतिम पृष्ठ छह माह लेनदेन व MICR; अपंजीकृत कार्यस्थल हेतु अलग सूची"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Notify relevant board promptly; manual/driver accident intimation within three days.",
+      "Choose ordinary construction C, driver VIII, manual VII or construction worksite B1, and confirm claimant/eligibility.",
+      "Use official claims portal, upload only applicable death or disability evidence and include funeral or assistive-device claim where applicable."
+    ],
+    "ta": [
+      "உரிய வாரியத்திற்கு உடனே தெரிவிக்கவும்; உடலுழைப்பு/ஓட்டுநர் விபத்து அறிக்கை 3 நாட்களில்.",
+      "சாதாரண கட்டுமான C, ஓட்டுநர் VIII, உடலுழைப்பு VII அல்லது பணியிட B1 தேர்வு; மனுதாரர்/தகுதி உறுதி.",
+      "அரசு மனுத் தளத்தில் பொருந்தும் மரண/ஊன ஆவணங்கள் மட்டும்; ஈமச்சடங்கு/உதவிக் கருவி மனு பொருந்தினால் சேர்க்கவும்."
+    ],
+    "hi": [
+      "बोर्ड को तत्काल सूचना; मैनुअल/चालक दुर्घटना सूचना तीन दिन में।",
+      "सामान्य निर्माण C, चालक VIII, मैनुअल VII या निर्माण कार्यस्थल B1; दावेदार/पात्रता पुष्टि।",
+      "सरकारी दावा पोर्टल में लागू मृत्यु/दिव्यांगता प्रमाण ही; अंतिम संस्कार या सहायक उपकरण दावा लागू हो तो जोड़ें।"
+    ]
+  }
+};

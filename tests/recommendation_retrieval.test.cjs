@@ -350,3 +350,20 @@ test('disability maintenance, caregiver, air-bed, education and reader guidance 
  assert.match(read('SCHEME_GUIDES["tn-visual-reader-allowance"].apply.en.join(" ")'),/separate deadline/);
  assert.doesNotMatch(read('SCHEME_GUIDES["tn-visual-reader-allowance"].apply.en.join(" ")'),/e-Sevai/);
 });
+
+test('farmer, funeral, livelihood-tool and accident evidence keeps forms, documents and conditions separate',()=>{
+ const ids=['tn-uzhavar-incapacity','tn-uzhavar-dependent-education','tn-adw-funeral','tn-adw-occupational-tools','tn-uwwb-accident'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(rows.length>=5,id);
+  assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+ }
+ assert.match(read('SCHEME_GUIDES["tn-uzhavar-incapacity"].documents.en.join(" ")'),/Government Medical Officer/);
+ assert.match(read('SCHEME_GUIDES["tn-uzhavar-dependent-education"].apply.en.join(" ")'),/six months/);
+ assert.equal(read('SCHEME_GUIDES["tn-adw-funeral"].documentEvidence'),'partial');
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-tools-ironing").summary.en'),/25–60/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-tools-sewing").summary.en'),/25–45/);
+ assert.match(read('SCHEME_GUIDES["tn-uwwb-accident"].documents.en.join(" ")'),/Death only:.*Disability only:/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="uwwb-accident-death-rates").summary.en'),/₹5 lakh.*₹2 lakh.*₹1.25 lakh/);
+});
