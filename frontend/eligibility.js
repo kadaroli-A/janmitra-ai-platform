@@ -667,6 +667,15 @@ function checkEligibility(profile, scheme, lang) {
         if(['ordinaryDeath','worksiteDeath'].includes(route))yes('scopeBoardHeirNominee');
     }
 
+    if(['tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage'].includes(scheme.id)&&scheme.scopedScreening){
+        const date=profile.scopeMarriagePreWindow;
+        check('scopeMarriagePreWindow',['early','later','after'].includes(date),['early','later'].includes(date),null);
+    }
+    if(scheme.id==='tn-intercaste-marriage'&&scheme.scopedScreening){
+        const category=profile.scopeIntercasteCategories;
+        check('scopeIntercasteCategories',['scst','fcbc','other'].includes(category),['scst','fcbc'].includes(category),null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

@@ -390,7 +390,7 @@ test('housing and marriage pathways distinguish titles, contacts, documents, dea
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.ok(rows.length>=4,id);assert.equal(g.documentEvidence,'published');
   assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-samathuva-vettu-manai', 'tn-iniya-illam'].includes(id),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-samathuva-vettu-manai', 'tn-iniya-illam','tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage','tn-intercaste-marriage'].includes(id),id);
   for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=4);
  }
  assert.doesNotMatch(read('SCHEME_GUIDES["tn-samathuva-vettu-manai"].documents.en.join(" ")'),/e-Patta/);
@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('seventy-eight newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('eighty-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,78);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),147);
+ assert.equal(Object.keys(rules).length,81);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),150);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -493,7 +493,7 @@ test('seventy-eight newly screenable records require all stated facts, never tre
     const unknown=assess({...base,...expected,[field]:'unsure'});
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
-   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:id==='tn-disability-student-scholarship'?{scopeStudentDisabilityCourse:'class1to9'}:id==='tn-mannin-magal'?{scopeManninApplicant:'woman'}:id==='tn-solar-pumpset'?{scopeSolarRoute:'safe'}:id==='gj-ganga-swarupa'?{scopeGangaIncome:'ruralYes'}:id==='kl-saranya'?{scopeSaranyaCategory:'widow'}:id==='vetri-magalir-goats'?{scopeGoatCategory:'widow',scopeGoatLand:'none',scopeLivestockPoultry:'under'}:id==='tn-free-milch-cow'?{scopeCowCategory:'woman',scopeLivestockPoultry:'under'}:id==='tn-uwwb-accident'?{scopeAccidentRoute:'ordinaryDeath',scopeAccidentOrdinaryLive:'yes',scopeBoardHeirNominee:'yes'}:{};
+   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:id==='tn-disability-student-scholarship'?{scopeStudentDisabilityCourse:'class1to9'}:id==='tn-mannin-magal'?{scopeManninApplicant:'woman'}:id==='tn-solar-pumpset'?{scopeSolarRoute:'safe'}:id==='gj-ganga-swarupa'?{scopeGangaIncome:'ruralYes'}:id==='kl-saranya'?{scopeSaranyaCategory:'widow'}:id==='vetri-magalir-goats'?{scopeGoatCategory:'widow',scopeGoatLand:'none',scopeLivestockPoultry:'under'}:id==='tn-free-milch-cow'?{scopeCowCategory:'woman',scopeLivestockPoultry:'under'}:id==='tn-uwwb-accident'?{scopeAccidentRoute:'ordinaryDeath',scopeAccidentOrdinaryLive:'yes',scopeBoardHeirNominee:'yes'}:['tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage'].includes(id)?{scopeMarriagePreWindow:'early'}:id==='tn-intercaste-marriage'?{scopeIntercasteCategories:'scst'}:{};
    const yes=assess({...base,...expected,...extra});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
    assert.equal(assess({...base,...expected,...extra,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(scheme.scopedServiceArea||!scheme.criteria.state)?'verify_official':'not_eligible',id);
   }
@@ -524,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,231);
+ assert.equal(Object.keys(fields).length,240);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -1007,5 +1007,24 @@ test('worksite accident route does not force registration, ESI death exclusion o
   const ordinary={...base,scopeAccidentRoute:'ordinaryDisability',scopeAccidentOrdinaryLive:'yes',scopeAccidentJobDisability:'no'};
   assert.equal(check(ordinary,l).status,'not_eligible');
   assert.equal(check({...ordinary,scopeAccidentJobDisability:'yes'},l).status,'verify_official');
+ }
+});
+
+test('marriage assistance uses beneficiary facts, not claimant age, and preserves conflicting district conditions',()=>{
+ const check=(id,p,l)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(l)+')');
+ for(const l of ['en','ta','hi']){
+  const a={state:'Kerala',age:55,gender:'male',scopeMarriageTNResidence:'yes',scopeAnnanLegalAge:'yes'};
+  const m={...a,scopeWidowDaughter:'yes',scopeWidowOneDaughter:'no',scopeWidowFamilyIncome:'yes',scopeMarriagePreWindow:'later'};
+  assert.equal(check('tn-maniammaiyar-widow-daughter',m,l).status,'verify_official');
+  assert.equal(check('tn-maniammaiyar-widow-daughter',{...m,scopeWidowOneDaughter:'yes'},l).status,'not_eligible');
+  assert.equal(check('tn-maniammaiyar-widow-daughter',{...m,scopeMarriagePreWindow:'after'},l).status,'not_eligible');
+  const orphan={...a,scopeOrphanBride:'yes',scopeMarriagePreWindow:'early',annualFamilyIncome:900000};
+  assert.equal(check('tn-therasa-orphan-marriage',orphan,l).status,'verify_official');
+  assert.equal(check('tn-therasa-orphan-marriage',{...orphan,scopeOrphanBride:'no'},l).status,'not_eligible');
+  const inter={...a,scopeIntercasteNatives:'yes',scopeIntercasteWithinTwoYears:'yes',scopeIntercasteCategories:'fcbc'};
+  const r=check('tn-intercaste-marriage',inter,l);
+  assert.equal(r.status,'verify_official');
+  assert.ok(!r.criterion_results.some(x=>['age','income','gender','courseType'].includes(x.field)));
+  assert.equal(check('tn-intercaste-marriage',{...inter,scopeIntercasteCategories:'other'},l).status,'not_eligible');
  }
 });

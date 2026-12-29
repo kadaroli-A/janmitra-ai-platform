@@ -11173,5 +11173,37 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "பதிவு பெற்ற வாரிய விபத்து ஊனம் பணியின் காரணமாக அல்லது பணியின்போது. B1 கட்டுமான பணியிட மரணம்/ஊனம் பதிவு பெற்ற மற்றும் பெறாத கட்டுமான தொழிலாளர்களுக்கு. ESI/PF விலக்கு கட்டுமானப் பணியிடத்தில் இறந்தவருக்கு குறிப்பிடப்பட்டுள்ளது. ஊனம் மருத்துவ சான்று/டிஸ்சார்ஜ்; மரணம் இறப்பு ஆவணம், நியமனதாரர்/வாரிசு. உயிருடன் உள்ள ஊனமுற்றவரின் விண்ணப்பதாரர் வாரியத்தில் உறுதி.",
       "hi": "सामान्य पंजीकृत बोर्ड दुर्घटना दिव्यांगता काम से या काम के दौरान हो। B1 निर्माण कार्यस्थल मृत्यु/दिव्यांगता पंजीकृत और अपंजीकृत निर्माण श्रमिक दोनों। ESI/PF रोक स्पष्ट रूप से निर्माण कार्यस्थल मृतक के लिए है। दिव्यांगता हेतु चिकित्सा प्रमाण/डिस्चार्ज; मृत्यु हेतु मृत्यु अभिलेख, नामित/वारिस। जीवित दिव्यांगता के अधिकृत आवेदक की बोर्ड पुष्टि करें।"
     }
+  },
+  {
+    "scheme": "tn-maniammaiyar-widow-daughter",
+    "id": "mani-income-source-difference",
+    "topics": [
+      "income",
+      "eligibility"
+    ],
+    "url": "https://vellore.nic.in/district-social-welfare/",
+    "section": "EVR Maniyammaiyar marriage assistance older district guidance",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Older Vellore district guidance gives ₹72,000 family annual income; newer Tirupathur page dated 3 Dec 2026 gives ₹1.2 lakh. Ask local DSWO to confirm current applicable rule and widow pension document exception. Do not assume automatic eligibility between the two limits.",
+      "ta": "பழைய வேலூர் மாவட்ட வழிகாட்டலில் குடும்ப ஆண்டு வருமானம் ₹72,000; 3 டிசம்பர் 2026 திருப்பத்தூர் பக்கத்தில் ₹1.2 லட்சம். உள்ளூர் சமூக நலத்துறை அலுவலரிடம் நடப்பு விதி, விதவை ஓய்வூதிய ஆவண விதிவிலக்கை உறுதி செய்யவும். இரண்டு வரம்புகளுக்கு இடையில் தானாக தகுதி என கருத வேண்டாம்.",
+      "hi": "पुरानी वेल्लोर जिला सूचना परिवार आय ₹72,000, नया 3 दिसंबर 2026 तिरुपथुर पृष्ठ ₹1.2 लाख। स्थानीय DSWO से वर्तमान नियम व विधवा पेंशन दस्तावेज अपवाद जाँचें। दोनों सीमाओं के बीच स्वतः पात्रता नहीं मानें।"
+    }
+  },
+  {
+    "scheme": "tn-therasa-orphan-marriage",
+    "id": "teresa-prewedding-window-difference",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://tiruvannamalai.nic.in/social-welfare/",
+    "section": "Orphan girl marriage assistance district process",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Tiruvannamalai describes application 40 days or one day in advance of marriage; Tirupathur current 3 Dec notice says 40 days before. Confirm late-before-marriage application with the local DSWO; no post-marriage promise.",
+      "ta": "திருவண்ணாமலை திருமணத்திற்கு 40 நாட்கள் அல்லது ஒரு நாள் முன் விண்ணப்பம் என்கிறது; 3 டிசம்பர் திருப்பத்தூர் அறிவிப்பு 40 நாட்கள் முன் என்கிறது. திருமணத்திற்கு முன் தாமத விண்ணப்பம் உள்ளூர் சமூக நல அலுவலரிடம் உறுதி; திருமணத்திற்கு பின் உதவி உறுதி இல்லை.",
+      "hi": "तिरुवन्नामलाई विवाह से 40 दिन या एक दिन पूर्व आवेदन बताता है; 3 दिसंबर तिरुपथुर सूचना 40 दिन पूर्व। विवाह पूर्व विलंब आवेदन स्थानीय DSWO से जाँचें; विवाह पश्चात लाभ का वादा नहीं।"
+    }
   }
 ];

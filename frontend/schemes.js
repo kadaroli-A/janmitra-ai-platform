@@ -5571,3 +5571,180 @@ Object.assign(SCOPED_RULE_FIELDS,{
 });
 Object.assign(SCOPED_RULE_SCHEMES,{"tn-uwwb-accident": {"scopeAccidentTNBoard": "yes"}});
 Object.assign(VERIFIED_SCHEMES["tn-uwwb-accident"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-uwwb-accident"],verify:["sourceRules"],verification:{"en": "Board verifies ordinary live registration, correct board and accident-intimation forms, or construction worksite Form B/B1 including unregistered workers. Ordinary disability must arise out of employment; construction disability at worksite. ESI/PF establishment exclusion in the construction SOP refers to deceased worker, not automatically the living disability applicant. Death claim uses nominee/heir and death documents; for disability confirm authorized claimant and government medical evidence. Current rate, official approval and deadlines remain board decisions; never delay urgent care.", "ta": "வாரியம் வழக்கமான விபத்துக்கான நடப்பு பதிவு, சரியான படிவங்கள் அல்லது பதிவு பெறாதவர்களையும் உள்ளடக்கிய கட்டுமானப் பணியிட B/B1 படிவங்களை உறுதி செய்யும். வழக்கமான விபத்து ஊனம் பணியால்; கட்டுமான ஊனம் பணியிடத்தில். கட்டுமான SOP ESI/PF விலக்கு இறந்தவருக்கே குறிப்பிடப்பட்டுள்ளது; உயிருடன் உள்ள ஊனமுற்றவரை தானாக விலக்க வேண்டாம். மரண கோரிக்கைக்கு நியமனதாரர்/வாரிசு மற்றும் இறப்பு ஆவணங்கள்; ஊனத்திற்கு அங்கீகரிக்கப்பட்ட விண்ணப்பதாரர், அரசு மருத்துவச் சான்று உறுதி. தொகை, காலம், அனுமதி வாரியத் தீர்வு; அவசர சிகிச்சை தாமதிக்க வேண்டாம்.", "hi": "बोर्ड सामान्य सक्रिय पंजीकरण, सही बोर्ड और दुर्घटना सूचना प्रपत्र या निर्माण कार्यस्थल B/B1, अपंजीकृत सहित, जाँचे। सामान्य दिव्यांगता काम से उत्पन्न; निर्माण दिव्यांगता कार्यस्थल पर। निर्माण SOP का ESI/PF अपवर्जन मृत श्रमिक के लिए है, जीवित दिव्यांग आवेदक स्वतः अपात्र नहीं। मृत्यु दावा नामित/वारिस और मृत्यु प्रमाण; दिव्यांगता के लिए अधिकृत दावेदार व सरकारी चिकित्सा प्रमाण जाँचे। राशि, समय और मंजूरी बोर्ड निर्णय; तत्काल उपचार न टालें।"},verifiedOn:"2026-12-30"});
+
+// Current administering-district marriage routes with unresolved policy differences retained.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeMarriageTNResidence": {
+    "label": {
+      "en": "Bride has Tamil Nadu residence",
+      "ta": "மணமகளுக்கு தமிழ்நாடு குடியிருப்பு",
+      "hi": "वधू का तमिलनाडु निवास"
+    },
+    "q": {
+      "en": "Does the bride reside in Tamil Nadu?",
+      "ta": "மணமகள் தமிழ்நாட்டில் வசிக்கிறாரா?",
+      "hi": "क्या वधू तमिलनाडु में रहती है?"
+    },
+    "scoped": true
+  },
+  "scopeWidowDaughter": {
+    "label": {
+      "en": "Bride is the daughter of a widow",
+      "ta": "மணமகள் விதவைத் தாயின் மகள்",
+      "hi": "वधू विधवा माँ की बेटी है"
+    },
+    "q": {
+      "en": "Is the bride the daughter of a widow?",
+      "ta": "மணமகள் ஒரு விதவைத் தாயின் மகளா?",
+      "hi": "क्या वधू विधवा माँ की बेटी है?"
+    },
+    "scoped": true
+  },
+  "scopeWidowOneDaughter": {
+    "label": {
+      "en": "No previous daughter assisted under this scheme",
+      "ta": "முந்தைய மகள் இந்த உதவி பெறவில்லை",
+      "hi": "पहले किसी बेटी को यह सहायता नहीं मिली"
+    },
+    "q": {
+      "en": "Has another daughter of the widow already received this marriage assistance?",
+      "ta": "விதவைத் தாயின் வேறு மகள் ஏற்கெனவே இந்தத் திருமண உதவி பெற்றுள்ளாரா?",
+      "hi": "क्या विधवा माँ की किसी अन्य बेटी को यह विवाह सहायता पहले मिल चुकी है?"
+    },
+    "scoped": true
+  },
+  "scopeWidowFamilyIncome": {
+    "label": {
+      "en": "Family annual income up to ₹1.2 lakh",
+      "ta": "குடும்ப ஆண்டு வருமானம் ₹1.2 லட்சம் வரை",
+      "hi": "परिवार वार्षिक आय ₹1.2 लाख तक"
+    },
+    "q": {
+      "en": "Does the family earn one lakh twenty thousand rupees a year or less?",
+      "ta": "குடும்ப ஆண்டு வருமானம் ஒரு லட்சத்து இருபதாயிரம் ரூபாய் அல்லது குறைவா?",
+      "hi": "क्या परिवार की वार्षिक आय एक लाख बीस हजार रुपये या कम है?"
+    },
+    "scoped": true
+  },
+  "scopeOrphanBride": {
+    "label": {
+      "en": "Orphan or officially certified destitute bride",
+      "ta": "அனாதை அல்லது அரசு ஏற்கும் ஆதரவற்ற மணமகள்",
+      "hi": "अनाथ या आधिकारिक रूप से प्रमाणित निराश्रित वधू"
+    },
+    "q": {
+      "en": "Is the bride an orphan, or does she have the officially accepted orphan or destitute recommendation?",
+      "ta": "மணமகள் அனாதையா அல்லது அரசு ஏற்கும் ஆதரவற்றோர் பரிந்துரைச் சான்று உள்ளதா?",
+      "hi": "क्या वधू अनाथ है या उसके पास स्वीकार्य अनाथ या निराश्रित होने का आधिकारिक अनुशंसा प्रमाण है?"
+    },
+    "scoped": true
+  },
+  "scopeMarriagePreWindow": {
+    "label": {
+      "en": "Pre-marriage application timing",
+      "ta": "திருமணத்திற்கு முன் விண்ணப்ப காலம்",
+      "hi": "विवाह पूर्व आवेदन समय"
+    },
+    "q": {
+      "en": "When is the application being made in relation to the wedding?",
+      "ta": "திருமணத்தைப் பொறுத்து எப்போது விண்ணப்பிக்கிறீர்கள்?",
+      "hi": "विवाह के संबंध में आवेदन कब किया जा रहा है?"
+    },
+    "scoped": true,
+    "options": {
+      "early": {
+        "en": "At least 40 days before the wedding",
+        "ta": "திருமணத்திற்கு குறைந்தது 40 நாட்களுக்கு முன்",
+        "hi": "विवाह से कम से कम 40 दिन पहले"
+      },
+      "later": {
+        "en": "1–39 days before the wedding; district must confirm late route",
+        "ta": "திருமணத்திற்கு 1 முதல் 39 நாட்களுக்கு முன்; தாமத வழி மாவட்ட உறுதி",
+        "hi": "विवाह से 1–39 दिन पहले; जिला विलंब मार्ग की पुष्टि करे"
+      },
+      "after": {
+        "en": "Wedding day or after wedding",
+        "ta": "திருமண நாள் அல்லது திருமணத்திற்கு பின்",
+        "hi": "विवाह का दिन या विवाह के बाद"
+      }
+    }
+  },
+  "scopeIntercasteCategories": {
+    "label": {
+      "en": "Published inter-caste combination",
+      "ta": "வெளியிடப்பட்ட கலப்புத் திருமண பிரிவு",
+      "hi": "प्रकाशित अंतरजातीय संयोजन"
+    },
+    "q": {
+      "en": "Which published inter-caste combination applies to the married couple?",
+      "ta": "திருமணமான தம்பதிக்கு வெளியிடப்பட்ட எந்த கலப்புத் திருமணப் பிரிவு பொருந்துகிறது?",
+      "hi": "विवाहित दंपति पर कौन सा प्रकाशित अंतरजातीय संयोजन लागू होता है?"
+    },
+    "scoped": true,
+    "options": {
+      "scst": {
+        "en": "One spouse SC/ST and the other from a different community",
+        "ta": "ஒருவர் SC/ST மற்றவர் வேறு சமூகத்தைச் சேர்ந்தவர்",
+        "hi": "एक जीवनसाथी SC/ST और दूसरा अन्य समुदाय"
+      },
+      "fcbc": {
+        "en": "One spouse Forward Community and the other BC/MBC",
+        "ta": "ஒருவர் முற்பட்ட வகுப்பு மற்றவர் BC/MBC",
+        "hi": "एक जीवनसाथी अग्रणी समुदाय और दूसरा BC/MBC"
+      },
+      "other": {
+        "en": "Neither of these combinations",
+        "ta": "இந்த இரு பிரிவுகளும் இல்லை",
+        "hi": "इन दोनों में कोई नहीं"
+      }
+    }
+  },
+  "scopeIntercasteNatives": {
+    "label": {
+      "en": "Both spouses Tamil Nadu natives",
+      "ta": "இருவரும் தமிழ்நாட்டைச் சேர்ந்த பூர்வீகத்தினர்",
+      "hi": "दोनों जीवनसाथी तमिलनाडु के मूल निवासी"
+    },
+    "q": {
+      "en": "Are both spouses natives of Tamil Nadu?",
+      "ta": "மணமக்கள் இருவரும் தமிழ்நாட்டைப் பூர்வீகமாகக் கொண்டவர்களா?",
+      "hi": "क्या दोनों जीवनसाथी तमिलनाडु के मूल निवासी हैं?"
+    },
+    "scoped": true
+  },
+  "scopeIntercasteWithinTwoYears": {
+    "label": {
+      "en": "Registered marriage within two-year application period",
+      "ta": "இரண்டு ஆண்டு விண்ணப்ப காலத்திற்குள் பதிவு செய்யப்பட்ட திருமணம்",
+      "hi": "दो वर्ष की आवेदन अवधि में पंजीकृत विवाह"
+    },
+    "q": {
+      "en": "Are you applying after marriage within two years of the wedding date?",
+      "ta": "திருமணம் முடிந்து இரண்டு ஆண்டுகளுக்குள் விண்ணப்பிக்கிறீர்களா?",
+      "hi": "क्या विवाह के बाद शादी की तारीख से दो वर्ष के भीतर आवेदन कर रहे हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-maniammaiyar-widow-daughter": {
+    "scopeMarriageTNResidence": "yes",
+    "scopeWidowDaughter": "yes",
+    "scopeWidowOneDaughter": "no",
+    "scopeWidowFamilyIncome": "yes",
+    "scopeAnnanLegalAge": "yes"
+  },
+  "tn-therasa-orphan-marriage": {
+    "scopeMarriageTNResidence": "yes",
+    "scopeOrphanBride": "yes",
+    "scopeAnnanLegalAge": "yes"
+  },
+  "tn-intercaste-marriage": {
+    "scopeIntercasteNatives": "yes",
+    "scopeIntercasteWithinTwoYears": "yes",
+    "scopeAnnanLegalAge": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["tn-maniammaiyar-widow-daughter"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-maniammaiyar-widow-daughter"],verify:["sourceRules"],verification:{"en": "Tirupathur current 3 Dec 2026 notice uses ₹1.2 lakh income limit; older Vellore guidance ₹72,000. Social Welfare confirms applicable district rule, widow pension certificate exceptions, one daughter, age and pre-marriage application timing. Basic tier has no educational minimum; degree/diploma higher-tier proof needed. No automatic sanction.", "ta": "திருப்பத்தூர் 3 டிசம்பர் 2026 அறிவிப்பு ₹1.2 லட்சம் வருமான வரம்பு; பழைய வேலூர் விதி ₹72,000. சமூக நலத்துறை மாவட்ட விதி, விதவை ஓய்வூதிய சான்று விதிவிலக்கு, ஒரு மகள், வயது மற்றும் திருமணத்திற்கு முன் விண்ணப்ப காலத்தை உறுதி செய்யும். அடிப்படை திட்டத்திற்கு கல்வி குறைந்தபட்சம் இல்லை; உயர்ந்த தொகைக்கு பட்டம்/பட்டயம் சான்று. தானியங்கி அனுமதி இல்லை.", "hi": "तिरुपथुर 3 दिसंबर 2026 सूचना आय सीमा ₹1.2 लाख; पुरानी वेल्लोर सूचना ₹72,000। समाज कल्याण जिला नियम, विधवा पेंशन प्रमाण अपवाद, एक बेटी, आयु और विवाह पूर्व समय जाँचे। मूल स्तर में न्यूनतम शिक्षा नहीं; उच्च स्तर हेतु डिग्री/डिप्लोमा प्रमाण। स्वतः स्वीकृति नहीं।"},verifiedOn:"2026-12-30"});
+Object.assign(VERIFIED_SCHEMES["tn-therasa-orphan-marriage"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-therasa-orphan-marriage"],verify:["sourceRules"],verification:{"en": "District officer verifies orphan/destitute proof (parents death certificates or accepted MLA/MP letter), residence, legal marriage age and pre-wedding deadline. Tirupathur says 40 days before; other districts describe late-before-wedding routes, so confirm locally. No income or basic education minimum. Higher tier needs degree/diploma proof. No guaranteed award.", "ta": "மாவட்ட அலுவலர் அனாதை/ஆதரவற்றோர் சான்று (பெற்றோர் இறப்பு சான்றுகள் அல்லது ஏற்ற MLA/MP கடிதம்), குடியிருப்பு, சட்ட வயது, திருமணத்திற்கு முன் காலம் உறுதி. திருப்பத்தூர் 40 நாட்கள்; பிற மாவட்டங்களில் முன்தாமத வழிகள் உள்ளன; உள்ளூரில் உறுதி செய்யவும். வருமானம் அல்லது அடிப்படை கல்வி வரம்பு இல்லை. உயர்ந்த தொகைக்கு பட்டம்/பட்டயம் சான்று. உதவி உறுதி இல்லை.", "hi": "जिला अधिकारी अनाथ/निराश्रित प्रमाण (माता-पिता मृत्यु प्रमाण या मान्य MLA/MP पत्र), निवास, कानूनी आयु और विवाह पूर्व समय जाँचे। तिरुपथुर 40 दिन; अन्य जिलों में विवाह से पहले विलंब मार्ग, स्थानीय पुष्टि करें। आय या मूल शिक्षा सीमा नहीं। उच्च स्तर हेतु डिग्री/डिप्लोमा। लाभ सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
+Object.assign(VERIFIED_SCHEMES["tn-intercaste-marriage"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-intercaste-marriage"],verify:["sourceRules"],verification:{"en": "District verifies the inter-caste certificate, both community and nativity certificates, marriage registration, two-year period and legal ages. Current Tirupathur lower tier lists class 10 pass; older official state guidance differs, so education tier requires explicit office verification, not automatic rejection. No income or upper age ceiling.", "ta": "மாவட்ட அலுவலகம் கலப்புத் திருமண சான்று, இருவரின் சமூக/பூர்வீகச் சான்று, திருமணப் பதிவு, இரண்டு ஆண்டு காலம் மற்றும் சட்ட வயதை உறுதி செய்யும். தற்போதைய திருப்பத்தூர் அடிப்படைத் திட்டம் 10ஆம் வகுப்பு தேர்ச்சி; பழைய மாநில வழிகாட்டல் வேறு; கல்வி வகையை அலுவலகம் உறுதி செய்ய வேண்டும், தானாக நிராகரிக்க வேண்டாம். வருமானம் அல்லது அதிகபட்ச வயது வரம்பு இல்லை.", "hi": "जिला कार्यालय अंतरजातीय प्रमाण, दोनों समुदाय और मूल निवास प्रमाण, विवाह पंजीकरण, दो वर्ष अवधि और कानूनी आयु जाँचे। वर्तमान तिरुपथुर मूल स्तर में कक्षा 10 उत्तीर्ण, पुराना राज्य नियम भिन्न; शिक्षा स्तर की कार्यालय पुष्टि, स्वतः अपात्र नहीं। आय या ऊपरी आयु सीमा नहीं।"},verifiedOn:"2026-12-30"});

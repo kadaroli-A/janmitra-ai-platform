@@ -318,5 +318,14 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "விபத்து ஏற்பட்டபோது பாதிக்கப்பட்ட தொழிலாளரின் பொருந்தும் வாரியப் பதிவு நடப்பில் இருந்ததா?": "assets/audio/ta/scope-scopeaccidentordinarylive.mp3?v=20261229scoped",
   "பாதிக்கப்பட்டவர் கட்டுமானத் தொழிலில் ஈடுபட்டிருந்தாரா, விபத்து கட்டுமானப் பணியிடத்தில் நடந்ததா?": "assets/audio/ta/scope-scopeaccidentconstructionwork.mp3?v=20261229scoped",
   "விபத்து ஊனம் பணியின்போது அல்லது பணியின் காரணமாக ஏற்பட்டதா?": "assets/audio/ta/scope-scopeaccidentjobdisability.mp3?v=20261229scoped",
-  "இறந்த கட்டுமானத் தொழிலாளர் ESI அல்லது PF பொருந்தும் நிறுவனத்தில் பணிபுரிந்தாரா?": "assets/audio/ta/scope-scopeaccidentdeathesipf.mp3?v=20261229scoped"
+  "இறந்த கட்டுமானத் தொழிலாளர் ESI அல்லது PF பொருந்தும் நிறுவனத்தில் பணிபுரிந்தாரா?": "assets/audio/ta/scope-scopeaccidentdeathesipf.mp3?v=20261229scoped",
+  "மணமகள் தமிழ்நாட்டில் வசிக்கிறாரா?": "assets/audio/ta/scope-scopemarriagetnresidence.mp3?v=20261229scoped",
+  "மணமகள் ஒரு விதவைத் தாயின் மகளா?": "assets/audio/ta/scope-scopewidowdaughter.mp3?v=20261229scoped",
+  "விதவைத் தாயின் வேறு மகள் ஏற்கெனவே இந்தத் திருமண உதவி பெற்றுள்ளாரா?": "assets/audio/ta/scope-scopewidowonedaughter.mp3?v=20261229scoped",
+  "குடும்ப ஆண்டு வருமானம் ஒரு லட்சத்து இருபதாயிரம் ரூபாய் அல்லது குறைவா?": "assets/audio/ta/scope-scopewidowfamilyincome.mp3?v=20261229scoped",
+  "மணமகள் அனாதையா அல்லது அரசு ஏற்கும் ஆதரவற்றோர் பரிந்துரைச் சான்று உள்ளதா?": "assets/audio/ta/scope-scopeorphanbride.mp3?v=20261229scoped",
+  "திருமணத்தைப் பொறுத்து எப்போது விண்ணப்பிக்கிறீர்கள்?": "assets/audio/ta/scope-scopemarriageprewindow.mp3?v=20261229scoped",
+  "திருமணமான தம்பதிக்கு வெளியிடப்பட்ட எந்த கலப்புத் திருமணப் பிரிவு பொருந்துகிறது?": "assets/audio/ta/scope-scopeintercastecategories.mp3?v=20261229scoped",
+  "மணமக்கள் இருவரும் தமிழ்நாட்டைப் பூர்வீகமாகக் கொண்டவர்களா?": "assets/audio/ta/scope-scopeintercastenatives.mp3?v=20261229scoped",
+  "திருமணம் முடிந்து இரண்டு ஆண்டுகளுக்குள் விண்ணப்பிக்கிறீர்களா?": "assets/audio/ta/scope-scopeintercastewithintwoyears.mp3?v=20261229scoped"
 });

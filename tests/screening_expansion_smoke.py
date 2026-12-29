@@ -382,4 +382,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeAccidentRoute"]="worksiteDisability"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and "scopeAccidentDeathESIPF" not in asked and "scopeBoardHeirNominee" not in asked and "age" not in asked,(asked,out)
-    b.close();print("PASS construction accident: unregistered route, death-only ESI/PF exclusion, disability no claimant age")
+    page.close();print("PASS construction accident: unregistered route, death-only ESI/PF exclusion, disability no claimant age")
+    page,dlg=catalogue_check("Inter-caste Marriage Assistance")
+    ans={"scopeIntercasteNatives":"yes","scopeIntercasteWithinTwoYears":"yes","scopeAnnanLegalAge":"yes","scopeIntercasteCategories":"other"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched",(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeIntercasteCategories"]="scst"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans) and "age" not in asked,(asked,out)
+    b.close();print("PASS inter-caste marriage: two verified combinations, nativity, timeline and legal age, no income or unsupported education exclusion")
