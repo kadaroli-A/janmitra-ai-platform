@@ -11560,7 +11560,10 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "The department’s Anna Bhagya distribution report restricts its listed AAY eligibility to cards with at least four members. Do not infer entitlement from BPL/AAY labels alone, deny basic NFSA rations or promise an amount. Check the official current ration roster and applicable benefit.",
       "ta": "துறை அன்ன பாக்யா விநியோக அறிக்கையில் குறைந்தது நான்கு பேர் கொண்ட AAY அட்டைகள் எனக் குறிப்பு. BPL/AAY பெயரால் மட்டும் உதவி உறுதி, அடிப்படை NFSA மறுப்பு அல்லது தொகை வாக்குறுதி வேண்டாம். நடப்பு அரசு ரேஷன் பதிவும் பலனும் உறுதி.",
       "hi": "विभाग के अन्न भाग्य वितरण रिपोर्ट में कम से कम चार सदस्यों वाले AAY कार्ड की टिप्पणी है। केवल BPL/AAY से लाभ न मानें, मूल NFSA राशन न रोकें या राशि का वादा न करें। सरकारी वर्तमान राशन सूची व लाभ जाँचें।"
-    }
+    },
+    "preferredTopics": [
+      "status"
+    ]
   },
   {
     "scheme": "tn-uyegp",
@@ -11576,7 +11579,10 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "The 2024–25 DIC document list includes passport photo, applicant-name GST quotation, transfer certificate, community certificate, Aadhaar, ration card, notarized income affidavit and project report, with driving licence for auto/logistics vehicle loan and disability/ex-serviceman evidence if applicable. Confirm the current DIC checklist and whether the vehicle activity is currently accepted.",
       "ta": "2024–25 DIC ஆவணப் பட்டியல்: பாஸ்போர்ட் படம், விண்ணப்பதாரர் பெயர் GST விலைப்புள்ளி, மாற்றுச் சான்று, சமூகச் சான்று, ஆதார், குடும்ப அட்டை, நோட்டரி வருமான உறுதி, திட்ட அறிக்கை; ஆட்டோ/சரக்கு வாகனக் கடனுக்கு ஓட்டுநர் உரிமம், பொருந்தினால் மாற்றுத்திறன்/முன்னாள் படை சான்று. நடப்பு பட்டியல் மற்றும் வாகனத் தொழில் அனுமதி உறுதி.",
       "hi": "2024–25 DIC सूची: पासपोर्ट फोटो, आवेदक के नाम GST कोटेशन, ट्रांसफर व समुदाय प्रमाण, आधार, राशन कार्ड, नोटरी आय शपथपत्र, परियोजना रिपोर्ट; ऑटो/लॉजिस्टिक्स वाहन ऋण में ड्राइविंग लाइसेंस और लागू दिव्यांग/पूर्व सैनिक प्रमाण। वर्तमान सूची और वाहन गतिविधि स्वीकृति जाँचें।"
-    }
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   },
   {
     "scheme": "tn-aabcs",
@@ -11592,6 +11598,48 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "The 2024–25 DIC list specifies passport photo, applicant-name GST quotation, community certificate, Aadhaar, ration card, business premises land or rental agreement, project report and applicable disability/ex-serviceman proof. Confirm current entity/shareholding evidence with DIC.",
       "ta": "2024–25 DIC பட்டியல்: பாஸ்போர்ட் படம், விண்ணப்பதாரர் பெயர் GST விலைப்புள்ளி, சமூகச் சான்று, ஆதார், குடும்ப அட்டை, தொழில் இட நில ஆவணம்/வாடகை ஒப்பந்தம், திட்ட அறிக்கை, பொருந்தும் மாற்றுத்திறன்/முன்னாள் படை சான்று. நடப்பு நிறுவனப் பங்கு/உரிமை ஆவணம் DICயில் உறுதி.",
       "hi": "2024–25 DIC सूची: पासपोर्ट फोटो, आवेदक के नाम GST कोटेशन, समुदाय प्रमाण, आधार, राशन कार्ड, व्यवसाय भूमि या किराया समझौता, परियोजना रिपोर्ट और लागू दिव्यांग/पूर्व सैनिक प्रमाण। वर्तमान कंपनी/शेयरधारिता प्रमाण DIC से पुष्टि।"
-    }
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "pm-vishwakarma",
+    "id": "pmv-current-registration-target",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159998&id=159998&lang=1&reg=1",
+    "section": "PIB 16 September 2026, registration target and CSC-only route",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "PIB confirmed the 30 lakh registration target was reached by 16 September 2026. The scheme runs through FY2027–28, but the announcement does not establish that new enrolment slots remain open. Check the official CSC for current intake or existing application status; no approval is guaranteed.",
+      "ta": "16 செப்டம்பர் 2026 PIB: 30 லட்சம் பதிவு இலக்கு எட்டியது. திட்டம் 2027–28 வரை; புதிய பதிவு இடம் திறந்திருப்பதை இவ்வறிவிப்பு உறுதி செய்யவில்லை. நடப்பு பதிவு அல்லது பழைய மனு நிலையை அரசு CSC-ல் உறுதி; ஒப்புதல் உத்தரவாதமல்ல.",
+      "hi": "16 सितंबर 2026 PIB: 30 लाख पंजीकरण लक्ष्य पूरा हुआ। योजना FY2027–28 तक है; सूचना नए स्लॉट खुले होने की पुष्टि नहीं करती। सरकारी CSC से नई अवधि या पुराने आवेदन की स्थिति जाँचें; मंजूरी निश्चित नहीं।"
+    },
+    "preferredTopics": [
+      "status",
+      "apply"
+    ]
+  },
+  {
+    "scheme": "pm-vishwakarma",
+    "id": "pmv-registration-cap-committee",
+    "topics": [
+      "status",
+      "eligibility"
+    ],
+    "url": "https://sansad.in/getFile/rsnew/Committee_site/Committee_File/ReportFile/17/215/333_2026_4_10.pdf?source=rajyasabha#page=75",
+    "section": "Rajya Sabha Industry Committee 333rd report, paragraphs 3.30 and 3.33",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The committee describes the registration cap as fully used and recommends clear communication around pending applications. It does not enact a new registration rule or prove a current closure notice. Pre-screening only checks published criteria; confirm current intake and official verification.",
+      "ta": "குழு பதிவு வரம்பு முழுவதும் பயன்படுத்தப்பட்டதாகவும், நிலுவை மனுக்களுக்கு தெளிவான தகவல் தேவை எனவும் கூறுகிறது. இது புதிய பதிவு விதியோ நடப்பு மூடல் அறிவிப்போ அல்ல. முன் தகுதி ஆய்வு வெளியிட்ட விதிகளை மட்டுமே பார்க்கும்; நடப்பு பதிவு, அரசு உறுதி தேவை.",
+      "hi": "समिति ने पंजीकरण सीमा पूरी होने और लंबित आवेदनों पर स्पष्ट जानकारी की जरूरत बताई। यह नया पंजीकरण नियम या वर्तमान बंद होने की सूचना नहीं। प्रारंभिक जाँच केवल प्रकाशित मानदंड देखती है; वर्तमान अवधि और सरकारी सत्यापन जाँचें।"
+    },
+    "preferredTopics": [
+      "status"
+    ]
   }
 ];

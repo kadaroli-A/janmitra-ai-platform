@@ -138,6 +138,10 @@ with sync_playwright() as p:
         assert panel.locator('iframe').count()==0
         catalog.get_by_role('searchbox').fill('PM Vishwakarma')
         artisan=catalog.locator('.catalog-card').filter(has=page.locator('.application-video-guide[data-scheme-id=pm-vishwakarma]'))
+        status=artisan.locator('.scheme-application-status').first
+        assert status.is_visible() and '30' in status.inner_text()
+        assert {'en':'fresh intake is not confirmed','ta':'புதிய பதிவு உறுதியாகவில்லை','hi':'नया पंजीकरण पुष्ट नहीं'}[lang] in status.inner_text()
+        assert artisan.locator('a[href*="159998"]').count()>0
         detail=artisan.locator('details.catalog-application-guide')
         detail.locator('summary').click()
         panel=artisan.locator('.application-video-guide')

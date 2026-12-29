@@ -7166,7 +7166,7 @@ const SCHEME_EXPANSION = [
   },
   "browseOnly": false,
   "officialUrl": "https://pmvishwakarma.gov.in/",
-  "statusSourceUrl": "https://ncs.gov.in/pmVishwakarmaScheme",
+  "statusSourceUrl": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159998&id=159998&lang=1&reg=1",
   "documentsSourceUrl": "https://ncs.gov.in/pmVishwakarmaScheme",
   "documentEvidence": "published",
   "documentsChecked": "2026-12-29",
@@ -7181,9 +7181,9 @@ const SCHEME_EXPANSION = [
     "hi": "पीएम विश्वकर्मा कारीगर सहायता"
   },
   "description": {
-    "en": "Training, eligible toolkit e-voucher up to ₹15,000, ₹500/day training stipend and concessional loans in ₹1 lakh and ₹2 lakh tranches for eligible traditional artisans. Official program runs FY2023–24 to 2027–28; verify fresh registration availability.",
-    "ta": "தகுதியான பாரம்பரிய கைவினைஞர்களுக்கு பயிற்சி, ₹15,000 வரை கருவி மின்னணு வவுச்சர், பயிற்சி நாளுக்கு ₹500, ₹1 லட்சம் மற்றும் ₹2 லட்சம் கடன் தவணைகள். 2023–24 முதல் 2027–28 வரை திட்டம்; புதிய பதிவு நிலையை உறுதி செய்யவும்.",
-    "hi": "पात्र पारंपरिक कारीगरों के लिए प्रशिक्षण, ₹15,000 तक टूलकिट ई-वाउचर, प्रशिक्षण पर ₹500 प्रतिदिन और ₹1 लाख व ₹2 लाख ऋण किस्तें। योजना FY2023–24 से 2027–28 तक; नए पंजीकरण की उपलब्धता जाँचें।"
+    "en": "Training, eligible toolkit e-voucher up to ₹15,000, ₹500/day training stipend and concessional loans in ₹1 lakh and ₹2 lakh tranches for eligible traditional artisans. Official program runs FY2023–24 to 2027–28; the 30 lakh registration target was achieved by Sep 2026. Check fresh intake with CSC; matching criteria is not a registration guarantee.",
+    "ta": "தகுதியான பாரம்பரிய கைவினைஞர்களுக்கு பயிற்சி, ₹15,000 வரை கருவி மின்னணு வவுச்சர், பயிற்சி நாளுக்கு ₹500, ₹1 லட்சம் மற்றும் ₹2 லட்சம் கடன் தவணைகள். 2023–24 முதல் 2027–28 வரை திட்டம்; செப்டம்பர் 2026க்குள் 30 லட்சம் பதிவு இலக்கு எட்டியது. புதிய பதிவு CSC-ல் உறுதி; தகுதி பொருந்துவது பதிவுக்கு உத்தரவாதமல்ல.",
+    "hi": "पात्र पारंपरिक कारीगरों के लिए प्रशिक्षण, ₹15,000 तक टूलकिट ई-वाउचर, प्रशिक्षण पर ₹500 प्रतिदिन और ₹1 लाख व ₹2 लाख ऋण किस्तें। योजना FY2023–24 से 2027–28 तक; सितंबर 2026 तक 30 लाख पंजीकरण का लक्ष्य पूरा हुआ। CSC से नया पंजीकरण जाँचें; मानदंड का मेल पंजीकरण की गारंटी नहीं।"
   },
   "documents": {
     "en": [
@@ -7210,17 +7210,17 @@ const SCHEME_EXPANSION = [
   },
   "apply": {
     "en": [
-      "Visit a Common Service Centre and complete Aadhaar-based biometric authentication on the official system.",
+      "Ask the official CSC whether fresh applications are being accepted or an existing application is pending. If accepted, complete Aadhaar-based biometric authentication there.",
       "Enter trade, family, bank and other required details on the government portal.",
       "Local body, district committee and screening committee verify; approved artisans receive ID, then training and benefit applications."
     ],
     "ta": [
-      "CSC-க்கு சென்று அதிகாரப்பூர்வ முறையில் ஆதார் உயிரளவியல் சரிபார்ப்பு செய்யவும்.",
+      "புதிய விண்ணப்பம் ஏற்கப்படுகிறதா அல்லது ஏற்கெனவே உள்ள மனு நிலுவையில் உள்ளதா என அரசு CSC-ல் கேளுங்கள். ஏற்றால் அங்கே ஆதார் உயிரளவியல் சரிபார்ப்பு செய்யவும்.",
       "அரசு தளத்தில் தொழில், குடும்பம், வங்கி, தேவையான விவரங்களை அளிக்கவும்.",
       "உள்ளாட்சி, மாவட்டக் குழு, இறுதித் தேர்வுக் குழு சரிபார்க்கும்; ஒப்புதல் பெற்றால் அடையாள அட்டை, பிறகு பயிற்சி மற்றும் பயன் விண்ணப்பம்."
     ],
     "hi": [
-      "CSC पर जाकर आधिकारिक प्रणाली में आधार बायोमेट्रिक सत्यापन करें।",
+      "सरकारी CSC से पूछें कि नए आवेदन स्वीकार हैं या पुराना आवेदन लंबित है। स्वीकार होने पर वहीं आधार बायोमेट्रिक सत्यापन करें।",
       "सरकारी पोर्टल में व्यापार, परिवार, बैंक व आवश्यक विवरण दें।",
       "स्थानीय निकाय, जिला समिति व स्क्रीनिंग समिति सत्यापित करती है; स्वीकृति पर ID, फिर प्रशिक्षण व लाभ के आवेदन।"
     ]
@@ -7230,7 +7230,7 @@ const SCHEME_EXPANSION = [
     "ta": "தகுதியான தற்போதைய தொழில், குடும்பப் பதிவு/அரசுப் பணி விலக்கு, முந்தைய கடன் விதி மற்றும் CSC சரிபார்ப்பு",
     "hi": "वर्तमान पात्र व्यापार, परिवार पंजीकरण/सरकारी सेवा अपवर्जन, पूर्व ऋण प्रतिबंध और CSC सत्यापन"
   },
-  "verifiedOn": "2026-12-29",
+  "verifiedOn": "2026-12-30",
   "profileChecks": {
     "pmvTrade": "yes",
     "pmvFamilyClear": "yes",

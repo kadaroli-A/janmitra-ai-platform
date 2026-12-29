@@ -392,7 +392,7 @@ function localSchemeAnswer(query,lang) {
     else body=scheme.description[lang]||scheme.description.en;
     // Retrieve a separate, checked primary-source passage for this exact scheme and topic.
     // Never use evidence retrieval to approve eligibility or override personalized rules.
-    const evidence=typeof JANMITRA_OFFICIAL_EVIDENCE==='undefined'?[]:JANMITRA_OFFICIAL_EVIDENCE.filter(e=>e.scheme===scheme.id&&e.topics.includes(intent)&&e.summary[lang]&&safePublicUrl(e.url)).slice(0,2);
+    const evidence=typeof JANMITRA_OFFICIAL_EVIDENCE==='undefined'?[]:JANMITRA_OFFICIAL_EVIDENCE.filter(e=>e.scheme===scheme.id&&e.topics.includes(intent)&&e.summary[lang]&&safePublicUrl(e.url)).sort((a,b)=>Number((b.preferredTopics||[]).includes(intent))-Number((a.preferredTopics||[]).includes(intent))).slice(0,2);
     if(evidence.length){
         const heading=chatText(lang,'Official evidence (checked '+evidence[0].checked+')','அரசு ஆதாரம் (சரிபார்ப்பு '+evidence[0].checked+')','सरकारी प्रमाण (जाँचा '+evidence[0].checked+')');
         const passages=evidence.map(e=>e.summary[lang]+' ['+e.section+']').join('\n');

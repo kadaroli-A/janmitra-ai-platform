@@ -1185,3 +1185,30 @@ test('DIC published enterprise checklists distinguish income affidavit, driving 
  assert.doesNotMatch(u.documents.en.join(' '),/land record or rental agreement/);
  for(const id of ['tn-uyegp-dic2025-checklist','tn-aabcs-dic2025-checklist']) assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.id==='+JSON.stringify(id)+')'));
 });
+
+test('PM Vishwakarma registration target reached does not mean new applications guaranteed or closed',()=>{
+ const scheme=read('VERIFIED_SCHEMES["pm-vishwakarma"]');
+ assert.match(scheme.statusSourceUrl,/159998/);
+ assert.match(scheme.description.en,/30 lakh registration target was achieved/);
+ assert.match(read('SCHEME_GUIDES["pm-vishwakarma"].apply.en[0]'),/whether fresh applications are being accepted/);
+ assert.match(read('applicationStatusText(VERIFIED_SCHEMES["pm-vishwakarma"],"en")'),/fresh intake is not confirmed/);
+ assert.equal(scheme.browseOnly,false);
+ const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>["pmv-current-registration-target","pmv-registration-cap-committee"].includes(x.id))');
+ assert.equal(rows.length,2);assert.ok(rows.every(r=>r.topics.includes("status")&&r.summary.en&&r.summary.ta&&r.summary.hi));
+ assert.match(rows[0].summary.en,/does not establish that new enrolment slots remain open/);
+});
+
+test('local chat pulls explicit best current reviewed document source before older same-topic evidence',()=>{
+ for(const l of ['en','ta','hi']){
+  for(const [query,expected] of [
+   ['UYEGP documents','2025012184.pdf#page=1'],
+   ['Annal Ambedkar Business Champions Scheme documents','2025012184.pdf#page=4'],
+   ['PM Vishwakarma still open','159998']
+  ]){
+   read('localSchemeAnswer('+JSON.stringify(query)+','+JSON.stringify(l)+')');
+   const evidence=read('lastGroundedAnswer.links.filter(x=>x.label.includes(" · "))');
+   assert.ok(evidence.length,query);
+   assert.ok(evidence[0].url.includes(expected),query+' '+l+' '+JSON.stringify(evidence));
+  }
+ }
+});

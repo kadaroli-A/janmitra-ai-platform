@@ -50,7 +50,7 @@ class RecommendationRagTests(unittest.TestCase):
 
     def test_live_corpus_status(self):
         result=self.client.get("/knowledge-base-status").json()
-        self.assertEqual(result,{"passages": 744, "schemes": 172, "latest_review": "2026-12-30"})
+        self.assertEqual(result,{"passages": 746, "schemes": 172, "latest_review": "2026-12-30"})
 
     def test_local_provider_remains_opt_in_and_auth_guarded(self):
         env={"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"1","JANMITRA_RECOMMENDATION_GENERATION_TOKEN":"local-test-only",
@@ -202,3 +202,18 @@ class RecommendationRagTests(unittest.TestCase):
                     self.assertGreaterEqual(len(data["sources"]),2)
                     self.assertTrue(all(row["source_url"].startswith("https://") and row["text"] for row in data["sources"]))
             aws.assert_not_called()
+
+
+class ExplicitEvidencePriorityTests(unittest.TestCase):
+    def test_ranked_main_recommendation_includes_preferred_document_and_status_passages(self):
+        from backend.evidence import RecommendationQuery, recommendation_passages, index
+        case=[("tn-uyegp","tn-uyegp-dic2025-checklist"),("tn-aabcs","tn-aabcs-dic2025-checklist"),("pm-vishwakarma","pmv-current-registration-target")]
+        for lang in ("en","ta","hi"):
+            for scheme,expected in case:
+                rows=recommendation_passages(RecommendationQuery(scheme_id=scheme,language=lang))
+                self.assertIn(expected,[x["id"] for x in rows])
+                self.assertLessEqual(len(rows),6)
+                source={x["id"]:x for x in index() if x["scheme"]==scheme}
+                self.assertTrue(all(x["text"]==source[x["id"]]["summary"][lang] for x in rows))
+        for row in index():
+            self.assertTrue(set(row.get("preferredTopics",[]))<=set(row["topics"]))

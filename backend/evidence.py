@@ -28,12 +28,20 @@ def index():
     return tuple(json.loads(value.strip()[:-1]))
 
 
+def topic_ranked(rows, topic):
+    """Prefer explicitly reviewed best sources for this topic; preserve original order otherwise.
+    A review date is not a source publication date and does not imply authority.
+    """
+    return sorted(rows, key=lambda row: topic not in row.get("preferredTopics", ()))
+
+
 def retrieve(q: EvidenceQuery):
+    rows = topic_ranked((row for row in index() if row["scheme"] == q.scheme_id and q.topic in row["topics"]), q.topic)
     return [{
         "id": row["id"], "text": row["summary"][q.language],
         "source_url": row["url"], "source_section": row["section"],
         "checked": row["checked"],
-    } for row in index() if row["scheme"] == q.scheme_id and q.topic in row["topics"]][:2]
+    } for row in rows[:2]]
 
 
 def validate_selection(answer, candidates):
@@ -57,7 +65,7 @@ def recommendation_passages(q: RecommendationQuery):
     pool = [r for r in index() if r["scheme"] == q.scheme_id and r["summary"].get(q.language)]
     chosen = []
     for topic in ("eligibility", "benefit", "documents", "apply", "status", "income", "age", "fee"):
-        for row in pool:
+        for row in topic_ranked(pool, topic):
             if row not in chosen and topic in row["topics"]:
                 chosen.append(row)
                 break

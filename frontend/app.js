@@ -1562,12 +1562,13 @@ function applicationStatusText(scheme, lang) {
         cuddalore: {en:'Cuddalore district notice: applications through 31 January 2027. Other districts: confirm locally.',ta:'கடலூர் மாவட்ட அறிவிப்பு: 31 ஜனவரி 2027 வரை விண்ணப்பம். பிற மாவட்டங்களில் உறுதிசெய்யுங்கள்.',hi:'कुड्डालोर जिला सूचना: 31 जनवरी 2027 तक आवेदन। अन्य जिलों में स्थानीय पुष्टि करें।'},
         service: {en:'Service access through the official health facility; not a general application window.',ta:'அதிகாரப்பூர்வ மருத்துவ நிலையத்தில் சேவை; பொதுவான விண்ணப்ப காலம் அல்ல.',hi:'आधिकारिक स्वास्थ्य संस्थान से सेवा; सामान्य आवेदन अवधि नहीं।'},
         solarPaused: {en:'Last verified Ministry notice (18 Dec 2026): new applications paused. Current slots unconfirmed; check the national portal.',ta:'கடைசியாகச் சரிபார்த்த 18 டிசம்பர் 2026 அமைச்சக அறிவிப்பு: புதிய விண்ணப்பங்கள் நிறுத்தப்பட்டுள்ளன. நடப்பு இடங்கள் உறுதி செய்யப்படவில்லை; தேசிய தளத்தைப் பார்க்கவும்.',hi:'अंतिम सत्यापित मंत्रालय सूचना (18 दिसंबर 2026): नए आवेदन रुके हैं। वर्तमान स्लॉट पुष्ट नहीं; राष्ट्रीय पोर्टल देखें।'},
+        vishwakarmaTarget: {en:'PIB 16 Sep 2026: the 30 lakh registration target was achieved. Existing benefits continue; fresh intake is not confirmed. Ask the official CSC before applying.',ta:'16 செப்டம்பர் 2026 PIB: 30 லட்சம் பதிவு இலக்கு எட்டியது. ஏற்கெனவே உள்ள பயன்கள் தொடர்கின்றன; புதிய பதிவு உறுதியாகவில்லை. விண்ணப்பிக்கும் முன் அரசு CSC-ல் கேளுங்கள்.',hi:'PIB 16 सितंबर 2026: 30 लाख पंजीकरण लक्ष्य पूरा हुआ। मौजूदा लाभ जारी हैं; नया पंजीकरण पुष्ट नहीं। आवेदन से पहले सरकारी CSC से पूछें।'},
         epfJoining: {en:'Part A qualifying joining period: 1 Aug 2025–31 Jul 2027. Employer contribution records and official verification determine payment.',ta:'பிரிவு A சேர்க்கை காலம்: 1 ஆகஸ்ட் 2025–31 ஜூலை 2027. நிறுவனம் பங்களிப்பு மற்றும் அரசு சரிபார்ப்பின் அடிப்படையில் பணம் வழங்கப்படும்.',hi:'भाग A पात्र नियुक्ति अवधि: 1 अगस्त 2025–31 जुलाई 2027। नियोक्ता अंशदान और सरकारी सत्यापन के आधार पर भुगतान।'},
         unknown: {en:'Current application window not independently confirmed; check the official source.',ta:'நடப்பு விண்ணப்ப காலம் தனியாக உறுதிசெய்யப்படவில்லை; அதிகாரப்பூர்வ ஆதாரத்தைப் பாருங்கள்.',hi:'वर्तमान आवेदन अवधि स्वतंत्र रूप से पुष्ट नहीं; आधिकारिक स्रोत देखें।'}
     };
     const key = ({
         'vetri-laptop':'vetri','vetri-magalir-goats':'closed','tn-free-milch-cow':'closed',
-        'pm-surya-ghar':'solarPaused','pm-viksit-bharat-rozgar':'epfJoining',
+        'pm-surya-ghar':'solarPaused','pm-viksit-bharat-rozgar':'epfJoining','pm-vishwakarma':'vishwakarmaTarget',
         'tn-mtc-free-student-pass':'studentPass','tn-fishing-ban-relief':'fish',
         'tn-disability-student-scholarship':'cuddalore','tn-visual-reader-allowance':'cuddalore',
         'tn-makkalai-thedi-maruthuvam':'service','tn-padham-paadhukappom':'service','tn-innuyir-kaappom-48':'service','tn-jssk':'service'

@@ -38,3 +38,19 @@ class EvidenceTests(unittest.TestCase):
         with patch.dict(os.environ,{"JANMITRA_EVIDENCE_GENERATION_ENABLED":"0"}):
             self.assertIn("பதிவு இலவசம்",self.client.post("/evidence-answer",json=q).json()["answer"])
             self.assertEqual(self.client.post("/evidence-answer",json={**q,"scheme_id":"tn-nhis-pensioner-2026"}).json()["mode"],"abstain")
+
+
+    def test_explicit_topic_priority_reaches_public_documents_and_status(self):
+        with patch.dict(os.environ, {"JANMITRA_EVIDENCE_GENERATION_ENABLED":"0"}), patch.object(api,"aws_client") as aws:
+            for lang in ("en","ta","hi"):
+                for scheme,topic,expected in (
+                    ("tn-uyegp","documents","tn-uyegp-dic2025-checklist"),
+                    ("tn-aabcs","documents","tn-aabcs-dic2025-checklist"),
+                    ("pm-vishwakarma","status","pmv-current-registration-target"),
+                    ("ka-anna-bhagya","status","ka-ab-roster-note"),
+                ):
+                    response=self.client.post("/evidence-answer",json={"scheme_id":scheme,"topic":topic,"language":lang}).json()
+                    self.assertEqual(response["mode"],"retrieval")
+                    self.assertEqual(response["sources"][0]["id"],expected)
+                    self.assertIn(response["sources"][0]["text"],response["answer"])
+            aws.assert_not_called()
