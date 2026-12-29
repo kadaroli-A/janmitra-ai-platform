@@ -4191,3 +4191,387 @@ Object.assign(VERIFIED_SCHEMES["tn-fishing-ban-relief"],{browseOnly:false,scoped
 Object.assign(VERIFIED_SCHEMES["tn-fishing-lean-relief"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-fishing-lean-relief"],verify:["sourceRules"],verification:{"en": "Assistant Director verifies qualifying marine fishing family, district lean season, BPL, membership and latest payment; lean relief is separate from ban and savings schemes.", "ta": "உதவி இயக்குநர் கடல் மீனவர் குடும்பத் தகுதி, மாவட்ட மீன்பிடி குறைவான பருவம், BPL, உறுப்பினர், நடப்பு தொகை உறுதி; தடைக்காலம்/சேமிப்பிலிருந்து தனி உதவி.", "hi": "सहायक निदेशक पात्र समुद्री मछुआरा परिवार, जिले का मंद मछली पकड़ने का मौसम, BPL, सदस्यता और वर्तमान भुगतान जाँचे; प्रतिबंध और बचत से अलग मदद।"},verifiedOn:"2026-12-29"});
 Object.assign(VERIFIED_SCHEMES["national-apprenticeship-naps2"],{browseOnly:false,scopedScreening:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["national-apprenticeship-naps2"],verify:["sourceRules"],verification:{"en": "Checks NAPS-2 Central government partial stipend support only, not whether a person can undertake any apprenticeship. The portal/employer must verify trade qualification, contract, current participation and DBT; government/PSU/public-sector bank employers do not receive this support.", "ta": "NAPS-2 மத்திய அரசின் பகுதி பயிற்சி ஊக்கத்தொகைக்கு மட்டும் சரிபார்ப்பு; அனைத்து பயிற்சிக்கும் தகுதி அல்ல. தொழில் தகுதி, ஒப்பந்தம், நடப்பு பங்கேற்பு, DBT அரசு தளம்/நிறுவனம் உறுதி. அரசு, பொதுத்துறை அல்லது பொதுத்துறை வங்கிக்கு இந்த ஆதரவு இல்லை.", "hi": "केवल NAPS-2 केंद्र सरकार के आंशिक स्टाइपेंड समर्थन की जाँच है, किसी भी अप्रेंटिसशिप की सामान्य पात्रता नहीं। पोर्टल/नियोक्ता योग्यता, अनुबंध, भागीदारी और DBT जाँचे; सरकारी/PSU/सार्वजनिक बैंक हेतु यह सहायता नहीं।"},verifiedOn:"2026-12-29"});
 VERIFIED_SCHEMES["national-apprenticeship-naps2"].description={"en": "Workplace apprenticeship. This check concerns NAPS-2 government partial stipend support only: age 14–35 at registration (18 minimum for hazardous designated trades), eligible non-government establishment and verified contract. 25% of eligible stipend up to ₹1,500/month is part of stipend, not an extra guarantee. Other apprenticeships may have different rules.", "ta": "பணியிட பயிற்சி. இந்த சரிபார்ப்பு NAPS-2 மத்திய அரசின் பகுதி ஊக்கத்தொகைக்கு மட்டும்: பதிவின்போது 14–35 வயது (ஆபத்தான தொழிலுக்கு குறைந்தது 18), தகுதியான அரசு அல்லாத நிறுவனம் மற்றும் உறுதி செய்யப்பட்ட ஒப்பந்தம். தகுதி ஊக்கத்தொகையில் 25%, மாதம் ₹1,500 வரை; கூடுதல் உறுதி அல்ல. பிற பயிற்சி விதிகள் வேறுபடலாம்.", "hi": "कार्यस्थल अप्रेंटिसशिप। यह जाँच केवल NAPS-2 सरकारी आंशिक स्टाइपेंड हेतु: पंजीकरण पर आयु 14–35 (खतरनाक व्यवसाय में न्यूनतम 18), पात्र गैर-सरकारी संस्था और सत्यापित अनुबंध। पात्र स्टाइपेंड का 25%, ₹1,500/माह तक, अतिरिक्त गारंटी नहीं। अन्य अप्रेंटिसशिप नियम अलग हो सकते हैं।"};
+
+// Source-backed maternity service and BC sewing machine pre-screening.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeBCSewKnowledge": {
+    "label": {
+      "en": "Tailoring knowledge",
+      "ta": "தையல் அறிவு",
+      "hi": "सिलाई का ज्ञान"
+    },
+    "q": {
+      "en": "Do you know how to do tailoring?",
+      "ta": "உங்களுக்கு தையல் வேலை தெரியுமா?",
+      "hi": "क्या आपको सिलाई करना आता है?"
+    },
+    "scoped": true
+  },
+  "scopeBCSewIncome": {
+    "label": {
+      "en": "Published income ceiling ₹1 lakh",
+      "ta": "வெளியிடப்பட்ட வருமான வரம்பு ₹1 லட்சம்",
+      "hi": "प्रकाशित आय सीमा ₹1 लाख"
+    },
+    "q": {
+      "en": "Do you meet the district office’s prescribed annual income limit of ₹1 lakh for this scheme?",
+      "ta": "இந்தத் திட்டத்திற்கான மாவட்ட அலுவலகத்தின் ஆண்டு வருமான வரம்பு ஒரு லட்சம் ரூபாய்க்குள் வருகிறீர்களா?",
+      "hi": "क्या आप इस योजना की जिला कार्यालय द्वारा निर्धारित सालाना आय सीमा एक लाख रुपये पूरी करते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBCSewRepeat": {
+    "label": {
+      "en": "First machine or seven-year repeat interval",
+      "ta": "முதல் இயந்திரம் அல்லது ஏழு ஆண்டு இடைவெளி",
+      "hi": "पहली मशीन या सात वर्ष का अंतर"
+    },
+    "q": {
+      "en": "Is this your first BC Welfare sewing-machine request, or did you receive the previous machine at least seven years ago?",
+      "ta": "இது BC நலத்துறையின் முதல் தையல் இயந்திரக் கோரிக்கையா அல்லது முன்பு பெற்ற இயந்திரம் ஏழு ஆண்டுகளுக்கு முன்பானதா?",
+      "hi": "क्या यह पहली BC कल्याण सिलाई मशीन है, या पिछली मशीन कम से कम सात साल पहले मिली थी?"
+    },
+    "scoped": true
+  },
+  "scopeMaternityBeneficiary": {
+    "label": {
+      "en": "Pregnant or recently delivered mother",
+      "ta": "கர்ப்பிணி அல்லது சமீபத்தில் குழந்தை பெற்ற தாய்",
+      "hi": "गर्भवती या हाल में प्रसव हुई माँ"
+    },
+    "q": {
+      "en": "Is the intended beneficiary a pregnant woman or a mother who recently gave birth?",
+      "ta": "உதவி பெற வேண்டியவர் கர்ப்பிணியா அல்லது சமீபத்தில் குழந்தை பெற்ற தாயா?",
+      "hi": "क्या इच्छित लाभार्थी गर्भवती महिला या हाल में प्रसव हुई माँ है?"
+    },
+    "scoped": true
+  },
+  "scopePMMVYState": {
+    "label": {
+      "en": "Participating state or UT",
+      "ta": "திட்டம் செயல்படும் மாநிலம்",
+      "hi": "भाग लेने वाला राज्य"
+    },
+    "q": {
+      "en": "Is the PMMVY claim outside Telangana, in a participating state or union territory?",
+      "ta": "PMMVY மனு தெலங்கானா அல்லாத திட்டம் செயல்படும் மாநிலம் அல்லது யூனியன் பிரதேசத்திலா?",
+      "hi": "क्या PMMVY दावा तेलंगाना के बाहर भाग लेने वाले राज्य या केंद्र शासित प्रदेश में है?"
+    },
+    "scoped": true
+  },
+  "scopePMMVYExcluded": {
+    "label": {
+      "en": "Regular government/PSU employment or similar statutory payment",
+      "ta": "அரசு/பொதுத்துறை நிரந்தர வேலை அல்லது ஒத்த சட்டப்பூர்வ உதவி",
+      "hi": "सरकारी/PSU नियमित रोजगार या समान वैधानिक लाभ"
+    },
+    "q": {
+      "en": "Is the mother regularly employed by the government or a PSU, or receiving a similar statutory maternity benefit?",
+      "ta": "தாய் அரசு அல்லது பொதுத்துறையில் நிரந்தர வேலையிலா அல்லது ஒத்த சட்டப்பூர்வ மகப்பேறு உதவி பெறுகிறாரா?",
+      "hi": "क्या माँ सरकारी/PSU नियमित नौकरी में है या समान वैधानिक मातृत्व लाभ ले रही है?"
+    },
+    "scoped": true
+  },
+  "scopePMMVYWindow": {
+    "label": {
+      "en": "Pregnancy or within 270 days after childbirth",
+      "ta": "கர்ப்பகாலம் அல்லது குழந்தை பிறந்து 270 நாட்களுக்குள்",
+      "hi": "गर्भावस्था या प्रसव के 270 दिन के भीतर"
+    },
+    "q": {
+      "en": "Is this during pregnancy or within 270 days of childbirth?",
+      "ta": "இது கர்ப்பகாலமா அல்லது குழந்தை பிறந்து இருநூற்று எழுபது நாட்களுக்குள் உள்ளதா?",
+      "hi": "क्या यह गर्भावस्था में या प्रसव के 270 दिनों के भीतर है?"
+    },
+    "scoped": true
+  },
+  "scopePMMVYAge": {
+    "label": {
+      "en": "Mother’s age at childbirth",
+      "ta": "குழந்தை பிறக்கும்போதான தாயின் வயது",
+      "hi": "प्रसव के समय माँ की आयु"
+    },
+    "q": {
+      "en": "What was, or will be, the mother’s age when this child is born?",
+      "ta": "இந்தக் குழந்தை பிறக்கும்போது தாயின் வயது என்ன?",
+      "hi": "इस बच्चे के जन्म के समय माँ की उम्र क्या है या होगी?"
+    },
+    "scoped": true,
+    "options": {
+      "under": {
+        "en": "Under 18 years 7 months",
+        "ta": "18 ஆண்டு 7 மாதத்திற்கு கீழ்",
+        "hi": "18 वर्ष 7 माह से कम"
+      },
+      "ok": {
+        "en": "18 years 7 months to under 55",
+        "ta": "18 ஆண்டு 7 மாதம் முதல் 55க்கு கீழ்",
+        "hi": "18 वर्ष 7 माह से 55 से कम"
+      },
+      "at55": {
+        "en": "Exactly 55 years",
+        "ta": "சரியாக 55 வயது",
+        "hi": "ठीक 55 वर्ष"
+      },
+      "over": {
+        "en": "Over 55",
+        "ta": "55க்கு மேல்",
+        "hi": "55 से अधिक"
+      }
+    }
+  },
+  "scopePMMVYCategory": {
+    "label": {
+      "en": "At least one official disadvantaged category",
+      "ta": "குறைந்தது ஒரு அரசு தகுதிப் பிரிவு",
+      "hi": "कम से कम एक आधिकारिक पात्र वर्ग"
+    },
+    "q": {
+      "en": "Which official eligibility category applies to the mother? Choose any one that applies.",
+      "ta": "தாய்க்கு எந்த அரசுத் தகுதிப் பிரிவு பொருந்தும்? பொருந்தும் ஒன்றைத் தேர்வு செய்யுங்கள்.",
+      "hi": "माँ पर कौन-सा आधिकारिक पात्र वर्ग लागू है? कोई एक लागू वर्ग चुनें।"
+    },
+    "scoped": true,
+    "options": {
+      "income": {
+        "en": "Net family income below ₹8 lakh yearly",
+        "ta": "குடும்ப நிகர ஆண்டு வருமானம் ₹8 லட்சத்திற்கு கீழ்",
+        "hi": "शुद्ध पारिवारिक वार्षिक आय ₹8 लाख से कम"
+      },
+      "scst": {
+        "en": "SC or ST",
+        "ta": "SC அல்லது ST",
+        "hi": "SC या ST"
+      },
+      "disability": {
+        "en": "Disability 40% or more",
+        "ta": "40% அல்லது மேல் மாற்றுத்திறன்",
+        "hi": "40% या अधिक दिव्यांगता"
+      },
+      "bpl": {
+        "en": "BPL ration card",
+        "ta": "BPL குடும்ப அட்டை",
+        "hi": "BPL राशन कार्ड"
+      },
+      "nfsa": {
+        "en": "NFSA ration card",
+        "ta": "NFSA குடும்ப அட்டை",
+        "hi": "NFSA राशन कार्ड"
+      },
+      "pmjay": {
+        "en": "PM-JAY beneficiary",
+        "ta": "PM-JAY பயனாளர்",
+        "hi": "PM-JAY लाभार्थी"
+      },
+      "eshram": {
+        "en": "e-Shram card",
+        "ta": "e-Shram அட்டை",
+        "hi": "e-Shram कार्ड"
+      },
+      "pmkisan": {
+        "en": "Woman farmer receiving PM-KISAN",
+        "ta": "PM-KISAN பெறும் பெண் விவசாயி",
+        "hi": "PM-KISAN लाभ पाने वाली महिला किसान"
+      },
+      "mgnrega": {
+        "en": "MGNREGA job card",
+        "ta": "MGNREGA வேலை அட்டை",
+        "hi": "MGNREGA जॉब कार्ड"
+      },
+      "worker": {
+        "en": "Pregnant/lactating AWW, AWH or ASHA",
+        "ta": "கர்ப்பிணி/பாலூட்டும் AWW, AWH அல்லது ASHA",
+        "hi": "गर्भवती/स्तनपान कराने वाली AWW, AWH या ASHA"
+      },
+      "other": {
+        "en": "Other government-prescribed category",
+        "ta": "அரசு குறிப்பிடும் வேறு பிரிவு",
+        "hi": "सरकार का अन्य निर्धारित वर्ग"
+      },
+      "none": {
+        "en": "None of these",
+        "ta": "இவற்றில் எதுவும் இல்லை",
+        "hi": "इनमें से कोई नहीं"
+      }
+    }
+  },
+  "scopePMMVYRoute": {
+    "label": {
+      "en": "First child or second already-born girl",
+      "ta": "முதல் குழந்தை அல்லது பிறந்த இரண்டாம் பெண் குழந்தை",
+      "hi": "पहला बच्चा या जन्मी दूसरी बेटी"
+    },
+    "q": {
+      "en": "Which situation applies? For a pregnancy, do not predict or disclose the baby’s sex.",
+      "ta": "எந்த நிலை பொருந்தும்? கர்ப்பகாலத்தில் குழந்தையின் பாலினத்தை ஊகிக்கவோ சொல்லவோ வேண்டாம்.",
+      "hi": "कौन-सी स्थिति लागू है? गर्भावस्था में शिशु के लिंग का अनुमान या खुलासा न करें।"
+    },
+    "scoped": true,
+    "options": {
+      "first": {
+        "en": "First living child / first eligible pregnancy",
+        "ta": "முதல் உயிருடன் உள்ள குழந்தை அல்லது முதல் தகுதியான கர்ப்பம்",
+        "hi": "पहला जीवित बच्चा / पहली पात्र गर्भावस्था"
+      },
+      "secondPregnancy": {
+        "en": "Second pregnancy, baby not born",
+        "ta": "இரண்டாம் கர்ப்பம், குழந்தை இன்னும் பிறக்கவில்லை",
+        "hi": "दूसरी गर्भावस्था, शिशु अभी जन्मा नहीं"
+      },
+      "secondGirl": {
+        "en": "Second child already born, girl",
+        "ta": "இரண்டாம் குழந்தை பிறந்துவிட்டது, பெண்",
+        "hi": "दूसरी संतान जन्मी है, बेटी"
+      },
+      "other": {
+        "en": "Other birth order or second child already born, boy",
+        "ta": "பிற பிறப்பு வரிசை அல்லது பிறந்த இரண்டாம் ஆண் குழந்தை",
+        "hi": "अन्य जन्म क्रम या जन्मा दूसरा बेटा"
+      }
+    }
+  },
+  "scopePMMVYSecondRegistered": {
+    "label": {
+      "en": "Second pregnancy registered before delivery",
+      "ta": "இரண்டாம் கர்ப்பம் பிரசவத்திற்கு முன் பதிவு",
+      "hi": "दूसरी गर्भावस्था प्रसव से पहले पंजीकृत"
+    },
+    "q": {
+      "en": "Was the second pregnancy registered for PMMVY before the child was born?",
+      "ta": "இரண்டாம் கர்ப்பம் குழந்தை பிறக்கும் முன்பே PMMVY-க்கு பதிவு செய்யப்பட்டதா?",
+      "hi": "क्या दूसरी गर्भावस्था बच्चे के जन्म से पहले PMMVY में दर्ज थी?"
+    },
+    "scoped": true
+  },
+  "scopeJSYFacility": {
+    "label": {
+      "en": "Delivery facility or past home delivery",
+      "ta": "பிரசவ மருத்துவமனை அல்லது ஏற்கனவே வீட்டுப் பிரசவம்",
+      "hi": "प्रसव केंद्र या पहले हुआ घर पर प्रसव"
+    },
+    "q": {
+      "en": "Which delivery situation applies? This is only a cash-benefit check, not advice about where to give birth.",
+      "ta": "எந்த பிரசவ நிலை பொருந்தும்? இது நிதி உதவி சரிபார்ப்பு மட்டுமே; பிரசவ இடம் பற்றிய மருத்துவ ஆலோசனை அல்ல.",
+      "hi": "प्रसव की कौन-सी स्थिति लागू है? यह केवल नगद लाभ जाँच है, प्रसव स्थान की चिकित्सकीय सलाह नहीं।"
+    },
+    "scoped": true,
+    "options": {
+      "govt": {
+        "en": "Government health facility",
+        "ta": "அரசு மருத்துவமனை",
+        "hi": "सरकारी स्वास्थ्य केंद्र"
+      },
+      "accredited": {
+        "en": "Accredited private facility",
+        "ta": "அங்கீகரிக்கப்பட்ட தனியார் மருத்துவமனை",
+        "hi": "मान्यता प्राप्त निजी स्वास्थ्य केंद्र"
+      },
+      "homePast": {
+        "en": "Delivery already occurred at home",
+        "ta": "வீட்டில் ஏற்கனவே பிரசவம் நடந்துள்ளது",
+        "hi": "घर पर प्रसव पहले हो चुका है"
+      },
+      "other": {
+        "en": "Other / unaccredited facility",
+        "ta": "பிற அல்லது அங்கீகாரமற்ற மருத்துவமனை",
+        "hi": "अन्य / गैर-मान्यता प्राप्त केंद्र"
+      }
+    }
+  },
+  "scopeJSYPrivateCategory": {
+    "label": {
+      "en": "BPL or SC/ST category",
+      "ta": "BPL அல்லது SC/ST பிரிவு",
+      "hi": "BPL या SC/ST वर्ग"
+    },
+    "q": {
+      "en": "Does the mother have BPL or SC/ST eligibility proof for the accredited private-facility route?",
+      "ta": "அங்கீகரிக்கப்பட்ட தனியார் மருத்துவமனை வழிக்கு தாயிடம் BPL அல்லது SC/ST தகுதிச் சான்று உள்ளதா?",
+      "hi": "क्या माँ के पास मान्यता प्राप्त निजी केंद्र हेतु BPL या SC/ST पात्रता प्रमाण है?"
+    },
+    "scoped": true
+  },
+  "scopeJSYHomeBPL": {
+    "label": {
+      "en": "Home-delivery BPL category",
+      "ta": "வீட்டுப் பிரசவ BPL பிரிவு",
+      "hi": "घर पर प्रसव BPL वर्ग"
+    },
+    "q": {
+      "en": "Is the mother in the officially recognized BPL category for the past home-delivery claim?",
+      "ta": "ஏற்கனவே வீட்டில் நடந்த பிரசவ கோரிக்கைக்கான அரசு BPL பிரிவில் தாய் உள்ளாரா?",
+      "hi": "क्या पिछली घर पर प्रसव दावा हेतु माँ आधिकारिक BPL वर्ग में है?"
+    },
+    "scoped": true
+  },
+  "scopeJSSKPublicTN": {
+    "label": {
+      "en": "Tamil Nadu public health-facility service",
+      "ta": "தமிழ்நாடு அரசு மருத்துவ சேவை",
+      "hi": "तमिलनाडु सार्वजनिक स्वास्थ्य केंद्र सेवा"
+    },
+    "q": {
+      "en": "Are you seeking care through a public health facility in Tamil Nadu?",
+      "ta": "தமிழ்நாடு அரசு மருத்துவமனை வழியாக சிகிச்சை பெற விரும்புகிறீர்களா?",
+      "hi": "क्या आप तमिलनाडु के सार्वजनिक स्वास्थ्य केंद्र से सेवा चाहते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeJSSKRoute": {
+    "label": {
+      "en": "Covered maternity or sick infant service",
+      "ta": "தகுதியான மகப்பேறு அல்லது நோயுற்ற சிசு சேவை",
+      "hi": "पात्र मातृत्व या बीमार शिशु सेवा"
+    },
+    "q": {
+      "en": "Which public-health service is needed? Do not delay urgent care to complete this check.",
+      "ta": "எந்த அரசு மருத்துவ சேவை தேவை? அவசர சிகிச்சையை இந்தச் சரிபார்ப்புக்காக தாமதிக்க வேண்டாம்.",
+      "hi": "कौन-सी सार्वजनिक स्वास्थ्य सेवा चाहिए? इस जाँच के लिए तत्काल उपचार में देर न करें।"
+    },
+    "scoped": true,
+    "options": {
+      "maternal": {
+        "en": "Pregnancy, childbirth or postnatal complication care",
+        "ta": "கர்ப்பம், பிரசவம் அல்லது பிரசவத்திற்குப் பின் சிக்கல் சிகிச்சை",
+        "hi": "गर्भावस्था, प्रसव या प्रसवोत्तर जटिलता देखभाल"
+      },
+      "infant": {
+        "en": "Sick infant aged up to one year",
+        "ta": "ஒரு வயது வரை நோயுற்ற சிசு",
+        "hi": "एक वर्ष तक का बीमार शिशु"
+      },
+      "other": {
+        "en": "Other service",
+        "ta": "பிற சேவை",
+        "hi": "अन्य सेवा"
+      }
+    }
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-bc-sewing-machine": {
+    "bcCommunity": "yes",
+    "scopeBCSewKnowledge": "yes",
+    "scopeBCSewIncome": "yes",
+    "scopeBCSewRepeat": "yes"
+  },
+  "pm-matru-vandana": {
+    "scopeMaternityBeneficiary": "yes",
+    "scopePMMVYState": "yes",
+    "scopePMMVYExcluded": "no",
+    "scopePMMVYWindow": "yes"
+  },
+  "tn-janani-suraksha": {
+    "scopeMaternityBeneficiary": "yes"
+  },
+  "tn-jssk": {
+    "scopeJSSKPublicTN": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["tn-bc-sewing-machine"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "minAge": 20, "maxAge": 45},profileChecks:SCOPED_RULE_SCHEMES["tn-bc-sewing-machine"],verify:["sourceRules"],verification:{"en": "BC welfare district officer confirms family versus parental income definition (official pages differ), prior-other-welfare exclusions, current selection and documents; widows get preference, not a mandatory gender restriction.", "ta": "மாவட்ட BC நல அலுவலர் குடும்பம்/பெற்றோர் வருமான வரையறை (அரசுத் தளங்களில் வேறுபாடு), பிற நல மானிய விலக்கு, நடப்பு தேர்வு/ஆவணம் உறுதி; விதவைக்கு முன்னுரிமை, கட்டாய பாலினத் தடை இல்லை.", "hi": "जिला BC कल्याण अधिकारी परिवार/अभिभावक आय परिभाषा (सरकारी पन्ने अलग), अन्य कल्याण लाभ अपात्रता, वर्तमान चयन/दस्तावेज जाँचे; विधवाओं को प्राथमिकता, अनिवार्य लिंग रोक नहीं।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["pm-matru-vandana"],{browseOnly:false,scopedScreening:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["pm-matru-vandana"],verify:["sourceRules"],verification:{"en": "Anganwadi/ASHA verifies pregnancy registration, ANC (FAQ and annual report differ), birth order, 270-day timeline, official age boundary, child birth and vaccination milestones, co-branding and one eligibility proof. For second pregnancy register now; never seek prenatal sex information.", "ta": "அங்கன்வாடி/ASHA கர்ப்பப் பதிவு, ANC (FAQ/ஆண்டு அறிக்கை வேறுபாடு), பிறப்பு வரிசை, 270 நாள், வயது எல்லை, பிறப்புச் சான்று/தடுப்பூசி, இணைத் திட்டம், தகுதிச் சான்று உறுதி. இரண்டாம் கர்ப்பம் இப்போதே பதிவு; பிறப்புக்கு முன் பாலினத் தகவல் தேட வேண்டாம்.", "hi": "आंगनवाड़ी/ASHA गर्भ पंजीकरण, ANC (FAQ और वार्षिक रिपोर्ट अलग), जन्म क्रम, 270 दिन, आयु सीमा, जन्म/टीकाकरण, सह-ब्रांडिंग और पात्रता प्रमाण जाँचे। दूसरी गर्भावस्था अभी पंजीकृत करें; जन्म से पहले लिंग जानकारी न लें।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-janani-suraksha"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-janani-suraksha"],verify:["sourceRules"],verification:{"en": "Tamil Nadu NHM has no age/parity restriction; government-facility and national BPL/SC/ST rules differ in wording. PHC/health worker confirms the relevant category, facility accreditation, past home-delivery rules, registration and payment. This is only a cash-benefit check; never delay care.", "ta": "தமிழ்நாடு NHM வயது/குழந்தை எண்ணிக்கை தடை இல்லை; அரசு மருத்துவமனை மற்றும் தேசிய BPL/SC/ST விதி சொற்களில் வேறுபாடு. PHC/சுகாதாரப் பணியாளர் பிரிவு, அங்கீகாரம், ஏற்கனவே நடந்த வீட்டுப் பிரசவ விதி, பதிவு/தொகை உறுதி. நிதி உதவி மட்டுமே; சிகிச்சையை தாமதிக்க வேண்டாம்.", "hi": "TN NHM में आयु/संतान संख्या रोक नहीं; सरकारी केंद्र और राष्ट्रीय BPL/SC/ST नियमों की भाषा अलग। PHC/स्वास्थ्यकर्मी वर्ग, मान्यता, पहले हुए घर प्रसव नियम, पंजीकरण/भुगतान जाँचे। केवल नगद लाभ जाँच; उपचार में देर न करें।"},verifiedOn:"2026-12-29",scopedServiceArea:true});
+Object.assign(VERIFIED_SCHEMES["tn-jssk"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-jssk"],verify:["sourceRules"],verification:{"en": "Public facility confirms covered pregnancy, delivery, postnatal complications or sick infant up to one year and transport. No income, BPL or sex rule imposed. Not a cash grant. Do not delay urgent care for enrolment or documents.", "ta": "அரசு மருத்துவமனை கர்ப்பம், பிரசவம், பிரசவத்திற்குப் பின் சிக்கல் அல்லது ஒரு வயது சிசு சிகிச்சை/போக்குவரத்தை உறுதி. வருமானம், BPL, பாலின நிபந்தனை இல்லை. பண மானியம் அல்ல. அவசர சிகிச்சை ஆவணத்திற்காக தாமதிக்க வேண்டாம்.", "hi": "सार्वजनिक केंद्र गर्भावस्था, प्रसव, प्रसवोत्तर जटिलता या एक वर्ष तक बीमार शिशु देखभाल/परिवहन जाँचे। आय, BPL या लिंग नियम नहीं। नकद अनुदान नहीं। दस्तावेज के लिए तत्काल उपचार में देर न करें।"},verifiedOn:"2026-12-29",scopedServiceArea:true});
+
+SCOPED_RULE_FIELDS.scopeJSYServiceTN={"label": {"en": "Delivery in Tamil Nadu", "ta": "தமிழ்நாட்டில் பிரசவம்", "hi": "तमिलनाडु में प्रसव"}, "q": {"en": "Did the delivery take place in Tamil Nadu, or is the planned facility there?", "ta": "பிரசவம் தமிழ்நாட்டில் நடந்ததா அல்லது திட்டமிட்ட மருத்துவமனை தமிழ்நாட்டிலா?", "hi": "क्या प्रसव तमिलनाडु में हुआ या नियोजित केंद्र वहीं है?"}, "scoped": true};
+SCOPED_RULE_SCHEMES["tn-janani-suraksha"].scopeJSYServiceTN="yes";

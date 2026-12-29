@@ -11031,5 +11031,65 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "மத்திய அரசின் பகுதி ஊக்கத்தொகைக்கு பதிவில் அதிகபட்சம் 35; குறைந்தது 14 (ஆபத்தான அறிவிக்கப்பட்ட தொழிலுக்கு 18). அரசு துறை, பொதுத்துறை நிறுவனம், பொதுத்துறை வங்கிக்கு ஆதரவு இல்லை; பங்கேற்பு/ஒப்பந்தம் உறுதி. ஊக்கத்தொகை விதி மட்டும் அனைத்து பயிற்சிக்கும் விலக்கு அல்ல.",
       "hi": "सरकारी आंशिक स्टाइपेंड हेतु पंजीकरण पर अधिकतम 35, न्यूनतम 14 (खतरनाक निर्धारित व्यवसाय में 18)। सरकारी विभाग, केंद्रीय/राज्य PSU व सार्वजनिक बैंक हेतु समर्थन नहीं; भागीदारी/अनुबंध जाँचें। केवल स्टाइपेंड नियम से सामान्य अप्रेंटिसशिप अपात्र नहीं होती।"
     }
+  },
+  {
+    "scheme": "tn-bc-sewing-machine",
+    "id": "bc-sew-faq-exclusions",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/64",
+    "section": "FAQ 1: BC motorized sewing machine",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC, knowledge of tailoring, 20–45, annual family income ≤₹1 lakh (scheme page says parental income). Widow/destitute widow priority, not female-only. Other welfare benefit exclusion and 7-year interval for repeat recipients; district confirms exact applicable rule.",
+      "ta": "BC/MBC/DNC, தையல் அறிவு, 20–45, குடும்ப வருமானம் ₹1 லட்சம் வரை (திட்டப் பக்கத்தில் பெற்றோர் வருமானம்). விதவை/ஆதரவற்ற விதவைக்கு முன்னுரிமை, பெண் மட்டும் அல்ல. பிற நல உதவி விலக்கு, மீண்டும் பெற ஏழு ஆண்டு இடைவெளி; மாவட்ட உறுதி.",
+      "hi": "BC/MBC/DNC, सिलाई ज्ञान, 20–45, परिवार आय ₹1 लाख तक (योजना पृष्ठ अभिभावक आय कहता है)। विधवा/निराश्रित विधवा प्राथमिकता, केवल महिला नहीं। अन्य लाभ अपात्रता और दोबारा लाभ में सात वर्ष अंतर; जिला पुष्टि।"
+    }
+  },
+  {
+    "scheme": "pm-matru-vandana",
+    "id": "pmmvy-current-state-scope",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.wcd.gov.in/offerings/pradhan-mantri-matru-vandana-yojana",
+    "section": "Current FAQ Q23–24 and Q43–44",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "35 states/UTs except Telangana implement PMMVY; Odisha is now co-branded, older sources differ. Age at childbirth 18 years 7 months to 55, apply within 270 days of birth; second-child benefit requires pregnancy registration and a girl already born. Never infer fetal sex.",
+      "ta": "தெலங்கானா தவிர 35 மாநிலம்/யூனியன் பிரதேசம்; ஒடிசா இணைத் திட்டம், பழைய ஆதாரம் வேறு. குழந்தை பிறக்கும்போது 18 ஆண்டு 7 மாதம் முதல் 55; பிறந்து 270 நாளுக்குள் மனு. இரண்டாம் குழந்தைக்கு கர்ப்பப் பதிவு, பெண் குழந்தை பிறந்திருக்க வேண்டும். கருவில் பாலினம் ஊகிக்க வேண்டாம்.",
+      "hi": "तेलंगाना के अलावा 35 राज्य/UT; ओडिशा सह-ब्रांडेड, पुराने स्रोत अलग। प्रसव के समय 18 वर्ष 7 माह से 55, जन्म से 270 दिन में आवेदन; दूसरी संतान हेतु गर्भ पंजीकरण और जन्मी बेटी। भ्रूण लिंग अनुमान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-janani-suraksha",
+    "id": "jsy-hps-facility-rules",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://nhm.gov.in/images/pdf/programmes/jsy/imp-govt-orders/JSY_removal_of_conditionalities_13.5.13.pdf#page=2",
+    "section": "2013 official removal of age/parity conditions, HPS facility and past home-delivery cash",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The 2013 national order removes age and parity restrictions: HPS institutional cash assistance is for BPL/SC/ST women in government or accredited private facilities; past home-delivery relief is BPL regardless of age/parity. Tamil Nadu govt-facility guideline is broader in wording; confirm the administering facility. Do not delay care.",
+      "ta": "2013 தேசிய ஆணை வயது மற்றும் குழந்தை எண்ணிக்கை தடைகளை நீக்கியது: HPSல் அரசு/அங்கீகார தனியார் பிரசவத்திற்கு BPL/SC/ST, ஏற்கனவே வீட்டுப் பிரசவ நிதி BPLக்கு வயது/எண்ணிக்கை தடையின்றி. தமிழ்நாடு அரசு மருத்துவமனை வழிகாட்டியின் சொற்கள் பரந்தவை; மருத்துவமனை உறுதி. சிகிச்சை தாமதிக்க வேண்டாம்.",
+      "hi": "2013 राष्ट्रीय आदेश ने उम्र और संतान संख्या रोक हटाई: HPS सरकारी/मान्यता प्राप्त निजी प्रसव हेतु BPL/SC/ST, पहले हुए घर प्रसव राहत BPL हेतु बिना आयु या संतान संख्या रोक। TN सरकारी केंद्र मार्गदर्शन भाषा में व्यापक; केंद्र से पुष्टि करें। उपचार में देर नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-jssk",
+    "id": "jssk-current-infant-public",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://nhm.gov.in/nhm/nrhm/index1.php?lang=1&level=3&lid=308&sublinkid=842",
+    "section": "National NHM JSSK public entitlement and 2014 expansion",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Public facility no-cost delivery, including caesarean; antenatal/postnatal complications and sick infant care through one year. No income category stated. Public facility and referral transport verify services. Never delay urgent care for scheme checks.",
+      "ta": "அரசு மருத்துவமனையில் இலவசப் பிரசவம், சிசேரியன் உட்பட; கர்ப்பம்/பிரசவத்திற்குப் பின் சிக்கல், ஒரு வயது வரை நோயுற்ற சிசு சிகிச்சை. வருமான நிபந்தனை குறிப்பிடவில்லை. அரசு மருத்துவமனை/பரிந்துரை போக்குவரத்து சேவைகள் உறுதி; அவசர சிகிச்சை தாமதிக்க வேண்டாம்.",
+      "hi": "सार्वजनिक केंद्र निःशुल्क प्रसव, सिजेरियन सहित; गर्भ/प्रसवोत्तर जटिलता और एक वर्ष तक बीमार शिशु देखभाल। आय वर्ग नियम नहीं। केंद्र व रेफरल परिवहन सेवाएँ जाँचें; तत्काल उपचार में देर नहीं।"
+    }
   }
 ];

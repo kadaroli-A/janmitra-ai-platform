@@ -316,4 +316,17 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeNAPSHazardous"]="no"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and "age" not in asked,(asked,out)
-    b.close();print("PASS NAPS-2: registration age and hazardous trade, only partial government stipend eligibility")
+    page.close();print("PASS NAPS-2: registration age and hazardous trade, only partial government stipend eligibility")
+    page,dlg=catalogue_check("Pradhan Mantri Matru Vandana")
+    ans={"scopeMaternityBeneficiary":"yes","scopePMMVYState":"yes","scopePMMVYExcluded":"no","scopePMMVYWindow":"yes","scopePMMVYAge":"ok","scopePMMVYCategory":"income","scopePMMVYRoute":"secondPregnancy"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and "scopePMMVYSecondRegistered" not in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopePMMVYRoute"]="secondGirl";ans["scopePMMVYSecondRegistered"]="yes"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and "scopePMMVYSecondRegistered" in asked and "gender" not in asked,(asked,out)
+    page.close();print("PASS PMMVY: second pregnancy pending without prenatal sex, second born girl registration")
+    page,dlg=catalogue_check("Janani Shishu Suraksha Karyakram")
+    ans={"scopeJSSKPublicTN":"yes","scopeJSSKRoute":"infant"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS JSSK: sick infant service without applicant age, income, gender gate")

@@ -578,6 +578,35 @@ function checkEligibility(profile, scheme, lang) {
         }
     }
 
+    if(scheme.id==='pm-matru-vandana'&&scheme.scopedScreening&&profile.scopeMaternityBeneficiary==='yes'){
+        const age=profile.scopePMMVYAge,category=profile.scopePMMVYCategory,route=profile.scopePMMVYRoute;
+        check('scopePMMVYAge',['under','ok','at55','over'].includes(age),['ok','at55'].includes(age),null);
+        const opts=SCOPED_RULE_FIELDS.scopePMMVYCategory.options;
+        const known=typeof category==='string'&&Object.prototype.hasOwnProperty.call(opts,category);
+        check('scopePMMVYCategory',known,known&&category!=='none',null);
+        // Never ask for or predict fetal sex. Second pregnancy remains pending until birth.
+        const liveRoute=['first','secondGirl','other'].includes(route);
+        check('scopePMMVYRoute',liveRoute,['first','secondGirl'].includes(route),null);
+        if(route==='secondGirl'){
+            const reg=profile.scopePMMVYSecondRegistered;
+            check('scopePMMVYSecondRegistered',['yes','no'].includes(reg),reg==='yes',null);
+        }
+    }
+    if(scheme.id==='tn-janani-suraksha'&&scheme.scopedScreening&&profile.scopeMaternityBeneficiary==='yes'){
+        const val=profile.scopeJSYFacility;
+        check('scopeJSYFacility',['govt','accredited','homePast','other'].includes(val),['govt','accredited','homePast'].includes(val),null);
+        if(val==='accredited'){
+            const category=profile.scopeJSYPrivateCategory;check('scopeJSYPrivateCategory',['yes','no'].includes(category),category==='yes',null);
+        }
+        if(val==='homePast'){
+            const bpl=profile.scopeJSYHomeBPL;check('scopeJSYHomeBPL',['yes','no'].includes(bpl),bpl==='yes',null);
+        }
+    }
+    if(scheme.id==='tn-jssk'&&scheme.scopedScreening){
+        const val=profile.scopeJSSKRoute;
+        check('scopeJSSKRoute',['maternal','infant','other'].includes(val),['maternal','infant'].includes(val),null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

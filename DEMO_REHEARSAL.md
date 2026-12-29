@@ -80,3 +80,32 @@ verified catalog data; a live LLM is not required for this rehearsal.
 - Run `python scripts/verify_local_rag.py` to prove the model actually orders retrieved evidence in all three supported locales without AWS.
 - Run `START_JANMITRA_LOCAL_RAG.cmd` (or `python scripts/run_local_rag.py`). Enter a synthetic profile; on main results, paste the temporary local key from the launcher into the source-backed overview, then tap to retrieve and organize evidence. Confirm the displayed mode says AI-organized official evidence, and open the source links as appropriate. Keep the terminal open; Ctrl+C stops both local servers.
 - Local CPU inference may take up to two minutes on the first request. Do not confuse local model ordering with the public Render retrieval-only site or unrestricted free-form generation. No AWS keys, subscription or paid calls are required. Physical laptop microphone and actual video playback remain manual checks.
+
+## Scheme-specific eligibility and source verification
+
+Show both routes instead of demonstrating only the chatbot:
+
+1. Profile → recommendations: use fictional applicant details, tap Analyze,
+   open the source-backed recommendation overview and review its cited passages.
+2. Scheme → Check My Eligibility: open **Kalaignar Kaivinai Thittam** from the
+   catalogue. Use a fictional 35-year-old Tamil Nadu resident with five years
+   tailoring experience, one family applicant, no disqualifying prior subsidy
+   and a ₹3 lakh-or-less project. Select tailoring from the official 25 trades.
+   Confirm the result is **official verification required**, not loan approval.
+3. Repeat with age 34 or None of these trades; verify an unmatched criterion
+   appears. Skip a required answer; the result must remain pending.
+4. Open a catalogue-only scheme (e.g. disability maintenance); check that it
+   explains why automated eligibility assessment is unavailable.
+5. On PMAY-U 2.0, show the source-specific conditional caste and land documents
+   and official written steps. On NSP, load the real official OTR video only
+   after tapping play; inspect playback on the actual device. If an official
+   video is unavailable, the written guide is not represented as a video.
+6. Test a live microphone in Tamil, stop mid-prompt, switch voice tones, verify
+   speech input and manual fallback on the review laptop and an Android phone.
+   Do not supply personal or government identifiers. The exact deployed corpus
+   count is shown at `/knowledge-base-status` on the public backend.
+
+For the panel, explain the distinction: **eligibility engine decides screening;
+knowledge base supplies cited evidence; optional local LLM organizes retrieved
+facts**. Public mode remains retrieval-only to avoid paid model calls. The local
+model is a separate demonstrable path after downloading and configuring it.

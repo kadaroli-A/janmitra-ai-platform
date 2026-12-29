@@ -375,7 +375,7 @@ test('health service evidence distinguishes maternity cash, free care and clinic
   assert.ok(rows.length>=4,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
   assert.ok(rows.some(x=>x.topics.includes('documents')));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-janani-suraksha','tn-jssk'].includes(id));
  }
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="jsy-tn-institution").summary.en'),/₹700.*₹600/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="jssk-public-delivery").summary.en'),/not a cash grant/);
@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('sixty-two newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('sixty-six newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,62);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),131);
+ assert.equal(Object.keys(rules).length,66);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),135);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -493,9 +493,9 @@ test('sixty-two newly screenable records require all stated facts, never treat u
     const unknown=assess({...base,...expected,[field]:'unsure'});
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
-   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:{};
+   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:{};
    const yes=assess({...base,...expected,...extra});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
-   assert.equal(assess({...base,...expected,...extra,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(id==='vidiyal-payanam'||!scheme.criteria.state)?'verify_official':'not_eligible',id);
+   assert.equal(assess({...base,...expected,...extra,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(scheme.scopedServiceArea||!scheme.criteria.state)?'verify_official':'not_eligible',id);
   }
  }
  // Different income subjects do not become interchangeable; neither is gender nor age a substitute for class.
@@ -524,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,162);
+ assert.equal(Object.keys(fields).length,179);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -885,5 +885,32 @@ test('four fishing routes and NAPS stipend check use the correct beneficiary and
   assert.equal(assess('national-apprenticeship-naps2',{...n,scopeNAPSRegAge:'14to17'},lang).status,'need_more_info');
   assert.equal(assess('national-apprenticeship-naps2',{...n,scopeNAPSRegAge:'14to17',scopeNAPSHazardous:'yes'},lang).status,'not_eligible');
   assert.equal(assess('national-apprenticeship-naps2',{...n,scopeNAPSRegAge:'14to17',scopeNAPSHazardous:'no'},lang).status,'verify_official');
+ }
+});
+
+test('maternity eligibility respects beneficiary age, non-prenatal second child, state coverage and urgent public services',()=>{
+ const assess=(id,p,lang)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+ for(const lang of ['en','ta','hi']){
+  const p={state:'Tamil Nadu',gender:'male',age:60,scopeMaternityBeneficiary:'yes',scopePMMVYState:'yes',scopePMMVYExcluded:'no',scopePMMVYWindow:'yes',scopePMMVYAge:'ok',scopePMMVYCategory:'income'};
+  assert.equal(assess('pm-matru-vandana',{...p,scopePMMVYRoute:'first'},lang).status,'verify_official');
+  assert.equal(assess('pm-matru-vandana',{...p,scopePMMVYRoute:'secondPregnancy'},lang).status,'need_more_info');
+  assert.equal(assess('pm-matru-vandana',{...p,scopePMMVYRoute:'secondGirl'},lang).status,'need_more_info');
+  assert.equal(assess('pm-matru-vandana',{...p,scopePMMVYRoute:'secondGirl',scopePMMVYSecondRegistered:'no'},lang).status,'not_eligible');
+  assert.equal(assess('pm-matru-vandana',{...p,scopePMMVYRoute:'secondGirl',scopePMMVYSecondRegistered:'yes'},lang).status,'verify_official');
+  assert.equal(assess('pm-matru-vandana',{...p,scopePMMVYRoute:'first',scopePMMVYAge:'at55'},lang).status,'verify_official');
+  assert.equal(assess('pm-matru-vandana',{...p,scopePMMVYRoute:'first',scopePMMVYState:'no'},lang).status,'not_eligible');
+  const j={state:'Kerala',age:60,gender:'male',scopeMaternityBeneficiary:'yes',scopeJSYServiceTN:'yes'};
+  assert.equal(assess('tn-janani-suraksha',{...j,scopeJSYFacility:'govt'},lang).status,'verify_official');
+  assert.equal(assess('tn-janani-suraksha',{...j,scopeJSYFacility:'accredited'},lang).status,'need_more_info');
+  assert.equal(assess('tn-janani-suraksha',{...j,scopeJSYFacility:'accredited',scopeJSYPrivateCategory:'no'},lang).status,'not_eligible');
+  assert.equal(assess('tn-janani-suraksha',{...j,scopeJSYFacility:'homePast',scopeJSYHomeBPL:'yes'},lang).status,'verify_official');
+  const care={state:'Kerala',gender:'male',age:50,annualFamilyIncome:9999999,scopeJSSKPublicTN:'yes'};
+  for(const route of ['maternal','infant']){
+   const r=assess('tn-jssk',{...care,scopeJSSKRoute:route},lang);
+   assert.equal(r.status,'verify_official');assert.ok(!r.criterion_results.some(x=>['age','gender','income'].includes(x.field)));
+  }
+  const sew={state:'Tamil Nadu',gender:'male',age:20,occupation:'private-employee',bcCommunity:'yes',scopeBCSewKnowledge:'yes',scopeBCSewIncome:'yes',scopeBCSewRepeat:'yes'};
+  assert.equal(assess('tn-bc-sewing-machine',sew,lang).status,'verify_official');
+  assert.equal(assess('tn-bc-sewing-machine',{...sew,scopeBCSewRepeat:'no'},lang).status,'not_eligible');
  }
 });
