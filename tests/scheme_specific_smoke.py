@@ -162,7 +162,7 @@ with sync_playwright() as p:
         assert page.locator("#input-occupation").input_value()=="student"
         dlg.locator(".scheme-check-close").click()
         # Browse-only schemes never ask profile questions or claim a match.
-        dlg=open_scheme("tn-adw-overseas-scholarship")
+        dlg=open_scheme("tn-disability-maintenance")
         assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="catalog"
         assert not dlg.locator(".scheme-check-question").count()
         assert dlg.locator("ol li").count()
