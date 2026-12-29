@@ -274,30 +274,45 @@ const SCHEME_EXPANSION = [
       "hi": "असम ओरुनोदोई 3.0"
     },
     "description": {
-      "en": "Direct income support to eligible Assam households through selected women beneficiaries.",
-      "ta": "தேர்வான பெண்கள் வழியாகத் தகுதியுள்ள அசாம் குடும்பங்களுக்கு நேரடி நிதியுதவி.",
-      "hi": "चयनित महिला लाभार्थियों के माध्यम से पात्र असम परिवारों को सीधी सहायता।"
+      "en": "Assam household support under Orunodoi 3.0: ₹1,250/month in the 2024 order, subject to NFSA, nomination, exclusions and district selection.",
+      "ta": "NFSA, நியமனம், விலக்கு, மாவட்டத் தேர்வுக்கு உட்பட்ட அசாம் குடும்ப உதவி; 2024 ஆணையில் மாதம் ₹1,250.",
+      "hi": "NFSA, नामांकन, अपवर्जन व जिला चयन पर असम परिवार सहायता; 2024 आदेश में ₹1,250/माह।"
     },
     "apply": {
       "en": [
-        "Ask your Gaon Panchayat, VCDC or urban local body about selection and the current participation round. A district then checks the beneficiary list."
+        "Confirm current round with GP/VCDC/VDC or urban ward. Household nomination and exclusions checked.",
+        "Selected households complete official detailed form with consent and undertaking. Local sabha forwards forms for district review.",
+        "District validates records and approved nomination before DBT; no current intake or individual approval confirmed."
       ],
       "ta": [
-        "தேர்வு மற்றும் தற்போதைய சுற்று குறித்து கிராம ஊராட்சி, VCDC அல்லது நகர உள்ளாட்சி அலுவலகத்தில் கேளுங்கள். பயனாளர் பட்டியலை மாவட்டம் சரிபார்க்கும்."
+        "ஊராட்சி/VCDC/VDC/நகர வார்டில் நடப்பு சுற்று உறுதி; நியமனம், விலக்கு சரிபார்ப்பு.",
+        "தேர்வான குடும்பம் அரசு விரிவான படிவம், ஒப்புதல், உறுதி; சபை மாவட்ட பரிசீலனைக்கு அனுப்பும்.",
+        "மாவட்டம் பதிவுகள், நியமனம் சரிபார்த்து DBT; நடப்பு விண்ணப்பம் அல்லது தனிநபர் ஒப்புதல் உறுதி இல்லை."
       ],
       "hi": [
-        "चयन और मौजूदा दौर की जानकारी ग्राम पंचायत, VCDC या नगर निकाय से लें। जिला लाभार्थी सूची की जाँच करता है।"
+        "GP/VCDC/VDC/नगर वार्ड में वर्तमान दौर जाँच; नामांकन व अपवर्जन जाँचें।",
+        "चयनित परिवार सरकारी विस्तृत फॉर्म, सहमति व वचनपत्र भरें; सभा जिला समीक्षा को भेजे।",
+        "जिला रिकॉर्ड व नामांकन जाँच बाद DBT; वर्तमान आवेदन या व्यक्तिगत मंजूरी अपुष्ट।"
       ]
     },
     "documents": {
       "en": [
-        "Confirm which household, ration-card and bank records the local selection process requires before submitting documents."
+        "Valid NFSA Aadhaar-seeded ration card",
+        "Aadhaar, EPIC and mobile details for official detailed form",
+        "Own KYC-verified savings account details",
+        "Signed consent and inclusion/exclusion undertaking; confirm local copies"
       ],
       "ta": [
-        "உள்ளூர்த் தேர்வுக்கு எந்தக் குடும்ப, குடும்ப அட்டை, வங்கிப் பதிவுகள் தேவை என்பதைச் சமர்ப்பிக்கும் முன் உறுதிசெய்யுங்கள்."
+        "செல்லுபடியான NFSA ஆதார் இணைந்த குடும்ப அட்டை",
+        "அரசு படிவத்திற்கு ஆதார், EPIC, மொபைல் விவரம்",
+        "சொந்த KYC சரிபார்த்த சேமிப்பு கணக்கு விவரம்",
+        "ஒப்புதல், சேர்க்கை/விலக்கு உறுதி; உள்ளூர் நகல்கள் உறுதி"
       ],
       "hi": [
-        "दस्तावेज़ जमा करने से पहले स्थानीय चयन के लिए परिवार, राशन कार्ड और बैंक के कौन-से रिकॉर्ड चाहिए, पूछें।"
+        "वैध NFSA आधार-सीडेड राशन कार्ड",
+        "सरकारी फॉर्म हेतु आधार, EPIC, मोबाइल",
+        "स्वयं का KYC-सत्यापित बचत खाता",
+        "हस्ताक्षरित सहमति व पात्रता वचनपत्र; स्थानीय प्रतियाँ जाँचें"
       ]
     },
     "verification": {
@@ -305,18 +320,20 @@ const SCHEME_EXPANSION = [
       "ta": "குடும்பத் தேர்வு மற்றும் விலக்கு விதிகளைச் சரிபார்க்கவும்; பெண் என்பது மட்டும் தகுதி அல்ல.",
       "hi": "परिवार चयन और अपवर्जन जाँचें; केवल महिला होना पर्याप्त नहीं है।"
     },
-    "criteria": {
-      "gender": "female"
-    },
-    "officialUrl": "https://lakhimpur.assam.gov.in/scheme-page/orunodoi",
+    "criteria": {},
+    "officialUrl": "https://dhemaji.assam.gov.in/scheme-page/orunodoi",
     "statusSourceUrl": "https://kamrup.assam.gov.in/events/guardian-minister-smt-ajanta-neog-attends-launch-arunodoi-30-kamrup",
     "aliases": [
       "arunodoi",
       "orunodoi",
       "অৰুণোদয়"
     ],
-    "browseOnly": false,
-    "verifiedOn": "2026-12-20"
+    "browseOnly": true,
+    "verifiedOn": "2026-12-29",
+    "documentsSourceUrl": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=6",
+    "documentsSourceSection": "2024 notification §5.2.3",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial"
   },
   {
     "id": "bihar-mvpy",

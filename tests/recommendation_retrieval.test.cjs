@@ -256,3 +256,18 @@ test('current rooftop intake pause and Tamil Nadu pump assistance are separated'
  assert.match(read('SCHEME_GUIDES["tn-solar-pumpset"].apply.en.join(" ")'),/503/);
  assert.match(read('findSchemeByName("pm kusum tamil nadu").id'),/tn-solar-pumpset/);
 });
+
+test('Odisha, Bengal and Assam women programmes have distinct cited rules and documents',()=>{
+ const ids=['od-subhadra','wb-kanyashree','assam-orunodoi'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.equal(rows.length,6);
+  for(const r of rows) assert.ok(r.summary.en&&r.summary.ta&&r.summary.hi&&r.checked==='2026-12-29');
+ }
+ assert.match(read('SCHEME_GUIDES["od-subhadra"].documents.en.join(" ")'),/Single-holder/);
+ assert.match(read('SCHEME_GUIDES["wb-kanyashree"].documents.en.join(" ")'),/guardian voter ID/);
+ assert.match(read('SCHEME_GUIDES["assam-orunodoi"].documents.en.join(" ")'),/NFSA Aadhaar-seeded ration card/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="kanyashree-income-conflict").summary.en'),/do not reject solely on income/);
+ assert.equal(read('checkEligibility({age:25,state:"Assam",gender:"female"},VERIFIED_SCHEMES["assam-orunodoi"],"en").status'),'catalog_only');
+ assert.equal(read('checkEligibility({age:15,state:"West Bengal",gender:"female",occupation:"student"},VERIFIED_SCHEMES["wb-kanyashree"],"en").status'),'verify_official');
+});

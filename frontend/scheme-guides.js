@@ -2490,3 +2490,96 @@ Object.assign(SCHEME_GUIDES["pm-surya-ghar"], {
     ]
   }
 });
+
+Object.assign(SCHEME_GUIDES["od-subhadra"], {
+  "sourceUrl": "https://wcd.odisha.gov.in/en/node/184943",
+  "documentsSourceUrl": "https://wcd.odisha.gov.in/sites/default/files/2024-08/SUBHADRA%20Guideline-Eng_1.pdf#page=5",
+  "documentsSourceSection": "Guideline §6–7 and SOP §2",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Own Aadhaar; correct name/date-of-birth mismatch",
+      "Aadhaar-linked mobile number",
+      "Single-holder Aadhaar and DBT-enabled bank account",
+      "Completed free application and eligibility undertakings; verify NFSA/SFSS or income route"
+    ],
+    "ta": [
+      "சொந்த ஆதார்; பெயர்/பிறந்த தேதி முரண்பாடு திருத்தம்",
+      "ஆதார் இணைந்த மொபைல் எண்",
+      "தனிநபர் ஆதார் மற்றும் DBT வங்கிக் கணக்கு",
+      "இலவச படிவம், தகுதி உறுதிமொழி; NFSA/SFSS அல்லது வருமான வழி உறுதி"
+    ],
+    "hi": [
+      "स्वयं का आधार; नाम/जन्मतिथि सुधार",
+      "आधार से जुड़ा मोबाइल",
+      "एकल आधार व DBT सक्षम बैंक खाता",
+      "मुफ्त आवेदन व पात्रता वचनपत्र; NFSA/SFSS या आय मार्ग जाँच"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Confirm current intake and qualifying date; obtain free form from AWC/block/ULB or service centre.",
+      "Submit completed form in person at Mo Seba Kendra/CSC with Aadhaar and linked mobile; no submission fee.",
+      "Complete required biometric e-KYC and undertakings; check official status after verification."
+    ],
+    "ta": [
+      "நடப்பு விண்ணப்பம், தகுதி தேதி உறுதி; அங்கன்வாடி/வட்டாரம்/நகராட்சி/சேவை மையத்தில் இலவச படிவம்.",
+      "மோ சேபா/CSC-ல் படிவம், ஆதார், இணைந்த மொபைலுடன் நேரில் இலவச சமர்ப்பிப்பு.",
+      "தேவையான உயிர்முறை e-KYC, உறுதிமொழிகள்; சரிபார்ப்புக்குப் பின் அரசு நிலை பார்க்கவும்."
+    ],
+    "hi": [
+      "वर्तमान आवेदन व कटऑफ जाँच; आंगनवाड़ी/ब्लॉक/नगर निकाय/सेवा केंद्र से मुफ्त फॉर्म।",
+      "मो सेवा केंद्र/CSC में फॉर्म, आधार व मोबाइल सहित स्वयं निःशुल्क जमा करें।",
+      "आवश्यक बायोमेट्रिक ई-केवाईसी व वचनपत्र; जाँच बाद सरकारी स्थिति देखें।"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["wb-kanyashree"], {
+  "sourceUrl": "https://kanyashree.wb.gov.in/",
+  "documentsSourceUrl": "https://wb.gov.in/duare_sarkar/Kanyashree.pdf#page=7",
+  "documentsSourceSection": "State SOP FAQ; institution confirms current cycle",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Parent/legal guardian voter ID copy",
+      "Applicant birth certificate copy",
+      "Unmarried declaration: guardian if under 18; self if adult",
+      "Own bank passbook account-details page and colour passport photograph",
+      "Disability certificate where below Class VIII under applicable exception; institution confirms other evidence"
+    ],
+    "ta": [
+      "பெற்றோர்/சட்ட பாதுகாவலர் வாக்காளர் அட்டை நகல்",
+      "மாணவி பிறப்புச் சான்று நகல்",
+      "திருமணமாகாத உறுதி: 18க்கு கீழே பாதுகாவலர், பெரியவருக்கு சொந்த உறுதி",
+      "சொந்த வங்கி புத்தக விவரப் பக்கம் மற்றும் வண்ண பாஸ்போர்ட் புகைப்படம்",
+      "8ஆம் வகுப்புக்கு கீழே பொருந்தும் விதிவிலக்கிற்கு மாற்றுத்திறன் சான்று; பிற சான்று நிறுவனம் உறுதி"
+    ],
+    "hi": [
+      "अभिभावक मतदाता पहचान प्रति",
+      "छात्रा जन्म प्रमाणपत्र प्रति",
+      "अविवाहित घोषणा: 18 से कम अभिभावक, वयस्क स्वयं",
+      "स्वयं की पासबुक विवरण पृष्ठ और रंगीन पासपोर्ट फोटो",
+      "कक्षा VIII से नीचे लागू अपवाद में दिव्यांगता प्रमाण; अन्य प्रमाण संस्था जाँचे"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask institution for current K1 or K2 form, cutoffs, attendance and income-rule clarification.",
+      "Submit form and applicable evidence through school/college. Keep acknowledgment.",
+      "Block verifies and district sanctions. Track on official Kanyashree portal with applicant ID and DOB."
+    ],
+    "ta": [
+      "நிறுவனத்தில் நடப்பு K1/K2 படிவம், தேதி, வருகை, வருமான விதி உறுதி.",
+      "பள்ளி/கல்லூரி வழி படிவம், சான்றுகள் சமர்ப்பிக்கவும்; ஒப்புகை வைத்திருங்கள்.",
+      "வட்டாரம் சரிபார்த்து மாவட்டம் ஒப்புதல். அரசு கன்யாஸ்ரீ தளத்தில் ID, பிறந்த தேதியுடன் நிலை பார்க்கவும்."
+    ],
+    "hi": [
+      "संस्था से वर्तमान K1/K2 फॉर्म, कटऑफ, उपस्थिति व आय नियम स्पष्ट करें।",
+      "स्कूल/कॉलेज में फॉर्म व प्रमाण जमा करें; पावती रखें।",
+      "ब्लॉक जाँच और जिला मंजूरी। सरकारी कन्याश्री पोर्टल पर ID व जन्मतिथि से स्थिति देखें।"
+    ]
+  }
+});

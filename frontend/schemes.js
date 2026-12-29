@@ -1246,3 +1246,13 @@ function getRelevantSchemes(userProfile) {
         .slice(0, 5)
         .map(({ scheme }) => scheme);
 }
+
+// Official-source refresh: preserve rule verification instead of treating age alone as eligibility.
+Object.assign(VERIFIED_SCHEMES['od-subhadra'], {
+    officialUrl:'https://wcd.odisha.gov.in/en/node/184943', verifiedOn:'2026-12-29',
+    description:{en:'₹10,000 annually in two instalments for eligible Odisha women, subject to qualifying date, economic conditions, household exclusions and official verification.',ta:'தகுதியுள்ள ஒடிசா பெண்களுக்கு ஆண்டுக்கு ₹10,000 இரண்டு தவணைகளில்; தகுதி தேதி, பொருளாதார விதிகள், குடும்ப விலக்குகள் மற்றும் அரசு சரிபார்ப்பு பொருந்தும்.',hi:'पात्र ओडिशा महिलाओं को दो किस्तों में ₹10,000 वार्षिक; कटऑफ, आर्थिक शर्तें, परिवार अपवर्जन और सरकारी सत्यापन लागू।'}
+});
+Object.assign(VERIFIED_SCHEMES['wb-kanyashree'], {
+    officialUrl:'https://kanyashree.wb.gov.in/', verifiedOn:'2026-12-29',
+    description:{en:'K1 annual ₹1,000 and K2 one-time ₹25,000 for qualifying unmarried West Bengal students. Institution verifies age band, education, unmarried status and current income rule.',ta:'தகுதியுள்ள திருமணமாகாத மேற்கு வங்க மாணவிகளுக்கு K1 ஆண்டு ₹1,000, K2 ஒருமுறை ₹25,000. வயது, கல்வி, திருமண நிலை, நடப்பு வருமான விதி நிறுவனம் உறுதி.',hi:'पात्र अविवाहित पश्चिम बंगाल छात्राओं को K1 वार्षिक ₹1,000, K2 एकमुश्त ₹25,000। संस्था आयु, शिक्षा, वैवाहिक स्थिति और वर्तमान आय नियम जाँचे।'}
+});

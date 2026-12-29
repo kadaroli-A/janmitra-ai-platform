@@ -3953,4 +3953,291 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "hi": "चार्टर में pmkusum.tn.gov.in व ब्लॉक/राजस्व मंडल/जिला कृषि इंजीनियरिंग कार्यालय। आधिकारिक जाँच के बाद तय योगदान; पोर्टल 503। वर्तमान आवेदन कार्यालय से पूछें, अनधिकृत एजेंट को भुगतान न करें।"
     }
   }
+,
+
+  {
+    "scheme": "od-subhadra",
+    "id": "subhadra-benefit",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://wcd.odisha.gov.in/sites/default/files/2024-08/SUBHADRA%20Guideline-Eng_1.pdf#page=3",
+    "section": "Guideline §3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹10,000 annually in two instalments, up to ₹50,000 over FY 2024–25 to 2028–29 if eligible each year.",
+      "ta": "2024–25 முதல் 2028–29 வரை ஆண்டுதோறும் தகுதி இருந்தால் இரண்டு தவணைகளில் ₹10,000; மொத்தம் ₹50,000 வரை.",
+      "hi": "2024–25 से 2028–29 तक प्रत्येक वर्ष पात्र होने पर दो किस्तों में ₹10,000; कुल ₹50,000 तक।"
+    }
+  },
+  {
+    "scheme": "od-subhadra",
+    "id": "subhadra-age-income",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://wcd.odisha.gov.in/sites/default/files/2024-08/SUBHADRA%20Guideline-Eng_1.pdf#page=4",
+    "section": "Guideline §5.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Odisha resident aged 21 to under 60 on applicable qualifying date. NFSA/SFSS household, or family income at most ₹2.5 lakh if no such card. Verify current cutoff.",
+      "ta": "ஒடிசா வசிப்பவர்; உரிய தகுதி நாளில் 21 முதல் 60க்கு உட்பட்ட வயது. NFSA/SFSS குடும்பம் அல்லது அட்டை இல்லாவிட்டால் குடும்ப வருமானம் ₹2.5 லட்சம் வரை. நடப்பு தேதி உறுதி.",
+      "hi": "ओडिशा निवासी; लागू कटऑफ पर 21 से 60 वर्ष से कम। NFSA/SFSS परिवार या कार्ड न होने पर पारिवारिक आय ₹2.5 लाख तक। वर्तमान कटऑफ जाँचें।"
+    }
+  },
+  {
+    "scheme": "od-subhadra",
+    "id": "subhadra-exclusion",
+    "topics": [
+      "eligibility",
+      "exclusions"
+    ],
+    "url": "https://wcd.odisha.gov.in/sites/default/files/2024-08/SUBHADRA%20Guideline-Eng_1.pdf#page=4",
+    "section": "Guideline §5.2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Existing government financial assistance ≥₹1,500/month or ₹18,000/year excludes. Household tax, government employment/pension, elected office and other exclusions apply; honorarium workers may qualify.",
+      "ta": "அரசு நிதியுதவி மாதம் ₹1,500 அல்லது ஆண்டுக்கு ₹18,000 முதல் விலக்கு. குடும்ப வரி, அரசு வேலை/ஓய்வூதியம், தேர்ந்தெடுக்கப்பட்ட பதவி உள்ளிட்ட விலக்குகள்; மதிப்பூதிய பணியாளர் தகுதி பெறலாம்.",
+      "hi": "अन्य सरकारी सहायता ₹1,500/माह या ₹18,000/वर्ष से अपात्रता। परिवार में कर, सरकारी नौकरी/पेंशन, निर्वाचित पद आदि अपवर्जन; मानदेय कर्मी पात्र हो सकते हैं।"
+    }
+  },
+  {
+    "scheme": "od-subhadra",
+    "id": "subhadra-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://wcd.odisha.gov.in/sites/default/files/2024-08/SUBHADRA%20Guideline-Eng_1.pdf#page=5",
+    "section": "Guideline §6–7",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Own Aadhaar, Aadhaar-linked mobile, single-holder Aadhaar/DBT-enabled bank account; eligibility declaration and official undertakings. Correct mismatches first.",
+      "ta": "சொந்த ஆதார், இணைந்த மொபைல், தனிநபர் ஆதார்/DBT வங்கிக் கணக்கு, தகுதி உறுதிமொழி. முரண்பாடுகளை முதலில் திருத்தவும்.",
+      "hi": "स्वयं का आधार, उससे जुड़ा मोबाइल, एकल आधार/DBT सक्षम खाता, पात्रता घोषणा और वचनपत्र। पहले विसंगति सुधारें।"
+    }
+  },
+  {
+    "scheme": "od-subhadra",
+    "id": "subhadra-apply",
+    "topics": [
+      "apply",
+      "fee"
+    ],
+    "url": "https://wcd.odisha.gov.in/sites/default/files/2025-07/26139%20Dt.%2011.11.2024%20SOP%20Subhadra%20English.pdf#page=5",
+    "section": "SOP §2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Obtain a free form from AWC/block/ULB or service centre. Take filled form, Aadhaar and linked mobile in person to CSC/Mo Seba Kendra; submission free. Current intake not confirmed.",
+      "ta": "அங்கன்வாடி/வட்டாரம்/நகராட்சி அல்லது சேவை மையத்தில் இலவச படிவம். படிவம், ஆதார், இணைந்த மொபைலுடன் CSC/மோ சேபா மையத்தில் நேரில் இலவச சமர்ப்பிப்பு. நடப்பு விண்ணப்பம் உறுதி இல்லை.",
+      "hi": "आंगनवाड़ी/ब्लॉक/नगर निकाय या सेवा केंद्र से मुफ्त फॉर्म। भरा फॉर्म, आधार, जुड़ा मोबाइल लेकर CSC/मो सेवा केंद्र में निःशुल्क जमा। वर्तमान आवेदन अपुष्ट।"
+    }
+  },
+  {
+    "scheme": "od-subhadra",
+    "id": "subhadra-kyc",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://wcd.odisha.gov.in/sites/default/files/2025-07/26139%20Dt.%2011.11.2024%20SOP%20Subhadra%20English.pdf#page=8",
+    "section": "SOP §4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Biometric e-KYC may be required, including earlier OTP-only cases; recent eligible government-scheme biometric verification may suffice. Check official status after review.",
+      "ta": "முன்பு OTP மட்டும் செய்தவர்களுக்கும் உயிர்முறை e-KYC தேவைப்படலாம்; பிற அரசு திட்டத்தின் அண்மை உரிய உயிர்முறை சரிபார்ப்பு போதலாம். பரிசீலனைக்குப் பின் அரசு நிலை பார்க்கவும்.",
+      "hi": "पहले केवल OTP वालों को भी बायोमेट्रिक ई-केवाईसी चाहिए हो सकती है; हाल का मान्य सरकारी योजना बायोमेट्रिक सत्यापन पर्याप्त हो सकता है। समीक्षा बाद स्थिति देखें।"
+    }
+  },
+  {
+    "scheme": "wb-kanyashree",
+    "id": "kanyashree-k1",
+    "topics": [
+      "benefits",
+      "age",
+      "eligibility"
+    ],
+    "url": "https://kanyashree.wb.gov.in/cash",
+    "section": "Conditional Cash Transfer K1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "K1 ₹1,000 annually: unmarried girls 13 to under 18, usually Class VIII or above, in recognized education; institution verifies current birth-date band.",
+      "ta": "K1 ஆண்டுக்கு ₹1,000; 13 முதல் 18க்கு உட்பட்ட திருமணமாகாத மாணவி, பொதுவாக 8ஆம் வகுப்பு மேல்; நடப்பு பிறந்த தேதி வரம்பை நிறுவனம் உறுதி செய்யும்.",
+      "hi": "K1 ₹1,000 वार्षिक: 13 से 18 वर्ष से कम अविवाहित छात्रा, सामान्यतः कक्षा VIII या ऊपर; संस्था वर्तमान जन्मतिथि सीमा जाँचे।"
+    }
+  },
+  {
+    "scheme": "wb-kanyashree",
+    "id": "kanyashree-k2",
+    "topics": [
+      "benefits",
+      "age",
+      "eligibility"
+    ],
+    "url": "https://wb.gov.in/duare_sarkar/Kanyashree.pdf#page=7",
+    "section": "State SOP FAQ",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "K2 ₹25,000 once for unmarried girls aged 18 to under 19 pursuing recognized education; confirm exact annual birth-date band with institution.",
+      "ta": "K2 ஒருமுறை ₹25,000; 18 முதல் 19க்கு உட்பட்ட திருமணமாகாத அங்கீகரிக்கப்பட்ட கல்வி மாணவி; ஆண்டு பிறந்த தேதி வரம்பை நிறுவனத்தில் உறுதி.",
+      "hi": "K2 एकमुश्त ₹25,000: 18 से 19 वर्ष से कम अविवाहित मान्य शिक्षा में छात्रा; वार्षिक जन्मतिथि सीमा संस्था से जाँचें।"
+    }
+  },
+  {
+    "scheme": "wb-kanyashree",
+    "id": "kanyashree-income-conflict",
+    "topics": [
+      "income",
+      "eligibility"
+    ],
+    "url": "https://cm.wb.gov.in/ncmo/publication/Administrative_Calender_Total_Book_2019.pdf#page=8",
+    "section": "2019 administrative report; compare portal FAQ",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "2019 state report says ₹1.2 lakh income ceiling was waived; portal FAQ still lists that ceiling with exceptions. Confirm current institutional rule; do not reject solely on income.",
+      "ta": "2019 அரசு அறிக்கை ₹1.2 லட்சம் வரம்பு நீக்கப்பட்டதாக கூறுகிறது; தள FAQ இன்னும் விதிவிலக்குகளுடன் வரம்பை காட்டுகிறது. நடப்பு விதி உறுதி; வருமானத்தால் மட்டும் நிராகரிக்க வேண்டாம்.",
+      "hi": "2019 सरकारी रिपोर्ट ₹1.2 लाख सीमा हटने की बात कहती है; पोर्टल FAQ अभी भी अपवादों सहित सीमा बताता है। वर्तमान नियम संस्था से पूछें; केवल आय पर नकारें नहीं।"
+    }
+  },
+  {
+    "scheme": "wb-kanyashree",
+    "id": "kanyashree-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://wb.gov.in/duare_sarkar/Kanyashree.pdf#page=7",
+    "section": "State SOP FAQ supporting documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Parent/guardian voter ID copy, applicant birth certificate, unmarried declaration, own bank passbook page and colour passport photo. Conditional disability certificate below Class VIII; institution confirms current form.",
+      "ta": "பெற்றோர்/பாதுகாவலர் வாக்காளர் அட்டை நகல், பிறப்புச் சான்று, திருமணமாகாத உறுதி, சொந்த வங்கி புத்தகப் பக்கம், வண்ண பாஸ்போர்ட் படம். 8ஆம் வகுப்புக்குக் கீழே பொருந்தினால் மாற்றுத்திறன் சான்று; நடப்பு படிவம் உறுதி.",
+      "hi": "अभिभावक मतदाता पहचान प्रति, जन्म प्रमाणपत्र, अविवाहित घोषणा, स्वयं की पासबुक पृष्ठ, रंगीन पासपोर्ट फोटो। कक्षा VIII से नीचे लागू विकलांगता प्रमाण; वर्तमान फॉर्म संस्था जाँचे।"
+    }
+  },
+  {
+    "scheme": "wb-kanyashree",
+    "id": "kanyashree-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://wb.gov.in/duare_sarkar/Kanyashree.pdf#page=7",
+    "section": "State SOP FAQ application",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply through school/college, guardian declaration for minors, self declaration for adults. Block verifies, district sanctions, benefit is paid to applicant account; current cycle not confirmed.",
+      "ta": "பள்ளி/கல்லூரி வழி விண்ணப்பம்; சிறாருக்கு பாதுகாவலர், பெரியவருக்கு சொந்த உறுதி. வட்டாரம் சரிபார்ப்பு, மாவட்ட ஒப்புதல், மாணவி கணக்கில் உதவி; நடப்பு சுற்று உறுதி இல்லை.",
+      "hi": "स्कूल/कॉलेज से आवेदन; नाबालिग हेतु अभिभावक, वयस्क हेतु स्वयं घोषणा। ब्लॉक सत्यापन, जिला मंजूरी, छात्रा खाते में राशि; वर्तमान चक्र अपुष्ट।"
+    }
+  },
+  {
+    "scheme": "wb-kanyashree",
+    "id": "kanyashree-track",
+    "topics": [
+      "status"
+    ],
+    "url": "https://kanyashree.wb.gov.in/track-application-status",
+    "section": "Official tracking page",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Track using official scheme type, applicant ID and date of birth. Enter these only on government portal, not JanMitra.",
+      "ta": "அரசு தளத்தில் திட்ட வகை, விண்ணப்ப ID, பிறந்த தேதி மூலம் நிலை பார்க்கவும். JanMitra-வில் உள்ளிட வேண்டாம்.",
+      "hi": "सरकारी पोर्टल पर योजना प्रकार, आवेदन ID और जन्मतिथि से स्थिति देखें; JanMitra में नहीं।"
+    }
+  },
+  {
+    "scheme": "assam-orunodoi",
+    "id": "orunodoi-entitlement",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=4",
+    "section": "2024 notification §4.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The 3.0 order sets ₹1,250 monthly DBT to approved beneficiary; government may revise amount.",
+      "ta": "3.0 ஆணை ஒப்புதல் பெற்றவருக்கு மாதம் ₹1,250 DBT; அரசு தொகையை மாற்றலாம்.",
+      "hi": "3.0 आदेश में मंजूर लाभार्थी को ₹1,250 मासिक DBT; सरकार राशि बदल सकती है।"
+    }
+  },
+  {
+    "scheme": "assam-orunodoi",
+    "id": "orunodoi-eligibility",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=1",
+    "section": "Notification §2.1–2.2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Permanent and current Assam resident, NFSA Aadhaar-seeded ration card and verified own savings account. Household nominates adult woman (18+), or household person with disability regardless of gender.",
+      "ta": "அசாமில் நிரந்தரமாகவும் தற்போதும் வசிப்பவர்; NFSA ஆதார் இணைந்த குடும்ப அட்டை, சரிபார்த்த சொந்த சேமிப்பு கணக்கு. குடும்பம் 18+ பெண் அல்லது பாலினம் பாராமல் மாற்றுத்திறனாளியை நியமிக்கலாம்.",
+      "hi": "स्थायी व वर्तमान असम निवासी; NFSA आधार-सीडेड राशन कार्ड, सत्यापित स्वयं का बचत खाता। परिवार 18+ महिला या किसी भी लिंग के दिव्यांग सदस्य को नामित करे।"
+    }
+  },
+  {
+    "scheme": "assam-orunodoi",
+    "id": "orunodoi-inclusion",
+    "topics": [
+      "income",
+      "eligibility"
+    ],
+    "url": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=2",
+    "section": "Notification §2.3–2.5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Inclusion includes widows, disability, AAY beneficiaries, destitution or household income below ₹2 lakh among listed categories. NFSA rules and district priority still apply.",
+      "ta": "விதவை, மாற்றுத்திறன், AAY, ஆதரவின்மை அல்லது குடும்ப வருமானம் ₹2 லட்சத்திற்குக் கீழ் உள்ள பிரிவுகள் சேர்க்கை. NFSA விதி, மாவட்ட முன்னுரிமை பொருந்தும்.",
+      "hi": "विधवा, दिव्यांगता, AAY, निराश्रय या परिवार आय ₹2 लाख से कम सहित श्रेणियाँ। NFSA और जिला प्राथमिकता नियम लागू।"
+    }
+  },
+  {
+    "scheme": "assam-orunodoi",
+    "id": "orunodoi-exclusions",
+    "topics": [
+      "exclusions",
+      "eligibility"
+    ],
+    "url": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=3",
+    "section": "Notification §2.4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Households with listed government employment/pension, professional or elected roles, income-tax-paying business, land beyond small/marginal, motorized four-wheelers, duplicate state aid, or NFSA income exclusion are barred.",
+      "ta": "பட்டியலிட்ட அரசு வேலை/ஓய்வூதியம், தொழில்முறை/தேர்வு பதவி, வரி செலுத்தும் வணிகம், சிறு/குறு அளவை மீறும் நிலம், நான்கு சக்கர வாகனம், இரட்டை அரசு உதவி, NFSA வருமான விலக்கு உள்ள குடும்பம் தகுதி இல்லை.",
+      "hi": "सूचीबद्ध सरकारी नौकरी/पेंशन, पेशेवर/निर्वाचित पद, आयकरदाता व्यवसाय, लघु/सीमांत से अधिक भूमि, चारपहिया, दोहरी राज्य सहायता या NFSA आय अपवर्जन वाले परिवार अपात्र।"
+    }
+  },
+  {
+    "scheme": "assam-orunodoi",
+    "id": "orunodoi-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=6",
+    "section": "Notification §5.2.3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Official detailed form records valid ration card, EPIC, Aadhaar, mobile and bank details, consent and signed declaration of inclusion/exclusion. District validates; ask local body for required copies.",
+      "ta": "அரசு விரிவான படிவத்தில் குடும்ப அட்டை, EPIC, ஆதார், மொபைல், வங்கி விவரம், ஒப்புதல், சேர்க்கை/விலக்கு உறுதி. மாவட்டம் சரிபார்க்கும்; நகல்கள் உள்ளாட்சியில் உறுதி.",
+      "hi": "सरकारी विस्तृत फॉर्म में राशन कार्ड, EPIC, आधार, मोबाइल, बैंक विवरण, सहमति व पात्रता वचनपत्र। जिला जाँच; जरूरी प्रतियाँ स्थानीय निकाय से पूछें।"
+    }
+  },
+  {
+    "scheme": "assam-orunodoi",
+    "id": "orunodoi-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=5",
+    "section": "Notification §5.2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ask GP/VCDC/VDC/municipal ward for current selection; Sabha forwards target-based forms to DLMC. District verifies and digitizes before DBT; fresh intake not confirmed.",
+      "ta": "ஊராட்சி/VCDC/VDC/நகர வார்டில் நடப்பு தேர்வு கேட்கவும். சபை ஒதுக்கீடு படிவங்களை DLMCக்கு அனுப்பும்; மாவட்ட சரிபார்ப்பு பின் DBT. புதிய விண்ணப்பம் உறுதி இல்லை.",
+      "hi": "GP/VCDC/VDC/नगर वार्ड में वर्तमान चयन पूछें। सभा लक्ष्य के अनुसार फॉर्म DLMC भेजती है; जिला जाँच व डिजिटलीकरण बाद DBT। नया आवेदन अपुष्ट।"
+    }
+  }
 ];
