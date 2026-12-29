@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#10382b">
     <title>JanMitra AI — Voice-First Government Scheme Intelligence Agent</title>
     <link rel="stylesheet" href="fonts.css?v=20261224e">
-    <link rel="stylesheet" href="styles.css?v=20261223g">
+    <link rel="stylesheet" href="styles.css?v=20261229ta-voices">
     <link rel="stylesheet" href="civic.css?v=20261228recommendation">
     <link rel="stylesheet" href="citizen-dashboard.css?v=20261228centres">
 </head>
@@ -86,6 +86,18 @@
                             <span class="lang-card-native">தமிழ்</span>
                         </button>
                     </div>
+                </div>
+
+                <!-- Optional bundled Tamil prompt voices; original remains default. -->
+                <div class="tamil-voice-choice hidden" id="tamil-voice-choice" lang="ta">
+                    <label for="tamil-voice-tone">தமிழ் குரலைத் தேர்வு செய்யுங்கள்</label>
+                    <select id="tamil-voice-tone">
+                        <option value="original">தற்போதைய குரல்</option>
+                        <option value="a">புதிய குரல் A</option>
+                        <option value="b">புதிய குரல் B</option>
+                    </select>
+                    <button type="button" class="voice-tone-preview" id="tamil-voice-preview">மாதிரியைக் கேளுங்கள்</button>
+                    <small>பதிவு செய்யப்பட்ட வழிகாட்டும் குரல்களுக்கு மட்டும். பிற உரைகளுக்கு சாதனத்தின் தமிழ் குரல் பயன்படும்.</small>
                 </div>
 
                 <!-- Feature Highlights -->
@@ -729,7 +741,7 @@
     <script src="citizen-tools.js?v=20261229central"></script>
     <script src="esevai-directory.js?v=20261228"></script>
     <script src="citizen-dashboard.js?v=20261228evidence"></script>
-    <script src="app.js?v=20261229central"></script>
+    <script src="app.js?v=20261229ta-voices"></script>
 </body>
 
 </html>

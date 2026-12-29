@@ -33,6 +33,12 @@ def references():
         refs.update(re.findall(r"""url\(\s*['"]?([^'")]+)""", (FRONTEND/name).read_text()))
     for name in ('tamil-prompts.js', 'scheme-images.js', 'app.js'):
         refs.update(re.findall(r'"(assets/(?:audio|scheme-images|video)/[^"]+)"', (FRONTEND/name).read_text()))
+    # Both optional Tamil variants must cover every existing bundled clip,
+    # and must be served by the same local origin.
+    for ref in list(refs):
+        if ref.startswith('assets/audio/ta/') and urlsplit(ref).path.endswith('.mp3'):
+            for variant in ('a','b'):
+                refs.add(urlsplit(ref).path.replace('assets/audio/ta/',f'assets/audio/ta-{variant}/') + '?v=20261229ta-voices')
     # No external resource should be required to load the initial UI and these
     # registered media. Explicit outbound official anchor links are separate.
     return sorted(ref for ref in refs if not ref.startswith('data:'))

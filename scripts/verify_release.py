@@ -19,7 +19,7 @@ BROWSER_TESTS = [
     "official_directory_smoke.py", "scheme_images_smoke.py",
     "scheme_illustrations_smoke.py", "tn_official_photos_smoke.py",
     "tamil_audio_smoke.py", "application_video_smoke.py", "expanded_official_photos_smoke.py",
-    "dashboard_smoke.py", "occupation_smoke.py", "main_rag_smoke.py",
+    "dashboard_smoke.py", "occupation_smoke.py", "main_rag_smoke.py", "tamil_voice_tones_smoke.py",
 ]
 
 

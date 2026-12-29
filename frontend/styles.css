@@ -3830,3 +3830,10 @@ body {
 .application-step-list strong { color: var(--text-primary); }
 
 .document-item-listen, .document-listen-all, .application-listen-all { min-height: 44px; margin: 8px 0 0; max-width: 100%; white-space: normal; }
+
+/* Optional Tamil voice preference. */
+.tamil-voice-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 16px; text-align: left; font-size: .9rem; }
+.tamil-voice-choice label { font-weight: 600; }
+.tamil-voice-choice select, .voice-tone-preview { min-height: 40px; border: 1px solid #78968b; border-radius: 8px; padding: 7px 10px; font: inherit; color: #123b2d; background: #fff; }
+.voice-tone-preview { cursor: pointer; }
+.tamil-voice-choice small { flex-basis: 100%; line-height: 1.5; color: #405e51; }

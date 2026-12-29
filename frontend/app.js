@@ -7,6 +7,27 @@
 
 // ---- State ----
 let currentLang = 'en';
+let tamilVoiceTone = 'original';
+const TAMIL_VOICE_TONES = new Set(['original', 'a', 'b']);
+function readTamilVoiceTone() {
+    try {
+        const saved = localStorage.getItem('janmitraTamilVoiceTone');
+        if (TAMIL_VOICE_TONES.has(saved)) tamilVoiceTone = saved;
+    } catch (_) {}
+}
+function updateTamilVoiceChoice(lang) {
+    const control = document.getElementById('tamil-voice-choice');
+    const select = document.getElementById('tamil-voice-tone');
+    if (control) control.classList.toggle('hidden', lang !== 'ta');
+    if (select) select.value = tamilVoiceTone;
+}
+function setTamilVoiceTone(value) {
+    if (!TAMIL_VOICE_TONES.has(value)) return;
+    stopSpeech();
+    tamilVoiceTone = value;
+    try { localStorage.setItem('janmitraTamilVoiceTone', value); } catch (_) {}
+    updateTamilVoiceChoice(currentLang);
+}
 let currentPage = 1;
 let isListening = false;
 let recognition = null;
@@ -124,6 +145,12 @@ function resetAssistantState() {
 
 // ---- Initialize ----
 document.addEventListener('DOMContentLoaded', () => {
+    readTamilVoiceTone();
+    updateTamilVoiceChoice(currentLang);
+    document.getElementById('tamil-voice-tone')?.addEventListener('change', (event) => setTamilVoiceTone(event.target.value));
+    document.getElementById('tamil-voice-preview')?.addEventListener('click', () => {
+        if (currentLang === 'ta') speakText(t('voiceLangSelected', 'ta'), 'ta');
+    });
     initSpeechRecognition();
     document.documentElement.classList.toggle('janmitra-voice-input', Boolean(recognition) && window.isSecureContext !== false);
     initKeyboardHandlers();
@@ -257,7 +284,8 @@ function speakText(text, lang, onComplete = null) {
     stopSpeech();
     const clip = lang === 'ta' && typeof TAMIL_PROMPT_AUDIO !== 'undefined' && TAMIL_PROMPT_AUDIO[text.trim()];
     if (clip) {
-        playRecordedPrompt(clip, text, lang, onComplete);
+        const selected = tamilVoiceTone === 'original' ? clip : clip.replace('assets/audio/ta/', 'assets/audio/ta-' + tamilVoiceTone + '/').split('?')[0] + '?v=20261229ta-voices';
+        playRecordedPrompt(selected, text, lang, onComplete, selected === clip ? null : clip);
         return;
     }
     speakNativeText(text, lang, onComplete);
@@ -275,7 +303,7 @@ function speakGuideSequence(items, lang) {
     next();
 }
 
-function playRecordedPrompt(clip, text, lang, onComplete) {
+function playRecordedPrompt(clip, text, lang, onComplete, fallbackClip = null) {
     const session = { timer: null };
     const audio = new Audio(clip);
     activeSpeech = session;
@@ -284,7 +312,8 @@ function playRecordedPrompt(clip, text, lang, onComplete) {
     const fail = () => {
         if (!isCurrent()) return;
         stopSpeech();
-        speakNativeText(text, lang, onComplete);
+        if (fallbackClip) playRecordedPrompt(fallbackClip, text, lang, onComplete);
+        else speakNativeText(text, lang, onComplete);
     };
     audio.onplaying = () => {
         if (!isCurrent()) return;
@@ -497,6 +526,7 @@ function selectLanguage(lang) {
     setVoiceNotice(null);
     if (currentLang !== lang) { cancelPendingAnalysis(); clearCitizenSession(); }
     currentLang = lang;
+    updateTamilVoiceChoice(lang);
     document.querySelectorAll('.language-card').forEach(card => {
         card.classList.toggle('active', card.dataset.lang === lang);
     });
