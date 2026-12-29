@@ -343,5 +343,16 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "குழந்தை அனாதையா அல்லது சமூக நலத்துறை ஏற்கும் வேறு பாலன்ஹார் குடும்ப நிலையா?": "assets/audio/ta/scope-scopepalanharcategory.mp3?v=20261229scoped",
   "உதவி பெறும் குழந்தையின் வயது என்ன?": "assets/audio/ta/scope-scopepalanharage.mp3?v=20261229scoped",
   "பாதுகாவலர் குடும்பத்தின் ஆண்டு வருமான வரம்பு என்ன?": "assets/audio/ta/scope-scopepalanharincome.mp3?v=20261229scoped",
-  "வயதுக்கேற்ப குழந்தை அங்கன்வாடி (2–5) அல்லது பள்ளியில் (6–17) சேர்ந்துள்ளதா?": "assets/audio/ta/scope-scopepalanharattendance.mp3?v=20261229scoped"
+  "வயதுக்கேற்ப குழந்தை அங்கன்வாடி (2–5) அல்லது பள்ளியில் (6–17) சேர்ந்துள்ளதா?": "assets/audio/ta/scope-scopepalanharattendance.mp3?v=20261229scoped",
+  "மணமகள் மறுமணம் செய்யும் விதவையா?": "assets/audio/ta/scope-scoperemarriagewidow.mp3?v=20261229scoped",
+  "இது மணமகனின் முதல் திருமணமா?": "assets/audio/ta/scope-scoperemarriagegroomfirst.mp3?v=20261229scoped",
+  "மறுமணத்தின் போது விதவை மணமகளின் வயது என்ன?": "assets/audio/ta/scope-scoperemarriagebrideage.mp3?v=20261229scoped",
+  "திருமணத்தின் போது மணமகனின் வயது என்ன?": "assets/audio/ta/scope-scoperemarriagegroomage.mp3?v=20261229scoped",
+  "மறுமணம் எப்போது நடந்தது?": "assets/audio/ta/scope-scoperemarriagewindow.mp3?v=20261229scoped",
+  "பயனாளி தமிழ்நாடு மாற்றுத்திறன் பராமரிப்பு உதவியை நாடுகிறாரா?": "assets/audio/ta/scope-scopemainttn.mp3?v=20261229scoped",
+  "பயனாளிக்கு அரசு மாற்றுத்திறன் சான்று உள்ளதா?": "assets/audio/ta/scope-scopemaintcertificate.mp3?v=20261229scoped",
+  "அரசு சான்று அல்லது மாவட்ட அலுவலர் கூறிய பராமரிப்பு உதவிப் பிரிவு எது?": "assets/audio/ta/scope-scopemaintgroup.mp3?v=20261229scoped",
+  "அரசு சான்றில் மாற்றுத்திறன் சதவீதம் 40%க்குக் கீழா, சமமா, மேலா?": "assets/audio/ta/scope-scopemaint40.mp3?v=20261229scoped",
+  "அரசு சான்றில் மாற்றுத்திறன் சதவீதம் 75%க்குக் கீழா, சமமா, மேலா?": "assets/audio/ta/scope-scopemaint75.mp3?v=20261229scoped",
+  "பயனாளி தற்போது வருவாய்த்துறை மாற்றுத்திறன் உதவியை பெறுகிறாரா?": "assets/audio/ta/scope-scopemaintrevenue.mp3?v=20261229scoped"
 });

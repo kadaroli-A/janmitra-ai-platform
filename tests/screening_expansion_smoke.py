@@ -414,4 +414,20 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans.update(scopePalanharAge="six17",scopePalanharAttendance="yes",scopePalanharIncome="equal")
     asked,out=answer_until_result(dlg,ans)
     assert out=="pending" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS Rajasthan Palanhar: child-specific age and attendance, equal income needs review")
+    page.close();print("PASS Rajasthan Palanhar: child-specific age and attendance, equal income needs review")
+    page,dlg=catalogue_check("Widow Remarriage")
+    ans={"scopeMarriageTNResidence":"yes","scopeRemarriageWidow":"yes","scopeRemarriageGroomFirst":"yes","scopeRemarriageBrideAge":"eighteen19","scopeRemarriageGroomAge":"twentyone39","scopeRemarriageWindow":"within"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and "age" not in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeRemarriageBrideAge"]="twentyPlus"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    page.close();print("PASS widow remarriage: bride age boundary and groom first marriage, not claimant age")
+    page,dlg=catalogue_check("Disability Maintenance Allowance")
+    ans={"scopeMaintTN":"yes","scopeMaintCertificate":"yes","scopeMaintGroup":"severe","scopeMaint75":"equal","scopeMaintRevenue":"no"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and "scopeMaint40" not in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeMaint75"]="above"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS maintenance: severe threshold boundary, no unsupported income gate")

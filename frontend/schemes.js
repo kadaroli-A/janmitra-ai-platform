@@ -6073,3 +6073,285 @@ Object.assign(SCOPED_RULE_SCHEMES,{
 });
 Object.assign(VERIFIED_SCHEMES["ga-laadli-laxmi"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state": "goa"},profileChecks:SCOPED_RULE_SCHEMES["ga-laadli-laxmi"],verify:["sourceRules"],verification:{"en": "Goa WCD verifies marriage registration, residence and education records, parents’ qualifying route and previous financial year combined parental income. Gazette August 2025 and October 2026 scheme booklet: apply within one year; older 2024 charter says six months, so request current confirmation promptly. Exceptions including deceased parents, missing parent records and Tillari rehabilitation go through official review. No guaranteed sanction.", "ta": "கோவா WCD திருமணப் பதிவு, வசிப்பு/கல்வி, பெற்றோர் வழி, முந்தைய நிதியாண்டு கூட்டு வருமானம் உறுதி. 2025 அரசிதழ் மற்றும் அக்டோபர் 2026 தொகுப்பு: ஓராண்டு; பழைய 2024 சாசனம் 6 மாதம், நடப்பு காலத்தை உடனே உறுதி. இறந்த பெற்றோர், பெற்றோர் சான்று இல்லை, Tillari மறுவாழ்வு விதிவிலக்குக்கு அரசு ஆய்வு. உதவி உறுதி இல்லை.", "hi": "गोवा WCD विवाह पंजीकरण, निवास/शिक्षा, अभिभावक मार्ग और पिछले वित्त वर्ष की संयुक्त अभिभावक आय जाँचे। 2025 राजपत्र और अक्टूबर 2026 पुस्तिका: एक वर्ष; पुराना 2024 चार्टर छह महीने, वर्तमान समय तुरंत पुष्टि करें। मृत माता-पिता, दस्तावेज अनुपलब्ध और Tillari पुनर्वास का अपवाद सरकारी जाँच। स्वीकृति सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
 Object.assign(VERIFIED_SCHEMES["rj-palanhar"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state": "rajasthan"},profileChecks:SCOPED_RULE_SCHEMES["rj-palanhar"],verify:["sourceRules"],verification:{"en": "Social Justice officer verifies recognized child category, caregiver/child residence and income, age, category-specific maximum children, and Anganwadi/school enrolment and annual renewal. Some older category orders use income strictly below ₹1.2 lakh, while general guidance says no more than ₹1.2 lakh; equality needs official review. Do not infer child facts from caregiver age or ask health/justice details. Current rate and proof requirements require confirmation.", "ta": "சமூக நீதி அலுவலர் குழந்தைப் பிரிவு, பாதுகாவலர்/குழந்தை வசிப்பு, வருமானம், வயது, பிரிவு குழந்தை எண்ணிக்கை, அங்கன்வாடி/பள்ளி மற்றும் ஆண்டு புதுப்பிப்பு உறுதி. பழைய சில பிரிவுகள் ₹1.2 லட்சத்திற்குக் கீழ்; பொதுவிதி ₹1.2 லட்சம் வரை. சமமாக இருந்தால் அரசு ஆய்வு. பாதுகாவலர் வயதால் குழந்தை நிலை ஊகிக்க வேண்டாம்; மருத்துவ அல்லது நீதித்துறை விவரம் கேட்க வேண்டாம். நடப்பு தொகை/ஆவணத்தை உறுதி.", "hi": "सामाजिक न्याय अधिकारी बाल श्रेणी, पालक/बच्चे का निवास, आय, उम्र, श्रेणीवार बच्चों की सीमा, आंगनवाड़ी/स्कूल और वार्षिक नवीनीकरण जाँचे। कुछ पुराने श्रेणी आदेश ₹1.2 लाख से कम, सामान्य निर्देश ₹1.2 लाख तक; बराबर आय की सरकारी पुष्टि। पालक की उम्र से बच्चे की उम्र न मानें, स्वास्थ्य/न्याय विवरण न पूछें। वर्तमान राशि व प्रमाण की पुष्टि।"},verifiedOn:"2026-12-30"});
+
+// Conservative widow-remarriage and disability maintenance routes, preserving disputed boundaries.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeRemarriageWidow": {
+    "label": {
+      "en": "Widow remarriage",
+      "ta": "விதவை மறுமணம்",
+      "hi": "विधवा पुनर्विवाह"
+    },
+    "q": {
+      "en": "Is the bride a widow who is remarrying?",
+      "ta": "மணமகள் மறுமணம் செய்யும் விதவையா?",
+      "hi": "क्या वधू पुनर्विवाह करने वाली विधवा है?"
+    },
+    "scoped": true
+  },
+  "scopeRemarriageGroomFirst": {
+    "label": {
+      "en": "Groom’s first marriage",
+      "ta": "மணமகனின் முதல் திருமணம்",
+      "hi": "वर का पहला विवाह"
+    },
+    "q": {
+      "en": "Is this the groom’s first marriage?",
+      "ta": "இது மணமகனின் முதல் திருமணமா?",
+      "hi": "क्या यह वर का पहला विवाह है?"
+    },
+    "scoped": true
+  },
+  "scopeRemarriageBrideAge": {
+    "label": {
+      "en": "Bride age at remarriage",
+      "ta": "மறுமணத்தில் மணமகளின் வயது",
+      "hi": "पुनर्विवाह पर वधू की आयु"
+    },
+    "q": {
+      "en": "What is the widow bride’s age at remarriage?",
+      "ta": "மறுமணத்தின் போது விதவை மணமகளின் வயது என்ன?",
+      "hi": "पुनर्विवाह के समय विधवा वधू की आयु क्या है?"
+    },
+    "scoped": true,
+    "options": {
+      "under18": {
+        "en": "Under 18",
+        "ta": "18 வயதிற்குக் கீழ்",
+        "hi": "18 से कम"
+      },
+      "eighteen19": {
+        "en": "18–19; verify district rule",
+        "ta": "18–19; மாவட்ட விதியை உறுதி",
+        "hi": "18–19; जिला नियम जाँचें"
+      },
+      "twentyPlus": {
+        "en": "20 or older",
+        "ta": "20 அல்லது அதற்கு மேல்",
+        "hi": "20 या अधिक"
+      }
+    }
+  },
+  "scopeRemarriageGroomAge": {
+    "label": {
+      "en": "Groom age at marriage",
+      "ta": "திருமணத்தில் மணமகன் வயது",
+      "hi": "विवाह पर वर की आयु"
+    },
+    "q": {
+      "en": "What is the groom’s age at the marriage?",
+      "ta": "திருமணத்தின் போது மணமகனின் வயது என்ன?",
+      "hi": "विवाह के समय वर की आयु क्या है?"
+    },
+    "scoped": true,
+    "options": {
+      "under21": {
+        "en": "Under 21",
+        "ta": "21 வயதிற்குக் கீழ்",
+        "hi": "21 से कम"
+      },
+      "twentyone39": {
+        "en": "21–39",
+        "ta": "21–39",
+        "hi": "21–39"
+      },
+      "forty": {
+        "en": "40; verify district rule",
+        "ta": "40; மாவட்ட விதியை உறுதி",
+        "hi": "40; जिला नियम जाँचें"
+      },
+      "over40": {
+        "en": "Older than 40",
+        "ta": "40 வயதிற்கு மேல்",
+        "hi": "40 से अधिक"
+      }
+    }
+  },
+  "scopeRemarriageWindow": {
+    "label": {
+      "en": "Application within six months after remarriage",
+      "ta": "மறுமணத்திற்கு பின் ஆறு மாதத்துக்குள்",
+      "hi": "पुनर्विवाह के छह महीने के भीतर"
+    },
+    "q": {
+      "en": "When did the remarriage take place?",
+      "ta": "மறுமணம் எப்போது நடந்தது?",
+      "hi": "पुनर्विवाह कब हुआ?"
+    },
+    "scoped": true,
+    "options": {
+      "within": {
+        "en": "Within past six months",
+        "ta": "கடந்த ஆறு மாதத்துக்குள்",
+        "hi": "पिछले छह महीने के भीतर"
+      },
+      "future": {
+        "en": "Not yet married; confirm application timing",
+        "ta": "இன்னும் மறுமணம் ஆகவில்லை; விண்ணப்ப காலம் உறுதி",
+        "hi": "अभी विवाह नहीं; आवेदन समय जाँचें"
+      },
+      "late": {
+        "en": "More than six months ago",
+        "ta": "ஆறு மாதங்களுக்கு முன்பே",
+        "hi": "छह महीने से अधिक पहले"
+      }
+    }
+  },
+  "scopeMaintTN": {
+    "label": {
+      "en": "Tamil Nadu maintenance allowance route",
+      "ta": "தமிழ்நாடு பராமரிப்பு உதவி வழி",
+      "hi": "तमिलनाडु देखभाल भत्ता मार्ग"
+    },
+    "q": {
+      "en": "Is the beneficiary seeking the Tamil Nadu disability maintenance allowance?",
+      "ta": "பயனாளி தமிழ்நாடு மாற்றுத்திறன் பராமரிப்பு உதவியை நாடுகிறாரா?",
+      "hi": "क्या लाभार्थी तमिलनाडु दिव्यांग देखभाल भत्ता चाहता है?"
+    },
+    "scoped": true
+  },
+  "scopeMaintCertificate": {
+    "label": {
+      "en": "Official disability certification",
+      "ta": "அரசு மாற்றுத்திறன் சான்று",
+      "hi": "सरकारी दिव्यांग प्रमाण"
+    },
+    "q": {
+      "en": "Does the beneficiary have an official disability certificate?",
+      "ta": "பயனாளிக்கு அரசு மாற்றுத்திறன் சான்று உள்ளதா?",
+      "hi": "क्या लाभार्थी के पास सरकारी दिव्यांग प्रमाणपत्र है?"
+    },
+    "scoped": true
+  },
+  "scopeMaintGroup": {
+    "label": {
+      "en": "Certified maintenance allowance category",
+      "ta": "சான்றளிக்கப்பட்ட பராமரிப்பு உதவிப் பிரிவு",
+      "hi": "प्रमाणित देखभाल भत्ता श्रेणी"
+    },
+    "q": {
+      "en": "Which maintenance category is on the official certificate or identified by the district officer?",
+      "ta": "அரசு சான்று அல்லது மாவட்ட அலுவலர் கூறிய பராமரிப்பு உதவிப் பிரிவு எது?",
+      "hi": "सरकारी प्रमाणपत्र या जिला अधिकारी ने कौन सी देखभाल श्रेणी बताई है?"
+    },
+    "scoped": true,
+    "options": {
+      "intellectual": {
+        "en": "Intellectual disability",
+        "ta": "அறிவுசார் மாற்றுத்திறன்",
+        "hi": "बौद्धिक दिव्यांगता"
+      },
+      "dystrophyLeprosy": {
+        "en": "Muscular dystrophy or leprosy",
+        "ta": "தசைச்சிதைவு அல்லது தொழுநோய்",
+        "hi": "मस्कुलर डिस्ट्रॉफी या कुष्ठ"
+      },
+      "autism": {
+        "en": "Autism",
+        "ta": "ஆட்டிசம்",
+        "hi": "ऑटिज्म"
+      },
+      "state40": {
+        "en": "Other listed state 40% group: Parkinson’s, spinal cord injury, multiple sclerosis",
+        "ta": "மாநில 40% பிரிவு: பார்கின்சன், முதுகுத்தண்டு காயம், மல்டிபிள் ஸ்க்ளீரோசிஸ்",
+        "hi": "राज्य की अन्य 40% श्रेणी: पार्किंसन, रीढ़ की चोट, मल्टीपल स्क्लेरोसिस"
+      },
+      "severe": {
+        "en": "Severe locomotor disability or cerebral palsy",
+        "ta": "கடுமையான இயக்கக் குறைபாடு அல்லது மூளை முடக்குவாதம்",
+        "hi": "गंभीर चलन दिव्यांगता या सेरेब्रल पाल्सी"
+      },
+      "other": {
+        "en": "Another or uncertain category; ask district officer",
+        "ta": "வேறு அல்லது உறுதி இல்லை; மாவட்ட அலுவலரிடம் கேளுங்கள்",
+        "hi": "अन्य या अनिश्चित श्रेणी; जिला अधिकारी से पूछें"
+      }
+    }
+  },
+  "scopeMaint40": {
+    "label": {
+      "en": "Certified percentage compared with 40%",
+      "ta": "சான்று சதவீதம் 40% உடன் ஒப்பீடு",
+      "hi": "प्रमाणित प्रतिशत 40% से तुलना"
+    },
+    "q": {
+      "en": "Is the officially certified disability percentage below, exactly or above 40%?",
+      "ta": "அரசு சான்றில் மாற்றுத்திறன் சதவீதம் 40%க்குக் கீழா, சமமா, மேலா?",
+      "hi": "सरकारी प्रमाण में दिव्यांगता 40% से कम, बराबर या अधिक है?"
+    },
+    "scoped": true,
+    "options": {
+      "below": {
+        "en": "Below 40%",
+        "ta": "40%க்குக் கீழ்",
+        "hi": "40% से कम"
+      },
+      "equal": {
+        "en": "Exactly 40%; official review",
+        "ta": "சரியாக 40%; அரசு ஆய்வு",
+        "hi": "ठीक 40%; सरकारी जाँच"
+      },
+      "above": {
+        "en": "Above 40%",
+        "ta": "40%க்கு மேல்",
+        "hi": "40% से अधिक"
+      }
+    }
+  },
+  "scopeMaint75": {
+    "label": {
+      "en": "Certified percentage compared with 75%",
+      "ta": "சான்று சதவீதம் 75% உடன் ஒப்பீடு",
+      "hi": "प्रमाणित प्रतिशत 75% से तुलना"
+    },
+    "q": {
+      "en": "Is the officially certified disability percentage below, exactly or above 75%?",
+      "ta": "அரசு சான்றில் மாற்றுத்திறன் சதவீதம் 75%க்குக் கீழா, சமமா, மேலா?",
+      "hi": "सरकारी प्रमाण में दिव्यांगता 75% से कम, बराबर या अधिक है?"
+    },
+    "scoped": true,
+    "options": {
+      "below": {
+        "en": "Below 75%",
+        "ta": "75%க்குக் கீழ்",
+        "hi": "75% से कम"
+      },
+      "equal": {
+        "en": "Exactly 75%; official review",
+        "ta": "சரியாக 75%; அரசு ஆய்வு",
+        "hi": "ठीक 75%; सरकारी जाँच"
+      },
+      "above": {
+        "en": "Above 75%",
+        "ta": "75%க்கு மேல்",
+        "hi": "75% से अधिक"
+      }
+    }
+  },
+  "scopeMaintRevenue": {
+    "label": {
+      "en": "No revenue-department disability allowance",
+      "ta": "வருவாய்த்துறை மாற்றுத்திறன் உதவி இல்லை",
+      "hi": "राजस्व विभाग दिव्यांग भत्ता नहीं"
+    },
+    "q": {
+      "en": "Is the beneficiary currently receiving the revenue department disability allowance?",
+      "ta": "பயனாளி தற்போது வருவாய்த்துறை மாற்றுத்திறன் உதவியை பெறுகிறாரா?",
+      "hi": "क्या लाभार्थी अभी राजस्व विभाग का दिव्यांग भत्ता पा रहा है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-dharmambal-remarriage": {
+    "scopeMarriageTNResidence": "yes",
+    "scopeRemarriageWidow": "yes",
+    "scopeRemarriageGroomFirst": "yes"
+  },
+  "tn-disability-maintenance": {
+    "scopeMaintTN": "yes",
+    "scopeMaintCertificate": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["tn-dharmambal-remarriage"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-dharmambal-remarriage"],verify:["sourceRules"],verification:{"en": "Current Chengalpattu district says bride 20 but also 18, groom no more than 40 and first marriage, e-Sevai within six months after remarriage. Bride 18–19 or groom exactly 40 requires confirmation with DSWO; no upper bride age or income cap and no basic educational minimum. Higher degree/diploma proof applies only to higher tier. No guaranteed award.", "ta": "செங்கல்பட்டு நடப்பு பக்கம் மணமகள் 20 என்றும் 18 என்றும், மணமகன் 40க்குள் மற்றும் முதல் திருமணம்; மறுமணத்திற்கு பின் 6 மாதத்துக்குள் e-Sevai. மணமகள் 18–19 அல்லது மணமகன் 40 என்றால் DSWO உறுதி. மணமகளுக்கு அதிகபட்ச வயது, வருமானம், அடிப்படை கல்வி வரம்பில்லை; உயர்ந்த தொகைக்கு மட்டும் பட்டம்/பட்டயச் சான்று. உதவி உறுதி இல்லை.", "hi": "वर्तमान चेंगलपट्टू में वधू 20 और 18 दोनों, वर अधिकतम 40 व पहला विवाह, पुनर्विवाह के छह माह में ई-सेवई। वधू 18–19 या वर ठीक 40 पर DSWO पुष्टि। वधू की अधिकतम आयु, आय, मूल शिक्षा सीमा नहीं; उच्च स्तर के लिए डिग्री/डिप्लोमा। स्वीकृति सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
+Object.assign(VERIFIED_SCHEMES["tn-disability-maintenance"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-disability-maintenance"],verify:["sourceRules"],verification:{"en": "State 2025–26 policy table uses thresholds at least 40% for specified groups and 75% for severe category. Erode December 2026 lists strictly above 40/75 for its groups. Exactly 40 or 75 and other categories need official confirmation, not a guessed denial. District lists other revenue disability allowance exclusion for intellectual, dystrophy/leprosy and severe categories, not explicitly for autism; verify any overlap and medical certificate. No general income ceiling.", "ta": "மாநில 2025–26 அட்டவணை சில பிரிவுக்கு 40% அல்லது மேல், கடுமையான பிரிவு 75% அல்லது மேல். ஈரோடு டிசம்பர் 2026 பக்கம் 40/75க்கு மேலென்று கூறுகிறது. சமமாக இருந்தால் அல்லது வேறு பிரிவு என்றால் அரசு உறுதி; ஊக மறுப்பு இல்லை. அறிவுசார், தசைச்சிதைவு/தொழுநோய், கடுமையான பிரிவுக்கு வருவாய் உதவி விலக்கு; ஆட்டிசத்திற்கு தெளிவில்லை. இரட்டை உதவி மற்றும் மருத்துவச் சான்று உறுதி; வருமான வரம்பில்லை.", "hi": "राज्य 2025–26 तालिका निर्दिष्ट समूह ≥40%, गंभीर श्रेणी ≥75%; ईरोड दिसंबर 2026 में >40/75। ठीक 40 या 75 तथा दूसरी श्रेणी में सरकारी पुष्टि, अनुमानित अस्वीकृति नहीं। बौद्धिक, डिस्ट्रॉफी/कुष्ठ, गंभीर श्रेणी में राजस्व भत्ता का निषेध; ऑटिज्म में स्पष्ट नहीं। ओवरलैप और चिकित्सा प्रमाण जाँचें; सामान्य आय सीमा नहीं।"},verifiedOn:"2026-12-30"});

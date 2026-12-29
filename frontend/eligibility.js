@@ -698,6 +698,23 @@ function checkEligibility(profile, scheme, lang) {
         if(['two5','six17'].includes(age))check('scopePalanharAttendance',['yes','no'].includes(profile.scopePalanharAttendance),profile.scopePalanharAttendance==='yes',null);
     }
 
+    if(scheme.id==='tn-dharmambal-remarriage'&&scheme.scopedScreening){
+        const bride=profile.scopeRemarriageBrideAge,groom=profile.scopeRemarriageGroomAge,when=profile.scopeRemarriageWindow;
+        check('scopeRemarriageBrideAge',['under18','twentyPlus'].includes(bride),bride==='twentyPlus',null);
+        check('scopeRemarriageGroomAge',['under21','twentyone39','over40'].includes(groom),groom==='twentyone39',null);
+        // Future marriage, unclear conflicting prior guidance and age boundaries stay unresolved.
+        check('scopeRemarriageWindow',['within','late'].includes(when),when==='within',null);
+    }
+    if(scheme.id==='tn-disability-maintenance'&&scheme.scopedScreening&&profile.scopeMaintCertificate==='yes'){
+        const group=profile.scopeMaintGroup, covered=['intellectual','dystrophyLeprosy','autism','state40','severe'];
+        check('scopeMaintGroup',covered.includes(group),covered.includes(group),null);
+        if(covered.includes(group)){
+            const field=group==='severe'?'scopeMaint75':'scopeMaint40',v=profile[field];
+            check(field,['below','above'].includes(v),v==='above',null);
+            if(['intellectual','dystrophyLeprosy','severe'].includes(group))check('scopeMaintRevenue',['yes','no'].includes(profile.scopeMaintRevenue),profile.scopeMaintRevenue==='no',null);
+        }
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];
