@@ -333,7 +333,7 @@ function officialCheckMessage(fields, lang, verification) {
 }
 
 function checkEligibility(profile, scheme, lang) {
-    const criteria = scheme.criteria;
+    const criteria = scheme.id==="tn-adw-occupational-tools" && profile.scopeADWToolChoice==="sewing" ? {...scheme.criteria,maxAge:45} : scheme.criteria;
     const reasons = [];
     const missingFields = [];
     let failed = false;
@@ -507,6 +507,43 @@ function checkEligibility(profile, scheme, lang) {
         if(profile.gender!=='female'){
             const value=profile.scopeADWHostelDistance,k=['yes','no'].includes(value);
             check('scopeADWHostelDistance',k,value==='yes',k&&value==='no'?detailMismatch[lang]||detailMismatch.en:null);
+        }
+    }
+
+    if(scheme.id==='tn-adw-phd'&&scheme.scopedScreening&&profile.scopePhdFullTime==='yes'){
+        const age=profile.age,known=Number.isInteger(age)&&age>=1&&age<=120;
+        const limit=profile.gender==='male'?50:profile.gender==='female'?55:null;
+        if(known&&limit)check('age',true,age<=limit,null);
+        else {
+            const value=profile.scopePhdAgeRule,k=['yes','no'].includes(value);
+            check('scopePhdAgeRule',k,value==='yes',k&&value==='no'?detailMismatch[lang]||detailMismatch.en:null);
+        }
+    }
+
+    if(scheme.id==='tn-adw-occupational-tools'&&scheme.scopedScreening&&profile.scopeADWCommunity==='yes'&&profile.scopeADWToolLivelihood==='yes'&&profile.scopeADWToolIncome==='yes'){
+        const tool=profile.scopeADWToolChoice,k=['sewing','ironing','none'].includes(tool);
+        check('scopeADWToolChoice',k,tool==='sewing'||tool==='ironing',null);
+        if(tool==='sewing'||tool==='ironing'){
+            if(tool==='sewing'){
+                const trained=profile.scopeADWSewingTraining;
+                check('scopeADWSewingTraining',['yes','no'].includes(trained),trained==='yes',null);
+            }
+            for(const [field,expected] of [['scopeADWToolOther','no'],['scopeADWToolRepeat','yes']]){
+                const val=profile[field];check(field,['yes','no'].includes(val),val===expected,null);
+            }
+        }
+    }
+    if(scheme.id==='tn-bc-welfare-hostels'&&scheme.scopedScreening&&profile.scopeBCHostelSeek==='yes'){
+        const rescued=profile.scopeBCHostelRescued,k=['yes','no'].includes(rescued);
+        // Both answers are valid; the statutory exception bypasses ordinary criteria.
+        check('scopeBCHostelRescued',k,k,null);
+        if(rescued==='no'){
+            for(const field of ['scopeBCHostelCourse','scopeBCHostelIncome']){
+                const val=profile[field];check(field,['yes','no'].includes(val),val==='yes',null);
+            }
+            if(profile.gender!=='female'){
+                const val=profile.scopeBCHostelDistance;check('scopeBCHostelDistance',['yes','no'].includes(val),val==='yes',null);
+            }
         }
     }
 

@@ -10591,5 +10591,170 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "நான்காம் வகுப்பு முதல் கல்லூரி வரை; பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை; 5 கி.மீ.க்கு மேல், மாணவிகள், பெற்றோர் இழந்தோர் அல்லது பெற்றோர் வேறு இடத்தில் பணிபுரிவதால் பாதுகாவலருடன் வாழ்வோர் விலக்கு. சமூக இட ஒதுக்கீடு 85/10/5; குழு தேர்வு.",
       "hi": "कक्षा चार से कॉलेज, माता-पिता की आय ₹2.5 लाख तक; दूरी 5 किमी से अधिक, छात्राएँ, अनाथ या माता-पिता के अन्यत्र काम के कारण अभिभावक के साथ रहने वालों को छूट। समुदाय सीट अनुपात 85/10/5; समिति चयन।"
     }
+  },
+  {
+    "scheme": "tn-adw-law-internship",
+    "id": "adw-law-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=18",
+    "section": "2026–27 policy note p13",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Final-year TN government law students from AD/ST/Christian AD, or separately 30 selected graduates of prior-year 3/5-year government law courses for High Court judge internship; current college notice controls selection.",
+      "ta": "தமிழ்நாடு அரசு சட்டக் கல்லூரி இறுதியாண்டு ஆதிதிராவிடர்/பழங்குடி/கிறித்தவ ஆதிதிராவிடர்; முந்தைய ஆண்டு 3/5 ஆண்டு சட்டப்படிப்பு முடித்த 30 தேர்ந்தெடுக்கப்பட்ட பட்டதாரிகளுக்கு தனி உயர்நீதிமன்றப் பயிற்சி. நடப்பு அறிவிப்பு உறுதி.",
+      "hi": "तमिलनाडु सरकारी विधि कॉलेज के अंतिम वर्ष के AD/ST/ईसाई AD छात्र, या पिछले वर्ष के 3/5 वर्षीय विधि डिग्री के 30 चयनित उच्च न्यायालय प्रशिक्षु; वर्तमान सूचना की पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-adw-phd",
+    "id": "adw-phd-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnadw.tn.gov.in/downloads/phd-go-72-2024-guidelines.pdf",
+    "section": "G.O.72 Annexure I pp4–6",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Full-time recognised TN PhD, AD/ST/Christian AD, family annual income ≤₹8 lakh, PG marks ≥55%; men ≤50 and women ≤55; within course duration or five years. No paid study or government employment. Concurrent awards cannot be retained; eligible scholar can choose one under refund procedure.",
+      "ta": "அங்கீகரிக்கப்பட்ட தமிழக முழுநேர முனைவர் படிப்பு, ஆதிதிராவிடர்/பழங்குடி/கிறித்தவ ஆதிதிராவிடர், குடும்ப வருமானம் ₹8 லட்சம் வரை, முதுநிலை 55% குறையாமல்; ஆண் 50, பெண் 55 வரை; படிப்பு காலத்திற்குள் அதிகபட்சம் 5 ஆண்டு. ஊதியப் படிப்பு/அரசுப் பணி இல்லை. இரு உதவித்தொகை ஒரே நேரத்தில் இல்லை; உரிய திருப்பிச் செலுத்தல் வழி.",
+      "hi": "मान्य तमिलनाडु पूर्णकालिक पीएचडी, AD/ST/ईसाई AD, आय ₹8 लाख तक, PG अंक ≥55%; पुरुष ≤50, महिला ≤55; अधिकतम पाँच वर्ष। वेतनयुक्त अध्ययन/सरकारी कर्मचारी नहीं। एक ही छात्रवृत्ति रखें, चयन और वापसी प्रक्रिया लागू।"
+    }
+  },
+  {
+    "scheme": "tn-tholkudi-fellowship",
+    "id": "tholkudi-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+    "section": "Eligibility conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "UG/PG/PhD/postdoctoral tribal-related studies; family income of parent, guardian or student ≤₹8 lakh. No general tribal-community-only claim or fixed intake assumed.",
+      "ta": "பழங்குடி தொடர்பான இளநிலை/முதுநிலை/முனைவர்/பிந்தைய ஆய்வு, பெற்றோர்/பாதுகாவலர்/மாணவர் குடும்ப வருமானம் ₹8 லட்சம் வரை. பொதுவான சமூக உதவித்தொகை அல்ல; நடப்பு காலம் உறுதி.",
+      "hi": "जनजातीय विषय में UG/PG/पीएचडी/पोस्टडॉक्टरल अध्ययन, माता-पिता/अभिभावक/छात्र परिवार आय ₹8 लाख तक; सामान्य समुदाय छात्रवृत्ति नहीं, आवेदन अवधि जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-overseas-scholarship",
+    "id": "overseas-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.tnadw.tn.gov.in/downloads/overseas-go-ms-105.pdf",
+    "section": "G.O.105 Annexure eligibility, age and income",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Overseas master’s or PhD offer at latest QS top 1000; age on 1 April selection year ≤35 for PG and ≤40 for PhD/research. Family income ≤₹12 lakh, with distinct ₹8 lakh slab; one award per family; official approval required.",
+      "ta": "சமீபத்திய QS முதல் 1000 வெளிநாட்டு நிறுவனத்தில் முதுநிலை அல்லது முனைவர் சேர்க்கை; தேர்வு ஆண்டு ஏப்ரல் 1 வயது முதுநிலை 35 வரை, ஆய்வு 40 வரை. குடும்ப வருமானம் ₹12 லட்சம் வரை, ₹8 லட்சம் தனி அடுக்கு; குடும்பத்திற்கு ஒன்று.",
+      "hi": "नवीनतम QS शीर्ष 1000 विदेश में मास्टर्स/पीएचडी प्रवेश; चयन वर्ष 1 अप्रैल आयु PG ≤35 और शोध ≤40। आय ₹12 लाख तक, ₹8 लाख अलग स्तर; परिवार में एक।"
+    }
+  },
+  {
+    "scheme": "sukanya-samriddhi",
+    "id": "ssa-guardian-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf",
+    "section": "2019 Gazette paragraph 3 and Form 1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Guardian opens account for resident Indian girl child under 10, one account for child and normally two girl children per family with documented first/second birth multiple-child exception. This is a savings account funded by deposits, not a cash grant.",
+      "ta": "இந்தியாவில் வசிக்கும் பத்து வயதுக்குக் குறைவான பெண் குழந்தைக்கு பாதுகாவலர் கணக்கு திறக்கிறார்; குழந்தைக்கு ஒரு கணக்கு, குடும்பத்தில் பொதுவாக இரு பெண் குழந்தைகள்; முதல்/இரண்டாம் பிறப்பில் பல குழந்தைகளுக்கான ஆவண விலக்கு. இது சேமிப்புக் கணக்கு; இலவச நிதி அல்ல.",
+      "hi": "निवासी भारतीय दस वर्ष से कम बच्ची के लिए अभिभावक खाता खोलता है; बच्ची का एक खाता, सामान्यतः परिवार में दो, पहले/दूसरे जन्म में बहु-जन्म के दस्तावेजी अपवाद। यह जमा आधारित बचत है, नकद अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "py-disability-scholarship",
+    "id": "py-student-disability-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://socwelfare.py.gov.in/award-scholarship-differently-abled-person-students",
+    "section": "2025 scheme eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Puducherry state scholarship: five years residence, age five or older, certified disability at least 40%, income limit ₹75,000. Full-time recognized Class I–PG/professional route under scheme rules. Not central NSP scholarship.",
+      "ta": "புதுச்சேரி மாநில உதவித்தொகை: ஐந்து ஆண்டு வசிப்பு, ஐந்து வயதுக்கு மேல், 40% அல்லது அதற்கு மேல் மாற்றுத்திறன், வருமானம் ₹75,000 வரை. அங்கீகரிக்கப்பட்ட முதல் வகுப்பு முதல் முதுநிலை படிப்பு. மத்திய NSP அல்ல.",
+      "hi": "पुदुचेरी राज्य छात्रवृत्ति: पाँच वर्ष निवास, आयु पाँच वर्ष या अधिक, प्रमाणित 40% दिव्यांगता, आय ₹75,000 तक। मान्य कक्षा I से PG/व्यावसायिक पाठ्यक्रम। केंद्रीय NSP नहीं।"
+    }
+  },
+  {
+    "scheme": "py-disability-aid",
+    "id": "py-disability-aid-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://socwelfare.py.gov.in/grant-financial-assistance-differently-abled-person",
+    "section": "Eligibility and disability categories",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Five years UT residence, no age minimum. Certified orthopaedic/hearing/visual disability ≥40% or separate officially assessed intellectual disability category; listed income limit ₹75,000. Separate 2007 income-ceiling removal exists for intellectual disability; verify application with welfare office rather than assuming or denying exemption.",
+      "ta": "ஐந்து ஆண்டு புதுச்சேரி வசிப்பு; வயது குறைந்தபட்சம் இல்லை. உடல்/காது/பார்வை 40% அல்லது அரசு மதிப்பிட்ட தனி அறிவுசார் மாற்றுத்திறன்; வருமானம் ₹75,000 வரை. 2007 தனி வருமான விலக்கு அலுவலகத்தில் உறுதி.",
+      "hi": "पाँच वर्ष निवास, न्यूनतम आयु नहीं। प्रमाणित अस्थि/श्रवण/दृष्टि ≥40% या आधिकारिक बौद्धिक दिव्यांगता; आय ₹75,000 तक। 2007 अलग आय सीमा छूट की पुष्टि कल्याण कार्यालय से करें।"
+    }
+  },
+  {
+    "scheme": "kl-kaivalya",
+    "id": "kaivalya-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://employment.kerala.gov.in/en/kaivalya/",
+    "section": "Self Employment Ventures",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Loan component eligibility only: disability, Kerala Employment Exchange registration, family income up to ₹2 lakh, age 21–60 per scheme page (charter says maximum 55; official checks 56–60). Close relative co-beneficiary possible; committee verifies enterprise. Coaching is separate.",
+      "ta": "கடன் பகுதிக்கு மட்டும்: மாற்றுத்திறன், கேரள வேலைவாய்ப்பு பதிவு, குடும்ப வருமானம் ₹2 லட்சம் வரை, திட்டப் பக்கம் 21–60 வயது, சாசனம் 55 வரை; 56–60 அலுவலக உறுதி. நெருங்கிய உறவினர் இணை பயனாளர் வழி, பயிற்சி தனி.",
+      "hi": "केवल ऋण भाग: दिव्यांगता, केरल रोजगार पंजीकरण, आय ₹2 लाख तक, योजना 21–60 और चार्टर अधिकतम 55; 56–60 आधिकारिक जाँच। निकट संबंधी सह-लाभार्थी हो सकता है; कोचिंग अलग।"
+    }
+  },
+  {
+    "scheme": "tn-adw-occupational-tools",
+    "id": "adw-tools-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+    "section": "Sewing and ironing eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Common AD/ST/Christian AD, poverty and stated ₹1 lakh income condition. Sewing ages 25–45 and training certificate; ironing ages 25–60 and no training requirement stated. For same requested tool no other-scheme receipt certificate; repeat after seven years, confirm local intake.",
+      "ta": "ஆதிதிராவிடர்/பழங்குடி/கிறித்தவ ஆதிதிராவிடர், வறுமை மற்றும் ₹1 லட்சம் வருமானம். தையல் 25–45, பயிற்சி சான்று; தேய்ப்பு பெட்டி 25–60, பயிற்சி குறிப்பிடவில்லை. வேறு திட்டத்தில் அதே கருவி பெறவில்லை, ஏழு ஆண்டுக்குப் பின்னர் மீண்டும்.",
+      "hi": "AD/ST/ईसाई AD, गरीबी और ₹1 लाख आय शर्त। सिलाई 25–45 और प्रशिक्षण प्रमाणपत्र; इस्त्री 25–60, प्रशिक्षण उल्लेख नहीं। अन्य योजना से वही उपकरण नहीं, सात वर्ष बाद पुनः दावा।"
+    }
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "bc-hostel-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/7",
+    "section": "School and college hostel criteria and special admissions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Classes IV–XII or diploma/UG/PG, parental annual income ≤₹2 lakh, distance over 8 km except girls. Rescued bonded child labour students have unconditional admission; special refugee and disability allocations and plantation-worker documentation exemptions are official. No blanket community exclusion.",
+      "ta": "4–12 வகுப்பு அல்லது டிப்ளோமா/இளநிலை/முதுநிலை, பெற்றோர் வருமானம் ₹2 லட்சம் வரை, 8 கி.மீ.க்கு மேல்; மாணவிகளுக்கு விலக்கு. மீட்கப்பட்ட கொத்தடிமைச் சிறுவர் நிபந்தனையின்றி சேர்க்கை; அகதி, மாற்றுத்திறன், தோட்டத் தொழிலாளர் ஆவண விலக்கு. சமூக முழு விலக்கு இல்லை.",
+      "hi": "कक्षा 4–12 या डिप्लोमा/UG/PG, माता-पिता आय ₹2 लाख तक, 8 किमी से अधिक दूरी, छात्राएँ छूट। बचाए गए बंधुआ बाल श्रमिकों का बिना शर्त प्रवेश; शरणार्थी, दिव्यांग और बागान परिवार के दस्तावेजी विशेष नियम। समुदाय का पूर्ण बहिष्कार नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-air-bed-support",
+    "id": "tn-airbed-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode district disability scheme row 38",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Screen the person needing the air bed: confined to bed due to spinal cord injury, valid UDID and registered Tamil Nadu disability welfare board membership. ₹6,000 purchase support, not a monthly allowance. Official assessment required.",
+      "ta": "காற்று மெத்தை தேவைப்படும் நபர் முதுகுத்தண்டு காயத்தால் படுக்கையில் இருக்க வேண்டும்; செல்லுபடியாகும் UDID மற்றும் தமிழ்நாடு மாற்றுத்திறனாளர் நல வாரிய பதிவு. ₹6,000 கொள்முதல் உதவி; மாதாந்திர உதவி அல்ல. அரசு உறுதி தேவை.",
+      "hi": "एयर बेड की जरूरत वाला व्यक्ति रीढ़ की चोट के कारण बिस्तर पर निर्भर, वैध UDID और तमिलनाडु दिव्यांग कल्याण बोर्ड सदस्यता। ₹6,000 खरीद सहायता, मासिक भत्ता नहीं। आधिकारिक पुष्टि जरूरी।"
+    }
   }
 ];

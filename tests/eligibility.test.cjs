@@ -68,8 +68,9 @@ test('known uncollected checks never produce a demo match', () => {
 
 test('guardian is not graded using the child age or gender', () => {
     const result = read('checkEligibility({age:32,gender:"male"}, VERIFIED_SCHEMES["sukanya-samriddhi"], "en")');
-    assert.equal(result.status, 'catalog_only');
+    assert.equal(result.status, 'need_more_info');
     assert.ok(result.unchecked_fields.includes('childAccount'));
+    assert.ok(result.missing_fields.includes('scopeSSAChildUnder10'));
 });
 
 test('Ayushman age 70 routes to the senior policy without an income requirement', () => {
@@ -373,7 +374,7 @@ test('Dec 24 worker, ADW and irrigation guides cannot infer eligibility', () => 
     for (const occupation of ['farmer','worker','student','retired']) {
         for (const id of ids) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:40,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,['tn-adw-funeral','tn-uwwb-family-pension','tn-uwwb-funeral'].includes(id)?'need_more_info':'catalog_only',id);
+            assert.equal(r.status,['tn-adw-funeral','tn-adw-occupational-tools','tn-uwwb-family-pension','tn-uwwb-funeral'].includes(id)?'need_more_info':'catalog_only',id);
             assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }
@@ -388,7 +389,7 @@ test('TABCEDCO loans and ADW hostel require verified scheme-specific criteria', 
     for(const id of ids) {
         for(const occupation of ['farmer','worker','student']) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:25,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,(id.startsWith('tn-tabcedco-')||['tn-yasasvi-prematric-girls','tn-adw-welfare-hostels'].includes(id))?'need_more_info':'catalog_only',id);
+            assert.equal(r.status,(id.startsWith('tn-tabcedco-')||['tn-yasasvi-prematric-girls','tn-adw-welfare-hostels','tn-bc-welfare-hostels'].includes(id))?'need_more_info':'catalog_only',id);
             assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }
@@ -404,7 +405,7 @@ test('TABCEDCO loans and ADW hostel require verified scheme-specific criteria', 
 test('tribal education guides preserve distinct criteria and no automatic match', () => {
     for (const id of ['tn-st-prematric','tn-st-girls-incentive','tn-adw-overseas-scholarship']) {
         const r=read(`checkEligibility({state:"Tamil Nadu",age:21,gender:"female",occupation:"student",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-        assert.equal(r.status,id==='tn-adw-overseas-scholarship'?'catalog_only':'need_more_info',id);
+        assert.equal(r.status,'need_more_info',id);
         assert.equal(r.profile_match,false,id);
     }
     assert.equal(read('findSchemeByName("tribal overseas scholarship").id'),'tn-adw-overseas-scholarship');
@@ -712,7 +713,7 @@ test('Kerala employment loan screening never guarantees bank sanction',()=>{
  assert.equal(check('kl-navajeevan',{...base,age:60}).status,'verify_official');
  assert.equal(check('kl-navajeevan',{...base,age:40}).status,'not_eligible');
  assert.equal(check('kl-saranya',base).status,'catalog_only');
- assert.equal(check('kl-kaivalya',base).status,'catalog_only');
+ assert.equal(check('kl-kaivalya',base).status,'need_more_info');
 });
 
 test('Karnataka schemes do not certify uncollected employment history, cards or conflicting loan conditions',()=>{

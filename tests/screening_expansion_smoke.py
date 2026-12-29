@@ -240,4 +240,42 @@ with sync_playwright() as p:
         dlg.locator("#scheme-check-answer").select_option(answers[field]);dlg.locator(".scheme-check-confirm").click()
     assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
     assert page.evaluate("analysisResults") is None
-    b.close();print("PASS ADW hostel: parental income and distance exemption, no community blanket exclusion or sanction claim")
+    page.close();print("PASS ADW hostel: parental income and distance exemption, no community blanket exclusion or sanction claim")
+    def catalogue_check(search):
+        page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+        page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+        page.goto(BASE,wait_until="domcontentloaded")
+        page.locator("#home-official-scheme > details > summary").click()
+        cat=page.locator("#local-scheme-catalog")
+        cat.locator("input[type=search]").fill(search)
+        assert cat.locator(".catalog-card").count()==1,search
+        cat.locator(".catalog-application-guide > summary").click()
+        cat.locator(".scheme-specific-check-button").click()
+        return page,page.locator("#scheme-specific-check[open]")
+    def answer_until_result(dialog,answers):
+        asked=[]
+        for _ in range(len(answers)+2):
+            question=dialog.locator(".scheme-check-question")
+            if not question.count(): break
+            field=question.get_attribute("data-field")
+            assert field in answers,(field,asked)
+            control=dialog.locator("#scheme-check-answer")
+            if field in ("age","income"):control.fill(str(answers[field]))
+            else:control.select_option(answers[field])
+            asked.append(field);dialog.locator(".scheme-check-confirm").click()
+        return asked,dialog.locator(".scheme-check-outcome").get_attribute("data-status")
+    page,dlg=catalogue_check("Sukanya Samriddhi")
+    ans={"scopeSSAGuardian":"yes","scopeSSAChildUnder10":"yes","scopeSSAExisting":"no","scopeSSAFamilyLimit":"yes","scopeSSAResident":"yes"}
+    asked,out=answer_until_result(dlg,ans)
+    assert set(asked)==set(ans) and out=="official",(asked,out)
+    assert "age" not in asked and "gender" not in asked and page.evaluate("analysisResults") is None
+    page.close();print("PASS Sukanya: child-specific guardian age facts, no applicant age/gender gate, no approval claim")
+    page,dlg=catalogue_check("ADW Free Sewing Machines and Ironing Boxes")
+    ans={"state":"Tamil Nadu","age":50,"scopeADWCommunity":"yes","scopeADWToolLivelihood":"yes","scopeADWToolIncome":"yes","scopeADWToolChoice":"sewing","scopeADWToolOther":"no","scopeADWToolRepeat":"yes"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched" and "scopeADWToolChoice" in asked and "scopeADWSewingTraining" not in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeADWToolChoice"]="ironing"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and "scopeADWSewingTraining" not in asked,(asked,out)
+    assert page.evaluate("analysisResults") is None
+    b.close();print("PASS ADW tools: choose sewing or ironing, narrower age only for sewing, training not required for ironing")

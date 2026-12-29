@@ -162,7 +162,7 @@ test('Kerala employment schemes distinguish individual, group, vulnerable and se
  assert.doesNotMatch(read('SCHEME_GUIDES["kl-kesru"].documents.en.join(" ")'),/partnership/);
  assert.match(read('SCHEME_GUIDES["kl-kasp"].documents.en.join(" ")'),/alternative accepted government/);
  assert.equal(read('VERIFIED_SCHEMES["kl-saranya"].browseOnly'),true);
- assert.equal(read('VERIFIED_SCHEMES["kl-kaivalya"].browseOnly'),true);
+ assert.equal(read('VERIFIED_SCHEMES["kl-kaivalya"].browseOnly'),false);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="kl-kaivalya-age-conflict").summary.en'),/21–55.*21–60/);
 });
 
@@ -323,7 +323,7 @@ test('ADW scholarships retain distinct documents, current law notice and conserv
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-adw-higher-special','tn-adw-skill-voucher'].includes(id),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),false,id);
  }
  assert.match(read('SCHEME_GUIDES["tn-adw-higher-special"].documents.en.join(" ")'),/hostel residence/);
  assert.match(read('SCHEME_GUIDES["tn-adw-law-internship"].documents.en.join(" ")'),/Internship joining/);
@@ -339,7 +339,7 @@ test('disability maintenance, caregiver, air-bed, education and reader guidance 
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-visual-reader-allowance','tn-high-support-caregiver'].includes(id));
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-visual-reader-allowance','tn-high-support-caregiver','tn-air-bed-support'].includes(id));
  }
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-disability-maintenance-conflict").summary.en'),/inclusive thresholds/);
  assert.match(read('SCHEME_GUIDES["tn-disability-maintenance"].documents.en.join(" ")'),/joint bank passbook/);
@@ -357,7 +357,7 @@ test('farmer, funeral, livelihood-tool and accident evidence keeps forms, docume
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=5,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-uzhavar-incapacity','tn-uzhavar-dependent-education','tn-adw-funeral'].includes(id));
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-uzhavar-incapacity','tn-uzhavar-dependent-education','tn-adw-funeral','tn-adw-occupational-tools'].includes(id));
  }
  assert.match(read('SCHEME_GUIDES["tn-uzhavar-incapacity"].documents.en.join(" ")'),/Government Medical Officer/);
  assert.match(read('SCHEME_GUIDES["tn-uzhavar-dependent-education"].apply.en.join(" ")'),/six months/);
@@ -408,7 +408,7 @@ test('education and transport retrieval distinguishes closed intake, fee receipt
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.ok(rows.length>=4,id);assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-bc-premier-institution','tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-yasasvi-prematric-girls'].includes(id),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-tholkudi-fellowship','tn-bc-premier-institution','tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-yasasvi-prematric-girls'].includes(id),id);
  }
  assert.match(read('VERIFIED_SCHEMES["tn-bc-premier-institution"].description.en'),/30 Nov 2026 have passed.*15 Jan 2027/);
  assert.match(read('SCHEME_GUIDES["tn-bc-premier-institution"].documents.en.join(" ")'),/2021–22.*2026–27/);
@@ -472,15 +472,15 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('forty-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('fifty-two newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,41);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),110);
+ assert.equal(Object.keys(rules).length,52);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),121);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(sourceRows.length,id);assert.ok(scheme.verify.includes('sourceRules'),id);
-  const base={age:scheme.criteria.minAge||19,state:scheme.criteria.state==='kerala'?'Kerala':'Tamil Nadu',gender:'female',occupation:scheme.criteria.occupation?.[0]||'other',annualFamilyIncome:50000};
+  const base={age:scheme.criteria.minAge||19,state:scheme.criteria.state==='kerala'?'Kerala':scheme.criteria.state==='puducherry'?'Puducherry':'Tamil Nadu',gender:'female',occupation:scheme.criteria.occupation?.[0]||'other',annualFamilyIncome:50000};
   for(const lang of ['en','ta','hi']){
    const assess=p=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
    const omitted=assess(base);assert.equal(omitted.status,'need_more_info',id);assert.equal(omitted.eligible,false,id);
@@ -493,8 +493,9 @@ test('forty-one newly screenable records require all stated facts, never treat u
     const unknown=assess({...base,...expected,[field]:'unsure'});
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
-   const yes=assess({...base,...expected,...(id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:{})});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
-   assert.equal(assess({...base,...expected,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,id==='vidiyal-payanam'?'verify_official':'not_eligible',id);
+   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:{};
+   const yes=assess({...base,...expected,...extra});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
+   assert.equal(assess({...base,...expected,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(id==='vidiyal-payanam'||!scheme.criteria.state)?'verify_official':'not_eligible',id);
   }
  }
  // Different income subjects do not become interchangeable; neither is gender nor age a substitute for class.
@@ -523,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,94);
+ assert.equal(Object.keys(fields).length,131);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -712,5 +713,50 @@ test('regional pension and hostel questions distinguish household, parental and 
   const premier={...host,annualFamilyIncome:250000,bcCommunity:'yes',scopePremierNative:'yes',scopePremierUGPG:'yes',scopePremierOtherScholarship:'yes'};
   assert.equal(assess('tn-bc-premier-institution',premier,lang).status,'not_eligible');
   assert.equal(assess('tn-bc-premier-institution',{...premier,scopePremierOtherScholarship:'no'},lang).status,'verify_official');
+ }
+});
+
+test('advanced studies and child savings screen the correct person, age date and scholarship conditions',()=>{
+ const assess=(id,p,lang)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+ for(const lang of ['en','ta','hi']){
+  const phd={state:'Tamil Nadu',gender:'male',age:50,occupation:'other',annualFamilyIncome:800000,scopeADWCommunity:'yes',scopePhdFullTime:'yes',scopePhdPG55:'yes',scopePhdPaidStudy:'no',scopePhdStudyPeriod:'yes'};
+  assert.equal(assess('tn-adw-phd',phd,lang).status,'verify_official');
+  assert.equal(assess('tn-adw-phd',{...phd,age:51},lang).status,'not_eligible');
+  assert.equal(assess('tn-adw-phd',{...phd,gender:'female',age:55},lang).status,'verify_official');
+  assert.equal(assess('tn-adw-phd',{...phd,scopePhdPaidStudy:'yes'},lang).status,'not_eligible');
+  const overseas={state:'Tamil Nadu',occupation:'unemployed',gender:'male',age:35,annualFamilyIncome:1200000,scopeADWCommunity:'yes',scopeOverseasOffer:'yes',scopeOverseasQS:'yes',scopeOverseasAge:'yes',scopeOverseasFamilyAward:'no'};
+  assert.equal(assess('tn-adw-overseas-scholarship',overseas,lang).status,'verify_official');
+  assert.equal(assess('tn-adw-overseas-scholarship',{...overseas,annualFamilyIncome:1200001},lang).status,'not_eligible');
+  assert.equal(assess('tn-adw-overseas-scholarship',{...overseas,scopeOverseasAge:'no'},lang).status,'not_eligible');
+  const ssa={age:42,gender:'male',scopeSSAGuardian:'yes',scopeSSAChildUnder10:'yes',scopeSSAExisting:'no',scopeSSAFamilyLimit:'yes',scopeSSAResident:'yes'};
+  assert.equal(assess('sukanya-samriddhi',ssa,lang).status,'verify_official');
+  assert.equal(assess('sukanya-samriddhi',{...ssa,scopeSSAChildUnder10:'no'},lang).status,'not_eligible');
+  assert.equal(assess('sukanya-samriddhi',{...ssa,scopeSSAExisting:'yes'},lang).status,'not_eligible');
+  assert.equal(assess('sukanya-samriddhi',{...ssa,scopeSSAChildUnder10:null},lang).status,'need_more_info');
+ }
+});
+
+test('tool routes, rescued hostel student and disability assistance use exact branches without automatic approval',()=>{
+ const assess=(id,p,lang)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+ for(const lang of ['en','ta','hi']){
+  const tool={state:'Tamil Nadu',age:50,scopeADWCommunity:'yes',scopeADWToolLivelihood:'yes',scopeADWToolIncome:'yes',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'};
+  assert.equal(assess('tn-adw-occupational-tools',tool,lang).status,'need_more_info');
+  let sewing=assess('tn-adw-occupational-tools',{...tool,scopeADWToolChoice:'sewing',scopeADWSewingTraining:'yes'},lang);
+  assert.equal(sewing.status,'not_eligible');assert.equal(sewing.criterion_results.filter(r=>r.field==='age').length,1);
+  assert.equal(assess('tn-adw-occupational-tools',{...tool,scopeADWToolChoice:'ironing'},lang).status,'verify_official');
+  assert.equal(assess('tn-adw-occupational-tools',{...tool,age:40,scopeADWToolChoice:'sewing'},lang).status,'need_more_info');
+  assert.equal(assess('tn-adw-occupational-tools',{...tool,age:40,scopeADWToolChoice:'sewing',scopeADWSewingTraining:'yes'},lang).status,'verify_official');
+  assert.equal(assess('tn-adw-occupational-tools',{...tool,scopeADWToolChoice:'ironing',scopeADWToolRepeat:'no'},lang).status,'not_eligible');
+  const hostel={state:'Tamil Nadu',scopeBCHostelSeek:'yes',scopeBCHostelRescued:'yes'};
+  assert.equal(assess('tn-bc-welfare-hostels',hostel,lang).status,'verify_official');
+  assert.equal(assess('tn-bc-welfare-hostels',{...hostel,scopeBCHostelRescued:'no'},lang).status,'need_more_info');
+  assert.equal(assess('tn-bc-welfare-hostels',{...hostel,scopeBCHostelRescued:'no',scopeBCHostelCourse:'yes',scopeBCHostelIncome:'yes',gender:'female'},lang).status,'verify_official');
+  const py={state:'Puducherry',age:5,scopePYResidence5:'yes',scopePYStudentIncome:'yes',scopePYDisabilityStudy:'yes',scopeDisability40:'yes'};
+  assert.equal(assess('py-disability-scholarship',py,lang).status,'verify_official');
+  assert.equal(assess('py-disability-scholarship',{...py,age:4},lang).status,'not_eligible');
+  assert.equal(assess('py-disability-aid',{...py,scopePYDisabilityAidProof:'yes',scopePYAidIncome:'yes'},lang).status,'verify_official');
+  const bed={state:'Tamil Nadu',age:42,occupation:'worker',scopeAirBedSpinal:'yes',scopeAirBedUDID:'yes',scopeAirBedBoard:'yes'};
+  assert.equal(assess('tn-air-bed-support',bed,lang).status,'verify_official');
+  assert.equal(assess('tn-air-bed-support',{...bed,scopeAirBedBoard:'no'},lang).status,'not_eligible');
  }
 });

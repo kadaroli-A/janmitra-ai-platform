@@ -2941,3 +2941,578 @@ Object.assign(SCOPED_RULE_SCHEMES,{
 for(const id of ["kl-widow-pension", "kl-disability-pension", "kl-unmarried-women-pension", "kl-agricultural-labour-pension", "tn-vetri-thozhil-munaivor", "tn-bc-premier-institution", "tn-adw-welfare-hostels"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}
 VERIFIED_SCHEMES["tn-adw-welfare-hostels"].criteria={state:"tamil_nadu"};
 VERIFIED_SCHEMES["tn-adw-welfare-hostels"].description={"en": "Class IV through college, parental income up to ₹2.5 lakh. Over 5 km distance except girl students, students who lost parents or live with a guardian because parents work elsewhere; official community allocation and vacancies apply.", "ta": "நான்காம் வகுப்பு முதல் கல்லூரி வரை; பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை. 5 கி.மீ.க்கு மேல்; மாணவிகள், பெற்றோர் இழந்தோர், பெற்றோர் வேறிடத்தில் பணிபுரிவதால் பாதுகாவலருடன் வாழ்வோருக்கு விலக்கு. அரசு இட ஒதுக்கீடு, காலியிடம் பொருந்தும்.", "hi": "कक्षा चार से कॉलेज, माता-पिता की आय ₹2.5 लाख तक। दूरी 5 किमी से अधिक; छात्राएँ, माता-पिता खो चुके या उनके अन्यत्र काम के कारण अभिभावक के साथ रहने वालों को छूट। आधिकारिक सीट आवंटन व रिक्तियाँ लागू।"};
+
+// Additional higher education and child savings screening.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeLawRoute": {
+    "label": {
+      "en": "Final-year Government law or selected recent graduate route",
+      "ta": "அரசு சட்டக் கல்லூரி இறுதியாண்டு அல்லது தேர்ந்தெடுக்கப்பட்ட பட்டதாரி வழி",
+      "hi": "सरकारी विधि अंतिम वर्ष या चयनित हालिया स्नातक"
+    },
+    "q": {
+      "en": "Are you in the final year of a Tamil Nadu Government law college, or did you complete its 3 or 5 year law degree last year and were selected for a High Court judge internship?",
+      "ta": "தமிழ்நாடு அரசு சட்டக் கல்லூரியின் இறுதி ஆண்டில் படிக்கிறீர்களா, அல்லது கடந்த ஆண்டு அதன் 3 அல்லது 5 ஆண்டு சட்டப் பட்டம் முடித்து உயர்நீதிமன்ற நீதிபதி பயிற்சிக்குத் தேர்வாகியுள்ளீர்களா?",
+      "hi": "क्या आप तमिलनाडु सरकारी विधि कॉलेज के अंतिम वर्ष में हैं, या पिछले वर्ष 3 या 5 वर्षीय विधि डिग्री पूरी कर उच्च न्यायालय न्यायाधीश इंटर्नशिप के लिए चयनित हुए हैं?"
+    },
+    "scoped": true
+  },
+  "scopePhdFullTime": {
+    "label": {
+      "en": "Full-time PhD in recognised TN institution",
+      "ta": "அங்கீகரிக்கப்பட்ட தமிழக நிறுவனத்தில் முழுநேர முனைவர் படிப்பு",
+      "hi": "मान्य तमिलनाडु संस्थान में पूर्णकालिक पीएचडी"
+    },
+    "q": {
+      "en": "Are you registered for a full-time PhD in a recognized Tamil Nadu educational institution?",
+      "ta": "தமிழ்நாட்டின் அங்கீகரிக்கப்பட்ட கல்வி நிறுவனத்தில் முழுநேர முனைவர் படிப்பில் பதிவு பெற்றுள்ளீர்களா?",
+      "hi": "क्या आप मान्य तमिलनाडु शिक्षण संस्थान में पूर्णकालिक पीएचडी के लिए पंजीकृत हैं?"
+    },
+    "scoped": true
+  },
+  "scopePhdPG55": {
+    "label": {
+      "en": "At least 55% in master’s degree",
+      "ta": "முதுநிலைப் படிப்பில் குறைந்தது 55%",
+      "hi": "स्नातकोत्तर में कम से कम 55 प्रतिशत"
+    },
+    "q": {
+      "en": "Did you pass your postgraduate degree with at least 55 percent marks?",
+      "ta": "முதுநிலைப் பட்டப்படிப்பில் குறைந்தது 55 சதவீத மதிப்பெண் பெற்றீர்களா?",
+      "hi": "क्या आपने स्नातकोत्तर डिग्री कम से कम 55 प्रतिशत अंकों के साथ उत्तीर्ण की?"
+    },
+    "scoped": true
+  },
+  "scopePhdPaidStudy": {
+    "label": {
+      "en": "No paid course or government employment",
+      "ta": "ஊதியப் படிப்பு அல்லது அரசுப் பணி இல்லை",
+      "hi": "वेतनयुक्त अध्ययन या सरकारी सेवा नहीं"
+    },
+    "q": {
+      "en": "Are you studying with a salary or stipend from the institution, or employed as a government employee even on unpaid leave?",
+      "ta": "கல்வி நிறுவனத்தில் ஊதியம் அல்லது ஊக்கத்தொகையுடன் படிக்கிறீர்களா, அல்லது சம்பளமில்லா விடுப்பில் இருந்தாலும் அரசு ஊழியரா?",
+      "hi": "क्या आप संस्थान से वेतन या वजीफा लेकर अध्ययन कर रहे हैं, या अवैतनिक अवकाश पर भी सरकारी कर्मचारी हैं?"
+    },
+    "scoped": true
+  },
+  "scopePhdStudyPeriod": {
+    "label": {
+      "en": "Within course duration, at most five years",
+      "ta": "படிப்பு காலத்திற்குள் அதிகபட்சம் ஐந்து ஆண்டுகள்",
+      "hi": "पाठ्यक्रम अवधि में अधिकतम पाँच वर्ष"
+    },
+    "q": {
+      "en": "Is your PhD still within the university-approved course duration and no more than five years?",
+      "ta": "உங்கள் முனைவர் படிப்பு பல்கலைக்கழக அனுமதி காலத்திற்குள்ளும் அதிகபட்சம் ஐந்து ஆண்டுகளுக்குள்ளும் உள்ளதா?",
+      "hi": "क्या आपकी पीएचडी विश्वविद्यालय द्वारा अनुमोदित अवधि में और अधिकतम पाँच वर्ष के भीतर है?"
+    },
+    "scoped": true
+  },
+  "scopePhdAgeRule": {
+    "label": {
+      "en": "Published age condition",
+      "ta": "வெளியிடப்பட்ட வயது நிபந்தனை",
+      "hi": "प्रकाशित आयु शर्त"
+    },
+    "q": {
+      "en": "Do you meet the published age limit, up to 50 for men or 55 for women? If another category, confirm with ADW and choose not sure.",
+      "ta": "ஆண்களுக்கு 50 வரை, பெண்களுக்கு 55 வரை என்ற வயது வரம்பு பொருந்துகிறதா? மற்ற பிரிவெனில் ADWவில் உறுதி செய்து தெரியவில்லை எனத் தேர்வு செய்யுங்கள்.",
+      "hi": "क्या आप प्रकाशित आयु सीमा, पुरुषों के लिए 50 या महिलाओं के लिए 55 तक, पूरी करते हैं? अन्य श्रेणी हो तो विभाग से पूछें और निश्चित नहीं चुनें।"
+    },
+    "scoped": true
+  },
+  "scopeTribalResearch": {
+    "label": {
+      "en": "Research or higher studies in tribal subjects",
+      "ta": "பழங்குடி தொடர்பான ஆய்வு அல்லது உயர்கல்வி",
+      "hi": "जनजातीय विषय में शोध या उच्च अध्ययन"
+    },
+    "q": {
+      "en": "Are you pursuing UG, PG, PhD or postdoctoral research in a tribal-related subject?",
+      "ta": "பழங்குடி தொடர்பான பாடத்தில் இளநிலை, முதுநிலை, முனைவர் அல்லது முனைவருக்குப் பிந்தைய ஆய்வு செய்கிறீர்களா?",
+      "hi": "क्या आप जनजातीय विषय में UG, PG, पीएचडी या पोस्टडॉक्टरल शोध कर रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeOverseasOffer": {
+    "label": {
+      "en": "Overseas master’s or PhD offer",
+      "ta": "வெளிநாட்டு முதுநிலை அல்லது முனைவர் சேர்க்கை",
+      "hi": "विदेशी मास्टर्स या पीएचडी प्रवेश"
+    },
+    "q": {
+      "en": "Have you received an offer or admission for a master’s or PhD course abroad?",
+      "ta": "வெளிநாட்டில் முதுநிலை அல்லது முனைவர் படிப்புக்கான சேர்க்கைக் கடிதம் கிடைத்துள்ளதா?",
+      "hi": "क्या आपको विदेश में मास्टर्स या पीएचडी का प्रस्ताव या प्रवेश मिला है?"
+    },
+    "scoped": true
+  },
+  "scopeOverseasQS": {
+    "label": {
+      "en": "University in latest QS top 1000",
+      "ta": "சமீபத்திய QS தரவரிசை முதல் 1000",
+      "hi": "नवीनतम QS शीर्ष 1000 विश्वविद्यालय"
+    },
+    "q": {
+      "en": "Is your foreign university in the latest QS global top 1000 ranking?",
+      "ta": "உங்கள் வெளிநாட்டுப் பல்கலைக்கழகம் சமீபத்திய QS உலகத் தரவரிசையில் முதல் 1000 இடங்களுக்குள் உள்ளதா?",
+      "hi": "क्या आपका विदेशी विश्वविद्यालय नवीनतम QS विश्व शीर्ष 1000 में है?"
+    },
+    "scoped": true
+  },
+  "scopeOverseasAge": {
+    "label": {
+      "en": "Age on April 1 of selection year",
+      "ta": "தேர்வு ஆண்டின் ஏப்ரல் 1 வயது",
+      "hi": "चयन वर्ष की 1 अप्रैल को आयु"
+    },
+    "q": {
+      "en": "On April 1 of your selection year, are you 35 or younger for a master’s course, or 40 or younger for PhD or research?",
+      "ta": "தேர்வு ஆண்டின் ஏப்ரல் 1 அன்று முதுநிலைக்கு 35 வயது அல்லது அதற்குக் குறைவா, அல்லது முனைவர் ஆய்வுக்கு 40 வயது அல்லது குறைவா?",
+      "hi": "चयन वर्ष की 1 अप्रैल को मास्टर्स के लिए 35 या कम, या पीएचडी/शोध के लिए 40 या कम आयु है?"
+    },
+    "scoped": true
+  },
+  "scopeSSAGuardian": {
+    "label": {
+      "en": "Parent or legal guardian",
+      "ta": "பெற்றோர் அல்லது சட்டப்பூர்வ பாதுகாவலர்",
+      "hi": "माता-पिता या कानूनी अभिभावक"
+    },
+    "q": {
+      "en": "Are you the girl child’s parent or legal guardian opening the account?",
+      "ta": "கணக்கைத் திறக்கும் பெண் குழந்தையின் பெற்றோர் அல்லது சட்டப்பூர்வ பாதுகாவலரா?",
+      "hi": "क्या आप खाता खोलने वाले बच्ची के माता-पिता या कानूनी अभिभावक हैं?"
+    },
+    "scoped": true
+  },
+  "scopeSSAChildUnder10": {
+    "label": {
+      "en": "Girl child under ten",
+      "ta": "பத்து வயதுக்குக் குறைவான பெண் குழந்தை",
+      "hi": "दस वर्ष से कम आयु की बच्ची"
+    },
+    "q": {
+      "en": "Is the girl child under ten years old on the account-opening date?",
+      "ta": "கணக்கு திறக்கும் நாளில் பெண் குழந்தையின் வயது பத்துக்கு குறைவா?",
+      "hi": "क्या खाता खोलने की तारीख को बच्ची दस वर्ष से कम आयु की है?"
+    },
+    "scoped": true
+  },
+  "scopeSSAExisting": {
+    "label": {
+      "en": "No existing SSA for the same child",
+      "ta": "அதே குழந்தைக்கு ஏற்கெனவே SSA இல்லை",
+      "hi": "उसी बच्ची के नाम मौजूदा SSA नहीं"
+    },
+    "q": {
+      "en": "Does this girl child already have a Sukanya Samriddhi account?",
+      "ta": "இந்தப் பெண் குழந்தைக்கு ஏற்கெனவே சுகன்யா சம்ரித்தி கணக்கு உள்ளதா?",
+      "hi": "क्या इस बच्ची का पहले से सुकन्या समृद्धि खाता है?"
+    },
+    "scoped": true
+  },
+  "scopeSSAFamilyLimit": {
+    "label": {
+      "en": "Family account limit or multiple-birth exception",
+      "ta": "குடும்ப கணக்கு வரம்பு அல்லது பல குழந்தைப் பிறப்பு விலக்கு",
+      "hi": "परिवार खाता सीमा या बहु-जन्म छूट"
+    },
+    "q": {
+      "en": "Would this be at most the second eligible girl child’s account in the family, or does the official multiple-birth exception apply?",
+      "ta": "இது குடும்பத்தின் அதிகபட்ச இரண்டாவது பெண் குழந்தைக் கணக்கா, அல்லது பல குழந்தைப் பிறப்புக்கான அரசு விலக்கு பொருந்துகிறதா?",
+      "hi": "क्या यह परिवार में अधिकतम दूसरी पात्र बच्ची का खाता होगा, या आधिकारिक बहु-जन्म अपवाद लागू है?"
+    },
+    "scoped": true
+  },
+  "scopeSSAResident": {
+    "label": {
+      "en": "Resident Indian citizen, guardian and child",
+      "ta": "பாதுகாவலரும் குழந்தையும் இந்தியாவில் வசிக்கும் குடிமக்கள்",
+      "hi": "अभिभावक और बच्ची निवासी भारतीय नागरिक"
+    },
+    "q": {
+      "en": "Are both you and the girl child resident citizens of India?",
+      "ta": "நீங்களும் பெண் குழந்தையும் இந்தியாவில் வசிக்கும் இந்தியக் குடிமக்களா?",
+      "hi": "क्या आप और बच्ची दोनों भारत के निवासी नागरिक हैं?"
+    },
+    "scoped": true
+  },
+  "scopeOverseasFamilyAward": {
+    "label": {
+      "en": "Only one overseas scholarship recipient per family",
+      "ta": "குடும்பத்தில் ஒருவருக்கு மட்டுமே வெளிநாட்டு உதவித்தொகை",
+      "hi": "परिवार में केवल एक विदेशी छात्रवृत्ति लाभार्थी"
+    },
+    "q": {
+      "en": "Has another person in your family already received this overseas scholarship?",
+      "ta": "உங்கள் குடும்பத்தில் வேறொருவர் இந்த வெளிநாட்டு கல்வி உதவித்தொகையை ஏற்கெனவே பெற்றுள்ளாரா?",
+      "hi": "क्या आपके परिवार में किसी अन्य व्यक्ति को यह विदेशी छात्रवृत्ति पहले मिल चुकी है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-adw-law-internship": {
+    "scopeADWCommunity": "yes",
+    "scopeLawRoute": "yes"
+  },
+  "tn-adw-phd": {
+    "scopeADWCommunity": "yes",
+    "scopePhdFullTime": "yes",
+    "scopePhdPG55": "yes",
+    "scopePhdPaidStudy": "no",
+    "scopePhdStudyPeriod": "yes"
+  },
+  "tn-tholkudi-fellowship": {
+    "scopeTribalResearch": "yes"
+  },
+  "tn-adw-overseas-scholarship": {
+    "scopeADWCommunity": "yes",
+    "scopeOverseasOffer": "yes",
+    "scopeOverseasQS": "yes",
+    "scopeOverseasAge": "yes",
+    "scopeOverseasFamilyAward": "no"
+  },
+  "sukanya-samriddhi": {
+    "scopeSSAGuardian": "yes",
+    "scopeSSAChildUnder10": "yes",
+    "scopeSSAExisting": "no",
+    "scopeSSAFamilyLimit": "yes",
+    "scopeSSAResident": "yes"
+  }
+});
+for(const id of ["tn-adw-law-internship", "tn-adw-phd", "tn-tholkudi-fellowship", "tn-adw-overseas-scholarship", "sukanya-samriddhi"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verify:[...new Set([...(s.verify||[]),"sourceRules"])],verifiedOn:"2026-12-29"});}
+for(const id of ["tn-adw-law-internship","tn-adw-phd","tn-tholkudi-fellowship","tn-adw-overseas-scholarship"]){delete VERIFIED_SCHEMES[id].criteria.occupation;}
+VERIFIED_SCHEMES["tn-adw-overseas-scholarship"].criteria.maxAnnualIncome=1200000;
+
+// Disability, livelihood tools and hostel routes; avoid universal eligibility assumptions.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopePYResidence5": {
+    "label": {
+      "en": "Five years of Puducherry residence",
+      "ta": "புதுச்சேரியில் ஐந்து ஆண்டு வசிப்பு",
+      "hi": "पुदुचेरी में पाँच वर्ष निवास"
+    },
+    "q": {
+      "en": "Have you lived in the Union Territory of Puducherry for at least five years?",
+      "ta": "புதுச்சேரி ஒன்றியப் பிரதேசத்தில் குறைந்தது ஐந்து ஆண்டுகள் வசித்துள்ளீர்களா?",
+      "hi": "क्या आप पुदुचेरी केंद्र शासित प्रदेश में कम से कम पाँच वर्ष रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopePYStudentIncome": {
+    "label": {
+      "en": "Income not over ₹75,000",
+      "ta": "வருமானம் ₹75,000க்கு மிகாமல்",
+      "hi": "आय ₹75,000 से अधिक नहीं"
+    },
+    "q": {
+      "en": "Is your parents’ or guardian’s annual income within the published ₹75,000 limit?",
+      "ta": "உங்கள் பெற்றோர் அல்லது பாதுகாவலரின் ஆண்டு வருமானம் வெளியிடப்பட்ட ₹75,000 வரம்புக்குள் உள்ளதா?",
+      "hi": "क्या आपके माता-पिता या अभिभावक की सालाना आय प्रकाशित ₹75,000 सीमा के अंदर है?"
+    },
+    "scoped": true
+  },
+  "scopePYDisabilityStudy": {
+    "label": {
+      "en": "Recognized full-time Class I through PG course",
+      "ta": "அங்கீகரிக்கப்பட்ட முழுநேர முதல் வகுப்பு முதல் முதுநிலை படிப்பு",
+      "hi": "मान्य पूर्णकालिक कक्षा एक से PG पाठ्यक्रम"
+    },
+    "q": {
+      "en": "Are you a full-time student in a recognized course from Class I through postgraduate or professional studies?",
+      "ta": "அங்கீகரிக்கப்பட்ட முதல் வகுப்பு முதல் முதுநிலை அல்லது தொழில்முறை படிப்பு வரை முழுநேர மாணவரா?",
+      "hi": "क्या आप मान्य कक्षा एक से स्नातकोत्तर या व्यावसायिक पाठ्यक्रम के पूर्णकालिक छात्र हैं?"
+    },
+    "scoped": true
+  },
+  "scopePYDisabilityAidProof": {
+    "label": {
+      "en": "Covered disability certified by authority",
+      "ta": "அரசால் உறுதிசெய்யப்பட்ட பொருந்தும் மாற்றுத்திறன்",
+      "hi": "अधिकृत प्रमाणित पात्र दिव्यांगता"
+    },
+    "q": {
+      "en": "Does your official certificate show at least 40 percent orthopaedic, hearing or visual disability, or the separately eligible intellectual disability category?",
+      "ta": "அரசு சான்றில் குறைந்தது 40 சதவீத உடல், செவித்திறன் அல்லது பார்வை மாற்றுத்திறன் அல்லது தனியாகத் தகுதியான அறிவுசார் மாற்றுத்திறன் உள்ளதா?",
+      "hi": "क्या आपके आधिकारिक प्रमाणपत्र में कम से कम 40 प्रतिशत अस्थि, श्रवण या दृष्टि दिव्यांगता, या अलग पात्र बौद्धिक दिव्यांगता श्रेणी है?"
+    },
+    "scoped": true
+  },
+  "scopePYAidIncome": {
+    "label": {
+      "en": "Income within ₹75,000 or confirmed exemption",
+      "ta": "வருமானம் ₹75,000 வரை அல்லது உறுதிசெய்த விலக்கு",
+      "hi": "आय ₹75,000 तक या पुष्ट छूट"
+    },
+    "q": {
+      "en": "Is your annual income within ₹75,000, or has the Puducherry welfare office confirmed an income-limit exemption for you?",
+      "ta": "உங்கள் ஆண்டு வருமானம் ₹75,000 வரை உள்ளதா, அல்லது புதுச்சேரி நல அலுவலகம் வருமான வரம்பு விலக்கை உறுதிசெய்துள்ளதா?",
+      "hi": "क्या आपकी सालाना आय ₹75,000 तक है, या पुदुचेरी कल्याण कार्यालय ने आय सीमा से छूट की पुष्टि की है?"
+    },
+    "scoped": true
+  },
+  "scopeKeralaExchange": {
+    "label": {
+      "en": "Kerala Employment Exchange registration",
+      "ta": "கேரள வேலைவாய்ப்பு அலுவலகப் பதிவு",
+      "hi": "केरल रोजगार कार्यालय पंजीकरण"
+    },
+    "q": {
+      "en": "Are you registered with a Kerala Employment Exchange?",
+      "ta": "கேரள வேலைவாய்ப்பு அலுவலகத்தில் பதிவு பெற்றுள்ளீர்களா?",
+      "hi": "क्या आप केरल रोजगार कार्यालय में पंजीकृत हैं?"
+    },
+    "scoped": true
+  },
+  "scopeKaivalyaLoan": {
+    "label": {
+      "en": "Seeking Kaivalya self-employment loan",
+      "ta": "கைவல்யா சுயதொழில் கடன் கோரிக்கை",
+      "hi": "कैवल्य स्वरोजगार ऋण आवेदन"
+    },
+    "q": {
+      "en": "Are you seeking Kaivalya self-employment loan assistance? For training or coaching alone, use official guidance below.",
+      "ta": "கைவல்யா சுயதொழில் கடன் உதவி கோருகிறீர்களா? பயிற்சி அல்லது தேர்வு பயிற்சிக்கு கீழுள்ள அரசு வழிகாட்டியைப் பாருங்கள்.",
+      "hi": "क्या आप कैवल्य स्वरोजगार ऋण चाहते हैं? केवल प्रशिक्षण या कोचिंग के लिए नीचे आधिकारिक मार्गदर्शन देखें।"
+    },
+    "scoped": true
+  },
+  "scopeADWToolLivelihood": {
+    "label": {
+      "en": "Seeking tool for livelihood",
+      "ta": "வாழ்வாதாரத்திற்கான கருவி",
+      "hi": "आजीविका के लिए उपकरण"
+    },
+    "q": {
+      "en": "Are you seeking a free occupational tool for self-employment or vocational livelihood?",
+      "ta": "சுயதொழில் அல்லது தொழிற்பணி வாழ்வாதாரத்திற்காக இலவச கருவி கோருகிறீர்களா?",
+      "hi": "क्या आप स्वरोजगार या व्यावसायिक आजीविका के लिए निःशुल्क उपकरण चाहते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeADWToolIncome": {
+    "label": {
+      "en": "Published ₹1 lakh income and poverty condition",
+      "ta": "₹1 லட்சம் வருமானம் மற்றும் வறுமை நிபந்தனை",
+      "hi": "₹1 लाख आय और गरीबी की शर्त"
+    },
+    "q": {
+      "en": "Do you meet ADW’s published ₹1 lakh income limit and below-poverty-line condition? If unsure, ask the district office.",
+      "ta": "ADW வெளியிட்ட ₹1 லட்சம் வருமான வரம்பும் வறுமைக்கோட்டுக்குக் கீழான நிபந்தனையும் உங்களுக்குப் பொருந்துமா? தெரியவில்லை எனில் மாவட்ட அலுவலகத்தில் கேளுங்கள்.",
+      "hi": "क्या आप ADW की प्रकाशित ₹1 लाख आय सीमा और गरीबी रेखा से नीचे की शर्त पूरी करते हैं? अनिश्चित हों तो जिला कार्यालय से पूछें।"
+    },
+    "scoped": true
+  },
+  "scopeADWToolChoice": {
+    "label": {
+      "en": "Requested tool",
+      "ta": "கோரப்படும் கருவி",
+      "hi": "माँगा गया उपकरण"
+    },
+    "q": {
+      "en": "Which occupational tool are you requesting?",
+      "ta": "எந்த தொழிற்கருவியைக் கோருகிறீர்கள்?",
+      "hi": "आप कौन-सा व्यावसायिक उपकरण चाहते हैं?"
+    },
+    "scoped": true,
+    "options": {
+      "sewing": {
+        "en": "Sewing machine",
+        "ta": "தையல் இயந்திரம்",
+        "hi": "सिलाई मशीन"
+      },
+      "ironing": {
+        "en": "Ironing box",
+        "ta": "தேய்ப்பு பெட்டி",
+        "hi": "इस्त्री"
+      },
+      "none": {
+        "en": "Neither",
+        "ta": "இரண்டும் இல்லை",
+        "hi": "दोनों नहीं"
+      }
+    }
+  },
+  "scopeADWToolOther": {
+    "label": {
+      "en": "No same free tool from another programme",
+      "ta": "வேறு திட்டத்தில் அதே இலவச கருவி பெறவில்லை",
+      "hi": "अन्य योजना से वही मुफ्त उपकरण नहीं"
+    },
+    "q": {
+      "en": "Have you already received this same free tool under another government scheme?",
+      "ta": "வேறு அரசு திட்டத்தில் இதே இலவச கருவியை ஏற்கெனவே பெற்றுள்ளீர்களா?",
+      "hi": "क्या आपको दूसरी सरकारी योजना से यही मुफ्त उपकरण पहले मिला है?"
+    },
+    "scoped": true
+  },
+  "scopeADWToolRepeat": {
+    "label": {
+      "en": "New claim or seven-year repeat interval",
+      "ta": "முதல் கோரிக்கை அல்லது ஏழு ஆண்டு இடைவெளி",
+      "hi": "पहला दावा या सात साल का अंतर"
+    },
+    "q": {
+      "en": "Is this your first claim for this tool under ADW, or has it been at least seven years since you received it?",
+      "ta": "ADW இல் இந்தக் கருவிக்கான முதல் கோரிக்கையா, அல்லது பெற்றதிலிருந்து குறைந்தது ஏழு ஆண்டுகள் கடந்துவிட்டதா?",
+      "hi": "क्या ADW से इस उपकरण का पहला दावा है, या इसे प्राप्त किए कम से कम सात साल हुए हैं?"
+    },
+    "scoped": true
+  },
+  "scopeADWSewingTraining": {
+    "label": {
+      "en": "Sewing training certificate",
+      "ta": "தையல் பயிற்சி சான்றிதழ்",
+      "hi": "सिलाई प्रशिक्षण प्रमाणपत्र"
+    },
+    "q": {
+      "en": "Do you have a sewing training certificate?",
+      "ta": "தையல் பயிற்சிச் சான்றிதழ் உள்ளதா?",
+      "hi": "क्या आपके पास सिलाई प्रशिक्षण प्रमाणपत्र है?"
+    },
+    "scoped": true
+  },
+  "scopeBCHostelSeek": {
+    "label": {
+      "en": "Seeking a BC welfare hostel place",
+      "ta": "பிற்படுத்தப்பட்டோர் நல விடுதி இடம் கோருதல்",
+      "hi": "पिछड़ा वर्ग कल्याण छात्रावास में प्रवेश"
+    },
+    "q": {
+      "en": "Are you seeking admission to a Tamil Nadu BC, MBC or DNC welfare school or college hostel?",
+      "ta": "தமிழ்நாடு BC, MBC அல்லது DNC நல பள்ளி அல்லது கல்லூரி விடுதியில் சேர்க்கை கோருகிறீர்களா?",
+      "hi": "क्या आप तमिलनाडु BC, MBC या DNC कल्याण स्कूल या कॉलेज छात्रावास में प्रवेश चाहते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBCHostelRescued": {
+    "label": {
+      "en": "Hostel admission route identified",
+      "ta": "விடுதி சேர்க்கை வழி கண்டறியப்பட்டது",
+      "hi": "छात्रावास प्रवेश मार्ग पहचाना गया"
+    },
+    "q": {
+      "en": "Are you a student officially rescued from bonded child labour and seeking the special unconditional hostel admission route?",
+      "ta": "கொத்தடிமை சிறுவர் தொழிலிலிருந்து அரசால் மீட்கப்பட்ட மாணவராக நிபந்தனையற்ற சிறப்பு விடுதி சேர்க்கை கோருகிறீர்களா?",
+      "hi": "क्या आप आधिकारिक रूप से बंधुआ बाल श्रम से बचाए गए छात्र हैं और विशेष बिना शर्त छात्रावास प्रवेश की माँग कर रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBCHostelCourse": {
+    "label": {
+      "en": "Class IV–XII, diploma, UG or PG",
+      "ta": "4–12 வகுப்பு, டிப்ளோமா, இளநிலை அல்லது முதுநிலை",
+      "hi": "कक्षा 4–12, डिप्लोमा, UG या PG"
+    },
+    "q": {
+      "en": "Are you studying Class IV to XII, diploma, undergraduate or postgraduate courses?",
+      "ta": "4 முதல் 12 வகுப்பு, டிப்ளோமா, இளநிலை அல்லது முதுநிலை படிக்கிறீர்களா?",
+      "hi": "क्या आप कक्षा चार से बारह, डिप्लोमा, स्नातक या स्नातकोत्तर पढ़ रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBCHostelIncome": {
+    "label": {
+      "en": "Parental annual income ≤₹2 lakh",
+      "ta": "பெற்றோரின் ஆண்டு வருமானம் ₹2 லட்சம் வரை",
+      "hi": "माता-पिता की सालाना आय ₹2 लाख तक"
+    },
+    "q": {
+      "en": "Is your parents’ annual income ₹2 lakh or less?",
+      "ta": "பெற்றோரின் ஆண்டு வருமானம் ₹2 லட்சம் அல்லது அதற்குக் குறைவா?",
+      "hi": "क्या आपके माता-पिता की सालाना आय ₹2 लाख या कम है?"
+    },
+    "scoped": true
+  },
+  "scopeBCHostelDistance": {
+    "label": {
+      "en": "Distance over 8 km or girl-student exemption",
+      "ta": "8 கி.மீ.க்கு மேல் அல்லது மாணவி விலக்கு",
+      "hi": "8 किमी से अधिक या छात्रा छूट"
+    },
+    "q": {
+      "en": "Is your home more than 8 km from the institution, or are you a girl student?",
+      "ta": "வீடு கல்வி நிறுவனத்திலிருந்து 8 கி.மீ.க்கு மேல் உள்ளதா, அல்லது மாணவியா?",
+      "hi": "क्या आपका घर संस्था से 8 किमी से अधिक दूर है, या आप छात्रा हैं?"
+    },
+    "scoped": true
+  },
+  "scopeAirBedSpinal": {
+    "label": {
+      "en": "Bedridden due to spinal cord injury",
+      "ta": "முதுகுத்தண்டு காயத்தால் படுக்கையில் உள்ளவர்",
+      "hi": "रीढ़ की चोट के कारण बिस्तर पर निर्भर"
+    },
+    "q": {
+      "en": "Is the person needing the air bed bedridden because of spinal cord injury?",
+      "ta": "காற்று மெத்தை தேவைப்படும் நபர் முதுகுத்தண்டு காயத்தால் படுக்கையிலேயே உள்ளாரா?",
+      "hi": "क्या एयर बेड की जरूरत वाला व्यक्ति रीढ़ की चोट के कारण बिस्तर पर निर्भर है?"
+    },
+    "scoped": true
+  },
+  "scopeAirBedUDID": {
+    "label": {
+      "en": "Valid UDID for beneficiary",
+      "ta": "பயனாளியின் செல்லுபடியாகும் UDID",
+      "hi": "लाभार्थी का वैध UDID"
+    },
+    "q": {
+      "en": "Does the person needing the air bed have a valid disability ID or UDID?",
+      "ta": "காற்று மெத்தை தேவைப்படும் நபரிடம் செல்லுபடியாகும் மாற்றுத்திறன் அடையாள அட்டை அல்லது UDID உள்ளதா?",
+      "hi": "क्या एयर बेड की जरूरत वाले व्यक्ति के पास वैध दिव्यांगता पहचान या UDID है?"
+    },
+    "scoped": true
+  },
+  "scopeAirBedBoard": {
+    "label": {
+      "en": "Disability Welfare Board membership for beneficiary",
+      "ta": "பயனாளியின் மாற்றுத்திறனாளர் நல வாரிய உறுப்பினர் பதிவு",
+      "hi": "लाभार्थी की दिव्यांग कल्याण बोर्ड सदस्यता"
+    },
+    "q": {
+      "en": "Is that person registered with the Tamil Nadu Differently Abled Welfare Board?",
+      "ta": "அந்த நபர் தமிழ்நாடு மாற்றுத்திறனாளர் நல வாரியத்தில் பதிவு செய்துள்ளாரா?",
+      "hi": "क्या वह व्यक्ति तमिलनाडु दिव्यांग कल्याण बोर्ड में पंजीकृत है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "py-disability-scholarship": {
+    "scopeDisability40": "yes",
+    "scopePYResidence5": "yes",
+    "scopePYStudentIncome": "yes",
+    "scopePYDisabilityStudy": "yes"
+  },
+  "py-disability-aid": {
+    "scopePYDisabilityAidProof": "yes",
+    "scopePYResidence5": "yes",
+    "scopePYAidIncome": "yes"
+  },
+  "kl-kaivalya": {
+    "scopeCertifiedDisability": "yes",
+    "scopeKeralaExchange": "yes",
+    "scopeKaivalyaLoan": "yes"
+  },
+  "tn-adw-occupational-tools": {
+    "scopeADWCommunity": "yes",
+    "scopeADWToolLivelihood": "yes",
+    "scopeADWToolIncome": "yes"
+  },
+  "tn-bc-welfare-hostels": {
+    "scopeBCHostelSeek": "yes"
+  },
+  "tn-air-bed-support": {
+    "scopeAirBedSpinal": "yes",
+    "scopeAirBedUDID": "yes",
+    "scopeAirBedBoard": "yes"
+  }
+});
+for(const id of ["py-disability-scholarship", "py-disability-aid", "kl-kaivalya", "tn-adw-occupational-tools", "tn-bc-welfare-hostels", "tn-air-bed-support"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}
+VERIFIED_SCHEMES["py-disability-scholarship"].criteria={state:"puducherry",minAge:5};
+VERIFIED_SCHEMES["tn-adw-occupational-tools"].criteria={state:"tamil_nadu",minAge:25,maxAge:60};
+VERIFIED_SCHEMES["tn-bc-welfare-hostels"].criteria={state:"tamil_nadu"};
+VERIFIED_SCHEMES["kl-kaivalya"].description={"en": "Vocational guidance, training and coaching plus a self-employment loan. This screening checks the loan route only. Scheme page age 21–60 and family income ≤₹2 lakh; charter age ceiling 55 differs. Ask Employment Exchange about coaching, current loan age rule and official sanction. Loan ₹50,000 basic, up to ₹1 lakh subject to viability, 50% subsidy.", "ta": "தொழில் வழிகாட்டல், பயிற்சி, தேர்வு பயிற்சி மற்றும் சுயதொழில் கடன். இந்த சரிபார்ப்பு கடனுக்கு மட்டும். திட்டப் பக்கம் 21–60 வயது, குடும்ப வருமானம் ₹2 லட்சம் வரை; குடிமக்கள் சாசனம் 55 வரை. பயிற்சி மற்றும் கடன் விதியை வேலைவாய்ப்பு அலுவலகத்தில் உறுதி செய்யுங்கள். ₹50,000 அடிப்படை கடன், சாத்தியமெனில் ₹1 லட்சம் வரை, 50% மானியம்.", "hi": "व्यावसायिक मार्गदर्शन, प्रशिक्षण, कोचिंग और स्वरोजगार ऋण। यहाँ केवल ऋण मार्ग की जाँच है। योजना 21–60 वर्ष, आय ₹2 लाख तक; नागरिक चार्टर में अधिकतम 55 अलग है। प्रशिक्षण और वर्तमान ऋण नियम रोजगार कार्यालय से जाँचें। मूल ऋण ₹50,000, व्यवहार्यता पर ₹1 लाख तक, 50% सब्सिडी।"};
