@@ -426,3 +426,17 @@ test('career study circle has an authentic tutorial and optional identity fields
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["tn-career-study-circle"][0].id'),'OM-hMp2dzeA');
  assert.match(read('VERIFIED_SCHEMES["tn-iniya-illam"].description.en'),/must not have already benefited from another house-construction scheme/);
 });
+
+test('2026-27 farm, garden and emergency health passages preserve scheme-specific conditions',()=>{
+ const ids=['tn-innuyir-kaappom-48','tn-vetri-illatharasi-home-garden','tn-micro-irrigation','tn-farm-mechanisation'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(rows.length>=5,id);assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+ }
+ assert.match(read('SCHEME_GUIDES["tn-innuyir-kaappom-48"].documents.en.join(" ")'),/CMCHIS insurance card is expressly not required/);
+ assert.match(read('VERIFIED_SCHEMES["tn-vetri-illatharasi-home-garden"].description.en'),/₹750 per kit at 50% subsidy/);
+ assert.match(read('VERIFIED_SCHEMES["tn-micro-irrigation"].description.en'),/100%.*2 hectares.*75%.*5 hectares/);
+ assert.match(read('VERIFIED_SCHEMES["tn-farm-mechanisation"].description.en'),/50%.*40%/);
+});

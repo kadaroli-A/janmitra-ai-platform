@@ -4341,3 +4341,150 @@ SCHEME_GUIDES["tn-iniya-illam"].apply = {
     "विस्तृत पृष्ठ 2026–27 में 5,000 पक्के घर की योजना बताता है; एक बार परिवार पंजीकरण से परिवार ID, फिर समुदाय/आय प्रमाण व ई-पट्टा विवरण अपलोड। केवल सरकारी सेवा पर; व्यक्तिगत अनुदान राशि न मानें।"
   ]
 };
+
+SCHEME_GUIDES["tn-innuyir-kaappom-48"] = {
+  "sourceUrl": "https://www.cmchistn.com/services/nk48-article",
+  "documentsSourceUrl": "https://docs.cmchistn.com/circular/G.O.%20%28D%29%20No.1110%20Innuyir%20Kappom-%20Nammai%20Kakkum%2048%20Extended%20the%20scheme%20under%20assurance%20mode%20for%20policy%20Year%202025-2027.pdf#page=1",
+  "documentsSourceSection": "GO(D)1110 eligibility and assurance",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "CMCHIS insurance card is expressly not required for accident coverage. The policy extension is not a universal patient document checklist. Hospital can confirm needed incident/identity details without delaying urgent care; never ask for insurance credentials in JanMitra."
+    ],
+    "ta": [
+      "விபத்து உதவிக்கு CMCHIS அட்டை கட்டாயமில்லை. நீட்டிப்பு அரசாணை முழு நோயாளர் ஆவணப் பட்டியல் அல்ல. அவசர சிகிச்சையைத் தாமதிக்காமல் சம்பவ/அடையாள விவரத்தை மருத்துவமனையில் உறுதி; JanMitraவில் காப்பீட்டு அடையாளம் கேட்க வேண்டாம்."
+    ],
+    "hi": [
+      "दुर्घटना कवर के लिए CMCHIS कार्ड जरूरी नहीं। नीति विस्तार मरीज दस्तावेजों की पूरी सूची नहीं। जरूरी देखभाल बिना देरी अस्पताल घटना/पहचान विवरण जाँच सकता है; JanMitra में बीमा पहचान न माँगें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "In an emergency call 108 or seek immediate emergency care; do not delay for an application or documents. Ask the empanelled hospital’s scheme desk to process eligible treatment under the official scheme.",
+      "Use the official NK-48 hospital list to identify participating government or private hospitals. Seek immediate emergency medical care rather than waiting for a scheme application or document collection.",
+      "Government order dated 7 October 2025 extended the assurance policy period from 11 January 2025 through 10 January 2027. This administrative policy period is not a patient application deadline. Check subsequent orders after 10 January 2027."
+    ],
+    "ta": [
+      "அவசரநிலையில் 108 அழைக்கவும் அல்லது உடனடி அவசர சிகிச்சையை நாடுங்கள்; ஆவணம்/விண்ணப்பத்திற்காக தாமதிக்க வேண்டாம். இணைந்த மருத்துவமனை திட்ட மையத்தில் உதவி உறுதிசெய்யுங்கள்.",
+      "இணைந்த அரசு/தனியார் மருத்துவமனையை அரசு NK-48 பட்டியலில் கண்டறியுங்கள். திட்ட மனு அல்லது ஆவணத்துக்காக காத்திருக்காமல் உடனடி அவசர சிகிச்சை பெறுங்கள்.",
+      "7 அக்டோபர் 2025 அரசாணை 11 ஜனவரி 2025 முதல் 10 ஜனவரி 2027 வரை திட்டக் காப்புறுதி காலத்தை நீட்டித்தது. இது நோயாளர் விண்ணப்ப முடிவு தேதி அல்ல; 10 ஜனவரி 2027க்குப் பின் புதிய அரசாணை உறுதி."
+    ],
+    "hi": [
+      "आपात स्थिति में 108 पर कॉल करें या तत्काल आपात देखभाल लें; फॉर्म या दस्तावेज़ के लिए देरी न करें। सूचीबद्ध अस्पताल के योजना डेस्क से पात्र उपचार प्रक्रिया करवाएँ.",
+      "भाग लेने वाले सरकारी/निजी अस्पताल आधिकारिक NK-48 सूची से देखें। योजना आवेदन या कागज़ के लिए जरूरी आपात देखभाल न टालें।",
+      "7 अक्टूबर 2025 आदेश ने आश्वासन अवधि 11 जनवरी 2025 से 10 जनवरी 2027 तक बढ़ाई। यह मरीज आवेदन अंतिम तारीख नहीं; उसके बाद नए आदेश जाँचें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-vetri-illatharasi-home-garden"] = {
+  "sourceUrl": "https://tnhorticulture.tn.gov.in/kit/public/",
+  "documentsSourceUrl": "https://tnhorticulture.tn.gov.in/kit/public/page/about?lang=en",
+  "documentsSourceSection": "Official horticulture application steps",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Select the required kit on the portal, Aadhaar number, residential information and mobile number are requested by the government. Review kit and contribution, pay only on the official site, keep registration number. Block officer verifies and specifies collection place/time. JanMitra never handles payment or Aadhaar."
+    ],
+    "ta": [
+      "அரசு தளத்தில் தொகுப்பு தேர்வு; ஆதார் எண், வசிப்பிடம், கைபேசி கேட்கப்படுகிறது. தொகுப்பு/பங்களிப்பு உறுதி, அரசு தளத்தில் மட்டும் பணம், பதிவு எண் பாதுகாப்பு. வட்டார அலுவலர் உறுதி செய்து பெறும் இடம்/நேரம் தெரிவிப்பார். JanMitra ஆதார்/பணம் பெறாது."
+    ],
+    "hi": [
+      "सरकारी पोर्टल पर किट चुनें, आधार नंबर, निवास व मोबाइल माँगे जाते हैं। योगदान जाँचें, केवल सरकारी साइट पर भुगतान, पंजीकरण नंबर रखें। ब्लॉक अधिकारी जाँचकर वितरण स्थान/समय बताता है। JanMitra भुगतान/आधार नहीं लेता।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Open the official kit portal, select the available kit, check subsidy and contribution, fill its official beneficiary/address details, review and pay the listed contribution only if eligible. Save the reference and await block horticulture approval and collection instructions.",
+      "Select the required kit on the portal, Aadhaar number, residential information and mobile number are requested by the government. Review kit and contribution, pay only on the official site, keep registration number. Block officer verifies and specifies collection place/time. JanMitra never handles payment or Aadhaar.",
+      "Portal lists the shade-net structure only for recipients of rooftop or microgreens kit. Live kit quantity and stock may vary; no blanket guarantee of all seven types."
+    ],
+    "ta": [
+      "அதிகாரப்பூர்வ கிட் தளத்தில் கிடைக்கும் தொகுப்பைத் தேர்வு செய்து மானியம்/பங்களிப்பு பார்த்து பயனாளர், முகவரி விவரம் நிரப்புங்கள். தகுதி இருந்தால் மட்டுமே அதிகாரப்பூர்வப் பங்களிப்பைச் செலுத்தி குறிப்பு எண்ணைப் பாதுகாத்து வட்டாரத் தோட்டக்கலை ஒப்புதல்/பெறுதல் வழியை எதிர்பார்க்கவும்.",
+      "அரசு தளத்தில் தொகுப்பு தேர்வு; ஆதார் எண், வசிப்பிடம், கைபேசி கேட்கப்படுகிறது. தொகுப்பு/பங்களிப்பு உறுதி, அரசு தளத்தில் மட்டும் பணம், பதிவு எண் பாதுகாப்பு. வட்டார அலுவலர் உறுதி செய்து பெறும் இடம்/நேரம் தெரிவிப்பார். JanMitra ஆதார்/பணம் பெறாது.",
+      "அரசுத் தளம் நிழல்வலை அமைப்பை மாடித்தோட்டம் அல்லது தளிர் கீரை தொகுப்பு பெற்றவர்களுக்கு மட்டும் என்கிறது. நடப்பு இருப்பு/எண்ணிக்கை மாறலாம்; ஏழு வகையும் உறுதி அல்ல."
+    ],
+    "hi": [
+      "आधिकारिक किट पोर्टल पर उपलब्ध किट चुनें, सब्सिडी/अंशदान देखें, लाभार्थी-पता विवरण भरें। पात्र होने पर ही सूचीबद्ध अंशदान दें; संदर्भ रखें और ब्लॉक बागवानी अनुमोदन/वितरण निर्देश की प्रतीक्षा करें.",
+      "सरकारी पोर्टल पर किट चुनें, आधार नंबर, निवास व मोबाइल माँगे जाते हैं। योगदान जाँचें, केवल सरकारी साइट पर भुगतान, पंजीकरण नंबर रखें। ब्लॉक अधिकारी जाँचकर वितरण स्थान/समय बताता है। JanMitra भुगतान/आधार नहीं लेता।",
+      "पोर्टल शेडनेट केवल छत या माइक्रोग्रीन किट प्राप्तकर्ता के लिए बताता है। वर्तमान मात्रा/स्टॉक बदल सकता है; सातों प्रकार की गारंटी नहीं।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-micro-irrigation"] = {
+  "sourceUrl": "https://www.tnhorticulture.tn.gov.in/",
+  "documentsSourceUrl": "https://tnhorticulture.tn.gov.in/",
+  "documentsSourceSection": "Horticulture public MIMIS application link",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Use the official Micro Irrigation (MIMIS) link or local horticulture/agriculture office and confirm land or registered lease records, irrigation source, farmer category and crop. No full current general-application checklist is established by the charter; get exact list before purchase."
+    ],
+    "ta": [
+      "அரசு நுண்ணீர்ப் பாசனம் MIMIS இணைப்பு அல்லது உள்ளூர் தோட்டக்கலை/வேளாண் அலுவலகம்; நில/பதிவு குத்தகை, நீர் மூலம், விவசாயி வகை, பயிர் உறுதி. சாசனம் முழு நடப்பு மனு ஆவணப் பட்டியல் தரவில்லை; வாங்குமுன் பெறுங்கள்."
+    ],
+    "hi": [
+      "आधिकारिक MIMIS लिंक या स्थानीय बागवानी/कृषि कार्यालय से भूमि/पंजीकृत पट्टा, जल स्रोत, किसान श्रेणी व फसल जाँचें। चार्टर पूरी वर्तमान आवेदन सूची नहीं देता; खरीद से पहले लें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Open the department site and choose the MIMIS micro-irrigation application.",
+      "Ask the block agriculture or horticulture officer about crop, water source and current subsidy allocation before applying.",
+      "Use the official Micro Irrigation (MIMIS) link or local horticulture/agriculture office and confirm land or registered lease records, irrigation source, farmer category and crop. No full current general-application checklist is established by the charter; get exact list before purchase."
+    ],
+    "ta": [
+      "துறை இணையதளத்தில் MIMIS நுண்ணீர் பாசன விண்ணப்பத்தைத் தேர்வு செய்யுங்கள்.",
+      "பயிர், நீர் வசதி, நடப்பு மானிய ஒதுக்கீடு குறித்து வட்டார வேளாண் அல்லது தோட்டக்கலை அலுவலரிடம் உறுதிசெய்யுங்கள்.",
+      "அரசு நுண்ணீர்ப் பாசனம் MIMIS இணைப்பு அல்லது உள்ளூர் தோட்டக்கலை/வேளாண் அலுவலகம்; நில/பதிவு குத்தகை, நீர் மூலம், விவசாயி வகை, பயிர் உறுதி. சாசனம் முழு நடப்பு மனு ஆவணப் பட்டியல் தரவில்லை; வாங்குமுன் பெறுங்கள்."
+    ],
+    "hi": [
+      "विभाग की वेबसाइट से MIMIS सूक्ष्म सिंचाई आवेदन चुनें।",
+      "आवेदन से पहले फसल, जल स्रोत और वर्तमान आवंटन ब्लॉक कृषि या उद्यान अधिकारी से जाँचें।",
+      "आधिकारिक MIMIS लिंक या स्थानीय बागवानी/कृषि कार्यालय से भूमि/पंजीकृत पट्टा, जल स्रोत, किसान श्रेणी व फसल जाँचें। चार्टर पूरी वर्तमान आवेदन सूची नहीं देता; खरीद से पहले लें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-farm-mechanisation"] = {
+  "sourceUrl": "https://www.tnagrisnet.tn.gov.in/home/schemes/en?dept=E",
+  "documentsSourceUrl": "https://coimbatore.nic.in/agricultural-machinery-and-equipment-to-be-provided-at-subsidised-rates/",
+  "documentsSourceSection": "Coimbatore district 2026 required documents note",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "District notice requires upload of applicable records but does not enumerate the full checklist. Confirm farmer registration, land ownership, special-category proof (if claiming higher subsidy), selected approved machine and official instructions with local AED; do not pay before sanction."
+    ],
+    "ta": [
+      "மாவட்ட அறிவிப்பு உரிய ஆவணப் பதிவேற்றம் கோருகிறது; முழுப் பட்டியல் இல்லை. விவசாயிப் பதிவு, நில உரிமை, உயர்ந்த மானியத்துக்கு வகை ஆதாரம், அங்கீகரிக்கப்பட்ட இயந்திரம், அரசு விதி உள்ளூர் AEDயில் உறுதி; ஒப்புதலுக்கு முன் பணம் செலுத்த வேண்டாம்."
+    ],
+    "hi": [
+      "जिला सूचना लागू रिकॉर्ड अपलोड माँगती है, पूरी सूची नहीं। किसान पंजीकरण, भूमि स्वामित्व, उच्च सब्सिडी श्रेणी प्रमाण, स्वीकृत मशीन व निर्देश स्थानीय AED से जाँचें; मंजूरी से पहले भुगतान नहीं।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Select Agricultural Engineering or relevant mechanisation component in Agrisnet 2026–27 schemes.",
+      "Consult the block Agricultural Engineering office about pre-approval, approved machines, allocation and the official registration process before making a purchase.",
+      "Individual applicants with own land can apply through Uzhavar app or https://mts.aed.tn.gov.in and select approved equipment. Contact Agricultural Engineering Assistant Engineer at block or district office; verify sanction before making a purchase.",
+      "Coimbatore notice lists Uzhavar App upload windows 1–7 and 15–21 each month from September and computerized lottery based on machine targets. This is the local notice, not proof of the same dates in every district. Confirm current allocation before purchase."
+    ],
+    "ta": [
+      "Agrisnet 2026–27 திட்டங்களில் வேளாண் பொறியியல் அல்லது பொருத்தமான இயந்திரப் பிரிவைத் தேர்ந்தெடுக்கவும்.",
+      "வாங்குவதற்கு முன் வட்டார வேளாண் பொறியியல் அலுவலகத்தில் முன்ஒப்புதல், அங்கீகரிக்கப்பட்ட இயந்திரம், ஒதுக்கீடு மற்றும் அரசு பதிவு முறையை உறுதிசெய்யவும்.",
+      "சொந்த நிலம் உள்ள தனிநபர் விவசாயி உழவர் செயலி அல்லது https://mts.aed.tn.gov.in வழியாக அங்கீகரிக்கப்பட்ட இயந்திரத்தைத் தேர்வு செய்ய விண்ணப்பம். வட்டாரம்/மாவட்ட வேளாண் பொறியியல் உதவிப் பொறியாளர் அணுகவும்; வாங்குவதற்கு முன் ஒப்புதல்.",
+      "கோவை 11 செப் அறிவிப்பு: செப்டம்பர் முதல் மாதம்1–7 மற்றும்15–21 உழவர் செயலி ஆவணப் பதிவு; கருவி இலக்கின்படி கணினி குலுக்கல். இது மாவட்ட அறிவிப்பு; எல்லா மாவட்டத்திலும் இதே தேதி உறுதி அல்ல. நடப்பு ஒதுக்கீடு உறுதி."
+    ],
+    "hi": [
+      "Agrisnet 2026–27 में कृषि अभियांत्रिकी या संबंधित यंत्रीकरण घटक चुनें।",
+      "खरीद से पहले खंड कृषि अभियांत्रिकी कार्यालय से पूर्व स्वीकृति, मान्य उपकरण, आवंटन व पंजीकरण जाँचें।",
+      "स्वयं की भूमि वाले व्यक्तिगत किसान Uzhavar ऐप या https://mts.aed.tn.gov.in पर स्वीकृत उपकरण हेतु आवेदन करें। ब्लॉक/जिला कृषि इंजीनियरिंग सहायक अभियंता से संपर्क; खरीद से पहले मंजूरी जाँचें।",
+      "कोयंबटूर 11 सितंबर सूचना: सितंबर से हर माह 1–7 और 15–21 Uzhavar ऐप में दस्तावेज़, मशीन लक्ष्य अनुसार कंप्यूटर लॉटरी। स्थानीय सूचना; सभी जिलों की तारीख नहीं। वर्तमान आवंटन जाँचें।"
+    ]
+  }
+};

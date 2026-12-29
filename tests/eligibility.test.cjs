@@ -213,7 +213,7 @@ test('expanded state and central programs are source-backed, unique, and not aut
         for (const url of [r.officialUrl, r.statusSourceUrl, ...(r.documentsSourceUrl ? [r.documentsSourceUrl] : [])]) {
             const parsed = new URL(url);
             assert.equal(parsed.protocol, 'https:');
-            assert.ok(/\.(gov|nic)\.in$/.test(parsed.hostname) || ['www.tneaonline.org','static.tneaonline.org','www.cmchistn.com','newscheme.tahdco.com','www.tahdco.com','maandhan.in'].includes(parsed.hostname), parsed.hostname);
+            assert.ok(/\.(gov|nic)\.in$/.test(parsed.hostname) || ['www.tneaonline.org','static.tneaonline.org','www.cmchistn.com','docs.cmchistn.com','newscheme.tahdco.com','www.tahdco.com','maandhan.in'].includes(parsed.hostname), parsed.hostname);
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);

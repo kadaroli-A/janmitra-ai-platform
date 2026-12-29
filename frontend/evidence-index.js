@@ -7954,5 +7954,347 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "விரிவான பக்கத்தில் 2026–27ல் 5,000 கான்கிரீட் வீடுகள் திட்டமிடல்; ஒருமுறை குடும்பப் பதிவு மூலம் குடும்ப அடையாள எண், பின் சாதி/வருமானச் சான்று, மின் பட்டா விவரம் பதிவேற்றம். அரசு தளத்தில் மட்டும்; தனிநபர் மானியத் தொகையை ஊகிக்க வேண்டாம்.",
       "hi": "विस्तृत पृष्ठ 2026–27 में 5,000 पक्के घर की योजना बताता है; एक बार परिवार पंजीकरण से परिवार ID, फिर समुदाय/आय प्रमाण व ई-पट्टा विवरण अपलोड। केवल सरकारी सेवा पर; व्यक्तिगत अनुदान राशि न मानें।"
     }
+  },
+  {
+    "scheme": "tn-innuyir-kaappom-48",
+    "id": "nk48-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://docs.cmchistn.com/circular/G.O.%20%28D%29%20No.1110%20Innuyir%20Kappom-%20Nammai%20Kakkum%2048%20Extended%20the%20scheme%20under%20assurance%20mode%20for%20policy%20Year%202025-2027.pdf#page=1",
+    "section": "GO(D)1110 paragraphs 1–3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Road traffic accident victims within Tamil Nadu are covered in the first 48 hours, regardless of whether they hold CMCHIS card. Scheme covers approved care for the accident; do not infer from age, occupation or income.",
+      "ta": "தமிழகத்தில் சாலை விபத்தில் பாதிக்கப்பட்டவருக்கு முதல் 48 மணிநேரத்தில் CMCHIS அட்டை இருந்தாலும் இல்லாவிட்டாலும் திட்டம் பொருந்தும். விபத்திற்கான அங்கீகரிக்கப்பட்ட சிகிச்சை; வயது/தொழில்/வருமானத்தை வைத்து ஊகிக்க வேண்டாம்.",
+      "hi": "तमिलनाडु में सड़क दुर्घटना पीड़ितों को पहले 48 घंटे CMCHIS कार्ड हो या न हो शामिल। दुर्घटना के स्वीकृत इलाज हेतु; आयु, पेशा, आय से अनुमान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-innuyir-kaappom-48",
+    "id": "nk48-cover",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://docs.cmchistn.com/circular/G.O.%20%28D%29%20No.1110%20Innuyir%20Kappom-%20Nammai%20Kakkum%2048%20Extended%20the%20scheme%20under%20assurance%20mode%20for%20policy%20Year%202025-2027.pdf#page=1",
+    "section": "GO(D)1110 paragraph 3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Cashless coverage up to ₹2 lakh per individual for the 101 designated damage-control treatment procedures at empanelled hospitals. A medical team assesses the applicable procedure; not ₹2 lakh cash or unlimited treatment.",
+      "ta": "இணைந்த மருத்துவமனைகளில் நிர்ணயிக்கப்பட்ட 101 அவசர சிகிச்சை முறைகளுக்கு நபருக்கு அதிகபட்சம் ₹2 லட்சம் பணமில்லா சிகிச்சை. பொருந்தும் முறையை மருத்துவக் குழு தீர்மானிக்கும்; ₹2 லட்சம் பணம் அல்லது வரம்பில்லா சிகிச்சை அல்ல.",
+      "hi": "सूचीबद्ध अस्पतालों में 101 निर्धारित उपचार प्रक्रियाओं के लिए प्रति व्यक्ति ₹2 लाख तक नकदरहित कवर। चिकित्सक उपयुक्त प्रक्रिया तय करता है; ₹2 लाख नकद या असीमित इलाज नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-innuyir-kaappom-48",
+    "id": "nk48-period",
+    "topics": [
+      "status"
+    ],
+    "url": "https://docs.cmchistn.com/circular/G.O.%20%28D%29%20No.1110%20Innuyir%20Kappom-%20Nammai%20Kakkum%2048%20Extended%20the%20scheme%20under%20assurance%20mode%20for%20policy%20Year%202025-2027.pdf#page=1",
+    "section": "GO(D)1110 paragraphs 5–6",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government order dated 7 October 2025 extended the assurance policy period from 11 January 2025 through 10 January 2027. This administrative policy period is not a patient application deadline. Check subsequent orders after 10 January 2027.",
+      "ta": "7 அக்டோபர் 2025 அரசாணை 11 ஜனவரி 2025 முதல் 10 ஜனவரி 2027 வரை திட்டக் காப்புறுதி காலத்தை நீட்டித்தது. இது நோயாளர் விண்ணப்ப முடிவு தேதி அல்ல; 10 ஜனவரி 2027க்குப் பின் புதிய அரசாணை உறுதி.",
+      "hi": "7 अक्टूबर 2025 आदेश ने आश्वासन अवधि 11 जनवरी 2025 से 10 जनवरी 2027 तक बढ़ाई। यह मरीज आवेदन अंतिम तारीख नहीं; उसके बाद नए आदेश जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-innuyir-kaappom-48",
+    "id": "nk48-hospital",
+    "topics": [
+      "apply",
+      "benefit"
+    ],
+    "url": "https://www.cmchistn.com/nk-48/hospitals",
+    "section": "CMCHIS official NK-48 empanelled hospitals",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use the official NK-48 hospital list to identify participating government or private hospitals. Seek immediate emergency medical care rather than waiting for a scheme application or document collection.",
+      "ta": "இணைந்த அரசு/தனியார் மருத்துவமனையை அரசு NK-48 பட்டியலில் கண்டறியுங்கள். திட்ட மனு அல்லது ஆவணத்துக்காக காத்திருக்காமல் உடனடி அவசர சிகிச்சை பெறுங்கள்.",
+      "hi": "भाग लेने वाले सरकारी/निजी अस्पताल आधिकारिक NK-48 सूची से देखें। योजना आवेदन या कागज़ के लिए जरूरी आपात देखभाल न टालें।"
+    }
+  },
+  {
+    "scheme": "tn-innuyir-kaappom-48",
+    "id": "nk48-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://docs.cmchistn.com/circular/G.O.%20%28D%29%20No.1110%20Innuyir%20Kappom-%20Nammai%20Kakkum%2048%20Extended%20the%20scheme%20under%20assurance%20mode%20for%20policy%20Year%202025-2027.pdf#page=1",
+    "section": "GO(D)1110 eligibility and assurance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "CMCHIS insurance card is expressly not required for accident coverage. The policy extension is not a universal patient document checklist. Hospital can confirm needed incident/identity details without delaying urgent care; never ask for insurance credentials in JanMitra.",
+      "ta": "விபத்து உதவிக்கு CMCHIS அட்டை கட்டாயமில்லை. நீட்டிப்பு அரசாணை முழு நோயாளர் ஆவணப் பட்டியல் அல்ல. அவசர சிகிச்சையைத் தாமதிக்காமல் சம்பவ/அடையாள விவரத்தை மருத்துவமனையில் உறுதி; JanMitraவில் காப்பீட்டு அடையாளம் கேட்க வேண்டாம்.",
+      "hi": "दुर्घटना कवर के लिए CMCHIS कार्ड जरूरी नहीं। नीति विस्तार मरीज दस्तावेजों की पूरी सूची नहीं। जरूरी देखभाल बिना देरी अस्पताल घटना/पहचान विवरण जाँच सकता है; JanMitra में बीमा पहचान न माँगें।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "vetri-garden-eligibility",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/kit/public/page/about?lang=en",
+    "section": "Horticulture official scheme overview",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Home gardening programme promotes vegetables, fruit and medicinal plants in urban apartments and rural homes; kits vary by type and allocation. Official portal lists components and each kit’s own contribution and limits. Do not infer an income or occupation restriction.",
+      "ta": "நகர அடுக்குமாடி/கிராம வீட்டுத் தோட்டங்களில் காய்கறி, பழம், மூலிகை வளர்ப்பு; தொகுப்பு வகை/ஒதுக்கீடு வேறு. அரசு தளத்தில் ஒவ்வொரு தொகுப்பின் பங்களிப்பு/வரம்பு. வருமானம்/தொழில் கட்டுப்பாட்டை ஊகிக்க வேண்டாம்.",
+      "hi": "शहरी अपार्टमेंट व ग्रामीण घरों में सब्ज़ी, फल, औषधीय पौधे उगाने की योजना; किट प्रकार व आवंटन अलग। पोर्टल पर किट योगदान/सीमा अलग; आय/पेशा पाबंदी न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "vetri-garden-roof",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=139",
+    "section": "2026–27 citizen charter p134",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Rooftop kit comprises six vegetable seed types, grow bags, cocopeat blocks, bio-inputs and neem oil. Listed ₹750 per kit at 50% subsidy, maximum two per person. The 100 sq ft shade-net structure lists back-ended assistance ₹3,500 at 50%, maximum one.",
+      "ta": "6 காய்கறி விதை வகை, வளர்ப்புப் பை, தென்னை நார் கட்டி, உயிர் இடுபொருள், வேப்பெண்ணெய் கொண்ட மாடித்தோட்டத்தளை. 50% மானியத்தில் ₹750/தளை, நபருக்கு அதிகபட்சம்2. 100 சதுர அடி நிழல்வலைக்கு 50% பின்நேற்பு ₹3,500, அதிகபட்சம்1.",
+      "hi": "छह सब्ज़ी बीज, ग्रो बैग, कोकोपीट, जैव इनपुट व नीम तेल की छत किट। 50% सब्सिडी पर ₹750/किट, अधिकतम2। 100 वर्ग फुट शेडनेट 50% पीछे से ₹3,500, अधिकतम1।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "vetri-garden-hydro",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=140",
+    "section": "2026–27 citizen charter p135",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Hydroponics and vertical gardening units each have 50% back-ended subsidy listed at ₹15,000 per unit, maximum one unit per beneficiary for the component. Confirm current contribution/approval before paying.",
+      "ta": "நீரியல் மற்றும் செங்குத்துத் தோட்ட அலகிற்கு தலா 50% பின்நேற்பு ₹15,000/அலகு, ஒரு பயனாளிக்கு அந்த இனத்தில் அதிகபட்சம் ஒன்று. நடப்பு பங்களிப்பு/ஒப்புதலை பணம் செலுத்தும் முன் உறுதி.",
+      "hi": "हाइड्रोपोनिक्स और वर्टिकल गार्डन प्रत्येक में 50% पीछे से ₹15,000/यूनिट, प्रति घटक लाभार्थी अधिकतम एक। भुगतान से पहले वर्तमान योगदान/मंजूरी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "vetri-garden-seeds",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=140",
+    "section": "2026–27 citizen charter pp135–136",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Vegetable seed kit of six varieties ₹45 at 75% subsidy (one kit); fruit plant kit of 2–3 varieties ₹75 at 75% (one kit). Verify actual live price, allocation and availability on the portal.",
+      "ta": "6 காய்கறி விதைத் தொகுப்பு 75% மானியத்தில் ₹45 (ஒன்று); 2–3 வகை பழச்செடித் தொகுப்பு 75% மானியத்தில் ₹75 (ஒன்று). நடப்பு விலை, ஒதுக்கீடு, இருப்பு அரசு தளத்தில் உறுதி.",
+      "hi": "छह प्रकार सब्ज़ी बीज किट 75% पर ₹45 (एक); 2–3 फल पौधे किट 75% पर ₹75 (एक)। वर्तमान मूल्य, आवंटन व स्टॉक पोर्टल पर जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "vetri-garden-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/kit/public/page/about?lang=en",
+    "section": "Official horticulture application steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Select the required kit on the portal, Aadhaar number, residential information and mobile number are requested by the government. Review kit and contribution, pay only on the official site, keep registration number. Block officer verifies and specifies collection place/time. JanMitra never handles payment or Aadhaar.",
+      "ta": "அரசு தளத்தில் தொகுப்பு தேர்வு; ஆதார் எண், வசிப்பிடம், கைபேசி கேட்கப்படுகிறது. தொகுப்பு/பங்களிப்பு உறுதி, அரசு தளத்தில் மட்டும் பணம், பதிவு எண் பாதுகாப்பு. வட்டார அலுவலர் உறுதி செய்து பெறும் இடம்/நேரம் தெரிவிப்பார். JanMitra ஆதார்/பணம் பெறாது.",
+      "hi": "सरकारी पोर्टल पर किट चुनें, आधार नंबर, निवास व मोबाइल माँगे जाते हैं। योगदान जाँचें, केवल सरकारी साइट पर भुगतान, पंजीकरण नंबर रखें। ब्लॉक अधिकारी जाँचकर वितरण स्थान/समय बताता है। JanMitra भुगतान/आधार नहीं लेता।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-illatharasi-home-garden",
+    "id": "vetri-garden-shade",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/kit/public/",
+    "section": "Official portal kit-specific restriction",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Portal lists the shade-net structure only for recipients of rooftop or microgreens kit. Live kit quantity and stock may vary; no blanket guarantee of all seven types.",
+      "ta": "அரசுத் தளம் நிழல்வலை அமைப்பை மாடித்தோட்டம் அல்லது தளிர் கீரை தொகுப்பு பெற்றவர்களுக்கு மட்டும் என்கிறது. நடப்பு இருப்பு/எண்ணிக்கை மாறலாம்; ஏழு வகையும் உறுதி அல்ல.",
+      "hi": "पोर्टल शेडनेट केवल छत या माइक्रोग्रीन किट प्राप्तकर्ता के लिए बताता है। वर्तमान मात्रा/स्टॉक बदल सकता है; सातों प्रकार की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-micro-irrigation",
+    "id": "pdmc-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=86",
+    "section": "2026–27 citizen charter horticulture p81",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "General PDMC drip/sprinkler for suitable horticulture and agricultural crops: 100% eligible subsidy for small/marginal farmers up to 2 hectares; 75% for other farmers up to 5 hectares. Tamil Nadu bears GST on micro-irrigation components. Sanction and eligible cost limits still apply.",
+      "ta": "பொது PDMC சொட்டு/தெளிப்பு நீர்ப்பாசனம்: சிறு/குறு விவசாயிக்கு 2 எக்டர் வரை 100%; இதர விவசாயிக்கு 5 எக்டர் வரை 75%. கருவிகளுக்கான GST தமிழக அரசு ஏற்கிறது. உரிய செலவு வரம்பு/ஒப்புதல் பொருந்தும்.",
+      "hi": "सामान्य PDMC ड्रिप/स्प्रिंकलर: लघु/सीमांत किसान को 2 हेक्टेयर तक 100%; अन्य को 5 हेक्टेयर तक 75%। घटक GST तमिलनाडु सरकार वहन करती है। पात्र लागत व मंजूरी लागू।"
+    }
+  },
+  {
+    "scheme": "tn-micro-irrigation",
+    "id": "pdmc-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=86",
+    "section": "2026–27 citizen charter p81 eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Farmers with their own or shared pumping/irrigation facility on own or leased agricultural land. Small/marginal status, land extent and crop need verification. A 2025–26 charter specifies registered lease of seven years; verify current lease rules locally.",
+      "ta": "சொந்த அல்லது பகிர்வு பாசன வசதியுடன் சொந்த/குத்தகை வேளாண் நிலம் வைத்த விவசாயிகள். சிறு/குறு நிலை, பரப்பு, பயிர் உறுதி. 2025–26 சாசனம் பதிவு குத்தகை 7 ஆண்டுகள் குறிப்பிடுகிறது; நடப்பு குத்தகை விதி உள்ளூரில் உறுதி.",
+      "hi": "स्वयं या साझा पंप/सिंचाई सुविधा अपनी या पट्टे की कृषि भूमि पर रखने वाले किसान। लघु/सीमांत स्थिति, क्षेत्र व फसल जाँचें। 2025–26 चार्टर सात वर्ष पंजीकृत पट्टा बताता है; वर्तमान नियम स्थानीय स्तर पर जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-micro-irrigation",
+    "id": "pdmc-fra",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=87",
+    "section": "2026–27 citizen charter p82 special route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Special Forest Rights Act patta (DA-JGUA) route lists 100% for small/marginal and 90% for other eligible FRA farmers. This is separate from the ordinary 75% rate.",
+      "ta": "வன உரிமைச் சட்டப் பட்டா (DA-JGUA) சிறப்பு வழியில் சிறு/குறு 100%, இதர தகுதியான FRA விவசாயிக்கு 90%. பொது 75% விகிதத்திலிருந்து வேறு.",
+      "hi": "विशेष वन अधिकार पट्टा DA-JGUA में लघु/सीमांत 100%, अन्य पात्र FRA किसान 90%। सामान्य 75% से अलग।"
+    }
+  },
+  {
+    "scheme": "tn-micro-irrigation",
+    "id": "pdmc-extra-water",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=87",
+    "section": "2026–27 citizen charter supplementary components",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Supplementary water management items, including water storage, permitted borewell/tubewell, delivery pipes and diesel/electric pumps, are listed at 50% subsidy for farmers who have installed micro-irrigation. Check component-specific terms, not a second guaranteed payment.",
+      "ta": "நுண்ணீர்ப் பாசனம் அமைத்த விவசாயிகளுக்கு நீர் சேமிப்பு, அனுமதிக்கப்பட்ட ஆழ்துளை/குழாய்க் கிணறு, பாசனக் குழாய், டீசல்/மின் மோட்டார் போன்ற துணை இனங்களுக்கு 50% மானியம். தனித்தனி விதி உறுதி, இரண்டாம் உறுதியான பணம் அல்ல.",
+      "hi": "सूक्ष्म सिंचाई स्थापित करने वाले किसान हेतु जल संचयन, अनुमत बोर/ट्यूबवेल, पाइप, डीजल/इलेक्ट्रिक पंप जैसे पूरक घटक 50% सब्सिडी। घटक नियम जाँचें, दूसरा भुगतान निश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-micro-irrigation",
+    "id": "pdmc-apply",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/",
+    "section": "Horticulture public MIMIS application link",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use the official Micro Irrigation (MIMIS) link or local horticulture/agriculture office and confirm land or registered lease records, irrigation source, farmer category and crop. No full current general-application checklist is established by the charter; get exact list before purchase.",
+      "ta": "அரசு நுண்ணீர்ப் பாசனம் MIMIS இணைப்பு அல்லது உள்ளூர் தோட்டக்கலை/வேளாண் அலுவலகம்; நில/பதிவு குத்தகை, நீர் மூலம், விவசாயி வகை, பயிர் உறுதி. சாசனம் முழு நடப்பு மனு ஆவணப் பட்டியல் தரவில்லை; வாங்குமுன் பெறுங்கள்.",
+      "hi": "आधिकारिक MIMIS लिंक या स्थानीय बागवानी/कृषि कार्यालय से भूमि/पंजीकृत पट्टा, जल स्रोत, किसान श्रेणी व फसल जाँचें। चार्टर पूरी वर्तमान आवेदन सूची नहीं देता; खरीद से पहले लें।"
+    }
+  },
+  {
+    "scheme": "tn-farm-mechanisation",
+    "id": "farm-mech-general",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=166",
+    "section": "2026–27 citizen charter Agricultural Engineering p161–162",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For machinery, implements, value-addition machinery and solar dryers, small/marginal, SC/ST and women farmers get 50% or prescribed maximum, whichever lower; other farmers 40% or maximum, whichever lower. Machine-specific ceiling and approved manufacturer apply.",
+      "ta": "இயந்திரம், கருவி, மதிப்புக்கூட்டல் இயந்திரம், சூரிய உலர்த்திக்குச் சிறு/குறு, SC/ST, பெண்விவசாயி 50% அல்லது நிர்ணய உச்சம் எது குறைவோ அது; இதர விவசாயி 40% அல்லது உச்சம். இயந்திரத் தனி வரம்பு/அங்கீகൃത தயாரிப்பாளர் விதி.",
+      "hi": "मशीन, औजार, मूल्यवर्धन व सौर ड्रायर हेतु लघु/सीमांत, SC/ST व महिला किसानों को 50% या निर्धारित अधिकतम, कम जो हो; अन्य को 40% या अधिकतम। मशीन-विशिष्ट सीमा, स्वीकृत निर्माता लागू।"
+    }
+  },
+  {
+    "scheme": "tn-farm-mechanisation",
+    "id": "farm-mech-special",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=167",
+    "section": "2026–27 citizen charter Agricultural Engineering p162",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "SC/ST small and marginal farmers receive an additional 20% state subsidy (70% total). General-category small/marginal farmers receive extra 10% (60% total) for specified paddy transplanter, power weeder and brush cutter. FRA-patta hill farmers have distinct 90% on specified tools. Verify the exact component.",
+      "ta": "SC/ST சிறு/குறுவிவசாயிக்கு கூடுதல் 20%, மொத்தம்70%. பொது வகை சிறு/குறுவுக்கு குறிப்பிட்ட நெல் நடவு இயந்திரம், விசைக் களை எடுப்பான், தட்டை வெட்டும் கருவிக்கு கூடுதல்10%, மொத்தம்60%. FRA பட்டா மலைவாழ் விவசாயிக்கு குறிப்பிட்ட கருவி90%. உரிய இனம் உறுதி.",
+      "hi": "SC/ST लघु/सीमांत को अतिरिक्त 20%, कुल70%। सामान्य लघु/सीमांत को निर्दिष्ट धान ट्रांसप्लांटर, पावर वीडर व ब्रश कटर पर अतिरिक्त10%, कुल60%। FRA पट्टा पहाड़ी किसानों हेतु निर्दिष्ट औजार90%। सही घटक जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-farm-mechanisation",
+    "id": "farm-mech-budget",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=53",
+    "section": "Agriculture budget 2026–27 p53",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Agricultural mechanisation 2026–27 budget ₹227.20 crore target 24,000 farmers, including power tillers, weeders, rotavators and tractors. Maximum solar dryer subsidy increased from ₹3.5 lakh to ₹4.4 lakh; women farmers receive priority, not automatic sanction.",
+      "ta": "2026–27 வேளாண் இயந்திரமயமாக்கல் ஒதுக்கீடு ₹227.20 கோடி, இலக்கு 24,000 விவசாயி; பவர் டில்லர், களை எடுப்பான், ரோட்டவேட்டர், டிராக்டர். சூரிய உலர்த்தி உச்ச மானியம் ₹3.5 இலட்சத்திலிருந்து ₹4.4 இலட்சம்; பெண்களுக்கு முன்னுரிமை, தானியங்கு ஒப்புதல் அல்ல.",
+      "hi": "2026–27 कृषि मशीनीकरण बजट ₹227.20 करोड़, लक्ष्य 24,000 किसान; पावर टिलर, वीडर, रोटावेटर व ट्रैक्टर शामिल। अधिकतम सौर ड्रायर सब्सिडी ₹3.5 से ₹4.4 लाख; महिला किसानों को प्राथमिकता, स्वतः मंजूरी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-farm-mechanisation",
+    "id": "farm-mech-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=168",
+    "section": "2026–27 citizen charter p163",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Individual applicants with own land can apply through Uzhavar app or https://mts.aed.tn.gov.in and select approved equipment. Contact Agricultural Engineering Assistant Engineer at block or district office; verify sanction before making a purchase.",
+      "ta": "சொந்த நிலம் உள்ள தனிநபர் விவசாயி உழவர் செயலி அல்லது https://mts.aed.tn.gov.in வழியாக அங்கீகரிக்கப்பட்ட இயந்திரத்தைத் தேர்வு செய்ய விண்ணப்பம். வட்டாரம்/மாவட்ட வேளாண் பொறியியல் உதவிப் பொறியாளர் அணுகவும்; வாங்குவதற்கு முன் ஒப்புதல்.",
+      "hi": "स्वयं की भूमि वाले व्यक्तिगत किसान Uzhavar ऐप या https://mts.aed.tn.gov.in पर स्वीकृत उपकरण हेतु आवेदन करें। ब्लॉक/जिला कृषि इंजीनियरिंग सहायक अभियंता से संपर्क; खरीद से पहले मंजूरी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-farm-mechanisation",
+    "id": "farm-mech-district-window",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://coimbatore.nic.in/agricultural-machinery-and-equipment-to-be-provided-at-subsidised-rates/",
+    "section": "Coimbatore district notice 11 Sep 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Coimbatore notice lists Uzhavar App upload windows 1–7 and 15–21 each month from September and computerized lottery based on machine targets. This is the local notice, not proof of the same dates in every district. Confirm current allocation before purchase.",
+      "ta": "கோவை 11 செப் அறிவிப்பு: செப்டம்பர் முதல் மாதம்1–7 மற்றும்15–21 உழவர் செயலி ஆவணப் பதிவு; கருவி இலக்கின்படி கணினி குலுக்கல். இது மாவட்ட அறிவிப்பு; எல்லா மாவட்டத்திலும் இதே தேதி உறுதி அல்ல. நடப்பு ஒதுக்கீடு உறுதி.",
+      "hi": "कोयंबटूर 11 सितंबर सूचना: सितंबर से हर माह 1–7 और 15–21 Uzhavar ऐप में दस्तावेज़, मशीन लक्ष्य अनुसार कंप्यूटर लॉटरी। स्थानीय सूचना; सभी जिलों की तारीख नहीं। वर्तमान आवंटन जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-farm-mechanisation",
+    "id": "farm-mech-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://coimbatore.nic.in/agricultural-machinery-and-equipment-to-be-provided-at-subsidised-rates/",
+    "section": "Coimbatore district 2026 required documents note",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District notice requires upload of applicable records but does not enumerate the full checklist. Confirm farmer registration, land ownership, special-category proof (if claiming higher subsidy), selected approved machine and official instructions with local AED; do not pay before sanction.",
+      "ta": "மாவட்ட அறிவிப்பு உரிய ஆவணப் பதிவேற்றம் கோருகிறது; முழுப் பட்டியல் இல்லை. விவசாயிப் பதிவு, நில உரிமை, உயர்ந்த மானியத்துக்கு வகை ஆதாரம், அங்கீகரிக்கப்பட்ட இயந்திரம், அரசு விதி உள்ளூர் AEDயில் உறுதி; ஒப்புதலுக்கு முன் பணம் செலுத்த வேண்டாம்.",
+      "hi": "जिला सूचना लागू रिकॉर्ड अपलोड माँगती है, पूरी सूची नहीं। किसान पंजीकरण, भूमि स्वामित्व, उच्च सब्सिडी श्रेणी प्रमाण, स्वीकृत मशीन व निर्देश स्थानीय AED से जाँचें; मंजूरी से पहले भुगतान नहीं।"
+    }
   }
 ];
