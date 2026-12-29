@@ -1770,7 +1770,8 @@ const CIVIC_RESULT_COPY = {
 };
 function relevantMissingSchemes() {
     return (analysisResults?.needsInfo || []).filter(({scheme,result}) =>
-        !scheme.browseOnly && !scheme.discoveryOnly && result.match_fields.some(field => field !== 'age'));
+        !scheme.browseOnly && !scheme.discoveryOnly && result.match_fields.some(field => field !== 'age') &&
+        answerableMissingFields(result).length > 0);
 }
 function makeResultSummary(entries, lang) {
     const copy = ({en:{match:'Profile match',verify:'Official check',missing:'More details'},ta:{match:'பொருந்தும்',verify:'அதிகாரப்பூர்வ சரிபார்ப்பு',missing:'கூடுதல் விவரம்'},hi:{match:'मेल',verify:'आधिकारिक जाँच',missing:'और विवरण'}})[lang] || CIVIC_RESULT_COPY.en;
@@ -1797,7 +1798,13 @@ function makeMissingSchemeSection(lang, edit) {
     for (const {scheme,result} of items) {
         const row = document.createElement('li'), title = document.createElement('strong'), reason = document.createElement('p');
         title.textContent = scheme.name[lang] || scheme.name.en;
-        reason.textContent = result.explanation;
+        const fields = answerableMissingFields(result);
+        reason.textContent = missingEligibilityMessage(fields, lang);
+        if (fields.length < result.missing_fields.length) {
+            reason.textContent += ({en:' Other conditions remain unconfirmed; check the official scheme information.',
+                ta:' மற்ற நிபந்தனைகள் இன்னும் உறுதியாகவில்லை; அதிகாரப்பூர்வ திட்ட விவரத்தைச் சரிபாருங்கள்.',
+                hi:' अन्य शर्तों की पुष्टि बाकी है; आधिकारिक योजना जानकारी देखें।'})[lang] || '';
+        }
         row.append(title, reason);
         const website = makeSchemeWebsiteLink(scheme, lang);
         if (website) row.appendChild(website);
@@ -2089,11 +2096,11 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     container.append(edit, makeOfficialSchemeLink(lang));
     const credits = makeImageCredits(lang, entries.map(entry => entry.scheme));
     if (credits) container.appendChild(credits);
-    if (analysisResults.needsInfo.length) {
+    const fields = [...new Set(analysisResults.needsInfo.flatMap(({ result }) => answerableMissingFields(result)))];
+    if (fields.length) {
         const missing = document.createElement('p');
         missing.id = 'eligibility-missing-info';
         missing.className = 'page-desc';
-        const fields = [...new Set(analysisResults.needsInfo.flatMap(({ result }) => result.missing_fields))];
         missing.textContent = missingEligibilityMessage(fields, lang);
         container.insertBefore(missing,edit);
     }
