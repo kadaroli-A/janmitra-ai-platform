@@ -6438,5 +6438,387 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "ta": "பிற உதவித்தொகை பெற்றாலும் கல்வி உதவி, முதன்மை உறுப்பினர் இறந்தபின்பும் சார்பாளர் உதவி தொடரும் என நிலச் சீர்திருத்தத் துறை குறிப்பிடுகிறது; பதிவு நிலை வட்டத்தில் உறுதி.",
     "hi": "भूमि सुधार योजना में अन्य छात्रवृत्ति के साथ शिक्षा सहायता तथा मुख्य सदस्य की मृत्यु के बाद आश्रित सहायता जारी रखने का उल्लेख; तालुक से पंजीकरण स्थिति जाँचें।"
   }
-}
+},
+  {
+    "scheme": "tn-janani-suraksha",
+    "id": "jsy-tn-membership",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://nhm.tn.gov.in/jsy/",
+    "section": "Tamil Nadu JSY beneficiary criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Tamil Nadu JSY primarily supports pregnant women in BPL, Scheduled Caste and Scheduled Tribe categories. Institutional delivery must be in a government or accredited private facility. Confirm beneficiary category and facility with the health worker.",
+      "ta": "தமிழ்நாட்டில் BPL, பட்டியல் சாதி, பழங்குடியின கர்ப்பிணிகளுக்கு JSY முக்கியமாக உதவுகிறது. அரசு அல்லது அங்கீகரிக்கப்பட்ட தனியார் மருத்துவமனையில் பிரசவம். பயனாளர் வகை மற்றும் மருத்துவமனையை சுகாதாரப் பணியாளரிடம் உறுதி செய்யவும்.",
+      "hi": "तमिलनाडु JSY मुख्यतः BPL, अनुसूचित जाति और जनजाति की गर्भवती महिलाओं का समर्थन करता है। सरकारी या मान्य निजी संस्थान में प्रसव; श्रेणी और संस्थान स्वास्थ्यकर्मी से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-janani-suraksha",
+    "id": "jsy-tn-institution",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://nhm.tn.gov.in/jsy/",
+    "section": "Tamil Nadu JSY cash assistance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Eligible institutional deliveries: ₹700 in rural areas, ₹600 in urban areas. These are Tamil Nadu rates, not the higher rates of other states or the separate JSSK service package.",
+      "ta": "தகுதியான மருத்துவமனைப் பிரசவத்திற்கு கிராமப்புறம் ₹700, நகர்ப்புறம் ₹600. இவை தமிழக விகிதங்கள்; பிற மாநில விகிதம் அல்லது JSSK இலவச சேவை அல்ல.",
+      "hi": "पात्र संस्थागत प्रसव के लिए ग्रामीण क्षेत्र ₹700, शहरी क्षेत्र ₹600। ये तमिलनाडु दरें हैं, अन्य राज्यों की दरें या JSSK सेवा पैकेज नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-janani-suraksha",
+    "id": "jsy-tn-home",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://nhm.tn.gov.in/jsy/",
+    "section": "Tamil Nadu JSY home-delivery assistance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The state page separately lists ₹500 for eligible home deliveries. This is not an instruction to choose home delivery; verify the specific current eligibility with health staff.",
+      "ta": "தகுதியான வீட்டுப் பிரசவத்துக்கு தனியாக ₹500 என மாநிலத் தளம் குறிப்பிடுகிறது. வீட்டில் பிரசவம் செய்ய பரிந்துரை அல்ல; நடப்பு தகுதியை சுகாதார ஊழியரிடம் உறுதி செய்யவும்.",
+      "hi": "राज्य पृष्ठ पात्र गृह प्रसव के लिए अलग ₹500 बताता है। यह घर पर प्रसव की सलाह नहीं; वर्तमान विशिष्ट पात्रता स्वास्थ्यकर्मी से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-janani-suraksha",
+    "id": "jsy-tn-age-parity",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://nhm.tn.gov.in/jsy/",
+    "section": "Tamil Nadu JSY state eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The Tamil Nadu programme page states no restriction on age or number of births for the state scheme. Verify any conflicting older central guidance with the administering facility; do not infer a beneficiary from age or gender alone.",
+      "ta": "தமிழகத் திட்டப் பக்கம் வயது அல்லது பிரசவ எண்ணிக்கைக்கு கட்டுப்பாடு இல்லை என்கிறது. முரண்படும் பழைய மத்திய வழிகாட்டுதலை மருத்துவமனையில் உறுதி செய்யவும்; வயது அல்லது பாலினம் மட்டும் தகுதி அல்ல.",
+      "hi": "तमिलनाडु कार्यक्रम पृष्ठ राज्य योजना में उम्र या प्रसव संख्या की पाबंदी नहीं बताता। पुराने विरोधी केंद्रीय निर्देश संस्थान से जाँचें; केवल उम्र या लिंग से पात्रता न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-janani-suraksha",
+    "id": "jsy-tn-apply",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://nhm.tn.gov.in/jsy/",
+    "section": "Tamil Nadu JSY service pathway",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register pregnancy through the health worker or PHC, receive antenatal care and facility guidance, and ask the JSY contact to confirm the delivery and payment process. The state page does not publish a complete document checklist; ask which pregnancy, category and delivery records are required.",
+      "ta": "சுகாதார ஊழியர்/PHC வழியாக கர்ப்பப் பதிவு, கர்ப்பகால பராமரிப்பு மற்றும் மருத்துவமனை வழிகாட்டுதல் பெறுங்கள். JSY பொறுப்பாளரிடம் பிரசவம், பணம் வழங்கும் நடைமுறையை உறுதி செய்யவும். முழு ஆவணப் பட்டியல் இல்லை; கர்ப்பம், வகை, பிரசவப் பதிவுகளைப் பற்றி கேளுங்கள்.",
+      "hi": "स्वास्थ्यकर्मी/PHC से गर्भ पंजीकरण, प्रसवपूर्व देखभाल और संस्थान का मार्गदर्शन लें। JSY संपर्क से प्रसव व भुगतान प्रक्रिया जाँचें। पूर्ण दस्तावेज़ सूची प्रकाशित नहीं; गर्भ, श्रेणी, प्रसव रिकॉर्ड पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-jssk",
+    "id": "jssk-public-delivery",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://nhm.tn.gov.in/maternal-health/",
+    "section": "NHM Tamil Nadu maternal health — JSSK",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "JSSK provides free delivery including Caesarean section in public health institutions. It is a service entitlement, not a cash grant. No income threshold is stated for these public-facility entitlements.",
+      "ta": "அரசு சுகாதார நிறுவனங்களில் சிசேரியன் உட்பட இலவச பிரசவச் சேவை JSSK வழங்குகிறது. இது சேவை உரிமை; பண உதவி அல்ல. இச்சேவைகளுக்கு வருமான உச்சவரம்பு குறிப்பிடப்படவில்லை.",
+      "hi": "JSSK सार्वजनिक संस्थान में सी-सेक्शन सहित निःशुल्क प्रसव देता है। यह सेवा अधिकार है, नकद अनुदान नहीं। इन सेवाओं के लिए आय सीमा नहीं बताई गई।"
+    }
+  },
+  {
+    "scheme": "tn-jssk",
+    "id": "jssk-maternal-services",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://nhm.gov.in/index4.php?lang=1&level=0&lid=171&linkid=150",
+    "section": "National NHM — entitlements for pregnant women",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Covered public-facility services include medicines and consumables, diagnostics, blood when needed and diet during the institutional stay, with exemption from user charges.",
+      "ta": "அரசு மருத்துவமனையில் மருந்துகள், நுகர்பொருட்கள், பரிசோதனை, தேவைப்படும் இரத்தம், அனுமதி கால உணவு; பயனர் கட்டணத்தில் விலக்கு.",
+      "hi": "सार्वजनिक संस्थान में दवाएँ व उपभोग्य सामग्री, जाँच, जरूरत का रक्त, भर्ती के दौरान आहार तथा उपयोगकर्ता शुल्क से छूट शामिल हैं।"
+    }
+  },
+  {
+    "scheme": "tn-jssk",
+    "id": "jssk-transport",
+    "topics": [
+      "benefit",
+      "apply"
+    ],
+    "url": "https://nhm.gov.in/index4.php?lang=1&level=0&lid=171&linkid=150",
+    "section": "National NHM — transport entitlements",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Covered transport includes home to facility, referral between facilities and drop back home after the prescribed maternal stay of 48 hours; contact the public facility for the local transport pathway.",
+      "ta": "வீட்டிலிருந்து மருத்துவமனை, மருத்துவமனைகளிடையே பரிந்துரை போக்குவரத்து, தாய்க்கான நிர்ணயிக்கப்பட்ட 48 மணி தங்கலுக்குப் பின் வீடு திரும்புதல். உள்ளூர் வழியை அரசு மருத்துவமனையில் கேளுங்கள்.",
+      "hi": "घर से संस्थान, संस्थानों के बीच रेफरल और निर्धारित 48 घंटे मातृ प्रवास के बाद घर वापसी का परिवहन शामिल है; स्थानीय मार्ग सार्वजनिक संस्थान से पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-jssk",
+    "id": "jssk-infant",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://nhm.gov.in/index1.php?lang=1&level=2&lid=218&sublinkid=822",
+    "section": "National NHM Maternal Health — JSSK extended entitlements",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The entitlement expanded to sick infants up to one year of age, and antenatal and postnatal pregnancy complications. Confirm the applicable public-facility services with staff; do not assume that every private provider is included.",
+      "ta": "நோயுற்ற ஒரு வயது வரை குழந்தைகள், கர்ப்பகால மற்றும் பிரசவத்திற்குப் பிந்தைய சிக்கல்களுக்கும் விரிவாக்கம் செய்யப்பட்டது. அரசு மருத்துவமனைச் சேவையை ஊழியரிடம் உறுதி செய்யுங்கள்; அனைத்து தனியார் நிறுவனங்களும் சேரும் என கருத வேண்டாம்.",
+      "hi": "बीमार एक वर्ष तक के शिशुओं तथा प्रसवपूर्व और प्रसवोत्तर जटिलताओं तक अधिकार बढ़ाया गया। सार्वजनिक संस्थान से सेवाएँ जाँचें; सभी निजी प्रदाता शामिल न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-jssk",
+    "id": "jssk-provider",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://nhm.tn.gov.in/maternal-health/",
+    "section": "NHM maternal-health service access",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Approach a public maternity facility or PHC for covered care and transport. No universal citizen application document list is published on this programme page; staff can confirm medical/registration records. Do not delay urgent care for scheme paperwork.",
+      "ta": "அரசு மகப்பேறு மருத்துவமனை அல்லது PHC வழியாக சேவை, போக்குவரத்தை அணுகுங்கள். பொதுவான விண்ணப்ப ஆவணப் பட்டியல் இப்பக்கத்தில் இல்லை; மருத்துவப் பதிவை ஊழியரிடம் உறுதி செய்யுங்கள். அவசர சிகிச்சையை ஆவணத்துக்காக தாமதிக்க வேண்டாம்.",
+      "hi": "सरकारी प्रसूति संस्थान या PHC से देखभाल व परिवहन लें। इस पृष्ठ पर सार्वभौमिक आवेदन दस्तावेज़ सूची नहीं; चिकित्सा/पंजीकरण रिकॉर्ड कर्मचारी से पूछें। जरूरी इलाज कागज़ों के लिए न टालें।"
+    }
+  },
+  {
+    "scheme": "tn-makkalai-thedi-maruthuvam",
+    "id": "mtm-screening",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+    "section": "NHM TN — screening pathway",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Women Health Volunteers conduct preliminary community screening for hypertension and diabetes and connect potential patients to the health team for assessment.",
+      "ta": "மகளிர் சுகாதாரத் தன்னார்வலர்கள் ரத்த அழுத்தம் மற்றும் சர்க்கரை நோய்க்கான ஆரம்ப சமூகப் பரிசோதனை செய்து மருத்துவக் குழு மதிப்பீட்டுக்கு இணைக்கிறார்கள்.",
+      "hi": "महिला स्वास्थ्य स्वयंसेवक उच्च रक्तचाप और मधुमेह की प्रारंभिक सामुदायिक स्क्रीनिंग कर स्वास्थ्य दल के आकलन से जोड़ते हैं।"
+    }
+  },
+  {
+    "scheme": "tn-makkalai-thedi-maruthuvam",
+    "id": "mtm-medication",
+    "topics": [
+      "age",
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+    "section": "NHM TN — doorstep NCD medicine delivery",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Eligible patients aged 45 years and above with hypertension or diabetes may receive prescribed medicine at the doorstep, subject to programme assessment. Age alone does not qualify someone.",
+      "ta": "மருத்துவக் குழு மதிப்பீட்டின்படி தகுதியான 45 வயது மற்றும் அதற்கு மேற்பட்ட ரத்த அழுத்தம்/சர்க்கரை நோயாளிகளுக்கு பரிந்துரைத்த மருந்து வீட்டிற்கே வழங்கப்படும். வயது மட்டும் தகுதி அல்ல.",
+      "hi": "कार्यक्रम आकलन के अनुसार पात्र 45 वर्ष या अधिक के उच्च रक्तचाप/मधुमेह रोगियों को निर्धारित दवा घर पर मिल सकती है। केवल उम्र पर्याप्त नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-makkalai-thedi-maruthuvam",
+    "id": "mtm-home-services",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+    "section": "NHM TN — home-based clinical components",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Palliative care, home physiotherapy and CAPD support are additional clinically assessed components; a healthcare team determines applicability, not age or occupation matching.",
+      "ta": "நோய்த்தணிப்பு, வீட்டு இயற்பயிற்சி சிகிச்சை, CAPD ஆதரவு ஆகியவை மருத்துவ மதிப்பீட்டின்படி; வயது அல்லது தொழில் மட்டும் அல்ல.",
+      "hi": "पैलिएटिव देखभाल, घर की फिजियोथेरेपी और CAPD सहयोग अन्य चिकित्सीय आकलन आधारित घटक हैं; केवल उम्र या पेशे से नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-makkalai-thedi-maruthuvam",
+    "id": "mtm-access",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+    "section": "NHM TN — health-worker delivery",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Contact the PHC or local health volunteer for assessment. The programme portal is used by health staff, not a citizen grant application. No universal document checklist is published; existing medical records may help, confirm with the team.",
+      "ta": "மதிப்பீட்டுக்கு PHC அல்லது உள்ளூர் சுகாதாரத் தன்னார்வலரை அணுகுங்கள். திட்டத் தளம் சுகாதார ஊழியர்களுக்கானது, குடிமக்கள் நிதி விண்ணப்பம் அல்ல. பொதுப் பட்டியல் இல்லை; மருத்துவப் பதிவுகள் உதவலாம், குழுவிடம் கேளுங்கள்.",
+      "hi": "आकलन के लिए PHC या स्थानीय स्वयंसेवक से संपर्क करें। कार्यक्रम पोर्टल स्वास्थ्यकर्मियों के लिए है, नागरिक अनुदान आवेदन नहीं। सार्वभौमिक सूची नहीं; चिकित्सा रिकॉर्ड सहायक हो सकते हैं, दल से पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-padham-paadhukappom",
+    "id": "padham-screen",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+    "section": "NHM TN — diabetic foot screening",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Launched 28 October 2024, the programme provides diabetic foot screening for people with diabetes; the official page lists 2,336 PHCs for screening. Clinical assessment determines referral.",
+      "ta": "28 அக்டோபர் 2024 தொடங்கிய திட்டம் சர்க்கரை நோயாளிகளின் பாதப் பரிசோதனைக்கு; அதிகாரப்பூர்வப் பக்கம் 2,336 PHCகளைப் பட்டியலிடுகிறது. மருத்துவ மதிப்பீட்டின்படி பரிந்துரை.",
+      "hi": "28 अक्टूबर 2024 शुरू कार्यक्रम मधुमेह रोगियों की पैर स्क्रीनिंग के लिए है; आधिकारिक पृष्ठ 2,336 PHC बताता है। चिकित्सीय आकलन से रेफरल तय होता है।"
+    }
+  },
+  {
+    "scheme": "tn-padham-paadhukappom",
+    "id": "padham-referral",
+    "topics": [
+      "benefit",
+      "apply"
+    ],
+    "url": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+    "section": "NHM TN — secondary and tertiary pathways",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The programme page lists 101 DMS institutions and 36 medical college hospitals for specialist care, with 15 centres for advanced surgery. These are referral pathways, not guaranteed immediate surgery for every person.",
+      "ta": "101 DMS மருத்துவமனைகள், 36 மருத்துவக் கல்லூரி மருத்துவமனைகள் சிறப்புச் சிகிச்சைக்கு; மேம்பட்ட அறுவைச் சிகிச்சைக்கு 15 மையங்கள். இவை பரிந்துரை வழிகள்; எல்லோருக்கும் உடனடி அறுவைச் சிகிச்சை உறுதி அல்ல.",
+      "hi": "101 DMS संस्थान और 36 मेडिकल कॉलेज अस्पताल विशेषज्ञ देखभाल हेतु, 15 केंद्र उन्नत सर्जरी हेतु। ये रेफरल मार्ग हैं, हर व्यक्ति के लिए तत्काल सर्जरी की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-padham-paadhukappom",
+    "id": "padham-cmchis",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+    "section": "NHM TN — treatment and insurance packages",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The official programme describes wound care, footwear and rehabilitation pathways; 17 high-end CMCHIS packages are listed. Insurance enrolment and clinical/package requirements must be checked; not all surgeries are automatically free.",
+      "ta": "புண் பராமரிப்பு, காலணி, மறுவாழ்வு வழிகள் மற்றும் 17 உயர் CMCHIS தொகுப்புகள் குறிப்பிடப்படுகின்றன. காப்பீடு, மருத்துவ/தொகுப்பு விதிகள் உறுதி செய்ய வேண்டும்; அனைத்து அறுவைச் சிகிச்சையும் தானாக இலவசம் அல்ல.",
+      "hi": "आधिकारिक कार्यक्रम घाव देखभाल, जूते व पुनर्वास मार्ग और 17 उच्च CMCHIS पैकेज बताता है। बीमा व चिकित्सीय/पैकेज नियम जाँचें; हर सर्जरी स्वतः निःशुल्क नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-padham-paadhukappom",
+    "id": "padham-access",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+    "section": "NHM TN — screening and referral access",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ask a PHC or diabetes clinic for screening and referral. The programme page has no universal application checklist; confirm any existing medical records needed with the facility. Do not wait for scheme paperwork when care is urgent.",
+      "ta": "PHC அல்லது சர்க்கரை நோய் மருத்துவமனையில் பரிசோதனை, பரிந்துரை கேளுங்கள். பொதுவான விண்ணப்ப ஆவணப் பட்டியல் இல்லை; மருத்துவப் பதிவுத் தேவையை உறுதி செய்யுங்கள். அவசர சிகிச்சையை ஆவணத்துக்காக தாமதிக்க வேண்டாம்.",
+      "hi": "PHC या मधुमेह क्लिनिक से स्क्रीनिंग और रेफरल लें। सार्वभौमिक आवेदन सूची नहीं; चिकित्सा रिकॉर्ड संस्थान से जाँचें। जरूरी देखभाल कागज़ों के लिए न टालें।"
+    }
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "mrmbs-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://erode.nic.in/public-health-and-preventive-medicine/",
+    "section": "Erode public health §3.1.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The district programme page lists ₹14,000 cash across three instalments plus two nutrition kits valued ₹2,000 each, total ₹18,000 assistance. This is not ₹18,000 cash or an extra independent PMMVY payment.",
+      "ta": "மாவட்டத் திட்டப் பக்கம் 3 தவணைகளில் ₹14,000 பணம், தலா ₹2,000 மதிப்புள்ள 2 ஊட்டச்சத்து பெட்டிகள்; மொத்தம் ₹18,000 உதவி. ₹18,000 முழுப் பணம் அல்லது தனி கூடுதல் PMMVY பணம் அல்ல.",
+      "hi": "जिला कार्यक्रम पृष्ठ तीन किस्तों में ₹14,000 नकद और ₹2,000 मूल्य की दो पोषण किट, कुल ₹18,000 सहायता बताता है। ₹18,000 पूरा नकद या अलग अतिरिक्त PMMVY भुगतान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "mrmbs-eligibility",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://erode.nic.in/public-health-and-preventive-medicine/",
+    "section": "Erode public health §3.1.1 beneficiary criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The district page lists pregnant women aged 19 years or older in the eligible below-poverty-line category, certified by village or urban health nurse. Verify current conditions and beneficiary registration; age alone is insufficient. The district also identifies Farmers Social Security Scheme members and Sri Lankan refugee women as eligible groups, subject to conditions.",
+      "ta": "மாவட்டப் பக்கம் 19 வயது மற்றும் மேற்பட்ட தகுதியான வறுமைக் கோட்டுக்குக் கீழ் உள்ள கர்ப்பிணிகளுக்கு கிராம/நகர சுகாதார செவிலியர் சான்றை குறிப்பிடுகிறது. நடப்பு விதி, பதிவை உறுதி செய்யுங்கள்; வயது மட்டும் போதாது. உழவர் சமூக பாதுகாப்புத் திட்ட உறுப்பினர்கள், இலங்கை அகதிப் பெண்களும் விதிகளுக்கு உட்பட்டு தகுதியானவர்கள் என மாவட்டம் குறிப்பிடுகிறது.",
+      "hi": "जिला पृष्ठ पात्र गरीबी रेखा से नीचे 19 वर्ष या अधिक आयु की गर्भवती महिलाओं के लिए गाँव/शहरी स्वास्थ्य नर्स का प्रमाण बताता है। वर्तमान नियम और पंजीकरण जाँचें; केवल उम्र पर्याप्त नहीं। जिला किसान सामाजिक सुरक्षा योजना सदस्य और श्रीलंकाई शरणार्थी महिलाओं को भी शर्तों के अधीन पात्र समूह बताता है।"
+    }
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "mrmbs-coordination",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://erode.nic.in/public-health-and-preventive-medicine/",
+    "section": "Erode public health §3.1.1 co-branded programme",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The district describes coordination of MRMBS with PMMVY: first pregnancy through the co-branded programme, subsequent male child MRMBS and subsequent female child under co-branded provisions. Verify birth-order and current rules with the nurse; do not promise double payment.",
+      "ta": "முதல் கர்ப்பத்திற்கு MRMBS–PMMVY ஒருங்கிணைப்பு, அடுத்த ஆண் குழந்தைக்கு MRMBS, அடுத்த பெண் குழந்தைக்கு ஒருங்கிணைந்த விதிகள் என மாவட்டம் விளக்குகிறது. குழந்தை வரிசை, நடப்பு விதிகளை செவிலியரிடம் உறுதி செய்யுங்கள்; இரட்டைப் பணம் உறுதி அல்ல.",
+      "hi": "जिला पहले गर्भ में MRMBS–PMMVY समन्वय, अगले लड़के पर MRMBS और अगली लड़की पर समन्वित प्रावधान बताता है। जन्म क्रम और वर्तमान नियम नर्स से जाँचें; दोहरा भुगतान निश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "mrmbs-register",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://picme3.tn.gov.in/api/react2/",
+    "section": "Official PICME pregnancy registration",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use official PICME registration or contact the Village/Urban Health Nurse or PHC for the RCH ID and pregnancy record. Ask the nurse to check the current instalment milestones and required official records; never enter Aadhaar or bank numbers in JanMitra.",
+      "ta": "RCH ID, கர்ப்பப் பதிவுக்கு அரசு PICME பதிவு அல்லது கிராம/நகர சுகாதார செவிலியர்/PHC அணுகவும். நடப்பு தவணை விதி, தேவைப்படும் பதிவுகளை செவிலியரிடம் உறுதி செய்யவும்; JanMitraவில் ஆதார்/வங்கி எண் தர வேண்டாம்.",
+      "hi": "RCH ID व गर्भ रिकॉर्ड हेतु आधिकारिक PICME पंजीकरण या गाँव/शहरी स्वास्थ्य नर्स/PHC से संपर्क करें। वर्तमान किस्त और रिकॉर्ड नर्स से जाँचें; JanMitra में आधार या बैंक नंबर न भरें।"
+    }
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "mrmbs-verification",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://erode.nic.in/public-health-and-preventive-medicine/",
+    "section": "Erode public health §3.1.1 PICME processing",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The district page describes health-nurse poverty-status certification and one-time identity authentication through PICME processing. A complete current instalment-specific document list is not confirmed from this page; obtain the official checklist locally.",
+      "ta": "சுகாதார செவிலியர் வறுமை நிலைச் சான்று, PICME வழியாக ஒருமுறை அடையாள உறுதிப்படுத்தல் என மாவட்டப் பக்கம் விளக்குகிறது. நடப்பு தவணை ஆவணங்களின் முழுப் பட்டியல் உறுதி இல்லை; அதிகாரப்பூர்வப் பட்டியலை உள்ளூரில் பெறுங்கள்.",
+      "hi": "जिला पृष्ठ स्वास्थ्य नर्स गरीबी स्थिति प्रमाण और PICME में एक बार पहचान प्रमाणीकरण बताता है। वर्तमान किस्तों की पूर्ण दस्तावेज़ सूची पुष्टि नहीं; स्थानीय आधिकारिक सूची लें।"
+    }
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "mrmbs-facility",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://erode.nic.in/public-health-and-preventive-medicine/",
+    "section": "Erode public health §3.1.1 empanelled facility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The district distinguishes approved private medical colleges (free delivery including Caesarean must be ensured and District Health Officer approves) from empanelled private hospitals whose deliveries qualify under MRMBS. Confirm facility and beneficiary conditions with the nurse; not every private hospital is included.",
+      "ta": "அங்கீகரிக்கப்பட்ட தனியார் மருத்துவக் கல்லூரிக்கு இலவச பிரசவம்/சிசேரியன் உறுதி மற்றும் மாவட்ட சுகாதார அலுவலர் ஒப்புதல்; இணைந்த தனியார் மருத்துவமனைப் பிரசவங்களும் MRMBSக்கு தகுதி என மாவட்டம் வேறுபடுத்துகிறது. மருத்துவமனை மற்றும் பயனாளர் விதிகளை செவிலியரிடம் உறுதி செய்யவும்; அனைத்து தனியார் மருத்துவமனையும் சேராது.",
+      "hi": "जिला स्वीकृत निजी मेडिकल कॉलेज (निःशुल्क प्रसव/सी-सेक्शन सुनिश्चित और जिला स्वास्थ्य अधिकारी की मंजूरी) तथा सूचीबद्ध निजी अस्पतालों के MRMBS पात्र प्रसव अलग बताता है। संस्थान और लाभार्थी शर्तें नर्स से जाँचें; सभी निजी अस्पताल शामिल नहीं।"
+    }
+  }
 ];

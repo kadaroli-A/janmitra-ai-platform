@@ -3104,13 +3104,13 @@ const SCHEME_EXPANSION = [
   },
   "documents": {
     "en": [
-      "Ask the health worker for pregnancy, category/BPL and delivery records needed on the current route; scheme page does not list a full document checklist."
+      "Register pregnancy through the health worker or PHC, receive antenatal care and facility guidance, and ask the JSY contact to confirm the delivery and payment process. The state page does not publish a complete document checklist; ask which pregnancy, category and delivery records are required."
     ],
     "ta": [
-      "கர்ப்பப் பதிவு, சமூகப் பிரிவு/BPL, பிரசவப் பதிவு உள்ளிட்ட நடப்பு ஆவணப் பட்டியலைப் பணியாளரிடம் கேளுங்கள்."
+      "சுகாதார ஊழியர்/PHC வழியாக கர்ப்பப் பதிவு, கர்ப்பகால பராமரிப்பு மற்றும் மருத்துவமனை வழிகாட்டுதல் பெறுங்கள். JSY பொறுப்பாளரிடம் பிரசவம், பணம் வழங்கும் நடைமுறையை உறுதி செய்யவும். முழு ஆவணப் பட்டியல் இல்லை; கர்ப்பம், வகை, பிரசவப் பதிவுகளைப் பற்றி கேளுங்கள்."
     ],
     "hi": [
-      "गर्भ पंजीकरण, श्रेणी/BPL और प्रसव रिकॉर्ड की वर्तमान सूची स्वास्थ्यकर्मी से पूछें."
+      "स्वास्थ्यकर्मी/PHC से गर्भ पंजीकरण, प्रसवपूर्व देखभाल और संस्थान का मार्गदर्शन लें। JSY संपर्क से प्रसव व भुगतान प्रक्रिया जाँचें। पूर्ण दस्तावेज़ सूची प्रकाशित नहीं; गर्भ, श्रेणी, प्रसव रिकॉर्ड पूछें।"
     ]
   },
   "verification": {
@@ -3118,7 +3118,7 @@ const SCHEME_EXPANSION = [
     "ta": "கர்ப்பம், பயனாளர் வகை, பிரசவ சரிபார்ப்பு",
     "hi": "गर्भावस्था, लाभार्थी श्रेणी और प्रसव सत्यापन"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-jssk",
@@ -3136,30 +3136,33 @@ const SCHEME_EXPANSION = [
     "hi": "जननी शिशु सुरक्षा कार्यक्रम (JSSK)"
   },
   "description": {
-    "en": "Free public-facility delivery including C-section, medicines, tests, blood, diet and transport for eligible pregnant women; covers ill newborns/infants under applicable rules. Not a cash grant.",
-    "ta": "தகுதியான கர்ப்பிணிகளுக்கு அரசு மருத்துவமனையில் இலவச பிரசவம்/அறுவைச் சிகிச்சை, மருந்து, பரிசோதனை, இரத்தம், உணவு, போக்குவரத்து. பொருந்தும் விதிப்படி நோயுற்ற குழந்தைகளுக்கும் சேவை; பண உதவி அல்ல.",
-    "hi": "पात्र गर्भवती महिलाओं हेतु सरकारी संस्थान में निःशुल्क प्रसव/सी-सेक्शन, दवा, जाँच, रक्त, आहार, परिवहन; नियमानुसार बीमार नवजात/शिशु। नकद अनुदान नहीं."
+    "en": "JSSK provides free delivery including Caesarean section in public health institutions. It is a service entitlement, not a cash grant. No income threshold is stated for these public-facility entitlements. The entitlement expanded to sick infants up to one year of age, and antenatal and postnatal pregnancy complications. Confirm the applicable public-facility services with staff; do not assume that every private provider is included.",
+    "ta": "அரசு சுகாதார நிறுவனங்களில் சிசேரியன் உட்பட இலவச பிரசவச் சேவை JSSK வழங்குகிறது. இது சேவை உரிமை; பண உதவி அல்ல. இச்சேவைகளுக்கு வருமான உச்சவரம்பு குறிப்பிடப்படவில்லை. நோயுற்ற ஒரு வயது வரை குழந்தைகள், கர்ப்பகால மற்றும் பிரசவத்திற்குப் பிந்தைய சிக்கல்களுக்கும் விரிவாக்கம் செய்யப்பட்டது. அரசு மருத்துவமனைச் சேவையை ஊழியரிடம் உறுதி செய்யுங்கள்; அனைத்து தனியார் நிறுவனங்களும் சேரும் என கருத வேண்டாம்.",
+    "hi": "JSSK सार्वजनिक संस्थान में सी-सेक्शन सहित निःशुल्क प्रसव देता है। यह सेवा अधिकार है, नकद अनुदान नहीं। इन सेवाओं के लिए आय सीमा नहीं बताई गई। बीमार एक वर्ष तक के शिशुओं तथा प्रसवपूर्व और प्रसवोत्तर जटिलताओं तक अधिकार बढ़ाया गया। सार्वजनिक संस्थान से सेवाएँ जाँचें; सभी निजी प्रदाता शामिल न मानें।"
   },
   "apply": {
     "en": [
-      "Contact a government maternity facility or PHC to access the covered services and official transport route; ask the staff how to obtain the applicable newborn/infant care."
+      "Contact a government maternity facility or PHC to access the covered services and official transport route; ask the staff how to obtain the applicable newborn/infant care.",
+      "Covered transport includes home to facility, referral between facilities and drop back home after the prescribed maternal stay of 48 hours; contact the public facility for the local transport pathway."
     ],
     "ta": [
-      "அரசு மகப்பேறு மருத்துவமனை/ஆரம்ப சுகாதார நிலையத்தை அணுகி சேவைகள், அதிகாரப்பூர்வ போக்குவரத்து மற்றும் குழந்தை சிகிச்சை வழியை கேளுங்கள்."
+      "அரசு மகப்பேறு மருத்துவமனை/ஆரம்ப சுகாதார நிலையத்தை அணுகி சேவைகள், அதிகாரப்பூர்வ போக்குவரத்து மற்றும் குழந்தை சிகிச்சை வழியை கேளுங்கள்.",
+      "வீட்டிலிருந்து மருத்துவமனை, மருத்துவமனைகளிடையே பரிந்துரை போக்குவரத்து, தாய்க்கான நிர்ணயிக்கப்பட்ட 48 மணி தங்கலுக்குப் பின் வீடு திரும்புதல். உள்ளூர் வழியை அரசு மருத்துவமனையில் கேளுங்கள்."
     ],
     "hi": [
-      "सरकारी प्रसूति संस्थान या PHC से कवर सेवाएँ और आधिकारिक परिवहन मार्ग लें; शिशु देखभाल प्रक्रिया कर्मचारियों से पूछें."
+      "सरकारी प्रसूति संस्थान या PHC से कवर सेवाएँ और आधिकारिक परिवहन मार्ग लें; शिशु देखभाल प्रक्रिया कर्मचारियों से पूछें.",
+      "घर से संस्थान, संस्थानों के बीच रेफरल और निर्धारित 48 घंटे मातृ प्रवास के बाद घर वापसी का परिवहन शामिल है; स्थानीय मार्ग सार्वजनिक संस्थान से पूछें।"
     ]
   },
   "documents": {
     "en": [
-      "Confirm medical/registration records needed with the facility; no universal applicant document checklist is published."
+      "Approach a public maternity facility or PHC for covered care and transport. No universal citizen application document list is published on this programme page; staff can confirm medical/registration records. Do not delay urgent care for scheme paperwork."
     ],
     "ta": [
-      "தேவையான மருத்துவ/பதிவு ஆவணங்களை மருத்துவமனையில் உறுதிசெய்யவும்; பொதுவான முழு பட்டியல் இல்லை."
+      "அரசு மகப்பேறு மருத்துவமனை அல்லது PHC வழியாக சேவை, போக்குவரத்தை அணுகுங்கள். பொதுவான விண்ணப்ப ஆவணப் பட்டியல் இப்பக்கத்தில் இல்லை; மருத்துவப் பதிவை ஊழியரிடம் உறுதி செய்யுங்கள். அவசர சிகிச்சையை ஆவணத்துக்காக தாமதிக்க வேண்டாம்."
     ],
     "hi": [
-      "संस्थान से जरूरी चिकित्सा/पंजीकरण रिकॉर्ड जाँचें; सार्वभौमिक दस्तावेज़ सूची प्रकाशित नहीं."
+      "सरकारी प्रसूति संस्थान या PHC से देखभाल व परिवहन लें। इस पृष्ठ पर सार्वभौमिक आवेदन दस्तावेज़ सूची नहीं; चिकित्सा/पंजीकरण रिकॉर्ड कर्मचारी से पूछें। जरूरी इलाज कागज़ों के लिए न टालें।"
     ]
   },
   "verification": {
@@ -3167,7 +3170,7 @@ const SCHEME_EXPANSION = [
     "ta": "கர்ப்பம் அல்லது தகுதியான குழந்தை, அரசு மருத்துவமனை",
     "hi": "गर्भावस्था या पात्र शिशु तथा कवर सरकारी संस्थान"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-vetri-illatharasi-home-garden",
@@ -3480,13 +3483,13 @@ const SCHEME_EXPANSION = [
   },
   "documents": {
     "en": [
-      "No prescribed universal application checklist verified. Existing medical records may help the healthcare team; ask the PHC what is required."
+      "Contact the PHC or local health volunteer for assessment. The programme portal is used by health staff, not a citizen grant application. No universal document checklist is published; existing medical records may help, confirm with the team."
     ],
     "ta": [
-      "பொதுவான விண்ணப்பப் பட்டியல் உறுதி செய்யப்படவில்லை. தற்போதைய மருத்துவப் பதிவுகள் உதவலாம்; PHCயில் கேளுங்கள்."
+      "மதிப்பீட்டுக்கு PHC அல்லது உள்ளூர் சுகாதாரத் தன்னார்வலரை அணுகுங்கள். திட்டத் தளம் சுகாதார ஊழியர்களுக்கானது, குடிமக்கள் நிதி விண்ணப்பம் அல்ல. பொதுப் பட்டியல் இல்லை; மருத்துவப் பதிவுகள் உதவலாம், குழுவிடம் கேளுங்கள்."
     ],
     "hi": [
-      "सार्वभौमिक आवेदन सूची सत्यापित नहीं। मौजूदा चिकित्सा रिकॉर्ड मदद कर सकते हैं; PHC से पूछें."
+      "आकलन के लिए PHC या स्थानीय स्वयंसेवक से संपर्क करें। कार्यक्रम पोर्टल स्वास्थ्यकर्मियों के लिए है, नागरिक अनुदान आवेदन नहीं। सार्वभौमिक सूची नहीं; चिकित्सा रिकॉर्ड सहायक हो सकते हैं, दल से पूछें।"
     ]
   },
   "verification": {
@@ -3494,7 +3497,7 @@ const SCHEME_EXPANSION = [
     "ta": "மருத்துவ நிலை, பொருந்தும் வயது, பகுதி, நிபுணர் மதிப்பீடு",
     "hi": "चिकित्सीय स्थिति, लागू आयु, स्थान और पेशेवर आकलन"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-padham-paadhukappom",
@@ -3529,13 +3532,13 @@ const SCHEME_EXPANSION = [
   },
   "documents": {
     "en": [
-      "No official universal checklist located. Existing prescriptions and medical records may assist clinician; confirm at facility."
+      "Ask a PHC or diabetes clinic for screening and referral. The programme page has no universal application checklist; confirm any existing medical records needed with the facility. Do not wait for scheme paperwork when care is urgent."
     ],
     "ta": [
-      "பொதுவான அதிகாரப்பூர்வ ஆவணப் பட்டியல் உறுதியாக இல்லை. மருத்துவப் பதிவு/மருந்துச் சீட்டு உதவலாம்; மருத்துவமனையில் கேளுங்கள்."
+      "PHC அல்லது சர்க்கரை நோய் மருத்துவமனையில் பரிசோதனை, பரிந்துரை கேளுங்கள். பொதுவான விண்ணப்ப ஆவணப் பட்டியல் இல்லை; மருத்துவப் பதிவுத் தேவையை உறுதி செய்யுங்கள். அவசர சிகிச்சையை ஆவணத்துக்காக தாமதிக்க வேண்டாம்."
     ],
     "hi": [
-      "सार्वभौमिक आधिकारिक सूची नहीं मिली। मौजूदा चिकित्सा रिकॉर्ड/प्रिस्क्रिप्शन सहायक हो सकते हैं; संस्थान से पूछें."
+      "PHC या मधुमेह क्लिनिक से स्क्रीनिंग और रेफरल लें। सार्वभौमिक आवेदन सूची नहीं; चिकित्सा रिकॉर्ड संस्थान से जाँचें। जरूरी देखभाल कागज़ों के लिए न टालें।"
     ]
   },
   "verification": {
@@ -3543,7 +3546,7 @@ const SCHEME_EXPANSION = [
     "ta": "சர்க்கரை நோய், மருத்துவப் பரிசோதனை, பரிந்துரை",
     "hi": "मधुमेह, क्लिनिकल स्क्रीनिंग और रेफरल"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-fishing-ban-relief",
@@ -6128,8 +6131,8 @@ const SCHEME_EXPANSION = [
   "criteria": {},
   "browseOnly": true,
   "officialUrl": "https://picme3.tn.gov.in/api/react2/",
-  "statusSourceUrl": "https://nhm.tn.gov.in/school-health/",
-  "documentsSourceUrl": "https://stationeryprinting.tn.gov.in/extraordinary/2017/169_Ex_III_2.pdf#page=13",
+  "statusSourceUrl": "https://erode.nic.in/public-health-and-preventive-medicine/",
+  "documentsSourceUrl": "https://erode.nic.in/public-health-and-preventive-medicine/",
   "aliases": [
     "mrmbs",
     "muthulakshmi reddy maternity",
@@ -6146,36 +6149,36 @@ const SCHEME_EXPANSION = [
     "hi": "डॉ मुथुलक्ष्मी रेड्डी मातृत्व सहायता योजना (PICME)"
   },
   "description": {
-    "en": "Tamil Nadu provides maternity assistance coordinated with PMMVY 2.0 through PICME, including revised instalments and nutrition support. Ask the health nurse to verify current eligibility and payment schedule; JanMitra does not infer pregnancy.",
-    "ta": "PICME மூலம் PMMVY 2.0 உடன் ஒருங்கிணைந்த மகப்பேறு நிதியுதவி, திருத்தப்பட்ட தவணைகள் மற்றும் ஊட்டச்சத்து உதவி வழங்கப்படுகிறது. நடப்பு தகுதி, தவணைகளை சுகாதார செவிலியரிடம் உறுதிசெய்யவும்; JanMitra கர்ப்பத்தை ஊகிக்காது.",
-    "hi": "PICME से PMMVY 2.0 के साथ मातृत्व सहायता, संशोधित किस्तें और पोषण सहयोग मिलता है। वर्तमान पात्रता व भुगतान क्रम स्वास्थ्य नर्स से जाँचें; JanMitra गर्भावस्था का अनुमान नहीं लगाता।"
+    "en": "The district programme page lists ₹14,000 cash across three instalments plus two nutrition kits valued ₹2,000 each, total ₹18,000 assistance. This is not ₹18,000 cash or an extra independent PMMVY payment.",
+    "ta": "மாவட்டத் திட்டப் பக்கம் 3 தவணைகளில் ₹14,000 பணம், தலா ₹2,000 மதிப்புள்ள 2 ஊட்டச்சத்து பெட்டிகள்; மொத்தம் ₹18,000 உதவி. ₹18,000 முழுப் பணம் அல்லது தனி கூடுதல் PMMVY பணம் அல்ல.",
+    "hi": "जिला कार्यक्रम पृष्ठ तीन किस्तों में ₹14,000 नकद और ₹2,000 मूल्य की दो पोषण किट, कुल ₹18,000 सहायता बताता है। ₹18,000 पूरा नकद या अलग अतिरिक्त PMMVY भुगतान नहीं।"
   },
   "apply": {
     "en": [
       "Use official PICME self-registration for an RCH ID or visit the village/urban health nurse or PHC.",
-      "Open the MRMBS/PMMVY application on PICME and ask the nurse to check the current instalment conditions and records."
+      "Open the MRMBS/PMMVY application on PICME and ask the nurse to check the current instalment conditions and records.",
+      "The district page lists pregnant women aged 19 years or older in the eligible below-poverty-line category, certified by village or urban health nurse. Verify current conditions and beneficiary registration; age alone is insufficient."
     ],
     "ta": [
       "RCH ID பெற PICME அரசு தளத்தில் சுய கர்ப்பப் பதிவு செய்யவும் அல்லது கிராம/நகர சுகாதார செவிலியர், ஆரம்ப சுகாதார நிலையத்தை அணுகவும்.",
-      "PICME MRMBS/PMMVY விண்ணப்பத்தைத் திறந்து நடப்பு தவணை விதிகள், பதிவுகளை செவிலியரிடம் உறுதிசெய்யவும்."
+      "PICME MRMBS/PMMVY விண்ணப்பத்தைத் திறந்து நடப்பு தவணை விதிகள், பதிவுகளை செவிலியரிடம் உறுதிசெய்யவும்.",
+      "மாவட்டப் பக்கம் 19 வயது மற்றும் மேற்பட்ட தகுதியான வறுமைக் கோட்டுக்குக் கீழ் உள்ள கர்ப்பிணிகளுக்கு கிராம/நகர சுகாதார செவிலியர் சான்றை குறிப்பிடுகிறது. நடப்பு விதி, பதிவை உறுதி செய்யுங்கள்; வயது மட்டும் போதாது."
     ],
     "hi": [
       "RCH ID के लिए आधिकारिक PICME स्व-पंजीकरण या गाँव/शहरी स्वास्थ्य नर्स/PHC से संपर्क करें।",
-      "PICME पर MRMBS/PMMVY आवेदन खोलें और वर्तमान किस्त शर्तें व रिकॉर्ड नर्स से जाँचें।"
+      "PICME पर MRMBS/PMMVY आवेदन खोलें और वर्तमान किस्त शर्तें व रिकॉर्ड नर्स से जाँचें।",
+      "जिला पृष्ठ पात्र गरीबी रेखा से नीचे 19 वर्ष या अधिक आयु की गर्भवती महिलाओं के लिए गाँव/शहरी स्वास्थ्य नर्स का प्रमाण बताता है। वर्तमान नियम और पंजीकरण जाँचें; केवल उम्र पर्याप्त नहीं।"
     ]
   },
   "documents": {
     "en": [
-      "RCH ID and pregnancy/antenatal record for official PICME processing.",
-      "Ask the health nurse to confirm the current identity, bank and instalment-specific evidence; do not enter those data into JanMitra."
+      "The district page describes health-nurse poverty-status certification and one-time identity authentication through PICME processing. A complete current instalment-specific document list is not confirmed from this page; obtain the official checklist locally."
     ],
     "ta": [
-      "அரசு PICME செயல்முறைக்கான RCH ID, கர்ப்பகாலப் பரிசோதனைப் பதிவு.",
-      "நடப்பு அடையாளம், வங்கி, தவணைக்குரிய ஆதாரங்களை செவிலியரிடம் உறுதிசெய்யவும்; JanMitra-வில் பதிவு செய்ய வேண்டாம்."
+      "சுகாதார செவிலியர் வறுமை நிலைச் சான்று, PICME வழியாக ஒருமுறை அடையாள உறுதிப்படுத்தல் என மாவட்டப் பக்கம் விளக்குகிறது. நடப்பு தவணை ஆவணங்களின் முழுப் பட்டியல் உறுதி இல்லை; அதிகாரப்பூர்வப் பட்டியலை உள்ளூரில் பெறுங்கள்."
     ],
     "hi": [
-      "आधिकारिक PICME प्रक्रिया के लिए RCH ID व प्रसवपूर्व रिकॉर्ड।",
-      "वर्तमान पहचान, बैंक और किस्त अनुसार प्रमाण नर्स से पूछें; JanMitra में ये विवरण न भरें।"
+      "जिला पृष्ठ स्वास्थ्य नर्स गरीबी स्थिति प्रमाण और PICME में एक बार पहचान प्रमाणीकरण बताता है। वर्तमान किस्तों की पूर्ण दस्तावेज़ सूची पुष्टि नहीं; स्थानीय आधिकारिक सूची लें।"
     ]
   },
   "verification": {
@@ -6183,7 +6186,7 @@ const SCHEME_EXPANSION = [
     "ta": "கர்ப்பப் பதிவு, நடப்பு துறை விதிகள், தவணை நிலைகள்",
     "hi": "गर्भावस्था पंजीकरण, विभाग के वर्तमान नियम और किस्त चरण"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-farm-mechanisation",

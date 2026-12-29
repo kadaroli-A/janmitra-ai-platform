@@ -3468,3 +3468,162 @@ SCHEME_GUIDES["tn-uwwb-accident"] = {
     ]
   }
 };
+
+SCHEME_GUIDES["tn-janani-suraksha"] = {
+  "sourceUrl": "https://nhm.tn.gov.in/jsy/",
+  "documentsSourceUrl": "https://nhm.tn.gov.in/jsy/",
+  "documentsSourceSection": "JSY TN: registration and delivery route; exact document checklist not published",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Register pregnancy through the health worker or PHC, receive antenatal care and facility guidance, and ask the JSY contact to confirm the delivery and payment process. The state page does not publish a complete document checklist; ask which pregnancy, category and delivery records are required."
+    ],
+    "ta": [
+      "சுகாதார ஊழியர்/PHC வழியாக கர்ப்பப் பதிவு, கர்ப்பகால பராமரிப்பு மற்றும் மருத்துவமனை வழிகாட்டுதல் பெறுங்கள். JSY பொறுப்பாளரிடம் பிரசவம், பணம் வழங்கும் நடைமுறையை உறுதி செய்யவும். முழு ஆவணப் பட்டியல் இல்லை; கர்ப்பம், வகை, பிரசவப் பதிவுகளைப் பற்றி கேளுங்கள்."
+    ],
+    "hi": [
+      "स्वास्थ्यकर्मी/PHC से गर्भ पंजीकरण, प्रसवपूर्व देखभाल और संस्थान का मार्गदर्शन लें। JSY संपर्क से प्रसव व भुगतान प्रक्रिया जाँचें। पूर्ण दस्तावेज़ सूची प्रकाशित नहीं; गर्भ, श्रेणी, प्रसव रिकॉर्ड पूछें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register pregnancy with the health worker/PHC, attend antenatal care and use the recommended delivery facility. Ask the facility JSY contact to verify eligibility and payment steps after delivery."
+    ],
+    "ta": [
+      "சுகாதாரப் பணியாளர்/ஆரம்ப சுகாதார நிலையத்தில் கர்ப்பப் பதிவு செய்து கர்ப்பகால பரிசோதனை மற்றும் பரிந்துரைத்த மருத்துவமனைப் பிரசவத்தைப் பின்பற்றுங்கள். தகுதி மற்றும் பணம் வழங்கும் முறையை JSY பொறுப்பாளரிடம் கேளுங்கள்."
+    ],
+    "hi": [
+      "स्वास्थ्यकर्मी/PHC में गर्भ पंजीकरण करें, प्रसवपूर्व देखभाल लें और अनुशंसित संस्थान में प्रसव कराएँ। JSY संपर्क से पात्रता और भुगतान प्रक्रिया पूछें."
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-jssk"] = {
+  "sourceUrl": "https://nhm.tn.gov.in/maternal-health/",
+  "documentsSourceUrl": "https://nhm.tn.gov.in/maternal-health/",
+  "documentsSourceSection": "NHM maternal health: public facility service; exact document checklist not published",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Approach a public maternity facility or PHC for covered care and transport. No universal citizen application document list is published on this programme page; staff can confirm medical/registration records. Do not delay urgent care for scheme paperwork."
+    ],
+    "ta": [
+      "அரசு மகப்பேறு மருத்துவமனை அல்லது PHC வழியாக சேவை, போக்குவரத்தை அணுகுங்கள். பொதுவான விண்ணப்ப ஆவணப் பட்டியல் இப்பக்கத்தில் இல்லை; மருத்துவப் பதிவை ஊழியரிடம் உறுதி செய்யுங்கள். அவசர சிகிச்சையை ஆவணத்துக்காக தாமதிக்க வேண்டாம்."
+    ],
+    "hi": [
+      "सरकारी प्रसूति संस्थान या PHC से देखभाल व परिवहन लें। इस पृष्ठ पर सार्वभौमिक आवेदन दस्तावेज़ सूची नहीं; चिकित्सा/पंजीकरण रिकॉर्ड कर्मचारी से पूछें। जरूरी इलाज कागज़ों के लिए न टालें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Contact a government maternity facility or PHC to access the covered services and official transport route; ask the staff how to obtain the applicable newborn/infant care.",
+      "Covered transport includes home to facility, referral between facilities and drop back home after the prescribed maternal stay of 48 hours; contact the public facility for the local transport pathway."
+    ],
+    "ta": [
+      "அரசு மகப்பேறு மருத்துவமனை/ஆரம்ப சுகாதார நிலையத்தை அணுகி சேவைகள், அதிகாரப்பூர்வ போக்குவரத்து மற்றும் குழந்தை சிகிச்சை வழியை கேளுங்கள்.",
+      "வீட்டிலிருந்து மருத்துவமனை, மருத்துவமனைகளிடையே பரிந்துரை போக்குவரத்து, தாய்க்கான நிர்ணயிக்கப்பட்ட 48 மணி தங்கலுக்குப் பின் வீடு திரும்புதல். உள்ளூர் வழியை அரசு மருத்துவமனையில் கேளுங்கள்."
+    ],
+    "hi": [
+      "सरकारी प्रसूति संस्थान या PHC से कवर सेवाएँ और आधिकारिक परिवहन मार्ग लें; शिशु देखभाल प्रक्रिया कर्मचारियों से पूछें.",
+      "घर से संस्थान, संस्थानों के बीच रेफरल और निर्धारित 48 घंटे मातृ प्रवास के बाद घर वापसी का परिवहन शामिल है; स्थानीय मार्ग सार्वजनिक संस्थान से पूछें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-makkalai-thedi-maruthuvam"] = {
+  "sourceUrl": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+  "documentsSourceUrl": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+  "documentsSourceSection": "NHM MTM: health-worker service; no universal document checklist published",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Contact the PHC or local health volunteer for assessment. The programme portal is used by health staff, not a citizen grant application. No universal document checklist is published; existing medical records may help, confirm with the team."
+    ],
+    "ta": [
+      "மதிப்பீட்டுக்கு PHC அல்லது உள்ளூர் சுகாதாரத் தன்னார்வலரை அணுகுங்கள். திட்டத் தளம் சுகாதார ஊழியர்களுக்கானது, குடிமக்கள் நிதி விண்ணப்பம் அல்ல. பொதுப் பட்டியல் இல்லை; மருத்துவப் பதிவுகள் உதவலாம், குழுவிடம் கேளுங்கள்."
+    ],
+    "hi": [
+      "आकलन के लिए PHC या स्थानीय स्वयंसेवक से संपर्क करें। कार्यक्रम पोर्टल स्वास्थ्यकर्मियों के लिए है, नागरिक अनुदान आवेदन नहीं। सार्वभौमिक सूची नहीं; चिकित्सा रिकॉर्ड सहायक हो सकते हैं, दल से पूछें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Contact your local PHC or health volunteer and ask for an assessment under the programme. A healthcare professional determines appropriate services; age alone does not establish eligibility."
+    ],
+    "ta": [
+      "அருகிலுள்ள ஆரம்ப சுகாதார நிலையம் அல்லது சுகாதார தன்னார்வலரை அணுகி இத்திட்ட மதிப்பீட்டைக் கேளுங்கள். மருத்துவ நிபுணர் தகுதியான சேவையைத் தீர்மானிப்பார்; வயது மட்டும் தகுதி அல்ல."
+    ],
+    "hi": [
+      "स्थानीय PHC या स्वास्थ्य स्वयंसेवक से कार्यक्रम के अंतर्गत आकलन माँगें। स्वास्थ्य पेशेवर उचित सेवा तय करते हैं; केवल आयु पात्रता नहीं."
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-padham-paadhukappom"] = {
+  "sourceUrl": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+  "documentsSourceUrl": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+  "documentsSourceSection": "NHM Padham: clinical pathway; no universal document checklist published",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Ask a PHC or diabetes clinic for screening and referral. The programme page has no universal application checklist; confirm any existing medical records needed with the facility. Do not wait for scheme paperwork when care is urgent."
+    ],
+    "ta": [
+      "PHC அல்லது சர்க்கரை நோய் மருத்துவமனையில் பரிசோதனை, பரிந்துரை கேளுங்கள். பொதுவான விண்ணப்ப ஆவணப் பட்டியல் இல்லை; மருத்துவப் பதிவுத் தேவையை உறுதி செய்யுங்கள். அவசர சிகிச்சையை ஆவணத்துக்காக தாமதிக்க வேண்டாம்."
+    ],
+    "hi": [
+      "PHC या मधुमेह क्लिनिक से स्क्रीनिंग और रेफरल लें। सार्वभौमिक आवेदन सूची नहीं; चिकित्सा रिकॉर्ड संस्थान से जाँचें। जरूरी देखभाल कागज़ों के लिए न टालें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask your PHC or diabetes clinic for foot screening and referral under the programme. Follow clinician assessment; if urgent symptoms are present, seek timely medical care rather than waiting for scheme paperwork."
+    ],
+    "ta": [
+      "உங்கள் PHC அல்லது சர்க்கரை நோய் மருத்துவமனையில் பாதப் பரிசோதனை மற்றும் பரிந்துரை கேளுங்கள். மருத்துவ ஆலோசனையைப் பின்பற்றுங்கள்; அவசர அறிகுறி இருந்தால் திட்ட ஆவணத்திற்காக காத்திருக்காமல் சிகிச்சை பெறுங்கள்."
+    ],
+    "hi": [
+      "PHC या मधुमेह क्लिनिक में पैर स्क्रीनिंग और रेफरल पूछें। चिकित्सकीय आकलन का पालन करें; आपात लक्षण में कागज़ी कार्रवाई की प्रतीक्षा न करें."
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-muthulakshmi-maternity"] = {
+  "sourceUrl": "https://picme3.tn.gov.in/api/react2/",
+  "documentsSourceUrl": "https://erode.nic.in/public-health-and-preventive-medicine/",
+  "documentsSourceSection": "Erode public health §3.1.1: PICME and nurse certification; complete current instalment checklist unconfirmed",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "The district page describes health-nurse poverty-status certification and one-time identity authentication through PICME processing. A complete current instalment-specific document list is not confirmed from this page; obtain the official checklist locally."
+    ],
+    "ta": [
+      "சுகாதார செவிலியர் வறுமை நிலைச் சான்று, PICME வழியாக ஒருமுறை அடையாள உறுதிப்படுத்தல் என மாவட்டப் பக்கம் விளக்குகிறது. நடப்பு தவணை ஆவணங்களின் முழுப் பட்டியல் உறுதி இல்லை; அதிகாரப்பூர்வப் பட்டியலை உள்ளூரில் பெறுங்கள்."
+    ],
+    "hi": [
+      "जिला पृष्ठ स्वास्थ्य नर्स गरीबी स्थिति प्रमाण और PICME में एक बार पहचान प्रमाणीकरण बताता है। वर्तमान किस्तों की पूर्ण दस्तावेज़ सूची पुष्टि नहीं; स्थानीय आधिकारिक सूची लें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Use official PICME self-registration for an RCH ID or visit the village/urban health nurse or PHC.",
+      "Open the MRMBS/PMMVY application on PICME and ask the nurse to check the current instalment conditions and records.",
+      "The district page lists pregnant women aged 19 years or older in the eligible below-poverty-line category, certified by village or urban health nurse. Verify current conditions and beneficiary registration; age alone is insufficient."
+    ],
+    "ta": [
+      "RCH ID பெற PICME அரசு தளத்தில் சுய கர்ப்பப் பதிவு செய்யவும் அல்லது கிராம/நகர சுகாதார செவிலியர், ஆரம்ப சுகாதார நிலையத்தை அணுகவும்.",
+      "PICME MRMBS/PMMVY விண்ணப்பத்தைத் திறந்து நடப்பு தவணை விதிகள், பதிவுகளை செவிலியரிடம் உறுதிசெய்யவும்.",
+      "மாவட்டப் பக்கம் 19 வயது மற்றும் மேற்பட்ட தகுதியான வறுமைக் கோட்டுக்குக் கீழ் உள்ள கர்ப்பிணிகளுக்கு கிராம/நகர சுகாதார செவிலியர் சான்றை குறிப்பிடுகிறது. நடப்பு விதி, பதிவை உறுதி செய்யுங்கள்; வயது மட்டும் போதாது."
+    ],
+    "hi": [
+      "RCH ID के लिए आधिकारिक PICME स्व-पंजीकरण या गाँव/शहरी स्वास्थ्य नर्स/PHC से संपर्क करें।",
+      "PICME पर MRMBS/PMMVY आवेदन खोलें और वर्तमान किस्त शर्तें व रिकॉर्ड नर्स से जाँचें।",
+      "जिला पृष्ठ पात्र गरीबी रेखा से नीचे 19 वर्ष या अधिक आयु की गर्भवती महिलाओं के लिए गाँव/शहरी स्वास्थ्य नर्स का प्रमाण बताता है। वर्तमान नियम और पंजीकरण जाँचें; केवल उम्र पर्याप्त नहीं।"
+    ]
+  }
+};

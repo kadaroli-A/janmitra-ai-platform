@@ -367,3 +367,18 @@ test('farmer, funeral, livelihood-tool and accident evidence keeps forms, docume
  assert.match(read('SCHEME_GUIDES["tn-uwwb-accident"].documents.en.join(" ")'),/Death only:.*Disability only:/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="uwwb-accident-death-rates").summary.en'),/₹5 lakh.*₹2 lakh.*₹1.25 lakh/);
 });
+
+test('health service evidence distinguishes maternity cash, free care and clinical assessment',()=>{
+ const ids=['tn-janani-suraksha','tn-jssk','tn-makkalai-thedi-maruthuvam','tn-padham-paadhukappom','tn-muthulakshmi-maternity'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(rows.length>=4,id);
+  assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.ok(rows.some(x=>x.topics.includes('documents')));
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+ }
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="jsy-tn-institution").summary.en'),/₹700.*₹600/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="jssk-public-delivery").summary.en'),/not a cash grant/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="mtm-medication").summary.en'),/Age alone does not qualify/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="mrmbs-amount").summary.en'),/₹14,000.*₹2,000.*₹18,000/);
+});
