@@ -271,3 +271,18 @@ test('Odisha, Bengal and Assam women programmes have distinct cited rules and do
  assert.equal(read('checkEligibility({age:25,state:"Assam",gender:"female"},VERIFIED_SCHEMES["assam-orunodoi"],"en").status'),'catalog_only');
  assert.equal(read('checkEligibility({age:15,state:"West Bengal",gender:"female",occupation:"student"},VERIFIED_SCHEMES["wb-kanyashree"],"en").status'),'verify_official');
 });
+
+test('seven student, employment, maternity and pension routes get official detailed evidence',()=>{
+ const ids=['vetri-laptop','pm-viksit-bharat-rozgar','national-apprenticeship-nats','pm-matru-vandana','tn-ignwps','tn-igndaps','tn-uzhavar-old-age-pension'];
+ for(const id of ids) {
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(rows.length>=3);
+  for(const row of rows) assert.ok(row.summary.en&&row.summary.ta&&row.summary.hi&&row.checked==='2026-12-29');
+ }
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="vetri-laptop-docs").summary.en'),/No student document checklist/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="pmvbry-employer").summary.en'),/not extra employee cash/);
+ assert.match(read('SCHEME_GUIDES["national-apprenticeship-nats"].documents.en.join(" ")'),/APAAR ID/);
+ assert.match(read('SCHEME_GUIDES["pm-matru-vandana"].documents.en.join(" ")'),/husband Aadhaar not mandatory/);
+ assert.match(read('SCHEME_GUIDES["tn-uzhavar-old-age-pension"].documents.en.join(" ")'),/CMUPT membership card/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-igndaps-eligibility").summary.en'),/80%/);
+});

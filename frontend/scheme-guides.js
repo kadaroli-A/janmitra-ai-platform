@@ -1243,21 +1243,21 @@ SCHEME_DOCUMENT_UPDATES["national-apprenticeship-nats"] = {
   "documents": {
     "en": [
       "Passed-out student registration: personal email ID and mobile number",
-      "Aadhaar number for official e-KYC; upload Aadhaar card PDF under 1 MB on NATS only",
+      "Aadhaar number for official e-KYC; enter it only on NATS",
       "Qualifying degree or provisional certificate PDF under 1 MB",
       "APAAR ID (create through ABC portal if needed)",
       "Individual vacancy may request marksheets, category or bank evidence separately; check that advertisement"
     ],
     "ta": [
       "படிப்பை முடித்த மாணவரின் பதிவு: தனிப்பட்ட மின்னஞ்சல் மற்றும் கைபேசி எண்",
-      "அரசு e-KYC-க்கு ஆதார் எண்; 1 MB-க்கு குறைந்த ஆதார் PDF-ஐ NATS தளத்தில் மட்டும் பதிவேற்றவும்",
+      "அரசு e-KYC-க்கு ஆதார் எண்; NATS தளத்தில் மட்டும் உள்ளிடவும்",
       "தகுதிப் பட்டம் அல்லது தற்காலிகப் பட்டச் சான்றிதழ் PDF (1 MB-க்கு குறைவாக)",
       "APAAR எண் (தேவைப்பட்டால் ABC தளத்தில் உருவாக்கவும்)",
       "தனிப்பட்ட பயிற்சி அறிவிப்பில் மதிப்பெண் பட்டியல், சமூக அல்லது வங்கிச் சான்று கேட்கலாம்; அறிவிப்பைச் சரிபார்க்கவும்"
     ],
     "hi": [
       "उत्तीर्ण छात्र पंजीकरण: व्यक्तिगत ईमेल और मोबाइल नंबर",
-      "सरकारी e-KYC के लिए आधार संख्या; 1 MB से कम आधार PDF केवल NATS पर अपलोड करें",
+      "सरकारी e-KYC के लिए आधार संख्या; केवल NATS पर दर्ज करें",
       "योग्यता की डिग्री या प्रोविजनल प्रमाणपत्र PDF (1 MB से कम)",
       "APAAR आईडी (आवश्यक हो तो ABC पोर्टल पर बनाएँ)",
       "अलग रिक्ति में अंकपत्र, श्रेणी अथवा बैंक प्रमाण माँगे जा सकते हैं; विज्ञापन देखें"
@@ -2580,6 +2580,107 @@ Object.assign(SCHEME_GUIDES["wb-kanyashree"], {
       "संस्था से वर्तमान K1/K2 फॉर्म, कटऑफ, उपस्थिति व आय नियम स्पष्ट करें।",
       "स्कूल/कॉलेज में फॉर्म व प्रमाण जमा करें; पावती रखें।",
       "ब्लॉक जाँच और जिला मंजूरी। सरकारी कन्याश्री पोर्टल पर ID व जन्मतिथि से स्थिति देखें।"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["pm-viksit-bharat-rozgar"], {
+  "documentsSourceUrl": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=14",
+  "documentsSourceSection": "Guidelines §§3.1.5, 6.1.1, 6.4",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Aadhaar-authenticated UAN; UMANG face authentication",
+      "Employer joining date, gross joining wage and paid EPF ECR contributions",
+      "Aadhaar-seeded bank account for employee DBT",
+      "Financial literacy completion for second instalment after 12 paid ECR months"
+    ],
+    "ta": [
+      "ஆதார் உறுதிப்பட்ட UAN; UMANG முக அங்கீகாரம்",
+      "நிறுவன சேர்ந்த தேதி, சேர்ந்த மொத்த ஊதியம், செலுத்திய EPF ECR",
+      "ஊழியர் DBTக்கு ஆதார் இணைந்த வங்கி கணக்கு",
+      "12 ECR மாதத்துக்குப் பின் இரண்டாம் தவணைக்கு நிதிக் கல்வி நிறைவு"
+    ],
+    "hi": [
+      "आधार-प्रमाणित UAN; UMANG चेहरा प्रमाणीकरण",
+      "नियोक्ता नियुक्ति तिथि, सकल वेतन, भुगतान EPF ECR",
+      "कर्मचारी DBT हेतु आधार-सीडेड खाता",
+      "12 भुगतान ECR माह के बाद दूसरी किस्त हेतु वित्तीय साक्षरता"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["pm-matru-vandana"], {
+  "documentsSourceUrl": "https://wcd.gov.in/women/pradhan-mantri-matru-vandana-yojna",
+  "documentsSourceSection": "Ministry FAQ and 2025–26 annual report §§2.51–2.58",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Mother’s Aadhaar (husband Aadhaar not mandatory)",
+      "Aadhaar-mapped own bank/post office account and mobile number",
+      "Any one eligibility proof: applicable SC/ST, disability, BPL/NFSA, PMJAY, e-Shram, PM-KISAN, job card, income or AWW/AWH/ASHA status",
+      "MCP/RCHI card with LMP and ANC records",
+      "Child birth certificate and due immunization record for later instalment"
+    ],
+    "ta": [
+      "தாயின் ஆதார் (கணவர் ஆதார் கட்டாயம் இல்லை)",
+      "ஆதார் இணைந்த சொந்த வங்கி/அஞ்சல் கணக்கு, மொபைல்",
+      "பொருந்தும் ஒரு தகுதிச் சான்று: SC/ST, மாற்றுத்திறன், BPL/NFSA, PMJAY, e-Shram, PM-KISAN, வேலை அட்டை, வருமானம் அல்லது AWW/AWH/ASHA",
+      "LMP/ANC பதிவுடன் MCP/RCHI அட்டை",
+      "பின்னர் தவணைக்கு குழந்தை பிறப்பு சான்று மற்றும் தடுப்பூசி பதிவு"
+    ],
+    "hi": [
+      "माँ का आधार (पति का आधार अनिवार्य नहीं)",
+      "आधार-मैप स्वयं का बैंक/डाक खाता व मोबाइल",
+      "कोई एक पात्रता प्रमाण: SC/ST, दिव्यांगता, BPL/NFSA, PMJAY, e-Shram, PM-KISAN, जॉब कार्ड, आय या AWW/AWH/ASHA",
+      "LMP/ANC रिकॉर्ड सहित MCP/RCHI कार्ड",
+      "बाद की किस्त हेतु जन्म प्रमाणपत्र व देय टीकाकरण रिकॉर्ड"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register pregnancy promptly with AWC/ASHA or official citizen portal and ask the current ANC requirement.",
+      "Submit own identity, account and one qualifying proof on official portal only; complete pregnancy checks.",
+      "Register childbirth and vaccinations through 14 weeks; apply within 270 days after birth. Second girl route requires pregnancy registration."
+    ],
+    "ta": [
+      "AWC/ASHA அல்லது அரசு குடிமக்கள் தளத்தில் கர்ப்பத்தை உடனே பதிவு; நடப்பு ANC விதி உறுதி.",
+      "சொந்த அடையாளம், கணக்கு, ஒரு தகுதிச் சான்று அரசு தளத்தில் மட்டும்; கர்ப்பச் சோதனை நிறைவு.",
+      "பிறப்பு பதிவு, 14 வாரம் வரை தடுப்பூசி; பிறப்பின் 270 நாளுக்குள் விண்ணப்பம். இரண்டாம் பெண் வழிக்கு கர்ப்பப் பதிவு."
+    ],
+    "hi": [
+      "AWC/ASHA या सरकारी नागरिक पोर्टल पर गर्भ पंजीकरण; वर्तमान ANC शर्त पूछें।",
+      "स्वयं की पहचान, खाता व एक पात्रता प्रमाण केवल सरकारी पोर्टल पर; गर्भ जाँच पूर्ण।",
+      "जन्म पंजीकरण व 14 सप्ताह तक टीके; जन्म से 270 दिन में आवेदन। दूसरी बालिका हेतु गर्भ पंजीकरण।"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["tn-uzhavar-old-age-pension"], {
+  "documentsSourceUrl": "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+  "documentsSourceSection": "e-Sevai CMUPT service row 87",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "CMUPT membership card",
+      "Photo and Aadhaar with consent; ration card or address proof",
+      "Self declaration and other identity proof",
+      "Bank passbook; confirm landless agricultural labourer, age, destitution and property evidence with revenue office"
+    ],
+    "ta": [
+      "CMUPT உறுப்பினர் அட்டை",
+      "படம், ஆதார்/ஒப்புதல்; குடும்ப அட்டை அல்லது முகவரி",
+      "சுய உறுதிமொழி மற்றும் பிற ID",
+      "வங்கி புத்தகம்; நிலமற்ற விவசாயத் தொழிலாளர், வயது, ஆதரவின்மை, சொத்து சான்று வருவாய் அலுவலகத்தில் உறுதி"
+    ],
+    "hi": [
+      "CMUPT सदस्यता कार्ड",
+      "फोटो, आधार/सहमति; राशन या पता",
+      "स्व-घोषणा और अन्य पहचान",
+      "पासबुक; भूमिहीन कृषि मजदूर, आयु, निराश्रय व संपत्ति प्रमाण राजस्व कार्यालय से पुष्टि"
     ]
   }
 });

@@ -4240,4 +4240,478 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "hi": "GP/VCDC/VDC/नगर वार्ड में वर्तमान चयन पूछें। सभा लक्ष्य के अनुसार फॉर्म DLMC भेजती है; जिला जाँच व डिजिटलीकरण बाद DBT। नया आवेदन अपुष्ट।"
     }
   }
+,
+
+  {
+    "scheme": "vetri-laptop",
+    "id": "vetri-laptop-rollout",
+    "topics": [
+      "benefits",
+      "status"
+    ],
+    "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=1",
+    "section": "DIPR release 1008, 7 Nov 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Tamil Nadu approved ₹2,000 crore for the 2026–27 laptop rollout. This is a government procurement/distribution programme, not cash or an open student application notice.",
+      "ta": "2026–27 மடிக்கணினி திட்டத்திற்கு ₹2,000 கோடி ஒப்புதல். கொள்முதல்/விநியோகத் திட்டம்; பண உதவி அல்லது திறந்த மாணவர் விண்ணப்ப அறிவிப்பு அல்ல.",
+      "hi": "2026–27 लैपटॉप वितरण हेतु ₹2,000 करोड़ स्वीकृत। यह खरीद/वितरण योजना है, नकद या खुला छात्र आवेदन नहीं।"
+    }
+  },
+  {
+    "scheme": "vetri-laptop",
+    "id": "vetri-laptop-first-second",
+    "topics": [
+      "eligibility",
+      "education"
+    ],
+    "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=1",
+    "section": "Release 1008 first/second year",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government and government-aided college first/second-year UG or diploma students in specified arts/science, engineering, polytechnic, ITI, medicine, veterinary, fisheries, agriculture and law courses.",
+      "ta": "அரசு/அரசு உதவி பெறும் கல்லூரிகளில் குறிப்பிட்ட கலை/அறிவியல், பொறியியல், பாலிடெக்னிக், ITI, மருத்துவம், கால்நடை, மீன்வளம், வேளாண்மை, சட்டம் முதலிய முதலாம்/இரண்டாம் ஆண்டு UG/பட்டயம்.",
+      "hi": "सरकारी/सरकारी सहायता प्राप्त संस्थानों के निर्दिष्ट कला/विज्ञान, इंजीनियरिंग, पॉलिटेक्निक, ITI, चिकित्सा, पशु चिकित्सा, मत्स्य, कृषि, विधि में प्रथम/द्वितीय वर्ष UG/डिप्लोमा।"
+    }
+  },
+  {
+    "scheme": "vetri-laptop",
+    "id": "vetri-laptop-third-fourth",
+    "topics": [
+      "eligibility",
+      "exclusions"
+    ],
+    "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=1",
+    "section": "Release 1008 professional courses",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Third/fourth-year professional-course students at government or aided colleges qualify under announced route only if they did not receive a laptop in 2025–26; private unaided colleges are not stated in this announcement.",
+      "ta": "அரசு/உதவி பெறும் கல்லூரி 3/4 ஆம் ஆண்டு தொழில்முறை மாணவர் 2025–26ல் மடிக்கணினி பெறாதபோது அறிவிப்பில் உள்ளார்; தனியார் உதவியற்ற கல்லூரி குறிப்பிடப்படவில்லை.",
+      "hi": "सरकारी/सहायता प्राप्त कॉलेज के तृतीय/चतुर्थ वर्ष व्यावसायिक छात्र तभी घोषित मार्ग में हैं जब 2025–26 में लैपटॉप नहीं मिला; निजी गैर-सहायता प्राप्त कॉलेज उल्लेखित नहीं।"
+    }
+  },
+  {
+    "scheme": "vetri-laptop",
+    "id": "vetri-laptop-device",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=2",
+    "section": "Release 1008 engineering specification",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Engineering students are to receive Intel Core i5 or equivalent laptops under announced specifications; ELCOT authorized to procure. Individual distribution date not specified.",
+      "ta": "பொறியியல் மாணவர்களுக்கு Intel Core i5 அல்லது இணையான மடிக்கணினி; ELCOT கொள்முதல் அனுமதி. தனிப்பட்ட விநியோக தேதி இல்லை.",
+      "hi": "इंजीनियरिंग छात्रों हेतु Intel Core i5 या समकक्ष लैपटॉप; ELCOT को खरीद अनुमति। व्यक्तिगत वितरण तिथि नहीं दी गई।"
+    }
+  },
+  {
+    "scheme": "vetri-laptop",
+    "id": "vetri-laptop-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=1",
+    "section": "Release 1008; no student form",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "No student document checklist or new individual application form in release; college must confirm enrolment/course/year and prior-device status where applicable. Ask institution, do not upload documents to JanMitra.",
+      "ta": "அறிவிப்பில் மாணவர் ஆவணப்பட்டியல்/புதிய தனி விண்ணப்பம் இல்லை; சேர்க்கை, படிப்பு, ஆண்டு, பொருந்தும் முந்தைய சாதன நிலையை கல்லூரி உறுதி செய்யும். JanMitraவில் ஆவணம் வேண்டாம்.",
+      "hi": "घोषणा में छात्र दस्तावेज सूची या व्यक्तिगत फॉर्म नहीं; संस्था प्रवेश, पाठ्यक्रम, वर्ष और लागू पूर्व लैपटॉप स्थिति जाँचे। JanMitra में दस्तावेज न दें।"
+    }
+  },
+  {
+    "scheme": "pm-viksit-bharat-rozgar",
+    "id": "pmvbry-first-timer",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=6",
+    "section": "Guidelines §3.1.5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Part A is for first-time EPF contributors joining EPF-covered establishment or exempt trust 1 Aug 2025–31 Jul 2027; prior contributors are re-joiners.",
+      "ta": "பிரிவு A முதல் EPF பங்களிப்பவர்; 1 ஆகஸ்ட் 2025–31 ஜூலை 2027 EPF நிறுவனம்/விலக்கு அறக்கட்டளையில் சேர வேண்டும்; முன் பங்களிப்பவர் மறுசேர்க்கை.",
+      "hi": "भाग A पहली बार EPF अंशदाता, 1 अगस्त 2025–31 जुलाई 2027 EPF संस्था/छूट प्राप्त ट्रस्ट में नियुक्ति; पूर्व अंशदाता पुनर्नियुक्त।"
+    }
+  },
+  {
+    "scheme": "pm-viksit-bharat-rozgar",
+    "id": "pmvbry-wage",
+    "topics": [
+      "income",
+      "eligibility"
+    ],
+    "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=10",
+    "section": "Guidelines §6.1.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Part A gross joining wages up to ₹1 lakh/month; six continuous paid ECR months (seasonal industry exception: six within twelve with same employer).",
+      "ta": "பிரிவு A சேர்ந்தபோது மொத்த மாத ஊதியம் ₹1 லட்சம் வரை; தொடர்ந்து ஆறு செலுத்திய ECR மாதங்கள் (பருவத் தொழில்: அதே நிறுவனத்தில் 12க்குள் ஆறு).",
+      "hi": "भाग A नियुक्ति सकल वेतन ₹1 लाख/माह तक; छह लगातार भुगतान ECR माह (मौसमी उद्योग: समान नियोक्ता के साथ 12 में छह)।"
+    }
+  },
+  {
+    "scheme": "pm-viksit-bharat-rozgar",
+    "id": "pmvbry-instalments",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=11",
+    "section": "Guidelines §6.1.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Up to ₹15,000, based on EPF wage: first up to ₹7,500 after six months; second after 12 paid ECR months within 18 months of joining plus financial literacy course; second held in savings instrument.",
+      "ta": "EPF ஊதிய அடிப்படையில் ₹15,000 வரை; ஆறு மாதத்திற்குப் பின் முதல் ₹7,500 வரை; சேர்ந்த 18 மாதத்திற்குள் 12 செலுத்திய ECR மாதங்கள் மற்றும் நிதிக் கல்விக்குப் பின் இரண்டாம் தவணை சேமிப்பில்.",
+      "hi": "EPF वेतन आधारित ₹15,000 तक; छह माह बाद पहली ₹7,500 तक; नियुक्ति से 18 माह में 12 भुगतान ECR माह व वित्तीय साक्षरता के बाद दूसरी बचत साधन में।"
+    }
+  },
+  {
+    "scheme": "pm-viksit-bharat-rozgar",
+    "id": "pmvbry-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=8",
+    "section": "Guidelines §3.1.13, §3.1.5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar-authenticated UAN through UMANG face authentication, employer employment and ECR contribution record. Complete official financial literacy course for second instalment.",
+      "ta": "UMANG முக அங்கீகாரம் மூலம் ஆதார் உறுதிப்பட்ட UAN, நிறுவனம் வேலை/ ECR பங்களிப்பு பதிவு; இரண்டாம் தவணைக்கு அரசு நிதிக் கல்வி.",
+      "hi": "UMANG चेहरा प्रमाणीकरण से आधार-प्रमाणित UAN, नियोक्ता नौकरी/ECR अंशदान रिकॉर्ड; दूसरी किस्त हेतु सरकारी वित्तीय साक्षरता।"
+    }
+  },
+  {
+    "scheme": "pm-viksit-bharat-rozgar",
+    "id": "pmvbry-payment",
+    "topics": [
+      "status",
+      "documents"
+    ],
+    "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=14",
+    "section": "Guidelines §6.4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Employee DBT to Aadhaar-seeded bank account; payment may be suspended until seeding. Guidelines specify disbursal within 45 days after conditions and paid ECR; no individual payment guarantee.",
+      "ta": "ஆதார் இணைந்த வங்கிக்கு பணியாளர் DBT; இணைப்பு வரை நிறுத்தப்படலாம். நிபந்தனைகள், செலுத்திய ECR பின் 45 நாட்கள் என வழிகாட்டி; தனிப்பட்ட உறுதி இல்லை.",
+      "hi": "आधार-सीडेड खाते में कर्मचारी DBT; सीडिंग तक भुगतान रुके। शर्तें व भुगतान ECR बाद 45 दिन का नियम; व्यक्तिगत गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-viksit-bharat-rozgar",
+    "id": "pmvbry-employer",
+    "topics": [
+      "benefits",
+      "exclusions"
+    ],
+    "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=12",
+    "section": "Guidelines §6.2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Part B incentive up to ₹3,000 per eligible additional employee/month is paid to establishment subject to thresholds, not extra employee cash.",
+      "ta": "பிரிவு B தகுதியுள்ள கூடுதல் ஊழியருக்கு மாதம் ₹3,000 வரை நிறுவனத்திற்கு, வரம்புகளுடன்; ஊழியருக்கு கூடுதல் பணம் அல்ல.",
+      "hi": "भाग B पात्र अतिरिक्त कर्मचारी पर ₹3,000/माह तक संस्था को, सीमा शर्तों के साथ; कर्मचारी को अतिरिक्त नकद नहीं।"
+    }
+  },
+  {
+    "scheme": "national-apprenticeship-nats",
+    "id": "nats-registration",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://nats.education.gov.in/student_register.php",
+    "section": "Student registration checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Passed-out student enrollment requires own valid email/mobile, Aadhaar for e-KYC, qualifying degree/provisional PDF under 1 MB, and APAAR ID.",
+      "ta": "படிப்பு முடித்தவர் பதிவு: சொந்த செல்லுபடி மின்னஞ்சல்/மொபைல், Aadhaar e-KYC, 1 MBக்கு குறைவான பட்டம்/தற்காலிக சான்று PDF, APAAR.",
+      "hi": "उत्तीर्ण छात्र पंजीकरण: स्वयं का मान्य ईमेल/मोबाइल, आधार e-KYC, 1 MB से कम डिग्री/प्रोविजनल PDF और APAAR।"
+    }
+  },
+  {
+    "scheme": "national-apprenticeship-nats",
+    "id": "nats-apaar",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://nats.education.gov.in/student_register.php",
+    "section": "Student registration APAAR notes",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "APAAR ID is mandatory on the NATS form. If college cannot be located in ABC portal, search affiliated university.",
+      "ta": "NATS படிவத்தில் APAAR கட்டாயம். ABC தளத்தில் கல்லூரி தெரியாவிட்டால் இணைந்த பல்கலைக்கழகத்தை தேடவும்.",
+      "hi": "NATS फॉर्म में APAAR अनिवार्य। ABC पोर्टल में कॉलेज न मिले तो संबद्ध विश्वविद्यालय खोजें।"
+    }
+  },
+  {
+    "scheme": "national-apprenticeship-nats",
+    "id": "nats-verification",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://nats.education.gov.in/student_register.php",
+    "section": "Enrollment steps 1–2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Enroll and verify mobile/email; official portal sends activation information. Registering does not itself apply for a specific apprenticeship.",
+      "ta": "பதிவு செய்து மொபைல்/மின்னஞ்சல் சரிபார்க்கவும்; அரசு தளம் செயலாக்க தகவல் அனுப்பும். பதிவு மட்டும் தனி பயிற்சிக்கான விண்ணப்பம் அல்ல.",
+      "hi": "पंजीकरण व मोबाइल/ईमेल सत्यापन; सरकारी पोर्टल खाता सक्रियता जानकारी भेजता है। केवल पंजीकरण किसी प्रशिक्षुता का आवेदन नहीं।"
+    }
+  },
+  {
+    "scheme": "national-apprenticeship-nats",
+    "id": "nats-apprentice-dbt",
+    "topics": [
+      "documents",
+      "status"
+    ],
+    "url": "https://nats.education.gov.in/assets/manual/Guide_to_successful_DBT_beneficiary_registration.pdf#page=3",
+    "section": "DBT beneficiary registration guide",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use student login to verify Aadhaar and update bank details; follow official beneficiary re-registration instructions for DBT. Do not share account data with JanMitra.",
+      "ta": "மாணவர் உள்நுழைவில் ஆதார் சரிபார்த்து வங்கி விவரம் புதுப்பிக்கவும்; DBT அரசு மறுபதிவு விதி பின்பற்றவும். JanMitraவில் கணக்கு விவரம் வேண்டாம்.",
+      "hi": "छात्र लॉगिन से आधार सत्यापन व बैंक विवरण अपडेट; DBT पुनःपंजीकरण निर्देश मानें। JanMitra पर खाता विवरण नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-matru-vandana",
+    "id": "pmmvy-benefit",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://wcd.gov.in/documents/uploaded/231220261136_Rkguye.pdf#page=27",
+    "section": "2025–26 annual report §2.51–2.52",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "First eligible living child ₹5,000 in ₹3,000 and ₹2,000 instalments; second child only if girl ₹6,000 once. Second-child route requires pregnancy registration.",
+      "ta": "முதல் தகுதியுள்ள உயிருடன் பிறந்த குழந்தைக்கு ₹3,000/₹2,000 என ₹5,000; இரண்டாம் குழந்தை பெண் என்றால் ஒருமுறை ₹6,000. கர்ப்பப் பதிவு கட்டாயம்.",
+      "hi": "पहले पात्र जीवित बच्चे हेतु ₹3,000 व ₹2,000 में ₹5,000; दूसरी बालिका हेतु ₹6,000 एक बार। दूसरे बच्चे हेतु गर्भ पंजीकरण जरूरी।"
+    }
+  },
+  {
+    "scheme": "pm-matru-vandana",
+    "id": "pmmvy-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://wcd.gov.in/documents/uploaded/231220261136_Rkguye.pdf#page=27",
+    "section": "Annual report §2.53",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "One eligible category: SC/ST, 40%+ disability, BPL/NFSA, PMJAY, e-Shram, PM-KISAN woman farmer, job card, net family income below ₹8 lakh, or pregnant/lactating AWW/AWH/ASHA.",
+      "ta": "ஒரு தகுதிப் பிரிவு: SC/ST, 40%+ மாற்றுத்திறன், BPL/NFSA, PMJAY, e-Shram, PM-KISAN பெண் விவசாயி, வேலை அட்டை, நிகர குடும்ப வருமானம் ₹8 லட்சத்திற்குக் கீழ், கர்ப்பிணி/பாலூட்டும் AWW/AWH/ASHA.",
+      "hi": "एक पात्र श्रेणी: SC/ST, 40%+ दिव्यांगता, BPL/NFSA, PMJAY, e-Shram, PM-KISAN महिला किसान, जॉब कार्ड, शुद्ध पारिवारिक आय ₹8 लाख से कम या गर्भवती/धात्री AWW/AWH/ASHA।"
+    }
+  },
+  {
+    "scheme": "pm-matru-vandana",
+    "id": "pmmvy-exclusions",
+    "topics": [
+      "age",
+      "eligibility",
+      "exclusions"
+    ],
+    "url": "https://wcd.gov.in/documents/uploaded/231220261136_Rkguye.pdf#page=27",
+    "section": "Annual report §2.54",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age at childbirth 18 years 7 months to 55 per annual report; regular central/state/PSU employees and recipients of equivalent statutory maternity benefits excluded.",
+      "ta": "பிறப்பின்போது வயது 18 ஆண்டு 7 மாதம் முதல் 55 வரை என ஆண்டு அறிக்கை; வழக்கமான மத்திய/மாநில/PSU ஊழியர் மற்றும் இணையான சட்ட மகப்பேறு உதவி பெறுவோர் விலக்கு.",
+      "hi": "प्रसव पर आयु 18 वर्ष 7 माह से 55 वर्ष रिपोर्ट अनुसार; नियमित केंद्र/राज्य/PSU कर्मी व समकक्ष वैधानिक मातृत्व लाभधारी अपात्र।"
+    }
+  },
+  {
+    "scheme": "pm-matru-vandana",
+    "id": "pmmvy-milestones",
+    "topics": [
+      "apply",
+      "eligibility"
+    ],
+    "url": "https://wcd.gov.in/documents/uploaded/231220261136_Rkguye.pdf#page=27",
+    "section": "Annual report §§2.52, 2.55",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register pregnancy early and confirm ANC requirements with AWC; ministry FAQs differ between one and two ANC checks, so ask current implementing officer. Register birth and complete vaccines due through 14 weeks.",
+      "ta": "கர்ப்பத்தை விரைவில் பதிவு செய்து AWCயில் ANC தேவைகள் உறுதி; அமைச்சக FAQ ஒன்று/இரண்டு ANC என வேறுபடுகிறது. குழந்தை பிறப்பு பதிவு, 14 வாரம் வரையிலான தடுப்பூசிகள்.",
+      "hi": "गर्भ जल्द पंजीकृत कर AWC से ANC शर्त पुष्टि; मंत्रालय FAQ में एक/दो ANC का अंतर है। जन्म पंजीकरण व 14 सप्ताह तक देय टीके।"
+    }
+  },
+  {
+    "scheme": "pm-matru-vandana",
+    "id": "pmmvy-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://wcd.gov.in/women/pradhan-mantri-matru-vandana-yojna",
+    "section": "Ministry FAQ documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Mother Aadhaar (husband Aadhaar not mandatory), Aadhaar-mapped bank/post account, mobile, one eligibility proof, MCP/RCHI record, LMP/ANC dates; birth and vaccination records for later claim.",
+      "ta": "தாயின் ஆதார் (கணவர் ஆதார் கட்டாயமில்லை), ஆதார் இணைந்த வங்கி/அஞ்சல் கணக்கு, மொபைல், ஒரு தகுதிச் சான்று, MCP/RCHI, LMP/ANC தேதிகள்; பின் பிறப்பு/தடுப்பூசி சான்றுகள்.",
+      "hi": "माँ का आधार (पति का आधार अनिवार्य नहीं), आधार-मैप बैंक/डाक खाता, मोबाइल, एक पात्रता प्रमाण, MCP/RCHI, LMP/ANC तिथि; बाद में जन्म व टीकाकरण रिकॉर्ड।"
+    }
+  },
+  {
+    "scheme": "pm-matru-vandana",
+    "id": "pmmvy-deadline",
+    "topics": [
+      "deadline",
+      "apply",
+      "status"
+    ],
+    "url": "https://wcd.gov.in/documents/uploaded/231220261136_Rkguye.pdf#page=27",
+    "section": "Annual report §§2.55–2.58",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply within 270 days of childbirth subject to all conditions; use AWC/ASHA or citizen registration at pmmvy.wcd.gov.in. Second girl route requires pregnancy registration, not waiting until birth.",
+      "ta": "பிறப்பிலிருந்து 270 நாளுக்குள் மற்ற நிபந்தனைகளுடன் விண்ணப்பம்; AWC/ASHA அல்லது pmmvy.wcd.gov.in. இரண்டாம் பெண் குழந்தைக்கு கர்ப்பப் பதிவு கட்டாயம்.",
+      "hi": "जन्म से 270 दिन में सभी शर्तों सहित आवेदन; AWC/ASHA या pmmvy.wcd.gov.in। दूसरी बालिका हेतु गर्भ पंजीकरण जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-ignwps",
+    "id": "tn-ignwps-eligibility",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "Central-contribution pension eligibility row 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Tamil Nadu implementation: destitute widow aged 40+ and BPL; not same route as state destitute widow pension starting age 18.",
+      "ta": "தமிழகத்தில் ஆதரவற்ற விதவை 40+, வறுமைக்கோட்டுக்கு கீழ்; 18+ மாநில ஆதரவற்ற விதவை ஓய்வூதியம் வேறு.",
+      "hi": "तमिलनाडु में निराश्रित विधवा 40+, BPL; 18+ राज्य विधवा पेंशन अलग।"
+    }
+  },
+  {
+    "scheme": "tn-ignwps",
+    "id": "tn-ignwps-benefit",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "Central/state contribution row 3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Monthly ₹1,200 in Tamil Nadu (₹300 central and ₹900 state); individual approval required.",
+      "ta": "தமிழகத்தில் மாதம் ₹1,200 (மத்திய ₹300, மாநில ₹900); தனி ஒப்புதல் தேவை.",
+      "hi": "तमिलनाडु ₹1,200 मासिक (केंद्र ₹300, राज्य ₹900); व्यक्तिगत मंजूरी जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-ignwps",
+    "id": "tn-ignwps-documents",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai widow service row 84 (related state route)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Related state widow pension lists husband death and widow certificate, photo, Aadhaar/consent, address or ration proof, self-declaration, ID and bank passbook. Verify exact national IGNWPS route and BPL proof with revenue office; do not assume same form.",
+      "ta": "மாநில விதவை வழியில் கணவர் இறப்பு/விதவைச் சான்று, படம், ஆதார்/ஒப்புதல், முகவரி/அட்டை, உறுதிமொழி, ID, வங்கி புத்தகம். தேசிய IGNWPS படிவம்/BPL சான்று வருவாய் அலுவலகத்தில் உறுதி.",
+      "hi": "राज्य विधवा मार्ग में पति मृत्यु/विधवा प्रमाणपत्र, फोटो, आधार/सहमति, पता/राशन, घोषणा, ID, पासबुक। राष्ट्रीय IGNWPS फॉर्म/BPL प्रमाण राजस्व कार्यालय से पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-igndaps",
+    "id": "tn-igndaps-eligibility",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "Central-contribution pension eligibility row 3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Tamil Nadu implementation: age 18+, disability 80% or above and BPL; state DAPS threshold 40% is a separate scheme.",
+      "ta": "தமிழகத்தில் வயது 18+, மாற்றுத்திறன் 80% அல்லது மேல், BPL; மாநில DAPS 40% வேறு.",
+      "hi": "तमिलनाडु 18+, दिव्यांगता 80% या अधिक, BPL; राज्य DAPS 40% अलग।"
+    }
+  },
+  {
+    "scheme": "tn-igndaps",
+    "id": "tn-igndaps-benefit",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "Central/state contribution row 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹1,500/month in Tamil Nadu (₹300 central and ₹1,200 state). Official benefit approval required.",
+      "ta": "தமிழகத்தில் மாதம் ₹1,500 (மத்திய ₹300, மாநில ₹1,200). அரசு ஒப்புதல் தேவை.",
+      "hi": "तमिलनाडु ₹1,500/माह (केंद्र ₹300, राज्य ₹1,200)। सरकारी मंजूरी जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-igndaps",
+    "id": "tn-igndaps-documents",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai state DAPS row 88 (related route)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Related disability pension service lists national disability ID, photo, Aadhaar/consent, ration/address proof, self declaration, bank passbook, optional other ID. Confirm exact IGNDAPS form, 80% evidence and BPL proof with revenue office.",
+      "ta": "மாநில DAPS வழி தேசிய மாற்றுத்திறன் ID, படம், ஆதார்/ஒப்புதல், அட்டை/முகவரி, உறுதிமொழி, வங்கி புத்தகம், விருப்ப பிற ID. IGNDAPS படிவம், 80% சான்று, BPL உறுதி.",
+      "hi": "संबंधित राज्य DAPS में राष्ट्रीय दिव्यांग ID, फोटो, आधार/सहमति, राशन/पता, घोषणा, पासबुक, वैकल्पिक ID। राष्ट्रीय IGNDAPS फॉर्म, 80% व BPL प्रमाण पुष्टि।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-old-age-pension",
+    "id": "uzhavar-oap-eligibility",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "State pension eligibility row 3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Destitute landless agricultural labourer aged 60+; immovable property at most ₹1 lakh, government-allotted free house excluded from valuation.",
+      "ta": "ஆதரவற்ற நிலமற்ற விவசாயத் தொழிலாளர் 60+; அசையா சொத்து ₹1 லட்சம் வரை, அரசு இலவச வீடு மதிப்பில் சேராது.",
+      "hi": "निराश्रित भूमिहीन कृषि मजदूर 60+; अचल संपत्ति ₹1 लाख तक, सरकारी मुफ्त आवास मूल्यांकन से बाहर।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-old-age-pension",
+    "id": "uzhavar-oap-benefit",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "State contribution row 6",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "State-funded Uzhavar old age pension ₹1,200 monthly following verification; do not confuse with membership-based education/accident assistance.",
+      "ta": "சரிபார்ப்பு பின் மாநில உழவர் முதியோர் ஓய்வூதியம் மாதம் ₹1,200; கல்வி/விபத்து உறுப்பினர் உதவி வேறு.",
+      "hi": "जाँच बाद राज्य उझावर वृद्धावस्था पेंशन ₹1,200 मासिक; सदस्यता शिक्षा/दुर्घटना सहायता अलग।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-old-age-pension",
+    "id": "uzhavar-oap-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+    "section": "e-Sevai CMUPT service row 87",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "E-Sevai lists CMUPT card, photo, Aadhaar/consent, address/ration proof, self-declaration, bank passbook, other identity proof. Revenue office confirms age, landless/destitute and property evidence.",
+      "ta": "e-Sevai: CMUPT அட்டை, படம், ஆதார்/ஒப்புதல், முகவரி/அட்டை, உறுதிமொழி, வங்கி புத்தகம், பிற ID; வயது, நிலமற்ற/ஆதரவற்ற, சொத்து சான்று வருவாய் அலுவலகம் உறுதி.",
+      "hi": "ई-सेवा CMUPT कार्ड, फोटो, आधार/सहमति, पता/राशन, घोषणा, पासबुक, अन्य पहचान; आयु, भूमिहीन/निराश्रित, संपत्ति प्रमाण राजस्व कार्यालय जाँचे।"
+    }
+  }
 ];
