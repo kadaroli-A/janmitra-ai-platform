@@ -676,6 +676,14 @@ function checkEligibility(profile, scheme, lang) {
         check('scopeIntercasteCategories',['scst','fcbc','other'].includes(category),['scst','fcbc'].includes(category),null);
     }
 
+    if(scheme.id==='tn-muthulakshmi-maternity'&&scheme.scopedScreening&&profile.scopeMaternityBeneficiary==='yes'){
+        const group=profile.scopeMRMBSGroup,birth=profile.scopeMRMBSBirthOrder;
+        const covered=['bpl','farmer','refugee'];
+        // Uncertified category and disputed later deliveries need the nurse, not a guessed denial or approval.
+        check('scopeMRMBSGroup',covered.includes(group),covered.includes(group),null);
+        check('scopeMRMBSBirthOrder',['first','second'].includes(birth),['first','second'].includes(birth),null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

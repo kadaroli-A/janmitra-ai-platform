@@ -11205,5 +11205,80 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "திருவண்ணாமலை திருமணத்திற்கு 40 நாட்கள் அல்லது ஒரு நாள் முன் விண்ணப்பம் என்கிறது; 3 டிசம்பர் திருப்பத்தூர் அறிவிப்பு 40 நாட்கள் முன் என்கிறது. திருமணத்திற்கு முன் தாமத விண்ணப்பம் உள்ளூர் சமூக நல அலுவலரிடம் உறுதி; திருமணத்திற்கு பின் உதவி உறுதி இல்லை.",
       "hi": "तिरुवन्नामलाई विवाह से 40 दिन या एक दिन पूर्व आवेदन बताता है; 3 दिसंबर तिरुपथुर सूचना 40 दिन पूर्व। विवाह पूर्व विलंब आवेदन स्थानीय DSWO से जाँचें; विवाह पश्चात लाभ का वादा नहीं।"
     }
+  },
+  {
+    "scheme": "tn-ignwps",
+    "id": "tn-ignwps-district-checklist-2026-review",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chennai.nic.in/oap-eligibility/",
+    "section": "Chennai District pension service table, IGNWPS row; last updated 2 Oct 2021",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Photograph; Smart family or ration card; Aadhaar and voter ID (official office only); Bank passbook; BPL number from designated local authority; Husband’s death certificate; Widow certificate; Published Chennai list; confirm current district upload requirements.",
+      "ta": "புகைப்படம்; ஸ்மார்ட் குடும்ப அட்டை அல்லது ரேஷன் அட்டை; ஆதார் மற்றும் வாக்காளர் அட்டை (அரசு அலுவலகத்தில் மட்டும்); வங்கி கணக்கு புத்தகம்; உள்ளூர் அதிகாரியிடம் BPL எண்; கணவர் இறப்புச் சான்று; விதவைச் சான்று; சென்னை வெளியிட்ட பட்டியல்; தற்போதைய மாவட்ட பதிவேற்றம் உறுதி.",
+      "hi": "फोटो; स्मार्ट परिवार या राशन कार्ड; आधार और मतदाता पहचान (केवल सरकारी कार्यालय); बैंक पासबुक; स्थानीय अधिकारी से BPL नंबर; पति का मृत्यु प्रमाणपत्र; विधवा प्रमाणपत्र; चेन्नई प्रकाशित सूची; वर्तमान जिला अपलोड की पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-igndaps",
+    "id": "tn-igndaps-district-checklist-2026-review",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chennai.nic.in/oap-eligibility/",
+    "section": "Chennai District pension service table, IGNDPS row; last updated 2 Oct 2021",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Photograph; Smart family or ration card; Aadhaar and voter ID (official office only); BPL number; Bank passbook; UDID or disability passbook; district lists both, confirm which current proof accepted; Published Chennai list; do not infer eligibility from old age/income wording.",
+      "ta": "புகைப்படம்; ஸ்மார்ட் குடும்ப அட்டை அல்லது ரேஷன் அட்டை; ஆதார் மற்றும் வாக்காளர் அட்டை (அரசு அலுவலகத்தில் மட்டும்); BPL எண்; வங்கி கணக்கு புத்தகம்; UDID அல்லது மாற்றுத்திறன் புத்தகம்; தற்போது ஏற்கும் சான்றை உறுதி; சென்னை வெளியிட்ட பட்டியல்; பழைய வயது/வருமான விதியால் தகுதி ஊகிக்க வேண்டாம்.",
+      "hi": "फोटो; स्मार्ट परिवार या राशन कार्ड; आधार और मतदाता पहचान (केवल सरकारी कार्यालय); BPL नंबर; बैंक पासबुक; UDID या दिव्यांगता पासबुक; वर्तमान स्वीकृत प्रमाण जाँचें; चेन्नई प्रकाशित सूची; पुराने आयु/आय नियम से पात्रता न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-old-age-pension",
+    "id": "tn-uzhavar-old-age-pension-district-checklist-2026-review",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tiruvarur.nic.in/revenue-department/",
+    "section": "Revenue pension table CMUPT row; additional Chennai district published checklist",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Ration card or Aadhaar copy; Age proof; CMUPT membership card; Chennai district also lists photo, voter ID and bank passbook; ask current district for additional upload requirements",
+      "ta": "குடும்ப அட்டை அல்லது ஆதார் நகல்; வயது சான்று; CMUPT உறுப்பினர் அட்டை; சென்னை பட்டியலில் புகைப்படம், வாக்காளர் அட்டை, வங்கி புத்தகமும் உள்ளன; நடப்பு மாவட்ட பதிவேற்றத்தை உறுதி",
+      "hi": "राशन कार्ड या आधार प्रति; आयु प्रमाण; CMUPT सदस्य कार्ड; चेन्नई सूची में फोटो, मतदाता पहचान व बैंक पासबुक भी; वर्तमान जिला अपलोड जाँचें"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "tn-uzhavar-dependent-education-district-checklist-2026-review",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tiruvarur.nic.in/revenue-department/",
+    "section": "Revenue Dept CMUPT Educational Assistance rows 1–6",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Application form; Registration token or certificate of the member; Bonafide certificate from the college or institution where the registered dependent is studying; Confirm current student, hostel/day-scholar and dependent proof at Special Tahsildar; district published list is not a current guarantee.",
+      "ta": "விண்ணப்ப படிவம்; உறுப்பினர் பதிவு டோக்கன் அல்லது சான்று; பதிவு பெற்ற சார்ந்த மாணவர் பயிலும் கல்லூரி அல்லது கல்வி நிறுவன பயிலும் சான்று; தற்போதைய மாணவர்/விடுதி/சார்ந்தவர் சான்றை சிறப்பு வட்டாட்சியரிடம் உறுதி; மாவட்ட பட்டியல் இன்றைய உறுதி அல்ல.",
+      "hi": "आवेदन प्रपत्र; सदस्य पंजीकरण टोकन या प्रमाणपत्र; पंजीकृत आश्रित विद्यार्थी के संस्थान/कॉलेज का बोनाफाइड प्रमाणपत्र; वर्तमान विद्यार्थी, छात्रावास और आश्रित प्रमाण विशेष तहसीलदार से जाँचें; प्रकाशित सूची वर्तमान गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "tn-muthulakshmi-maternity-district-checklist-2026-review",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://perambalur.nic.in/department-of-public-health-and-preventive-medicine/",
+    "section": "Perambalur district maternity scheme document row (older instalment description); verify current PICME requirements",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Phone number for official PICME registration; Mother and husband Aadhaar as listed on district page; confirm applicable current alternatives with VHN/UHN; Mother’s age proof; Aadhaar-seeded bank account evidence; RCH number from health nurse or self-registration; BPL or special-category certification; Exact current instalment/exception documents are not fully verified; ask nurse.",
+      "ta": "அரசு PICME பதிவிற்கு தொலைபேசி எண்; மாவட்டப் பட்டியலில் தாய்/கணவர் ஆதார்; தற்போதைய மாற்று சான்றுகளை VHN/UHN இடம் உறுதி; தாயின் வயது சான்று; ஆதார் இணைக்கப்பட்ட வங்கி கணக்கு சான்று; செவிலியர் அல்லது சுய பதிவில் RCH எண்; BPL அல்லது சிறப்பு பிரிவு சான்று; நடப்பு தவணை/விதிவிலக்கு முழு ஆவணங்கள் உறுதி இல்லை; செவிலியரிடம் கேட்கவும்.",
+      "hi": "सरकारी PICME पंजीकरण हेतु फोन नंबर; जिला सूची में माँ और पति का आधार; वर्तमान विकल्प VHN/UHN से जाँचें; माँ का आयु प्रमाण; आधार-संबद्ध बैंक खाते का प्रमाण; स्वास्थ्य नर्स या स्वयं पंजीकरण का RCH नंबर; BPL या विशेष श्रेणी प्रमाण; वर्तमान किश्त/अपवाद की पूरी दस्तावेज सूची पुष्ट नहीं; नर्स से पूछें।"
+    }
   }
 ];

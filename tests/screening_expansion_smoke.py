@@ -390,4 +390,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeIntercasteCategories"]="scst"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans) and "age" not in asked,(asked,out)
-    b.close();print("PASS inter-caste marriage: two verified combinations, nativity, timeline and legal age, no income or unsupported education exclusion")
+    page.close();print("PASS inter-caste marriage: two verified combinations, nativity, timeline and legal age, no income or unsupported education exclusion")
+    page,dlg=catalogue_check("Dr Muthulakshmi Reddy Maternity Benefit Scheme")
+    ans={"scopeMaternityBeneficiary":"yes","scopeMRMBSTN":"yes","scopeMRMBSAge":"yes","scopeMRMBSGroup":"refugee","scopeMRMBSBirthOrder":"later"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and "age" not in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeMRMBSBirthOrder"]="second"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS PICME: refugee route, later delivery pending, no claimant age or prenatal sex")

@@ -327,5 +327,9 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "திருமணத்தைப் பொறுத்து எப்போது விண்ணப்பிக்கிறீர்கள்?": "assets/audio/ta/scope-scopemarriageprewindow.mp3?v=20261229scoped",
   "திருமணமான தம்பதிக்கு வெளியிடப்பட்ட எந்த கலப்புத் திருமணப் பிரிவு பொருந்துகிறது?": "assets/audio/ta/scope-scopeintercastecategories.mp3?v=20261229scoped",
   "மணமக்கள் இருவரும் தமிழ்நாட்டைப் பூர்வீகமாகக் கொண்டவர்களா?": "assets/audio/ta/scope-scopeintercastenatives.mp3?v=20261229scoped",
-  "திருமணம் முடிந்து இரண்டு ஆண்டுகளுக்குள் விண்ணப்பிக்கிறீர்களா?": "assets/audio/ta/scope-scopeintercastewithintwoyears.mp3?v=20261229scoped"
+  "திருமணம் முடிந்து இரண்டு ஆண்டுகளுக்குள் விண்ணப்பிக்கிறீர்களா?": "assets/audio/ta/scope-scopeintercastewithintwoyears.mp3?v=20261229scoped",
+  "தாய் தமிழ்நாடு PICME மகப்பேறு உதவியை நாடுகிறாரா?": "assets/audio/ta/scope-scopemrmbstn.mp3?v=20261229scoped",
+  "தாய்க்கு 19 வயது அல்லது அதற்கு மேற்பட்ட வயதா?": "assets/audio/ta/scope-scopemrmbsage.mp3?v=20261229scoped",
+  "தாய்க்கு தமிழக மகப்பேறு உதவியின் எந்தப் பிரிவு பொருந்தும்?": "assets/audio/ta/scope-scopemrmbsgroup.mp3?v=20261229scoped",
+  "இது முதல் அல்லது இரண்டாவது கர்ப்பம் அல்லது பிரசவமா, அல்லது அதற்குப் பிந்தையதா?": "assets/audio/ta/scope-scopemrmbsbirthorder.mp3?v=20261229scoped"
 });

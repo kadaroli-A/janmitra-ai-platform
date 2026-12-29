@@ -5748,3 +5748,100 @@ Object.assign(SCOPED_RULE_SCHEMES,{
 Object.assign(VERIFIED_SCHEMES["tn-maniammaiyar-widow-daughter"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-maniammaiyar-widow-daughter"],verify:["sourceRules"],verification:{"en": "Tirupathur current 3 Dec 2026 notice uses ₹1.2 lakh income limit; older Vellore guidance ₹72,000. Social Welfare confirms applicable district rule, widow pension certificate exceptions, one daughter, age and pre-marriage application timing. Basic tier has no educational minimum; degree/diploma higher-tier proof needed. No automatic sanction.", "ta": "திருப்பத்தூர் 3 டிசம்பர் 2026 அறிவிப்பு ₹1.2 லட்சம் வருமான வரம்பு; பழைய வேலூர் விதி ₹72,000. சமூக நலத்துறை மாவட்ட விதி, விதவை ஓய்வூதிய சான்று விதிவிலக்கு, ஒரு மகள், வயது மற்றும் திருமணத்திற்கு முன் விண்ணப்ப காலத்தை உறுதி செய்யும். அடிப்படை திட்டத்திற்கு கல்வி குறைந்தபட்சம் இல்லை; உயர்ந்த தொகைக்கு பட்டம்/பட்டயம் சான்று. தானியங்கி அனுமதி இல்லை.", "hi": "तिरुपथुर 3 दिसंबर 2026 सूचना आय सीमा ₹1.2 लाख; पुरानी वेल्लोर सूचना ₹72,000। समाज कल्याण जिला नियम, विधवा पेंशन प्रमाण अपवाद, एक बेटी, आयु और विवाह पूर्व समय जाँचे। मूल स्तर में न्यूनतम शिक्षा नहीं; उच्च स्तर हेतु डिग्री/डिप्लोमा प्रमाण। स्वतः स्वीकृति नहीं।"},verifiedOn:"2026-12-30"});
 Object.assign(VERIFIED_SCHEMES["tn-therasa-orphan-marriage"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-therasa-orphan-marriage"],verify:["sourceRules"],verification:{"en": "District officer verifies orphan/destitute proof (parents death certificates or accepted MLA/MP letter), residence, legal marriage age and pre-wedding deadline. Tirupathur says 40 days before; other districts describe late-before-wedding routes, so confirm locally. No income or basic education minimum. Higher tier needs degree/diploma proof. No guaranteed award.", "ta": "மாவட்ட அலுவலர் அனாதை/ஆதரவற்றோர் சான்று (பெற்றோர் இறப்பு சான்றுகள் அல்லது ஏற்ற MLA/MP கடிதம்), குடியிருப்பு, சட்ட வயது, திருமணத்திற்கு முன் காலம் உறுதி. திருப்பத்தூர் 40 நாட்கள்; பிற மாவட்டங்களில் முன்தாமத வழிகள் உள்ளன; உள்ளூரில் உறுதி செய்யவும். வருமானம் அல்லது அடிப்படை கல்வி வரம்பு இல்லை. உயர்ந்த தொகைக்கு பட்டம்/பட்டயம் சான்று. உதவி உறுதி இல்லை.", "hi": "जिला अधिकारी अनाथ/निराश्रित प्रमाण (माता-पिता मृत्यु प्रमाण या मान्य MLA/MP पत्र), निवास, कानूनी आयु और विवाह पूर्व समय जाँचे। तिरुपथुर 40 दिन; अन्य जिलों में विवाह से पहले विलंब मार्ग, स्थानीय पुष्टि करें। आय या मूल शिक्षा सीमा नहीं। उच्च स्तर हेतु डिग्री/डिप्लोमा। लाभ सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
 Object.assign(VERIFIED_SCHEMES["tn-intercaste-marriage"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-intercaste-marriage"],verify:["sourceRules"],verification:{"en": "District verifies the inter-caste certificate, both community and nativity certificates, marriage registration, two-year period and legal ages. Current Tirupathur lower tier lists class 10 pass; older official state guidance differs, so education tier requires explicit office verification, not automatic rejection. No income or upper age ceiling.", "ta": "மாவட்ட அலுவலகம் கலப்புத் திருமண சான்று, இருவரின் சமூக/பூர்வீகச் சான்று, திருமணப் பதிவு, இரண்டு ஆண்டு காலம் மற்றும் சட்ட வயதை உறுதி செய்யும். தற்போதைய திருப்பத்தூர் அடிப்படைத் திட்டம் 10ஆம் வகுப்பு தேர்ச்சி; பழைய மாநில வழிகாட்டல் வேறு; கல்வி வகையை அலுவலகம் உறுதி செய்ய வேண்டும், தானாக நிராகரிக்க வேண்டாம். வருமானம் அல்லது அதிகபட்ச வயது வரம்பு இல்லை.", "hi": "जिला कार्यालय अंतरजातीय प्रमाण, दोनों समुदाय और मूल निवास प्रमाण, विवाह पंजीकरण, दो वर्ष अवधि और कानूनी आयु जाँचे। वर्तमान तिरुपथुर मूल स्तर में कक्षा 10 उत्तीर्ण, पुराना राज्य नियम भिन्न; शिक्षा स्तर की कार्यालय पुष्टि, स्वतः अपात्र नहीं। आय या ऊपरी आयु सीमा नहीं।"},verifiedOn:"2026-12-30"});
+
+// Tamil Nadu maternity co-brand route: no claimant age or prenatal sex inference.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeMRMBSTN": {
+    "label": {
+      "en": "Tamil Nadu PICME maternity claim",
+      "ta": "தமிழ்நாடு PICME மகப்பேறு கோரிக்கை",
+      "hi": "तमिलनाडु PICME मातृत्व दावा"
+    },
+    "q": {
+      "en": "Is the mother seeking maternity assistance under Tamil Nadu PICME?",
+      "ta": "தாய் தமிழ்நாடு PICME மகப்பேறு உதவியை நாடுகிறாரா?",
+      "hi": "क्या माँ तमिलनाडु PICME के तहत मातृत्व सहायता चाहती है?"
+    },
+    "scoped": true
+  },
+  "scopeMRMBSAge": {
+    "label": {
+      "en": "Mother at least 19 years old",
+      "ta": "தாய்க்கு 19 வயது நிறைவு",
+      "hi": "माँ की उम्र कम से कम 19 वर्ष"
+    },
+    "q": {
+      "en": "Is the mother 19 years old or older?",
+      "ta": "தாய்க்கு 19 வயது அல்லது அதற்கு மேற்பட்ட வயதா?",
+      "hi": "क्या माँ की उम्र 19 वर्ष या उससे अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeMRMBSGroup": {
+    "label": {
+      "en": "Officially covered maternity category",
+      "ta": "அரசு ஏற்கும் மகப்பேறு பிரிவு",
+      "hi": "आधिकारिक पात्र मातृत्व श्रेणी"
+    },
+    "q": {
+      "en": "Which Tamil Nadu maternity benefit category applies to the mother?",
+      "ta": "தாய்க்கு தமிழக மகப்பேறு உதவியின் எந்தப் பிரிவு பொருந்தும்?",
+      "hi": "माँ पर तमिलनाडु मातृत्व लाभ की कौन सी श्रेणी लागू होती है?"
+    },
+    "scoped": true,
+    "options": {
+      "bpl": {
+        "en": "BPL status certified by health nurse",
+        "ta": "சுகாதார செவிலியர் சான்றளித்த BPL நிலை",
+        "hi": "स्वास्थ्य नर्स द्वारा प्रमाणित BPL"
+      },
+      "farmer": {
+        "en": "Covered Farmers Social Security Scheme member",
+        "ta": "பொருந்தும் விவசாயிகள் சமூகப் பாதுகாப்புத் திட்ட உறுப்பினர்",
+        "hi": "पात्र किसान सामाजिक सुरक्षा योजना सदस्य"
+      },
+      "refugee": {
+        "en": "Sri Lankan Tamil refugee route",
+        "ta": "இலங்கைத் தமிழ் அகதி வழி",
+        "hi": "श्रीलंकाई तमिल शरणार्थी मार्ग"
+      },
+      "other": {
+        "en": "Other or not yet certified",
+        "ta": "வேறு அல்லது இன்னும் சான்று பெறவில்லை",
+        "hi": "अन्य या अभी प्रमाणित नहीं"
+      }
+    }
+  },
+  "scopeMRMBSBirthOrder": {
+    "label": {
+      "en": "Pregnancy or delivery covered by district route",
+      "ta": "மாவட்ட வழியில் பொருந்தும் கர்ப்பம் அல்லது பிரசவம்",
+      "hi": "जिला मार्ग में पात्र गर्भावस्था या प्रसव"
+    },
+    "q": {
+      "en": "Is this the first or second pregnancy/delivery, or a later one?",
+      "ta": "இது முதல் அல்லது இரண்டாவது கர்ப்பம் அல்லது பிரசவமா, அல்லது அதற்குப் பிந்தையதா?",
+      "hi": "क्या यह पहली या दूसरी गर्भावस्था/प्रसव है, या बाद वाली?"
+    },
+    "scoped": true,
+    "options": {
+      "first": {
+        "en": "First pregnancy or delivery",
+        "ta": "முதல் கர்ப்பம் அல்லது பிரசவம்",
+        "hi": "पहली गर्भावस्था या प्रसव"
+      },
+      "second": {
+        "en": "Second pregnancy or delivery",
+        "ta": "இரண்டாம் கர்ப்பம் அல்லது பிரசவம்",
+        "hi": "दूसरी गर्भावस्था या प्रसव"
+      },
+      "later": {
+        "en": "Later pregnancy or delivery; ask health nurse",
+        "ta": "பிந்தைய கர்ப்பம் அல்லது பிரசவம்; சுகாதார செவிலியரிடம் கேட்கவும்",
+        "hi": "बाद की गर्भावस्था या प्रसव; स्वास्थ्य नर्स से पूछें"
+      }
+    }
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"tn-muthulakshmi-maternity": {"scopeMaternityBeneficiary": "yes", "scopeMRMBSTN": "yes", "scopeMRMBSAge": "yes"}});
+Object.assign(VERIFIED_SCHEMES["tn-muthulakshmi-maternity"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-muthulakshmi-maternity"],verify:["sourceRules"],verification:{"en": "VHN/UHN verifies BPL certification or special farmer/refugee route, RCH/PICME enrolment and current milestones, approved delivery facility, and first/second delivery restrictions in older guidance versus current non-primi wording. Migrant mothers may need early registration, medical certification and continued residence. PMMVY is co-branded; do not add both benefit totals as separate automatic payments or ask prenatal sex. Never delay care.", "ta": "VHN/UHN சான்றளித்த BPL அல்லது விவசாயி/அகதி வழி, RCH/PICME பதிவு, நடப்பு தவணை நிபந்தனை, அங்கீகரித்த மருத்துவமனை, பழைய முதல்/இரண்டாம் பிரசவ வரம்பு மற்றும் நடப்பு பிந்தைய பிரசவ விதி உறுதி. இடம்பெயர்ந்த தாய்களுக்கு ஆரம்ப பதிவு/மருத்துவச் சான்று/தொடர்ந்த வசிப்பு தேவைப்படலாம். PMMVY இணைத் திட்டம்; இரு தொகையையும் தனித்தனி உறுதியான பணமாகச் சேர்க்க வேண்டாம், பிறப்புக்கு முன் பாலினம் கேட்க வேண்டாம். சிகிச்சை தாமதிக்க வேண்டாம்.", "hi": "VHN/UHN प्रमाणित BPL या किसान/शरणार्थी मार्ग, RCH/PICME पंजीकरण, वर्तमान किश्तें, अनुमोदित प्रसव केंद्र और पुराने प्रथम/द्वितीय प्रसव नियम बनाम वर्तमान बाद के प्रसव भाषा जाँचे। प्रवासी माँ के लिए शीघ्र पंजीकरण, चिकित्सा प्रमाण और निरंतर निवास आवश्यक हो सकते हैं। PMMVY सह-ब्रांडेड है; दोनों कुल लाभ अलग सुनिश्चित भुगतान न जोड़ें, जन्म से पहले लिंग न पूछें। उपचार में देर नहीं।"},verifiedOn:"2026-12-30"});
