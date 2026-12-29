@@ -446,4 +446,20 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeChOldAgeResidence"]="more"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS Chandigarh pension: three-year boundary and applicant-specific age without approval")
+    page.close();print("PASS Chandigarh pension: three-year boundary and applicant-specific age without approval")
+    page,dlg=catalogue_check("Deepam 2.0")
+    ans={"scopeDeepamRice":"yes","scopeDeepamLPG":"yes","scopeDeepamKYC":"no"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeDeepamKYC"]="yes"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    page.close();print("PASS Deepam: existing refill route and pending e-KYC, not new connection")
+    page,dlg=catalogue_check("Orunodoi 3.0")
+    ans={"scopeOruResidence":"yes","scopeOruNomination":"pwd","scopeOruCard":"yes","scopeOruBankKYC":"yes","scopeOruPublicExclusion":"no","scopeOruProfessionExclusion":"no","scopeOruAssetExclusion":"no"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans.update(scopeOruNomination="woman",scopeOruInclusion="lowIncome")
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS Orunodoi: nominated disability/woman pathways, household exclusions and no automatic approval")

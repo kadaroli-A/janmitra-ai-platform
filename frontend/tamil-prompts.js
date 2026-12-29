@@ -361,5 +361,16 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "அந்தப் படிப்பு முடிந்த பிறகு ஓராண்டு அல்லது அதற்கு மேல் பயிற்சி அல்லது வேலை அனுபவம் உள்ளதா?": "assets/audio/ta/scope-scopenatsexperience.mp3?v=20261229scoped",
   "ஓய்வூதியம் தேவைப்படும் நபருக்கு 60 வயது அல்லது அதற்கு மேலா?": "assets/audio/ta/scope-scopecholdage60.mp3?v=20261229scoped",
   "ஓய்வூதியம் பெற விரும்பும் நபர் சண்டிகரில் எவ்வளவு காலம் வசித்துள்ளார்?": "assets/audio/ta/scope-scopecholdageresidence.mp3?v=20261229scoped",
-  "இந்த விண்ணப்பதாரரின் குடும்ப ஆண்டு வருமானம் ₹1.5 லட்சம் அல்லது குறைவா?": "assets/audio/ta/scope-scopechincome150.mp3?v=20261229scoped"
+  "இந்த விண்ணப்பதாரரின் குடும்ப ஆண்டு வருமானம் ₹1.5 லட்சம் அல்லது குறைவா?": "assets/audio/ta/scope-scopechincome150.mp3?v=20261229scoped",
+  "குடும்பத்திற்கு செல்லுபடியாகும் ஆந்திர அரிசிக் குடும்ப அட்டை உள்ளதா?": "assets/audio/ta/scope-scopedeepamrice.mp3?v=20261229scoped",
+  "குடும்பத்திற்கு ஏற்கனவே வீட்டு LPG இணைப்பு உள்ளதா?": "assets/audio/ta/scope-scopedeepamlpg.mp3?v=20261229scoped",
+  "எரிவாயு நிறுவனம் e-KYC மற்றும் ஆதார், வங்கி, LPG பதிவு இணைப்பை உறுதி செய்ததா?": "assets/audio/ta/scope-scopedeepamkyc.mp3?v=20261229scoped",
+  "நியமிக்கப்பட்ட பயனாளி அசாமின் நிரந்தர குடியிருப்பாளரா, இப்போது அங்கே வசிக்கிறாரா?": "assets/audio/ta/scope-scopeoruresidence.mp3?v=20261229scoped",
+  "Orunodoi 3.0க்கு குடும்பத்தால் நியமிக்கப்படுபவர் யார்?": "assets/audio/ta/scope-scopeorunomination.mp3?v=20261229scoped",
+  "நியமிக்கப்பட்ட பயனாளிக்கு அசாமில் செல்லுபடியாகும் ஆதார் இணைந்த NFSA குடும்ப அட்டை பதிவு உள்ளதா?": "assets/audio/ta/scope-scopeorucard.mp3?v=20261229scoped",
+  "நியமிக்கப்பட்டவரின் சொந்த சேமிப்பு வங்கி KYC, பெயர் பொருத்தம் உறுதி செய்யப்பட்டதா?": "assets/audio/ta/scope-scopeorubankkyc.mp3?v=20261229scoped",
+  "குடும்பத்தில் விலக்கப்பட்ட தேர்ந்தெடுக்கப்பட்ட பதவி அல்லது அரசு வேலை/ஓய்வூதியம் உள்ளவரா (ஒப்பந்தம், அங்கன்வாடி, ASHA, மதிய உணவு பணியும்)?": "assets/audio/ta/scope-scopeorupublicexclusion.mp3?v=20261229scoped",
+  "குடும்பத்தில் பட்டியலிட்ட மருத்துவர், பொறியாளர், கட்டிடக் கலைஞர், கணக்காய்வாளர், வங்கி அலுவலர், வழக்கறிஞர், ஆசிரியர், அரசு ஒப்பந்ததாரர்/வழங்குநர், கட்டுமான/தொழில் அதிபர் அல்லது வரி செலுத்தும் வணிகர் உள்ளாரா?": "assets/audio/ta/scope-scopeoruprofessionexclusion.mp3?v=20261229scoped",
+  "குடும்பத்திற்கு மோட்டார் நான்கு சக்கர வாகனம், சிறு/குறு விவசாயத்தை விட அதிக நிலம், NFSA வருமான வரம்பு மீறல், அல்லது சமமான/அதிகமான மாநில பண உதவி உள்ளதா?": "assets/audio/ta/scope-scopeoruassetexclusion.mp3?v=20261229scoped",
+  "நியமிக்கப்பட்ட பெண்ணுக்கு எந்த Orunodoi சேர்க்கைப் பிரிவு பொருந்தும்?": "assets/audio/ta/scope-scopeoruinclusion.mp3?v=20261229scoped"
 });

@@ -11477,5 +11477,38 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "UT சமூக நல ஓய்வூதியம் மாதம் ₹1,000. தேசிய NSAP பயனாளிகளுக்கு வேறு மத்திய தொகை/கூடுதல் உதவி; இரண்டையும் தானாகச் சேர்க்க அல்லது இன்றைய பணம் உறுதி சொல்ல வேண்டாம்.",
       "hi": "UT समाज कल्याण पेंशन ₹1,000 मासिक। राष्ट्रीय NSAP में अलग केंद्रीय राशि/टॉप-अप; दोनों स्वतः न जोड़ें या वर्तमान भुगतान का वादा न करें।"
     }
+  },
+  {
+    "scheme": "ap-deepam2",
+    "id": "ap-deepam-eluru-linkage",
+    "topics": [
+      "eligibility",
+      "documents",
+      "apply"
+    ],
+    "url": "https://eluru.ap.gov.in/%E0%B0%A6%E0%B1%80%E0%B0%AA%E0%B0%82-2-%E0%B0%AA%E0%B0%A7%E0%B0%95%E0%B0%82%E0%B0%AA%E0%B1%88-%E0%B0%97%E0%B1%8D%E0%B0%AF%E0%B0%BE%E0%B0%B8%E0%B1%8D-%E0%B0%A1%E0%B1%80%E0%B0%B2%E0%B0%B0%E0%B1%8D/",
+    "section": "Eluru district Joint Collector press release 8 Nov 2024 — e-KYC and LPG linkage",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Andhra Pradesh district Civil Supplies identifies LPG consumers with rice cards for three free refills; Eluru 8 Nov 2024 explains Aadhaar/bank/LPG linkage and completed e-KYC, normal mobile booking and payment at delivery followed by eligible refund. Current refill cycle, records, refund and entitlement must be checked by the agency or Civil Supplies. Not a new LPG connection subsidy, no promised refund time.",
+      "ta": "ஆந்திர மாவட்ட குடிமைப் பொருள் வழங்கல் துறை அரிசிக் குடும்ப அட்டை உள்ள LPG பயனாளிகளுக்கு மூன்று இலவச மறுநிரப்பு எனக் கூறுகிறது; ஏலூர் 8 நவம்பர் 2024 ஆதார்/வங்கி/LPG இணைப்பு, e-KYC, மொபைல் முன்பதிவு, விநியோகத்தில் செலுத்துதல் பின்னர் தகுதியான திருப்பிச் செலுத்தல். நடப்பு சுழற்சி/பதிவு/தொகையை எரிவாயு நிறுவனம் அல்லது துறை உறுதி. புதிய இணைப்பு மானியம் அல்ல; திருப்பும் நேரம் உறுதி இல்லை.",
+      "hi": "आंध्र जिला आपूर्ति विभाग चावल राशन कार्ड वाले LPG उपभोक्ताओं के तीन मुफ्त रिफिल बताता है; एलुरु 8 नवंबर 2024 आधार/बैंक/LPG लिंक, e-KYC, मोबाइल बुकिंग और डिलीवरी पर भुगतान के बाद पात्र वापसी बताता है। वर्तमान चक्र, रिकॉर्ड, वापसी व पात्रता एजेंसी/आपूर्ति विभाग जाँचे। नया कनेक्शन अनुदान नहीं; वापसी समय की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "assam-orunodoi",
+    "id": "oru-2026-active-guidance",
+    "topics": [
+      "status",
+      "eligibility"
+    ],
+    "url": "https://kamrup.assam.gov.in/events/guardian-minister-smt-ajanta-neog-attends-launch-arunodoi-30-kamrup",
+    "section": "Kamrup district 1 Aug 2026 launch, state budget allocation",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Kamrup district confirms Orunodoi 3.0 financial assistance was reaching selected beneficiaries under the 2026–27 budget. This is evidence of operation, not open applications or guaranteed payment. Use Finance 2024 notification and actual district selection/current instructions.",
+      "ta": "காம்ரூப் மாவட்டம் 2026–27 நிதியில் தேர்ந்தெடுக்கப்பட்ட Orunodoi 3.0 பயனாளிகளுக்கு உதவி வழங்கப்படுவதாக உறுதி. திட்டம் செயல்படுவதற்கான ஆதாரம்; விண்ணப்பம் திறந்தது அல்லது பணம் உறுதி அல்ல. நிதித்துறை 2024 விதி, மாவட்ட நடப்பு தேர்வு உறுதி.",
+      "hi": "कामरूप जिला 2026–27 बजट में चयनित लाभार्थियों को Orunodoi 3.0 सहायता मिलने की पुष्टि करता है। संचालन का प्रमाण है, खुला आवेदन या भुगतान गारंटी नहीं। वित्त 2024 सूचना व वर्तमान जिला चयन जाँचें।"
+    }
   }
 ];

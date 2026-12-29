@@ -729,6 +729,21 @@ function checkEligibility(profile, scheme, lang) {
         check('scopeChIncome150',income==='yes',income==='yes',null);
     }
 
+    if(scheme.id==='ap-deepam2'&&scheme.scopedScreening&&profile.scopeDeepamRice==='yes'&&profile.scopeDeepamLPG==='yes'){
+        // Incomplete linking or e-KYC needs official action, not a permanent denial.
+        check('scopeDeepamKYC',profile.scopeDeepamKYC==='yes',profile.scopeDeepamKYC==='yes',null);
+    }
+    if(scheme.id==='assam-orunodoi'&&scheme.scopedScreening&&profile.scopeOruResidence==='yes'){
+        const route=profile.scopeOruNomination, ordinary=['pwd','woman'].includes(route);
+        check('scopeOruNomination',ordinary,ordinary,null);
+        if(ordinary){
+            check('scopeOruCard',['yes','no'].includes(profile.scopeOruCard),profile.scopeOruCard==='yes',null);
+            check('scopeOruBankKYC',profile.scopeOruBankKYC==='yes',profile.scopeOruBankKYC==='yes',null);
+            if(route==='woman'){const groups=['lowIncome','widow','older','vulnerable'];check('scopeOruInclusion',[...groups,'none'].includes(profile.scopeOruInclusion),groups.includes(profile.scopeOruInclusion),null);}
+            for(const field of ['scopeOruPublicExclusion','scopeOruProfessionExclusion','scopeOruAssetExclusion'])check(field,['yes','no'].includes(profile[field]),profile[field]==='no',null);
+        }
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];
