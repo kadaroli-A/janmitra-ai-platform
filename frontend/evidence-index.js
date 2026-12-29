@@ -4253,9 +4253,9 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "section": "DIPR release 1008, 7 Nov 2026",
     "checked": "2026-12-29",
     "summary": {
-      "en": "Tamil Nadu approved ₹2,000 crore for the 2026–27 laptop rollout. This is a government procurement/distribution programme, not cash or an open student application notice.",
-      "ta": "2026–27 மடிக்கணினி திட்டத்திற்கு ₹2,000 கோடி ஒப்புதல். கொள்முதல்/விநியோகத் திட்டம்; பண உதவி அல்லது திறந்த மாணவர் விண்ணப்ப அறிவிப்பு அல்ல.",
-      "hi": "2026–27 लैपटॉप वितरण हेतु ₹2,000 करोड़ स्वीकृत। यह खरीद/वितरण योजना है, नकद या खुला छात्र आवेदन नहीं।"
+      "en": "Institution-led distribution: Tamil Nadu approved ₹2,000 crore for the 2026–27 rollout. No individual application deadline is announced in the release; confirm timing with college. Not cash.",
+      "ta": "கல்வி நிறுவனம் வழி விநியோகம்: 2026–27 திட்டத்திற்கு ₹2,000 கோடி ஒப்புதல். தனி விண்ணப்ப காலக்கெடு அறிவிப்பில் இல்லை; கல்லூரியில் நேரம் உறுதி. பண உதவி அல்ல.",
+      "hi": "संस्था के माध्यम से वितरण: 2026–27 हेतु ₹2,000 करोड़ स्वीकृत। व्यक्तिगत आवेदन की अंतिम तिथि घोषित नहीं; कॉलेज से समय पूछें। नकद नहीं।"
     }
   },
   {

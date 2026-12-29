@@ -280,6 +280,7 @@ test('seven student, employment, maternity and pension routes get official detai
   for(const row of rows) assert.ok(row.summary.en&&row.summary.ta&&row.summary.hi&&row.checked==='2026-12-29');
  }
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="vetri-laptop-docs").summary.en'),/No student document checklist/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="vetri-laptop-rollout").summary.en'),/Institution-led distribution.*No individual application deadline/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="pmvbry-employer").summary.en'),/not extra employee cash/);
  assert.match(read('SCHEME_GUIDES["national-apprenticeship-nats"].documents.en.join(" ")'),/APAAR ID/);
  assert.match(read('SCHEME_GUIDES["pm-matru-vandana"].documents.en.join(" ")'),/husband Aadhaar not mandatory/);
