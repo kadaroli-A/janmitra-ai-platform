@@ -33,9 +33,9 @@ with sync_playwright() as p:
             analysisResults=evaluateDemoSchemes(profile,lang);
             const unchanged=JSON.stringify(analysisResults);
             const expected=analysisResults.needsInfo.filter(({scheme,result})=>
-                !scheme.browseOnly&&!scheme.discoveryOnly&&result.match_fields.some(f=>f!=='age')&&
+                !scheme.browseOnly&&!scheme.discoveryOnly&&!scheme.scopedScreening&&result.match_fields.some(f=>f!=='age')&&
                 result.missing_fields.some(editable));
-            const general=[...new Set(analysisResults.needsInfo.flatMap(e=>e.result.missing_fields.filter(editable)))];
+            const general=[...new Set(analysisResults.needsInfo.filter(e=>!e.scheme.scopedScreening).flatMap(e=>e.result.missing_fields.filter(editable)))];
             goToExplanations();
             const rows=[...document.querySelectorAll('.missing-schemes li')];
             const msg=document.getElementById('eligibility-missing-info');
@@ -47,6 +47,18 @@ with sync_playwright() as p:
                 if(!rows[i]?.querySelector('p')?.textContent.startsWith(missingEligibilityMessage(fields,lang)))problem('wrong row '+e.id);
             }
             if((msg?.textContent||'')!==(general.length?missingEligibilityMessage(general,lang):''))problem('wrong general message');
+            // Scope-only scheme questions must not leak into the global form prompts.
+            // They must instead be reachable in the dedicated pending check list.
+            const scoped=analysisResults.needsInfo.filter(({scheme,result})=>scheme.scopedScreening&&
+                (result.match_fields.includes('state')||scheme.scopedServiceArea&&
+                 normalizeEligibilityState(profile.state)===normalizeEligibilityState(scheme.criteria.state))&&
+                (!scheme.criteria.occupation||result.match_fields.includes('occupation')));
+            const scopedRows=[...document.querySelectorAll('.scheme-specific-pending li')];
+            if(scopedRows.length!==scoped.length)problem('scoped count');
+            for(const [i,e] of scoped.entries()){
+                const li=scopedRows[i],title=e.scheme.name[lang]||e.scheme.name.en;
+                if(li?.querySelector('p')?.textContent!==title||!li?.querySelector('button.scheme-specific-check-button'))problem('missing scoped action '+e.id);
+            }
             const follow=document.querySelector('#smart-followup label')?.textContent;
             if(follow&&!Object.entries(FOLLOW_FIELDS).some(([key,f])=>editable(key)&&f.q[lang]===follow))problem('hidden voice question');
             if(JSON.stringify(analysisResults)!==unchanged)problem('eligibility mutated');
