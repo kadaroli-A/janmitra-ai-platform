@@ -3436,4 +3436,20 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "hi": "Skill India Digital नामांकन से प्रमाणन तक। सक्रिय बैच, भूमिका पात्रता व केंद्र जाँचकर मूल्यांकन पूरा करें; प्रशिक्षण स्थान/नौकरी सुनिश्चित नहीं।"
     }
   }
+,
+{
+  "scheme": "pmay",
+  "id": "pmay-u2-current-manual",
+  "topics": [
+    "apply"
+  ],
+  "url": "https://www.mohua.gov.in/static/uploads/2026/12/0dd61888920ec43958e9eb0ebee8c5fc.pdf#page=10",
+  "section": "December 2026 ministry handbook, seven-step application guide",
+  "checked": "2026-12-29",
+  "summary": {
+    "en": "Current ministry guide: submit through unified portal or mobile app, read requirements, choose BLC/AHP/ISS, authenticate only with consent on the official portal, fill relevant details, review, submit and retain acknowledgement. CSC and ULB assistance is available.",
+    "ta": "அமைச்சக நடப்பு வழிகாட்டி: ஒருங்கிணைந்த தளம்/செயலியில் விதிகள் படித்து BLC/AHP/ISS பிரிவு தேர்வு, அரசு தளத்தில் ஒப்புதலுடன் அடையாள சரிபார்ப்பு, விவரங்கள், மீள்பார்வு, சமர்ப்பிப்பு மற்றும் ரசீது. CSC/உள்ளாட்சி உதவி உண்டு.",
+    "hi": "मंत्रालय का वर्तमान मार्गदर्शन: एकीकृत पोर्टल/ऐप, शर्तें पढ़ें, BLC/AHP/ISS चुनें, आधिकारिक पोर्टल पर सहमति सहित प्रमाणीकरण, विवरण भरें, जाँचें, जमा करें व रसीद रखें। CSC/नगर निकाय सहायता उपलब्ध।"
+  }
+}
 ];

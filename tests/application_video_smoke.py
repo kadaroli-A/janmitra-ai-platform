@@ -15,6 +15,7 @@ SOURCES={
     'tn-first-graduate':'https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx',
     'pm-matru-vandana':'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html',
     'e-shram-registration':'https://www.youtube.com/watch?v=xiFIAkMycC4',
+    'pmay':'https://www.youtube.com/watch?v=7tPaQyig528',
     'pm-employment-generation':'https://www.youtube.com/watch?v=7ngtHGNQvcM',
 }
 with sync_playwright() as p:
@@ -102,6 +103,22 @@ with sync_playwright() as p:
         detail.locator('summary').click()
         page.wait_for_function("activeApplicationVideo===null")
         assert player.locator('iframe,video').count()==0
+        catalog.get_by_role('searchbox').fill('Pradhan Mantri Awas Yojana')
+        housing=catalog.locator('.catalog-card').filter(has=page.locator('.application-video-guide[data-scheme-id=pmay]'))
+        details=housing.locator('details.catalog-application-guide')
+        details.locator('summary').click()
+        videos=housing.locator('.application-video-guide')
+        assert videos.locator('a.application-official-video').count()==3
+        assert videos.locator('iframe').count()==0
+        assert videos.locator('.official-video-entry h6').count()==3
+        for i,video_id in enumerate(['7tPaQyig528','vGQynWezqoA','LtQjfjZCgrY']):
+            assert videos.locator('a.application-official-video').nth(i).get_attribute('href')=='https://www.youtube.com/watch?v='+video_id
+            videos.locator('.application-video-play').nth(i).click()
+            assert videos.locator('iframe').count()==1
+            assert videos.locator('iframe').get_attribute('src')=='https://www.youtube-nocookie.com/embed/'+video_id
+        details.locator('summary').click()
+        page.wait_for_function('activeApplicationVideo===null')
+        assert videos.locator('iframe').count()==0
         before=len(requests)
         catalog.get_by_role('searchbox').fill('Vetri Laptop')
         card=catalog.locator('.catalog-card').first
@@ -110,5 +127,5 @@ with sync_playwright() as p:
         assert card.locator('.application-video-guide,video,iframe').count()==0
         assert len(requests)==before
         page.close()
-        print(f'PASS {lang}: NSP source MP4 + YouTube routing; nine source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
+        print(f'PASS {lang}: NSP source MP4 + YouTube routing; ten source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
     browser.close()

@@ -2316,3 +2316,30 @@ Object.assign(SCHEME_GUIDES["ayushman-bharat"].variants.seniorPmjay, {
   "documentsChecked": "2026-12-29",
   "documentEvidence": "published"
 });
+
+Object.assign(SCHEME_GUIDES.pmay, {
+  "sourceUrl": "https://www.mohua.gov.in/static/uploads/2026/12/0dd61888920ec43958e9eb0ebee8c5fc.pdf#page=10",
+  "apply": {
+    "en": [
+      "Open the official PMAY-U 2.0 unified web portal or mobile app. Read the eligibility conditions and document requirements.",
+      "Choose the correct component: BLC for eligible own-land construction, AHP for approved affordable housing, ISS for eligible home loans. For rental housing (ARH), check the separate route with the ULB.",
+      "Complete the official eligibility check, then consent to Aadhaar authentication and verify only on the official portal.",
+      "Fill in personal, family, income, address and bank details; include land or loan documents where applicable.",
+      "Review the application and documents, submit on the official portal and save the receipt for tracking. Submission does not guarantee sanction. CSC or urban local body can assist."
+    ],
+    "ta": [
+      "அரசு PMAY-U 2.0 ஒருங்கிணைந்த தளம் அல்லது செயலியைத் திறந்து தகுதி, ஆவண விதிகளைப் படிக்கவும்.",
+      "சரியான பிரிவைத் தேர்ந்தெடுக்கவும்: சொந்த நில கட்டுமானம் BLC, அங்கீகரிக்கப்பட்ட மலிவு வீடு AHP, வீட்டுக் கடன் ISS. வாடகை வீடு ARHக்கு உள்ளாட்சியில் தனி வழி உறுதி செய்யவும்.",
+      "தகுதிச் சரிபார்ப்பை முடித்து அரசு தளத்தில் மட்டும் ஆதார் அங்கீகாரத்திற்கு ஒப்புதல் அளித்து சரிபார்க்கவும்.",
+      "தனிப்பட்ட, குடும்ப, வருமான, முகவரி, வங்கி விவரங்கள்; பொருந்தினால் நில அல்லது கடன் ஆவணங்கள் நிரப்பவும்.",
+      "விண்ணப்பம் மற்றும் ஆவணங்களை மீள்பார்த்து அரசு தளத்தில் சமர்ப்பித்து கண்காணிப்புக்கு ரசீதை சேமிக்கவும். ஒப்புதல் உறுதி இல்லை. CSC/நகராட்சி உதவலாம்."
+    ],
+    "hi": [
+      "आधिकारिक PMAY-U 2.0 एकीकृत पोर्टल या ऐप खोलें। पात्रता और दस्तावेज़ शर्तें पढ़ें।",
+      "सही घटक चुनें: पात्र अपनी भूमि निर्माण BLC, अनुमोदित किफायती आवास AHP, गृह ऋण ISS। किराये के आवास ARH के लिए नगर निकाय से अलग मार्ग पूछें।",
+      "पात्रता जाँच पूरी करें, केवल आधिकारिक पोर्टल पर आधार प्रमाणीकरण की सहमति देकर सत्यापन करें।",
+      "व्यक्तिगत, परिवार, आय, पता और बैंक विवरण भरें; जहाँ लागू भूमि या ऋण दस्तावेज़ दें।",
+      "आवेदन और प्रमाण जाँचकर आधिकारिक पोर्टल पर जमा करें व रसीद सुरक्षित रखें। मंजूरी सुनिश्चित नहीं। CSC/नगर निकाय सहायता कर सकते हैं।"
+    ]
+  }
+});

@@ -1374,7 +1374,7 @@ const SCHEME_WEBSITE_OVERRIDES = Object.freeze({
     'tn-free-milch-cow': 'https://tnahschemes.tn.gov.in/',
     'vetri-magalir-goats': 'https://tnahschemes.tn.gov.in/',
     'pm-surya-ghar': 'https://pmsuryaghar.gov.in/',
-    'pmay': 'https://pmay-urban.gov.in/',
+    'pmay': 'https://pmaymis.gov.in/PMAYMIS2_2024/PmayDefault.aspx',
     'pmkvy': 'https://www.msde.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kaushal-vikas-yojana-4-0-pmkvy-4-0-2021-ITO3ATMtQWa',
     'atal-pension': 'https://www.pfrda.org.in/schemes/atal-pension-yojana-apy',
     'scholarship-nsp': 'https://scholarships.gov.in/',
@@ -2232,6 +2232,56 @@ function setupGuideStages(lang) {
 // Only real, specifically sourced videos are shown. No generic animation or
 // invented walkthrough is substituted when an official tutorial is unavailable.
 const OFFICIAL_APPLICATION_VIDEOS = {
+    "pmay": [
+    {
+        "kind": "youtube",
+        "id": "7tPaQyig528",
+        "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+        "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
+        "title": {
+            "en": "BLC: construction on eligible own land — 2026-04-07",
+            "ta": "BLC: தகுதியான சொந்த நிலத்தில் கட்டுமானம் — 2026-04-07",
+            "hi": "BLC: पात्र अपनी भूमि पर निर्माण — 2026-04-07"
+        },
+        "scope": {
+            "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
+            "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
+            "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
+        }
+    },
+    {
+        "kind": "youtube",
+        "id": "vGQynWezqoA",
+        "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+        "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
+        "title": {
+            "en": "AHP: eligible affordable-housing project purchase — 2026-07-16",
+            "ta": "AHP: தகுதியான மலிவு வீட்டுத் திட்டத்தில் வாங்குதல் — 2026-07-16",
+            "hi": "AHP: पात्र किफायती आवास परियोजना में खरीद — 2026-07-16"
+        },
+        "scope": {
+            "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
+            "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
+            "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
+        }
+    },
+    {
+        "kind": "youtube",
+        "id": "LtQjfjZCgrY",
+        "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+        "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
+        "title": {
+            "en": "ISS: eligible home-loan interest subsidy — 2026-07-16",
+            "ta": "ISS: தகுதியான வீட்டுக் கடனுக்கு வட்டி மானியம் — 2026-07-16",
+            "hi": "ISS: पात्र आवास ऋण पर ब्याज सब्सिडी — 2026-07-16"
+        },
+        "scope": {
+            "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
+            "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
+            "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
+        }
+    }
+],
     'pm-employment-generation': [{
         kind:'youtube', id:'7ngtHGNQvcM', source:'https://www.kviconline.gov.in/kvicjagriti/pdf/September_English20.pdf#page=37', publisher:'Khadi India · Khadi and Village Industries Commission (KVIC)',
         title:{en:'PMEGP individual online application walkthrough (2019)',ta:'PMEGP தனிநபர் ஆன்லைன் விண்ணப்ப வீடியோ (2019)',hi:'PMEGP व्यक्तिगत ऑनलाइन आवेदन वीडियो (2019)'},
