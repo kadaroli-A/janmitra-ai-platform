@@ -374,7 +374,7 @@ test('Dec 24 worker, ADW and irrigation guides cannot infer eligibility', () => 
     for (const occupation of ['farmer','worker','student','retired']) {
         for (const id of ids) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:40,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,['tn-adw-funeral','tn-adw-occupational-tools','tn-uwwb-family-pension','tn-uwwb-funeral'].includes(id)?'need_more_info':'catalog_only',id);
+            assert.equal(r.status,['tn-adw-funeral','tn-adw-occupational-tools','tn-uwwb-family-pension','tn-uwwb-funeral','tn-micro-irrigation'].includes(id)?'need_more_info':'catalog_only',id);
             assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }
@@ -444,7 +444,7 @@ test('TN marriage, maternity and farm machinery guides avoid inferred personal c
     const ids=['tn-dharmambal-remarriage','tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage','tn-intercaste-marriage','tn-muthulakshmi-maternity','tn-farm-mechanisation'];
     for(const id of ids) {
         const r=read(`checkEligibility({state:"Tamil Nadu",age:25,gender:"female",occupation:"farmer",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-        assert.equal(r.status,'catalog_only',id);
+        assert.equal(r.status,id==='tn-farm-mechanisation'?'need_more_info':'catalog_only',id);
         assert.equal(r.profile_match,false,id);
         assert.equal(r.eligible,false,id);
     }

@@ -4575,3 +4575,285 @@ Object.assign(VERIFIED_SCHEMES["tn-jssk"],{browseOnly:false,scopedScreening:true
 
 SCOPED_RULE_FIELDS.scopeJSYServiceTN={"label": {"en": "Delivery in Tamil Nadu", "ta": "தமிழ்நாட்டில் பிரசவம்", "hi": "तमिलनाडु में प्रसव"}, "q": {"en": "Did the delivery take place in Tamil Nadu, or is the planned facility there?", "ta": "பிரசவம் தமிழ்நாட்டில் நடந்ததா அல்லது திட்டமிட்ட மருத்துவமனை தமிழ்நாட்டிலா?", "hi": "क्या प्रसव तमिलनाडु में हुआ या नियोजित केंद्र वहीं है?"}, "scoped": true};
 SCOPED_RULE_SCHEMES["tn-janani-suraksha"].scopeJSYServiceTN="yes";
+
+// Verified agricultural and disability student pre-screening.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeStudentDisabilityCourse": {
+    "label": {
+      "en": "Disability scholarship study level",
+      "ta": "மாற்றுத்திறன் கல்வி உதவித்தொகை படிப்பு நிலை",
+      "hi": "दिव्यांग छात्रवृत्ति अध्ययन स्तर"
+    },
+    "q": {
+      "en": "Which class or course is the student currently studying?",
+      "ta": "மாணவர் தற்போது எந்த வகுப்பு அல்லது படிப்பில் உள்ளார்?",
+      "hi": "विद्यार्थी अभी किस कक्षा या पाठ्यक्रम में पढ़ रहा है?"
+    },
+    "scoped": true,
+    "options": {
+      "class1to9": {
+        "en": "Classes 1–9",
+        "ta": "1 முதல் 9 ஆம் வகுப்பு",
+        "hi": "कक्षा 1 से 9"
+      },
+      "above9": {
+        "en": "Classes 10–12, ITI, diploma, UG or PG",
+        "ta": "10–12 வகுப்பு, ITI, டிப்ளமோ, இளங்கலை அல்லது முதுகலை",
+        "hi": "कक्षा 10–12, ITI, डिप्लोमा, स्नातक या परास्नातक"
+      },
+      "other": {
+        "en": "Not studying in these courses",
+        "ta": "இந்த படிப்புகளில் இல்லை",
+        "hi": "इन पाठ्यक्रमों में नहीं"
+      }
+    }
+  },
+  "scopeStudentDisabilityPass": {
+    "label": {
+      "en": "Previous annual examination passed",
+      "ta": "முந்தைய ஆண்டு தேர்வில் தேர்ச்சி",
+      "hi": "पिछली वार्षिक परीक्षा उत्तीर्ण"
+    },
+    "q": {
+      "en": "Did the student pass the previous annual examination?",
+      "ta": "மாணவர் முந்தைய ஆண்டு தேர்வில் தேர்ச்சி பெற்றாரா?",
+      "hi": "क्या विद्यार्थी पिछली वार्षिक परीक्षा में उत्तीर्ण हुआ?"
+    },
+    "scoped": true
+  },
+  "scopeManninIncome": {
+    "label": {
+      "en": "Annual family income up to ₹3 lakh",
+      "ta": "குடும்ப ஆண்டு வருமானம் ₹3 லட்சம் வரை",
+      "hi": "वार्षिक पारिवारिक आय ₹3 लाख तक"
+    },
+    "q": {
+      "en": "Is your annual family income three lakh rupees or less?",
+      "ta": "உங்கள் குடும்ப ஆண்டு வருமானம் மூன்று லட்சம் ரூபாய் அல்லது குறைவா?",
+      "hi": "क्या आपकी वार्षिक पारिवारिक आय तीन लाख रुपये या कम है?"
+    },
+    "scoped": true
+  },
+  "scopeManninApplicant": {
+    "label": {
+      "en": "Woman or documented family exception",
+      "ta": "பெண் அல்லது சான்றுடன் குடும்ப விதிவிலக்கு",
+      "hi": "महिला या दस्तावेजित पारिवारिक अपवाद"
+    },
+    "q": {
+      "en": "Which applicant situation applies?",
+      "ta": "விண்ணப்பதாரருக்கு எந்த நிலை பொருந்தும்?",
+      "hi": "आवेदक की कौन सी स्थिति लागू है?"
+    },
+    "scoped": true,
+    "options": {
+      "woman": {
+        "en": "Woman agricultural labourer",
+        "ta": "பெண் விவசாயத் தொழிலாளர்",
+        "hi": "महिला कृषि मजदूर"
+      },
+      "exception": {
+        "en": "Husband or male heir in family without women; office must verify",
+        "ta": "பெண்கள் இல்லாத குடும்பத்தின் கணவர் அல்லது ஆண் வாரிசு; அலுவலக உறுதி தேவை",
+        "hi": "महिला रहित परिवार में पति या पुरुष वारिस; कार्यालय पुष्टि जरूरी"
+      },
+      "other": {
+        "en": "Other situation",
+        "ta": "வேறு நிலை",
+        "hi": "अन्य स्थिति"
+      }
+    }
+  },
+  "scopeManninSeller": {
+    "label": {
+      "en": "Proposed seller meets land transfer rule",
+      "ta": "விற்பவர் நிலப் பரிமாற்ற விதியை பூர்த்தி செய்கிறார்",
+      "hi": "प्रस्तावित विक्रेता भूमि हस्तांतरण नियम पूरा करता है"
+    },
+    "q": {
+      "en": "Is the proposed seller outside SC/ST and has this land had no SC/ST registration in the last five years?",
+      "ta": "நிலம் விற்பவர் SC/ST அல்லாதவரா; கடந்த ஐந்து ஆண்டுகளில் இந்த நிலம் SC/ST பெயரில் பதிவு ஆகவில்லையா?",
+      "hi": "क्या प्रस्तावित विक्रेता SC/ST से बाहर है और पिछले पाँच वर्षों में इस भूमि का SC/ST नाम पर पंजीकरण नहीं हुआ?"
+    },
+    "scoped": true
+  },
+  "scopeManninLand": {
+    "label": {
+      "en": "Wet or dry land within project limit",
+      "ta": "திட்ட வரம்புக்குள் நன்செய் அல்லது புன்செய் நிலம்",
+      "hi": "परियोजना सीमा में सिंचित या शुष्क भूमि"
+    },
+    "q": {
+      "en": "Is the proposed purchase at most 2.5 acres of wet land or 5 acres of dry land?",
+      "ta": "வாங்கும் நிலம் அதிகபட்சம் இரண்டரை ஏக்கர் நன்செய் அல்லது ஐந்து ஏக்கர் புன்செய் நிலமா?",
+      "hi": "क्या प्रस्तावित खरीद अधिकतम ढाई एकड़ सिंचित या पाँच एकड़ शुष्क भूमि है?"
+    },
+    "scoped": true
+  },
+  "scopeFarmOwnLease": {
+    "label": {
+      "en": "Own or leased agricultural land",
+      "ta": "சொந்த அல்லது குத்தகை விவசாய நிலம்",
+      "hi": "अपनी या पट्टे की कृषि भूमि"
+    },
+    "q": {
+      "en": "Do you cultivate your own or leased agricultural land?",
+      "ta": "சொந்த அல்லது குத்தகை விவசாய நிலத்தில் பயிர் செய்கிறீர்களா?",
+      "hi": "क्या आप अपनी या पट्टे की कृषि भूमि पर खेती करते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeFarmPumping": {
+    "label": {
+      "en": "Own or shared irrigation pump",
+      "ta": "சொந்த அல்லது பகிரப்பட்ட பாசன பம்பு",
+      "hi": "अपना या साझा सिंचाई पंप"
+    },
+    "q": {
+      "en": "Do you have your own or shared pumping facility for irrigation?",
+      "ta": "உங்களுக்கு சொந்தமாக அல்லது பகிர்ந்து பயன்படுத்தும் பாசன பம்பு வசதி உள்ளதா?",
+      "hi": "क्या आपके पास अपना या साझा सिंचाई पंप है?"
+    },
+    "scoped": true
+  },
+  "scopeSolarOutsideChennai": {
+    "label": {
+      "en": "Farm located outside Chennai district",
+      "ta": "சென்னை மாவட்டத்திற்கு வெளியே விவசாய நிலம்",
+      "hi": "चेन्नई जिले के बाहर कृषि भूमि"
+    },
+    "q": {
+      "en": "Is the farm in a Tamil Nadu district other than Chennai?",
+      "ta": "விவசாய நிலம் சென்னை தவிர தமிழ்நாட்டின் வேறு மாவட்டத்தில் உள்ளதா?",
+      "hi": "क्या खेत चेन्नई के अलावा तमिलनाडु के किसी जिले में है?"
+    },
+    "scoped": true
+  },
+  "scopeSolarWater": {
+    "label": {
+      "en": "Reliable irrigation water source",
+      "ta": "நம்பகமான பாசன நீராதாரம்",
+      "hi": "विश्वसनीय सिंचाई जल स्रोत"
+    },
+    "q": {
+      "en": "Does the farm have a reliable irrigation water source?",
+      "ta": "விவசாய நிலத்தில் நம்பகமான பாசன நீராதாரம் உள்ளதா?",
+      "hi": "क्या खेत में विश्वसनीय सिंचाई जल स्रोत है?"
+    },
+    "scoped": true
+  },
+  "scopeSolarElectric": {
+    "label": {
+      "en": "No electricity connection for irrigation",
+      "ta": "பாசனத்திற்கு மின் இணைப்பு இல்லை",
+      "hi": "सिंचाई हेतु बिजली कनेक्शन नहीं"
+    },
+    "q": {
+      "en": "Does the irrigation water source have an electricity connection?",
+      "ta": "பாசன நீராதாரத்திற்கு மின் இணைப்பு உள்ளதா?",
+      "hi": "क्या सिंचाई जल स्रोत के लिए बिजली कनेक्शन है?"
+    },
+    "scoped": true
+  },
+  "scopeSolarRoute": {
+    "label": {
+      "en": "Safe-area new well or existing diesel conversion",
+      "ta": "பாதுகாப்பான பகுதி புதிய கிணறு அல்லது டீசல் பம்பு மாற்றம்",
+      "hi": "सुरक्षित क्षेत्र नया कुआँ या मौजूदा डीजल पंप बदलाव"
+    },
+    "q": {
+      "en": "Which well and pump situation applies?",
+      "ta": "கிணறு மற்றும் பம்பு தொடர்பாக எந்த நிலை பொருந்தும்?",
+      "hi": "कुएँ और पंप की कौन सी स्थिति लागू है?"
+    },
+    "scoped": true,
+    "options": {
+      "safe": {
+        "en": "New well in officially safe groundwater firka",
+        "ta": "அரசால் பாதுகாப்பான நிலத்தடி நீர் குறுவட்டத்தில் புதிய கிணறு",
+        "hi": "सरकारी सुरक्षित भूजल फिरका में नया कुआँ"
+      },
+      "diesel": {
+        "en": "Existing eligible diesel pump conversion",
+        "ta": "தகுதியான தற்போதைய டீசல் பம்பு மாற்றம்",
+        "hi": "मौजूदा पात्र डीजल पंप का बदलाव"
+      },
+      "other": {
+        "en": "Other or location not yet confirmed",
+        "ta": "வேறு அல்லது இட வகை இன்னும் உறுதி இல்லை",
+        "hi": "अन्य या स्थान की श्रेणी अभी पुष्टि नहीं"
+      }
+    }
+  },
+  "scopeSolarCapacity": {
+    "label": {
+      "en": "Standalone solar pump 3–15 HP",
+      "ta": "3–15 HP தனித்த சூரிய பம்பு",
+      "hi": "3–15 HP स्वतंत्र सौर पंप"
+    },
+    "q": {
+      "en": "Is the planned standalone solar pump rated between 3 and 15 HP?",
+      "ta": "திட்டமிட்ட தனித்த சூரிய பம்பு 3 முதல் 15 HP வரையிலா?",
+      "hi": "क्या प्रस्तावित स्वतंत्र सौर पंप 3 से 15 HP के बीच है?"
+    },
+    "scoped": true
+  },
+  "scopeMechanisationOwnLand": {
+    "label": {
+      "en": "Farmer with own agricultural land",
+      "ta": "சொந்த விவசாய நிலம் கொண்ட விவசாயி",
+      "hi": "अपनी कृषि भूमि वाला किसान"
+    },
+    "q": {
+      "en": "Do you own agricultural land and farm it?",
+      "ta": "உங்களுக்குச் சொந்தமான விவசாய நிலத்தில் விவசாயம் செய்கிறீர்களா?",
+      "hi": "क्या आपके पास अपनी कृषि भूमि है और आप उस पर खेती करते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeMechanisationApproved": {
+    "label": {
+      "en": "Approved equipment and manufacturer",
+      "ta": "அங்கீகரிக்கப்பட்ட கருவி மற்றும் உற்பத்தியாளர்",
+      "hi": "अनुमोदित उपकरण और निर्माता"
+    },
+    "q": {
+      "en": "Is the equipment and manufacturer on the current government-approved list?",
+      "ta": "கருவியும் உற்பத்தியாளரும் தற்போதைய அரசு அங்கீகரித்த பட்டியலில் உள்ளனவா?",
+      "hi": "क्या उपकरण और निर्माता वर्तमान सरकारी अनुमोदित सूची में हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-disability-student-scholarship": {
+    "scopeCertifiedDisability": "yes"
+  },
+  "tn-mannin-magal": {
+    "scopeSCST": "yes",
+    "scopeLandlessAgriculturalLabour": "yes",
+    "scopeManninIncome": "yes",
+    "scopeManninSeller": "yes",
+    "scopeManninLand": "yes"
+  },
+  "tn-micro-irrigation": {
+    "scopeFarmOwnLease": "yes",
+    "scopeFarmPumping": "yes"
+  },
+  "tn-solar-pumpset": {
+    "scopeFarmOwnLease": "yes",
+    "scopeSolarOutsideChennai": "yes",
+    "scopeSolarWater": "yes",
+    "scopeSolarElectric": "no",
+    "scopeSolarCapacity": "yes"
+  },
+  "tn-farm-mechanisation": {
+    "scopeMechanisationOwnLand": "yes",
+    "scopeMechanisationApproved": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["tn-disability-student-scholarship"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-disability-student-scholarship"],verify:["sourceRules"],verification:{"en": "District welfare office confirms the course, disability certification and current application window. Cuddalore notice requires preceding annual exam pass above Class 9 and gives 31 Jan 2027 for that district only. No statewide deadline inferred.", "ta": "மாவட்ட நல அலுவலகம் படிப்பு, மாற்றுத்திறன் சான்று மற்றும் தற்போதைய விண்ணப்ப காலத்தை உறுதி செய்யும். கடலூர் அறிவிப்பில் 9ஆம் வகுப்புக்கு மேல் முந்தைய ஆண்டு தேர்ச்சி, 31 ஜனவரி 2027 அங்கு மட்டும். மாநிலம் முழுவதும் அதே தேதி என கருதவில்லை.", "hi": "जिला कल्याण कार्यालय पाठ्यक्रम, दिव्यांग प्रमाण और वर्तमान आवेदन समय जाँचे। कडलूर सूचना में कक्षा 9 से ऊपर पिछली वार्षिक परीक्षा पास और 31 जनवरी 2027 केवल उस जिले के लिए है। राज्यव्यापी समयसीमा नहीं मानी गई।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-mannin-magal"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "minAge": 18, "maxAge": 55},profileChecks:SCOPED_RULE_SCHEMES["tn-mannin-magal"],verify:["sourceRules"],verification:{"en": "TAHDCO verifies community, landlessness, family income, age, any GO 80 family exception, title, seller history, wet/dry land and the 10-year lien. Do not pay before sanction.", "ta": "TAHDCO சமூகப் பிரிவு, நிலமற்ற நிலை, குடும்ப வருமானம், வயது, அரசாணை 80 குடும்ப விதிவிலக்கு, உரிமை, விற்பனை வரலாறு, நில வகை மற்றும் 10 ஆண்டு வில்லங்கத்தை உறுதி செய்யும். அனுமதிக்கு முன் பணம் செலுத்த வேண்டாம்.", "hi": "TAHDCO समुदाय, भूमिहीनता, परिवार आय, आयु, GO 80 पारिवारिक अपवाद, स्वामित्व, विक्रेता इतिहास, भूमि प्रकार और 10 वर्ष की रोक जाँचे। स्वीकृति से पहले भुगतान न करें।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-micro-irrigation"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-micro-irrigation"],verify:["sourceRules"],verification:{"en": "Horticulture/agriculture office verifies ownership or registered lease, crop suitability, irrigation, extent and small/marginal or FRA category. A prior charter required seven-year registered lease; confirm current rule. Subsidy and allocation are not guaranteed.", "ta": "தோட்டக்கலை/வேளாண்மை அலுவலகம் உரிமை அல்லது பதிவு குத்தகை, பயிர், பாசனம், பரப்பு, சிறு/குறு அல்லது FRA பிரிவை உறுதி செய்யும். முந்தைய சாசனத்தில் ஏழு ஆண்டு பதிவு குத்தகை; தற்போதைய விதியை உறுதி செய்யவும். மானியம் உறுதி இல்லை.", "hi": "बागवानी/कृषि कार्यालय स्वामित्व या पंजीकृत पट्टा, फसल, सिंचाई, क्षेत्रफल, लघु/सीमांत या FRA वर्ग जाँचे। पिछली चार्टर में सात वर्ष का पंजीकृत पट्टा था; वर्तमान नियम जाँचे। सब्सिडी सुनिश्चित नहीं।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-solar-pumpset"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-solar-pumpset"],verify:["sourceRules"],verification:{"en": "Agricultural Engineering verifies groundwater firka, permitted existing diesel conversion, water reliability, electricity status, category and micro-irrigation undertaking. Standalone 3–15 HP; subsidy cap at 7.5 HP. Confirm intake and selection before payment.", "ta": "வேளாண்மைப் பொறியியல் துறை நிலத்தடி நீர் குறுவட்டம், அனுமதிக்கப்பட்ட டீசல் மாற்றம், நீராதாரம், மின் இணைப்பு, பிரிவு மற்றும் நுண்ணீர்ப்பாசன உறுதிமொழியை உறுதி செய்யும். 3–15 HP; மானிய வரம்பு 7.5 HP. பணம் செலுத்தும் முன் விண்ணப்பம்/தேர்வு உறுதி.", "hi": "कृषि अभियांत्रिकी भूजल फिरका, अनुमत डीजल बदलाव, जल विश्वसनीयता, बिजली स्थिति, वर्ग और सूक्ष्म सिंचाई वचन जाँचे। 3–15 HP; सब्सिडी 7.5 HP तक। भुगतान से पहले आवेदन और चयन की पुष्टि करें।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-farm-mechanisation"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-farm-mechanisation"],verify:["sourceRules"],verification:{"en": "Individual own-land machinery route only. Agricultural Engineering confirms machine-specific subsidy ceiling, category, approved supplier, district allocation and selection/lottery. Other shared or group routes require office guidance. Do not purchase before sanction.", "ta": "தனி சொந்த நில இயந்திர வழி மட்டும். வேளாண்மைப் பொறியியல் துறை கருவி மானிய உச்சம், பிரிவு, விற்பனையாளர், மாவட்ட ஒதுக்கீடு மற்றும் தேர்வு/குலுக்கலை உறுதி செய்யும். குழு அல்லது பகிர்வு வழிகளுக்கு அலுவலக வழிகாட்டல் தேவை. அனுமதிக்கு முன் வாங்க வேண்டாம்.", "hi": "केवल व्यक्तिगत अपनी भूमि मशीनरी मार्ग। कृषि अभियांत्रिकी मशीन-विशिष्ट सीमा, वर्ग, अनुमोदित आपूर्तिकर्ता, जिला आवंटन और चयन/लॉटरी जाँचे। साझा या समूह मार्ग हेतु कार्यालय मार्गदर्शन। स्वीकृति से पहले खरीदें नहीं।"},verifiedOn:"2026-12-29"});

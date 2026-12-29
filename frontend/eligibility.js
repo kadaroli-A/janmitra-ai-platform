@@ -607,6 +607,24 @@ function checkEligibility(profile, scheme, lang) {
         check('scopeJSSKRoute',['maternal','infant','other'].includes(val),['maternal','infant'].includes(val),null);
     }
 
+    if(scheme.id==='tn-disability-student-scholarship'&&scheme.scopedScreening&&profile.scopeCertifiedDisability==='yes'){
+        const course=profile.scopeStudentDisabilityCourse;
+        check('scopeStudentDisabilityCourse',['class1to9','above9','other'].includes(course),['class1to9','above9'].includes(course),null);
+        if(course==='above9'){
+            const passed=profile.scopeStudentDisabilityPass;
+            check('scopeStudentDisabilityPass',['yes','no'].includes(passed),passed==='yes',null);
+        }
+    }
+    if(scheme.id==='tn-mannin-magal'&&scheme.scopedScreening){
+        const route=profile.scopeManninApplicant;
+        check('scopeManninApplicant',['woman','exception','other'].includes(route),['woman','exception'].includes(route),null);
+    }
+    if(scheme.id==='tn-solar-pumpset'&&scheme.scopedScreening){
+        const route=profile.scopeSolarRoute;
+        // Unconfirmed groundwater classification remains missing, not a rejected or approved claim.
+        check('scopeSolarRoute',['safe','diesel'].includes(route),['safe','diesel'].includes(route),null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

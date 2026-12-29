@@ -329,4 +329,20 @@ with sync_playwright() as p:
     ans={"scopeJSSKPublicTN":"yes","scopeJSSKRoute":"infant"}
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS JSSK: sick infant service without applicant age, income, gender gate")
+    page.close();print("PASS JSSK: sick infant service without applicant age, income, gender gate")
+    page,dlg=catalogue_check("Tamil Nadu State Scholarship for Students with Disabilities")
+    ans={"state":"Tamil Nadu","scopeCertifiedDisability":"yes","scopeStudentDisabilityCourse":"above9","scopeStudentDisabilityPass":"no"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched" and "scopeStudentDisabilityPass" in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeStudentDisabilityCourse"]="class1to9"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and "scopeStudentDisabilityPass" not in asked,(asked,out)
+    page.close();print("PASS disability student scholarship: preceding annual exam only above class 9")
+    page,dlg=catalogue_check("Tamil Nadu Solar Powered Pumpsets")
+    ans={"state":"Tamil Nadu","scopeFarmOwnLease":"yes","scopeSolarOutsideChennai":"yes","scopeSolarWater":"yes","scopeSolarElectric":"no","scopeSolarCapacity":"yes","scopeSolarRoute":"diesel"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeSolarElectric"]="yes"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched",(asked,out)
+    b.close();print("PASS solar pump: reliable water, no electricity, eligible diesel route, no sanction claim")

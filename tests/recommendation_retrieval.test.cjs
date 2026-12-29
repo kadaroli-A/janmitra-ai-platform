@@ -248,7 +248,7 @@ test('current rooftop intake pause and Tamil Nadu pump assistance are separated'
  assert.ok(a.some(x=>x.summary.en.includes('15 days')&&x.summary.en.includes('45 days')));
  assert.match(read('SCHEME_GUIDES["pm-surya-ghar"].documents.en.join(" ")'),/bank e-statement/);
  const pump=read('VERIFIED_SCHEMES["tn-solar-pumpset"]');
- assert.equal(pump.browseOnly,true);
+ assert.equal(pump.browseOnly,false);
  assert.equal(pump.criteria.state,'tamil_nadu');
  assert.equal(read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==="tn-solar-pumpset").length'),5);
  assert.match(pump.description.en,/60–80%/);
@@ -302,7 +302,7 @@ test('eight business, artisan, SHG and agricultural programmes have separate off
  assert.match(read('SCHEME_GUIDES["tn-mannin-magal"].documents.en.join(" ")'),/preceding five years/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="mannin-eligibility").summary.en'),/male heir/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="mannin-subsidy").summary.en'),/lower of market and government guideline value/);
- assert.equal(read('VERIFIED_SCHEMES["tn-mannin-magal"].browseOnly'),true);
+ assert.equal(read('VERIFIED_SCHEMES["tn-mannin-magal"].browseOnly'),false);
  assert.equal(read('VERIFIED_SCHEMES["tn-mannin-magal"].criteria.gender'),undefined);
 });
 
@@ -339,7 +339,7 @@ test('disability maintenance, caregiver, air-bed, education and reader guidance 
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-visual-reader-allowance','tn-high-support-caregiver','tn-air-bed-support'].includes(id));
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-visual-reader-allowance','tn-high-support-caregiver','tn-air-bed-support','tn-disability-student-scholarship'].includes(id));
  }
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-disability-maintenance-conflict").summary.en'),/inclusive thresholds/);
  assert.match(read('SCHEME_GUIDES["tn-disability-maintenance"].documents.en.join(" ")'),/joint bank passbook/);
@@ -433,7 +433,7 @@ test('2026-27 farm, garden and emergency health passages preserve scheme-specifi
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.ok(rows.length>=5,id);assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),['tn-innuyir-kaappom-48','tn-vetri-illatharasi-home-garden'].includes(id));
  }
  assert.match(read('SCHEME_GUIDES["tn-innuyir-kaappom-48"].documents.en.join(" ")'),/CMCHIS insurance card is expressly not required/);
  assert.match(read('VERIFIED_SCHEMES["tn-vetri-illatharasi-home-garden"].description.en'),/₹750 per kit at 50% subsidy/);
@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('sixty-six newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('seventy-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,66);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),135);
+ assert.equal(Object.keys(rules).length,71);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),140);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -493,7 +493,7 @@ test('sixty-six newly screenable records require all stated facts, never treat u
     const unknown=assess({...base,...expected,[field]:'unsure'});
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
-   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:{};
+   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:id==='tn-disability-student-scholarship'?{scopeStudentDisabilityCourse:'class1to9'}:id==='tn-mannin-magal'?{scopeManninApplicant:'woman'}:id==='tn-solar-pumpset'?{scopeSolarRoute:'safe'}:{};
    const yes=assess({...base,...expected,...extra});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
    assert.equal(assess({...base,...expected,...extra,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(scheme.scopedServiceArea||!scheme.criteria.state)?'verify_official':'not_eligible',id);
   }
@@ -524,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,179);
+ assert.equal(Object.keys(fields).length,194);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -912,5 +912,27 @@ test('maternity eligibility respects beneficiary age, non-prenatal second child,
   const sew={state:'Tamil Nadu',gender:'male',age:20,occupation:'private-employee',bcCommunity:'yes',scopeBCSewKnowledge:'yes',scopeBCSewIncome:'yes',scopeBCSewRepeat:'yes'};
   assert.equal(assess('tn-bc-sewing-machine',sew,lang).status,'verify_official');
   assert.equal(assess('tn-bc-sewing-machine',{...sew,scopeBCSewRepeat:'no'},lang).status,'not_eligible');
+ }
+});
+
+test('agricultural and disability checks preserve actual study, land and water conditions',()=>{
+ const assess=(id,p,l)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(l)+')');
+ for(const l of ['en','ta','hi']){
+  const b={state:'Tamil Nadu',age:18,occupation:'student',scopeCertifiedDisability:'yes'};
+  const id='tn-disability-student-scholarship';
+  assert.equal(assess(id,{...b,scopeStudentDisabilityCourse:'class1to9'},l).status,'verify_official');
+  assert.equal(assess(id,{...b,scopeStudentDisabilityCourse:'above9'},l).status,'need_more_info');
+  assert.equal(assess(id,{...b,scopeStudentDisabilityCourse:'above9',scopeStudentDisabilityPass:'no'},l).status,'not_eligible');
+  assert.equal(assess(id,{...b,scopeStudentDisabilityCourse:'above9',scopeStudentDisabilityPass:'yes'},l).status,'verify_official');
+  const m={state:'Tamil Nadu',age:35,gender:'male',occupation:'daily_wage',scopeSCST:'yes',scopeLandlessAgriculturalLabour:'yes',scopeManninIncome:'yes',scopeManninSeller:'yes',scopeManninLand:'yes'};
+  assert.equal(assess('tn-mannin-magal',m,l).status,'need_more_info');
+  assert.equal(assess('tn-mannin-magal',{...m,scopeManninApplicant:'exception'},l).status,'verify_official');
+  assert.equal(assess('tn-mannin-magal',{...m,scopeManninApplicant:'other'},l).status,'not_eligible');
+  const solar={state:'Tamil Nadu',scopeFarmOwnLease:'yes',scopeSolarOutsideChennai:'yes',scopeSolarWater:'yes',scopeSolarElectric:'no',scopeSolarCapacity:'yes'};
+  assert.equal(assess('tn-solar-pumpset',{...solar,scopeSolarRoute:'other'},l).status,'need_more_info');
+  assert.equal(assess('tn-solar-pumpset',{...solar,scopeSolarRoute:'diesel'},l).status,'verify_official');
+  assert.equal(assess('tn-solar-pumpset',{...solar,scopeSolarRoute:'safe',scopeSolarElectric:'yes'},l).status,'not_eligible');
+  assert.equal(assess('tn-micro-irrigation',{state:'Tamil Nadu',scopeFarmOwnLease:'yes',scopeFarmPumping:'yes',occupation:'other'},l).status,'verify_official');
+  assert.equal(assess('tn-farm-mechanisation',{state:'Tamil Nadu',scopeMechanisationOwnLand:'yes'},l).status,'need_more_info');
  }
 });
