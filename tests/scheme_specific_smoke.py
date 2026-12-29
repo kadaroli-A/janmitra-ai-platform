@@ -42,6 +42,7 @@ with sync_playwright() as p:
         dlg=open_scheme(SEARCH[lang])
         assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="pmvTrade"
         assert dlg.locator(".scheme-check-question").get_attribute("data-kind")=="trade"
+        assert dlg.locator(".scheme-check-speech-privacy").is_visible()
         assert dlg.locator("#scheme-check-answer option").count()==21
         assert dlg.locator("#scheme-check-answer option[value=none]").count()==1
         assert dlg.locator("#scheme-check-answer option[value=unsure]").count()==1
@@ -63,6 +64,15 @@ with sync_playwright() as p:
         else:
             assert page.evaluate("!!currentAudio || testSpoken.at(-1)?.lang==='ta-IN'")
         dlg.locator(".scheme-check-stop").click()
+        # Denying the microphone must not block a manual selection/confirmation.
+        page.evaluate("window.testVoiceResult={error:'not-allowed'}")
+        dlg.locator(".scheme-check-mic").click()
+        dlg.locator(".scheme-check-voice-status").wait_for(state="visible")
+        page.wait_for_function("document.querySelector('.scheme-check-voice-status').textContent.length>0")
+        assert dlg.locator("#scheme-check-answer").is_enabled()
+        dlg.locator("#scheme-check-answer").select_option("carpenter")
+        assert dlg.locator(".scheme-check-confirm").is_enabled()
+        dlg.locator("#scheme-check-answer").select_option("")
         # Recognition populates the draft answer only. Confirm commits solely
         # to the temporary scheme evaluation; not the global profile.
         page.evaluate("value=>window.testVoiceResult={text:value}",TRADE[lang])
@@ -119,6 +129,17 @@ with sync_playwright() as p:
             assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
             assert dlg.locator(".scheme-check-summary li[data-status=official_check]").count()==1
             assert "Tailor" in dlg.locator(".scheme-check-summary").inner_text()
+            dlg.locator(".scheme-check-reset").click()
+            dlg.locator("#scheme-check-answer").select_option("tailor")
+            dlg.locator(".scheme-check-confirm").click()
+            dlg.locator("#scheme-check-answer").select_option("yes")
+            dlg.locator(".scheme-check-confirm").click()
+            dlg.locator("#scheme-check-answer").select_option("none")
+            dlg.locator(".scheme-check-confirm").click()
+            assert "PMEGP" in dlg.locator("#scheme-check-answer option[value=blocked]").inner_text()
+            dlg.locator("#scheme-check-answer").select_option("blocked")
+            dlg.locator(".scheme-check-confirm").click()
+            assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
         assert dlg.locator("a[href^='https://pmvishwakarma.gov.in']").count()
         assert dlg.locator("ol li").count() and dlg.locator("ul li").count()
         assert page.evaluate("JSON.stringify(analysisResults)")==before

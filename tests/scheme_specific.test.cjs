@@ -88,3 +88,13 @@ test('summary uses the actual raw statuses, never a score, for supported schemes
  const unknown=check(student,'pm-vishwakarma','en');
  assert.ok(run('schemeCheckCompactSummary('+JSON.stringify(unknown)+',"en")').some(x=>x.field==='pmvTrade'&&x.status==='missing'));
 });
+
+test('fully repaid prior MUDRA/SVANidhi and recent PMEGP map differently under unchanged rules',()=>{
+ const base={...student,pmvTrade:'yes',pmvFamilyClear:'yes'};
+ for(const lang of ['en','ta','hi']){
+   const repaid=run('schemeCheckChoice("loan","repaid").value');
+   const recentOther=run('schemeCheckChoice("loan","blocked").value');
+   assert.equal(check({...base,pmvLoanClear:repaid},'pm-vishwakarma',lang).status,'verify_official');
+   assert.equal(check({...base,pmvLoanClear:recentOther},'pm-vishwakarma',lang).status,'not_eligible');
+ }
+});
