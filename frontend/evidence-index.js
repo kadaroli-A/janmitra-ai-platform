@@ -11315,5 +11315,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "பாலன்ஹார் அனாதை உள்ளிட்ட அரசு அங்கீகரிக்கும் பராமரிப்பு குடும்பக் குழந்தைகளுக்கு. துறை ஆண்டு பாதுகாவலர் குடும்ப வருமான வரம்பு ₹1.2 லட்சம்; 2 வயதில் அங்கன்வாடி, 6 வயதில் பள்ளி, 18 வரை உதவி. பழைய சில பிரிவு விதிகள் ₹1.2 லட்சத்திற்குக் கீழ்; சம வருமானம் அதிகாரி உறுதி. வருட புதுப்பிப்பு, பிரிவு குழந்தை எண்ணிக்கை, நடப்பு தொகை உறுதி.",
       "hi": "पालनहार अनाथ और मान्य देखभाल परिवार श्रेणी के बच्चों के लिए। विभाग वार्षिक पालक परिवार आय सीमा ₹1.2 लाख, दो वर्ष से आंगनवाड़ी, छह से स्कूल, अठारह तक सहायता बताता है। पुराने कुछ श्रेणी आदेशों में आय ₹1.2 लाख से कम; बराबर आय अधिकारी जाँचे। वार्षिक नवीनीकरण, श्रेणीवार बाल सीमा व वर्तमान राशि की पुष्टि।"
     }
+  },
+  {
+    "scheme": "pm-vishwakarma",
+    "id": "pm-vishwakarma-application-video-source",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155216&lang=2&reg=3",
+    "section": "PIB 16 September 2025 registration and official PM Vishwakarma channel reference",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The government explainer directs artisans to CSC-assisted biometric registration and links the official PM Vishwakarma video channel. Its Registration and Verification Process playlist has separate Tamil, English and Hindi walkthroughs. Refer to the current official scheme portal for registration availability; the video is guidance, not official acceptance.",
+      "ta": "அரசு விளக்கம் கைவினைஞர்களை CSC உயிரளவியல் பதிவு வழிக்கு அறிவுறுத்தி அரசு விஸ்வகர்மா வீடியோ சேனலை இணைக்கிறது. Registration and Verification Process பட்டியலில் தமிழ், ஆங்கிலம், இந்தி வழிகாட்டிகள். தற்போதைய பதிவை அரசு தளத்தில் உறுதி; வீடியோ வழிகாட்டி மட்டுமே.",
+      "hi": "सरकारी जानकारी CSC की सहायता से बायोमेट्रिक पंजीकरण बताती है और आधिकारिक PM विश्वकर्मा चैनल जोड़ती है। Registration and Verification Process सूची में तमिल, अंग्रेज़ी व हिंदी वीडियो हैं। वर्तमान पंजीकरण सरकारी पोर्टल पर जाँचें; वीडियो स्वीकृति नहीं।"
+    }
   }
 ];

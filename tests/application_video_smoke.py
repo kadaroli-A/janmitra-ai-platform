@@ -19,6 +19,7 @@ SOURCES={
     'pmay':'https://www.youtube.com/watch?v=7tPaQyig528',
     'pm-surya-ghar':'https://www.youtube.com/watch?v=ybAm15bn6ok',
     'pm-employment-generation':'https://www.youtube.com/watch?v=7ngtHGNQvcM',
+    'pm-vishwakarma':'https://www.youtube.com/watch?v=eDbqRJLA7yA',
 }
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('JANMITRA_TEST_CHROMIUM'),args=['--no-sandbox','--disable-gpu'])
@@ -81,7 +82,7 @@ with sync_playwright() as p:
                         panel.querySelectorAll('iframe,video').length===0 &&
                         [...panel.querySelectorAll('a')].every(a=>a.rel.includes('noopener') && a.href.startsWith('https://'));
                 });
-        }""",SOURCES)
+        }""",{**SOURCES,"pm-vishwakarma":"https://www.youtube.com/watch?v="+{"en":"eDbqRJLA7yA","ta":"09ddl_78gOE","hi":"PAkbKoWP7EA"}[lang]})
         assert page.evaluate("""()=> {
             const n=makeApplicationVideo(VERIFIED_SCHEMES['national-apprenticeship-nats'],SCHEME_GUIDES['national-apprenticeship-nats'],currentLang);
             const urls=[...n.querySelectorAll('a.application-official-video')].map(a=>a.href);
@@ -135,6 +136,21 @@ with sync_playwright() as p:
         detail.locator('summary').click()
         page.wait_for_function('activeApplicationVideo===null')
         assert panel.locator('iframe').count()==0
+        catalog.get_by_role('searchbox').fill('PM Vishwakarma')
+        artisan=catalog.locator('.catalog-card').filter(has=page.locator('.application-video-guide[data-scheme-id=pm-vishwakarma]'))
+        detail=artisan.locator('details.catalog-application-guide')
+        detail.locator('summary').click()
+        panel=artisan.locator('.application-video-guide')
+        assert panel.locator('a.application-official-video').count()==3
+        preferred={"en":"eDbqRJLA7yA","ta":"09ddl_78gOE","hi":"PAkbKoWP7EA"}[lang]
+        assert panel.locator('a.application-official-video').first.get_attribute('href')=='https://www.youtube.com/watch?v='+preferred
+        assert panel.locator('iframe,video').count()==0
+        assert set(panel.locator('a.application-official-video').evaluate_all("(links)=>links.map(l=>new URL(l.href).searchParams.get('v'))"))=={'eDbqRJLA7yA','09ddl_78gOE','PAkbKoWP7EA'}
+        panel.locator('.application-video-play').first.click()
+        assert panel.locator('iframe').get_attribute('src')=='https://www.youtube-nocookie.com/embed/'+preferred
+        detail.locator('summary').click()
+        page.wait_for_function('activeApplicationVideo===null')
+        assert panel.locator('iframe').count()==0
         before=len(requests)
         catalog.get_by_role('searchbox').fill('Vetri Laptop')
         card=catalog.locator('.catalog-card').first
@@ -143,5 +159,5 @@ with sync_playwright() as p:
         assert card.locator('.application-video-guide,video,iframe').count()==0
         assert len(requests)==before
         page.close()
-        print(f'PASS {lang}: NSP source MP4 + YouTube routing; twelve source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
+        print(f'PASS {lang}: NSP source MP4 + YouTube routing; thirteen source mappings including localized official PM Vishwakarma, no invented video, opt-in media, mobile order and navigation cleanup')
     browser.close()

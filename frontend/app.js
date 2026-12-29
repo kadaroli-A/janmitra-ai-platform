@@ -2287,6 +2287,59 @@ function setupGuideStages(lang) {
 // Only real, specifically sourced videos are shown. No generic animation or
 // invented walkthrough is substituted when an official tutorial is unavailable.
 const OFFICIAL_APPLICATION_VIDEOS = {
+    "pm-vishwakarma": [
+    {
+        "kind": "youtube",
+        "id": "eDbqRJLA7yA",
+        "language": "en",
+        "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+        "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
+        "title": {
+            "en": "Registration and verification process — English",
+            "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — ஆங்கிலம்",
+            "hi": "पंजीकरण और सत्यापन प्रक्रिया — अंग्रेज़ी"
+        },
+        "scope": {
+            "en": "Official 14-minute walkthrough of the CSC registration and verification process, in English. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
+            "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — ஆங்கிலம். தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
+            "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — अंग्रेज़ी। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
+        }
+    },
+    {
+        "kind": "youtube",
+        "id": "09ddl_78gOE",
+        "language": "ta",
+        "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+        "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
+        "title": {
+            "en": "Registration and verification process — Tamil",
+            "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — தமிழ்",
+            "hi": "पंजीकरण और सत्यापन प्रक्रिया — तमिल"
+        },
+        "scope": {
+            "en": "Official 14-minute walkthrough of the CSC registration and verification process, in Tamil. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
+            "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — தமிழ். தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
+            "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — तमिल। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
+        }
+    },
+    {
+        "kind": "youtube",
+        "id": "PAkbKoWP7EA",
+        "language": "hi",
+        "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+        "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
+        "title": {
+            "en": "Registration and verification process — Hindi",
+            "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — இந்தி",
+            "hi": "पंजीकरण और सत्यापन प्रक्रिया — हिंदी"
+        },
+        "scope": {
+            "en": "Official 14-minute walkthrough of the CSC registration and verification process, in Hindi. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
+            "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — இந்தி. தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
+            "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — हिंदी। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
+        }
+    }
+],
     "tn-career-study-circle": [
         {
             "kind": "youtube",
@@ -2481,7 +2534,9 @@ function stopApplicationVideo() {
 }
 function makeApplicationVideo(scheme, guide, lang) {
     const copy = APPLICATION_VIDEO_COPY[lang] || APPLICATION_VIDEO_COPY.en;
-    const items = OFFICIAL_APPLICATION_VIDEOS[scheme.id];
+    const registeredItems = OFFICIAL_APPLICATION_VIDEOS[scheme.id];
+    // Put the official video in the selected language first, preserving all alternatives.
+    const items = registeredItems?.some(item => item.language === lang) ? [...registeredItems].sort((a,b)=>Number(b.language===lang)-Number(a.language===lang)) : registeredItems;
     if (!items?.length) {
         // No false player or repetitive material for unverified schemes.
         const note = document.createElement('p'); note.className = 'application-video-missing';
