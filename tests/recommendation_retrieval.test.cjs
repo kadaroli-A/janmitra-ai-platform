@@ -293,7 +293,7 @@ test('eight business, artisan, SHG and agricultural programmes have separate off
  for(const id of ids){
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
-  assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.ok(rows.every(x=>['2026-12-29','2026-12-30'].includes(x.checked)&&x.summary.en&&x.summary.ta&&x.summary.hi));
  }
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="needs-source-conflict").summary.en'),/revised limits/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="aabcs-caps").summary.en'),/₹1.5 crore.*confirm/);
@@ -322,7 +322,7 @@ test('ADW scholarships retain distinct documents, current law notice and conserv
  for (const id of ids) {
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
-  assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.ok(rows.every(x=>['2026-12-29','2026-12-30'].includes(x.checked)&&x.summary.en&&x.summary.ta&&x.summary.hi));
   assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),false,id);
  }
  assert.match(read('SCHEME_GUIDES["tn-adw-higher-special"].documents.en.join(" ")'),/hostel residence/);
@@ -338,7 +338,7 @@ test('disability maintenance, caregiver, air-bed, education and reader guidance 
  for(const id of ids){
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
-  assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.ok(rows.every(x=>['2026-12-29','2026-12-30'].includes(x.checked)&&x.summary.en&&x.summary.ta&&x.summary.hi));
   assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-disability-maintenance','tn-visual-reader-allowance','tn-high-support-caregiver','tn-air-bed-support','tn-disability-student-scholarship'].includes(id));
  }
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-disability-maintenance-conflict").summary.en'),/inclusive thresholds/);
@@ -771,8 +771,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),99);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),73);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),101);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),71);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -813,16 +813,18 @@ test('PMAY and UYEGP official form checklists retain scheme-specific and conditi
  assert.equal(p.documents.en.length,6);
  assert.match(p.documents.en.join(' '),/Caste certificate only for SC, ST or OBC/);
  assert.match(p.documents.en.join(' '),/only for BLC construction/);
- assert.equal(u.documentEvidence,'partial');
- assert.match(u.documentsSourceUrl,/uyegp\/pdf\/faqs.pdf#page=2/);
- assert.match(u.documents.en.join(' '),/ex-serviceman or disability proof only/);
- assert.match(u.documents.en.join(' '),/family-income affidavit/);
+ assert.equal(u.documentEvidence,'published');
+ assert.match(u.documentsSourceUrl,/2025012184.pdf#page=1/);
+ assert.match(u.documents.en.join(' '),/disability\/ex-serviceman evidence if applicable/);
+ assert.match(u.documents.en.join(' '),/family income affidavit/);
  for(const lang of ['en','ta','hi']){
   const pm=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="pmay-u2-docs")');
   assert.equal(pm.summary[lang],p.documents[lang].join('; '));
   const first=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-uyegp-specific-registration-documents")');
   const second=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="uyegp-online-photo-affidavit")');
-  assert.equal(first.summary[lang]+'; '+second.summary[lang],u.documents[lang].join('; '));
+  assert.ok(first.summary[lang]&&second.summary[lang]);
+  const newer=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-uyegp-dic2025-checklist")');
+  assert.ok(newer.summary[lang]&&newer.url.endsWith('#page=1'));
  }
 });
 
@@ -1169,4 +1171,17 @@ test('Punjab Aashirwad uses bride and applicant facts and routes conflicting bou
  assert.equal(read('SCHEME_GUIDES["punjab-aashirwad"].documentEvidence'),'partial');
  assert.ok(read('VERIFIED_SCHEMES["ka-anna-bhagya"].browseOnly'));
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="ka-ab-roster-note").summary.en'),/at least four/);
+});
+
+test('DIC published enterprise checklists distinguish income affidavit, driving licence and premises evidence',()=>{
+ const u=read('SCHEME_GUIDES["tn-uyegp"]'),a=read('SCHEME_GUIDES["tn-aabcs"]');
+ assert.equal(u.documentEvidence,'published');assert.equal(a.documentEvidence,'published');
+ assert.match(u.documentsSourceUrl,/2025012184.pdf#page=1/);
+ assert.match(a.documentsSourceUrl,/2025012184.pdf#page=4/);
+ assert.match(u.documents.en.join(' '),/Notary-attested family income affidavit/);
+ assert.match(u.documents.en.join(' '),/Driving licence only if/);
+ assert.doesNotMatch(a.documents.en.join(' '),/income affidavit|Driving licence/);
+ assert.match(a.documents.en.join(' '),/land record or rental agreement/);
+ assert.doesNotMatch(u.documents.en.join(' '),/land record or rental agreement/);
+ for(const id of ['tn-uyegp-dic2025-checklist','tn-aabcs-dic2025-checklist']) assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.id==='+JSON.stringify(id)+')'));
 });
