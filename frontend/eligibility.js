@@ -570,6 +570,14 @@ function checkEligibility(profile, scheme, lang) {
         check('scopeKKTTrade',known,known&&trade!=='none',null);
     }
 
+    if(scheme.id==='national-apprenticeship-naps2'&&scheme.scopedScreening){
+        const age=profile.scopeNAPSRegAge;
+        check('scopeNAPSRegAge',['under14','14to17','18to35','over35'].includes(age),['14to17','18to35'].includes(age),null);
+        if(age==='14to17'){
+            const h=profile.scopeNAPSHazardous;check('scopeNAPSHazardous',['yes','no'].includes(h),h==='no',null);
+        }
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

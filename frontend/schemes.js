@@ -4000,3 +4000,194 @@ Object.assign(VERIFIED_SCHEMES["tn-bc-postmatric"],{browseOnly:false,scopedScree
 Object.assign(VERIFIED_SCHEMES["tn-needs"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "minAge": 21, "maxAge": 55},profileChecks:SCOPED_RULE_SCHEMES["tn-needs"],verify:["sourceRules"],verification:{"en": "District DIC current guidance uses 21–45/general, 21–55/special, class 12 or recognized training, ₹10 lakh–₹5 crore; older state PDFs differ. DIC must confirm controlling order, disqualifications, project viability, training and contribution.", "ta": "மாவட்ட நடப்பு வழிகாட்டியில் பொது 21–45, சிறப்பு 21–55, 12 ஆம் வகுப்பு அல்லது அங்கீகரிக்கப்பட்ட பயிற்சி, ₹10 லட்சம்–₹5 கோடி; பழைய அரசு PDF வேறுபடுகிறது. நடப்பு ஆணை, விலக்குகள், திட்ட சாத்தியம், பயிற்சி, முதலீட்டை DIC உறுதி செய்யும்.", "hi": "वर्तमान जिला मार्गदर्शन सामान्य 21–45, विशेष 21–55, 12वीं या मान्यता प्राप्त प्रशिक्षण, ₹10 लाख–₹5 करोड़; पुराने सरकारी PDF अलग हैं। DIC लागू आदेश, अपात्रता, परियोजना व्यवहार्यता, प्रशिक्षण और योगदान जाँचे।"},verifiedOn:"2026-12-29"});
 Object.assign(VERIFIED_SCHEMES["tn-aabcs"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-aabcs"],verify:["sourceRules"],verification:{"en": "DIC verifies SC/ST ownership, new/expansion age rules (district sources differ on expansion), eligible activity, trading threshold, current sector-specific cap and project costs; no sanction promised.", "ta": "SC/ST உரிமை, புதிய/விரிவாக்க வயது விதி (விரிவாக்கத்தில் மாவட்ட ஆதாரங்கள் வேறு), தொழில் வகை, வணிக வரம்பு, நடப்பு மானிய உச்சம் மற்றும் திட்டச் செலவு DIC உறுதி. ஒப்புதல் உத்தரவாதமில்லை.", "hi": "DIC SC/ST स्वामित्व, नया/विस्तार आयु नियम (विस्तार पर जिला स्रोत अलग), पात्र गतिविधि, व्यापार सीमा, वर्तमान सब्सिडी सीमा और लागत जाँचे। मंजूरी की गारंटी नहीं।"},verifiedOn:"2026-12-29"});
 Object.assign(VERIFIED_SCHEMES["tn-kalaignar-kaivinai"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "minAge": 35},profileChecks:SCOPED_RULE_SCHEMES["tn-kalaignar-kaivinai"],verify:["sourceRules"],verification:{"en": "DIC verifies trade classification, self-certified experience, one recipient per family, earlier subsidy exclusions, current project and mandatory training; funding approval remains official.", "ta": "தொழில் வகை, சுயச்சான்றளித்த அனுபவம், குடும்பத்திற்கு ஒரே பயனாளர், முந்தைய மானிய விலக்கு, நடப்பு திட்டம் மற்றும் கட்டாயப் பயிற்சி DIC உறுதி. நிதி ஒப்புதல் அரசு சார்ந்தது.", "hi": "DIC कार्य वर्ग, स्व-प्रमाणित अनुभव, परिवार में एक लाभार्थी, पूर्व सब्सिडी अपात्रता, वर्तमान परियोजना और अनिवार्य प्रशिक्षण जाँचे। वित्तीय मंजूरी आधिकारिक है।"},verifiedOn:"2026-12-29"});
+
+// Tamil Nadu marine fisheries and age-at-registration NAPS-2 stipend support.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeMarineActive": {
+    "label": {
+      "en": "Full-time active marine fishing",
+      "ta": "முழுநேர கடல் மீன்பிடித் தொழில்",
+      "hi": "पूर्णकालिक सक्रिय समुद्री मत्स्य कार्य"
+    },
+    "q": {
+      "en": "Are you a full-time active marine fisher?",
+      "ta": "நீங்கள் முழுநேர கடல் மீன்பிடித் தொழிலில் ஈடுபடுகிறீர்களா?",
+      "hi": "क्या आप पूर्णकालिक सक्रिय समुद्री मछुआरे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeMarineCoop": {
+    "label": {
+      "en": "Registered fisher body membership",
+      "ta": "பதிவுசெய்த மீனவர் அமைப்பு உறுப்பினர்",
+      "hi": "पंजीकृत मछुआरा संगठन सदस्यता"
+    },
+    "q": {
+      "en": "Are you a member of a registered, functioning local fisher cooperative, federation or other fisher body?",
+      "ta": "பதிவுசெய்து செயல்படும் உள்ளூர் மீனவர் கூட்டுறவு, கூட்டமைப்பு அல்லது மீனவர் அமைப்பில் உறுப்பினரா?",
+      "hi": "क्या आप पंजीकृत सक्रिय स्थानीय मत्स्य सहकारी समिति, संघ या अन्य मछुआरा संस्था के सदस्य हैं?"
+    },
+    "scoped": true
+  },
+  "scopeMarineSavings": {
+    "label": {
+      "en": "Seasonal prescribed savings contribution",
+      "ta": "உரிய பருவ சேமிப்புப் பங்களிப்பு",
+      "hi": "मौसमी निर्धारित बचत अंशदान"
+    },
+    "q": {
+      "en": "Can you meet the required seasonal savings contribution, or have you already met it for this cycle?",
+      "ta": "இந்தப் பருவத்திற்கான உரிய சேமிப்புப் பங்களிப்பை செலுத்த முடியுமா அல்லது ஏற்கனவே செலுத்தியுள்ளீர்களா?",
+      "hi": "क्या आप इस मौसम का निर्धारित बचत अंशदान पूरा कर सकते हैं या कर चुके हैं?"
+    },
+    "scoped": true
+  },
+  "scopeMarineFamilyActive": {
+    "label": {
+      "en": "Active full-time marine fishing family beneficiary",
+      "ta": "குடும்பத்தின் முழுநேர கடல் மீனவர் பயனாளர்",
+      "hi": "परिवार का पूर्णकालिक सक्रिय समुद्री मछुआरा लाभार्थी"
+    },
+    "q": {
+      "en": "Is the intended beneficiary in your family a full-time active marine fisher?",
+      "ta": "உங்கள் குடும்பத்தில் உதவி பெற வேண்டியவர் முழுநேர கடல் மீன்பிடித் தொழிலில் உள்ளாரா?",
+      "hi": "क्या आपके परिवार में इच्छित लाभार्थी पूर्णकालिक सक्रिय समुद्री मछुआरा है?"
+    },
+    "scoped": true
+  },
+  "scopeMarineFamilyAge": {
+    "label": {
+      "en": "Marine fisher beneficiary aged 18–60",
+      "ta": "கடல் மீனவர் பயனாளர் வயது 18 முதல் 60",
+      "hi": "समुद्री मछुआरा लाभार्थी 18–60 वर्ष"
+    },
+    "q": {
+      "en": "Is that marine fisher aged 18 to 60 years?",
+      "ta": "அந்த கடல் மீனவர் வயது பதினெட்டு முதல் அறுபது ஆண்டுகளுக்குள் உள்ளதா?",
+      "hi": "क्या उस समुद्री मछुआरे की उम्र 18 से 60 वर्ष के बीच है?"
+    },
+    "scoped": true
+  },
+  "scopeMarineFamilyCoop": {
+    "label": {
+      "en": "Beneficiary’s recognized fisher membership",
+      "ta": "பயனாளியின் மீனவர் அமைப்பு உறுப்பினர்",
+      "hi": "लाभार्थी की मान्यता प्राप्त मछुआरा सदस्यता"
+    },
+    "q": {
+      "en": "Is that fisher a member of a registered, functioning fisher cooperative, federation or other fisher body?",
+      "ta": "அந்த மீனவர் பதிவுசெய்து செயல்படும் கூட்டுறவு, கூட்டமைப்பு அல்லது மீனவர் அமைப்பில் உறுப்பினரா?",
+      "hi": "क्या वह मछुआरा पंजीकृत सक्रिय मत्स्य सहकारी समिति, संघ या अन्य मछुआरा संस्था का सदस्य है?"
+    },
+    "scoped": true
+  },
+  "scopeMarineFamilyBPL": {
+    "label": {
+      "en": "Beneficiary’s BPL status",
+      "ta": "பயனாளியின் வறுமைக்கோட்டுக்குக் கீழான நிலை",
+      "hi": "लाभार्थी की BPL स्थिति"
+    },
+    "q": {
+      "en": "Is that fishing family officially below the poverty line (BPL)?",
+      "ta": "அந்த மீனவர் குடும்பம் அரசுப் பதிவில் வறுமைக்கோட்டுக்குக் கீழ் உள்ளதா?",
+      "hi": "क्या वह मछुआरा परिवार आधिकारिक गरीबी रेखा से नीचे है?"
+    },
+    "scoped": true
+  },
+  "scopeNAPSNonGovtEmployer": {
+    "label": {
+      "en": "Employer outside government/public sector",
+      "ta": "அரசு அல்லது பொதுத்துறை அல்லாத பயிற்சி நிறுவனம்",
+      "hi": "सरकारी या सार्वजनिक क्षेत्र से बाहर नियोक्ता"
+    },
+    "q": {
+      "en": "Is the apprenticeship with a non-government, non-public-sector establishment, rather than a government department, PSU or public-sector bank?",
+      "ta": "பயிற்சி அரசு துறை, பொதுத்துறை நிறுவனம் அல்லது பொதுத்துறை வங்கி அல்லாத நிறுவனத்திலா?",
+      "hi": "क्या अप्रेंटिसशिप सरकारी विभाग, PSU या सार्वजनिक बैंक के बजाय गैर-सरकारी, गैर-सार्वजनिक क्षेत्र की संस्था में है?"
+    },
+    "scoped": true
+  },
+  "scopeNAPSRegAge": {
+    "label": {
+      "en": "Age at NAPS registration",
+      "ta": "NAPS பதிவின்போது வயது",
+      "hi": "NAPS पंजीकरण के समय आयु"
+    },
+    "q": {
+      "en": "What was, or will be, your age when registering for this apprenticeship?",
+      "ta": "இந்தப் பயிற்சிக்கு பதிவு செய்யும் போது உங்கள் வயது என்ன?",
+      "hi": "इस अप्रेंटिसशिप के पंजीकरण के समय आपकी उम्र कितनी है या होगी?"
+    },
+    "scoped": true,
+    "options": {
+      "under14": {
+        "en": "Under 14",
+        "ta": "14க்கு கீழ்",
+        "hi": "14 से कम"
+      },
+      "14to17": {
+        "en": "14–17",
+        "ta": "14 முதல் 17",
+        "hi": "14 से 17"
+      },
+      "18to35": {
+        "en": "18–35",
+        "ta": "18 முதல் 35",
+        "hi": "18 से 35"
+      },
+      "over35": {
+        "en": "Over 35",
+        "ta": "35க்கு மேல்",
+        "hi": "35 से अधिक"
+      }
+    }
+  },
+  "scopeNAPSHazardous": {
+    "label": {
+      "en": "Hazardous designated trade",
+      "ta": "ஆபத்தான அறிவிக்கப்பட்ட தொழில்",
+      "hi": "खतरनाक अधिसूचित व्यवसाय"
+    },
+    "q": {
+      "en": "Is this a designated hazardous-industry trade?",
+      "ta": "இது அறிவிக்கப்பட்ட ஆபத்தான தொழில்துறையைச் சேர்ந்த பயிற்சியா?",
+      "hi": "क्या यह अधिसूचित खतरनाक उद्योग का निर्धारित व्यवसाय है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-fisher-savings": {
+    "scopeMarineActive": "yes",
+    "scopeMarineCoop": "yes",
+    "scopeBPL": "yes",
+    "scopeMarineSavings": "yes"
+  },
+  "tn-fisherwomen-savings": {
+    "scopeMarineActive": "yes",
+    "scopeMarineCoop": "yes",
+    "scopeBPL": "yes",
+    "scopeMarineSavings": "yes"
+  },
+  "tn-fishing-ban-relief": {
+    "scopeMarineFamilyActive": "yes",
+    "scopeMarineFamilyAge": "yes",
+    "scopeMarineFamilyCoop": "yes",
+    "scopeMarineFamilyBPL": "yes"
+  },
+  "tn-fishing-lean-relief": {
+    "scopeMarineFamilyActive": "yes",
+    "scopeMarineFamilyAge": "yes",
+    "scopeMarineFamilyCoop": "yes",
+    "scopeMarineFamilyBPL": "yes"
+  },
+  "national-apprenticeship-naps2": {
+    "scopeNAPSNonGovtEmployer": "yes"
+  }
+});
+Object.assign(VERIFIED_SCHEMES["tn-fisher-savings"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "minAge": 18, "maxAge": 60},profileChecks:SCOPED_RULE_SCHEMES["tn-fisher-savings"],verify:["sourceRules"],verification:{"en": "Assistant Director verifies current enrolment, BPL and cooperative records, contribution schedule, current benefit and any vehicle/household employment exclusions.", "ta": "உதவி இயக்குநர் நடப்பு பதிவு, BPL/கூட்டுறவு, சேமிப்பு காலம், நடப்பு நிதி மற்றும் படகு/குடும்ப வேலை விலக்குகளை உறுதி செய்ய வேண்டும்.", "hi": "सहायक निदेशक वर्तमान नामांकन, BPL/सहकारी रिकॉर्ड, अंशदान, वर्तमान लाभ तथा नाव/पारिवारिक रोजगार अपात्रता जाँचे।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-fisherwomen-savings"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu", "gender": "female", "minAge": 18, "maxAge": 60},profileChecks:SCOPED_RULE_SCHEMES["tn-fisherwomen-savings"],verify:["sourceRules"],verification:{"en": "Assistant Director verifies marine fisherwoman enrolment, BPL, society records and the prescribed savings cycle; not the separate ban relief.", "ta": "உதவி இயக்குநர் கடல் மீனவப் பெண் பதிவு, BPL, கூட்டுறவு மற்றும் உரிய சேமிப்புச் சுழற்சி உறுதி; தனி மீன்பிடித் தடைக்கால உதவி அல்ல.", "hi": "सहायक निदेशक समुद्री मछुआरिन नामांकन, BPL, सहकारी रिकॉर्ड और निर्धारित बचत चक्र जाँचे; अलग प्रतिबंध सहायता नहीं।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-fishing-ban-relief"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-fishing-ban-relief"],verify:["sourceRules"],verification:{"en": "Assistant Director verifies eligible fishing family/ration card, coastal zone, announced ban dates and latest benefit; not a claim that the current intake is open.", "ta": "உதவி இயக்குநர் தகுதி மீனவர் குடும்ப அட்டை, கடற்கரைப் பகுதி, அறிவிக்கப்பட்ட தடைக்காலம், நடப்பு தொகை உறுதி; இப்போது விண்ணப்பம் திறந்துள்ளது என்ற கூற்று அல்ல.", "hi": "सहायक निदेशक पात्र मछुआरा परिवार/राशन कार्ड, समुद्री क्षेत्र, घोषित प्रतिबंध अवधि और वर्तमान राशि जाँचे; आवेदन अभी खुला होने का दावा नहीं।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["tn-fishing-lean-relief"],{browseOnly:false,scopedScreening:true,criteria:{"state": "tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-fishing-lean-relief"],verify:["sourceRules"],verification:{"en": "Assistant Director verifies qualifying marine fishing family, district lean season, BPL, membership and latest payment; lean relief is separate from ban and savings schemes.", "ta": "உதவி இயக்குநர் கடல் மீனவர் குடும்பத் தகுதி, மாவட்ட மீன்பிடி குறைவான பருவம், BPL, உறுப்பினர், நடப்பு தொகை உறுதி; தடைக்காலம்/சேமிப்பிலிருந்து தனி உதவி.", "hi": "सहायक निदेशक पात्र समुद्री मछुआरा परिवार, जिले का मंद मछली पकड़ने का मौसम, BPL, सदस्यता और वर्तमान भुगतान जाँचे; प्रतिबंध और बचत से अलग मदद।"},verifiedOn:"2026-12-29"});
+Object.assign(VERIFIED_SCHEMES["national-apprenticeship-naps2"],{browseOnly:false,scopedScreening:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["national-apprenticeship-naps2"],verify:["sourceRules"],verification:{"en": "Checks NAPS-2 Central government partial stipend support only, not whether a person can undertake any apprenticeship. The portal/employer must verify trade qualification, contract, current participation and DBT; government/PSU/public-sector bank employers do not receive this support.", "ta": "NAPS-2 மத்திய அரசின் பகுதி பயிற்சி ஊக்கத்தொகைக்கு மட்டும் சரிபார்ப்பு; அனைத்து பயிற்சிக்கும் தகுதி அல்ல. தொழில் தகுதி, ஒப்பந்தம், நடப்பு பங்கேற்பு, DBT அரசு தளம்/நிறுவனம் உறுதி. அரசு, பொதுத்துறை அல்லது பொதுத்துறை வங்கிக்கு இந்த ஆதரவு இல்லை.", "hi": "केवल NAPS-2 केंद्र सरकार के आंशिक स्टाइपेंड समर्थन की जाँच है, किसी भी अप्रेंटिसशिप की सामान्य पात्रता नहीं। पोर्टल/नियोक्ता योग्यता, अनुबंध, भागीदारी और DBT जाँचे; सरकारी/PSU/सार्वजनिक बैंक हेतु यह सहायता नहीं।"},verifiedOn:"2026-12-29"});
+VERIFIED_SCHEMES["national-apprenticeship-naps2"].description={"en": "Workplace apprenticeship. This check concerns NAPS-2 government partial stipend support only: age 14–35 at registration (18 minimum for hazardous designated trades), eligible non-government establishment and verified contract. 25% of eligible stipend up to ₹1,500/month is part of stipend, not an extra guarantee. Other apprenticeships may have different rules.", "ta": "பணியிட பயிற்சி. இந்த சரிபார்ப்பு NAPS-2 மத்திய அரசின் பகுதி ஊக்கத்தொகைக்கு மட்டும்: பதிவின்போது 14–35 வயது (ஆபத்தான தொழிலுக்கு குறைந்தது 18), தகுதியான அரசு அல்லாத நிறுவனம் மற்றும் உறுதி செய்யப்பட்ட ஒப்பந்தம். தகுதி ஊக்கத்தொகையில் 25%, மாதம் ₹1,500 வரை; கூடுதல் உறுதி அல்ல. பிற பயிற்சி விதிகள் வேறுபடலாம்.", "hi": "कार्यस्थल अप्रेंटिसशिप। यह जाँच केवल NAPS-2 सरकारी आंशिक स्टाइपेंड हेतु: पंजीकरण पर आयु 14–35 (खतरनाक व्यवसाय में न्यूनतम 18), पात्र गैर-सरकारी संस्था और सत्यापित अनुबंध। पात्र स्टाइपेंड का 25%, ₹1,500/माह तक, अतिरिक्त गारंटी नहीं। अन्य अप्रेंटिसशिप नियम अलग हो सकते हैं।"};

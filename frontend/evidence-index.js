@@ -10956,5 +10956,80 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "விண்ணப்பதாரரின் பாஸ்போர்ட் அளவு புகைப்படம்.; ஆதார், PAN மற்றும் குடும்ப அட்டை (அரசு விண்ணப்பத்தில் மட்டும்).; திட்ட அறிக்கை, விண்ணப்பதாரர் பெயரில் GST எண் உள்ள விலைப்புள்ளி.; வங்கி கணக்குப் புத்தகம்.; நல வாரியத்தில் உறுப்பினராக இருந்தால் மட்டும் பதிவு அட்டை.",
       "hi": "आवेदक का पासपोर्ट आकार फोटो।; आधार, PAN और राशन कार्ड (केवल सरकारी आवेदन में)।; परियोजना रिपोर्ट और आवेदक के नाम GST संख्या वाला कोटेशन।; बैंक पासबुक।; कल्याण बोर्ड पंजीकरण कार्ड केवल पहले से सदस्य होने पर।"
     }
+  },
+  {
+    "scheme": "tn-fisher-savings",
+    "id": "marine-fisher-savings-criteria",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=2",
+    "section": "Fisheries welfare schemes pp.2–3: national marine fishermen savings",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Full-time active marine fisher age 18–60, BPL, functional cooperative/federation or registered body. Booklet describes ₹1,500 savings over nine months and ₹3,000 government contribution; current cycle and any amended exclusions must be verified.",
+      "ta": "முழுநேர கடல் மீனவர் வயது 18–60, BPL, செயல்படும் கூட்டுறவு/கூட்டமைப்பு அல்லது பதிவு அமைப்பு. கையேட்டில் 9 மாதம் ₹1,500 சேமிப்பு, ₹3,000 அரசு பங்கு; நடப்பு சுழற்சி/திருத்திய விலக்குகள் உறுதி செய்யவும்.",
+      "hi": "पूर्णकालिक समुद्री मछुआरा 18–60, BPL, सक्रिय सहकारी/संघ या पंजीकृत संस्था। पुस्तिका में नौ माह ₹1,500 बचत व ₹3,000 सरकारी योगदान; वर्तमान चक्र व संशोधित अपात्रता जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-fisherwomen-savings",
+    "id": "marine-fisherwomen-savings-criteria",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=3",
+    "section": "Fisheries welfare schemes pp.3–4: state marine fisherwomen savings",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Full-time active marine fisherwoman age 18–60, BPL, functional registered fisher body membership. Booklet describes ₹1,500 savings in nine months and ₹3,000 state contribution; confirm latest prescribed cycle and payout.",
+      "ta": "முழுநேர கடல் மீனவப் பெண் 18–60, BPL, செயல்படும் பதிவு அமைப்பு உறுப்பினர். கையேட்டில் 9 மாதம் ₹1,500 சேமிப்பு, ₹3,000 மாநில பங்கு; நடப்பு சுழற்சி/தொகை உறுதி.",
+      "hi": "पूर्णकालिक समुद्री मछुआरिन 18–60, BPL, सक्रिय पंजीकृत संस्था सदस्य। पुस्तिका में नौ माह ₹1,500 बचत व ₹3,000 राज्य योगदान; वर्तमान चक्र/राशि जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-fishing-ban-relief",
+    "id": "marine-ban-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=4",
+    "section": "Fisheries welfare schemes pp.4–5: fishing ban conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Eligible marine fisherman family beneficiary must be full-time active fisher age 18–60, BPL and registered functional fisher body member. Published seasonal east Apr15–Jun14, west Jun1–Jul31; use current district rate/date rather than outdated booklet amount.",
+      "ta": "தகுதி கடல் மீனவர் குடும்ப பயனாளர் முழுநேர மீனவர், வயது 18–60, BPL, செயல்படும் பதிவு அமைப்பு உறுப்பினர். கிழக்கு ஏப்15–ஜூன்14, மேற்கு ஜூன்1–ஜூலை31; பழைய தொகைக்கு பதில் நடப்பு மாவட்ட விவரம் உறுதி.",
+      "hi": "पात्र समुद्री मछुआरा परिवार लाभार्थी पूर्णकालिक, आयु 18–60, BPL, सक्रिय पंजीकृत सदस्य। पूर्व तट 15 अप्रैल–14 जून, पश्चिम 1 जून–31 जुलाई; पुरानी राशि के बजाय वर्तमान जिला तिथि/राशि जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-fishing-lean-relief",
+    "id": "marine-lean-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=5",
+    "section": "Fisheries welfare schemes p.5: lean period conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Full-time active marine fisher family beneficiary age 18–60, BPL and registered fisher body. Booklet lists lean season Thiruvallur–Ramanathapuram Oct–Dec, Thoothukudi/Tirunelveli Apr–Jun, Kanniyakumari Jan–Mar; confirm current district payment and timing.",
+      "ta": "முழுநேர கடல் மீனவர் குடும்ப பயனாளர் வயது 18–60, BPL மற்றும் பதிவு அமைப்பு. கையேட்டில் திருவள்ளூர்–இராமநாதபுரம் அக்–டிச, தூத்துக்குடி/திருநெல்வேலி ஏப்–ஜூன், கன்னியாகுமரி ஜன–மார்; நடப்பு மாவட்ட தொகை/காலம் உறுதி.",
+      "hi": "पूर्णकालिक समुद्री मछुआरा परिवार लाभार्थी 18–60, BPL, पंजीकृत मत्स्य संस्था। पुस्तिका में तिरुवल्लूर–रामनाथपुरम अक्टूबर–दिसंबर, तूतीकोरिन/तिरुनेलवेली अप्रैल–जून, कन्याकुमारी जनवरी–मार्च; वर्तमान समय/भुगतान जाँचें।"
+    }
+  },
+  {
+    "scheme": "national-apprenticeship-naps2",
+    "id": "naps2-stipend-registration-age",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.msde.gov.in/offerings/schemes-and-services/details/national-apprenticeship-promotion-scheme-naps-YjM4ATMtQWa?persona=Business-owner",
+    "section": "MSDE NAPS-2 eligibility and funding support",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government partial stipend support has upper age 35 at registration, minimum 14 (18 for hazardous designated trades). Government departments and central/state PSUs, including public-sector banks, do not receive this support; check employer participation and contract. No general apprenticeship exclusion solely from the stipend rules.",
+      "ta": "மத்திய அரசின் பகுதி ஊக்கத்தொகைக்கு பதிவில் அதிகபட்சம் 35; குறைந்தது 14 (ஆபத்தான அறிவிக்கப்பட்ட தொழிலுக்கு 18). அரசு துறை, பொதுத்துறை நிறுவனம், பொதுத்துறை வங்கிக்கு ஆதரவு இல்லை; பங்கேற்பு/ஒப்பந்தம் உறுதி. ஊக்கத்தொகை விதி மட்டும் அனைத்து பயிற்சிக்கும் விலக்கு அல்ல.",
+      "hi": "सरकारी आंशिक स्टाइपेंड हेतु पंजीकरण पर अधिकतम 35, न्यूनतम 14 (खतरनाक निर्धारित व्यवसाय में 18)। सरकारी विभाग, केंद्रीय/राज्य PSU व सार्वजनिक बैंक हेतु समर्थन नहीं; भागीदारी/अनुबंध जाँचें। केवल स्टाइपेंड नियम से सामान्य अप्रेंटिसशिप अपात्र नहीं होती।"
+    }
   }
 ];

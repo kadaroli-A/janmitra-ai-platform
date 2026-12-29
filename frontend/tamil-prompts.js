@@ -239,5 +239,15 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "உங்கள் தொழிலில் குறைந்தது ஐந்து ஆண்டு அனுபவம் உள்ளதா?": "assets/audio/ta/scope-scopekktexperience5.mp3?v=20261229scoped",
   "உங்கள் குடும்பத்தில் KKT உதவி கோரும் ஒரே நபர் நீங்கள்தானா?": "assets/audio/ta/scope-scopekktfamily.mp3?v=20261229scoped",
   "NEEDS, AABCS, UYEGP அல்லது CM-ARISE திட்டத்தில் ஒன்றரை லட்சம் ரூபாய்க்கு மேல் மானியம் பெற்றிருக்கிறீர்களா?": "assets/audio/ta/scope-scopekktpriorsubsidy.mp3?v=20261229scoped",
-  "KKT திட்ட மதிப்பு மூன்று லட்சம் ரூபாய் அல்லது குறைவா?": "assets/audio/ta/scope-scopekktprojectcost.mp3?v=20261229scoped"
+  "KKT திட்ட மதிப்பு மூன்று லட்சம் ரூபாய் அல்லது குறைவா?": "assets/audio/ta/scope-scopekktprojectcost.mp3?v=20261229scoped",
+  "நீங்கள் முழுநேர கடல் மீன்பிடித் தொழிலில் ஈடுபடுகிறீர்களா?": "assets/audio/ta/scope-scopemarineactive.mp3?v=20261229scoped",
+  "பதிவுசெய்து செயல்படும் உள்ளூர் மீனவர் கூட்டுறவு, கூட்டமைப்பு அல்லது மீனவர் அமைப்பில் உறுப்பினரா?": "assets/audio/ta/scope-scopemarinecoop.mp3?v=20261229scoped",
+  "இந்தப் பருவத்திற்கான உரிய சேமிப்புப் பங்களிப்பை செலுத்த முடியுமா அல்லது ஏற்கனவே செலுத்தியுள்ளீர்களா?": "assets/audio/ta/scope-scopemarinesavings.mp3?v=20261229scoped",
+  "உங்கள் குடும்பத்தில் உதவி பெற வேண்டியவர் முழுநேர கடல் மீன்பிடித் தொழிலில் உள்ளாரா?": "assets/audio/ta/scope-scopemarinefamilyactive.mp3?v=20261229scoped",
+  "அந்த கடல் மீனவர் வயது பதினெட்டு முதல் அறுபது ஆண்டுகளுக்குள் உள்ளதா?": "assets/audio/ta/scope-scopemarinefamilyage.mp3?v=20261229scoped",
+  "அந்த மீனவர் பதிவுசெய்து செயல்படும் கூட்டுறவு, கூட்டமைப்பு அல்லது மீனவர் அமைப்பில் உறுப்பினரா?": "assets/audio/ta/scope-scopemarinefamilycoop.mp3?v=20261229scoped",
+  "அந்த மீனவர் குடும்பம் அரசுப் பதிவில் வறுமைக்கோட்டுக்குக் கீழ் உள்ளதா?": "assets/audio/ta/scope-scopemarinefamilybpl.mp3?v=20261229scoped",
+  "பயிற்சி அரசு துறை, பொதுத்துறை நிறுவனம் அல்லது பொதுத்துறை வங்கி அல்லாத நிறுவனத்திலா?": "assets/audio/ta/scope-scopenapsnongovtemployer.mp3?v=20261229scoped",
+  "இந்தப் பயிற்சிக்கு பதிவு செய்யும் போது உங்கள் வயது என்ன?": "assets/audio/ta/scope-scopenapsregage.mp3?v=20261229scoped",
+  "இது அறிவிக்கப்பட்ட ஆபத்தான தொழில்துறையைச் சேர்ந்த பயிற்சியா?": "assets/audio/ta/scope-scopenapshazardous.mp3?v=20261229scoped"
 });

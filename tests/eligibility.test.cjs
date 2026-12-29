@@ -339,7 +339,7 @@ test('new housing, fisheries and board claims stay discoverable without inferrin
     const p={state:'Tamil Nadu',age:21,occupation:'student',gender:'female',annualFamilyIncome:50000};
     for(const id of ids) {
         const result=read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
-        assert.equal(result.status,['tn-samathuva-vettu-manai','tn-iniya-illam','tn-uwwb-maternity'].includes(id)?'need_more_info':'catalog_only',id);
+        assert.equal(result.status,'need_more_info',id);
         assert.equal(result.profile_match,false,id);
         assert.equal(result.eligible,false,id);
         const guide=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
@@ -686,7 +686,8 @@ test('new enterprise and street vendor routes require explicit scheme-specific a
  assert.equal(check('pm-svanidhi',{...p,streetVendor:'no'}).status,'not_eligible');
  assert.equal(check('pm-employment-generation',{...p,newEnterprise:'yes',pmegpBasic:'yes'}).status,'verify_official');
  assert.equal(check('pm-employment-generation',{...p,newEnterprise:'yes',pmegpBasic:'no'}).status,'not_eligible');
- assert.equal(check('national-apprenticeship-naps2',{...p,occupation:'student'}).status,'catalog_only');
+ assert.equal(check('national-apprenticeship-naps2',{...p,occupation:'student'}).status,'need_more_info');
+ assert.equal(check('national-apprenticeship-naps2',{...p,occupation:'student',scopeNAPSNonGovtEmployer:'yes',scopeNAPSRegAge:'18to35'}).status,'verify_official');
  const a=read('SCHEME_GUIDES["pmjjby"]'),b=read('SCHEME_GUIDES["pmsby"]');
  assert.match(a.documents.en.join(' '),/life insurance/);assert.match(b.documents.en.join(' '),/accident insurance/);
  assert.notEqual(a.documentsSourceUrl,b.documentsSourceUrl);

@@ -303,4 +303,17 @@ with sync_playwright() as p:
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and "age" not in asked,(asked,out)
     assert page.evaluate("analysisResults") is None
-    b.close();print("PASS AABCS: new age cap, expansion conflict stays official, no forced occupation")
+    page.close();print("PASS AABCS: new age cap, expansion conflict stays official, no forced occupation")
+    page,dlg=catalogue_check("Marine Fishing Lean Period")
+    ans={"state":"Tamil Nadu","scopeMarineFamilyActive":"yes","scopeMarineFamilyAge":"yes","scopeMarineFamilyCoop":"yes","scopeMarineFamilyBPL":"yes"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans) and "age" not in asked,(asked,out)
+    page.close();print("PASS fishing family: beneficiary age, no claimant age/occupation assumptions")
+    page,dlg=catalogue_check("National Apprenticeship Promotion Scheme")
+    ans={"scopeNAPSNonGovtEmployer":"yes","scopeNAPSRegAge":"14to17","scopeNAPSHazardous":"yes"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched" and "scopeNAPSHazardous" in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeNAPSHazardous"]="no"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and "age" not in asked,(asked,out)
+    b.close();print("PASS NAPS-2: registration age and hazardous trade, only partial government stipend eligibility")

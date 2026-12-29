@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('fifty-seven newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('sixty-two newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,57);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),126);
+ assert.equal(Object.keys(rules).length,62);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),131);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -493,9 +493,9 @@ test('fifty-seven newly screenable records require all stated facts, never treat
     const unknown=assess({...base,...expected,[field]:'unsure'});
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
-   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:{};
+   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:{};
    const yes=assess({...base,...expected,...extra});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
-   assert.equal(assess({...base,...expected,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(id==='vidiyal-payanam'||!scheme.criteria.state)?'verify_official':'not_eligible',id);
+   assert.equal(assess({...base,...expected,...extra,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(id==='vidiyal-payanam'||!scheme.criteria.state)?'verify_official':'not_eligible',id);
   }
  }
  // Different income subjects do not become interchangeable; neither is gender nor age a substitute for class.
@@ -524,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,152);
+ assert.equal(Object.keys(fields).length,162);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -860,4 +860,30 @@ test('KKT official district booklet gives PAN, photograph, GST and project-speci
  const g=read('SCHEME_GUIDES["tn-kalaignar-kaivinai"]');
  assert.match(g.documents.en.join(' '),/PAN/);assert.match(g.documents.en.join(' '),/photograph/);assert.match(g.documents.en.join(' '),/Project report/);
  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(s=>s.id==="kkt-dic-form-documents"&&s.url.includes("2025012184.pdf"))'));
+});
+
+test('four fishing routes and NAPS stipend check use the correct beneficiary and registration age',()=>{
+ const assess=(id,p,lang)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+ for(const lang of ['en','ta','hi']){
+  const f={state:'Tamil Nadu',age:25,gender:'female',occupation:'daily-wage-worker',scopeMarineActive:'yes',scopeMarineCoop:'yes',scopeBPL:'yes'};
+  assert.equal(assess('tn-fisher-savings',f,lang).status,'need_more_info');
+  assert.equal(assess('tn-fisher-savings',{...f,scopeMarineSavings:'yes'},lang).status,'verify_official');
+  assert.equal(assess('tn-fisherwomen-savings',{...f,scopeMarineSavings:'yes'},lang).status,'verify_official');
+  assert.equal(assess('tn-fisherwomen-savings',{...f,scopeMarineSavings:'yes',gender:'male'},lang).status,'not_eligible');
+  assert.equal(assess('tn-fisher-savings',{...f,scopeMarineSavings:'yes',age:61},lang).status,'not_eligible');
+  for(const id of ['tn-fishing-ban-relief','tn-fishing-lean-relief']){
+   const family={state:'Tamil Nadu',age:66,gender:'female',occupation:'housewife',scopeMarineFamilyActive:'yes',scopeMarineFamilyCoop:'yes',scopeMarineFamilyBPL:'yes'};
+   const unknown=assess(id,family,lang);
+   assert.equal(unknown.status,'need_more_info');assert.ok(unknown.missing_fields.includes('scopeMarineFamilyAge'));assert.ok(!unknown.missing_fields.includes('age'));
+   assert.equal(assess(id,{...family,scopeMarineFamilyAge:'yes'},lang).status,'verify_official');
+   assert.equal(assess(id,{...family,scopeMarineFamilyAge:'no'},lang).status,'not_eligible');
+  }
+  const n={scopeNAPSNonGovtEmployer:'yes',age:36,state:'Kerala',occupation:'private-employee'};
+  assert.equal(assess('national-apprenticeship-naps2',n,lang).status,'need_more_info');
+  assert.equal(assess('national-apprenticeship-naps2',{...n,scopeNAPSRegAge:'18to35'},lang).status,'verify_official');
+  assert.equal(assess('national-apprenticeship-naps2',{...n,scopeNAPSRegAge:'over35'},lang).status,'not_eligible');
+  assert.equal(assess('national-apprenticeship-naps2',{...n,scopeNAPSRegAge:'14to17'},lang).status,'need_more_info');
+  assert.equal(assess('national-apprenticeship-naps2',{...n,scopeNAPSRegAge:'14to17',scopeNAPSHazardous:'yes'},lang).status,'not_eligible');
+  assert.equal(assess('national-apprenticeship-naps2',{...n,scopeNAPSRegAge:'14to17',scopeNAPSHazardous:'no'},lang).status,'verify_official');
+ }
 });
