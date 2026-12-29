@@ -354,5 +354,9 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "அரசு சான்று அல்லது மாவட்ட அலுவலர் கூறிய பராமரிப்பு உதவிப் பிரிவு எது?": "assets/audio/ta/scope-scopemaintgroup.mp3?v=20261229scoped",
   "அரசு சான்றில் மாற்றுத்திறன் சதவீதம் 40%க்குக் கீழா, சமமா, மேலா?": "assets/audio/ta/scope-scopemaint40.mp3?v=20261229scoped",
   "அரசு சான்றில் மாற்றுத்திறன் சதவீதம் 75%க்குக் கீழா, சமமா, மேலா?": "assets/audio/ta/scope-scopemaint75.mp3?v=20261229scoped",
-  "பயனாளி தற்போது வருவாய்த்துறை மாற்றுத்திறன் உதவியை பெறுகிறாரா?": "assets/audio/ta/scope-scopemaintrevenue.mp3?v=20261229scoped"
+  "பயனாளி தற்போது வருவாய்த்துறை மாற்றுத்திறன் உதவியை பெறுகிறாரா?": "assets/audio/ta/scope-scopemaintrevenue.mp3?v=20261229scoped",
+  "தகுதியான பட்டம் அல்லது பட்டயம் முடித்தீர்களா, அல்லது சாண்ட்விச் படிப்பில் உள்ளீர்களா?": "assets/audio/ta/scope-scopenatsqualification.mp3?v=20261229scoped",
+  "தகுதிப் படிப்பை கடந்த ஐந்து ஆண்டுகளுக்குள் முடித்தீர்களா?": "assets/audio/ta/scope-scopenatswithin5.mp3?v=20261229scoped",
+  "சாண்ட்விச் படிப்பு பயிற்சியைத் தவிர ஏற்கனவே முறையான தொழிற்பயிற்சி முடித்தீர்களா அல்லது தொடங்கியுள்ளீர்களா?": "assets/audio/ta/scope-scopenatsprevious.mp3?v=20261229scoped",
+  "அந்தப் படிப்பு முடிந்த பிறகு ஓராண்டு அல்லது அதற்கு மேல் பயிற்சி அல்லது வேலை அனுபவம் உள்ளதா?": "assets/audio/ta/scope-scopenatsexperience.mp3?v=20261229scoped"
 });

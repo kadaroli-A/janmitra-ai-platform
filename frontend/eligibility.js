@@ -715,6 +715,13 @@ function checkEligibility(profile, scheme, lang) {
         }
     }
 
+    if(scheme.id==='national-apprenticeship-nats'&&scheme.scopedScreening){
+        const route=profile.scopeNATSQualification;
+        // The sandwich route is institution-led; ordinary students who have not passed are not ordinary registrants.
+        check('scopeNATSQualification',['passed','notYet'].includes(route),route==='passed',null);
+        if(route==='passed')for(const [field,expected] of [['scopeNATSWithin5','yes'],['scopeNATSPrevious','no'],['scopeNATSExperience','no']])check(field,['yes','no'].includes(profile[field]),profile[field]===expected,null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

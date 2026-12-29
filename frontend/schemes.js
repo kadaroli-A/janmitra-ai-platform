@@ -6355,3 +6355,78 @@ Object.assign(SCOPED_RULE_SCHEMES,{
 });
 Object.assign(VERIFIED_SCHEMES["tn-dharmambal-remarriage"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-dharmambal-remarriage"],verify:["sourceRules"],verification:{"en": "Current Chengalpattu district says bride 20 but also 18, groom no more than 40 and first marriage, e-Sevai within six months after remarriage. Bride 18–19 or groom exactly 40 requires confirmation with DSWO; no upper bride age or income cap and no basic educational minimum. Higher degree/diploma proof applies only to higher tier. No guaranteed award.", "ta": "செங்கல்பட்டு நடப்பு பக்கம் மணமகள் 20 என்றும் 18 என்றும், மணமகன் 40க்குள் மற்றும் முதல் திருமணம்; மறுமணத்திற்கு பின் 6 மாதத்துக்குள் e-Sevai. மணமகள் 18–19 அல்லது மணமகன் 40 என்றால் DSWO உறுதி. மணமகளுக்கு அதிகபட்ச வயது, வருமானம், அடிப்படை கல்வி வரம்பில்லை; உயர்ந்த தொகைக்கு மட்டும் பட்டம்/பட்டயச் சான்று. உதவி உறுதி இல்லை.", "hi": "वर्तमान चेंगलपट्टू में वधू 20 और 18 दोनों, वर अधिकतम 40 व पहला विवाह, पुनर्विवाह के छह माह में ई-सेवई। वधू 18–19 या वर ठीक 40 पर DSWO पुष्टि। वधू की अधिकतम आयु, आय, मूल शिक्षा सीमा नहीं; उच्च स्तर के लिए डिग्री/डिप्लोमा। स्वीकृति सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
 Object.assign(VERIFIED_SCHEMES["tn-disability-maintenance"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-disability-maintenance"],verify:["sourceRules"],verification:{"en": "State 2025–26 policy table uses thresholds at least 40% for specified groups and 75% for severe category. Erode December 2026 lists strictly above 40/75 for its groups. Exactly 40 or 75 and other categories need official confirmation, not a guessed denial. District lists other revenue disability allowance exclusion for intellectual, dystrophy/leprosy and severe categories, not explicitly for autism; verify any overlap and medical certificate. No general income ceiling.", "ta": "மாநில 2025–26 அட்டவணை சில பிரிவுக்கு 40% அல்லது மேல், கடுமையான பிரிவு 75% அல்லது மேல். ஈரோடு டிசம்பர் 2026 பக்கம் 40/75க்கு மேலென்று கூறுகிறது. சமமாக இருந்தால் அல்லது வேறு பிரிவு என்றால் அரசு உறுதி; ஊக மறுப்பு இல்லை. அறிவுசார், தசைச்சிதைவு/தொழுநோய், கடுமையான பிரிவுக்கு வருவாய் உதவி விலக்கு; ஆட்டிசத்திற்கு தெளிவில்லை. இரட்டை உதவி மற்றும் மருத்துவச் சான்று உறுதி; வருமான வரம்பில்லை.", "hi": "राज्य 2025–26 तालिका निर्दिष्ट समूह ≥40%, गंभीर श्रेणी ≥75%; ईरोड दिसंबर 2026 में >40/75। ठीक 40 या 75 तथा दूसरी श्रेणी में सरकारी पुष्टि, अनुमानित अस्वीकृति नहीं। बौद्धिक, डिस्ट्रॉफी/कुष्ठ, गंभीर श्रेणी में राजस्व भत्ता का निषेध; ऑटिज्म में स्पष्ट नहीं। ओवरलैप और चिकित्सा प्रमाण जाँचें; सामान्य आय सीमा नहीं।"},verifiedOn:"2026-12-30"});
+
+// NATS ordinary enrollment is distinct from individual vacancy assessment.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeNATSQualification": {
+    "label": {
+      "en": "NATS qualification route",
+      "ta": "NATS கல்வித் தகுதி வழி",
+      "hi": "NATS योग्यता मार्ग"
+    },
+    "q": {
+      "en": "Have you completed an eligible degree or diploma, or are you in a sandwich course?",
+      "ta": "தகுதியான பட்டம் அல்லது பட்டயம் முடித்தீர்களா, அல்லது சாண்ட்விச் படிப்பில் உள்ளீர்களா?",
+      "hi": "क्या पात्र डिग्री/डिप्लोमा पूरा किया है या सैंडविच पाठ्यक्रम में हैं?"
+    },
+    "scoped": true,
+    "options": {
+      "passed": {
+        "en": "Completed degree/diploma/vocational qualification",
+        "ta": "பட்டம்/பட்டயம்/தொழிற்கல்வித் தகுதி முடித்தவர்",
+        "hi": "डिग्री/डिप्लोमा/व्यावसायिक योग्यता पूरी"
+      },
+      "sandwich": {
+        "en": "Institution-approved sandwich course",
+        "ta": "கல்வி நிறுவனம் அங்கீகரித்த சாண்ட்விச் படிப்பு",
+        "hi": "संस्थान अनुमोदित सैंडविच पाठ्यक्रम"
+      },
+      "notYet": {
+        "en": "Still studying, not passed yet",
+        "ta": "இன்னும் படிக்கிறேன்; முடிக்கவில்லை",
+        "hi": "अभी पढ़ रहा/रही हूँ, उत्तीर्ण नहीं"
+      }
+    }
+  },
+  "scopeNATSWithin5": {
+    "label": {
+      "en": "Qualification completed within five years",
+      "ta": "ஐந்தாண்டுக்குள் படிப்பு முடித்தவர்",
+      "hi": "पिछले पाँच वर्षों में योग्यता"
+    },
+    "q": {
+      "en": "Did you pass the qualifying course within the last five years?",
+      "ta": "தகுதிப் படிப்பை கடந்த ஐந்து ஆண்டுகளுக்குள் முடித்தீர்களா?",
+      "hi": "क्या आपने पात्र पाठ्यक्रम पिछले पाँच वर्षों के भीतर उत्तीर्ण किया?"
+    },
+    "scoped": true
+  },
+  "scopeNATSPrevious": {
+    "label": {
+      "en": "No previous apprenticeship outside sandwich training",
+      "ta": "சாண்ட்விச் தவிர முந்தைய பயிற்சி இல்லை",
+      "hi": "सैंडविच के अलावा पिछली अप्रेंटिसशिप नहीं"
+    },
+    "q": {
+      "en": "Have you already completed or started a formal apprenticeship, excluding sandwich-course training?",
+      "ta": "சாண்ட்விச் படிப்பு பயிற்சியைத் தவிர ஏற்கனவே முறையான தொழிற்பயிற்சி முடித்தீர்களா அல்லது தொடங்கியுள்ளீர்களா?",
+      "hi": "सैंडविच प्रशिक्षण छोड़कर पहले औपचारिक अप्रेंटिसशिप पूरी या शुरू की है?"
+    },
+    "scoped": true
+  },
+  "scopeNATSExperience": {
+    "label": {
+      "en": "Less than one year after qualification",
+      "ta": "படிப்பு முடிந்தபின் ஓராண்டுக்கும் குறைவான அனுபவம்",
+      "hi": "योग्यता के बाद एक वर्ष से कम अनुभव"
+    },
+    "q": {
+      "en": "After completing that qualification, have you had training or job experience for one year or more?",
+      "ta": "அந்தப் படிப்பு முடிந்த பிறகு ஓராண்டு அல்லது அதற்கு மேல் பயிற்சி அல்லது வேலை அனுபவம் உள்ளதா?",
+      "hi": "उस योग्यता के बाद एक वर्ष या अधिक प्रशिक्षण या नौकरी का अनुभव है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"national-apprenticeship-nats":{}});
+Object.assign(VERIFIED_SCHEMES["national-apprenticeship-nats"],{browseOnly:false,scopedScreening:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["national-apprenticeship-nats"],verify:["sourceRules"],verification:{"en": "NATS 2.0 ordinary pass-out registration: Ministry of Education relaxation letter 12 June 2023 permits degree/diploma pass-outs within five years of qualifying and joining; an individual vacancy may require a shorter date window or specific stream/mode/age/marks. Student registration asks previous formal apprenticeship (except sandwich training) and one year or more experience; the rule addresses post-qualification training/job experience. Sandwich students contact institution, do not infer passage from current occupation. NATS portal registration is not a vacancy selection, offer, stipend guarantee or permanent job.", "ta": "NATS 2.0 சாதாரண முடித்தவர் பதிவு: 12 ஜூன் 2023 கல்வி அமைச்சகக் கடிதம் படிப்பு முடித்ததிலிருந்து பயிற்சி சேர்வது ஐந்தாண்டுக்குள். தனி அறிவிப்பு குறுகிய காலம், பாடப்பிரிவு/முறை/வயது/மதிப்பெண் கோரலாம். முந்தைய முறையான பயிற்சி (சாண்ட்விச் தவிர), படிப்பு முடிந்தபின் ஓராண்டு அனுபவம் சரிபார்க்கப்படும். சாண்ட்விச் மாணவர் கல்வி நிறுவனத்தை அணுகவும். பதிவு மட்டும் பணிவாய்ப்பு தேர்வு, உதவித்தொகை உறுதி அல்லது நிரந்தர வேலை அல்ல.", "hi": "NATS 2.0 सामान्य उत्तीर्ण पंजीकरण: शिक्षा मंत्रालय 12 जून 2023 पत्र में योग्यता और प्रशिक्षण में शामिल होने तक पाँच वर्ष। अलग रिक्ति में कम समय, विषय/मोड/आयु/अंक हो सकते हैं। पूर्व औपचारिक अप्रेंटिसशिप (सैंडविच छोड़कर), योग्यता के बाद एक वर्ष अनुभव की जाँच। सैंडविच छात्र संस्थान से संपर्क करें। पंजीकरण रिक्ति चयन, ऑफर, वजीफे या स्थायी नौकरी की गारंटी नहीं।"},verifiedOn:"2026-12-30"});

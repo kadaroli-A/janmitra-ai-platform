@@ -11395,5 +11395,37 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "தொடர்ந்து வேலையில்லாதவர் சுய உறுதிமொழி; 45 வயதுக்கு மேல் மாற்றுத்திறன் ஓய்வூதியம் பெறவில்லை என உறுதி. பொது வயது/பெற்றோர் வருமான வரம்பு இல்லை; அரசு அலுவலகம் உறுதி.",
       "hi": "बेरोजगारी की स्वघोषणा; 45 से अधिक पर दिव्यांग पेंशन नहीं मिलने का शपथपत्र। सामान्य आयु या अभिभावक आय सीमा नहीं; कार्यालय संलग्नक जाँचे।"
     }
+  },
+  {
+    "scheme": "national-apprenticeship-nats",
+    "id": "nats-enrollment-five-years",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://boatwr.education.gov.in/wp-content/uploads/2023/08/RE.pdf#page=1",
+    "section": "Ministry of Education 12 June 2023 relaxation letter; 2024 NATS 2.0 eligibility",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The Ministry changed degree/diploma pass-out registration from three to five years from passing to joining apprenticeship. Individual advertisements may require a shorter date window or specific approved degree, discipline, mode, age or marks. Registration is not a selection.",
+      "ta": "கல்வி அமைச்சகம் பட்டம்/பட்டயம் முடித்ததிலிருந்து பயிற்சியில் சேரும் காலத்தை 3லிருந்து 5 ஆண்டாக மாற்றியது. தனி அறிவிப்பில் குறுகிய காலம், படிப்பு, பாடப்பிரிவு, முறை, வயது, மதிப்பெண் விதி இருக்கலாம். பதிவு தேர்வு அல்ல.",
+      "hi": "मंत्रालय ने योग्यता उत्तीर्ण से प्रशिक्षण में शामिल होने तक अवधि तीन से पाँच वर्ष की। अलग विज्ञापन में कम अवधि, मान्य डिग्री, विषय, मोड, आयु, अंक हो सकते हैं। पंजीकरण चयन नहीं।"
+    }
+  },
+  {
+    "scheme": "national-apprenticeship-nats",
+    "id": "nats-enrollment-route-experience",
+    "topics": [
+      "eligibility",
+      "apply"
+    ],
+    "url": "https://boatwr.education.gov.in/wp-content/uploads/2023/08/student_manual.pdf#page=8",
+    "section": "NATS 2.0 Student Register instructions and eligibility questions",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The student register is for completed graduate/diploma general, technical or vocational streams; sandwich students contact their institution. It asks previous apprenticeship outside sandwich training and one year or more work experience. Relevant apprenticeship rules distinguish experience after qualifying; check current vacancy conditions.",
+      "ta": "மாணவர் பதிவு பொதுப் பாடம், தொழில்நுட்பம் அல்லது தொழிற்கல்வி பட்டம்/பட்டயம் முடித்தவருக்கு; சாண்ட்விச் மாணவர் கல்வி நிறுவனத்தை அணுகவும். முந்தைய சாண்ட்விச் அல்லாத தொழிற்பயிற்சி, ஓராண்டு அனுபவம் கேட்கப்படும். படிப்பு முடிந்தபின் அனுபவம் முக்கியம்; அறிவிப்பின் நடப்பு விதி உறுதி.",
+      "hi": "छात्र पंजीकरण सामान्य, तकनीकी या व्यावसायिक स्नातक/डिप्लोमा उत्तीर्ण के लिए; सैंडविच छात्र संस्थान से संपर्क करें। सैंडविच छोड़कर पूर्व अप्रेंटिसशिप और एक वर्ष अनुभव पूछे जाते हैं। योग्यता बाद अनुभव प्रासंगिक; वर्तमान रिक्ति नियम जाँचें।"
+    }
   }
 ];

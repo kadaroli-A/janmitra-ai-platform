@@ -430,4 +430,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeMaint75"]="above"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS maintenance: severe threshold boundary, no unsupported income gate")
+    page.close();print("PASS maintenance: severe threshold boundary, no unsupported income gate")
+    page,dlg=catalogue_check("National Apprenticeship Training Scheme")
+    ans={"scopeNATSQualification":"notYet"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans.update(scopeNATSQualification="passed",scopeNATSWithin5="yes",scopeNATSPrevious="no",scopeNATSExperience="no")
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS NATS: ordinary passed-out registration, no vacancy or job approval")
