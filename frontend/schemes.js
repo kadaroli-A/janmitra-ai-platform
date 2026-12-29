@@ -2856,9 +2856,9 @@ Object.assign(SCOPED_RULE_FIELDS,{
       "hi": "अन्य सरकारी शिक्षा छात्रवृत्ति नहीं"
     },
     "q": {
-      "en": "Are you receiving another Central or State Government education scholarship?",
-      "ta": "மத்திய அல்லது மாநில அரசின் வேறு கல்வி உதவித்தொகையைப் பெறுகிறீர்களா?",
-      "hi": "क्या आप केंद्र या राज्य सरकार की कोई अन्य शिक्षा छात्रवृत्ति ले रहे हैं?"
+      "en": "Are you receiving another scholarship, stipend or financial assistance for your studies from any institution or agency?",
+      "ta": "உங்கள் படிப்பிற்காக வேறு நிறுவனம் அல்லது அமைப்பிலிருந்து கல்வி உதவித்தொகை, ஊக்கத்தொகை அல்லது நிதியுதவி பெறுகிறீர்களா?",
+      "hi": "क्या आप अपनी पढ़ाई के लिए किसी अन्य संस्था या एजेंसी से छात्रवृत्ति, वजीफा या आर्थिक सहायता ले रहे हैं?"
     },
     "scoped": true
   },

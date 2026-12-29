@@ -411,7 +411,7 @@ test('education and transport retrieval distinguishes closed intake, fee receipt
   assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-tholkudi-fellowship','tn-bc-premier-institution','tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-yasasvi-prematric-girls'].includes(id),id);
  }
  assert.match(read('VERIFIED_SCHEMES["tn-bc-premier-institution"].description.en'),/30 Nov 2026 have passed.*15 Jan 2027/);
- assert.match(read('SCHEME_GUIDES["tn-bc-premier-institution"].documents.en.join(" ")'),/2021–22.*2026–27/);
+ assert.match(read('SCHEME_GUIDES["tn-bc-premier-institution"].documents.en.join(" ")'),/Fresh 2026–27.*1 April 2026/);
  assert.match(read('VERIFIED_SCHEMES["tn-rural-girls-incentive"].description.en'),/₹72,000 to ₹1 lakh/);
  assert.match(read('SCHEME_GUIDES["tn-mtc-free-student-pass"].documents.en.join(" ")'),/bus stops/);
  assert.match(read('VERIFIED_SCHEMES["tn-mtc-college-concession"].description.en'),/1st–13th/);
@@ -759,4 +759,30 @@ test('tool routes, rescued hostel student and disability assistance use exact br
   assert.equal(assess('tn-air-bed-support',bed,lang).status,'verify_official');
   assert.equal(assess('tn-air-bed-support',{...bed,scopeAirBedBoard:'no'},lang).status,'not_eligible');
  }
+});
+
+test('Kerala official blank forms carry distinct government enclosure requirements',()=>{
+ const names={'kl-old-age-pension':'IGNOAPS','kl-widow-pension':'IGNWPS','kl-disability-pension':'IGNDPS','kl-unmarried-women-pension':'UNWP','kl-agricultural-labour-pension':'ALP'};
+ for(const [id,file] of Object.entries(names)){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(g.documentsSourceUrl.endsWith('/'+file+'.pdf'));
+  assert.equal(g.documentEvidence,id==='kl-widow-pension'?'partial':'published');
+  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
+  assert.match(g.documents.en.join(' '),/six months/);
+ }
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),92);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),80);
+});
+
+test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
+ const g=read('SCHEME_GUIDES["tn-bc-premier-institution"]');
+ assert.equal(g.documentEvidence,'published');assert.match(g.documentsSourceUrl,/2026-2027-IIT-NIT-FreshApplication.pdf/);
+ assert.match(g.documents.en.join(' '),/entrance exam score/);
+ assert.match(g.documents.en.join(' '),/Renewal 2026–27/);
+ assert.match(g.documents.en.join(' '),/self-declaration/);
+ assert.match(g.apply.en.join(' '),/30 Nov 2026 have passed.*15 Jan 2027/);
+ assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.id==="bc-premier-current-renewal-docs"&&x.url.includes("RenewalApplication.pdf"))'));
+ assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==="tn-bc-premier-institution"&&x.topics.includes("documents")).every(x=>x.url.includes("2026-2027"))'));
+ assert.match(read('SCOPED_RULE_FIELDS.scopePremierOtherScholarship.q.en'),/any institution or agency/);
+ assert.equal(read('SCHEME_GUIDES["tn-bc-welfare-hostels"].documentEvidence'),'partial');
 });

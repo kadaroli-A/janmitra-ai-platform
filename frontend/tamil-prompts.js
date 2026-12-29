@@ -178,7 +178,6 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "கேரள விவசாயத் தொழிலாளர் நல நிதியில் உறுப்பினரா?": "assets/audio/ta/scope-scopekeralafarmfund.mp3?v=20261229scoped",
   "TAHDCO உதவியுடன் தொழில் தொடங்கத் திட்டமிட்டுள்ளீர்களா?": "assets/audio/ta/scope-scopevetribusiness.mp3?v=20261229scoped",
   "நீங்கள் தமிழ்நாட்டைப் பூர்வீகமாகக் கொண்டவரா?": "assets/audio/ta/scope-scopepremiernative.mp3?v=20261229scoped",
-  "மத்திய அல்லது மாநில அரசின் வேறு கல்வி உதவித்தொகையைப் பெறுகிறீர்களா?": "assets/audio/ta/scope-scopepremierotherscholarship.mp3?v=20261229scoped",
   "IIT, IIM, IIIT, NIT, மத்திய பல்கலைக்கழகம் அல்லது பட்டியலிடப்பட்ட மத்திய அரசு நிறுவனத்தில் இளநிலை அல்லது முதுநிலை படிக்கிறீர்களா?": "assets/audio/ta/scope-scopepremierugpg.mp3?v=20261229scoped",
   "நான்காம் வகுப்பு முதல் கல்லூரி வரையிலான படிப்பில் உள்ளீர்களா?": "assets/audio/ta/scope-scopehostelclassivcollege.mp3?v=20261229scoped",
   "வீடு கல்வி நிறுவனத்திலிருந்து 5 கி.மீ.க்கு மேல் உள்ளதா, அல்லது மாணவியா, பெற்றோரை இழந்தவரா, அல்லது பெற்றோர் வேறிடத்தில் பணிபுரிவதால் பாதுகாவலருடன் வாழ்கிறீர்களா?": "assets/audio/ta/scope-scopeadwhosteldistance.mp3?v=20261229scoped",
@@ -218,5 +217,6 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "வீடு கல்வி நிறுவனத்திலிருந்து 8 கி.மீ.க்கு மேல் உள்ளதா, அல்லது மாணவியா?": "assets/audio/ta/scope-scopebchosteldistance.mp3?v=20261229scoped",
   "காற்று மெத்தை தேவைப்படும் நபர் முதுகுத்தண்டு காயத்தால் படுக்கையிலேயே உள்ளாரா?": "assets/audio/ta/scope-scopeairbedspinal.mp3?v=20261229scoped",
   "காற்று மெத்தை தேவைப்படும் நபரிடம் செல்லுபடியாகும் மாற்றுத்திறன் அடையாள அட்டை அல்லது UDID உள்ளதா?": "assets/audio/ta/scope-scopeairbedudid.mp3?v=20261229scoped",
-  "அந்த நபர் தமிழ்நாடு மாற்றுத்திறனாளர் நல வாரியத்தில் பதிவு செய்துள்ளாரா?": "assets/audio/ta/scope-scopeairbedboard.mp3?v=20261229scoped"
+  "அந்த நபர் தமிழ்நாடு மாற்றுத்திறனாளர் நல வாரியத்தில் பதிவு செய்துள்ளாரா?": "assets/audio/ta/scope-scopeairbedboard.mp3?v=20261229scoped",
+  "உங்கள் படிப்பிற்காக வேறு நிறுவனம் அல்லது அமைப்பிலிருந்து கல்வி உதவித்தொகை, ஊக்கத்தொகை அல்லது நிதியுதவி பெறுகிறீர்களா?": "assets/audio/ta/scope-scopepremierotherscholarship-v2.mp3?v=20261229scoped"
 });

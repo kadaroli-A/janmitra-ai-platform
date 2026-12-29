@@ -2847,6 +2847,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
   },
   {
     "scheme": "kl-old-age-pension",
+    "id": "kl-old-age-pension-official-form-enclosures",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/Application%20form/IGNOAPS.pdf",
+    "section": "Sevana official blank application, page 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Indira Gandhi National Old Age Pension application form.; Medical certificate of physical infirmity where required by the form; the age proof and applicable destitution enquiry are distinct.; Copy of the ration card’s first page and the beneficiary details page; BPL proof where applicable.; Both sides of elector ID; Aadhaar copy for official verification.; Acceptable age evidence: school certificate, birth or religious institution record, or medical officer’s certified age proof; check accepted alternatives.; Village Officer income certificate; passport-size photograph taken in the last six months.; For bank disbursement only, bank passbook copy and branch/IFSC information in the official form.",
+      "ta": "இந்திரா காந்தி தேசிய முதியோர் ஓய்வூதிய விண்ணப்பப் படிவம்.; படிவப்படி உடல் தளர்ச்சி மருத்துவச் சான்று பொருந்தினால்; வயது ஆதாரம், ஆதரவற்ற நிலை விசாரணை தனித்தனி.; குடும்ப அட்டையின் முதல் பக்கம் மற்றும் பயனாளர் விவரப் பக்க நகல்; பொருந்தினால் BPL ஆதாரம்.; வாக்காளர் அடையாள அட்டையின் இருபக்க நகல்; அரசு சரிபார்ப்புக்கு ஆதார் நகல்.; வயதுச் சான்று: பள்ளிச் சான்று, பிறப்பு அல்லது மத நிறுவனப் பதிவு, அல்லது மருத்துவ அலுவலர் உறுதிசெய்த வயது ஆதாரம்; மாற்றுச் சான்று உறுதி.; கிராம அலுவலர் வருமானச் சான்று; கடந்த ஆறு மாதங்களுக்குள் எடுத்த பாஸ்போர்ட் அளவு புகைப்படம்.; வங்கியில் வழங்கும் முறைக்கு மட்டும் கணக்குப் புத்தக நகல், கிளை/IFSC அரசு படிவத்தில்.",
+      "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन आवेदन फॉर्म।; फॉर्म में शारीरिक दुर्बलता का चिकित्सा प्रमाण जहाँ लागू; आयु और निराश्रित स्थिति अलग सत्यापन।; राशन कार्ड का पहला और लाभार्थी विवरण वाला पृष्ठ; लागू हो तो BPL प्रमाण।; मतदाता कार्ड के दोनों पक्ष और आधिकारिक जाँच हेतु आधार की प्रति।; आयु प्रमाण: स्कूल प्रमाणपत्र, जन्म/धार्मिक संस्था का रिकॉर्ड या चिकित्सा अधिकारी का प्रमाण; स्वीकार विकल्प जाँचें।; ग्राम अधिकारी का आय प्रमाणपत्र और पिछले छह महीने का पासपोर्ट आकार फोटो।; बैंक भुगतान चुनने पर ही पासबुक की प्रति और आधिकारिक फॉर्म में शाखा/IFSC।"
+    }
+  },
+  {
+    "scheme": "kl-old-age-pension",
     "id": "kl-old-age-pension-docs",
     "topics": [
       "documents"
@@ -2906,6 +2921,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Widow not remarried; official routes also cover husband missing over seven years or women above 50 deserted over seven years. Annual family income at most ₹1 lakh. Sevana lists two years residence while Chempu lists three; confirm current rule.",
       "ta": "மறுமணம் செய்யாத விதவை; கணவர் ஏழு ஆண்டுகளுக்கு மேலாக காணவில்லை அல்லது 50 வயதுக்கு மேல் ஏழு ஆண்டுகளுக்கு மேலாக கைவிடப்பட்ட பெண் வழியும் உண்டு. வருமானம் ₹1 லட்சம் வரை. சேவனா இரண்டு ஆண்டு, செம்பு மூன்று ஆண்டு வசிப்பு என வேறுபடுகிறது.",
       "hi": "पुनर्विवाह न करने वाली विधवा; पति सात वर्ष से अधिक लापता या 50 से अधिक आयु में सात वर्ष से अधिक परित्यक्त महिला का मार्ग। आय ₹1 लाख तक। सेवना दो वर्ष, चेम्पु तीन वर्ष निवास बताता है; वर्तमान नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-pension-official-form-enclosures",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/Application%20form/IGNWPS.pdf",
+    "section": "Sevana official blank application, page 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Indira Gandhi National Widow Pension application form and non-remarriage certificate.; Husband’s death certificate for widow route; for qualifying missing/deserted-spouse cases, obtain the specific current certification from the local authority instead of assuming death proof.; Copy of the ration card’s first page and the beneficiary details page; BPL proof where applicable.; Both sides of elector ID; Aadhaar copy for official verification.; Acceptable age evidence: school certificate, birth or religious institution record, or medical officer’s certified age proof; check accepted alternatives.; Village Officer income certificate; passport-size photograph taken in the last six months.; For bank disbursement only, bank passbook copy and branch/IFSC information in the official form.",
+      "ta": "இந்திரா காந்தி தேசிய விதவை ஓய்வூதிய படிவம் மற்றும் மறுமணம் செய்யவில்லை சான்று.; விதவை வழிக்கு கணவரின் இறப்புச் சான்று; காணாமல் போன அல்லது கைவிடப்பட்ட துணைவர் வழிக்கு உள்ளாட்சி அலுவலகத்திடம் உரிய நடப்பு சான்றை உறுதிசெய்யவும்.; குடும்ப அட்டையின் முதல் பக்கம் மற்றும் பயனாளர் விவரப் பக்க நகல்; பொருந்தினால் BPL ஆதாரம்.; வாக்காளர் அடையாள அட்டையின் இருபக்க நகல்; அரசு சரிபார்ப்புக்கு ஆதார் நகல்.; வயதுச் சான்று: பள்ளிச் சான்று, பிறப்பு அல்லது மத நிறுவனப் பதிவு, அல்லது மருத்துவ அலுவலர் உறுதிசெய்த வயது ஆதாரம்; மாற்றுச் சான்று உறுதி.; கிராம அலுவலர் வருமானச் சான்று; கடந்த ஆறு மாதங்களுக்குள் எடுத்த பாஸ்போர்ட் அளவு புகைப்படம்.; வங்கியில் வழங்கும் முறைக்கு மட்டும் கணக்குப் புத்தக நகல், கிளை/IFSC அரசு படிவத்தில்.",
+      "hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन फॉर्म तथा पुनर्विवाह न करने का प्रमाण।; विधवा मार्ग के लिए पति का मृत्यु प्रमाणपत्र; लापता/परित्यक्त पति की अलग पात्र स्थिति में स्थानीय निकाय से निर्धारित वर्तमान प्रमाण पूछें।; राशन कार्ड का पहला और लाभार्थी विवरण वाला पृष्ठ; लागू हो तो BPL प्रमाण।; मतदाता कार्ड के दोनों पक्ष और आधिकारिक जाँच हेतु आधार की प्रति।; आयु प्रमाण: स्कूल प्रमाणपत्र, जन्म/धार्मिक संस्था का रिकॉर्ड या चिकित्सा अधिकारी का प्रमाण; स्वीकार विकल्प जाँचें।; ग्राम अधिकारी का आय प्रमाणपत्र और पिछले छह महीने का पासपोर्ट आकार फोटो।; बैंक भुगतान चुनने पर ही पासबुक की प्रति और आधिकारिक फॉर्म में शाखा/IFSC।"
     }
   },
   {
@@ -2989,6 +3019,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
   },
   {
     "scheme": "kl-disability-pension",
+    "id": "kl-disability-pension-official-form-enclosures",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/Application%20form/IGNDPS.pdf",
+    "section": "Sevana official blank application, page 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "National Disability Pension application form; medical disability certificate (type and percentage), with medical officer and hospital details as prescribed. Confirm applicable Form V, VI or VII under RPwD Rules with the local office.; Copy of the ration card’s first page and the beneficiary details page; BPL proof where applicable.; Both sides of elector ID; Aadhaar copy for official verification.; Acceptable age evidence: school certificate, birth or religious institution record, or medical officer’s certified age proof; check accepted alternatives.; Village Officer income certificate; passport-size photograph taken in the last six months.; For bank disbursement only, bank passbook copy and branch/IFSC information in the official form.",
+      "ta": "தேசிய மாற்றுத்திறன் ஓய்வூதியப் படிவம்; வகை/சதவீதம் குறிப்பிடும் மருத்துவ சான்று, அலுவலர் மற்றும் மருத்துவமனை விவரம் உரியபடி. RPwD விதிகளில் பொருந்தும் V, VI அல்லது VII படிவத்தை உள்ளாட்சி அலுவலகத்தில் உறுதி.; குடும்ப அட்டையின் முதல் பக்கம் மற்றும் பயனாளர் விவரப் பக்க நகல்; பொருந்தினால் BPL ஆதாரம்.; வாக்காளர் அடையாள அட்டையின் இருபக்க நகல்; அரசு சரிபார்ப்புக்கு ஆதார் நகல்.; வயதுச் சான்று: பள்ளிச் சான்று, பிறப்பு அல்லது மத நிறுவனப் பதிவு, அல்லது மருத்துவ அலுவலர் உறுதிசெய்த வயது ஆதாரம்; மாற்றுச் சான்று உறுதி.; கிராம அலுவலர் வருமானச் சான்று; கடந்த ஆறு மாதங்களுக்குள் எடுத்த பாஸ்போர்ட் அளவு புகைப்படம்.; வங்கியில் வழங்கும் முறைக்கு மட்டும் கணக்குப் புத்தக நகல், கிளை/IFSC அரசு படிவத்தில்.",
+      "hi": "राष्ट्रीय दिव्यांगता पेंशन फॉर्म; प्रकार/प्रतिशत वाला चिकित्सा प्रमाण, अधिकारी और अस्पताल का विवरण। RPwD नियमों के लागू Form V, VI या VII की स्थानीय कार्यालय से पुष्टि।; राशन कार्ड का पहला और लाभार्थी विवरण वाला पृष्ठ; लागू हो तो BPL प्रमाण।; मतदाता कार्ड के दोनों पक्ष और आधिकारिक जाँच हेतु आधार की प्रति।; आयु प्रमाण: स्कूल प्रमाणपत्र, जन्म/धार्मिक संस्था का रिकॉर्ड या चिकित्सा अधिकारी का प्रमाण; स्वीकार विकल्प जाँचें।; ग्राम अधिकारी का आय प्रमाणपत्र और पिछले छह महीने का पासपोर्ट आकार फोटो।; बैंक भुगतान चुनने पर ही पासबुक की प्रति और आधिकारिक फॉर्म में शाखा/IFSC।"
+    }
+  },
+  {
+    "scheme": "kl-disability-pension",
     "id": "kl-disability-pension-docs",
     "topics": [
       "documents"
@@ -3052,6 +3097,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
   },
   {
     "scheme": "kl-unmarried-women-pension",
+    "id": "kl-unmarried-women-pension-official-form-enclosures",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/Application%20form/UNWP.pdf",
+    "section": "Sevana official blank application, page 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Pension application form for unmarried women aged 50 or above; Village Officer unmarried-status certificate.; Copy of the ration card’s first page and the beneficiary details page; BPL proof where applicable.; Both sides of elector ID; Aadhaar copy for official verification.; Acceptable age evidence: school certificate, birth or religious institution record, or medical officer’s certified age proof; check accepted alternatives.; Village Officer income certificate; passport-size photograph taken in the last six months.; For bank disbursement only, bank passbook copy and branch/IFSC information in the official form.",
+      "ta": "50 வயது மற்றும் அதற்கு மேற்பட்ட திருமணமாகாத பெண்களுக்கான ஓய்வூதியப் படிவம்; கிராம அலுவலர் திருமணமாகாத நிலைச் சான்று.; குடும்ப அட்டையின் முதல் பக்கம் மற்றும் பயனாளர் விவரப் பக்க நகல்; பொருந்தினால் BPL ஆதாரம்.; வாக்காளர் அடையாள அட்டையின் இருபக்க நகல்; அரசு சரிபார்ப்புக்கு ஆதார் நகல்.; வயதுச் சான்று: பள்ளிச் சான்று, பிறப்பு அல்லது மத நிறுவனப் பதிவு, அல்லது மருத்துவ அலுவலர் உறுதிசெய்த வயது ஆதாரம்; மாற்றுச் சான்று உறுதி.; கிராம அலுவலர் வருமானச் சான்று; கடந்த ஆறு மாதங்களுக்குள் எடுத்த பாஸ்போர்ட் அளவு புகைப்படம்.; வங்கியில் வழங்கும் முறைக்கு மட்டும் கணக்குப் புத்தக நகல், கிளை/IFSC அரசு படிவத்தில்.",
+      "hi": "50 वर्ष या उससे अधिक अविवाहित महिलाओं का पेंशन आवेदन, ग्राम अधिकारी का अविवाहित स्थिति प्रमाण।; राशन कार्ड का पहला और लाभार्थी विवरण वाला पृष्ठ; लागू हो तो BPL प्रमाण।; मतदाता कार्ड के दोनों पक्ष और आधिकारिक जाँच हेतु आधार की प्रति।; आयु प्रमाण: स्कूल प्रमाणपत्र, जन्म/धार्मिक संस्था का रिकॉर्ड या चिकित्सा अधिकारी का प्रमाण; स्वीकार विकल्प जाँचें।; ग्राम अधिकारी का आय प्रमाणपत्र और पिछले छह महीने का पासपोर्ट आकार फोटो।; बैंक भुगतान चुनने पर ही पासबुक की प्रति और आधिकारिक फॉर्म में शाखा/IFSC।"
+    }
+  },
+  {
+    "scheme": "kl-unmarried-women-pension",
     "id": "kl-unmarried-women-pension-docs",
     "topics": [
       "documents"
@@ -3111,6 +3171,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Age 60+, family income at most ₹1 lakh, ten years in Kerala and ten years agricultural labour under landowners; plantation workers excluded. Check welfare fund membership and relieving certificate, not farmer occupation alone. Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
       "ta": "60+ வயது, வருமானம் ₹1 லட்சம் வரை, கேரளாவில் 10 ஆண்டு வசிப்பு, நில உரிமையாளரிடம் 10 ஆண்டு விவசாய வேலை; தோட்டத் தொழிலாளர் விலக்கு. நலநிதி பதிவு/விடுவிப்புச் சான்று உறுதி. அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
       "hi": "60+ आयु, आय ₹1 लाख तक, केरल में दस वर्ष निवास व भू-स्वामियों के तहत दस वर्ष कृषि मजदूरी; बागान मजदूर अपात्र। निधि सदस्यता/मुक्ति प्रमाण जाँचें। सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-agricultural-labour-pension",
+    "id": "kl-agricultural-labour-pension-official-form-enclosures",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/Application%20form/ALP.pdf",
+    "section": "Sevana official blank application, page 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Agricultural Labour Pension application form with period of work and landowner particulars.; Agricultural Workers Welfare Fund registration record and certificate proving agricultural labour; obtain relieving certificate if required by the local authority.; Copy of the ration card’s first page and the beneficiary details page; BPL proof where applicable.; Both sides of elector ID; Aadhaar copy for official verification.; Acceptable age evidence: school certificate, birth or religious institution record, or medical officer’s certified age proof; check accepted alternatives.; Village Officer income certificate; passport-size photograph taken in the last six months.; For bank disbursement only, bank passbook copy and branch/IFSC information in the official form.",
+      "ta": "விவசாயத் தொழிலாளர் ஓய்வூதியப் படிவம்; பணிபுரிந்த காலம் மற்றும் நில உரிமையாளர் விவரங்கள்.; விவசாயத் தொழிலாளர் நல நிதிப் பதிவு மற்றும் கூலி விவசாயத் தொழில் சான்று; உள்ளாட்சி கோரினால் விடுவிப்புச் சான்று.; குடும்ப அட்டையின் முதல் பக்கம் மற்றும் பயனாளர் விவரப் பக்க நகல்; பொருந்தினால் BPL ஆதாரம்.; வாக்காளர் அடையாள அட்டையின் இருபக்க நகல்; அரசு சரிபார்ப்புக்கு ஆதார் நகல்.; வயதுச் சான்று: பள்ளிச் சான்று, பிறப்பு அல்லது மத நிறுவனப் பதிவு, அல்லது மருத்துவ அலுவலர் உறுதிசெய்த வயது ஆதாரம்; மாற்றுச் சான்று உறுதி.; கிராம அலுவலர் வருமானச் சான்று; கடந்த ஆறு மாதங்களுக்குள் எடுத்த பாஸ்போர்ட் அளவு புகைப்படம்.; வங்கியில் வழங்கும் முறைக்கு மட்டும் கணக்குப் புத்தக நகல், கிளை/IFSC அரசு படிவத்தில்.",
+      "hi": "कृषि श्रमिक पेंशन आवेदन; काम की अवधि और भूमिधर विवरण।; कृषि श्रमिक कल्याण निधि पंजीकरण और कृषि मजदूरी का प्रमाण; स्थानीय निकाय माँगे तो मुक्ति प्रमाणपत्र।; राशन कार्ड का पहला और लाभार्थी विवरण वाला पृष्ठ; लागू हो तो BPL प्रमाण।; मतदाता कार्ड के दोनों पक्ष और आधिकारिक जाँच हेतु आधार की प्रति।; आयु प्रमाण: स्कूल प्रमाणपत्र, जन्म/धार्मिक संस्था का रिकॉर्ड या चिकित्सा अधिकारी का प्रमाण; स्वीकार विकल्प जाँचें।; ग्राम अधिकारी का आय प्रमाणपत्र और पिछले छह महीने का पासपोर्ट आकार फोटो।; बैंक भुगतान चुनने पर ही पासबुक की प्रति और आधिकारिक फॉर्म में शाखा/IFSC।"
     }
   },
   {
@@ -7375,36 +7450,6 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     }
   },
   {
-    "scheme": "tn-bc-premier-institution",
-    "id": "bc-premier-docs",
-    "topics": [
-      "documents"
-    ],
-    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2021/08/2021083130.pdf#page=3",
-    "section": "Cuddalore linked Form-I section E (2021–22 specimen)",
-    "checked": "2026-12-29",
-    "summary": {
-      "en": "Older district Form-I specifies self-attested copies of birth, community, nativity and current-year income certificates; Aadhaar, institution ID, class XII marksheet, bank passbook first page and paid fee receipts. It is labelled 2021–22; request 2026–27 form and confirm the current list before submission.",
-      "ta": "பழைய மாவட்ட Form-I: சுயசான்றிட்ட பிறப்பு, சாதி, பூர்வீகம், நடப்பு ஆண்டிற்கான வருமானச் சான்று; ஆதார், கல்வி நிறுவன அடையாள அட்டை, 12ஆம் வகுப்பு மதிப்பெண், வங்கி முதல் பக்கம், கட்டண ரசீதுகள். 2021–22 படிவம்; 2026–27 படிவமும் நடப்பு பட்டியலும் உறுதி.",
-      "hi": "पुराने जिला Form-I में स्वप्रमाणित जन्म, समुदाय, मूल निवास, उस वर्ष का आय प्रमाण; आधार, संस्था ID, बारहवीं अंकपत्र, पासबुक प्रथम पृष्ठ, शुल्क रसीदें। फॉर्म 2021–22 का है; 2026–27 का फॉर्म व सूची लें।"
-    }
-  },
-  {
-    "scheme": "tn-bc-premier-institution",
-    "id": "bc-premier-fees-docs",
-    "topics": [
-      "documents"
-    ],
-    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2021/08/2021083130.pdf#page=3",
-    "section": "Cuddalore Form-I sections B–D (historical)",
-    "checked": "2026-12-29",
-    "summary": {
-      "en": "Older form requires institution confirmation of non-refundable fees; a paid hostel claimant lists monthly costs and attaches receipts with hostel authority certification. Verify whether the current form still requests hostel particulars; never send bank or identity numbers to JanMitra.",
-      "ta": "பழைய படிவத்தில் திருப்பித் தரப்படாத கட்டணங்களுக்கு கல்வி நிறுவனம் உறுதி; கட்டண விடுதி பயனாளி மாதச் செலவு, ரசீது மற்றும் விடுதி அதிகாரி உறுதி. நடப்பு படிவத்தில் விடுதி விவரம் வேண்டுமா உறுதி; JanMitraவில் ஆதார்/வங்கி எண் தர வேண்டாம்.",
-      "hi": "पुराने फॉर्म में गैर-वापसी शुल्क पर संस्था का सत्यापन; सशुल्क छात्रावास का मासिक खर्च, रसीदें और प्राधिकरण प्रमाण। वर्तमान फॉर्म में छात्रावास विवरण जाँचें; JanMitra को बैंक/पहचान नंबर न दें।"
-    }
-  },
-  {
     "scheme": "tn-tholkudi-fellowship",
     "id": "tholkudi-eligibility",
     "topics": [
@@ -10755,6 +10800,56 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Screen the person needing the air bed: confined to bed due to spinal cord injury, valid UDID and registered Tamil Nadu disability welfare board membership. ₹6,000 purchase support, not a monthly allowance. Official assessment required.",
       "ta": "காற்று மெத்தை தேவைப்படும் நபர் முதுகுத்தண்டு காயத்தால் படுக்கையில் இருக்க வேண்டும்; செல்லுபடியாகும் UDID மற்றும் தமிழ்நாடு மாற்றுத்திறனாளர் நல வாரிய பதிவு. ₹6,000 கொள்முதல் உதவி; மாதாந்திர உதவி அல்ல. அரசு உறுதி தேவை.",
       "hi": "एयर बेड की जरूरत वाला व्यक्ति रीढ़ की चोट के कारण बिस्तर पर निर्भर, वैध UDID और तमिलनाडु दिव्यांग कल्याण बोर्ड सदस्यता। ₹6,000 खरीद सहायता, मासिक भत्ता नहीं। आधिकारिक पुष्टि जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-current-renewal-docs",
+    "topics": [
+      "documents",
+      "apply",
+      "eligibility"
+    ],
+    "url": "https://www.bcw.tn.gov.in/files/2026-2027-IIT-NIT-RenewalApplication.pdf",
+    "section": "2026–27 renewal form, section E, pp4–5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Renewal uses bank passbook first page, self-attested 2026–27 semester fee receipts and signed self-declared family income certificate; institution and student declarations, previous scholarship amount/date. Paid hostel receipts and certification if claiming hostel charges. Existing cycle dates still apply.",
+      "ta": "புதுப்பிப்பு: வங்கி முதல் பக்கம், 2026–27 பருவ கட்டண ரசீது நகல், கையொப்ப குடும்ப வருமான உறுதிமொழி, நிறுவனம்/மாணவர் உறுதி, முந்தைய தொகை/தேதி. கட்டண விடுதி கோரினால் ரசீது/அதிகாரி உறுதி. நடப்பு காலவரம்பு மாறவில்லை.",
+      "hi": "नवीनीकरण: पासबुक प्रथम पृष्ठ, 2026–27 सेमेस्टर शुल्क की स्वप्रमाणित रसीदें, हस्ताक्षरित पारिवारिक आय स्वघोषणा, संस्था/छात्र घोषणा, पिछली राशि/तारीख। छात्रावास दावा हो तो रसीद/प्रमाण। वर्तमान समय सीमा अपरिवर्तित।"
+    }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-current-fresh-docs",
+    "topics": [
+      "documents",
+      "apply",
+      "eligibility"
+    ],
+    "url": "https://www.bcw.tn.gov.in/files/2026-2027-IIT-NIT-FreshApplication.pdf",
+    "section": "2026–27 fresh form, sections A–E, p4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Current fresh application: self-attested birth, community, nativity and income certificate after 1 April 2026; Aadhaar, entrance score, admission order, bonafide, institution ID, class XII marksheet, first page bank passbook/IFSC, fees for each semester and fee breakup if absent. Signed photo and official institution endorsement. No other scholarship/stipend/financial aid declaration.",
+      "ta": "நடப்பு புதிய மனு: பிறப்பு, சாதி, பூர்வீகம், 1 ஏப்ரல் 2026க்கு பிந்தைய வருமானம்; ஆதார், நுழைவுத் தேர்வு, சேர்க்கை, Bonafide, ID, 12ஆம் வகுப்பு மதிப்பெண், வங்கி முதல் பக்கம்/IFSC, பருவ கட்டண ரசீதுகள், தேவையெனில் கட்டண பிரிப்பு. கையொப்ப படம், நிறுவனம் உறுதி, பிற உதவி இல்லை உறுதிமொழி.",
+      "hi": "वर्तमान नया आवेदन: जन्म, समुदाय, मूल निवास, 1 अप्रैल 2026 के बाद आय, आधार, प्रवेश अंक/आदेश, बोनाफाइड, संस्था ID, 12वीं अंकपत्र, पासबुक प्रथम पृष्ठ/IFSC, सभी सेमेस्टर शुल्क और विवरण। हस्ताक्षरित फोटो, संस्था प्रमाण, अन्य सहायता न लेने की घोषणा।"
+    }
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "bc-hostel-official-form-index",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/21",
+    "section": "Hostel Admission Form listing",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Official department lists its hostel admission form on this page. Direct PDF was unavailable at review; obtain the current form and exact enclosures from the warden or district BC welfare officer. No invented checklist.",
+      "ta": "இத்தளத்தில் அரசு விடுதி சேர்க்கை படிவம் பட்டியலிட்டுள்ளது. ஆய்வில் PDF கிடைக்கவில்லை; தற்போதைய படிவம் மற்றும் உரிய ஆவணங்களை விடுதி காப்பாளர் அல்லது மாவட்ட BC அலுவலரிடம் பெறவும்.",
+      "hi": "आधिकारिक विभाग इस पृष्ठ पर छात्रावास आवेदन सूचीबद्ध करता है। समीक्षा में PDF उपलब्ध नहीं; वर्तमान फॉर्म और सही संलग्नक वार्डन या जिला कार्यालय से लें।"
     }
   }
 ];
