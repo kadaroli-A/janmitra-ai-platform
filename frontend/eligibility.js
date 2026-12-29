@@ -770,6 +770,20 @@ function checkEligibility(profile, scheme, lang) {
         check('scopeCropProof',proof==='yes',proof==='yes',null);
     }
 
+    if(scheme.id==='kl-sthree-suraksha'&&scheme.scopedScreening){
+        const age=profile.age,known=Number.isInteger(age)&&age>=0&&age<=120;
+        // Published range wording is not precise at the 60-year boundary.
+        if(known&&age===60)criterionResults.push({field:'age',status:'official_check',reason:officialCheckMessage(['sourceRules'],lang,scheme.verification)});
+        else check('age',known,known&&age>=35&&age<60,null);
+        if(profile.gender==='female')check('gender',true,true,null);
+        else check('scopeSSWoman',['yes','no'].includes(profile.scopeSSWoman),profile.scopeSSWoman==='yes',null);
+        // The official form explicitly asks daily wage work; the public notice
+        // describes permanent/contract employment. Do not guess a rejection.
+        const job=profile.scopeSSGovJob;
+        if(job==='daily')criterionResults.push({field:'scopeSSGovJob',status:'official_check',reason:officialCheckMessage(['sourceRules'],lang,scheme.verification)});
+        else check('scopeSSGovJob',['none','permanent'].includes(job),job==='none',null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

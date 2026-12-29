@@ -385,5 +385,10 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "பயிரில் பொருளாதாரப் பங்கு கொண்ட விவசாயி, குத்தகை அல்லது பங்குச் சாகுபடியாளரா?": "assets/audio/ta/scope-scopecropinsurable.mp3?v=20261229scoped",
   "நடப்பு PMFBY அரசு பருவ அறிவிப்பில் உங்கள் பயிரும் பகுதியும் உள்ளதா?": "assets/audio/ta/scope-scopecropnotified.mp3?v=20261229scoped",
   "இந்தப் பயிர், பகுதிக்கான அரசு பதிவுக் காலம் இன்னும் திறந்துள்ளதா?": "assets/audio/ta/scope-scopecropwithin.mp3?v=20261229scoped",
-  "மாநிலம் கோரும் நிலம், குத்தகை அல்லது சாகுபடி மற்றும் விதைப்பு ஆதாரம் அளிக்க முடியுமா?": "assets/audio/ta/scope-scopecropproof.mp3?v=20261229scoped"
+  "மாநிலம் கோரும் நிலம், குத்தகை அல்லது சாகுபடி மற்றும் விதைப்பு ஆதாரம் அளிக்க முடியுமா?": "assets/audio/ta/scope-scopecropproof.mp3?v=20261229scoped",
+  "நீங்கள் கேரளாவில் நிரந்தரமாக வசிக்கிறீர்களா?": "assets/audio/ta/scope-scopessresidence.mp3?v=20261229scoped",
+  "கேரள AAY மஞ்சள் அல்லது PHH இளஞ்சிவப்பு குடும்ப அட்டை உங்களிடம் உள்ளதா?": "assets/audio/ta/scope-scopesscard.mp3?v=20261229scoped",
+  "நீங்கள் ஏற்கனவே சமூக நல, விதவை, மாற்றுத்திறன், திருமணமாகாதோர், அரசு சேவை, குடும்ப, EPF அல்லது NPS ஓய்வூதியம் பெறுகிறீர்களா?": "assets/audio/ta/scope-scopesspension.mp3?v=20261229scoped",
+  "நீங்கள் பெண் அல்லது திருநங்கையா?": "assets/audio/ta/scope-scopesswoman.mp3?v=20261229scoped",
+  "நீங்கள் அரசு அல்லது அரசு சார்ந்த நிறுவனத்தில் பணிபுரிகிறீர்களா?": "assets/audio/ta/scope-scopessgovjob.mp3?v=20261229scoped"
 });

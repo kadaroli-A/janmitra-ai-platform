@@ -11905,5 +11905,93 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ஈரோடு மாவட்ட பயிர்க் காப்பீட்டுப் பதிவுக்கு ஆதார், அடங்கல்/சிட்டா, வங்கிப் புத்தகம், பதிவுப் படிவம், முன்மொழிவுப் படிவம். அங்கீகரித்த கூட்டுறவு/வணிக வங்கி அல்லது CSC. இது மாவட்ட உதாரணம்; நாடு முழுப் பட்டியல் அல்ல. நடப்பு பயிர் அறிவிப்பு, குத்தகை ஆதாரத்தை உறுதி செய்யுங்கள்.",
       "hi": "ईरोड जिला फसल बीमा नामांकन सूची में आधार, अडंगल/चिट्टा, बैंक पासबुक, पंजीकरण व प्रस्ताव फॉर्म हैं; अधिकृत सहकारी/वाणिज्यिक बैंक या CSC से आवेदन करें। यह तमिलनाडु जिले का उदाहरण है, राष्ट्रीय सूची नहीं। वर्तमान फसल अधिसूचना व पट्टा प्रमाण जाँचें।"
     }
+  },
+  {
+    "scheme": "kl-sthree-suraksha",
+    "id": "sthree-current-eligibility",
+    "topics": [
+      "eligibility",
+      "benefit",
+      "status"
+    ],
+    "url": "https://vengadpanchayat.lsgkerala.gov.in/en/page/sthree-suraksha-pension",
+    "section": "Vengad Grama Panchayat official scheme page, updated 15 Dec 2026",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Official December 2026 panchayat page describes ₹1,000 monthly for women including trans women, aged 35–60, permanent Kerala residents with AAY yellow or PHH pink ration cards. Excludes other pensions and permanent/contract government employment. It does not define the exact age-60 cut-off.",
+      "ta": "டிசம்பர் 2026 உள்ளாட்சி அரசு தகவல்: கேரள நிரந்தர வசிப்பவரான பெண்/திருநங்கை 35–60 வயது, AAY மஞ்சள்/PHH இளஞ்சிவப்பு அட்டை; மாதம் ₹1,000. பிற ஓய்வூதியம், அரசு நிரந்தர/ஒப்பந்த பணி விலக்கு. 60 வயது சரியான எல்லை தனியே விளக்கப்படவில்லை.",
+      "hi": "दिसंबर 2026 पंचायत सूचना: केरल की स्थायी निवासी महिला/ट्रांस महिला आयु 35–60, AAY पीला/PHH गुलाबी कार्ड; ₹1,000 प्रति माह। अन्य पेंशन और सरकारी स्थायी/अनुबंध नौकरी अपवर्जित। ठीक 60 की सीमा अलग से स्पष्ट नहीं।"
+    },
+    "preferredTopics": [
+      "eligibility",
+      "status"
+    ]
+  },
+  {
+    "scheme": "kl-sthree-suraksha",
+    "id": "sthree-gov-exclusions",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://kerala.gov.in/articledetail/MTAwOTE0OTc4Ni4wNA%3D%3D/utttt",
+    "section": "Kerala state scheme article updated 18 May 2026, exclusions and annual mustering",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "State article excludes recipients of other welfare pensions including widow, unmarried women, disability, service, family or EPF pensions, and permanent or contract central/state government or government-owned institutional employees. Annual Aadhaar mustering is required; benefit cannot be inherited. Local body verifies current records.",
+      "ta": "மாநில அரசு கட்டுரை: பிற நல ஓய்வூதியம் (விதவை, திருமணமாகாதோர், மாற்றுத்திறன், சேவை, குடும்ப, EPF), மத்திய/மாநில அரசு அல்லது அரசு நிறுவன நிரந்தர/ஒப்பந்த பணி விலக்கு. ஆண்டுதோறும் ஆதார் மஸ்டரிங்; வாரிசுக்கு மாற்றமில்லை. உள்ளாட்சி சரிபார்க்கும்.",
+      "hi": "राज्य सूचना में अन्य कल्याण पेंशन (विधवा, अविवाहित महिला, दिव्यांग, सेवा, परिवार, EPF) और केंद्र/राज्य सरकार या सरकारी संस्थान की स्थायी/अनुबंध नौकरी अपवर्जित। वार्षिक आधार मस्टरिंग जरूरी; लाभ विरासत में नहीं जाता। स्थानीय निकाय सत्यापन करता है।"
+    }
+  },
+  {
+    "scheme": "kl-sthree-suraksha",
+    "id": "sthree-documents",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://kerala.gov.in/articledetail/MTAwOTE0OTc4Ni4wNA%3D%3D/utttt",
+    "section": "Kerala state official scheme article age evidence, bank and declaration",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "State article specifies one age proof (birth or school certificate, driving licence, passport; medical officer certificate if alternatives unavailable), bank account and IFSC, Aadhaar details and self-attested declaration. Yellow/pink ration card is an eligibility condition. Provide identifiers only to the official portal.",
+      "ta": "மாநில அரசு: வயது சான்று ஒன்று (பிறப்பு/பள்ளி சான்று, ஓட்டுநர் உரிமம், கடவுச்சீட்டு; இல்லையெனில் மருத்துவர் சான்று), வங்கி கணக்கு/IFSC, ஆதார் விவரம், சுய சான்றளித்த உறுதிமொழி. மஞ்சள்/இளஞ்சிவப்பு அட்டை தகுதி நிபந்தனை. எண்கள் அரசு தளத்தில் மட்டும்.",
+      "hi": "राज्य सूचना: एक आयु प्रमाण (जन्म/स्कूल प्रमाणपत्र, ड्राइविंग लाइसेंस, पासपोर्ट; विकल्प अनुपलब्ध हों तो चिकित्सा अधिकारी प्रमाणपत्र), बैंक खाता/IFSC, आधार विवरण व स्व-प्रमाणित घोषणा। पीला/गुलाबी राशन कार्ड पात्रता शर्त। नंबर केवल सरकारी पोर्टल में दें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "kl-sthree-suraksha",
+    "id": "sthree-application",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://cdn.ksmart.lsgkerala.gov.in/sthree_suraksha/Sthree_Suraksha_Citizen_Readme.pdf",
+    "section": "Official K-SMART citizen guide pp2, 8–10: application and review",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Open K-SMART citizen portal, sign in and select Sthree Suraksha under new applications.; Choose the local body of permanent residence, validate Aadhaar and ration card, complete employment and bank details; upload age proof and photo.; Review eligibility answers and declaration, submit only through the official portal and save the acknowledgement. Local secretary verifies eligibility.",
+      "ta": "K-SMART குடிமக்கள் தளத்தில் உள்நுழைந்து புதிய விண்ணப்பத்தில் Sthree Suraksha தேர்வு.; நிரந்தர வசிப்பிட உள்ளாட்சி தேர்வு, ஆதார்/குடும்ப அட்டை உறுதி, பணி/வங்கி விவரம்; வயது சான்று மற்றும் புகைப்படம் பதிவேற்றம்.; தகுதி பதில்கள்/உறுதிமொழி சரிபார்த்து அரசு தளத்தில் மட்டும் சமர்ப்பித்து ரசீது சேமிக்கவும். உள்ளாட்சி செயலர் உறுதி செய்வார்.",
+      "hi": "K-SMART नागरिक पोर्टल में लॉगिन कर नए आवेदन में Sthree Suraksha चुनें।; स्थायी निवास का स्थानीय निकाय चुनें, आधार/राशन कार्ड सत्यापित करें, नौकरी/बैंक विवरण भरें; आयु प्रमाण व फोटो अपलोड करें।; पात्रता उत्तर व घोषणा जाँचें, केवल सरकारी पोर्टल पर जमा कर पावती रखें। स्थानीय सचिव सत्यापन करेंगे।"
+    },
+    "preferredTopics": [
+      "apply"
+    ]
+  },
+  {
+    "scheme": "kl-sthree-suraksha",
+    "id": "sthree-portal-checks",
+    "topics": [
+      "eligibility",
+      "documents"
+    ],
+    "url": "https://cdn.ksmart.lsgkerala.gov.in/sthree_suraksha/Sthree_Suraksha_Citizen_Readme.pdf#page=9",
+    "section": "Official K-SMART manual age proof/photo and daily wage, NPS checks",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Official form asks pension types including NPS, Kerala residence and government employment including daily wage. Upload age proof and photo; official confirmation is needed for daily wage conflict, and no ID values are sent by JanMitra.",
+      "ta": "அரசு படிவத்தில் NPS உட்பட ஓய்வூதியம், கேரள வசிப்பு, அரசு தினக்கூலி பணியும் கேட்கப்படுகிறது. வயது சான்று, புகைப்படம் பதிவேற்றம். தினக்கூலி விதிக்கு அலுவலர் உறுதி; JanMitra அடையாள எண்களை அனுப்பாது.",
+      "hi": "सरकारी फॉर्म NPS सहित पेंशन, केरल निवास व सरकारी दिहाड़ी सहित नौकरी पूछता है। आयु प्रमाण व फोटो अपलोड करें। दिहाड़ी शर्त अधिकारी से जाँचें; JanMitra पहचान नंबर नहीं भेजता।"
+    }
   }
 ];

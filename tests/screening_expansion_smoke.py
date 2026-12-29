@@ -486,4 +486,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeCropProof"]="yes"
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS PMFBY: notified crop and season, tenant/sharecropper included, no automatic coverage")
+    page.close();print("PASS PMFBY: notified crop and season, tenant/sharecropper included, no automatic coverage")
+    page,dlg=catalogue_check("Sthree Suraksha Pension")
+    ans={"age":"40","scopeSSResidence":"yes","scopeSSCard":"yes","scopeSSPension":"no","scopeSSWoman":"yes","scopeSSGovJob":"daily"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official",(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeSSGovJob"]="permanent"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched",(asked,out)
+    b.close();print("PASS Sthree Suraksha: trans women included, daily wage official review, permanent employment excluded")

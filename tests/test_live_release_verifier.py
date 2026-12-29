@@ -5,7 +5,7 @@ class LiveReleaseVerifierTests(unittest.TestCase):
     def test_expected_status_dynamically_matches_index(self):
         rows=load_rows()
         status=expected_status(rows)
-        self.assertEqual(status["schemes"],173)
+        self.assertEqual(status["schemes"],174)
         self.assertEqual(status["passages"],len(rows))
         self.assertGreaterEqual(status["passages"],749)
         self.assertEqual(status["latest_review"],"2026-12-30")

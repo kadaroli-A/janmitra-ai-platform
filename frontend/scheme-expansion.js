@@ -8885,5 +8885,79 @@ const SCHEME_EXPANSION = [
     "hi": "29 अगस्त 2026 PIB: आर्थिक बीमा हित, राज्य-मान्य भूमि/किराया/बुवाई प्रमाण, अधिसूचित फसल/क्षेत्र व नामांकन अवधि। बीमाकर्ता फसल, भूमि, मौसम, प्रीमियम, पॉलिसी/दोहरा आवेदन और वर्तमान राज्य नियम जाँचे। मानदंड का मेल बीमा या दावा मंजूरी नहीं। ऋण अनिवार्य नहीं; बैंक से विकल्प/मौजूदा कवरेज जाँचें।"
   },
   "verifiedOn": "2026-12-30"
+},
+{
+  "id": "kl-sthree-suraksha",
+  "state": "kerala",
+  "category": "women",
+  "criteria": {},
+  "browseOnly": false,
+  "officialUrl": "https://ksmart.lsgkerala.gov.in/",
+  "statusSourceUrl": "https://vengadpanchayat.lsgkerala.gov.in/en/page/sthree-suraksha-pension",
+  "documentsSourceUrl": "https://kerala.gov.in/articledetail/MTAwOTE0OTc4Ni4wNA%3D%3D/utttt",
+  "documentEvidence": "published",
+  "documentsChecked": "2026-12-30",
+  "documentsSourceSection": "Kerala government official scheme notice, age and declaration records; complementary K-SMART manual pp2 and 8–9",
+  "aliases": [
+    "sthree suraksha",
+    "stree suraksha",
+    "kerala women safety pension",
+    "kerala women security pension",
+    "கேரள பெண்கள் பாதுகாப்பு",
+    "केरल महिला सुरक्षा"
+  ],
+  "name": {
+    "en": "Sthree Suraksha Pension (Kerala)",
+    "ta": "ஸ்த்ரீ சுரக்ஷா பெண்கள் பாதுகாப்பு உதவி (கேரளா)",
+    "hi": "स्त्री सुरक्षा पेंशन (केरल)"
+  },
+  "description": {
+    "en": "₹1,000 per month for eligible permanent Kerala residents who are women (including trans women), ages 35–60, with AAY yellow or PHH pink ration cards and no excluded pension or government employment. Official checks apply at the exact age-60 boundary and for daily-wage government jobs.",
+    "ta": "கேரள நிரந்தர வசிப்பு, பெண் (திருநங்கை உட்பட), 35–60 வயது, AAY மஞ்சள் அல்லது PHH இளஞ்சிவப்பு குடும்ப அட்டை, விலக்கப்பட்ட ஓய்வூதியம்/அரசுப் பணி இல்லாத தகுதியானவர்களுக்கு மாதம் ₹1,000. சரியாக 60 வயது, அரசுத் தினக்கூலி பணிக்கு அரசு உறுதி தேவை.",
+    "hi": "केरल की स्थायी निवासी पात्र महिलाएँ (ट्रांस महिलाएँ सहित), आयु 35–60, AAY पीला या PHH गुलाबी राशन कार्ड तथा अपवर्जित पेंशन/सरकारी नौकरी नहीं: ₹1,000 प्रति माह। ठीक 60 वर्ष और सरकारी दिहाड़ी काम का सरकारी सत्यापन आवश्यक।"
+  },
+  "documents": {
+    "en": [
+      "AAY yellow or PHH pink ration card details and Aadhaar information for official validation. Do not enter identifiers into JanMitra.",
+      "One age proof: birth certificate, school certificate, driving licence or passport. If unavailable, medical officer age certificate is allowed by the state portal.",
+      "Bank account and IFSC details for the official portal; applicant photo for upload.",
+      "Self-attested declaration/affidavit. Annual Aadhaar-based mustering is required after approval. Confirm any extra documents requested by the local body."
+    ],
+    "ta": [
+      "AAY மஞ்சள் அல்லது PHH இளஞ்சிவப்பு குடும்ப அட்டை, அரசு சரிபார்ப்புக்கு ஆதார் விவரம். JanMitraவில் எண்களை அளிக்க வேண்டாம்.",
+      "வயது சான்று ஒன்று: பிறப்புச் சான்று, பள்ளிச் சான்று, ஓட்டுநர் உரிமம் அல்லது கடவுச்சீட்டு. இல்லையெனில் மருத்துவர் வயதுச் சான்றை மாநிலத் தளம் அனுமதிக்கிறது.",
+      "அரசு தளத்திற்கு வங்கி கணக்கு, IFSC விவரம்; பதிவேற்ற விண்ணப்பதாரர் புகைப்படம்.",
+      "சுய சான்றளித்த உறுதிமொழி. ஒப்புதலுக்குப் பிறகு ஆண்டுதோறும் ஆதார் மஸ்டரிங். உள்ளாட்சி கூடுதல் ஆவணம் கேட்டால் உறுதி."
+    ],
+    "hi": [
+      "AAY पीला या PHH गुलाबी राशन कार्ड व सरकारी सत्यापन के लिए आधार विवरण। पहचान नंबर JanMitra में न दें।",
+      "एक आयु प्रमाण: जन्म प्रमाणपत्र, स्कूल प्रमाणपत्र, ड्राइविंग लाइसेंस या पासपोर्ट। अनुपलब्ध होने पर राज्य पोर्टल चिकित्सा अधिकारी का आयु प्रमाण स्वीकार करता है।",
+      "सरकारी पोर्टल के लिए बैंक खाता व IFSC विवरण; अपलोड हेतु आवेदक का फोटो।",
+      "स्व-प्रमाणित घोषणा/शपथपत्र। मंजूरी के बाद वार्षिक आधार मस्टरिंग अनिवार्य। स्थानीय निकाय से अतिरिक्त कागज जाँचें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Open K-SMART citizen portal, sign in and select Sthree Suraksha under new applications.",
+      "Choose the local body of permanent residence, validate Aadhaar and ration card, complete employment and bank details; upload age proof and photo.",
+      "Review eligibility answers and declaration, submit only through the official portal and save the acknowledgement. Local secretary verifies eligibility."
+    ],
+    "ta": [
+      "K-SMART குடிமக்கள் தளத்தில் உள்நுழைந்து புதிய விண்ணப்பத்தில் Sthree Suraksha தேர்வு.",
+      "நிரந்தர வசிப்பிட உள்ளாட்சி தேர்வு, ஆதார்/குடும்ப அட்டை உறுதி, பணி/வங்கி விவரம்; வயது சான்று மற்றும் புகைப்படம் பதிவேற்றம்.",
+      "தகுதி பதில்கள்/உறுதிமொழி சரிபார்த்து அரசு தளத்தில் மட்டும் சமர்ப்பித்து ரசீது சேமிக்கவும். உள்ளாட்சி செயலர் உறுதி செய்வார்."
+    ],
+    "hi": [
+      "K-SMART नागरिक पोर्टल में लॉगिन कर नए आवेदन में Sthree Suraksha चुनें।",
+      "स्थायी निवास का स्थानीय निकाय चुनें, आधार/राशन कार्ड सत्यापित करें, नौकरी/बैंक विवरण भरें; आयु प्रमाण व फोटो अपलोड करें।",
+      "पात्रता उत्तर व घोषणा जाँचें, केवल सरकारी पोर्टल पर जमा कर पावती रखें। स्थानीय सचिव सत्यापन करेंगे।"
+    ]
+  },
+  "verification": {
+    "en": "Local body verifies permanent residence, ration card, age (exact 60 requires official confirmation), other pensions and welfare benefits, and employment. State portal excludes permanent/contract government jobs; K-SMART form also asks daily-wage government jobs, so that case needs official review. Annual Aadhaar mustering; no automatic payment or approval.",
+    "ta": "உள்ளாட்சி நிரந்தர வசிப்பு, அட்டை, வயது (60 சரியாக இருந்தால் அரசு உறுதி), பிற ஓய்வூதியம்/நல உதவி, பணி உறுதி செய்யும். அரசு நிரந்தர/ஒப்பந்த பணியை மாநிலத் தளம் விலக்குகிறது; K-SMART தினக்கூலி அரசுப் பணியும் கேட்கிறது, எனவே அலுவலர் உறுதி. ஆண்டுதோறும் ஆதார் மஸ்டரிங்; தானியங்கி பணம்/அனுமதி இல்லை.",
+    "hi": "स्थानीय निकाय स्थायी निवास, कार्ड, आयु (ठीक 60 पर पुष्टि), अन्य पेंशन/कल्याण लाभ व नौकरी जाँचे। राज्य पोर्टल सरकारी स्थायी/अनुबंध नौकरी को बाहर करता है; K-SMART सरकारी दिहाड़ी भी पूछता है, इस स्थिति में अधिकारी जाँच। वार्षिक आधार मस्टरिंग; स्वतः भुगतान/मंजूरी नहीं।"
+  },
+  "verifiedOn": "2026-12-30"
 }
 ];

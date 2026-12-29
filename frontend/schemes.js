@@ -6921,3 +6921,90 @@ Object.assign(SCOPED_RULE_FIELDS,{
 });
 Object.assign(SCOPED_RULE_SCHEMES,{"pm-fasal-bima":{"scopeCropInsurable":"yes","scopeCropNotified":"yes","scopeCropWithin":"yes"}});
 Object.assign(VERIFIED_SCHEMES["pm-fasal-bima"],{scopedScreening:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["pm-fasal-bima"],verify:["sourceRules"]});
+
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeSSResidence": {
+    "label": {
+      "en": "Permanent Kerala residence",
+      "ta": "கேரள நிரந்தர வசிப்பு",
+      "hi": "केरल स्थायी निवास"
+    },
+    "q": {
+      "en": "Are you a permanent resident of Kerala?",
+      "ta": "நீங்கள் கேரளாவில் நிரந்தரமாக வசிக்கிறீர்களா?",
+      "hi": "क्या आप केरल के स्थायी निवासी हैं?"
+    },
+    "scoped": true
+  },
+  "scopeSSCard": {
+    "label": {
+      "en": "AAY yellow or PHH pink ration card",
+      "ta": "AAY மஞ்சள் அல்லது PHH இளஞ்சிவப்பு குடும்ப அட்டை",
+      "hi": "AAY पीला या PHH गुलाबी राशन कार्ड"
+    },
+    "q": {
+      "en": "Do you have an AAY yellow or PHH pink ration card in Kerala?",
+      "ta": "கேரள AAY மஞ்சள் அல்லது PHH இளஞ்சிவப்பு குடும்ப அட்டை உங்களிடம் உள்ளதா?",
+      "hi": "क्या आपके पास केरल का AAY पीला या PHH गुलाबी राशन कार्ड है?"
+    },
+    "scoped": true
+  },
+  "scopeSSPension": {
+    "label": {
+      "en": "Existing pension",
+      "ta": "ஏற்கனவே பெறும் ஓய்வூதியம்",
+      "hi": "मौजूदा पेंशन"
+    },
+    "q": {
+      "en": "Do you already receive a social welfare, widow, disability, unmarried women, service, family, EPF or NPS pension?",
+      "ta": "நீங்கள் ஏற்கனவே சமூக நல, விதவை, மாற்றுத்திறன், திருமணமாகாதோர், அரசு சேவை, குடும்ப, EPF அல்லது NPS ஓய்வூதியம் பெறுகிறீர்களா?",
+      "hi": "क्या आपको पहले से सामाजिक कल्याण, विधवा, दिव्यांग, अविवाहित महिला, सेवा, परिवार, EPF या NPS पेंशन मिलती है?"
+    },
+    "scoped": true
+  },
+  "scopeSSWoman": {
+    "label": {
+      "en": "Woman including trans woman",
+      "ta": "பெண் அல்லது திருநங்கை",
+      "hi": "महिला या ट्रांस महिला"
+    },
+    "q": {
+      "en": "Are you a woman, including a trans woman?",
+      "ta": "நீங்கள் பெண் அல்லது திருநங்கையா?",
+      "hi": "क्या आप महिला या ट्रांस महिला हैं?"
+    },
+    "scoped": true
+  },
+  "scopeSSGovJob": {
+    "label": {
+      "en": "Government work type",
+      "ta": "அரசுப் பணி வகை",
+      "hi": "सरकारी काम का प्रकार"
+    },
+    "q": {
+      "en": "Do you work in a government or government-owned organisation?",
+      "ta": "நீங்கள் அரசு அல்லது அரசு சார்ந்த நிறுவனத்தில் பணிபுரிகிறீர்களா?",
+      "hi": "क्या आप सरकारी या सरकार के स्वामित्व वाले संस्थान में काम करती हैं?"
+    },
+    "scoped": true,
+    "options": {
+      "none": {
+        "en": "No",
+        "ta": "இல்லை",
+        "hi": "नहीं"
+      },
+      "permanent": {
+        "en": "Permanent or contract job",
+        "ta": "நிரந்தர அல்லது ஒப்பந்தப் பணி",
+        "hi": "स्थायी या अनुबंध नौकरी"
+      },
+      "daily": {
+        "en": "Government daily-wage work",
+        "ta": "அரசுத் தினக்கூலி பணி",
+        "hi": "सरकारी दिहाड़ी काम"
+      }
+    }
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"kl-sthree-suraksha":{"scopeSSResidence":"yes","scopeSSCard":"yes","scopeSSPension":"no"}});
+Object.assign(VERIFIED_SCHEMES["kl-sthree-suraksha"],{scopedScreening:true,scopedServiceArea:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["kl-sthree-suraksha"],verify:["sourceRules"]});
