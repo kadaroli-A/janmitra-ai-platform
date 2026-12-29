@@ -5327,5 +5327,286 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "பட்டா, சிட்டா, A-register, FMB, அடங்கல், வில்லங்கச் சான்று, நில ஆவணம், வழிகாட்டி மதிப்பு. பணம்/ஒப்பந்தம் முன் மாவட்ட TAHDCO உறுதி; அரசு தளம்.",
       "hi": "पट्टा, चिट्टा, A-रजिस्टर, FMB, अडंगल, भारमुक्ति प्रमाण, शीर्षक, गाइडलाइन मूल्य। भुगतान/समझौते से पहले जिला TAHDCO पुष्टि; सरकारी पोर्टल।"
     }
+  },
+  {
+    "scheme": "tn-adw-higher-special",
+    "id": "adw-higher-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "AD, ST or Christian AD students in recognised government/aided higher education and paid institutional hostels; parent or guardian income at most ₹2.5 lakh. Government hostel residents are not covered by this route.",
+      "ta": "அரசு/உதவிபெறும் உயர்கல்வி நிறுவனத்தின் கட்டண விடுதியில் AD, ST, கிறிஸ்தவ AD மாணவர்கள்; பெற்றோர்/பாதுகாவலர் வருமானம் ₹2.5 லட்சம் வரை. அரசு விடுதி அல்ல.",
+      "hi": "AD, ST या ईसाई AD छात्र, मान्यता प्राप्त सरकारी/सहायता प्राप्त उच्च शिक्षा के सशुल्क संस्थागत छात्रावास में; अभिभावक आय ₹2.5 लाख तक। सरकारी छात्रावास नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-higher-special",
+    "id": "adw-higher-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=17",
+    "section": "2026–27 policy note pp11–12",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "UG degree or diploma ₹7,500 annually; PG degree or PG professional ₹8,000. Directorate describes professional courses more broadly; confirm the applicable course tier with college.",
+      "ta": "UG பட்டம்/டிப்ளமா ஆண்டுக்கு ₹7,500; PG/PG தொழில்முறை ₹8,000. துறைப் பக்கத்தில் தொழில்முறை படிப்பு பொதுவாக உள்ளது; கல்லூரியில் பிரிவை உறுதி.",
+      "hi": "UG डिग्री/डिप्लोमा ₹7,500 सालाना; PG/PG व्यावसायिक ₹8,000। निदेशालय व्यावसायिक पाठ्यक्रम व्यापक बताता है; कॉलेज से श्रेणी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-higher-special",
+    "id": "adw-higher-tribal",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=76",
+    "section": "2026–27 tribal welfare p71",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Separate tribal policy section confirms paid hostel support: UG degree/diploma ₹7,500; PG and UG/PG professional courses ₹8,000, income within ₹2.5 lakh.",
+      "ta": "பழங்குடியினர் தனிப் பிரிவு: கட்டண விடுதியில் UG/டிப்ளமா ₹7,500; PG, UG/PG தொழில்முறை ₹8,000; ₹2.5 லட்சம் வருமான வரம்பு.",
+      "hi": "जनजातीय खंड में सशुल्क छात्रावास: UG/डिप्लोमा ₹7,500; PG और UG/PG व्यावसायिक ₹8,000; आय ₹2.5 लाख तक।"
+    }
+  },
+  {
+    "scheme": "tn-adw-higher-special",
+    "id": "adw-higher-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+    "section": "Required documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Community certificate, hostel residence evidence, college bonafide, income certificate and bank details.",
+      "ta": "சமூகச் சான்று, விடுதி வசிப்பு ஆதாரம், கல்லூரி பயிலும் சான்று, வருமானச் சான்று, வங்கிக் கணக்கு விவரம்.",
+      "hi": "समुदाय प्रमाण, छात्रावास निवास प्रमाण, कॉलेज बोनाफाइड, आय प्रमाण और बैंक विवरण।"
+    }
+  },
+  {
+    "scheme": "tn-adw-higher-special",
+    "id": "adw-higher-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+    "section": "How to apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use the official post-matric portal via the linked scheme page; ask college principal or district welfare officer about this cycle, paid-hostel status and course tier. No current closing date verified.",
+      "ta": "துறைப் பக்க இணைப்பிலுள்ள போஸ்ட் மெட்ரிக் தளம்; நடப்பு காலம், கட்டண விடுதி, படிப்பு பிரிவை முதல்வர்/மாவட்ட நல அலுவலரிடம் உறுதி. கடைசி தேதி உறுதி இல்லை.",
+      "hi": "योजना पृष्ठ के पोस्टमैट्रिक पोर्टल का उपयोग; कॉलेज प्रधानाचार्य/जिला कल्याण अधिकारी से अवधि, छात्रावास व पाठ्यक्रम श्रेणी जाँचें। अंतिम तिथि सत्यापित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-law-internship",
+    "id": "adw-law-final",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=18",
+    "section": "2026–27 policy note p13",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Final year Government law college students from AD, ST or Christian AD communities receive ₹10,000 internship scholarship under the current policy note.",
+      "ta": "நடப்பு கொள்கைக் குறிப்பில் அரசு சட்டக் கல்லூரி இறுதியாண்டு AD/ST/கிறிஸ்தவ AD மாணவர்களுக்கு ₹10,000 பயிற்சி உதவி.",
+      "hi": "वर्तमान नीति में सरकारी विधि कॉलेज अंतिम वर्ष AD/ST/ईसाई AD छात्रों के लिए ₹10,000 इंटर्नशिप सहायता।"
+    }
+  },
+  {
+    "scheme": "tn-adw-law-internship",
+    "id": "adw-law-judge",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=18",
+    "section": "2026–27 policy note p13",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Separate High Court judges internship: 30 selected AD/ST/Christian AD graduates of TN government 3- or 5-year law courses completed in the preceding year; ₹10,000 and internship kit. Not automatic additional payment to all final-year students.",
+      "ta": "தனி உயர் நீதிமன்ற நீதிபதி பயிற்சி: முந்தைய ஆண்டில் தமிழக அரசு 3/5 ஆண்டு சட்டப் படிப்பு முடித்த AD/ST/கிறிஸ்தவ AD தேர்வான 30 பேர்; ₹10,000 மற்றும் பயிற்சி உபகரணங்கள். அனைவருக்கும் கூடுதல் பணமல்ல.",
+      "hi": "अलग हाईकोर्ट न्यायाधीश इंटर्नशिप: पिछले वर्ष TN सरकारी 3/5 वर्षीय विधि पाठ्यक्रम पूरा करने वाले 30 चयनित AD/ST/ईसाई AD स्नातक; ₹10,000 व किट। सभी अंतिम-वर्ष छात्रों को स्वतः अतिरिक्त राशि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-law-internship",
+    "id": "adw-law-conflict",
+    "topics": [
+      "status",
+      "eligibility"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/law-internship",
+    "section": "Directorate scheme page vs current policy",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Directorate page lists 15 selected High Court interns and AD/ST; the 2026–27 policy note lists 30 recent graduates and includes Christian AD. Confirm current selection notice with law college before applying.",
+      "ta": "துறைப் பக்கம் 15 உயர் நீதிமன்ற பயிற்சியாளர், AD/ST என்கிறது; 2026–27 கொள்கை 30 சமீப பட்டதாரிகள், கிறிஸ்தவ AD உட்பட. நடப்பு தேர்வு அறிவிப்பை சட்டக் கல்லூரியில் உறுதி.",
+      "hi": "निदेशालय पृष्ठ 15 हाईकोर्ट इंटर्न व AD/ST बताता है; 2026–27 नीति 30 हाल के स्नातक व ईसाई AD भी। कॉलेज से वर्तमान चयन सूचना जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-law-internship",
+    "id": "adw-law-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/law-internship",
+    "section": "Required documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Community certificate, college bonafide, internship joining evidence and bank details; for graduate judge route ask about recent law completion proof and selection notice.",
+      "ta": "சமூகச் சான்று, கல்லூரி பயிலும் சான்று, பயிற்சி சேர்ந்த ஆதாரம், வங்கி விவரம்; பட்டதாரி நீதிபதி பயிற்சிக்கு சட்டப் படிப்பு முடித்த ஆதாரம், தேர்வு அறிவிப்பு உறுதி.",
+      "hi": "समुदाय प्रमाण, कॉलेज बोनाफाइड, इंटर्नशिप जॉइनिंग प्रमाण और बैंक विवरण; स्नातक न्यायाधीश मार्ग हेतु हाल का विधि पूर्णता प्रमाण और चयन सूचना जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-law-internship",
+    "id": "adw-law-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/law-internship",
+    "section": "How to apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ask government law college principal about final-year or judge internship route; use linked post-matric portal. Current application closing date unverified.",
+      "ta": "இறுதியாண்டு/நீதிபதி பயிற்சி வழியை அரசு சட்டக் கல்லூரி முதல்வரிடம் உறுதி; இணைக்கப்பட்ட போஸ்ட் மெட்ரிக் தளம். கடைசி தேதி உறுதி இல்லை.",
+      "hi": "सरकारी विधि कॉलेज प्रधानाचार्य से अंतिम-वर्ष या न्यायाधीश इंटर्नशिप मार्ग जाँचें; लिंक किए पोस्टमैट्रिक पोर्टल का उपयोग। अंतिम तिथि अपुष्ट।"
+    }
+  },
+  {
+    "scheme": "tn-adw-skill-voucher",
+    "id": "adw-skill-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "AD/ST/Christian AD applicants who received post-matric scholarship and passed UG, PG or technical course with 60% or more marks. No income ceiling listed.",
+      "ta": "போஸ்ட் மெட்ரிக் உதவித்தொகை பெற்ற AD/ST/கிறிஸ்தவ AD மாணவர் UG/PG/தொழில்நுட்பப் படிப்பில் 60% அல்லது மேல் தேர்ச்சி. வருமான உச்சவரம்பு இல்லை.",
+      "hi": "पोस्टमैट्रिक छात्रवृत्ति प्राप्त AD/ST/ईसाई AD, UG/PG/तकनीकी पाठ्यक्रम में कम से कम 60% उत्तीर्ण। आय सीमा नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-adw-skill-voucher",
+    "id": "adw-skill-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+    "section": "Voucher amounts",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "One-time training voucher in ₹12,000, ₹15,000 or ₹25,000 categories; not a guaranteed unrestricted cash award. Confirm category with the institution.",
+      "ta": "ஒருமுறை பயிற்சி வவுச்சர் ₹12,000/₹15,000/₹25,000 வகைகள்; கட்டுப்பாடற்ற பண உதவி உறுதி அல்ல. கல்லூரியில் வகையை உறுதி.",
+      "hi": "एक बार प्रशिक्षण वाउचर ₹12,000/₹15,000/₹25,000 श्रेणियाँ; बिना शर्त नकद की गारंटी नहीं। संस्थान से श्रेणी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-skill-voucher",
+    "id": "adw-skill-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+    "section": "Required documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Community certificate, final mark sheet or degree certificate, evidence of post-matric scholarship receipt and bank details.",
+      "ta": "சமூகச் சான்று, இறுதி மதிப்பெண்/பட்டச் சான்று, போஸ்ட் மெட்ரிக் பயனாளர் ஆதாரம், வங்கி விவரம்.",
+      "hi": "समुदाय प्रमाण, अंतिम अंकपत्र या डिग्री, पोस्टमैट्रिक लाभ का प्रमाण और बैंक विवरण।"
+    }
+  },
+  {
+    "scheme": "tn-adw-skill-voucher",
+    "id": "adw-skill-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+    "section": "How to apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply via linked post-matric portal through college principal or university registrar. Confirm the current voucher category and intake; no deadline verified.",
+      "ta": "கல்லூரி முதல்வர்/பல்கலை பதிவாளர் வழியாக இணைக்கப்பட்ட போஸ்ட் மெட்ரிக் தளம்; நடப்பு வவுச்சர் வகை, காலம் உறுதி. கடைசி தேதி உறுதி இல்லை.",
+      "hi": "कॉलेज प्रधानाचार्य/विश्वविद्यालय रजिस्ट्रार के माध्यम से लिंक पोस्टमैट्रिक पोर्टल; वर्तमान श्रेणी व अवधि जाँचें। अंतिम तिथि अपुष्ट।"
+    }
+  },
+  {
+    "scheme": "tn-adw-phd",
+    "id": "adw-phd-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/phd",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Directorate lists AD, ST and Christian AD scholars registered full-time at a recognised Tamil Nadu university; parent or guardian income up to ₹8 lakh.",
+      "ta": "அங்கீகரிக்கப்பட்ட தமிழக பல்கலையில் முழுநேர பதிவு AD/ST/கிறிஸ்தவ AD ஆய்வாளர்; பெற்றோர்/பாதுகாவலர் வருமானம் ₹8 லட்சம் வரை.",
+      "hi": "मान्यता प्राप्त TN विश्वविद्यालय में पूर्णकालिक पंजीकृत AD/ST/ईसाई AD शोधार्थी; अभिभावक आय ₹8 लाख तक।"
+    }
+  },
+  {
+    "scheme": "tn-adw-phd",
+    "id": "adw-phd-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=19",
+    "section": "2026–27 policy note p14",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Annual incentive ₹1 lakh for 2,000 recipients across listed research disciplines. Policy note ADW chapter names Adi Dravidar, while the Directorate page includes ST and Christian AD; confirm current category instructions.",
+      "ta": "பல்வேறு ஆய்வுப் பிரிவுகளில் 2,000 பேருக்கு ஆண்டுக்கு ₹1 லட்சம். கொள்கை ADW பகுதியில் ஆதிதிராவிடர்; துறைப் பக்கத்தில் ST/கிறிஸ்தவ AD உட்பட. நடப்பு விதியை உறுதி.",
+      "hi": "विभिन्न शोध विषयों में 2,000 लाभार्थियों को ₹1 लाख सालाना। नीति ADW खंड में AD, निदेशालय में ST व ईसाई AD भी; वर्तमान श्रेणी निर्देश जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-phd",
+    "id": "adw-phd-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/phd",
+    "section": "Required documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "PhD registration, community and income certificates, guide recommendation, bank details and Aadhaar. Submit these only on official route.",
+      "ta": "முனைவர் பதிவு, சமூக/வருமானச் சான்று, வழிகாட்டி பரிந்துரை, வங்கி விவரம், ஆதார். அரசு வழியில் மட்டும் சமர்ப்பிக்கவும்.",
+      "hi": "पीएचडी पंजीकरण, समुदाय व आय प्रमाण, गाइड अनुशंसा, बैंक विवरण और आधार; सरकारी मार्ग पर ही दें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-phd",
+    "id": "adw-phd-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tnadw.tn.gov.in/scholarships/phd",
+    "section": "How to apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use the PhD portal linked by ADW (adwphdscholarship.in); check current notice and university/guide requirements. Published 2025–26 instructions do not establish a current deadline.",
+      "ta": "ADW இணைத்த முனைவர் தளம் (adwphdscholarship.in); நடப்பு அறிவிப்பு, பல்கலை/வழிகாட்டி விதி உறுதி. 2025–26 வழிமுறை நடப்பு கடைசி தேதி அல்ல.",
+      "hi": "ADW का लिंक पीएचडी पोर्टल (adwphdscholarship.in); वर्तमान सूचना व विश्वविद्यालय/गाइड नियम जाँचें। 2025–26 निर्देश वर्तमान अंतिम तिथि साबित नहीं करते।"
+    }
   }
 ];

@@ -2886,3 +2886,177 @@ Object.assign(SCHEME_GUIDES["tn-mannin-magal"], {
 SCHEME_GUIDES["tn-mannin-magal"].documents.en.push("Land registration history for preceding five years; district TAHDCO confirms ten-year lien and title registration after approval.");
 SCHEME_GUIDES["tn-mannin-magal"].documents.ta.push("கடந்த 5 ஆண்டு நிலப் பதிவு வரலாறு; ஒப்புதலுக்குப் பின் 10 ஆண்டு வில்லங்கம் மற்றும் உரிமைப் பதிவை மாவட்ட TAHDCO உறுதி.");
 SCHEME_GUIDES["tn-mannin-magal"].documents.hi.push("पिछले पाँच वर्ष के भूमि पंजीकरण का इतिहास; मंजूरी बाद दस वर्ष lien और नाम पंजीकरण जिला TAHDCO सत्यापित करे।");
+
+SCHEME_GUIDES["tn-adw-higher-special"] = {
+  "sourceUrl": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+  "documentsSourceSection": "Directorate scheme-specific Required Documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Community certificate",
+      "Paid institutional hostel residence proof",
+      "College bonafide certificate",
+      "Parent/guardian income certificate",
+      "Bank account details for official portal"
+    ],
+    "ta": [
+      "சமூகச் சான்று",
+      "கட்டண விடுதி வசிப்பு ஆதாரம்",
+      "கல்லூரி பயிலும் சான்று",
+      "பெற்றோர்/பாதுகாவலர் வருமானச் சான்று",
+      "அரசு தளத்திற்கான வங்கிக் கணக்கு விவரம்"
+    ],
+    "hi": [
+      "समुदाय प्रमाण",
+      "सशुल्क छात्रावास निवास प्रमाण",
+      "कॉलेज बोनाफाइड",
+      "अभिभावक आय प्रमाण",
+      "सरकारी पोर्टल हेतु बैंक विवरण"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Confirm eligible paid hostel and course with college principal.",
+      "Follow the official page to the post-matric portal; confirm the current intake and submit the scholarship details there."
+    ],
+    "ta": [
+      "கட்டண விடுதி/படிப்பை முதல்வரிடம் உறுதி.",
+      "துறைப் பக்கத்தின் போஸ்ட் மெட்ரிக் தளத்தில் நடப்பு காலம் உறுதி செய்து சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "प्रधानाचार्य से सशुल्क छात्रावास व पाठ्यक्रम जाँचें।",
+      "आधिकारिक पृष्ठ से पोस्टमैट्रिक पोर्टल खोलें; वर्तमान अवधि जाँचकर विवरण जमा करें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-adw-law-internship"] = {
+  "sourceUrl": "https://tnadw.tn.gov.in/scholarships/law-internship",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/scholarships/law-internship",
+  "documentsSourceSection": "Directorate scheme-specific Required Documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Community certificate",
+      "Government law college bonafide",
+      "Internship joining proof",
+      "Bank details; for separate graduate route confirm degree completion and selection proof with principal"
+    ],
+    "ta": [
+      "சமூகச் சான்று",
+      "அரசு சட்டக் கல்லூரி பயிலும் சான்று",
+      "பயிற்சியில் சேர்ந்த ஆதாரம்",
+      "வங்கி விவரம்; தனி பட்டதாரி பயிற்சிக்கு படிப்பு முடித்த/தேர்வு ஆதாரம் முதல்வரிடம் உறுதி"
+    ],
+    "hi": [
+      "समुदाय प्रमाण",
+      "सरकारी विधि कॉलेज बोनाफाइड",
+      "इंटर्नशिप जॉइनिंग प्रमाण",
+      "बैंक विवरण; अलग स्नातक मार्ग हेतु पूर्णता/चयन प्रमाण प्रधानाचार्य से जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Check the current internship selection notice with your government law college principal.",
+      "Use the post-matric portal linked by ADW; submit the required internship evidence through the official route."
+    ],
+    "ta": [
+      "அரசு சட்டக் கல்லூரி முதல்வரிடம் நடப்பு பயிற்சி தேர்வு அறிவிப்பை உறுதி.",
+      "ADW இணைத்த போஸ்ட் மெட்ரிக் தளத்தில் பயிற்சி ஆதாரத்தை சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "सरकारी विधि कॉलेज प्रधानाचार्य से वर्तमान इंटर्नशिप चयन सूचना जाँचें।",
+      "ADW से जुड़े पोस्टमैट्रिक पोर्टल पर इंटर्नशिप प्रमाण जमा करें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-adw-skill-voucher"] = {
+  "sourceUrl": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+  "documentsSourceSection": "Directorate scheme-specific Required Documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Community certificate",
+      "Final year mark sheet or degree certificate",
+      "Post-matric scholarship beneficiary proof",
+      "Bank account details"
+    ],
+    "ta": [
+      "சமூகச் சான்று",
+      "இறுதி மதிப்பெண்/பட்டச் சான்று",
+      "போஸ்ட் மெட்ரிக் பயனாளர் ஆதாரம்",
+      "வங்கி விவரம்"
+    ],
+    "hi": [
+      "समुदाय प्रमाण",
+      "अंतिम अंकपत्र या डिग्री",
+      "पोस्टमैट्रिक लाभार्थी प्रमाण",
+      "बैंक विवरण"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask principal or registrar to confirm your final marks, post-matric receipt and voucher category.",
+      "Use ADW’s linked post-matric portal during the confirmed intake."
+    ],
+    "ta": [
+      "இறுதி மதிப்பெண், போஸ்ட் மெட்ரிக் ஆதாரம், வவுச்சர் வகையை முதல்வர்/பதிவாளரிடம் உறுதி.",
+      "உறுதியான காலத்தில் ADW இணைத்த போஸ்ட் மெட்ரிக் தளம் பயன்படுத்தவும்."
+    ],
+    "hi": [
+      "प्रधानाचार्य/रजिस्ट्रार से अंक, पोस्टमैट्रिक लाभ और वाउचर श्रेणी जाँचें।",
+      "पुष्ट अवधि में ADW से जुड़े पोस्टमैट्रिक पोर्टल का उपयोग करें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-adw-phd"] = {
+  "sourceUrl": "https://tnadw.tn.gov.in/scholarships/phd",
+  "documentsSourceUrl": "https://tnadw.tn.gov.in/scholarships/phd",
+  "documentsSourceSection": "Directorate scheme-specific Required Documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Full-time PhD registration certificate",
+      "Community certificate",
+      "Research guide recommendation letter",
+      "Parent/guardian income certificate",
+      "Bank details and Aadhaar for official application only"
+    ],
+    "ta": [
+      "முழுநேர முனைவர் பதிவுச் சான்று",
+      "சமூகச் சான்று",
+      "ஆய்வு வழிகாட்டி பரிந்துரை",
+      "பெற்றோர்/பாதுகாவலர் வருமானச் சான்று",
+      "அரசு விண்ணப்பத்திற்கு மட்டும் வங்கி விவரம்/ஆதார்"
+    ],
+    "hi": [
+      "पूर्णकालिक पीएचडी पंजीकरण",
+      "समुदाय प्रमाण",
+      "शोध गाइड अनुशंसा",
+      "अभिभावक आय प्रमाण",
+      "केवल सरकारी आवेदन हेतु बैंक विवरण व आधार"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Confirm current PhD scheme notice, eligible research discipline and university/guide verification.",
+      "Open the PhD portal linked from the ADW page and apply during the announced cycle."
+    ],
+    "ta": [
+      "நடப்பு முனைவர் அறிவிப்பு, ஆய்வுப் பிரிவு, பல்கலை/வழிகாட்டி சரிபார்ப்பு உறுதி.",
+      "ADW பக்க முனைவர் தளத்தில் அறிவிக்கப்பட்ட காலத்தில் விண்ணப்பிக்கவும்."
+    ],
+    "hi": [
+      "वर्तमान पीएचडी सूचना, शोध विषय और विश्वविद्यालय/गाइड सत्यापन जाँचें।",
+      "ADW पृष्ठ से जुड़े पीएचडी पोर्टल पर घोषित अवधि में आवेदन करें।"
+    ]
+  }
+};

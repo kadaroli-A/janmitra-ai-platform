@@ -316,3 +316,19 @@ test('all evidence topics are canonical and benefit-only facts are retrievable',
   assert.equal(read('RecommendationRetrieval.evidenceFor({passages:[JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==='+JSON.stringify(id)+')]},{},"en").length'),1,id);
  }
 });
+
+test('ADW scholarships retain distinct documents, current law notice and conservative eligibility',()=>{
+ const ids=['tn-adw-higher-special','tn-adw-law-internship','tn-adw-skill-voucher','tn-adw-phd'];
+ for (const id of ids) {
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(rows.length>=4,id);
+  assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+ }
+ assert.match(read('SCHEME_GUIDES["tn-adw-higher-special"].documents.en.join(" ")'),/hostel residence/);
+ assert.match(read('SCHEME_GUIDES["tn-adw-law-internship"].documents.en.join(" ")'),/Internship joining/);
+ assert.match(read('SCHEME_GUIDES["tn-adw-skill-voucher"].documents.en.join(" ")'),/Post-matric scholarship beneficiary/);
+ assert.match(read('SCHEME_GUIDES["tn-adw-phd"].documents.en.join(" ")'),/Research guide recommendation/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-law-judge").summary.en'),/30 selected/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-law-conflict").summary.en'),/15 selected.*30 recent graduates/);
+});

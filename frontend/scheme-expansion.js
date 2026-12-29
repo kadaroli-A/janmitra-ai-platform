@@ -1749,24 +1749,39 @@ const SCHEME_EXPANSION = [
   },
   "apply": {
     "en": [
-      "Use the post-matric portal linked from the ADW scheme page, select the higher education special scholarship, submit required details and obtain institution verification."
+      "Confirm eligible paid hostel and course with college principal.",
+      "Follow the official page to the post-matric portal; confirm the current intake and submit the scholarship details there."
     ],
     "ta": [
-      "அதிகாரப்பூர்வ திட்டப் பக்கத்தைத் திறந்து இணைக்கப்பட்ட விண்ணப்பத் தளத்தில் உரிய பிரிவைத் தேர்வு செய்யுங்கள். உங்கள் கல்லூரி உதவித்தொகை அலுவலரிடம் நடப்பு காலம் மற்றும் நிறுவன சரிபார்ப்பை உறுதிசெய்யுங்கள்."
+      "கட்டண விடுதி/படிப்பை முதல்வரிடம் உறுதி.",
+      "துறைப் பக்கத்தின் போஸ்ட் மெட்ரிக் தளத்தில் நடப்பு காலம் உறுதி செய்து சமர்ப்பிக்கவும்."
     ],
     "hi": [
-      "आधिकारिक योजना पृष्ठ खोलकर जुड़े आवेदन पोर्टल में संबंधित श्रेणी चुनें। संस्थान के छात्रवृत्ति अधिकारी से वर्तमान अवधि और सत्यापन जाँचें."
+      "प्रधानाचार्य से सशुल्क छात्रावास व पाठ्यक्रम जाँचें।",
+      "आधिकारिक पृष्ठ से पोस्टमैट्रिक पोर्टल खोलें; वर्तमान अवधि जाँचकर विवरण जमा करें।"
     ]
   },
   "documents": {
     "en": [
-      "Community, hostel residence, bonafide, income certificate and account proof for official portal."
+      "Community certificate",
+      "Paid institutional hostel residence proof",
+      "College bonafide certificate",
+      "Parent/guardian income certificate",
+      "Bank account details for official portal"
     ],
     "ta": [
-      "சமூகப் பிரிவு, விடுதி வசிப்பு, பயிலும் சான்று, வருமானச் சான்று, அதிகாரப்பூர்வ தளத்திற்கான வங்கிச் சான்று."
+      "சமூகச் சான்று",
+      "கட்டண விடுதி வசிப்பு ஆதாரம்",
+      "கல்லூரி பயிலும் சான்று",
+      "பெற்றோர்/பாதுகாவலர் வருமானச் சான்று",
+      "அரசு தளத்திற்கான வங்கிக் கணக்கு விவரம்"
     ],
     "hi": [
-      "समुदाय, छात्रावास निवास, बोनाफाइड, आय प्रमाण और आधिकारिक पोर्टल के लिए खाता प्रमाण."
+      "समुदाय प्रमाण",
+      "सशुल्क छात्रावास निवास प्रमाण",
+      "कॉलेज बोनाफाइड",
+      "अभिभावक आय प्रमाण",
+      "सरकारी पोर्टल हेतु बैंक विवरण"
     ]
   },
   "verification": {
@@ -1774,7 +1789,7 @@ const SCHEME_EXPANSION = [
     "ta": "சமூகப் பிரிவு, விடுதி/நிறுவனம், வருமானம்",
     "hi": "समुदाय, छात्रावास/संस्थान और आय"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-adw-law-internship",
@@ -1796,38 +1811,50 @@ const SCHEME_EXPANSION = [
     "hi": "ADW विधि इंटर्नशिप वजीफा"
   },
   "description": {
-    "en": "Eligible AD/ST final-year government law college students: ₹10,000/year and additional ₹10,000 for 15 selected High Court interns.",
-    "ta": "தகுதியான AD/ST அரசு சட்டக் கல்லூரி இறுதியாண்டு மாணவர்களுக்கு ₹10,000/ஆண்டு; தேர்ந்தெடுக்கப்பட்ட 15 உயர் நீதிமன்றப் பயிற்சியாளர்களுக்கு கூடுதல் ₹10,000.",
-    "hi": "पात्र AD/ST सरकारी विधि कॉलेज के अंतिम वर्ष छात्रों को ₹10,000/वर्ष; 15 चयनित उच्च न्यायालय इंटर्न को अतिरिक्त ₹10,000."
+    "en": "₹10,000 for eligible AD/ST/Christian AD final-year government law students. Current policy separately supports 30 selected recent law graduates for High Court internship; confirm selection notice.",
+    "ta": "AD/ST/கிறிஸ்தவ AD அரசு சட்ட இறுதியாண்டுக்கு ₹10,000. நடப்பு கொள்கையில் தனியாக தேர்வான 30 சமீப பட்டதாரிகளுக்கு உயர் நீதிமன்ற பயிற்சி; அறிவிப்பு உறுதி.",
+    "hi": "AD/ST/ईसाई AD सरकारी विधि अंतिम वर्ष ₹10,000। वर्तमान नीति में अलग 30 चयनित हाल के स्नातक हाईकोर्ट इंटर्नशिप; चयन सूचना जाँचें।"
   },
   "apply": {
     "en": [
-      "Use the ADW page’s linked post-matric portal and submit the law-internship details through the government law college."
+      "Check the current internship selection notice with your government law college principal.",
+      "Use the post-matric portal linked by ADW; submit the required internship evidence through the official route."
     ],
     "ta": [
-      "அதிகாரப்பூர்வ திட்டப் பக்கத்தைத் திறந்து இணைக்கப்பட்ட விண்ணப்பத் தளத்தில் உரிய பிரிவைத் தேர்வு செய்யுங்கள். உங்கள் கல்லூரி உதவித்தொகை அலுவலரிடம் நடப்பு காலம் மற்றும் நிறுவன சரிபார்ப்பை உறுதிசெய்யுங்கள்."
+      "அரசு சட்டக் கல்லூரி முதல்வரிடம் நடப்பு பயிற்சி தேர்வு அறிவிப்பை உறுதி.",
+      "ADW இணைத்த போஸ்ட் மெட்ரிக் தளத்தில் பயிற்சி ஆதாரத்தை சமர்ப்பிக்கவும்."
     ],
     "hi": [
-      "आधिकारिक योजना पृष्ठ खोलकर जुड़े आवेदन पोर्टल में संबंधित श्रेणी चुनें। संस्थान के छात्रवृत्ति अधिकारी से वर्तमान अवधि और सत्यापन जाँचें."
+      "सरकारी विधि कॉलेज प्रधानाचार्य से वर्तमान इंटर्नशिप चयन सूचना जाँचें।",
+      "ADW से जुड़े पोस्टमैट्रिक पोर्टल पर इंटर्नशिप प्रमाण जमा करें।"
     ]
   },
   "documents": {
     "en": [
-      "Community certificate, bonafide, internship joining evidence and account proof."
+      "Community certificate",
+      "Government law college bonafide",
+      "Internship joining proof",
+      "Bank details; for separate graduate route confirm degree completion and selection proof with principal"
     ],
     "ta": [
-      "சமூகச் சான்று, பயிலும் சான்று, பயிற்சியில் சேர்ந்த ஆதாரம், வங்கிச் சான்று."
+      "சமூகச் சான்று",
+      "அரசு சட்டக் கல்லூரி பயிலும் சான்று",
+      "பயிற்சியில் சேர்ந்த ஆதாரம்",
+      "வங்கி விவரம்; தனி பட்டதாரி பயிற்சிக்கு படிப்பு முடித்த/தேர்வு ஆதாரம் முதல்வரிடம் உறுதி"
     ],
     "hi": [
-      "समुदाय प्रमाणपत्र, बोनाफाइड, इंटर्नशिप जॉइनिंग और खाता प्रमाण."
+      "समुदाय प्रमाण",
+      "सरकारी विधि कॉलेज बोनाफाइड",
+      "इंटर्नशिप जॉइनिंग प्रमाण",
+      "बैंक विवरण; अलग स्नातक मार्ग हेतु पूर्णता/चयन प्रमाण प्रधानाचार्य से जाँचें"
     ]
   },
   "verification": {
-    "en": "community, final-year government law course and internship selection",
-    "ta": "சமூகம், இறுதியாண்டு அரசு சட்டப் படிப்பு, பயிற்சித் தேர்வு",
-    "hi": "समुदाय, अंतिम वर्ष सरकारी विधि और इंटर्नशिप चयन"
+    "en": "community, final-year government law course or recent degree and judge internship selection",
+    "ta": "சமூகம், அரசு சட்ட இறுதியாண்டு அல்லது சமீப பட்டம், நீதிபதி பயிற்சி தேர்வு",
+    "hi": "समुदाय, सरकारी विधि अंतिम वर्ष या हाल की डिग्री व न्यायाधीश इंटर्नशिप चयन"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-adw-skill-voucher",
@@ -1849,30 +1876,42 @@ const SCHEME_EXPANSION = [
     "hi": "ADW कौशल प्रशिक्षण वाउचर"
   },
   "description": {
-    "en": "Eligible AD/ST/Christian AD prior post-matric beneficiaries who passed UG/PG/technical studies with at least 60%; voucher amounts ₹12,000, ₹15,000 or ₹25,000 according to category.",
+    "en": "Eligible AD/ST/Christian AD prior post-matric beneficiaries who passed UG/PG/technical studies with at least 60%; voucher amounts ₹12,000, ₹15,000 or ₹25,000 according to category. No income ceiling listed by the Directorate.",
     "ta": "UG/PG/தொழில்நுட்பப் படிப்பில் குறைந்தது 60% பெற்று தேர்ச்சி பெற்ற AD/ST/கிறிஸ்தவ AD முந்தைய போஸ்ட் மெட்ரிக் பயனாளிகள்; வகைக்கு ஏற்ப ₹12,000/₹15,000/₹25,000 பயிற்சி வவுச்சர்.",
     "hi": "AD/ST/ईसाई AD पूर्व पोस्ट मैट्रिक लाभार्थी जिन्होंने UG/PG/तकनीकी शिक्षा कम से कम 60% से उत्तीर्ण की; श्रेणी के अनुसार ₹12/15/25 हजार वाउचर."
   },
   "apply": {
     "en": [
-      "Use the training voucher application route linked on the ADW page; confirm course eligibility and completion proof with the department."
+      "Ask principal or registrar to confirm your final marks, post-matric receipt and voucher category.",
+      "Use ADW’s linked post-matric portal during the confirmed intake."
     ],
     "ta": [
-      "அதிகாரப்பூர்வ திட்டப் பக்கத்தைத் திறந்து இணைக்கப்பட்ட விண்ணப்பத் தளத்தில் உரிய பிரிவைத் தேர்வு செய்யுங்கள். உங்கள் கல்லூரி உதவித்தொகை அலுவலரிடம் நடப்பு காலம் மற்றும் நிறுவன சரிபார்ப்பை உறுதிசெய்யுங்கள்."
+      "இறுதி மதிப்பெண், போஸ்ட் மெட்ரிக் ஆதாரம், வவுச்சர் வகையை முதல்வர்/பதிவாளரிடம் உறுதி.",
+      "உறுதியான காலத்தில் ADW இணைத்த போஸ்ட் மெட்ரிக் தளம் பயன்படுத்தவும்."
     ],
     "hi": [
-      "आधिकारिक योजना पृष्ठ खोलकर जुड़े आवेदन पोर्टल में संबंधित श्रेणी चुनें। संस्थान के छात्रवृत्ति अधिकारी से वर्तमान अवधि और सत्यापन जाँचें."
+      "प्रधानाचार्य/रजिस्ट्रार से अंक, पोस्टमैट्रिक लाभ और वाउचर श्रेणी जाँचें।",
+      "पुष्ट अवधि में ADW से जुड़े पोस्टमैट्रिक पोर्टल का उपयोग करें।"
     ]
   },
   "documents": {
     "en": [
-      "Community, final marks/degree, post-matric beneficiary proof and bank proof."
+      "Community certificate",
+      "Final year mark sheet or degree certificate",
+      "Post-matric scholarship beneficiary proof",
+      "Bank account details"
     ],
     "ta": [
-      "சமூகச் சான்று, இறுதி மதிப்பெண்/பட்டம், முந்தைய உதவித்தொகை ஆதாரம், வங்கிச் சான்று."
+      "சமூகச் சான்று",
+      "இறுதி மதிப்பெண்/பட்டச் சான்று",
+      "போஸ்ட் மெட்ரிக் பயனாளர் ஆதாரம்",
+      "வங்கி விவரம்"
     ],
     "hi": [
-      "समुदाय, अंतिम अंक/डिग्री, पूर्व छात्रवृत्ति लाभार्थी और बैंक प्रमाण."
+      "समुदाय प्रमाण",
+      "अंतिम अंकपत्र या डिग्री",
+      "पोस्टमैट्रिक लाभार्थी प्रमाण",
+      "बैंक विवरण"
     ]
   },
   "verification": {
@@ -1880,7 +1919,7 @@ const SCHEME_EXPANSION = [
     "ta": "சமூகம், முடித்த படிப்பு, மதிப்பெண்கள், முந்தைய உதவித்தொகை",
     "hi": "समुदाय, पूर्ण पाठ्यक्रम, अंक और पूर्व छात्रवृत्ति"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-adw-phd",
@@ -1909,24 +1948,39 @@ const SCHEME_EXPANSION = [
   },
   "apply": {
     "en": [
-      "Open the PhD application portal linked by the ADW department, complete registration with supervisor/institution verification and submit only during the announced intake."
+      "Confirm current PhD scheme notice, eligible research discipline and university/guide verification.",
+      "Open the PhD portal linked from the ADW page and apply during the announced cycle."
     ],
     "ta": [
-      "அதிகாரப்பூர்வ திட்டப் பக்கத்தைத் திறந்து இணைக்கப்பட்ட விண்ணப்பத் தளத்தில் உரிய பிரிவைத் தேர்வு செய்யுங்கள். உங்கள் கல்லூரி உதவித்தொகை அலுவலரிடம் நடப்பு காலம் மற்றும் நிறுவன சரிபார்ப்பை உறுதிசெய்யுங்கள்."
+      "நடப்பு முனைவர் அறிவிப்பு, ஆய்வுப் பிரிவு, பல்கலை/வழிகாட்டி சரிபார்ப்பு உறுதி.",
+      "ADW பக்க முனைவர் தளத்தில் அறிவிக்கப்பட்ட காலத்தில் விண்ணப்பிக்கவும்."
     ],
     "hi": [
-      "आधिकारिक योजना पृष्ठ खोलकर जुड़े आवेदन पोर्टल में संबंधित श्रेणी चुनें। संस्थान के छात्रवृत्ति अधिकारी से वर्तमान अवधि और सत्यापन जाँचें."
+      "वर्तमान पीएचडी सूचना, शोध विषय और विश्वविद्यालय/गाइड सत्यापन जाँचें।",
+      "ADW पृष्ठ से जुड़े पीएचडी पोर्टल पर घोषित अवधि में आवेदन करें।"
     ]
   },
   "documents": {
     "en": [
-      "PhD registration, community certificate, supervisor recommendation, income certificate and official ID/account proof."
+      "Full-time PhD registration certificate",
+      "Community certificate",
+      "Research guide recommendation letter",
+      "Parent/guardian income certificate",
+      "Bank details and Aadhaar for official application only"
     ],
     "ta": [
-      "முனைவர் பதிவு, சமூகச் சான்று, வழிகாட்டி பரிந்துரை, வருமானச் சான்று, அதிகாரப்பூர்வ அடையாள/கணக்குச் சான்று."
+      "முழுநேர முனைவர் பதிவுச் சான்று",
+      "சமூகச் சான்று",
+      "ஆய்வு வழிகாட்டி பரிந்துரை",
+      "பெற்றோர்/பாதுகாவலர் வருமானச் சான்று",
+      "அரசு விண்ணப்பத்திற்கு மட்டும் வங்கி விவரம்/ஆதார்"
     ],
     "hi": [
-      "पीएचडी पंजीकरण, समुदाय प्रमाणपत्र, पर्यवेक्षक अनुशंसा, आय प्रमाण और आधिकारिक पहचान/खाता प्रमाण."
+      "पूर्णकालिक पीएचडी पंजीकरण",
+      "समुदाय प्रमाण",
+      "शोध गाइड अनुशंसा",
+      "अभिभावक आय प्रमाण",
+      "केवल सरकारी आवेदन हेतु बैंक विवरण व आधार"
     ]
   },
   "verification": {
@@ -1934,7 +1988,7 @@ const SCHEME_EXPANSION = [
     "ta": "சமூகம், அங்கீகரிக்கப்பட்ட முழுநேர முனைவர் படிப்பு, வருமானம், தேர்வு",
     "hi": "समुदाय, मान्यता प्राप्त पूर्णकालिक पीएचडी, आय और चयन"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-cmchis",
