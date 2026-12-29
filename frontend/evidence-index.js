@@ -10486,5 +10486,110 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "பதிவு பெற்ற இறந்த தொழிலாளர், நியமனதாரர் அல்லது வாரிசு அல்லது சிறுவர் பாதுகாவலர், இயற்கை மரணம் அல்லது ஈமச்சடங்கு; வாரியமும் தேதி/காரணமும் அரசு உறுதி. JanMitraவில் தனிப்பட்ட இறப்பு விவரம் கேட்க வேண்டாம்.",
       "hi": "पंजीकृत मृत श्रमिक, नामित व्यक्ति या उत्तराधिकारी या नाबालिग संरक्षक, प्राकृतिक मृत्यु या अंत्येष्टि दावा; बोर्ड व कारण/तारीख सरकारी जाँच। JanMitra में निजी मृत्यु विवरण न दें।"
     }
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=6",
+    "section": "Sevana widow pension criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Widows, husbands missing over seven years, or women older than 50 deserted over seven years may qualify if not remarried; family income up to ₹1 lakh. Local authority verifies residence and exclusions.",
+      "ta": "மறுமணம் செய்யாத விதவை, ஏழு ஆண்டுகளுக்கு மேல் கணவர் காணாதவர் அல்லது 50 வயதுக்கு மேல் ஏழு ஆண்டுகளுக்கு மேல் கைவிடப்பட்டவர்; குடும்ப வருமானம் ₹1 லட்சம் வரை. வசிப்பு மற்றும் விலக்குகளை உள்ளாட்சி உறுதி செய்யும்.",
+      "hi": "पुनर्विवाह न करने वाली विधवा, सात वर्ष से अधिक लापता पति या 50 से अधिक आयु में सात वर्ष से अधिक परित्यक्त महिला; आय ₹1 लाख तक। निवास और अपवाद स्थानीय निकाय जाँचे।"
+    }
+  },
+  {
+    "scheme": "kl-disability-pension",
+    "id": "kl-disability-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=3",
+    "section": "Sevana disabled pension criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "No minimum age in Kerala route; disability proof, destitution and family income up to ₹1 lakh; official authority checks tax, assets, pension limits and exceptions.",
+      "ta": "கேரள வழியில் குறைந்தபட்ச வயதில்லை; மாற்றுத்திறன் சான்று, ஆதரவற்ற நிலை, குடும்ப வருமானம் ₹1 லட்சம் வரை; வரி, சொத்து, பிற ஓய்வூதியம் அரசு உறுதி.",
+      "hi": "केरल मार्ग में न्यूनतम आयु नहीं; दिव्यांगता प्रमाण, निराश्रित स्थिति और आय ₹1 लाख तक; कर, संपत्ति और पेंशन अपवाद आधिकारिक जाँच।"
+    }
+  },
+  {
+    "scheme": "kl-unmarried-women-pension",
+    "id": "kl-unmarried-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.welfarepension.lsgkerala.gov.in/fAQsEng.aspx?pentypeid=5",
+    "section": "Sevana unmarried women criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Unmarried women aged at least 50, family income ≤₹1 lakh, no income tax; permanent residence and pension/asset exceptions require government verification. Unmarried mothers can apply.",
+      "ta": "திருமணமாகாத 50 வயது அல்லது அதற்கு மேற்பட்ட பெண்கள்; குடும்ப வருமானம் ₹1 லட்சம் வரை, வருமான வரி இல்லை; நிரந்தர வசிப்பு, ஓய்வூதிய/சொத்து விதிவிலக்கு அரசு உறுதி. திருமணமாகாத தாய்மாரும் விண்ணப்பிக்கலாம்.",
+      "hi": "अविवाहित महिला 50 वर्ष या अधिक, आय ₹1 लाख तक और आयकर नहीं; स्थायी निवास, पेंशन/संपत्ति अपवाद जाँचें। अविवाहित माताएँ भी आवेदन कर सकती हैं।"
+    }
+  },
+  {
+    "scheme": "kl-agricultural-labour-pension",
+    "id": "kl-agri-labour-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=1",
+    "section": "Sevana agricultural labour criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age 60+, family income ≤₹1 lakh, at least ten years continuous Kerala residence, ten years qualifying agricultural labour under landowners and Kerala Agricultural Workers Welfare Fund membership. Plantation route is different.",
+      "ta": "60 வயதுக்கு மேல், குடும்ப வருமானம் ₹1 லட்சம் வரை, கேரளாவில் தொடர் 10 ஆண்டு வசிப்பு, நில உரிமையாளரிடம் 10 ஆண்டு விவசாயக் கூலி வேலை, கேரள விவசாயத் தொழிலாளர் நல நிதி உறுப்பினர். தோட்டத் தொழில் தனி வழி.",
+      "hi": "आयु 60+, आय ₹1 लाख तक, केरल में लगातार दस वर्ष, भूमिधर के अधीन दस वर्ष कृषि मजदूरी और कृषि श्रमिक कल्याण निधि सदस्यता। बागान मार्ग अलग है।"
+    }
+  },
+  {
+    "scheme": "tn-vetri-thozhil-munaivor",
+    "id": "vetri-enterprise-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tahdco.com/schemes-and-services/vetri-thozhil-munaivor/",
+    "section": "Eligibility and key facts",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "SC/ST applicant age 18–55, family income threshold ₹3 lakh and new trade/business. Headline says up to ₹3 lakh but details say less than; TAHDCO must confirm exact boundary and project/first-generation conditions.",
+      "ta": "ஆதிதிராவிடர்/பழங்குடியினர் 18–55 வயது, குடும்ப வருமான வரம்பு ₹3 லட்சம், புதிய தொழில். தலைப்பில் ₹3 லட்சம் வரை, விவரத்தில் குறைவாக என வேறுபாடு; TAHDCO உறுதி.",
+      "hi": "SC/ST आवेदक 18–55 वर्ष, आय सीमा ₹3 लाख, नया व्यवसाय। शीर्षक में ₹3 लाख तक और विवरण में कम लिखा है; सीमा और परियोजना TAHDCO जाँचे।"
+    }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Scholarship conditions 1–8",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC Tamil Nadu native, enrolled UG/PG at IIT/IIM/IIIT/NIT/Central University, annual family income ≤₹2.5 lakh. Selection may use Class XII marks and institutional endorsement; official reimbursement, not guaranteed.",
+      "ta": "BC/MBC/DNC, தமிழ்நாடு பூர்வீகம், IIT/IIM/IIIT/NIT/மத்திய பல்கலைக்கழக இளநிலை அல்லது முதுநிலை, குடும்ப வருமானம் ₹2.5 லட்சம் வரை. பிளஸ் டூ மதிப்பெண், நிறுவன ஒப்புதல் அடிப்படையில் தேர்வு.",
+      "hi": "BC/MBC/DNC तमिलनाडु मूल निवासी, IIT/IIM/IIIT/NIT/केंद्रीय विश्वविद्यालय में UG/PG, पारिवारिक आय ₹2.5 लाख तक; बारहवीं अंक और संस्था की अनुशंसा से चयन।"
+    }
+  },
+  {
+    "scheme": "tn-adw-welfare-hostels",
+    "id": "adw-hostel-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/hostel-admission",
+    "section": "Eligibility and admission",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Class IV through college; parental income ≤₹2.5 lakh. Distance over 5 km unless girl, lost parents or residing with guardian due to parents working elsewhere. Community percentages allocate seats (85/10/5), not a blanket exclusion. Institution certificate, IDs and committee selection apply.",
+      "ta": "நான்காம் வகுப்பு முதல் கல்லூரி வரை; பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை; 5 கி.மீ.க்கு மேல், மாணவிகள், பெற்றோர் இழந்தோர் அல்லது பெற்றோர் வேறு இடத்தில் பணிபுரிவதால் பாதுகாவலருடன் வாழ்வோர் விலக்கு. சமூக இட ஒதுக்கீடு 85/10/5; குழு தேர்வு.",
+      "hi": "कक्षा चार से कॉलेज, माता-पिता की आय ₹2.5 लाख तक; दूरी 5 किमी से अधिक, छात्राएँ, अनाथ या माता-पिता के अन्यत्र काम के कारण अभिभावक के साथ रहने वालों को छूट। समुदाय सीट अनुपात 85/10/5; समिति चयन।"
+    }
   }
 ];

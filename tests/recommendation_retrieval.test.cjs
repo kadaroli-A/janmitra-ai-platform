@@ -408,7 +408,7 @@ test('education and transport retrieval distinguishes closed intake, fee receipt
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.ok(rows.length>=4,id);assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-yasasvi-prematric-girls'].includes(id),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-bc-premier-institution','tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-yasasvi-prematric-girls'].includes(id),id);
  }
  assert.match(read('VERIFIED_SCHEMES["tn-bc-premier-institution"].description.en'),/30 Nov 2026 have passed.*15 Jan 2027/);
  assert.match(read('SCHEME_GUIDES["tn-bc-premier-institution"].documents.en.join(" ")'),/2021–22.*2026–27/);
@@ -472,15 +472,15 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('thirty-four newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('forty-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,34);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),103);
+ assert.equal(Object.keys(rules).length,41);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),110);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(sourceRows.length,id);assert.ok(scheme.verify.includes('sourceRules'),id);
-  const base={age:scheme.criteria.minAge||19,state:'Tamil Nadu',gender:'female',occupation:scheme.criteria.occupation?.[0]||'other',annualFamilyIncome:50000};
+  const base={age:scheme.criteria.minAge||19,state:scheme.criteria.state==='kerala'?'Kerala':'Tamil Nadu',gender:'female',occupation:scheme.criteria.occupation?.[0]||'other',annualFamilyIncome:50000};
   for(const lang of ['en','ta','hi']){
    const assess=p=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
    const omitted=assess(base);assert.equal(omitted.status,'need_more_info',id);assert.equal(omitted.eligible,false,id);
@@ -494,7 +494,7 @@ test('thirty-four newly screenable records require all stated facts, never treat
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
    const yes=assess({...base,...expected,...(id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:{})});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
-   assert.equal(assess({...base,...expected,state:'Kerala'}).status,id==='vidiyal-payanam'?'verify_official':'not_eligible',id);
+   assert.equal(assess({...base,...expected,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,id==='vidiyal-payanam'?'verify_official':'not_eligible',id);
   }
  }
  // Different income subjects do not become interchangeable; neither is gender nor age a substitute for class.
@@ -523,7 +523,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,81);
+ assert.equal(Object.keys(fields).length,94);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -691,5 +691,26 @@ test('board maternity and death claims distinguish member from spouse/heir and p
   assert.equal(a('tn-uwwb-family-pension',{...base,scopeBoardConstructionSpouse:'yes',scopeBoardOtherGovtPension:'yes'}).status,'not_eligible');
   assert.equal(a('tn-uwwb-funeral',{...base,boardMembership:'yes',scopeBoardHeirNominee:'yes',scopeBoardNaturalDeath:'yes'}).status,'need_more_info');
   assert.equal(a('tn-uwwb-funeral',{...base,scopeBoardDeceasedRegistered:'yes',scopeBoardHeirNominee:'yes',scopeBoardNaturalDeath:'yes'}).status,'verify_official');
+ }
+});
+
+test('regional pension and hostel questions distinguish household, parental and special exemptions',()=>{
+ const assess=(id,p,lang)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+ for(const lang of ['ta','en','hi']){
+  const base={state:'Kerala',age:65,gender:'female',annualFamilyIncome:100000,occupation:'retired',scopeKeralaTax:'no'};
+  const w={...base,scopeKeralaWidowRoute:'yes',scopeKeralaRemarried:'no'};
+  assert.equal(assess('kl-widow-pension',w,lang).status,'verify_official');
+  assert.equal(assess('kl-widow-pension',{...w,scopeKeralaRemarried:'yes'},lang).status,'not_eligible');
+  assert.equal(assess('kl-disability-pension',{...base,age:12,scopeKeralaDisabilityDoc:'yes',scopeDestitute:'yes'},lang).status,'verify_official');
+  assert.equal(assess('kl-agricultural-labour-pension',{...base,scopeKeralaResidence10:'yes',scopeKeralaFarmWork10:'yes',scopeKeralaFarmFund:'no'},lang).status,'not_eligible');
+  const host={state:'Tamil Nadu',occupation:'student',gender:'female',scopeHostelClassIVCollege:'yes',parentIncomeAtMost250k:'yes'};
+  assert.equal(assess('tn-adw-welfare-hostels',host,lang).status,'verify_official');
+  assert.equal(assess('tn-adw-welfare-hostels',{...host,parentIncomeAtMost250k:null,annualFamilyIncome:1},lang).status,'need_more_info');
+  assert.ok(assess('tn-adw-welfare-hostels',{...host,gender:'male'},lang).missing_fields.includes('scopeADWHostelDistance'));
+  assert.equal(assess('tn-adw-welfare-hostels',{...host,gender:'male',scopeADWHostelDistance:'yes'},lang).status,'verify_official');
+  assert.equal(assess('tn-adw-welfare-hostels',{...host,gender:'male',scopeADWHostelDistance:'no'},lang).status,'not_eligible');
+  const premier={...host,annualFamilyIncome:250000,bcCommunity:'yes',scopePremierNative:'yes',scopePremierUGPG:'yes',scopePremierOtherScholarship:'yes'};
+  assert.equal(assess('tn-bc-premier-institution',premier,lang).status,'not_eligible');
+  assert.equal(assess('tn-bc-premier-institution',{...premier,scopePremierOtherScholarship:'no'},lang).status,'verify_official');
  }
 });

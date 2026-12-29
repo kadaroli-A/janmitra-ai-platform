@@ -503,6 +503,13 @@ function checkEligibility(profile, scheme, lang) {
             check('scopeDisabilityPensionNow',k,value==='no',k&&value==='yes'?detailMismatch[lang]||detailMismatch.en:null);}
     }
 
+    if(scheme.id==='tn-adw-welfare-hostels' && scheme.scopedScreening && profile.scopeHostelClassIVCollege==='yes' && profile.parentIncomeAtMost250k==='yes'){
+        if(profile.gender!=='female'){
+            const value=profile.scopeADWHostelDistance,k=['yes','no'].includes(value);
+            check('scopeADWHostelDistance',k,value==='yes',k&&value==='no'?detailMismatch[lang]||detailMismatch.en:null);
+        }
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

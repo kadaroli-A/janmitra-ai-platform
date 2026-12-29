@@ -383,12 +383,12 @@ test('Dec 24 worker, ADW and irrigation guides cannot infer eligibility', () => 
     assert.match(read('SCHEME_GUIDES["tn-adw-occupational-tools"].documents.en[0]'),/training/);
 });
 
-test('TABCEDCO loans require verified scheme-specific criteria; hostel assistance stays browse-only', () => {
+test('TABCEDCO loans and ADW hostel require verified scheme-specific criteria', () => {
     const ids=['tn-tabcedco-individual','tn-tabcedco-group','tn-tabcedco-milch','tn-bc-welfare-hostels','tn-adw-welfare-hostels','tn-yasasvi-prematric-girls'];
     for(const id of ids) {
         for(const occupation of ['farmer','worker','student']) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:25,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,(id.startsWith('tn-tabcedco-')||id==='tn-yasasvi-prematric-girls')?'need_more_info':'catalog_only',id);
+            assert.equal(r.status,(id.startsWith('tn-tabcedco-')||['tn-yasasvi-prematric-girls','tn-adw-welfare-hostels'].includes(id))?'need_more_info':'catalog_only',id);
             assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }
@@ -732,5 +732,5 @@ test('Kerala pension category screening does not infer disability, widowhood or 
  assert.equal(check('kl-old-age-pension',{...base,state:'Tamil Nadu'}).status,'not_eligible');
  assert.equal(check('kl-old-age-pension',{...base,age:59}).status,'not_eligible');
  assert.equal(check('kl-old-age-pension',{...base,annualFamilyIncome:100001}).status,'not_eligible');
- for(const id of ['kl-widow-pension','kl-disability-pension','kl-unmarried-women-pension','kl-agricultural-labour-pension'])assert.equal(check(id,base).status,'catalog_only');
+ for(const id of ['kl-widow-pension','kl-disability-pension','kl-unmarried-women-pension','kl-agricultural-labour-pension']){assert.equal(check(id,base).status,'need_more_info');assert.equal(check(id,base).eligible,false);}
 });

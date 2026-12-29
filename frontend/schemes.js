@@ -2729,3 +2729,215 @@ Object.assign(SCOPED_RULE_SCHEMES,{
   }
 });
 for(const id of ["tn-uwwb-maternity", "tn-uwwb-family-pension", "tn-uwwb-funeral"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}
+
+// Verified regional pension and education/business screening. Official decisions remain external.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeKeralaTax": {
+    "label": {
+      "en": "Not an income-tax payer",
+      "ta": "வருமான வரி செலுத்தாதவர்",
+      "hi": "आयकरदाता नहीं"
+    },
+    "q": {
+      "en": "Do you pay income tax?",
+      "ta": "நீங்கள் வருமான வரி செலுத்துகிறீர்களா?",
+      "hi": "क्या आप आयकर देते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeKeralaWidowRoute": {
+    "label": {
+      "en": "Widow or specified missing/deserted spouse",
+      "ta": "விதவை அல்லது குறிப்பிட்ட துணைவர் நிலை",
+      "hi": "विधवा या निर्धारित लापता/परित्यक्त पति"
+    },
+    "q": {
+      "en": "Are you a widow, or has your husband been missing over seven years, or are you over 50 and deserted by your husband over seven years ago?",
+      "ta": "நீங்கள் விதவையா, அல்லது கணவர் ஏழு ஆண்டுகளுக்கு மேல் காணவில்லையா, அல்லது 50 வயதுக்கு மேல் இருந்து கணவர் ஏழு ஆண்டுகளுக்கு மேல் கைவிட்டாரா?",
+      "hi": "क्या आप विधवा हैं, या पति सात साल से अधिक लापता हैं, या आपकी उम्र 50 से अधिक है और पति ने सात साल से अधिक पहले छोड़ दिया है?"
+    },
+    "scoped": true
+  },
+  "scopeKeralaRemarried": {
+    "label": {
+      "en": "Not remarried",
+      "ta": "மறுமணம் செய்யாதவர்",
+      "hi": "पुनर्विवाह नहीं"
+    },
+    "q": {
+      "en": "Have you remarried?",
+      "ta": "நீங்கள் மறுமணம் செய்துள்ளீர்களா?",
+      "hi": "क्या आपने पुनर्विवाह किया है?"
+    },
+    "scoped": true
+  },
+  "scopeKeralaDisabilityDoc": {
+    "label": {
+      "en": "Official disability proof",
+      "ta": "அரசு மாற்றுத்திறன் சான்று",
+      "hi": "आधिकारिक दिव्यांगता प्रमाण"
+    },
+    "q": {
+      "en": "Do you have a medical disability certificate or a Kerala Social Security Mission disability ID?",
+      "ta": "மருத்துவ மாற்றுத்திறன் சான்று அல்லது கேரள சமூக பாதுகாப்பு மிஷன் மாற்றுத்திறன் அடையாள அட்டை உள்ளதா?",
+      "hi": "क्या आपके पास चिकित्सा दिव्यांगता प्रमाणपत्र या केरल सोशल सिक्योरिटी मिशन का दिव्यांगता पहचान पत्र है?"
+    },
+    "scoped": true
+  },
+  "scopeKeralaResidence10": {
+    "label": {
+      "en": "Ten years of continuous Kerala residence",
+      "ta": "தொடர்ந்து பத்து ஆண்டு கேரள வசிப்பு",
+      "hi": "केरल में लगातार दस वर्ष निवास"
+    },
+    "q": {
+      "en": "Have you lived continuously in Kerala for at least ten years?",
+      "ta": "நீங்கள் கேரளாவில் தொடர்ந்து குறைந்தது பத்து ஆண்டுகள் வசித்துள்ளீர்களா?",
+      "hi": "क्या आप केरल में लगातार कम से कम दस वर्ष रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeKeralaFarmWork10": {
+    "label": {
+      "en": "Ten years of qualifying agricultural labour",
+      "ta": "பத்து ஆண்டு விவசாயக் கூலி வேலை",
+      "hi": "दस वर्ष पात्र कृषि मजदूरी"
+    },
+    "q": {
+      "en": "Have you worked for a landowner as an agricultural labourer for at least ten years, outside plantation employment?",
+      "ta": "தோட்டத் தொழில் அல்லாமல் நில உரிமையாளரிடம் விவசாயக் கூலியாக குறைந்தது பத்து ஆண்டுகள் பணியாற்றியுள்ளீர்களா?",
+      "hi": "क्या आपने बागान रोजगार के अलावा किसी भूमिधर के यहाँ कम से कम दस वर्ष कृषि मजदूरी की है?"
+    },
+    "scoped": true
+  },
+  "scopeKeralaFarmFund": {
+    "label": {
+      "en": "Agricultural Workers Welfare Fund membership",
+      "ta": "விவசாயத் தொழிலாளர் நல நிதி உறுப்பினர்",
+      "hi": "कृषि श्रमिक कल्याण निधि सदस्यता"
+    },
+    "q": {
+      "en": "Are you a member of the Kerala Agricultural Workers Welfare Fund?",
+      "ta": "கேரள விவசாயத் தொழிலாளர் நல நிதியில் உறுப்பினரா?",
+      "hi": "क्या आप केरल कृषि श्रमिक कल्याण निधि के सदस्य हैं?"
+    },
+    "scoped": true
+  },
+  "scopeVetriBusiness": {
+    "label": {
+      "en": "Planning a business",
+      "ta": "தொழில் தொடங்கும் திட்டம்",
+      "hi": "व्यवसाय शुरू करने की योजना"
+    },
+    "q": {
+      "en": "Are you planning to start a trade or business with TAHDCO assistance?",
+      "ta": "TAHDCO உதவியுடன் தொழில் தொடங்கத் திட்டமிட்டுள்ளீர்களா?",
+      "hi": "क्या आप TAHDCO सहायता से व्यवसाय शुरू करने की योजना बना रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopePremierNative": {
+    "label": {
+      "en": "Tamil Nadu native",
+      "ta": "தமிழ்நாட்டைப் பூர்வீகமாகக் கொண்டவர்",
+      "hi": "तमिलनाडु के मूल निवासी"
+    },
+    "q": {
+      "en": "Are you a native of Tamil Nadu?",
+      "ta": "நீங்கள் தமிழ்நாட்டைப் பூர்வீகமாகக் கொண்டவரா?",
+      "hi": "क्या आप तमिलनाडु के मूल निवासी हैं?"
+    },
+    "scoped": true
+  },
+  "scopePremierOtherScholarship": {
+    "label": {
+      "en": "No other government education scholarship",
+      "ta": "பிற அரசு கல்வி உதவித்தொகை இல்லை",
+      "hi": "अन्य सरकारी शिक्षा छात्रवृत्ति नहीं"
+    },
+    "q": {
+      "en": "Are you receiving another Central or State Government education scholarship?",
+      "ta": "மத்திய அல்லது மாநில அரசின் வேறு கல்வி உதவித்தொகையைப் பெறுகிறீர்களா?",
+      "hi": "क्या आप केंद्र या राज्य सरकार की कोई अन्य शिक्षा छात्रवृत्ति ले रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopePremierUGPG": {
+    "label": {
+      "en": "UG or PG in listed central institution",
+      "ta": "குறிப்பிட்ட மத்திய நிறுவனத்தில் இளநிலை அல்லது முதுநிலை",
+      "hi": "सूचीबद्ध केंद्रीय संस्थान में UG या PG"
+    },
+    "q": {
+      "en": "Are you studying UG or PG at an IIT, IIM, IIIT, NIT, Central University or another listed Central Government institution?",
+      "ta": "IIT, IIM, IIIT, NIT, மத்திய பல்கலைக்கழகம் அல்லது பட்டியலிடப்பட்ட மத்திய அரசு நிறுவனத்தில் இளநிலை அல்லது முதுநிலை படிக்கிறீர்களா?",
+      "hi": "क्या आप IIT, IIM, IIIT, NIT, केंद्रीय विश्वविद्यालय या सूचीबद्ध अन्य केंद्रीय सरकारी संस्थान में UG या PG पढ़ रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeHostelClassIVCollege": {
+    "label": {
+      "en": "Class IV through college",
+      "ta": "நான்காம் வகுப்பு முதல் கல்லூரி வரை",
+      "hi": "कक्षा चार से कॉलेज तक"
+    },
+    "q": {
+      "en": "Are you studying in Class IV or above, through college?",
+      "ta": "நான்காம் வகுப்பு முதல் கல்லூரி வரையிலான படிப்பில் உள்ளீர்களா?",
+      "hi": "क्या आप कक्षा चार से कॉलेज स्तर तक पढ़ रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeADWHostelDistance": {
+    "label": {
+      "en": "Distance over 5 km or official exemption",
+      "ta": "5 கி.மீ.க்கு மேல் அல்லது அரசு விலக்கு",
+      "hi": "5 किमी से अधिक दूरी या अधिकृत छूट"
+    },
+    "q": {
+      "en": "Is your home more than 5 km from your institution, or are you a girl student, have lost your parents, or live with a guardian because your parents work elsewhere?",
+      "ta": "வீடு கல்வி நிறுவனத்திலிருந்து 5 கி.மீ.க்கு மேல் உள்ளதா, அல்லது மாணவியா, பெற்றோரை இழந்தவரா, அல்லது பெற்றோர் வேறிடத்தில் பணிபுரிவதால் பாதுகாவலருடன் வாழ்கிறீர்களா?",
+      "hi": "क्या घर संस्थान से 5 किमी से अधिक दूर है, या आप छात्रा हैं, माता-पिता नहीं रहे, या माता-पिता अन्य जगह काम करते हैं और आप अभिभावक के साथ रहते हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "kl-widow-pension": {
+    "scopeKeralaWidowRoute": "yes",
+    "scopeKeralaRemarried": "no",
+    "scopeKeralaTax": "no"
+  },
+  "kl-disability-pension": {
+    "scopeKeralaDisabilityDoc": "yes",
+    "scopeDestitute": "yes",
+    "scopeKeralaTax": "no"
+  },
+  "kl-unmarried-women-pension": {
+    "scopeUnmarried": "yes",
+    "scopeKeralaTax": "no"
+  },
+  "kl-agricultural-labour-pension": {
+    "scopeKeralaResidence10": "yes",
+    "scopeKeralaFarmWork10": "yes",
+    "scopeKeralaFarmFund": "yes",
+    "scopeKeralaTax": "no"
+  },
+  "tn-vetri-thozhil-munaivor": {
+    "scopeSCST": "yes",
+    "scopeVetriBusiness": "yes"
+  },
+  "tn-bc-premier-institution": {
+    "bcCommunity": "yes",
+    "scopePremierNative": "yes",
+    "scopePremierUGPG": "yes",
+    "scopePremierOtherScholarship": "no"
+  },
+  "tn-adw-welfare-hostels": {
+    "scopeHostelClassIVCollege": "yes",
+    "parentIncomeAtMost250k": "yes"
+  }
+});
+for(const id of ["kl-widow-pension", "kl-disability-pension", "kl-unmarried-women-pension", "kl-agricultural-labour-pension", "tn-vetri-thozhil-munaivor", "tn-bc-premier-institution", "tn-adw-welfare-hostels"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}
+VERIFIED_SCHEMES["tn-adw-welfare-hostels"].criteria={state:"tamil_nadu"};
+VERIFIED_SCHEMES["tn-adw-welfare-hostels"].description={"en": "Class IV through college, parental income up to ₹2.5 lakh. Over 5 km distance except girl students, students who lost parents or live with a guardian because parents work elsewhere; official community allocation and vacancies apply.", "ta": "நான்காம் வகுப்பு முதல் கல்லூரி வரை; பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை. 5 கி.மீ.க்கு மேல்; மாணவிகள், பெற்றோர் இழந்தோர், பெற்றோர் வேறிடத்தில் பணிபுரிவதால் பாதுகாவலருடன் வாழ்வோருக்கு விலக்கு. அரசு இட ஒதுக்கீடு, காலியிடம் பொருந்தும்.", "hi": "कक्षा चार से कॉलेज, माता-पिता की आय ₹2.5 लाख तक। दूरी 5 किमी से अधिक; छात्राएँ, माता-पिता खो चुके या उनके अन्यत्र काम के कारण अभिभावक के साथ रहने वालों को छूट। आधिकारिक सीट आवंटन व रिक्तियाँ लागू।"};
