@@ -4416,36 +4416,48 @@ SCHEME_GUIDES["tn-vetri-illatharasi-home-garden"] = {
 
 SCHEME_GUIDES["tn-micro-irrigation"] = {
   "sourceUrl": "https://www.tnhorticulture.tn.gov.in/",
-  "documentsSourceUrl": "https://tnhorticulture.tn.gov.in/",
-  "documentsSourceSection": "Horticulture public MIMIS application link",
-  "documentsChecked": "2026-12-29",
-  "documentEvidence": "partial",
+  "documentsSourceUrl": "https://krishnagiri.nic.in/scheme/pradhan-mantri-krishi-sinchayee-yojana/",
+  "documentsSourceSection": "Krishnagiri district PMKSY How To Apply checklist; confirm current district/component requirements",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "published",
   "documents": {
     "en": [
-      "Use the official Micro Irrigation (MIMIS) link or local horticulture/agriculture office and confirm land or registered lease records, irrigation source, farmer category and crop. No full current general-application checklist is established by the charter; get exact list before purchase."
+      "Krishnagiri district published checklist: Chitta and Adangal (land/cultivation records), FMB sketch and Aadhaar.",
+      "Three passport-size photographs.",
+      "Soil and water test reports for cultivation-related components.",
+      "Small and marginal farmers: SF/MF certificate, if claiming that category.",
+      "Lessee: water and land lease documents (Krishnagiri checklist specifies registered seven-year lease). Confirm current district/component requirements with the officer before purchase."
     ],
     "ta": [
-      "அரசு நுண்ணீர்ப் பாசனம் MIMIS இணைப்பு அல்லது உள்ளூர் தோட்டக்கலை/வேளாண் அலுவலகம்; நில/பதிவு குத்தகை, நீர் மூலம், விவசாயி வகை, பயிர் உறுதி. சாசனம் முழு நடப்பு மனு ஆவணப் பட்டியல் தரவில்லை; வாங்குமுன் பெறுங்கள்."
+      "கிருஷ்ணகிரி மாவட்ட அரசு பட்டியல்: சிட்டா, அடங்கல், நில அளவை வரைபடம் (FMB), ஆதார்.",
+      "பாஸ்போர்ட் அளவு புகைப்படங்கள் மூன்று.",
+      "சாகுபடி தொடர்பான இனங்களுக்கு மண், நீர் பரிசோதனை அறிக்கை.",
+      "சிறு/குறு விவசாயி மானிய வகை கோரினால் சிறு/குறு விவசாயி சான்று.",
+      "குத்தகை விவசாயி: நீர் மற்றும் நிலக் குத்தகை ஆவணம் (கிருஷ்ணகிரி பட்டியலில் ஏழு ஆண்டு பதிவு குத்தகை). வாங்குமுன் இப்போதைய மாவட்ட/இன விதிகளை அலுவலரிடம் உறுதிசெய்யுங்கள்."
     ],
     "hi": [
-      "आधिकारिक MIMIS लिंक या स्थानीय बागवानी/कृषि कार्यालय से भूमि/पंजीकृत पट्टा, जल स्रोत, किसान श्रेणी व फसल जाँचें। चार्टर पूरी वर्तमान आवेदन सूची नहीं देता; खरीद से पहले लें।"
+      "कृष्णागिरि जिला प्रकाशित सूची: चिट्टा, अडंगल, भूमि माप नक्शा (FMB) और आधार।",
+      "तीन पासपोर्ट आकार के फोटो।",
+      "खेती संबंधी घटकों के लिए मिट्टी व जल परीक्षण रिपोर्ट।",
+      "लघु/सीमांत किसान श्रेणी का लाभ लेने के लिए SF/MF प्रमाणपत्र।",
+      "पट्टेदार: जल व भूमि पट्टा रिकॉर्ड (कृष्णागिरि सूची में सात वर्ष का पंजीकृत पट्टा)। खरीद से पहले वर्तमान जिला/घटक की शर्तें अधिकारी से जाँचें।"
     ]
   },
   "apply": {
     "en": [
       "Open the department site and choose the MIMIS micro-irrigation application.",
       "Ask the block agriculture or horticulture officer about crop, water source and current subsidy allocation before applying.",
-      "Use the official Micro Irrigation (MIMIS) link or local horticulture/agriculture office and confirm land or registered lease records, irrigation source, farmer category and crop. No full current general-application checklist is established by the charter; get exact list before purchase."
+      "Carry the published district checklist to the Assistant Director of Horticulture; verify applicable documents and approval before purchasing equipment."
     ],
     "ta": [
       "துறை இணையதளத்தில் MIMIS நுண்ணீர் பாசன விண்ணப்பத்தைத் தேர்வு செய்யுங்கள்.",
       "பயிர், நீர் வசதி, நடப்பு மானிய ஒதுக்கீடு குறித்து வட்டார வேளாண் அல்லது தோட்டக்கலை அலுவலரிடம் உறுதிசெய்யுங்கள்.",
-      "அரசு நுண்ணீர்ப் பாசனம் MIMIS இணைப்பு அல்லது உள்ளூர் தோட்டக்கலை/வேளாண் அலுவலகம்; நில/பதிவு குத்தகை, நீர் மூலம், விவசாயி வகை, பயிர் உறுதி. சாசனம் முழு நடப்பு மனு ஆவணப் பட்டியல் தரவில்லை; வாங்குமுன் பெறுங்கள்."
+      "மாவட்ட அரசுப் பட்டியலிலுள்ள ஆவணங்களுடன் தோட்டக்கலை உதவி இயக்குநரை அணுகி, கருவி வாங்குமுன் உரிய ஆவணமும் அனுமதியும் உறுதிசெய்யுங்கள்."
     ],
     "hi": [
       "विभाग की वेबसाइट से MIMIS सूक्ष्म सिंचाई आवेदन चुनें।",
       "आवेदन से पहले फसल, जल स्रोत और वर्तमान आवंटन ब्लॉक कृषि या उद्यान अधिकारी से जाँचें।",
-      "आधिकारिक MIMIS लिंक या स्थानीय बागवानी/कृषि कार्यालय से भूमि/पंजीकृत पट्टा, जल स्रोत, किसान श्रेणी व फसल जाँचें। चार्टर पूरी वर्तमान आवेदन सूची नहीं देता; खरीद से पहले लें।"
+      "प्रकाशित जिला सूची लेकर सहायक बागवानी निदेशक से मिलें; उपकरण खरीदने से पहले लागू दस्तावेज व स्वीकृति जाँचें।"
     ]
   }
 };

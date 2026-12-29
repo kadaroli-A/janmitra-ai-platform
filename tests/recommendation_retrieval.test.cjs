@@ -771,8 +771,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),104);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),69);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),105);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),68);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1257,4 +1257,13 @@ test('PMFBY accepts tenant or sharecropper interest, requires notified crop and 
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["pm-fasal-bima"][0].kind'),'page');
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["pm-fasal-bima"][0].url'),'https://pmfby.gov.in/lms/');
  assert.match(read('OFFICIAL_APPLICATION_VIDEOS["pm-fasal-bima"][0].scope.en'),/direct media playback not verified/);
+});
+
+
+test('PDMC published district checklist and PMFBY local crop docs remain distinct',()=>{
+ const g=read('SCHEME_GUIDES["tn-micro-irrigation"]');
+ assert.equal(g.documentEvidence,'published');assert.match(g.documentsSourceUrl,/krishnagiri\.nic\.in/);
+ assert.match(g.documents.en.join(' '),/FMB sketch/);assert.match(g.documents.en.join(' '),/seven-year lease/);assert.match(g.documents.en.join(' '),/current district/);
+ const crop=read('SCHEME_GUIDES["pm-fasal-bima"]');assert.equal(crop.documentEvidence,'partial');
+ const r=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="pmfby-erode-docs")');assert.match(r.url,/erode\.nic\.in/);assert.match(r.summary.en,/not a universal national list/);
 });

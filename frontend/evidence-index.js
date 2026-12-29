@@ -11786,7 +11786,10 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "PIB 29 Aug 2026 confirms insurable interest, state-accepted land/tenure/sowing evidence, notified crop/area and enrolment timeframe. Insurer must verify specific crop, plot, season, premium, policy/duplicate status and current state rules; matching conditions does not mean the crop is insured or a claim is approved. Loan is not an eligibility requirement; opt-in/out and existing coverage should be checked with bank.",
       "ta": "29 ஆகஸ்ட் 2026 PIB: பயிரில் பொருளாதார இழப்பு உரிமை, மாநிலம் ஏற்கும் நில/குத்தகை/விதைப்பு ஆதாரம், அறிவிக்கப்பட்ட பயிர்/பகுதி, பதிவுக் காலம். பயிர், நிலம், பருவம், பிரீமியம், பாலிசி/இரட்டைப் பதிவு, நடப்பு விதி காப்பீட்டாளர் உறுதி; தகுதி பொருந்துவது காப்பீடு/கோரிக்கை ஒப்புதல் அல்ல. கடன் கட்டாயத் தகுதி இல்லை; வங்கியில் தேர்வு/பதிவு உறுதி.",
       "hi": "29 अगस्त 2026 PIB: आर्थिक बीमा हित, राज्य-मान्य भूमि/किराया/बुवाई प्रमाण, अधिसूचित फसल/क्षेत्र व नामांकन अवधि। बीमाकर्ता फसल, भूमि, मौसम, प्रीमियम, पॉलिसी/दोहरा आवेदन और वर्तमान राज्य नियम जाँचे। मानदंड का मेल बीमा या दावा मंजूरी नहीं। ऋण अनिवार्य नहीं; बैंक से विकल्प/मौजूदा कवरेज जाँचें।"
-    }
+    },
+    "preferredTopics": [
+      "eligibility"
+    ]
   },
   {
     "scheme": "pm-fasal-bima",
@@ -11817,7 +11820,10 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Current notified crop, plot/land record and crop area; tenant/sharecropper: applicable state-accepted tenancy, cultivation or other proof (ownership is not universally required); Sowing certificate or self-declaration of intended crop as permitted by the current state notification; Official registration identity (Aadhaar or applicable enrolment proof under guidelines), mobile and bank passbook/IFSC; give numbers only to the official bank/CSC/portal; Current premium and enrolment receipt; verify crop, area, season, insurer and deadline. The detailed list and identity alternatives depend on state notification; no universal complete current checklist.",
       "ta": "நடப்பு அறிவித்த பயிர், நிலப் பதிவு/பரப்பு; குத்தகை/பங்குச் சாகுபடிக்கு மாநிலம் ஏற்கும் குத்தகை, சாகுபடி அல்லது பிற சான்று (நில உரிமை எல்லோருக்கும் கட்டாயமல்ல); நடப்பு மாநில அறிவிப்பின்படி விதைத்த சான்று அல்லது விதைக்க உள்ள பயிர் சுய உறுதி; அரசு பதிவுக்கான அடையாளம் (வழிகாட்டிப்படி ஆதார்/பொருந்தும் பதிவுச் சான்று), கைபேசி, வங்கி புத்தகம்/IFSC; எண்களை அரசு வங்கி/CSC/தளத்தில் மட்டும் அளிக்கவும்; நடப்பு பிரீமியம், பதிவுச் ரசீது; பயிர், பரப்பு, பருவம், காப்பீட்டாளர், கடைசி நாள் உறுதி. முழுப் பட்டியல், மாற்று ID மாநில அறிவிப்பைப் பொறுத்தது.",
       "hi": "वर्तमान अधिसूचित फसल, भूमि रिकॉर्ड/क्षेत्रफल; किरायेदार/बटाईदार के लिए राज्य-मान्य किराया, खेती या अन्य प्रमाण (सभी को स्वामित्व अनिवार्य नहीं); राज्य अधिसूचना के अनुसार बुवाई प्रमाण या प्रस्तावित फसल की स्वघोषणा; सरकारी पहचान (निर्देश अनुसार आधार/लागू नामांकन प्रमाण), मोबाइल व बैंक पासबुक/IFSC; नंबर केवल सरकारी बैंक/CSC/पोर्टल में दें; वर्तमान प्रीमियम व पंजीकरण रसीद; फसल, क्षेत्र, मौसम, बीमाकर्ता व अंतिम तिथि जाँचें। पूरा दस्तावेज सूची व पहचान विकल्प राज्य अधिसूचना पर निर्भर।"
-    }
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   },
   {
     "scheme": "pm-fasal-bima",
@@ -11848,6 +11854,56 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Official LMS lists a Hindi NCIP farmer self-enrolment course and a step-by-step PMFBY mobile app tutorial. The course page may require registration/login; direct media playback has not been verified. Check current notification and apply via official Farmer Corner, not a training course as the actual submission.",
       "ta": "அரசு LMS-ல் இந்தி NCIP விவசாயி சுய பதிவு பாடம் மற்றும் PMFBY கைபேசி செயலி படிப்படியான வழிகாட்டி உள்ளது. பாடத்திற்கு பதிவு/உள்நுழைவு தேவைப்படலாம்; நேரடி வீடியோ இயக்கம் உறுதி இல்லை. நடப்பு அறிவிப்பு உறுதி செய்து அரசு Farmer Corner வழி உண்மையான விண்ணப்பம்; பயிற்சி பாடம் விண்ணப்பம் அல்ல.",
       "hi": "सरकारी LMS में हिन्दी NCIP किसान स्वयं-नामांकन पाठ्यक्रम और PMFBY मोबाइल ऐप चरणबद्ध ट्यूटोरियल है। पाठ्यक्रम में पंजीकरण/लॉगिन लग सकता है; प्रत्यक्ष वीडियो प्लेबैक पुष्ट नहीं। वर्तमान अधिसूचना जाँचें और सरकारी Farmer Corner से वास्तविक आवेदन करें, प्रशिक्षण को आवेदन न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-micro-irrigation",
+    "id": "pdmc-docs-krishnagiri",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://krishnagiri.nic.in/scheme/pradhan-mantri-krishi-sinchayee-yojana/",
+    "section": "Krishnagiri district PMKSY How To Apply checklist; confirm current district/component requirements",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Krishnagiri district published checklist: Chitta and Adangal (land/cultivation records), FMB sketch and Aadhaar.; Three passport-size photographs.; Soil and water test reports for cultivation-related components.; Small and marginal farmers: SF/MF certificate, if claiming that category.; Lessee: water and land lease documents (Krishnagiri checklist specifies registered seven-year lease). Confirm current district/component requirements with the officer before purchase.",
+      "ta": "கிருஷ்ணகிரி மாவட்ட அரசு பட்டியல்: சிட்டா, அடங்கல், நில அளவை வரைபடம் (FMB), ஆதார்.; பாஸ்போர்ட் அளவு புகைப்படங்கள் மூன்று.; சாகுபடி தொடர்பான இனங்களுக்கு மண், நீர் பரிசோதனை அறிக்கை.; சிறு/குறு விவசாயி மானிய வகை கோரினால் சிறு/குறு விவசாயி சான்று.; குத்தகை விவசாயி: நீர் மற்றும் நிலக் குத்தகை ஆவணம் (கிருஷ்ணகிரி பட்டியலில் ஏழு ஆண்டு பதிவு குத்தகை). வாங்குமுன் இப்போதைய மாவட்ட/இன விதிகளை அலுவலரிடம் உறுதிசெய்யுங்கள்.",
+      "hi": "कृष्णागिरि जिला प्रकाशित सूची: चिट्टा, अडंगल, भूमि माप नक्शा (FMB) और आधार।; तीन पासपोर्ट आकार के फोटो।; खेती संबंधी घटकों के लिए मिट्टी व जल परीक्षण रिपोर्ट।; लघु/सीमांत किसान श्रेणी का लाभ लेने के लिए SF/MF प्रमाणपत्र।; पट्टेदार: जल व भूमि पट्टा रिकॉर्ड (कृष्णागिरि सूची में सात वर्ष का पंजीकृत पट्टा)। खरीद से पहले वर्तमान जिला/घटक की शर्तें अधिकारी से जाँचें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-micro-irrigation",
+    "id": "pdmc-docs-tiruvarur",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tiruvarur.nic.in/farmers-to-get-up-to-100-micro-irrigation-water-management-subsidies-in-our-district/",
+    "section": "Tiruvarur district current notice, registration route",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Tiruvarur district notice directs eligible farmers with Chitta, Adangal and Aadhaar to their block Assistant Director of Agriculture. This is the district notice, not an exhaustive statewide checklist.",
+      "ta": "திருவாரூர் மாவட்ட அறிவிப்பில் தகுதியான விவசாயி சிட்டா, அடங்கல், ஆதாருடன் வட்டார வேளாண்மை உதவி இயக்குநரை அணுக வேண்டும். மாநில முழுப் பட்டியல் எனக் கருத வேண்டாம்.",
+      "hi": "तिरुवारूर जिला सूचना में पात्र किसान चिट्टा, अडंगल, आधार लेकर ब्लॉक सहायक कृषि निदेशक जाएँ। यह जिले की सूचना है, पूरे राज्य की पूर्ण सूची नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-fasal-bima",
+    "id": "pmfby-erode-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://erode.nic.in/departments/agriculture/",
+    "section": "Erode district agriculture department: crop insurance registration",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Erode district guidance lists Aadhaar, Adangal/Chitta, bank passbook, registration form and proposal form; enrol at authorised cooperative/commercial banks or CSC. This is a Tamil Nadu district example, not a universal national list. Check current local crop notification and accepted tenancy proof.",
+      "ta": "ஈரோடு மாவட்ட பயிர்க் காப்பீட்டுப் பதிவுக்கு ஆதார், அடங்கல்/சிட்டா, வங்கிப் புத்தகம், பதிவுப் படிவம், முன்மொழிவுப் படிவம். அங்கீகரித்த கூட்டுறவு/வணிக வங்கி அல்லது CSC. இது மாவட்ட உதாரணம்; நாடு முழுப் பட்டியல் அல்ல. நடப்பு பயிர் அறிவிப்பு, குத்தகை ஆதாரத்தை உறுதி செய்யுங்கள்.",
+      "hi": "ईरोड जिला फसल बीमा नामांकन सूची में आधार, अडंगल/चिट्टा, बैंक पासबुक, पंजीकरण व प्रस्ताव फॉर्म हैं; अधिकृत सहकारी/वाणिज्यिक बैंक या CSC से आवेदन करें। यह तमिलनाडु जिले का उदाहरण है, राष्ट्रीय सूची नहीं। वर्तमान फसल अधिसूचना व पट्टा प्रमाण जाँचें।"
     }
   }
 ];
