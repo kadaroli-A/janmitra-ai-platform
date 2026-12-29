@@ -5638,3 +5638,231 @@ Object.assign(SCHEME_GUIDES, {
     }
   }
 });
+
+// Explicit source status for remaining twenty previously unlabelled checklists.
+for(const [id,verified] of Object.entries({
+  "vetri-laptop": {
+    "documentsSourceUrl": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=1",
+    "documentsSourceSection": "Release 1008; institution-led verification",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29"
+  },
+  "magalir-urimai": {
+    "documentsSourceUrl": "https://www.stationeryprinting.tn.gov.in/extraordinary/2023/284_Ex_II_1_2023.pdf#page=1",
+    "documentsSourceSection": "Aadhaar notification; not new-application checklist",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Official Aadhaar identity or accepted authentication alternative under the notification",
+        "Ask current camp/centre about family-card, household and bank proof for the applicable route; the status service is not a fresh application"
+      ],
+      "ta": [
+        "அறிவிப்பின்படி அரசு ஆதார் அடையாளம் அல்லது ஏற்கப்படும் மாற்று அங்கீகாரம்",
+        "பொருந்தும் குடும்ப அட்டை, குடும்பம், வங்கிப் பதிவு நடப்பு மையத்தில் கேளுங்கள்; நிலைச் சேவை புதிய மனு அல்ல"
+      ],
+      "hi": [
+        "अधिसूचना के अनुसार आधिकारिक आधार पहचान या अनुमत प्रमाणीकरण विकल्प",
+        "वर्तमान केंद्र में परिवार कार्ड, घरेलू और बैंक प्रमाण पूछें; स्थिति सेवा नया आवेदन नहीं"
+      ]
+    }
+  },
+  "tn-first-graduate": {
+    "documentsSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1782887713932#page=11",
+    "documentsSourceSection": "TNEA §7.2 and e-Sevai REV-104",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29"
+  },
+  "pm-kisan": {
+    "documentsSourceUrl": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf#page=8",
+    "documentsSourceSection": "Operational guidelines §§6, 9 and current registration",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Aadhaar and official e-KYC (do not enter identifiers in JanMitra)",
+        "State land ownership record and exclusion self-declaration for official verification",
+        "Bank account and IFSC; complete Aadhaar/DBT linkage as prescribed",
+        "Check whether the current registration portal requires a Farmer ID in your state"
+      ],
+      "ta": [
+        "அரசு ஆதார், e-KYC (JanMitraவில் எண்கள் வேண்டாம்)",
+        "மாநில நில உரிமைப் பதிவு, விலக்கு உறுதிமொழி",
+        "வங்கி, IFSC; பொருந்தும் ஆதார்/DBT இணைப்பு",
+        "உங்கள் மாநிலத்தில் Farmer ID தேவைப்படுகிறதா நடப்புப் பதிவுத் தளத்தில் பாருங்கள்"
+      ],
+      "hi": [
+        "आधिकारिक आधार व e-KYC (JanMitra में पहचान संख्या नहीं)",
+        "राज्य भूमि रिकॉर्ड और अपात्रता स्वघोषणा",
+        "बैंक खाता व IFSC, निर्धारित आधार/DBT लिंक",
+        "वर्तमान पंजीकरण में राज्य का Farmer ID आवश्यक है या नहीं जाँचें"
+      ]
+    }
+  },
+  "tn-aicte-tfw": {
+    "documentsSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023#page=12",
+    "documentsSourceSection": "TNEA 2026 §§7.3, 8–9; current cycle verification",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-govt-school-75-fee-waiver": {
+    "documentsSourceUrl": "https://dte.tn.gov.in/reservation-scheme",
+    "documentsSourceSection": "DTE engineering 7.5% criteria; no complete upload list",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-ignwps": {
+    "documentsSourceUrl": "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+    "documentsSourceSection": "Related state widow service row 84; exact national route not verified",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-igndaps": {
+    "documentsSourceUrl": "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+    "documentsSourceSection": "Related state disability pension row 88; exact national route not verified",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-uwwb-higher-education": {
+    "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+    "documentsSourceSection": "SOP 3 Higher Education and common claim uploads",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-uwwb-maternity": {
+    "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+    "documentsSourceSection": "SOP 5 Maternity and common claim uploads",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-uwwb-spectacles": {
+    "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+    "documentsSourceSection": "SOP 6 Spectacles and common claim uploads",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-uwwb-pension": {
+    "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+    "documentsSourceSection": "SOP 7 Pension and common claim uploads",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Original board registration card and family card",
+        "First and last bank passbook pages showing last six months of transactions and MICR",
+        "Aadhaar for official portal only; verify age in board record",
+        "Government medical officer certificate is for the separate construction disability pension route, not ordinary old-age pension"
+      ],
+      "ta": [
+        "அசல் வாரிய உறுப்பினர் அட்டை, குடும்ப அட்டை",
+        "வங்கிப் புத்தக முதல்/இறுதிப் பக்கம், ஆறு மாதப் பரிவர்த்தனை, MICR",
+        "அரசுத் தளத்தில் மட்டும் ஆதார்; வாரிய வயதுப் பதிவை உறுதி",
+        "அரசு மருத்துவர் சான்று தனி கட்டுமான முடக்க ஓய்வூதியத்துக்கு, சாதாரண முதியோர் ஓய்வூதியத்துக்கு அல்ல"
+      ],
+      "hi": [
+        "मूल बोर्ड कार्ड व राशन कार्ड",
+        "पासबुक पहला/अंतिम पृष्ठ, छह माह लेनदेन और MICR",
+        "आधार केवल सरकारी पोर्टल में; बोर्ड आयु रिकॉर्ड जाँचें",
+        "सरकारी चिकित्सक प्रमाण अलग निर्माण दिव्यांग पेंशन हेतु, सामान्य वृद्धावस्था हेतु नहीं"
+      ]
+    }
+  },
+  "tn-disability-bus-concession": {
+    "documentsSourceUrl": "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/261015114#page=2",
+    "documentsSourceSection": "27 Oct 2026 revised GO summary; journey and certificate conditions",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "For revised benchmark disability free-travel route, carry UDID proving disability at least 40%",
+        "Confirm covered bus type, route/distance and attendant conditions with transport or disability welfare office",
+        "Older concession certificate requirements may differ; do not assume blanket free travel"
+      ],
+      "ta": [
+        "திருத்தப்பட்ட இலவசப் பயண வழிக்கு 40% அல்லது அதற்கு மேற்பட்ட மாற்றுத்திறன் UDID அட்டை",
+        "பஸ் வகை, பாதை/தூரம் மற்றும் உதவியாளர் விதி போக்குவரத்து அல்லது மாற்றுத்திறன் நல அலுவலகத்தில் உறுதி",
+        "பழைய சலுகைச் சான்று விதி மாறலாம்; எல்லா பஸ்ஸும் இலவசம் எனக் கருத வேண்டாம்"
+      ],
+      "hi": [
+        "संशोधित निःशुल्क यात्रा में कम से कम 40% दिव्यांगता की UDID",
+        "बस प्रकार, मार्ग/दूरी व सहायक की शर्तें परिवहन या दिव्यांग कल्याण कार्यालय से जाँचें",
+        "पुराने रियायत प्रमाण अलग हो सकते हैं; सभी बसें मुफ्त न मानें"
+      ]
+    }
+  },
+  "tn-uwwb-family-pension": {
+    "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+    "documentsSourceSection": "SOP 8 Construction Board Family Pension and common uploads",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-uwwb-funeral": {
+    "documentsSourceUrl": "https://tnuwwb.tn.gov.in/claims/login",
+    "documentsSourceSection": "SOP 9 Natural Death / Funeral and common uploads",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29"
+  },
+  "pm-shram-yogi-maandhan": {
+    "documentsSourceUrl": "https://www.labour.gov.in/static/uploads/2025/06/2e7e01b90e6358cb82f396615fc87a94.pdf#page=3",
+    "documentsSourceSection": "Documents and enrolment p.3",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Aadhaar for official enrolment",
+        "Savings/Jan Dhan account details with IFSC",
+        "Mobile number for the official CSC/enrolment route; never share identifiers in JanMitra"
+      ],
+      "ta": [
+        "அரசுப் பதிவுக்கு ஆதார்",
+        "சேமிப்பு/Jan Dhan வங்கிப் பதிவு, IFSC",
+        "அரசு CSC/பதிவுக்கு கைப்பேசி; JanMitraவில் அடையாள எண்கள் வேண்டாம்"
+      ],
+      "hi": [
+        "आधिकारिक नामांकन हेतु आधार",
+        "बचत/जन धन खाता व IFSC",
+        "सरकारी CSC/नामांकन हेतु मोबाइल; JanMitra में पहचान संख्या नहीं"
+      ]
+    }
+  },
+  "e-shram-registration": {
+    "documentsSourceUrl": "https://eshram.gov.in/faqs",
+    "documentsSourceSection": "FAQ 12,14,28; registration versus linked benefits",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-nhis-employee-2026": {
+    "documentsSourceUrl": "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
+    "documentsSourceSection": "Employee section G.O.122 and employee ID certificate",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29"
+  },
+  "tn-nhis-pensioner-2026": {
+    "documentsSourceUrl": "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
+    "documentsSourceSection": "Pensioner section G.O.123 and certificate/option form",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29"
+  },
+  "nps-traders-maandhan": {
+    "documentsSourceUrl": "https://dtnbwed.cbwe.gov.in/images/upload/Schemes-and-Programmes-for-unorganised-sector-workers_68K8.pdf#page=17",
+    "documentsSourceSection": "Traders scheme handbook p.17",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Aadhaar, own savings account with IFSC and mobile for official enrolment",
+        "Annual turnover self-declaration; guide says GSTIN only when turnover exceeds ₹40 lakh, confirm applicable current requirement with CSC"
+      ],
+      "ta": [
+        "அரசுப் பதிவுக்கு ஆதார், சொந்த சேமிப்பு வங்கி IFSC, கைப்பேசி",
+        "ஆண்டு விற்றுமுதல் உறுதிமொழி; வழிகாட்டியில் ₹40 லட்சத்துக்கு மேல் GSTIN; நடப்பு விதியை CSCல் உறுதி"
+      ],
+      "hi": [
+        "आधिकारिक नामांकन हेतु आधार, अपना बचत खाता व IFSC, मोबाइल",
+        "वार्षिक कारोबार स्वघोषणा; मार्गदर्शिका में ₹40 लाख से अधिक पर GSTIN; CSC में वर्तमान नियम जाँचें"
+      ]
+    }
+  }
+}))Object.assign(SCHEME_GUIDES[id],verified);
+
+for(const [id,meta] of Object.entries({"national-apprenticeship-nats": {"documentsSourceSection": "Student registration checklist and APAAR notes", "documentsChecked": "2026-12-29"}, "tn-twees": {"documentsSourceSection": "FAQ 6: applicant documents", "documentsChecked": "2026-12-28"}, "tn-bc-ug-free": {"documentsSourceSection": "BCW post-matric course table and USSP application", "documentsChecked": "2026-12-29"}, "tn-bc-polytechnic-free": {"documentsSourceSection": "BCW post-matric course table and USSP application", "documentsChecked": "2026-12-29"}, "tn-bc-professional-free": {"documentsSourceSection": "BCW post-matric course table and USSP application", "documentsChecked": "2026-12-29"}, "tn-bc-postmatric": {"documentsSourceSection": "BCW post-matric course table and USSP application", "documentsChecked": "2026-12-29"}}))Object.assign(SCHEME_GUIDES[id],meta);

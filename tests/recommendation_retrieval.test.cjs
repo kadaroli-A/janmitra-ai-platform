@@ -655,3 +655,25 @@ test('family, agricultural dependent and school routes use the right person and 
   assert.equal(a('tn-yasasvi-prematric-girls',{...girl,parentIncomeAtMost250k:undefined,annualFamilyIncome:1}).status,'need_more_info');
  }
 });
+
+test('every catalogue guide has explicit document source status; uncertain lists remain partial',()=>{
+ const schemes=read('Object.keys(VERIFIED_SCHEMES)');
+ const rows=read('JANMITRA_OFFICIAL_EVIDENCE');
+ for(const id of schemes){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(['published','partial'].includes(g.documentEvidence),id);
+  assert.ok(g.documentsSourceUrl.startsWith('https://'),id);
+  assert.ok(g.documentsSourceSection&&g.documentsChecked,id);
+  for(const l of ['en','ta','hi'])assert.ok(g.documents[l].length,id+l);
+ }
+ const g=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+ for(const id of ['vetri-laptop','magalir-urimai','tn-ignwps','tn-igndaps','tn-disability-bus-concession'])assert.equal(g(id).documentEvidence,'partial');
+ for(const id of ['pm-kisan','tn-uwwb-spectacles','tn-uwwb-family-pension','tn-uwwb-funeral','nps-traders-maandhan']){
+  assert.equal(g(id).documentEvidence,'published');
+  assert.ok(rows.some(x=>x.scheme===id&&x.topics.includes('documents')),id);
+ }
+ assert.match(g('pm-kisan').documents.en.join(' '),/land ownership/);
+ assert.match(g('tn-disability-bus-concession').documents.en.join(' '),/UDID/);
+ assert.match(g('tn-uwwb-pension').documents.en.join(' '),/separate construction disability pension/);
+ assert.match(g('nps-traders-maandhan').documents.en.join(' '),/turnover self-declaration/);
+});

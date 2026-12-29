@@ -10231,5 +10231,215 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "BC/MBC/DNC மாணவிகள் அரசு பள்ளியில் 9 அல்லது 10ஆம் வகுப்பு, பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை. பள்ளி பதிவு மற்றும் அரசு சரிபார்ப்பு தேவை.",
       "hi": "सरकारी विद्यालय कक्षा IX या X की BC/MBC/DNC छात्रा, अभिभावक आय ₹2.5 लाख तक। विद्यालय पंजीकरण व सरकारी सत्यापन आवश्यक।"
     }
+  },
+  {
+    "scheme": "magalir-urimai",
+    "id": "kmut-doc-aadhaar",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2023/284_Ex_II_1_2023.pdf#page=1",
+    "section": "Aadhaar notification",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Official Aadhaar authentication proof and permitted alternatives are in the notification; newer household intake checklist not established. Status and grievance service is distinct from fresh registration.",
+      "ta": "ஆதார் அங்கீகாரம் மற்றும் அரசு மாற்று ஆதாரம் அறிவிப்பில்; புதிய குடும்ப மனுப் பட்டியல் உறுதி இல்லை. நிலை/குறைதீர் புதிய பதிவு அல்ல.",
+      "hi": "अधिसूचना में आधार प्रमाणीकरण व अनुमत विकल्प; नए घरेलू नामांकन की सूची अपुष्ट। स्थिति/शिकायत नई रजिस्ट्रेशन नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-kisan",
+    "id": "kisan-doc-ownership",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf#page=8",
+    "section": "Operational guidelines §§6,9",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar, verified land record and exclusion declaration, account and IFSC for official registration. Portal also exposes Farmer ID creation when required; e-KYC mandatory.",
+      "ta": "அரசுப் பதிவுக்கு ஆதார், நிலப் பதிவு, விலக்கு உறுதிமொழி, வங்கி IFSC. தேவைப்பட்டால் Farmer ID உருவாக்கம்; e-KYC கட்டாயம்.",
+      "hi": "सरकारी पंजीकरण में आधार, भूमि रिकॉर्ड, अपात्रता घोषणा, बैंक IFSC। जरूरत पर Farmer ID; e-KYC अनिवार्य।"
+    }
+  },
+  {
+    "scheme": "tn-aicte-tfw",
+    "id": "tfw-doc-income",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023#page=12",
+    "section": "TNEA 2026 fee waiver",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "TNEA fee waiver requires parental annual income evidence at the prescribed ceiling and current counselling/admission records. Check the official current upload instructions, no generic mandatory list.",
+      "ta": "TNEA கட்டணச் சலுகைக்கு உரிய பெற்றோர் ஆண்டு வருமானச் சான்று, கலந்தாய்வு/சேர்க்கை பதிவு. நடப்பு பதிவேற்ற வழிகாட்டி உறுதி; பொதுவான பட்டியல் அல்ல.",
+      "hi": "TNEA शुल्क छूट में निर्धारित अभिभावक आय प्रमाण तथा काउंसलिंग/प्रवेश रिकॉर्ड। वर्तमान अपलोड निर्देश जाँचें; सामान्य अनिवार्य सूची नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-govt-school-75-fee-waiver",
+    "id": "tn-govt75-doc-study",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://dte.tn.gov.in/reservation-scheme",
+    "section": "DTE reservation criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government school study from Classes 6–12 and eligible engineering admission are checked; exact current certificate/upload list must be confirmed through TNEA.",
+      "ta": "அரசு பள்ளியில் 6–12 படிப்பு, தகுதியான பொறியியல் சேர்க்கை உறுதி; நடப்பு சான்று/பதிவேற்றம் TNEAவில் கேளுங்கள்.",
+      "hi": "कक्षा 6–12 सरकारी स्कूल अध्ययन और पात्र इंजीनियरिंग प्रवेश जाँच; वर्तमान प्रमाणपत्र सूची TNEA से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-spectacles",
+    "id": "uwwb-spectacle-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 6",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Registered ophthalmologist certificate including registration number, numbered dated spectacle purchase receipt and employment verification, plus common claims documents. One-time assistance.",
+      "ta": "பதிவு எண் கொண்ட கண் மருத்துவர் சான்று, எண்/தேதி ரசீது, பணிச் சரிபார்ப்பு, பொதுக் கோரிக்கை ஆவணம். ஒருமுறை உதவி.",
+      "hi": "पंजीकृत नेत्र चिकित्सक प्रमाण, नंबर व तारीख वाला रसीद, रोजगार सत्यापन और सामान्य दावा दस्तावेज। एक बार सहायता।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-pension",
+    "id": "uwwb-pension-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 7 and common uploads",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Regular pension after 60 uses board membership and common claim uploads. Government medical certificate belongs to the separate construction disability route only.",
+      "ta": "60க்குப் பிறகு சாதாரண ஓய்வூதியம் வாரிய உறுப்பினர் மற்றும் பொதுக் கோரிக்கை ஆவணம். அரசு மருத்துவச் சான்று கட்டுமான முடக்க ஓய்வூதியத் தனி வழிக்கு மட்டும்.",
+      "hi": "60 बाद सामान्य पेंशन में बोर्ड सदस्यता तथा सामान्य अपलोड। सरकारी चिकित्सा प्रमाण केवल अलग निर्माण दिव्यांग पेंशन में।"
+    }
+  },
+  {
+    "scheme": "tn-disability-bus-concession",
+    "id": "tn-bus-udid-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/261015114#page=2",
+    "section": "Employment department summary of 27 Oct 2026 GO",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Updated free-travel route requires benchmark disability of at least 40% and UDID. Eligible bus types, distances and attendant rules depend on the revised order; verify actual route.",
+      "ta": "திருத்திய இலவசப் பயணத்திற்கு குறைந்தது 40% மாற்றுத்திறன் UDID. பஸ் வகை, தூரம், உதவியாளர் விதி திருத்த ஆணைக்கு உட்பட்டது; பாதை உறுதி.",
+      "hi": "संशोधित निःशुल्क यात्रा में कम से कम 40% दिव्यांगता और UDID। बस प्रकार, दूरी व सहायक नियम संशोधित आदेश अनुसार; वास्तविक मार्ग जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-family-pension",
+    "id": "uwwb-family-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 8",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Form CCC, deceased construction pensioner payment order, death and legal heir certificate. Surviving spouse only, no other government pension; common claims records apply.",
+      "ta": "CCC படிவம், இறந்த கட்டுமான ஓய்வூதிய ஆணை, இறப்பு/வாரிசுச் சான்று. துணைவர் மட்டும், பிற அரசு ஓய்வூதியம் இல்லை; பொதுக் கோரிக்கை ஆவணம்.",
+      "hi": "फॉर्म CCC, मृत निर्माण पेंशनर भुगतान आदेश, मृत्यु व उत्तराधिकारी प्रमाण। केवल जीवनसाथी, अन्य सरकारी पेंशन नहीं; सामान्य अपलोड।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-funeral",
+    "id": "uwwb-funeral-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 9",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Original death certificate, legal heir certificate when no valid nominee and employment verification. Minor claimant represented by guardian; forms D/X/IX by board.",
+      "ta": "அசல் இறப்புச் சான்று, செல்லும் நியமனதாரர் இல்லையெனில் வாரிசுச் சான்று, பணிச் சரிபார்ப்பு. சிறுவருக்கு பாதுகாவலர்; வாரியப்படி D/X/IX.",
+      "hi": "मूल मृत्यु प्रमाण, मान्य नामित व्यक्ति न होने पर उत्तराधिकारी प्रमाण, रोजगार सत्यापन। नाबालिग में अभिभावक; बोर्ड अनुसार D/X/IX।"
+    }
+  },
+  {
+    "scheme": "nps-traders-maandhan",
+    "id": "trader-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://dtnbwed.cbwe.gov.in/images/upload/Schemes-and-Programmes-for-unorganised-sector-workers_68K8.pdf#page=17",
+    "section": "Government worker education handbook p.17",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar, savings account IFSC and mobile; turnover self-declaration, handbook lists GSTIN above ₹40 lakh turnover. Confirm current enrolment requirements with CSC.",
+      "ta": "ஆதார், சேமிப்பு வங்கி IFSC, கைப்பேசி; விற்றுமுதல் உறுதிமொழி, ₹40 லட்சத்திற்கு மேல் GSTIN என வழிகாட்டி. நடப்பு பதிவு CSCல் உறுதி.",
+      "hi": "आधार, बचत खाता IFSC, मोबाइल; कारोबार स्वघोषणा, मार्गदर्शिका में ₹40 लाख से अधिक GSTIN। वर्तमान CSC नामांकन जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-ug-free",
+    "id": "bc-ug-doc-course",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-matric scheme course table and How to Apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC, UMIS ID, Aadhaar-seeded bank, three-year government/aided degree admission. No income ceiling or first graduate eligibility condition. Ask institution for exact upload checklist.",
+      "ta": "BC/MBC/DNC, UMIS ID, ஆதார் இணைத்த வங்கி, அரசு/உதவி மூன்றாண்டு பட்டப்படிப்பு. வருமானம், முதல் பட்டதாரி நிபந்தனை இல்லை. முழு ஆவணப் பட்டியல் நிறுவனத்தில் கேளுங்கள்.",
+      "hi": "BC/MBC/DNC, UMIS ID, आधार-लिंक बैंक, तीन वर्षीय सरकारी/सहायता प्राप्त डिग्री प्रवेश। आय सीमा या प्रथम स्नातक शर्त नहीं। पूरी सूची संस्था से पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-polytechnic-free",
+    "id": "bc-poly-doc-course",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-matric scheme course table and How to Apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC, UMIS and Aadhaar-seeded bank, three-year government/aided diploma, parental income up to ₹2.5 lakh and first graduate/diploma condition. Confirm acceptable certificates with institution.",
+      "ta": "BC/MBC/DNC, UMIS, ஆதார் இணைத்த வங்கி, அரசு/உதவி மூன்றாண்டு பட்டயம், பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை, முதல் பட்டதாரி/பட்டய நிபந்தனை. சான்றை நிறுவனத்தில் உறுதி.",
+      "hi": "BC/MBC/DNC, UMIS, आधार-लिंक बैंक, तीन वर्षीय सरकारी/सहायता प्राप्त डिप्लोमा, अभिभावक आय ₹2.5 लाख तक और प्रथम स्नातक/डिप्लोमा शर्त। प्रमाण संस्था से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-professional-free",
+    "id": "bc-prof-doc-course",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-matric scheme course table and How to Apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC, UMIS and Aadhaar bank, four-year eligible professional course, self-financing government-quota proof where relevant, parental income at most ₹2.5 lakh and first-graduate evidence. Confirm exact uploads.",
+      "ta": "BC/MBC/DNC, UMIS, ஆதார் வங்கி, நான்காண்டு பொருந்தும் தொழில் படிப்பு, தேவைப்பட்டால் சுயநிதி அரசு ஒதுக்கீடு, பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை, முதல் பட்டதாரி சான்று. பதிவேற்றப் பட்டியல் உறுதி.",
+      "hi": "BC/MBC/DNC, UMIS, आधार बैंक, चार वर्षीय पात्र पेशेवर पाठ्यक्रम, लागू स्ववित्तपोषित सरकारी कोटा, अभिभावक आय ₹2.5 लाख तक व प्रथम स्नातक प्रमाण। अपलोड जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-postmatric",
+    "id": "bc-post-doc-course",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "Post-matric scheme course table and How to Apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC, UMIS ID and Aadhaar-linked bank together with eligible institution and course; verify parental income and applicable non-first-graduate/other course classification. No universal complete list published here.",
+      "ta": "BC/MBC/DNC, UMIS ID, ஆதார் வங்கி, பொருந்தும் நிறுவனம்/படிப்பு; பெற்றோர் வருமானம், முதல் பட்டதாரி அல்லாத/பிற படிப்புப் பிரிவு உறுதி. முழுப் பட்டியல் இங்கு இல்லை.",
+      "hi": "BC/MBC/DNC, UMIS ID और आधार बैंक, पात्र संस्था व पाठ्यक्रम; अभिभावक आय तथा लागू गैर-प्रथम स्नातक/अन्य पाठ्यक्रम वर्ग जाँचें। पूरी सूची यहाँ नहीं।"
+    }
   }
 ];
