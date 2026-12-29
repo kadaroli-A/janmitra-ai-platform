@@ -2827,5 +2827,397 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "சக்தி தகுதி குடியிருப்போர் மாநிலத்திற்குள் நகர, சாதாரண, விரைவு அரசுப் பேருந்தில் இலவசப் பயணம்; மாநிலம் கடக்கும்/சொகுசுப் பேருந்து இல்லை. நடத்துநரிடம் இருப்பிட அட்டை காட்டவும்.",
       "hi": "शक्ति पात्र निवासी राज्य के भीतर पात्र सरकारी शहर, सामान्य व एक्सप्रेस बसों में नि:शुल्क यात्रा कर सकते हैं; अंतरराज्यीय/लग्जरी नहीं। कंडक्टर को निवास ID दिखाएँ।"
     }
+  },
+  {
+    "scheme": "kl-old-age-pension",
+    "id": "kl-old-age-pension-elig",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=2",
+    "section": "Eligibility and category rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age 60+, destitution, annual family income at most ₹1 lakh and continuous Kerala residence for at least three years; Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+      "ta": "60+ வயது, ஆதரவற்ற நிலை, ஆண்டு குடும்ப வருமானம் ₹1 லட்சம் வரை, தொடர்ந்து மூன்று ஆண்டு கேரள வசிப்பு; அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+      "hi": "60+ आयु, निराश्रित स्थिति, पारिवारिक आय ₹1 लाख तक व लगातार कम से कम तीन वर्ष केरल निवास; सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-old-age-pension",
+    "id": "kl-old-age-pension-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+    "section": "Specific pension checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age proof: school record, birth certificate, driving licence or passport; Ration card or other permanent-residence evidence; Village Officer family income certificate; Aadhaar copy per e-filing requirements; Bank passbook, phone number and photo for e-filing verification",
+      "ta": "வயதுச் சான்று: பள்ளிப் பதிவு, பிறப்புச் சான்று, ஓட்டுநர் உரிமம் அல்லது கடவுச்சீட்டு; குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று; கிராம அலுவலர் குடும்ப வருமானச் சான்று; e-Filing விதிப்படி ஆதார் நகல்; e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்",
+      "hi": "आयु प्रमाण: स्कूल रिकॉर्ड, जन्म प्रमाण, ड्राइविंग लाइसेंस या पासपोर्ट; राशन कार्ड या अन्य स्थायी निवास प्रमाण; ग्राम अधिकारी का पारिवारिक आय प्रमाण; ई-फाइलिंग अनुसार आधार प्रति; ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    }
+  },
+  {
+    "scheme": "kl-old-age-pension",
+    "id": "kl-old-age-pension-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+    "section": "Sevana e-filing steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence. Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed.",
+      "ta": "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும். குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை.",
+      "hi": "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें। श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-old-age-pension",
+    "id": "kl-old-age-pension-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=2",
+    "section": "Official listed monthly pension",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Sevana lists ₹2,000 per month for this pension from November 2025; verify current status and sanction with the local body.",
+      "ta": "சேவனா நவம்பர் 2025 முதல் ₹2,000 மாதம் எனப் பட்டியலிடுகிறது; நடப்பு நிலை, ஒப்புதலை உள்ளாட்சியில் உறுதி செய்யவும்.",
+      "hi": "सेवना में नवंबर 2025 से ₹2,000 मासिक सूचीबद्ध; वर्तमान स्थिति और मंजूरी स्थानीय निकाय से जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-pension-elig",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=6",
+    "section": "Eligibility and category rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Widow not remarried; official routes also cover husband missing over seven years or women above 50 deserted over seven years. Annual family income at most ₹1 lakh. Sevana lists two years residence while Chempu lists three; confirm current rule.",
+      "ta": "மறுமணம் செய்யாத விதவை; கணவர் ஏழு ஆண்டுகளுக்கு மேலாக காணவில்லை அல்லது 50 வயதுக்கு மேல் ஏழு ஆண்டுகளுக்கு மேலாக கைவிடப்பட்ட பெண் வழியும் உண்டு. வருமானம் ₹1 லட்சம் வரை. சேவனா இரண்டு ஆண்டு, செம்பு மூன்று ஆண்டு வசிப்பு என வேறுபடுகிறது.",
+      "hi": "पुनर्विवाह न करने वाली विधवा; पति सात वर्ष से अधिक लापता या 50 से अधिक आयु में सात वर्ष से अधिक परित्यक्त महिला का मार्ग। आय ₹1 लाख तक। सेवना दो वर्ष, चेम्पु तीन वर्ष निवास बताता है; वर्तमान नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-pension-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+    "section": "Specific pension checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Husband’s death certificate for widow route; Village Officer certificate for the qualifying missing/deserted-spouse route, where applicable; verify non-remarriage evidence; Ration card or other permanent-residence evidence; Village Officer family income certificate; Aadhaar copy per e-filing requirements; Bank passbook, phone number and photo for e-filing verification",
+      "ta": "விதவை வழிக்கு கணவர் இறப்புச் சான்று; பொருந்தும் காணாமல் போன/கைவிடப்பட்ட துணைவர் வழிக்கு கிராம அலுவலர் சான்று; மறுமணம் செய்யாத ஆதாரம் உறுதி; குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று; கிராம அலுவலர் குடும்ப வருமானச் சான்று; e-Filing விதிப்படி ஆதார் நகல்; e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்",
+      "hi": "विधवा मार्ग हेतु पति का मृत्यु प्रमाण; लागू लापता/परित्यक्त पति मार्ग हेतु ग्राम अधिकारी प्रमाण; गैर-पुनर्विवाह प्रमाण जाँचें; राशन कार्ड या अन्य स्थायी निवास प्रमाण; ग्राम अधिकारी का पारिवारिक आय प्रमाण; ई-फाइलिंग अनुसार आधार प्रति; ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    }
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-pension-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+    "section": "Sevana e-filing steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence. Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed.",
+      "ta": "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும். குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை.",
+      "hi": "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें। श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-pension-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=6",
+    "section": "Official listed monthly pension",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Sevana lists ₹2,000 per month for this pension from November 2025; verify current status and sanction with the local body.",
+      "ta": "சேவனா நவம்பர் 2025 முதல் ₹2,000 மாதம் எனப் பட்டியலிடுகிறது; நடப்பு நிலை, ஒப்புதலை உள்ளாட்சியில் உறுதி செய்யவும்.",
+      "hi": "सेवना में नवंबर 2025 से ₹2,000 मासिक सूचीबद्ध; वर्तमान स्थिति और मंजूरी स्थानीय निकाय से जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-residence-conflict",
+    "topics": [
+      "status",
+      "eligibility"
+    ],
+    "url": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+    "section": "Chempu widow criterion versus Sevana",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Chempu requires three years of residence, while Sevana FAQ says two. Confirm the prevailing order with local authority rather than deciding automatically. Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+      "ta": "செம்பு மூன்று ஆண்டு, சேவனா இரண்டு ஆண்டு; நடப்பு அரசாணையை உள்ளாட்சியிடம் கேட்கவும். அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+      "hi": "चेम्पु तीन वर्ष, सेवना दो वर्ष; मौजूदा आदेश स्थानीय निकाय से जाँचें। सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-disability-pension",
+    "id": "kl-disability-pension-elig",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/fAQsEng.aspx?pentypeid=3",
+    "section": "Eligibility and category rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "No age limit per Kerala Sevana; destitution, family income up to ₹1 lakh, medical certification and other pension limits apply. Do not infer disability from occupation. Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+      "ta": "கேரள சேவனாவில் வயது வரம்பில்லை; ஆதரவற்ற நிலை, வருமானம் ₹1 லட்சம் வரை, மருத்துவச் சான்று, பிற ஓய்வூதிய வரம்புகள். தொழிலிலிருந்து மாற்றுத்திறனை ஊகிக்க வேண்டாம். அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+      "hi": "केरल सेवना में आयु सीमा नहीं; निराश्रित स्थिति, आय ₹1 लाख तक, चिकित्सा प्रमाण व अन्य पेंशन सीमा। पेशे से दिव्यांगता न मानें। सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-disability-pension",
+    "id": "kl-disability-pension-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+    "section": "Specific pension checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Prescribed disability pension application; Applicable medical certificate Form V, VI or VII under RPwD Rules 2017; confirm accepted disability ID/UDID; Ration card or other permanent-residence evidence; Village Officer family income certificate; Aadhaar copy per e-filing requirements; Bank passbook, phone number and photo for e-filing verification",
+      "ta": "உரிய மாற்றுத்திறன் ஓய்வூதியப் படிவம்; RPwD 2017 விதிப்படி மருத்துவ படிவம் V, VI அல்லது VII; ஏற்கப்படும் UDID/மாற்றுத்திறன் அடையாளம் உறுதி; குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று; கிராம அலுவலர் குடும்ப வருமானச் சான்று; e-Filing விதிப்படி ஆதார் நகல்; e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்",
+      "hi": "निर्धारित दिव्यांग पेंशन आवेदन; RPwD नियम 2017 अनुसार चिकित्सा फॉर्म V, VI या VII; स्वीकृत UDID/दिव्यांग ID जाँचें; राशन कार्ड या अन्य स्थायी निवास प्रमाण; ग्राम अधिकारी का पारिवारिक आय प्रमाण; ई-फाइलिंग अनुसार आधार प्रति; ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    }
+  },
+  {
+    "scheme": "kl-disability-pension",
+    "id": "kl-disability-pension-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+    "section": "Sevana e-filing steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence. Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed.",
+      "ta": "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும். குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை.",
+      "hi": "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें। श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-disability-pension",
+    "id": "kl-disability-pension-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/fAQsEng.aspx?pentypeid=3",
+    "section": "Official listed monthly pension",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Sevana lists ₹2,000 per month for this pension from November 2025; verify current status and sanction with the local body.",
+      "ta": "சேவனா நவம்பர் 2025 முதல் ₹2,000 மாதம் எனப் பட்டியலிடுகிறது; நடப்பு நிலை, ஒப்புதலை உள்ளாட்சியில் உறுதி செய்யவும்.",
+      "hi": "सेवना में नवंबर 2025 से ₹2,000 मासिक सूचीबद्ध; वर्तमान स्थिति और मंजूरी स्थानीय निकाय से जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-unmarried-women-pension",
+    "id": "kl-unmarried-women-pension-elig",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+    "section": "Eligibility and category rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age 50 or above, permanent Kerala residence, unmarried status and family income at most ₹1 lakh. Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+      "ta": "50+ வயது, நிரந்தர கேரள வசிப்பு, திருமணமாகாத நிலை, வருமானம் ₹1 லட்சம் வரை. அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+      "hi": "50+ आयु, स्थायी केरल निवास, अविवाहित स्थिति, आय ₹1 लाख तक। सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-unmarried-women-pension",
+    "id": "kl-unmarried-women-pension-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+    "section": "Specific pension checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Village Officer unmarried-status certificate; Age proof: school record, birth certificate, driving licence or passport; Ration card or other permanent-residence evidence; Village Officer family income certificate; Aadhaar copy per e-filing requirements; Bank passbook, phone number and photo for e-filing verification",
+      "ta": "திருமணமாகாத நிலைக்கான கிராம அலுவலர் சான்று; வயதுச் சான்று: பள்ளிப் பதிவு, பிறப்புச் சான்று, ஓட்டுநர் உரிமம் அல்லது கடவுச்சீட்டு; குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று; கிராம அலுவலர் குடும்ப வருமானச் சான்று; e-Filing விதிப்படி ஆதார் நகல்; e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்",
+      "hi": "ग्राम अधिकारी का अविवाहित स्थिति प्रमाण; आयु प्रमाण: स्कूल रिकॉर्ड, जन्म प्रमाण, ड्राइविंग लाइसेंस या पासपोर्ट; राशन कार्ड या अन्य स्थायी निवास प्रमाण; ग्राम अधिकारी का पारिवारिक आय प्रमाण; ई-फाइलिंग अनुसार आधार प्रति; ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    }
+  },
+  {
+    "scheme": "kl-unmarried-women-pension",
+    "id": "kl-unmarried-women-pension-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+    "section": "Sevana e-filing steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence. Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed.",
+      "ta": "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும். குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை.",
+      "hi": "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें। श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-unmarried-women-pension",
+    "id": "kl-unmarried-women-pension-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=2",
+    "section": "Official listed monthly pension",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Sevana pension table lists ₹2,000 monthly for unmarried women above 50; local authority verifies sanction and current status.",
+      "ta": "50 வயதுக்கு மேற்பட்ட திருமணமாகாத பெண்களுக்கு சேவனா ₹2,000 மாதம் எனப் பட்டியலிடுகிறது; உள்ளாட்சி ஒப்புதலை உறுதி செய்யும்.",
+      "hi": "सेवना सूची में 50 से अधिक अविवाहित महिलाओं हेतु ₹2,000 मासिक; स्थानीय निकाय मंजूरी जाँचेगा।"
+    }
+  },
+  {
+    "scheme": "kl-agricultural-labour-pension",
+    "id": "kl-agricultural-labour-pension-elig",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=1",
+    "section": "Eligibility and category rules",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age 60+, family income at most ₹1 lakh, ten years in Kerala and ten years agricultural labour under landowners; plantation workers excluded. Check welfare fund membership and relieving certificate, not farmer occupation alone. Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+      "ta": "60+ வயது, வருமானம் ₹1 லட்சம் வரை, கேரளாவில் 10 ஆண்டு வசிப்பு, நில உரிமையாளரிடம் 10 ஆண்டு விவசாய வேலை; தோட்டத் தொழிலாளர் விலக்கு. நலநிதி பதிவு/விடுவிப்புச் சான்று உறுதி. அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+      "hi": "60+ आयु, आय ₹1 लाख तक, केरल में दस वर्ष निवास व भू-स्वामियों के तहत दस वर्ष कृषि मजदूरी; बागान मजदूर अपात्र। निधि सदस्यता/मुक्ति प्रमाण जाँचें। सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-agricultural-labour-pension",
+    "id": "kl-agricultural-labour-pension-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+    "section": "Specific pension checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Agricultural Workers Welfare Fund Board relieving certificate; Annexure-25 self-declaration on tax, service pension and land, with applicable exemptions; Age proof: school record, birth certificate, driving licence or passport; Ration card or other permanent-residence evidence; Village Officer family income certificate; Aadhaar copy per e-filing requirements; Bank passbook, phone number and photo for e-filing verification",
+      "ta": "விவசாயத் தொழிலாளர் நலநிதி வாரிய விடுவிப்புச் சான்று; வரி, பணி ஓய்வூதியம், நிலம் பற்றிய இணைப்பு-25 உறுதிமொழி, விதிவிலக்குகள்; வயதுச் சான்று: பள்ளிப் பதிவு, பிறப்புச் சான்று, ஓட்டுநர் உரிமம் அல்லது கடவுச்சீட்டு; குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று; கிராம அலுவலர் குடும்ப வருமானச் சான்று; e-Filing விதிப்படி ஆதார் நகல்; e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்",
+      "hi": "कृषि मजदूर कल्याण निधि बोर्ड का मुक्ति प्रमाण; कर, सेवा पेंशन व भूमि पर अनुबंध-25 स्वघोषणा, लागू छूट; आयु प्रमाण: स्कूल रिकॉर्ड, जन्म प्रमाण, ड्राइविंग लाइसेंस या पासपोर्ट; राशन कार्ड या अन्य स्थायी निवास प्रमाण; ग्राम अधिकारी का पारिवारिक आय प्रमाण; ई-फाइलिंग अनुसार आधार प्रति; ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    }
+  },
+  {
+    "scheme": "kl-agricultural-labour-pension",
+    "id": "kl-agricultural-labour-pension-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+    "section": "Sevana e-filing steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence. Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed.",
+      "ta": "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும். குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை.",
+      "hi": "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें। श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-agricultural-labour-pension",
+    "id": "kl-agricultural-labour-pension-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=1",
+    "section": "Official listed monthly pension",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Sevana lists ₹2,000 per month for this pension from November 2025; verify current status and sanction with the local body.",
+      "ta": "சேவனா நவம்பர் 2025 முதல் ₹2,000 மாதம் எனப் பட்டியலிடுகிறது; நடப்பு நிலை, ஒப்புதலை உள்ளாட்சியில் உறுதி செய்யவும்.",
+      "hi": "सेवना में नवंबर 2025 से ₹2,000 मासिक सूचीबद्ध; वर्तमान स्थिति और मंजूरी स्थानीय निकाय से जाँचें।"
+    }
+  },
+  {
+    "scheme": "atal-pension",
+    "id": "apy-elig-detailed",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+    "section": "APY enrollment and eligibility FAQ",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "New enrolment requires Indian citizenship, savings bank/post office account and age from 18 until the 40th birthday. Since 1 October 2022 current or former income-tax payers cannot open a new account. Earlier subscribers can continue.",
+      "ta": "புதிய பதிவு இந்திய குடியுரிமை, சேமிப்புக் கணக்கு, 18 முதல் 40வது பிறந்தநாள் வரை; 1 அக்டோபர் 2022 முதல் வரி செலுத்தியவர் புதிய கணக்கு திறக்க முடியாது. பழைய சந்தாதாரர் தொடரலாம்.",
+      "hi": "नया नामांकन भारतीय नागरिक, बचत खाता, 18 से 40वें जन्मदिन तक; 1 अक्टूबर 2022 से वर्तमान/पूर्व आयकरदाता नया खाता नहीं खोल सकते। पुराने सदस्य जारी रख सकते हैं।"
+    }
+  },
+  {
+    "scheme": "atal-pension",
+    "id": "apy-docs-detailed",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+    "section": "Savings account, Aadhaar and nomination",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Savings account is mandatory; submit APY enrollment with required KYC, nominee information and spouse details if applicable. Aadhaar is required under notified process; online e-APY uses Aadhaar and e-sign.",
+      "ta": "சேமிப்புக் கணக்கு கட்டாயம்; KYC, நியமனதாரர், பொருந்தும் துணைவர் விவரம்; அறிவித்த ஆதார் நடைமுறை, e-APY ஆதார்/e-sign.",
+      "hi": "बचत खाता जरूरी; KYC, नामित व्यक्ति व लागू जीवनसाथी विवरण; अधिसूचित आधार प्रक्रिया, ई-APY आधार व ई-साइन।"
+    }
+  },
+  {
+    "scheme": "atal-pension",
+    "id": "apy-benefit-detailed",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+    "section": "Guaranteed minimum pension and frequency",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The chosen ₹1,000–₹5,000 monthly pension begins at age 60, based on regular contributions; monthly, quarterly or half-yearly auto-debit is available. Not an unconditional government payment.",
+      "ta": "முறையான பங்களிப்பின் அடிப்படையில் 60 வயதிலிருந்து தேர்ந்த ₹1,000–₹5,000 மாத ஓய்வூதியம்; மாத/காலாண்டு/அரையாண்டு பிடித்தம். நிபந்தனையற்ற பணம் அல்ல.",
+      "hi": "नियमित अंशदान पर 60 वर्ष से चुनी ₹1,000–₹5,000 मासिक पेंशन; मासिक/तिमाही/छमाही ऑटो-डेबिट। बिना शर्त भुगतान नहीं।"
+    }
+  },
+  {
+    "scheme": "atal-pension",
+    "id": "apy-apply-detailed",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+    "section": "Bank/post office or e-APY registration",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply through the bank/post office holding your account or the authorized e-APY route, choose pension and contribution frequency and confirm nominee and recurring debit mandate. Only proceed if affordable.",
+      "ta": "சேமிப்புக் கணக்கு உள்ள வங்கி/அஞ்சலகம் அல்லது அரசு e-APY வழியில் பதிவு; ஓய்வூதியம், பங்களிப்பு இடைவெளி, நியமனதாரர், தொடர் பிடித்தம் உறுதி; செலுத்த இயன்றால் மட்டும்.",
+      "hi": "बचत खाता वाली बैंक/डाकघर या अधिकृत ई-APY पर आवेदन, पेंशन व अंशदान अंतराल, नामित व्यक्ति व नियमित डेबिट पुष्टि; वहन योग्य हो तभी।"
+    }
   }
 ];

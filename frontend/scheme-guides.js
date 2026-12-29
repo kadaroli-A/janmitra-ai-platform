@@ -2189,3 +2189,27 @@ Object.assign(SCHEME_GUIDES["ka-shakti"],{
     ]
   }
 });
+
+Object.assign(SCHEME_GUIDES["atal-pension"],{
+  "documentsSourceUrl": "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+  "documentEvidence": "published",
+  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "PFRDA FAQs on account, Aadhaar, nomination and e-APY",
+  "documents": {
+    "en": [
+      "Savings bank or post office account; bank-required KYC and Aadhaar verification",
+      "Mandatory nominee details; applicable spouse details",
+      "APY registration form or e-APY consent/e-sign and chosen contribution auto-debit mandate"
+    ],
+    "ta": [
+      "வங்கி/அஞ்சலக சேமிப்புக் கணக்கு, KYC மற்றும் ஆதார் சரிபார்ப்பு",
+      "கட்டாய நியமனதாரர் விவரம்; பொருந்தும் துணைவர் விவரம்",
+      "APY பதிவு படிவம் அல்லது e-APY ஒப்புதல்/e-sign, பங்களிப்பு பிடித்தம்"
+    ],
+    "hi": [
+      "बैंक/डाकघर बचत खाता, KYC व आधार सत्यापन",
+      "अनिवार्य नामित व्यक्ति, लागू जीवनसाथी विवरण",
+      "APY फॉर्म या ई-APY सहमति/ई-साइन और अंशदान ऑटो-डेबिट अनुमति"
+    ]
+  }
+});

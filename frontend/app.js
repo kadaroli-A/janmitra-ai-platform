@@ -2232,6 +2232,15 @@ function setupGuideStages(lang) {
 // Only real, specifically sourced videos are shown. No generic animation or
 // invented walkthrough is substituted when an official tutorial is unavailable.
 const OFFICIAL_APPLICATION_VIDEOS = {
+    'pm-employment-generation': [{
+        kind:'youtube', id:'7ngtHGNQvcM', source:'https://www.kviconline.gov.in/kvicjagriti/pdf/September_English20.pdf#page=37', publisher:'Khadi India · Khadi and Village Industries Commission (KVIC)',
+        title:{en:'PMEGP individual online application walkthrough (2019)',ta:'PMEGP தனிநபர் ஆன்லைன் விண்ணப்ப வீடியோ (2019)',hi:'PMEGP व्यक्तिगत ऑनलाइन आवेदन वीडियो (2019)'},
+        scope:{en:'Original KVIC channel walkthrough from 2019. The form and subsidy rules may have changed; use the latest official portal and written instructions. Video metadata verified; playback not independently confirmed.',ta:'2019 அசல் KVIC வீடியோ. படிவமும் மானிய விதிகளும் மாறியிருக்கலாம்; நடப்பு அரசு தளம் மற்றும் எழுத்து வழிமுறையைப் பயன்படுத்தவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.',hi:'2019 का मूल KVIC वीडियो। फॉर्म व सब्सिडी नियम बदल सकते हैं; नवीन आधिकारिक पोर्टल और लिखित निर्देश देखें। वीडियो मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।'}
+    },{
+        kind:'page', url:'https://www.ia-pmegp.msme.gov.in/Home/PMEGVideoTutorial', source:'https://www.ia-pmegp.msme.gov.in/Home/PMEGVideoTutorial', publisher:'Ministry of MSME · PMEGP portal',
+        title:{en:'Official individual application tutorials (English / Hindi)',ta:'அரசு தனிநபர் விண்ணப்ப வழிகாட்டிகள் (ஆங்கிலம் / இந்தி)',hi:'आधिकारिक व्यक्तिगत आवेदन मार्गदर्शन (अंग्रेजी / हिंदी)'},
+        scope:{en:'The Ministry portal lists these language tutorials; the page returned a temporary error during direct testing. Follow the written steps if unavailable.',ta:'அமைச்சகத் தளத்தில் இம்மொழி வீடியோக்கள் பட்டியலிடப்பட்டுள்ளன; நேரடி சோதனையில் தற்காலிகத் தவறு. கிடைக்காவிட்டால் எழுத்து வழிமுறையைப் பின்பற்றவும்.',hi:'मंत्रालय पोर्टल में इन भाषाओं के वीडियो सूचीबद्ध हैं; सीधे परीक्षण में अस्थायी त्रुटि आई। उपलब्ध न हो तो लिखित चरण देखें।'}
+    }],
     'e-shram-registration': [{
         kind:'youtube', id:'xiFIAkMycC4', source:'https://www.eshram.gov.in/video-gallery', publisher:'Ministry of Labour and Employment',
         title:{en:'A Simple Guide to Register for eShram Card',ta:'e-Shram அட்டைக்கு பதிவு செய்யும் அரசு வழிகாட்டி',hi:'ई-श्रम कार्ड पंजीकरण का सरल मार्गदर्शन'},

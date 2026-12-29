@@ -7928,5 +7928,385 @@ const SCHEME_EXPANSION = [
     "hi": "विरोधी आधिकारिक सीमाएँ स्वतः तय न करें; बैंक स्वीकृति, श्रेणी और वर्तमान निगम नियम"
   },
   "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-old-age-pension",
+  "state": "kerala",
+  "category": "social",
+  "criteria": {
+    "minAge": 60,
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": false,
+  "officialUrl": "https://welfarepension.lsgkerala.gov.in/",
+  "statusSourceUrl": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=2",
+  "documentsSourceUrl": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Chempu category-specific e-filing checklist; confirm current local-body enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "kerala old age pension",
+    "kerala ignoaps"
+  ],
+  "name": {
+    "en": "Kerala old age pension (IGNOAPS)",
+    "ta": "கேரளா முதியோர் ஓய்வூதியம்",
+    "hi": "केरल वृद्धावस्था पेंशन"
+  },
+  "description": {
+    "en": "Sevana lists ₹2,000/month for qualifying destitute residents aged 60+; family income up to ₹1 lakh and residence/asset restrictions apply.",
+    "ta": "தகுதியான 60+ ஆதரவற்றோருக்கு ₹2,000 மாதம்; குடும்ப வருமானம் ₹1 லட்சம் வரை, இருப்பிடம்/சொத்து விதிகள் பொருந்தும்.",
+    "hi": "पात्र निराश्रित 60+ को ₹2,000 मासिक; परिवार आय ₹1 लाख तक व निवास/संपत्ति नियम लागू।"
+  },
+  "documents": {
+    "en": [
+      "Age proof: school record, birth certificate, driving licence or passport",
+      "Ration card or other permanent-residence evidence",
+      "Village Officer family income certificate",
+      "Aadhaar copy per e-filing requirements",
+      "Bank passbook, phone number and photo for e-filing verification"
+    ],
+    "ta": [
+      "வயதுச் சான்று: பள்ளிப் பதிவு, பிறப்புச் சான்று, ஓட்டுநர் உரிமம் அல்லது கடவுச்சீட்டு",
+      "குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று",
+      "கிராம அலுவலர் குடும்ப வருமானச் சான்று",
+      "e-Filing விதிப்படி ஆதார் நகல்",
+      "e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்"
+    ],
+    "hi": [
+      "आयु प्रमाण: स्कूल रिकॉर्ड, जन्म प्रमाण, ड्राइविंग लाइसेंस या पासपोर्ट",
+      "राशन कार्ड या अन्य स्थायी निवास प्रमाण",
+      "ग्राम अधिकारी का पारिवारिक आय प्रमाण",
+      "ई-फाइलिंग अनुसार आधार प्रति",
+      "ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence.",
+      "Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed."
+    ],
+    "ta": [
+      "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும்.",
+      "குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை."
+    ],
+    "hi": [
+      "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें।",
+      "श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    ]
+  },
+  "verification": {
+    "en": "Age 60+, destitution, annual family income at most ₹1 lakh and continuous Kerala residence for at least three years; Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+    "ta": "60+ வயது, ஆதரவற்ற நிலை, ஆண்டு குடும்ப வருமானம் ₹1 லட்சம் வரை, தொடர்ந்து மூன்று ஆண்டு கேரள வசிப்பு; அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+    "hi": "60+ आयु, निराश्रित स्थिति, पारिवारिक आय ₹1 लाख तक व लगातार कम से कम तीन वर्ष केरल निवास; सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-widow-pension",
+  "state": "kerala",
+  "category": "women",
+  "criteria": {
+    "gender": "female",
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://welfarepension.lsgkerala.gov.in/",
+  "statusSourceUrl": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=6",
+  "documentsSourceUrl": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Chempu category-specific e-filing checklist; confirm current local-body enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "kerala widow pension",
+    "kerala ignwps"
+  ],
+  "name": {
+    "en": "Kerala widow pension (IGNWPS)",
+    "ta": "கேரளா விதவை ஓய்வூதியம்",
+    "hi": "केरल विधवा पेंशन"
+  },
+  "description": {
+    "en": "₹2,000 monthly listed for eligible widows or other specified long-term missing/deserted-spouse cases, subject to income and status verification.",
+    "ta": "தகுதியான விதவை அல்லது குறிப்பிட்ட நீண்டகால காணாமல் போன/கைவிடப்பட்ட துணைவர் நிலைக்கு ₹2,000 மாதம்; வருமானம், நிலை உறுதி தேவை.",
+    "hi": "पात्र विधवा या निर्दिष्ट लंबे समय से लापता/परित्यक्त पति मामलों में ₹2,000 मासिक; आय व स्थिति सत्यापन जरूरी।"
+  },
+  "documents": {
+    "en": [
+      "Husband’s death certificate for widow route",
+      "Village Officer certificate for the qualifying missing/deserted-spouse route, where applicable; verify non-remarriage evidence",
+      "Ration card or other permanent-residence evidence",
+      "Village Officer family income certificate",
+      "Aadhaar copy per e-filing requirements",
+      "Bank passbook, phone number and photo for e-filing verification"
+    ],
+    "ta": [
+      "விதவை வழிக்கு கணவர் இறப்புச் சான்று",
+      "பொருந்தும் காணாமல் போன/கைவிடப்பட்ட துணைவர் வழிக்கு கிராம அலுவலர் சான்று; மறுமணம் செய்யாத ஆதாரம் உறுதி",
+      "குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று",
+      "கிராம அலுவலர் குடும்ப வருமானச் சான்று",
+      "e-Filing விதிப்படி ஆதார் நகல்",
+      "e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்"
+    ],
+    "hi": [
+      "विधवा मार्ग हेतु पति का मृत्यु प्रमाण",
+      "लागू लापता/परित्यक्त पति मार्ग हेतु ग्राम अधिकारी प्रमाण; गैर-पुनर्विवाह प्रमाण जाँचें",
+      "राशन कार्ड या अन्य स्थायी निवास प्रमाण",
+      "ग्राम अधिकारी का पारिवारिक आय प्रमाण",
+      "ई-फाइलिंग अनुसार आधार प्रति",
+      "ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence.",
+      "Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed."
+    ],
+    "ta": [
+      "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும்.",
+      "குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை."
+    ],
+    "hi": [
+      "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें।",
+      "श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    ]
+  },
+  "verification": {
+    "en": "Widow not remarried; official routes also cover husband missing over seven years or women above 50 deserted over seven years. Annual family income at most ₹1 lakh. Sevana lists two years residence while Chempu lists three; confirm current rule.",
+    "ta": "மறுமணம் செய்யாத விதவை; கணவர் ஏழு ஆண்டுகளுக்கு மேலாக காணவில்லை அல்லது 50 வயதுக்கு மேல் ஏழு ஆண்டுகளுக்கு மேலாக கைவிடப்பட்ட பெண் வழியும் உண்டு. வருமானம் ₹1 லட்சம் வரை. சேவனா இரண்டு ஆண்டு, செம்பு மூன்று ஆண்டு வசிப்பு என வேறுபடுகிறது.",
+    "hi": "पुनर्विवाह न करने वाली विधवा; पति सात वर्ष से अधिक लापता या 50 से अधिक आयु में सात वर्ष से अधिक परित्यक्त महिला का मार्ग। आय ₹1 लाख तक। सेवना दो वर्ष, चेम्पु तीन वर्ष निवास बताता है; वर्तमान नियम जाँचें।"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-disability-pension",
+  "state": "kerala",
+  "category": "health",
+  "criteria": {
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://welfarepension.lsgkerala.gov.in/",
+  "statusSourceUrl": "https://welfarepension.lsgkerala.gov.in/fAQsEng.aspx?pentypeid=3",
+  "documentsSourceUrl": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Chempu category-specific e-filing checklist; confirm current local-body enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "kerala disability pension",
+    "kerala igndps"
+  ],
+  "name": {
+    "en": "Kerala disability pension (IGNDPS)",
+    "ta": "கேரளா மாற்றுத்திறனாளி ஓய்வூதியம்",
+    "hi": "केरल दिव्यांगता पेंशन"
+  },
+  "description": {
+    "en": "₹2,000 per month listed for qualifying persons with disabilities. Kerala FAQ states no age limit, but official disability, income and other pension rules apply.",
+    "ta": "தகுதியான மாற்றுத்திறனாளிக்கு ₹2,000 மாதம். கேரள FAQ வயது வரம்பில்லை என்கிறது; அரசு மாற்றுத்திறன், வருமானம், பிற ஓய்வூதிய விதிகள் பொருந்தும்.",
+    "hi": "पात्र दिव्यांग व्यक्ति हेतु ₹2,000 मासिक। केरल FAQ में आयु सीमा नहीं, लेकिन दिव्यांगता, आय एवं अन्य पेंशन नियम लागू।"
+  },
+  "documents": {
+    "en": [
+      "Prescribed disability pension application",
+      "Applicable medical certificate Form V, VI or VII under RPwD Rules 2017; confirm accepted disability ID/UDID",
+      "Ration card or other permanent-residence evidence",
+      "Village Officer family income certificate",
+      "Aadhaar copy per e-filing requirements",
+      "Bank passbook, phone number and photo for e-filing verification"
+    ],
+    "ta": [
+      "உரிய மாற்றுத்திறன் ஓய்வூதியப் படிவம்",
+      "RPwD 2017 விதிப்படி மருத்துவ படிவம் V, VI அல்லது VII; ஏற்கப்படும் UDID/மாற்றுத்திறன் அடையாளம் உறுதி",
+      "குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று",
+      "கிராம அலுவலர் குடும்ப வருமானச் சான்று",
+      "e-Filing விதிப்படி ஆதார் நகல்",
+      "e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்"
+    ],
+    "hi": [
+      "निर्धारित दिव्यांग पेंशन आवेदन",
+      "RPwD नियम 2017 अनुसार चिकित्सा फॉर्म V, VI या VII; स्वीकृत UDID/दिव्यांग ID जाँचें",
+      "राशन कार्ड या अन्य स्थायी निवास प्रमाण",
+      "ग्राम अधिकारी का पारिवारिक आय प्रमाण",
+      "ई-फाइलिंग अनुसार आधार प्रति",
+      "ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence.",
+      "Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed."
+    ],
+    "ta": [
+      "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும்.",
+      "குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை."
+    ],
+    "hi": [
+      "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें।",
+      "श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    ]
+  },
+  "verification": {
+    "en": "No age limit per Kerala Sevana; destitution, family income up to ₹1 lakh, medical certification and other pension limits apply. Do not infer disability from occupation. Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+    "ta": "கேரள சேவனாவில் வயது வரம்பில்லை; ஆதரவற்ற நிலை, வருமானம் ₹1 லட்சம் வரை, மருத்துவச் சான்று, பிற ஓய்வூதிய வரம்புகள். தொழிலிலிருந்து மாற்றுத்திறனை ஊகிக்க வேண்டாம். அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+    "hi": "केरल सेवना में आयु सीमा नहीं; निराश्रित स्थिति, आय ₹1 लाख तक, चिकित्सा प्रमाण व अन्य पेंशन सीमा। पेशे से दिव्यांगता न मानें। सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-unmarried-women-pension",
+  "state": "kerala",
+  "category": "women",
+  "criteria": {
+    "gender": "female",
+    "minAge": 50,
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://welfarepension.lsgkerala.gov.in/",
+  "statusSourceUrl": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+  "documentsSourceUrl": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Chempu category-specific e-filing checklist; confirm current local-body enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "kerala unmarried women pension",
+    "kerala unmarried pension"
+  ],
+  "name": {
+    "en": "Kerala unmarried women pension (50+)",
+    "ta": "கேரளா 50+ திருமணமாகாத பெண்கள் ஓய்வூதியம்",
+    "hi": "केरल अविवाहित महिला पेंशन (50+)"
+  },
+  "description": {
+    "en": "₹2,000 monthly listed in Sevana for qualifying unmarried Kerala women aged 50+, with family income up to ₹1 lakh and other restrictions.",
+    "ta": "தகுதியான கேரள 50+ திருமணமாகாத பெண்களுக்கு சேவனாவில் ₹2,000 மாதம்; வருமானம் ₹1 லட்சம் வரை மற்றும் பிற விதிகள்.",
+    "hi": "पात्र 50+ अविवाहित केरल महिलाओं हेतु सेवना में ₹2,000 मासिक; आय ₹1 लाख तक व अन्य शर्तें।"
+  },
+  "documents": {
+    "en": [
+      "Village Officer unmarried-status certificate",
+      "Age proof: school record, birth certificate, driving licence or passport",
+      "Ration card or other permanent-residence evidence",
+      "Village Officer family income certificate",
+      "Aadhaar copy per e-filing requirements",
+      "Bank passbook, phone number and photo for e-filing verification"
+    ],
+    "ta": [
+      "திருமணமாகாத நிலைக்கான கிராம அலுவலர் சான்று",
+      "வயதுச் சான்று: பள்ளிப் பதிவு, பிறப்புச் சான்று, ஓட்டுநர் உரிமம் அல்லது கடவுச்சீட்டு",
+      "குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று",
+      "கிராம அலுவலர் குடும்ப வருமானச் சான்று",
+      "e-Filing விதிப்படி ஆதார் நகல்",
+      "e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்"
+    ],
+    "hi": [
+      "ग्राम अधिकारी का अविवाहित स्थिति प्रमाण",
+      "आयु प्रमाण: स्कूल रिकॉर्ड, जन्म प्रमाण, ड्राइविंग लाइसेंस या पासपोर्ट",
+      "राशन कार्ड या अन्य स्थायी निवास प्रमाण",
+      "ग्राम अधिकारी का पारिवारिक आय प्रमाण",
+      "ई-फाइलिंग अनुसार आधार प्रति",
+      "ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence.",
+      "Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed."
+    ],
+    "ta": [
+      "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும்.",
+      "குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை."
+    ],
+    "hi": [
+      "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें।",
+      "श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    ]
+  },
+  "verification": {
+    "en": "Age 50 or above, permanent Kerala residence, unmarried status and family income at most ₹1 lakh. Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+    "ta": "50+ வயது, நிரந்தர கேரள வசிப்பு, திருமணமாகாத நிலை, வருமானம் ₹1 லட்சம் வரை. அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+    "hi": "50+ आयु, स्थायी केरल निवास, अविवाहित स्थिति, आय ₹1 लाख तक। सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+  },
+  "verifiedOn": "2026-12-29"
+},
+{
+  "id": "kl-agricultural-labour-pension",
+  "state": "kerala",
+  "category": "social",
+  "criteria": {
+    "minAge": 60,
+    "maxAnnualIncome": 100000
+  },
+  "browseOnly": true,
+  "officialUrl": "https://welfarepension.lsgkerala.gov.in/",
+  "statusSourceUrl": "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=1",
+  "documentsSourceUrl": "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "Chempu category-specific e-filing checklist; confirm current local-body enclosures",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "kerala agricultural labour pension",
+    "kerala agricultural worker pension"
+  ],
+  "name": {
+    "en": "Kerala agricultural labour pension",
+    "ta": "கேரளா விவசாயத் தொழிலாளர் ஓய்வூதியம்",
+    "hi": "केरल कृषि मजदूर पेंशन"
+  },
+  "description": {
+    "en": "₹2,000 monthly listed for eligible agricultural labourers aged 60+, with work history, Kerala residence, welfare fund and household conditions. Not a pension for every farmer.",
+    "ta": "தகுதியான 60+ விவசாயத் தொழிலாளிக்கு ₹2,000 மாதம்; பணி வரலாறு, கேரள வசிப்பு, நலநிதி மற்றும் குடும்ப விதிகள். ஒவ்வொரு விவசாயிக்கும் அல்ல.",
+    "hi": "पात्र 60+ कृषि मजदूर हेतु ₹2,000 मासिक; कार्य इतिहास, केरल निवास, कल्याण निधि व परिवार नियम। प्रत्येक किसान हेतु नहीं।"
+  },
+  "documents": {
+    "en": [
+      "Agricultural Workers Welfare Fund Board relieving certificate",
+      "Annexure-25 self-declaration on tax, service pension and land, with applicable exemptions",
+      "Age proof: school record, birth certificate, driving licence or passport",
+      "Ration card or other permanent-residence evidence",
+      "Village Officer family income certificate",
+      "Aadhaar copy per e-filing requirements",
+      "Bank passbook, phone number and photo for e-filing verification"
+    ],
+    "ta": [
+      "விவசாயத் தொழிலாளர் நலநிதி வாரிய விடுவிப்புச் சான்று",
+      "வரி, பணி ஓய்வூதியம், நிலம் பற்றிய இணைப்பு-25 உறுதிமொழி, விதிவிலக்குகள்",
+      "வயதுச் சான்று: பள்ளிப் பதிவு, பிறப்புச் சான்று, ஓட்டுநர் உரிமம் அல்லது கடவுச்சீட்டு",
+      "குடும்ப அட்டை அல்லது நிரந்தர இருப்பிடச் சான்று",
+      "கிராம அலுவலர் குடும்ப வருமானச் சான்று",
+      "e-Filing விதிப்படி ஆதார் நகல்",
+      "e-Filing சரிபார்ப்புக்கு வங்கிப் புத்தகம், தொலைபேசி எண், புகைப்படம்"
+    ],
+    "hi": [
+      "कृषि मजदूर कल्याण निधि बोर्ड का मुक्ति प्रमाण",
+      "कर, सेवा पेंशन व भूमि पर अनुबंध-25 स्वघोषणा, लागू छूट",
+      "आयु प्रमाण: स्कूल रिकॉर्ड, जन्म प्रमाण, ड्राइविंग लाइसेंस या पासपोर्ट",
+      "राशन कार्ड या अन्य स्थायी निवास प्रमाण",
+      "ग्राम अधिकारी का पारिवारिक आय प्रमाण",
+      "ई-फाइलिंग अनुसार आधार प्रति",
+      "ई-फाइलिंग सत्यापन हेतु बैंक पासबुक, मोबाइल व फोटो"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Register or sign in on Sevana e-Filing. Select the correct pension category and local body for permanent residence.",
+      "Submit the prescribed category documents to the local authority. Confirm current additional conditions and review; sanction is not guaranteed."
+    ],
+    "ta": [
+      "சேவனா e-Filing தளத்தில் பதிவு/உள்நுழைந்து நிரந்தர வசிப்பிட உள்ளாட்சி, சரியான ஓய்வூதிய வகையைத் தேர்வு செய்யவும்.",
+      "குறிப்பிட்ட பிரிவு ஆவணங்களை உள்ளாட்சிக்கு அளித்து நடப்பு கூடுதல் நிபந்தனைகள், ஆய்வை உறுதி செய்யவும்; ஒப்புதல் உத்தரவாதம் இல்லை."
+    ],
+    "hi": [
+      "सेवना ई-फाइलिंग में पंजीकरण/लॉगिन करें; स्थायी निवास का स्थानीय निकाय और सही पेंशन श्रेणी चुनें।",
+      "श्रेणी के निर्धारित प्रमाण स्थानीय निकाय को दें; वर्तमान अतिरिक्त शर्तें व जाँच की पुष्टि करें; मंजूरी सुनिश्चित नहीं।"
+    ]
+  },
+  "verification": {
+    "en": "Age 60+, family income at most ₹1 lakh, ten years in Kerala and ten years agricultural labour under landowners; plantation workers excluded. Check welfare fund membership and relieving certificate, not farmer occupation alone. Check government/service pensions and permitted exceptions, tax status, land/vehicle/household asset limits, destitution and other pension rules.",
+    "ta": "60+ வயது, வருமானம் ₹1 லட்சம் வரை, கேரளாவில் 10 ஆண்டு வசிப்பு, நில உரிமையாளரிடம் 10 ஆண்டு விவசாய வேலை; தோட்டத் தொழிலாளர் விலக்கு. நலநிதி பதிவு/விடுவிப்புச் சான்று உறுதி. அரசு/பணி ஓய்வூதியம், விதிவிலக்குகள், வரி, நிலம்/வாகனம்/வீட்டு சொத்து வரம்பு, ஆதரவற்ற நிலை மற்றும் பிற ஓய்வூதிய விதிகளை உறுதி செய்யவும்.",
+    "hi": "60+ आयु, आय ₹1 लाख तक, केरल में दस वर्ष निवास व भू-स्वामियों के तहत दस वर्ष कृषि मजदूरी; बागान मजदूर अपात्र। निधि सदस्यता/मुक्ति प्रमाण जाँचें। सरकारी/सेवा पेंशन व अपवाद, कर, भूमि/वाहन/आवास संपत्ति सीमा, निराश्रित स्थिति व अन्य पेंशन नियम जाँचें।"
+  },
+  "verifiedOn": "2026-12-29"
 }
 ];

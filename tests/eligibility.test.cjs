@@ -310,7 +310,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),165);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),170);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -721,4 +721,14 @@ test('Karnataka schemes do not certify uncollected employment history, cards or 
  assert.equal(check('ka-yuva-nidhi',{...base,occupation:'student'}).status,'not_eligible');
  assert.equal(check('ka-anna-bhagya',base).status,'catalog_only');
  assert.equal(check('ka-udyogini',base).status,'catalog_only');
+});
+
+test('Kerala pension category screening does not infer disability, widowhood or welfare membership',()=>{
+ const base={age:65,state:'Kerala',occupation:'retired',gender:'female',annualFamilyIncome:90000};
+ const check=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+ assert.equal(check('kl-old-age-pension',base).status,'verify_official');
+ assert.equal(check('kl-old-age-pension',{...base,state:'Tamil Nadu'}).status,'not_eligible');
+ assert.equal(check('kl-old-age-pension',{...base,age:59}).status,'not_eligible');
+ assert.equal(check('kl-old-age-pension',{...base,annualFamilyIncome:100001}).status,'not_eligible');
+ for(const id of ['kl-widow-pension','kl-disability-pension','kl-unmarried-women-pension','kl-agricultural-labour-pension'])assert.equal(check(id,base).status,'catalog_only');
 });
