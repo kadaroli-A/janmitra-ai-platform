@@ -5811,39 +5811,48 @@ const SCHEME_EXPANSION = [
     "hi": "तमिलनाडु अनुसूचित जनजाति प्री-मैट्रिक छात्रवृत्ति"
   },
   "description": {
-    "en": "For ST students in classes 9–10 at recognized schools, with parental income up to ₹2.5 lakh annually. Department lists monthly day-scholar and hosteller assistance for ten months and a June 2026 government order; check current rates alongside the state special scholarship enhancement.",
-    "ta": "அங்கீகரிக்கப்பட்ட பள்ளிகளில் 9–10 வகுப்பு பழங்குடியின மாணவர்களுக்கு; பெற்றோர் ஆண்டு வருமானம் ரூ.2.5 லட்சம் வரை. பத்து மாத உதவி மற்றும் ஜூன் 2026 அரசாணையைத் துறை பட்டியலிடுகிறது; மாநில சிறப்பு உதவி உயர்வுடன் நடப்புத் தொகையை உறுதிசெய்யவும்.",
-    "hi": "मान्यता प्राप्त स्कूल में कक्षा 9–10 के ST विद्यार्थी, अभिभावक आय ₹2.5 लाख तक। विभाग दस माह की सहायता और जून 2026 का आदेश बताता है; राज्य विशेष छात्रवृत्ति वृद्धि सहित वर्तमान राशि जाँचें।"
+    "en": "For ST students in classes 9–10 at recognized schools, with parental income up to ₹2.5 lakh annually. Department lists monthly day-scholar and hosteller assistance for ten months and a June 2026 government order; check current rates alongside the state special scholarship enhancement. Pre-matric parity order table: ST annual amount ₹6,250 hosteller/₹3,000 day scholar compared with SC ₹7,000/₹3,500. State difference ₹750/₹500 respectively. Confirm individual disbursement through school; not a second full scholarship.",
+    "ta": "அங்கீகரிக்கப்பட்ட பள்ளிகளில் 9–10 வகுப்பு பழங்குடியின மாணவர்களுக்கு; பெற்றோர் ஆண்டு வருமானம் ரூ.2.5 லட்சம் வரை. பத்து மாத உதவி மற்றும் ஜூன் 2026 அரசாணையைத் துறை பட்டியலிடுகிறது; மாநில சிறப்பு உதவி உயர்வுடன் நடப்புத் தொகையை உறுதிசெய்யவும். பிரி மெட்ரிக் சமநிலை அட்டவணை ST ஆண்டுத் தொகை விடுதி ₹6,250/விடுதியற்ற ₹3,000; SC ₹7,000/₹3,500. மாநில வேறுபாட்டு உதவி முறையே ₹750/₹500. தனிநபர் வழங்கலை பள்ளியில் உறுதி; இரண்டாம் முழு உதவித்தொகை அல்ல.",
+    "hi": "मान्यता प्राप्त स्कूल में कक्षा 9–10 के ST विद्यार्थी, अभिभावक आय ₹2.5 लाख तक। विभाग दस माह की सहायता और जून 2026 का आदेश बताता है; राज्य विशेष छात्रवृत्ति वृद्धि सहित वर्तमान राशि जाँचें। पूर्व-मैट्रिक समता तालिका ST वार्षिक ₹6,250 छात्रावासी/₹3,000 दिन छात्र, SC ₹7,000/₹3,500; राज्य अंतर ₹750/₹500। व्यक्तिगत भुगतान स्कूल से जाँचें; दूसरा पूरा अनुदान नहीं।"
   },
   "apply": {
     "en": [
       "Take the community and income certificates to the headmaster.",
-      "Confirm day-scholar or hostel status, this year’s rates and application process with the school or District Tribal Welfare Officer."
+      "Confirm day-scholar or hostel status, this year’s rates and application process with the school or District Tribal Welfare Officer.",
+      "Contact headmaster, District Adi Dravidar and Tribal Welfare Officer or Tribal Welfare project officer for current pre-matric registration. No universal current filing end date shown on the department page."
     ],
     "ta": [
       "சமூக, வருமானச் சான்றுகளை தலைமையாசிரியரிடம் கொடுக்கவும்.",
-      "விடுதி/நாள் மாணவர் நிலை, நடப்புத் தொகை மற்றும் விண்ணப்ப முறையை பள்ளி அல்லது மாவட்ட பழங்குடியினர் நல அலுவலரிடம் உறுதிசெய்யவும்."
+      "விடுதி/நாள் மாணவர் நிலை, நடப்புத் தொகை மற்றும் விண்ணப்ப முறையை பள்ளி அல்லது மாவட்ட பழங்குடியினர் நல அலுவலரிடம் உறுதிசெய்யவும்.",
+      "தலைமையாசிரியர், மாவட்ட ஆதிதிராவிடர்/பழங்குடி நல அலுவலர் அல்லது திட்ட அலுவலரிடம் நடப்பு பிரி மெட்ரிக் பதிவு கேளுங்கள். இப்பக்கத்தில் பொதுவான நடப்பு முடிவு தேதி இல்லை."
     ],
     "hi": [
       "समुदाय और आय प्रमाण प्रधानाध्यापक को दें।",
-      "डे-स्कॉलर या छात्रावासी स्थिति, वर्तमान राशि और आवेदन प्रक्रिया स्कूल या जिला जनजातीय अधिकारी से जाँचें।"
+      "डे-स्कॉलर या छात्रावासी स्थिति, वर्तमान राशि और आवेदन प्रक्रिया स्कूल या जिला जनजातीय अधिकारी से जाँचें।",
+      "प्रधानाध्यापक, जिला आदि द्रविड़/जनजातीय अधिकारी या परियोजना अधिकारी से वर्तमान पूर्व-मैट्रिक पंजीकरण पूछें। पृष्ठ पर सार्वभौमिक वर्तमान अंतिम तिथि नहीं।"
     ]
   },
   "documents": {
     "en": [
-      "ST community certificate",
-      "Parent/guardian income certificate",
-      "Aadhaar and linked bank details only through the authorized official process; never enter in JanMitra"
+      "Community certificate",
+      "Income certificate",
+      "Bank passbook copy",
+      "Aadhaar card",
+      "Aadhaar-seeded bank details (official channel only)"
     ],
     "ta": [
-      "ST சமூகச் சான்று",
-      "பெற்றோர்/பாதுகாவலர் வருமானச் சான்று",
-      "ஆதார், இணைக்கப்பட்ட வங்கித் தகவல் அரசு முறையில் மட்டும்; JanMitra-வில் வேண்டாம்"
+      "சாதிச் சான்று",
+      "வருமானச் சான்று",
+      "வங்கி புத்தக நகல்",
+      "ஆதார் அட்டை",
+      "ஆதார் இணைந்த வங்கி விவரம் (அரசு வழியில் மட்டும்)"
     ],
     "hi": [
-      "ST समुदाय प्रमाण",
-      "अभिभावक आय प्रमाण",
-      "आधार और जुड़े बैंक विवरण केवल अधिकृत सरकारी प्रक्रिया में; JanMitra में नहीं"
+      "समुदाय प्रमाणपत्र",
+      "आय प्रमाणपत्र",
+      "बैंक पासबुक प्रति",
+      "आधार कार्ड",
+      "आधार जुड़ा बैंक विवरण (केवल सरकारी माध्यम)"
     ]
   },
   "verification": {
@@ -5851,7 +5860,7 @@ const SCHEME_EXPANSION = [
     "ta": "ST சமூகத் தகுதி, வகுப்பு, பள்ளி அங்கீகாரம், வருமானம், விடுதி நிலை, நடப்பு ஆண்டு",
     "hi": "ST समुदाय, कक्षा, मान्यता, आय, छात्रावास और वार्षिक अवधि"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-st-girls-incentive",
@@ -5876,39 +5885,42 @@ const SCHEME_EXPANSION = [
     "hi": "ST छात्राओं का विशेष शिक्षा प्रोत्साहन (कक्षा 3–8)"
   },
   "description": {
-    "en": "Annual incentive for Scheduled Tribe girls studying in classes 3–8 at a government or aided school. The department lists no income ceiling; confirm the annual payment amount in the current cycle.",
-    "ta": "அரசு அல்லது அரசு உதவிபெறும் பள்ளிகளில் 3–8 வகுப்பு பழங்குடியினர் மாணவிகளுக்கு ஆண்டு ஊக்கத்தொகை. வருமான உச்சவரம்பு இல்லை எனத் துறை குறிப்பிடுகிறது; நடப்பாண்டுத் தொகையை உறுதிசெய்யவும்.",
-    "hi": "सरकारी या सहायता प्राप्त विद्यालय में कक्षा 3–8 की ST छात्राओं को वार्षिक प्रोत्साहन; विभाग के अनुसार आय सीमा नहीं। वर्तमान भुगतान राशि की पुष्टि करें।"
+    "en": "Annual incentive for Scheduled Tribe girls studying in classes 3–8 at a government or aided school. The department lists no income ceiling; confirm the annual payment amount in the current cycle. The linked 2013 government order provides annual ₹500 for Classes III–V, ₹1,000 for VI and ₹1,500 for VII–VIII. Current department page confirms the scheme but does not restate amounts; verify any later revision via school.",
+    "ta": "அரசு அல்லது அரசு உதவிபெறும் பள்ளிகளில் 3–8 வகுப்பு பழங்குடியினர் மாணவிகளுக்கு ஆண்டு ஊக்கத்தொகை. வருமான உச்சவரம்பு இல்லை எனத் துறை குறிப்பிடுகிறது; நடப்பாண்டுத் தொகையை உறுதிசெய்யவும். நடப்பு துறை இணைத்த 2013 அரசாணை ஆண்டு III–V ₹500, VI ₹1,000, VII–VIII ₹1,500. துறைப் பக்கம் திட்டத்தை உறுதிசெய்கிறது, தொகையை மீண்டும் குறிப்பிடவில்லை; பிந்தைய திருத்தம் பள்ளியில் உறுதி.",
+    "hi": "सरकारी या सहायता प्राप्त विद्यालय में कक्षा 3–8 की ST छात्राओं को वार्षिक प्रोत्साहन; विभाग के अनुसार आय सीमा नहीं। वर्तमान भुगतान राशि की पुष्टि करें। वर्तमान विभाग से जुड़े 2013 आदेश में वार्षिक III–V ₹500, VI ₹1,000, VII–VIII ₹1,500। वर्तमान पृष्ठ योजना पुष्टि करता है पर राशि नहीं दोहराता; बाद का संशोधन स्कूल से जाँचें।"
   },
   "apply": {
     "en": [
       "Parent or guardian contacts the school headmaster with the student’s evidence.",
-      "The school coordinates with the District Adi Dravidar and Tribal Welfare Officer; verify the year’s process and transfer status."
+      "The school coordinates with the District Adi Dravidar and Tribal Welfare Officer; verify the year’s process and transfer status.",
+      "Apply through school headmaster to District Adi Dravidar and Tribal Welfare Officer; contact Director of Tribal Welfare if needed. Ask school about annual processing; no specific current end date shown."
     ],
     "ta": [
       "பெற்றோர்/பாதுகாவலர் மாணவியின் சான்றுகளுடன் தலைமையாசிரியரை அணுகவும்.",
-      "பள்ளி மாவட்ட ஆதிதிராவிடர் மற்றும் பழங்குடியினர் நல அலுவலருடன் ஒருங்கிணைக்கும்; நடப்பு முறை மற்றும் தொகை நிலையை உறுதிசெய்யவும்."
+      "பள்ளி மாவட்ட ஆதிதிராவிடர் மற்றும் பழங்குடியினர் நல அலுவலருடன் ஒருங்கிணைக்கும்; நடப்பு முறை மற்றும் தொகை நிலையை உறுதிசெய்யவும்.",
+      "தலைமையாசிரியர் மூலம் மாவட்ட ஆதிதிராவிடர் மற்றும் பழங்குடி நல அலுவலரிடம்; தேவைப்பட்டால் பழங்குடி நல இயக்குநர். ஆண்டு செயல்முறை பள்ளியில் உறுதி; நடப்பு முடிவு தேதி குறிப்பிடவில்லை."
     ],
     "hi": [
       "अभिभावक छात्रा के प्रमाण लेकर प्रधानाध्यापक से संपर्क करें।",
-      "स्कूल जिला आदि द्रविड़ व जनजातीय अधिकारी से समन्वय करता है; वर्तमान प्रक्रिया व भुगतान स्थिति जाँचें।"
+      "स्कूल जिला आदि द्रविड़ व जनजातीय अधिकारी से समन्वय करता है; वर्तमान प्रक्रिया व भुगतान स्थिति जाँचें।",
+      "स्कूल प्रधान के माध्यम से जिला आदि द्रविड़ व जनजातीय अधिकारी को आवेदन; जरूरत पर जनजातीय निदेशक। वार्षिक प्रक्रिया स्कूल से पूछें; वर्तमान सटीक अंतिम तिथि नहीं।"
     ]
   },
   "documents": {
     "en": [
-      "ST community certificate",
+      "Community certificate",
       "School bonafide certificate",
-      "Linked bank evidence as requested by the official school process only"
+      "Aadhaar-seeded bank account or bank account details (official channel only)"
     ],
     "ta": [
-      "ST சமூகச் சான்று",
-      "பள்ளிப் படிப்புச் சான்று",
-      "பள்ளியின் அரசு முறையில் கோரப்படும் வங்கிச் சான்று மட்டும்"
+      "சாதிச் சான்று",
+      "பள்ளி பயிலும் சான்று",
+      "ஆதார் இணைந்த வங்கி கணக்கு அல்லது வங்கி விவரம் (அரசு வழியில் மட்டும்)"
     ],
     "hi": [
-      "ST समुदाय प्रमाण",
-      "स्कूल बोनाफाइड प्रमाण",
-      "केवल अधिकृत स्कूल प्रक्रिया में मांगा गया बैंक प्रमाण"
+      "समुदाय प्रमाणपत्र",
+      "स्कूल बोनाफाइड प्रमाणपत्र",
+      "आधार जुड़ा बैंक खाता या बैंक विवरण (केवल सरकारी माध्यम)"
     ]
   },
   "verification": {
@@ -5916,7 +5928,7 @@ const SCHEME_EXPANSION = [
     "ta": "ST இனம், மாணவி, 3–8 வகுப்பு, அரசு/உதவிபெறும் பள்ளி, நடப்பு ஆண்டு",
     "hi": "ST समुदाय, छात्रा, कक्षा 3–8, सरकारी/सहायता प्राप्त विद्यालय और वार्षिक अवधि"
   },
-  "verifiedOn": "2026-12-24"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-adw-overseas-scholarship",

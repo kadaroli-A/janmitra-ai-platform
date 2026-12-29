@@ -1263,3 +1263,40 @@ Object.assign(VERIFIED_SCHEMES['tn-mannin-magal'], {
     verifiedOn:'2026-12-29',statusSourceUrl:'https://tahdco.com/assets/documents/goforms/mannin-magal.pdf',
     description:{en:'Land purchase support primarily for landless SC/ST women agricultural labourers aged 18–55, family income up to ₹3 lakh. GO 80 (16 October 2026) provides a limited husband/male heir exception for families without women; official verification required. 50% of lower market/guideline land value up to ₹5 lakh, with seller/history and ten-year lien conditions.',ta:'நிலமற்ற SC/ST பெண் விவசாயத் தொழிலாளர்கள் 18–55, குடும்ப வருமானம் ₹3 லட்சம் வரை. அரசாணை 80 (16.10.2026) மகளிர் இல்லாத குடும்பத்தில் கணவர்/ஆண் வாரிசுக்கு வரையறுக்கப்பட்ட விதிவிலக்கு; அரசு சரிபார்ப்பு. சந்தை/வழிகாட்டி மதிப்பில் குறைவானதில் 50% ₹5 லட்சம் வரை; விற்பவர்/நில வரலாறு மற்றும் 10 ஆண்டு வில்லங்கம்.',hi:'भूमिहीन SC/ST महिला कृषि मजदूर 18–55, परिवार आय ₹3 लाख तक। GO 80 (16 अक्टूबर 2026) महिला रहित परिवार में पति/पुरुष वारिस का सीमित अपवाद; सरकारी जाँच जरूरी। बाजार/गाइडलाइन में कम मूल्य का 50% ₹5 लाख तक; विक्रेता/भूमि इतिहास और दस वर्ष lien की शर्तें।'}
 });
+
+Object.assign(VERIFIED_SCHEMES["tn-tribal-scholarship"], {
+  "description": {
+    "en": "Tamil Nadu issued a new government order on this special scholarship on 16 October 2026. Check covered courses, requirements and the application route with Tribal Welfare. State special scholarship was introduced to equalise the gap between ST and Adi Dravidar/SC pre-matric and post-matric amounts, with the additional expenditure borne by Tamil Nadu. It is a top-up to applicable scholarship, not a flat new unrestricted student grant.",
+    "ta": "இந்தச் சிறப்புக் கல்வி உதவித்தொகைக்கான அரசாணை 16 அக்டோபர் 2026 அன்று வெளியானது. எந்தப் படிப்புகளுக்குப் பொருந்தும், எப்படி விண்ணப்பிப்பது என்பதைப் பழங்குடியினர் நலத்துறையிடம் சரிபார்க்கவும். பழங்குடியினர் மற்றும் ஆதிதிராவிடர் பிரி/போஸ்ட் மெட்ரிக் உதவித்தொகை வேறுபாட்டை சமப்படுத்த மாநில சிறப்புத் திட்டம்; கூடுதல் செலவு தமிழக அரசு ஏற்கிறது. பொருந்தும் உதவித்தொகைக்கான கூடுதல் தொகை; கட்டற்ற புதிய பொதுப் பணம் அல்ல.",
+    "hi": "इस विशेष छात्रवृत्ति पर तमिलनाडु ने 16 अक्टूबर 2026 को सरकारी आदेश जारी किया। पाठ्यक्रम, शर्तें और आवेदन प्रक्रिया जनजातीय कल्याण विभाग से जाँचें। ST और आदि द्रविड़/SC पूर्व व उत्तर-मैट्रिक छात्रवृत्ति का अंतर बराबर करने हेतु राज्य विशेष योजना; अतिरिक्त खर्च तमिलनाडु वहन करता है। लागू छात्रवृत्ति का पूरक, सभी हेतु नया निश्चित अनुदान नहीं।"
+  },
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=1"
+});
+
+Object.assign(VERIFIED_SCHEMES["tn-free-laptop"], {
+  "description": {
+    "en": "Tamil Nadu’s “The World in Your Hands” programme distributes laptops to students in higher education. Check with your institution about coverage and distribution. The DoTE page describes the older free laptop programme begun in 2011–12, with a subsequent 2013–14 rule for first-year government/government-aided polytechnic students. This historical record does not establish a separate active 2026–27 intake.",
+    "ta": "தமிழ்நாட்டின் “உலகம் உங்கள் கையில்” திட்டம் உயர்கல்வி மாணவர்களுக்கு மடிக்கணினி வழங்குகிறது. உங்கள் கல்வி நிறுவனத்தில் பயனாளர் பட்டியல் மற்றும் விநியோகம் பற்றி விசாரிக்கவும். DoTE பக்கம் 2011–12 தொடங்கிய பழைய இலவச மடிக்கணினித் திட்டம், 2013–14 முதல் அரசு/உதவிபெறும் பாலிடெக்னிக் முதலாம் ஆண்டு விதி குறிப்பிடுகிறது. பழைய பதிவு தனி நடப்பு 2026–27 மனுவை உறுதி செய்யவில்லை.",
+    "hi": "तमिलनाडु की “द वर्ल्ड इन योर हैंड्स” योजना उच्च शिक्षा के छात्रों को लैपटॉप देती है। अपने संस्थान से पात्रता और वितरण की जानकारी लें। DoTE पृष्ठ 2011–12 की पुरानी मुफ्त लैपटॉप योजना और 2013–14 से सरकारी/सहायता पॉलिटेक्निक प्रथम वर्ष नियम बताता है। यह ऐतिहासिक रिकॉर्ड अलग सक्रिय 2026–27 आवेदन सिद्ध नहीं करता।"
+  },
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025"
+});
+
+Object.assign(VERIFIED_SCHEMES["vidiyal-payanam"], {
+  "description": {
+    "en": "Free travel for women on covered ordinary-fare town buses. It does not cover every bus; ask the conductor whether the service is included. Official Employment and Training Department July 2026 study material reports renaming to Magalir Payanam without changing existing benefits or eligibility; MTC facilities still calls it Vidiyal Payanam. Both names refer to the existing ordinary-fare service; no new blanket all-bus coverage promised.",
+    "ta": "திட்டத்தில் உள்ள சாதாரணக் கட்டண நகரப் பேருந்துகளில் மகளிருக்குக் கட்டணமில்லாப் பயணம். எல்லாப் பேருந்துகளுக்கும் பொருந்தாது; நடத்துநரிடம் கேளுங்கள். 2026 ஜூலை வேலைவாய்ப்பு/பயிற்சித் துறை பாடக்குறிப்பு பெயர் மகளிர் பயணம் என மாற்றம், நடப்பு பயன்/தகுதி மாறவில்லை என்கிறது; MTC இன்னும் விடியல் பயணம் என்கிறது. இரு பெயரும் சாதாரணக் கட்டண சேவை; அனைத்து பேருந்துக்கும் புதிய உறுதி இல்லை.",
+    "hi": "शामिल साधारण किराये वाली शहरी बसों में महिलाओं के लिए निःशुल्क यात्रा। यह हर बस पर लागू नहीं है; कंडक्टर से पूछें। सरकारी रोजगार प्रशिक्षण जुलाई 2026 सामग्री नाम मगलिर पयनम, लाभ व पात्रता अपरिवर्तित बताती है; MTC अभी विडियल पयनम लिखता है। दोनों नाम साधारण किराया सेवा; सभी बसों का नया कवर नहीं।"
+  },
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/260715685#page=2",
+  "aliases": [
+    "vidiyal payanam",
+    "விடியல் பயணம்",
+    "women free bus",
+    "magalir payanam",
+    "மகளிர் பயணம்"
+  ]
+});

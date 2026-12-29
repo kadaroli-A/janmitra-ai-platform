@@ -440,3 +440,16 @@ test('2026-27 farm, garden and emergency health passages preserve scheme-specifi
  assert.match(read('VERIFIED_SCHEMES["tn-micro-irrigation"].description.en'),/100%.*2 hectares.*75%.*5 hectares/);
  assert.match(read('VERIFIED_SCHEMES["tn-farm-mechanisation"].description.en'),/50%.*40%/);
 });
+
+test('tribal top-up is not a second award, historic laptop not active, women bus alias retained',()=>{
+ const ids=['tn-st-prematric','tn-st-girls-incentive','tn-tribal-scholarship','tn-free-laptop','vidiyal-payanam'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');assert.ok(rows.length>=4,id);
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
+ }
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tribal-special-pre").summary.en'),/₹750\/₹500/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="st-pre-base").summary.en'),/do not double count/);
+ assert.equal(read('VERIFIED_SCHEMES["tn-free-laptop"].discoveryOnly'),true);
+ assert.equal(read('findSchemeByName("magalir payanam").id'),'vidiyal-payanam');
+ assert.match(read('SCHEME_GUIDES["tn-st-girls-incentive"].documents.en.join(" ")'),/School bonafide/);
+});

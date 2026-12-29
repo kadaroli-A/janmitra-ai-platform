@@ -4488,3 +4488,195 @@ SCHEME_GUIDES["tn-farm-mechanisation"] = {
     ]
   }
 };
+
+SCHEME_GUIDES["tn-st-prematric"] = {
+  "sourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+  "documentsSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+  "documentsSourceSection": "Tribal Welfare required documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Community certificate",
+      "Income certificate",
+      "Bank passbook copy",
+      "Aadhaar card",
+      "Aadhaar-seeded bank details (official channel only)"
+    ],
+    "ta": [
+      "சாதிச் சான்று",
+      "வருமானச் சான்று",
+      "வங்கி புத்தக நகல்",
+      "ஆதார் அட்டை",
+      "ஆதார் இணைந்த வங்கி விவரம் (அரசு வழியில் மட்டும்)"
+    ],
+    "hi": [
+      "समुदाय प्रमाणपत्र",
+      "आय प्रमाणपत्र",
+      "बैंक पासबुक प्रति",
+      "आधार कार्ड",
+      "आधार जुड़ा बैंक विवरण (केवल सरकारी माध्यम)"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Take the community and income certificates to the headmaster.",
+      "Confirm day-scholar or hostel status, this year’s rates and application process with the school or District Tribal Welfare Officer.",
+      "Contact headmaster, District Adi Dravidar and Tribal Welfare Officer or Tribal Welfare project officer for current pre-matric registration. No universal current filing end date shown on the department page."
+    ],
+    "ta": [
+      "சமூக, வருமானச் சான்றுகளை தலைமையாசிரியரிடம் கொடுக்கவும்.",
+      "விடுதி/நாள் மாணவர் நிலை, நடப்புத் தொகை மற்றும் விண்ணப்ப முறையை பள்ளி அல்லது மாவட்ட பழங்குடியினர் நல அலுவலரிடம் உறுதிசெய்யவும்.",
+      "தலைமையாசிரியர், மாவட்ட ஆதிதிராவிடர்/பழங்குடி நல அலுவலர் அல்லது திட்ட அலுவலரிடம் நடப்பு பிரி மெட்ரிக் பதிவு கேளுங்கள். இப்பக்கத்தில் பொதுவான நடப்பு முடிவு தேதி இல்லை."
+    ],
+    "hi": [
+      "समुदाय और आय प्रमाण प्रधानाध्यापक को दें।",
+      "डे-स्कॉलर या छात्रावासी स्थिति, वर्तमान राशि और आवेदन प्रक्रिया स्कूल या जिला जनजातीय अधिकारी से जाँचें।",
+      "प्रधानाध्यापक, जिला आदि द्रविड़/जनजातीय अधिकारी या परियोजना अधिकारी से वर्तमान पूर्व-मैट्रिक पंजीकरण पूछें। पृष्ठ पर सार्वभौमिक वर्तमान अंतिम तिथि नहीं।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-st-girls-incentive"] = {
+  "sourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+  "documentsSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+  "documentsSourceSection": "Tribal Welfare published documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Community certificate",
+      "School bonafide certificate",
+      "Aadhaar-seeded bank account or bank account details (official channel only)"
+    ],
+    "ta": [
+      "சாதிச் சான்று",
+      "பள்ளி பயிலும் சான்று",
+      "ஆதார் இணைந்த வங்கி கணக்கு அல்லது வங்கி விவரம் (அரசு வழியில் மட்டும்)"
+    ],
+    "hi": [
+      "समुदाय प्रमाणपत्र",
+      "स्कूल बोनाफाइड प्रमाणपत्र",
+      "आधार जुड़ा बैंक खाता या बैंक विवरण (केवल सरकारी माध्यम)"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Parent or guardian contacts the school headmaster with the student’s evidence.",
+      "The school coordinates with the District Adi Dravidar and Tribal Welfare Officer; verify the year’s process and transfer status.",
+      "Apply through school headmaster to District Adi Dravidar and Tribal Welfare Officer; contact Director of Tribal Welfare if needed. Ask school about annual processing; no specific current end date shown."
+    ],
+    "ta": [
+      "பெற்றோர்/பாதுகாவலர் மாணவியின் சான்றுகளுடன் தலைமையாசிரியரை அணுகவும்.",
+      "பள்ளி மாவட்ட ஆதிதிராவிடர் மற்றும் பழங்குடியினர் நல அலுவலருடன் ஒருங்கிணைக்கும்; நடப்பு முறை மற்றும் தொகை நிலையை உறுதிசெய்யவும்.",
+      "தலைமையாசிரியர் மூலம் மாவட்ட ஆதிதிராவிடர் மற்றும் பழங்குடி நல அலுவலரிடம்; தேவைப்பட்டால் பழங்குடி நல இயக்குநர். ஆண்டு செயல்முறை பள்ளியில் உறுதி; நடப்பு முடிவு தேதி குறிப்பிடவில்லை."
+    ],
+    "hi": [
+      "अभिभावक छात्रा के प्रमाण लेकर प्रधानाध्यापक से संपर्क करें।",
+      "स्कूल जिला आदि द्रविड़ व जनजातीय अधिकारी से समन्वय करता है; वर्तमान प्रक्रिया व भुगतान स्थिति जाँचें।",
+      "स्कूल प्रधान के माध्यम से जिला आदि द्रविड़ व जनजातीय अधिकारी को आवेदन; जरूरत पर जनजातीय निदेशक। वार्षिक प्रक्रिया स्कूल से पूछें; वर्तमान सटीक अंतिम तिथि नहीं।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-tribal-scholarship"] = {
+  "sourceUrl": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf",
+  "apply": {
+    "en": [
+      "Read Government Order No. 77. Ask your institution’s scholarship office or the Tribal Welfare Department whether the order covers your course and how to submit through the current process.",
+      "Administrative order uses existing scholarship application data and does not prescribe a separate citizen application or document checklist. Ask institution/Tribal Welfare about applicable pre/post-matric award and current top-up process; no new form or payment timing invented."
+    ],
+    "ta": [
+      "அரசாணை எண் 77-ஐப் பாருங்கள். உங்கள் படிப்பு இதில் வருகிறதா, தற்போதைய விண்ணப்ப முறையில் எப்படிச் சமர்ப்பிக்க வேண்டும் என்று கல்வி நிறுவனத்தின் உதவித்தொகைப் பிரிவிலோ பழங்குடியினர் நலத்துறையிலோ கேளுங்கள்.",
+      "அரசாணை ஏற்கெனவே உள்ள கல்வி உதவித்தொகை மனுத் தரவைப் பயன்படுத்துகிறது; தனி குடிமக்கள் மனு/ஆவணப் பட்டியல் இல்லை. கல்வி நிறுவனம்/பழங்குடி நல அலுவலகத்தில் பொருந்தும் பிரி/போஸ்ட் மெட்ரிக் மற்றும் கூடுதல் செயல்முறை உறுதி; புதிய படிவம்/காலம் ஊகிக்க வேண்டாம்."
+    ],
+    "hi": [
+      "शासनादेश संख्या 77 देखें। अपने संस्थान के छात्रवृत्ति कार्यालय या जनजातीय कल्याण विभाग से पाठ्यक्रम और आवेदन की मौजूदा प्रक्रिया पूछें।",
+      "प्रशासनिक आदेश मौजूदा छात्रवृत्ति आवेदन डेटा पर आधारित है, अलग नागरिक फॉर्म या सूची नहीं। संस्था/जनजातीय कार्यालय से लागू पूर्व/उत्तर मैट्रिक व पूरक प्रक्रिया पूछें; नया फॉर्म/समय न गढ़ें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Administrative order uses existing scholarship application data and does not prescribe a separate citizen application or document checklist. Ask institution/Tribal Welfare about applicable pre/post-matric award and current top-up process; no new form or payment timing invented."
+    ],
+    "ta": [
+      "அரசாணை ஏற்கெனவே உள்ள கல்வி உதவித்தொகை மனுத் தரவைப் பயன்படுத்துகிறது; தனி குடிமக்கள் மனு/ஆவணப் பட்டியல் இல்லை. கல்வி நிறுவனம்/பழங்குடி நல அலுவலகத்தில் பொருந்தும் பிரி/போஸ்ட் மெட்ரிக் மற்றும் கூடுதல் செயல்முறை உறுதி; புதிய படிவம்/காலம் ஊகிக்க வேண்டாம்."
+    ],
+    "hi": [
+      "प्रशासनिक आदेश मौजूदा छात्रवृत्ति आवेदन डेटा पर आधारित है, अलग नागरिक फॉर्म या सूची नहीं। संस्था/जनजातीय कार्यालय से लागू पूर्व/उत्तर मैट्रिक व पूरक प्रक्रिया पूछें; नया फॉर्म/समय न गढ़ें।"
+    ]
+  },
+  "documentsSourceUrl": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=3",
+  "documentsSourceSection": "GO77 funding and existing scholarship data",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial"
+};
+
+SCHEME_GUIDES["tn-free-laptop"] = {
+  "sourceUrl": "https://elcotlaptop.tn.gov.in/",
+  "apply": {
+    "en": [
+      "This is a directory reference, not a separate current application. Check the Vetri Laptop programme and ask your college's designated officer about the current distribution list.",
+      "Do not assume a public application form or automatic entitlement.",
+      "No current separate application or document checklist for the historical programme is confirmed. Ask your institution about current Vetri beneficiary list and official requirements; never pay an unofficial registration fee."
+    ],
+    "ta": [
+      "இது திட்டப் பட்டியல் குறிப்பு மட்டுமே; தனி தற்போதைய விண்ணப்பம் அல்ல. வெற்றி மடிக்கணினித் திட்டத்தைப் பார்த்து உங்கள் கல்லூரி பொறுப்பு அலுவலரிடம் தற்போதைய பயனாளர் பட்டியலைக் கேளுங்கள்.",
+      "பொது விண்ணப்பப் படிவம் அல்லது தானாகத் தகுதி கிடைக்கும் என்று கருத வேண்டாம்.",
+      "பழைய திட்டத்திற்கு தனி நடப்பு மனு அல்லது ஆவணப் பட்டியல் உறுதி இல்லை. வெற்றி பயனாளர் பட்டியல், அரசு தேவைகளை கல்வி நிறுவனத்திடம் கேளுங்கள்; அதிகாரப்பூர்வமற்ற பதிவுக் கட்டணம் செலுத்த வேண்டாம்."
+    ],
+    "hi": [
+      "यह केवल निर्देशिका संदर्भ है, अलग वर्तमान आवेदन नहीं। Vetri Laptop योजना देखें और महाविद्यालय के अधिकारी से मौजूदा वितरण सूची पूछें।",
+      "सार्वजनिक आवेदन या स्वतः पात्रता न मानें।",
+      "पुराने कार्यक्रम की अलग वर्तमान आवेदन या दस्तावेज़ सूची पुष्टि नहीं। वर्तमान वेट्री लाभार्थी सूची व सरकारी आवश्यकताएँ संस्था से पूछें; अनधिकृत पंजीकरण शुल्क न दें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "No current separate application or document checklist for the historical programme is confirmed. Ask your institution about current Vetri beneficiary list and official requirements; never pay an unofficial registration fee."
+    ],
+    "ta": [
+      "பழைய திட்டத்திற்கு தனி நடப்பு மனு அல்லது ஆவணப் பட்டியல் உறுதி இல்லை. வெற்றி பயனாளர் பட்டியல், அரசு தேவைகளை கல்வி நிறுவனத்திடம் கேளுங்கள்; அதிகாரப்பூர்வமற்ற பதிவுக் கட்டணம் செலுத்த வேண்டாம்."
+    ],
+    "hi": [
+      "पुराने कार्यक्रम की अलग वर्तमान आवेदन या दस्तावेज़ सूची पुष्टि नहीं। वर्तमान वेट्री लाभार्थी सूची व सरकारी आवश्यकताएँ संस्था से पूछें; अनधिकृत पंजीकरण शुल्क न दें।"
+    ]
+  },
+  "documentsSourceUrl": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+  "documentsSourceSection": "DoTE historical overview",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial"
+};
+
+SCHEME_GUIDES["vidiyal-payanam"] = {
+  "sourceUrl": "https://www.tnbudget.tn.gov.in/tnweb_files/BS_2025_26_ENG_FINAL.pdf#page=24",
+  "apply": {
+    "en": [
+      "Ask the conductor whether your ordinary town bus is covered. This is a transport benefit, not an online cash application.",
+      "Board a covered ordinary-fare service and ask conductor if in doubt. Facility page does not prescribe a separate grant application or universal document checklist for women’s fare. No need to share Aadhaar or bank details with JanMitra."
+    ],
+    "ta": [
+      "உங்கள் சாதாரண நகரப் பேருந்து திட்டத்தில் உள்ளதா என்று நடத்துநரிடம் கேளுங்கள். இது பயணச் சலுகை; ஆன்லைன் பண உதவி விண்ணப்பம் அல்ல.",
+      "திட்ட சாதாரண பேருந்தில் ஏறி சந்தேகம் இருந்தால் நடத்துநரிடம் கேளுங்கள். மகளிர் பயணத்துக்கு தனி நிதி மனு/பொதுவான ஆவணப் பட்டியல் இல்லை. JanMitraவில் ஆதார்/வங்கி விவரம் தேவையில்லை."
+    ],
+    "hi": [
+      "कंडक्टर से पूछें कि आपकी साधारण शहरी बस शामिल है या नहीं। यह यात्रा लाभ है, नकद सहायता का ऑनलाइन आवेदन नहीं।",
+      "शामिल साधारण बस में चढ़ें और संदेह पर कंडक्टर से पूछें। महिला किराया सुविधा हेतु अलग अनुदान आवेदन या सार्वभौमिक रिकॉर्ड सूची नहीं। JanMitra को आधार/बैंक विवरण न दें।"
+    ]
+  },
+  "documents": {
+    "en": [
+      "Board a covered ordinary-fare service and ask conductor if in doubt. Facility page does not prescribe a separate grant application or universal document checklist for women’s fare. No need to share Aadhaar or bank details with JanMitra."
+    ],
+    "ta": [
+      "திட்ட சாதாரண பேருந்தில் ஏறி சந்தேகம் இருந்தால் நடத்துநரிடம் கேளுங்கள். மகளிர் பயணத்துக்கு தனி நிதி மனு/பொதுவான ஆவணப் பட்டியல் இல்லை. JanMitraவில் ஆதார்/வங்கி விவரம் தேவையில்லை."
+    ],
+    "hi": [
+      "शामिल साधारण बस में चढ़ें और संदेह पर कंडक्टर से पूछें। महिला किराया सुविधा हेतु अलग अनुदान आवेदन या सार्वभौमिक रिकॉर्ड सूची नहीं। JanMitra को आधार/बैंक विवरण न दें।"
+    ]
+  },
+  "documentsSourceUrl": "https://mtcbus.tn.gov.in/Home/facilities",
+  "documentsSourceSection": "MTC facility access",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial"
+};

@@ -8296,5 +8296,363 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "மாவட்ட அறிவிப்பு உரிய ஆவணப் பதிவேற்றம் கோருகிறது; முழுப் பட்டியல் இல்லை. விவசாயிப் பதிவு, நில உரிமை, உயர்ந்த மானியத்துக்கு வகை ஆதாரம், அங்கீகரிக்கப்பட்ட இயந்திரம், அரசு விதி உள்ளூர் AEDயில் உறுதி; ஒப்புதலுக்கு முன் பணம் செலுத்த வேண்டாம்.",
       "hi": "जिला सूचना लागू रिकॉर्ड अपलोड माँगती है, पूरी सूची नहीं। किसान पंजीकरण, भूमि स्वामित्व, उच्च सब्सिडी श्रेणी प्रमाण, स्वीकृत मशीन व निर्देश स्थानीय AED से जाँचें; मंजूरी से पहले भुगतान नहीं।"
     }
+  },
+  {
+    "scheme": "tn-st-prematric",
+    "id": "st-pre-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+    "section": "Tribal Welfare official scheme eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Scheduled Tribe students in Classes IX–X at recognised schools. Parent or guardian annual income from all sources must not exceed ₹2.5 lakh; verify category and course, not age alone.",
+      "ta": "அங்கீகரிக்கப்பட்ட பள்ளி IX–X பழங்குடியின மாணவர்; பெற்றோர்/பாதுகாவலர் அனைத்து மூல ஆண்டு வருமானம் ₹2.5 லட்சத்துக்குள். சமூகம்/வகுப்பு உறுதி, வயது மட்டும் அல்ல.",
+      "hi": "मान्यता प्राप्त स्कूल IX–X के ST विद्यार्थी; अभिभावक सभी स्रोतों की वार्षिक आय अधिकतम ₹2.5 लाख। श्रेणी/कक्षा जाँचें, केवल आयु नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-st-prematric",
+    "id": "st-pre-base",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+    "section": "Tribal Welfare scheme page base rates",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Base rates shown: day scholar ₹225 per month and hosteller ₹525 per month, each for 10 months in a year. Centre/State share 75:25. Separate October 2026 state parity order concerns annual totals; do not double count the base and top-up.",
+      "ta": "அடிப்படை: விடுதியில் தங்காதவர் மாதம் ₹225, விடுதி மாணவர் ₹525, ஆண்டில்10 மாதங்கள். மத்திய/மாநில பங்கு75:25. அக்டோபர் 2026 சமநிலை அரசாணை ஆண்டு தொகையைப் பற்றியது; அடிப்படை/கூடுதல் தொகையை இருமுறை கணக்கிட வேண்டாம்.",
+      "hi": "आधार दर दिन छात्र ₹225 और छात्रावासी ₹525 प्रति माह, वर्ष में 10 माह। केंद्र/राज्य 75:25। अक्टूबर 2026 समता आदेश वार्षिक कुल से जुड़ा, आधार व पूरक दोहरा न जोड़ें।"
+    }
+  },
+  {
+    "scheme": "tn-st-prematric",
+    "id": "st-pre-topup",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=3",
+    "section": "GO(Ms)77 16 Oct 2026 p3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Pre-matric parity order table: ST annual amount ₹6,250 hosteller/₹3,000 day scholar compared with SC ₹7,000/₹3,500. State difference ₹750/₹500 respectively. Confirm individual disbursement through school; not a second full scholarship.",
+      "ta": "பிரி மெட்ரிக் சமநிலை அட்டவணை ST ஆண்டுத் தொகை விடுதி ₹6,250/விடுதியற்ற ₹3,000; SC ₹7,000/₹3,500. மாநில வேறுபாட்டு உதவி முறையே ₹750/₹500. தனிநபர் வழங்கலை பள்ளியில் உறுதி; இரண்டாம் முழு உதவித்தொகை அல்ல.",
+      "hi": "पूर्व-मैट्रिक समता तालिका ST वार्षिक ₹6,250 छात्रावासी/₹3,000 दिन छात्र, SC ₹7,000/₹3,500; राज्य अंतर ₹750/₹500। व्यक्तिगत भुगतान स्कूल से जाँचें; दूसरा पूरा अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-st-prematric",
+    "id": "st-pre-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+    "section": "Tribal Welfare required documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Community certificate, income certificate, bank passbook copy, Aadhaar card and Aadhaar-seeded bank details. Provide only through official school/government scholarship channel, not JanMitra.",
+      "ta": "சாதிச் சான்று, வருமானச் சான்று, வங்கி புத்தக நகல், ஆதார் அட்டை, ஆதார் இணைந்த வங்கி விவரம். பள்ளி/அரசு உதவித்தொகை வழியில் மட்டும்; JanMitraவில் இல்லை.",
+      "hi": "समुदाय प्रमाण, आय प्रमाण, बैंक पासबुक प्रति, आधार कार्ड व आधार जुड़ा बैंक विवरण। केवल स्कूल/सरकारी छात्रवृत्ति मार्ग में, JanMitra में नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-st-prematric",
+    "id": "st-pre-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+    "section": "Tribal Welfare contact route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Contact headmaster, District Adi Dravidar and Tribal Welfare Officer or Tribal Welfare project officer for current pre-matric registration. No universal current filing end date shown on the department page.",
+      "ta": "தலைமையாசிரியர், மாவட்ட ஆதிதிராவிடர்/பழங்குடி நல அலுவலர் அல்லது திட்ட அலுவலரிடம் நடப்பு பிரி மெட்ரிக் பதிவு கேளுங்கள். இப்பக்கத்தில் பொதுவான நடப்பு முடிவு தேதி இல்லை.",
+      "hi": "प्रधानाध्यापक, जिला आदि द्रविड़/जनजातीय अधिकारी या परियोजना अधिकारी से वर्तमान पूर्व-मैट्रिक पंजीकरण पूछें। पृष्ठ पर सार्वभौमिक वर्तमान अंतिम तिथि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-st-girls-incentive",
+    "id": "st-girls-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+    "section": "Tribal Welfare current scheme eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "ST girls studying Classes III–VIII in government or aided schools; no income limit. Distinct from rural MBC/DNC girls incentive and class IX–X pre-matric scholarship.",
+      "ta": "அரசு/அரசு உதவிபெறும் பள்ளி III–VIII ST மாணவிகள்; வருமான வரம்பில்லை. கிராம MBC/DNC மாணவி உதவி, IX–X பிரி மெட்ரிக் திட்டத்திலிருந்து வேறு.",
+      "hi": "सरकारी/सहायता स्कूल III–VIII की ST बालिकाएँ; आय सीमा नहीं। ग्रामीण MBC/DNC बालिका और IX–X पूर्व-मैट्रिक से अलग।"
+    }
+  },
+  {
+    "scheme": "tn-st-girls-incentive",
+    "id": "st-girls-rates",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO/GO_No_69__Date_25_09_2013.pdf#page=2",
+    "section": "GO(Ms)69 p2 linked by current department",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The linked 2013 government order provides annual ₹500 for Classes III–V, ₹1,000 for VI and ₹1,500 for VII–VIII. Current department page confirms the scheme but does not restate amounts; verify any later revision via school.",
+      "ta": "நடப்பு துறை இணைத்த 2013 அரசாணை ஆண்டு III–V ₹500, VI ₹1,000, VII–VIII ₹1,500. துறைப் பக்கம் திட்டத்தை உறுதிசெய்கிறது, தொகையை மீண்டும் குறிப்பிடவில்லை; பிந்தைய திருத்தம் பள்ளியில் உறுதி.",
+      "hi": "वर्तमान विभाग से जुड़े 2013 आदेश में वार्षिक III–V ₹500, VI ₹1,000, VII–VIII ₹1,500। वर्तमान पृष्ठ योजना पुष्टि करता है पर राशि नहीं दोहराता; बाद का संशोधन स्कूल से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-st-girls-incentive",
+    "id": "st-girls-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+    "section": "Tribal Welfare published documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Community certificate, school bonafide certificate, Aadhaar-seeded bank account or bank account details. No income certificate listed. Deposit goes to student or parent savings account; official submission only.",
+      "ta": "சாதிச் சான்று, பள்ளி பயிலும் சான்று, ஆதார் இணைந்த வங்கி கணக்கு அல்லது வங்கி விவரம். வருமானச் சான்று பட்டியலில் இல்லை. மாணவி/பெற்றோர் சேமிப்புக் கணக்கில் தொகை; அரசு வழியில் மட்டும்.",
+      "hi": "समुदाय प्रमाण, स्कूल बोनाफाइड, आधार जुड़ा बैंक खाता या बैंक विवरण। आय प्रमाण सूची में नहीं। छात्रा/अभिभावक बचत खाते में जमा; आधिकारिक जमा ही।"
+    }
+  },
+  {
+    "scheme": "tn-st-girls-incentive",
+    "id": "st-girls-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+    "section": "Tribal Welfare school contact",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply through school headmaster to District Adi Dravidar and Tribal Welfare Officer; contact Director of Tribal Welfare if needed. Ask school about annual processing; no specific current end date shown.",
+      "ta": "தலைமையாசிரியர் மூலம் மாவட்ட ஆதிதிராவிடர் மற்றும் பழங்குடி நல அலுவலரிடம்; தேவைப்பட்டால் பழங்குடி நல இயக்குநர். ஆண்டு செயல்முறை பள்ளியில் உறுதி; நடப்பு முடிவு தேதி குறிப்பிடவில்லை.",
+      "hi": "स्कूल प्रधान के माध्यम से जिला आदि द्रविड़ व जनजातीय अधिकारी को आवेदन; जरूरत पर जनजातीय निदेशक। वार्षिक प्रक्रिया स्कूल से पूछें; वर्तमान सटीक अंतिम तिथि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-tribal-scholarship",
+    "id": "tribal-special-purpose",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=1",
+    "section": "GO(Ms)77 dated 16 Oct 2026 paragraphs 1–3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "State special scholarship was introduced to equalise the gap between ST and Adi Dravidar/SC pre-matric and post-matric amounts, with the additional expenditure borne by Tamil Nadu. It is a top-up to applicable scholarship, not a flat new unrestricted student grant.",
+      "ta": "பழங்குடியினர் மற்றும் ஆதிதிராவிடர் பிரி/போஸ்ட் மெட்ரிக் உதவித்தொகை வேறுபாட்டை சமப்படுத்த மாநில சிறப்புத் திட்டம்; கூடுதல் செலவு தமிழக அரசு ஏற்கிறது. பொருந்தும் உதவித்தொகைக்கான கூடுதல் தொகை; கட்டற்ற புதிய பொதுப் பணம் அல்ல.",
+      "hi": "ST और आदि द्रविड़/SC पूर्व व उत्तर-मैट्रिक छात्रवृत्ति का अंतर बराबर करने हेतु राज्य विशेष योजना; अतिरिक्त खर्च तमिलनाडु वहन करता है। लागू छात्रवृत्ति का पूरक, सभी हेतु नया निश्चित अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-tribal-scholarship",
+    "id": "tribal-special-post1",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=2",
+    "section": "GO77 post-matric table groups 1–2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Annual maintenance difference (hosteller/day scholar): Group 1 ST ₹12,000/₹5,500, parity ₹13,500/₹7,000, supplement ₹1,500 each; Group 2 ST ₹8,200/₹5,300, parity ₹9,500/₹6,500, supplement ₹1,300/₹1,200. Confirm official course group.",
+      "ta": "ஆண்டு விடுதி/விடுதியற்ற தொகை வித்தியாசம்: குழு1 ST ₹12,000/₹5,500, சமத் தொகை ₹13,500/₹7,000, கூடுதல் ₹1,500 தலா; குழு2 ST ₹8,200/₹5,300, சமத் தொகை ₹9,500/₹6,500, கூடுதல் ₹1,300/₹1,200. உரிய படிப்பு குழு உறுதி.",
+      "hi": "वार्षिक छात्रावासी/दिन छात्र: समूह1 ST ₹12,000/₹5,500, समता ₹13,500/₹7,000, पूरक ₹1,500 दोनों; समूह2 ST ₹8,200/₹5,300, समता ₹9,500/₹6,500, पूरक ₹1,300/₹1,200। आधिकारिक पाठ्यक्रम समूह जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-tribal-scholarship",
+    "id": "tribal-special-post2",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=2",
+    "section": "GO77 post-matric table groups 3–4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Group 3 ST annual ₹5,700 hosteller/₹3,000 day scholar, parity ₹6,000/₹3,000, difference ₹300/₹0. Group 4 ₹3,800/₹2,300, parity ₹4,000/₹2,500, difference ₹200 each. Do not assign course group based only on education level.",
+      "ta": "குழு3 ST ஆண்டு விடுதி ₹5,700/விடுதியற்ற ₹3,000, சமம் ₹6,000/₹3,000, கூடுதல் ₹300/₹0. குழு4 ₹3,800/₹2,300, சமம் ₹4,000/₹2,500, கூடுதல் தலா ₹200. கல்வி நிலையை மட்டும் வைத்து குழுவை ஊகிக்க வேண்டாம்.",
+      "hi": "समूह3 ST वार्षिक ₹5,700 छात्रावासी/₹3,000 दिन, समता ₹6,000/₹3,000, अंतर ₹300/₹0। समूह4 ₹3,800/₹2,300, समता ₹4,000/₹2,500, अंतर ₹200 दोनों। केवल शिक्षा स्तर से समूह न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-tribal-scholarship",
+    "id": "tribal-special-pre",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=3",
+    "section": "GO77 pre-matric maintenance table",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Pre-matric annual maintenance ST ₹6,250 hosteller/₹3,000 day, parity ₹7,000/₹3,500, difference ₹750/₹500. Do not add parity target again on top of base annual amount.",
+      "ta": "பிரி மெட்ரிக் ஆண்டு ST விடுதி ₹6,250/விடுதியற்ற ₹3,000, சமம் ₹7,000/₹3,500, கூடுதல் ₹750/₹500. அடிப்படை ஆண்டு தொகையுடன் சமத் தொகையை மீண்டும் சேர்க்க வேண்டாம்.",
+      "hi": "पूर्व-मैट्रिक वार्षिक ST छात्रावासी ₹6,250/दिन ₹3,000, समता ₹7,000/₹3,500, अंतर ₹750/₹500। आधार में समता लक्ष्य दोहरा न जोड़ें।"
+    }
+  },
+  {
+    "scheme": "tn-tribal-scholarship",
+    "id": "tribal-special-medical",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=2",
+    "section": "GO77 medical scholarship paragraph",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The order specifically discusses additional medical education cost for three identified ST students beyond the central ₹6 lakh cap and funds the difference. This is not evidence of an unconditional extra medical grant to all applicants; confirm current individual course-fee sanction.",
+      "ta": "மத்திய ₹6 லட்ச வரம்புக்கு மேலான மருத்துவக் கல்விச் செலவுக்காக அடையாளம் காணப்பட்ட 3 ST மாணவர்களின் வேறுபாட்டுத் தொகையை அரசாணை ஒப்பளிக்கிறது. அனைத்து மாணவருக்கும் நிபந்தனையற்ற கூடுதல் மருத்துவ உதவி அல்ல; உரிய கட்டண ஒப்புதல் உறுதி.",
+      "hi": "आदेश केंद्रीय ₹6 लाख सीमा से ऊपर तीन पहचाने ST चिकित्सा विद्यार्थियों के अतिरिक्त शुल्क की पूर्ति बताता है। सभी आवेदकों को बिना शर्त अतिरिक्त चिकित्सा अनुदान नहीं; व्यक्तिगत शुल्क मंजूरी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-tribal-scholarship",
+    "id": "tribal-special-docs",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=3",
+    "section": "GO77 funding and existing scholarship data",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Administrative order uses existing scholarship application data and does not prescribe a separate citizen application or document checklist. Ask institution/Tribal Welfare about applicable pre/post-matric award and current top-up process; no new form or payment timing invented.",
+      "ta": "அரசாணை ஏற்கெனவே உள்ள கல்வி உதவித்தொகை மனுத் தரவைப் பயன்படுத்துகிறது; தனி குடிமக்கள் மனு/ஆவணப் பட்டியல் இல்லை. கல்வி நிறுவனம்/பழங்குடி நல அலுவலகத்தில் பொருந்தும் பிரி/போஸ்ட் மெட்ரிக் மற்றும் கூடுதல் செயல்முறை உறுதி; புதிய படிவம்/காலம் ஊகிக்க வேண்டாம்.",
+      "hi": "प्रशासनिक आदेश मौजूदा छात्रवृत्ति आवेदन डेटा पर आधारित है, अलग नागरिक फॉर्म या सूची नहीं। संस्था/जनजातीय कार्यालय से लागू पूर्व/उत्तर मैट्रिक व पूरक प्रक्रिया पूछें; नया फॉर्म/समय न गढ़ें।"
+    }
+  },
+  {
+    "scheme": "vidiyal-payanam",
+    "id": "vidiyal-women",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://tnsocialwelfare.tn.gov.in/en/specilisationswomen-welfare/free-travel-for-women-in-government-buses",
+    "section": "Social Welfare free travel page",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Women including working women and girls in higher education, and transgender passengers are described as eligible on covered ordinary-fare city buses of Tamil Nadu state transport corporations. No income ceiling stated. Do not assume all routes.",
+      "ta": "உழைக்கும் மகளிர், உயர்கல்வி மாணவிகள், திருநங்கைகள் உள்ளிட்டோருக்கு தமிழக அரசு போக்குவரத்தின் திட்டத்தில் உள்ள சாதாரண நகரப் பேருந்துகளில் இலவசப் பயணம். வருமான வரம்பு குறிப்பிடவில்லை; எல்லா பாதையும் அல்ல.",
+      "hi": "कामकाजी महिलाओं, उच्च शिक्षा छात्राओं व ट्रांसजेंडर यात्रियों को तमिलनाडु राज्य परिवहन की शामिल साधारण शहरी बसों में मुफ्त यात्रा। आय सीमा नहीं बताई; हर मार्ग नहीं।"
+    }
+  },
+  {
+    "scheme": "vidiyal-payanam",
+    "id": "vidiyal-service",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/facilities",
+    "section": "MTC current facilities",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "MTC confirms free travel on ordinary buses since 8 May 2021. Express/premium, AC, inter-city or other excluded services are not assumed to be free. Ask conductor whether the actual route is covered.",
+      "ta": "MTC 8 மே 2021 முதல் சாதாரணப் பேருந்துகளில் இலவசப் பயணம் உறுதி. எக்ஸ்பிரஸ்/பிரீமியம், AC, நகரங்களுக்கு இடையேயான சேவைகள் தானாக இலவசம் அல்ல. அந்த பாதை பொருந்துமா நடத்துநரிடம் கேளுங்கள்.",
+      "hi": "MTC 8 मई 2021 से साधारण बसों में मुफ्त यात्रा पुष्टि करता है। एक्सप्रेस/प्रीमियम, AC, अंतरशहरी सेवाएँ स्वतः मुफ्त नहीं। वास्तविक मार्ग चालक/कंडक्टर से जाँचें।"
+    }
+  },
+  {
+    "scheme": "vidiyal-payanam",
+    "id": "vidiyal-name",
+    "topics": [
+      "status",
+      "benefit"
+    ],
+    "url": "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/260715685#page=2",
+    "section": "July 2026 DET current affairs material",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Official Employment and Training Department July 2026 study material reports renaming to Magalir Payanam without changing existing benefits or eligibility; MTC facilities still calls it Vidiyal Payanam. Both names refer to the existing ordinary-fare service; no new blanket all-bus coverage promised.",
+      "ta": "2026 ஜூலை வேலைவாய்ப்பு/பயிற்சித் துறை பாடக்குறிப்பு பெயர் மகளிர் பயணம் என மாற்றம், நடப்பு பயன்/தகுதி மாறவில்லை என்கிறது; MTC இன்னும் விடியல் பயணம் என்கிறது. இரு பெயரும் சாதாரணக் கட்டண சேவை; அனைத்து பேருந்துக்கும் புதிய உறுதி இல்லை.",
+      "hi": "सरकारी रोजगार प्रशिक्षण जुलाई 2026 सामग्री नाम मगलिर पयनम, लाभ व पात्रता अपरिवर्तित बताती है; MTC अभी विडियल पयनम लिखता है। दोनों नाम साधारण किराया सेवा; सभी बसों का नया कवर नहीं।"
+    }
+  },
+  {
+    "scheme": "vidiyal-payanam",
+    "id": "vidiyal-use",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/facilities",
+    "section": "MTC facility access",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Board a covered ordinary-fare service and ask conductor if in doubt. Facility page does not prescribe a separate grant application or universal document checklist for women’s fare. No need to share Aadhaar or bank details with JanMitra.",
+      "ta": "திட்ட சாதாரண பேருந்தில் ஏறி சந்தேகம் இருந்தால் நடத்துநரிடம் கேளுங்கள். மகளிர் பயணத்துக்கு தனி நிதி மனு/பொதுவான ஆவணப் பட்டியல் இல்லை. JanMitraவில் ஆதார்/வங்கி விவரம் தேவையில்லை.",
+      "hi": "शामिल साधारण बस में चढ़ें और संदेह पर कंडक्टर से पूछें। महिला किराया सुविधा हेतु अलग अनुदान आवेदन या सार्वभौमिक रिकॉर्ड सूची नहीं। JanMitra को आधार/बैंक विवरण न दें।"
+    }
+  },
+  {
+    "scheme": "tn-free-laptop",
+    "id": "legacy-laptop-old",
+    "topics": [
+      "status",
+      "eligibility"
+    ],
+    "url": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+    "section": "DoTE historical laptop section",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The DoTE page describes the older free laptop programme begun in 2011–12, with a subsequent 2013–14 rule for first-year government/government-aided polytechnic students. This historical record does not establish a separate active 2026–27 intake.",
+      "ta": "DoTE பக்கம் 2011–12 தொடங்கிய பழைய இலவச மடிக்கணினித் திட்டம், 2013–14 முதல் அரசு/உதவிபெறும் பாலிடெக்னிக் முதலாம் ஆண்டு விதி குறிப்பிடுகிறது. பழைய பதிவு தனி நடப்பு 2026–27 மனுவை உறுதி செய்யவில்லை.",
+      "hi": "DoTE पृष्ठ 2011–12 की पुरानी मुफ्त लैपटॉप योजना और 2013–14 से सरकारी/सहायता पॉलिटेक्निक प्रथम वर्ष नियम बताता है। यह ऐतिहासिक रिकॉर्ड अलग सक्रिय 2026–27 आवेदन सिद्ध नहीं करता।"
+    }
+  },
+  {
+    "scheme": "tn-free-laptop",
+    "id": "legacy-laptop-distinct",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://elcotlaptop.tn.gov.in/",
+    "section": "Official ELCOT current Vetri route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use the separately listed 2026–27 Vetri Laptop scheme for current institution-led eligibility review. The historical programme must not be counted as a second eligible laptop award. Do not assume a new student application is open.",
+      "ta": "நடப்பு கல்வி நிறுவனம் வழி தகுதிக்கு தனியாக உள்ள 2026–27 வெற்றி மடிக்கணினித் திட்டத்தைப் பாருங்கள். பழைய திட்டத்தை இரண்டாம் மடிக்கணினிப் பயனாகக் கணக்கிட வேண்டாம். புதிய மாணவர் மனு திறந்தது என ஊகிக்க வேண்டாம்.",
+      "hi": "वर्तमान संस्था-आधारित पात्रता के लिए अलग 2026–27 वेट्री लैपटॉप योजना देखें। पुरानी योजना को दूसरा लैपटॉप लाभ न गिनें। नया छात्र आवेदन खुला न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-free-laptop",
+    "id": "legacy-laptop-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+    "section": "DoTE older programme description",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Older distribution was free laptops in specified institutions for digital access; not a cash payment. No fresh historical programme allocation verified for 2026–27.",
+      "ta": "குறிப்பிட்ட நிறுவனங்களில் டிஜிட்டல் அணுகலுக்கு பழைய இலவச மடிக்கணினி விநியோகம்; பண உதவி அல்ல. பழைய திட்டத்தின் தனி 2026–27 ஒதுக்கீடு உறுதி இல்லை.",
+      "hi": "पुरानी योजना में निर्दिष्ट संस्थानों को डिजिटल पहुँच हेतु मुफ्त लैपटॉप वितरण, नकद नहीं। पुराने कार्यक्रम की अलग 2026–27 नई राशि/आवंटन पुष्टि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-free-laptop",
+    "id": "legacy-laptop-docs",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+    "section": "DoTE historical overview",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "No current separate application or document checklist for the historical programme is confirmed. Ask your institution about current Vetri beneficiary list and official requirements; never pay an unofficial registration fee.",
+      "ta": "பழைய திட்டத்திற்கு தனி நடப்பு மனு அல்லது ஆவணப் பட்டியல் உறுதி இல்லை. வெற்றி பயனாளர் பட்டியல், அரசு தேவைகளை கல்வி நிறுவனத்திடம் கேளுங்கள்; அதிகாரப்பூர்வமற்ற பதிவுக் கட்டணம் செலுத்த வேண்டாம்.",
+      "hi": "पुराने कार्यक्रम की अलग वर्तमान आवेदन या दस्तावेज़ सूची पुष्टि नहीं। वर्तमान वेट्री लाभार्थी सूची व सरकारी आवश्यकताएँ संस्था से पूछें; अनधिकृत पंजीकरण शुल्क न दें।"
+    }
   }
 ];
