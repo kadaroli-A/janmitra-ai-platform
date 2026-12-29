@@ -3768,4 +3768,189 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "hi": "चेंगलपट्टू लाथूर प्रथम चरण: ₹50,000 मूल्य गाय, दो वर्ष बीमा, ₹3,000 परिवहन/चारा। 27 नवंबर–17 दिसंबर 2026 आवेदन समाप्त; अगली जिला सूचना देखें।"
     }
   }
+,
+  {
+    "scheme": "pm-surya-ghar",
+    "id": "surya-intake-dec18",
+    "topics": [
+      "apply",
+      "eligibility"
+    ],
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419&lang=1&reg=3",
+    "section": "18 December 2026 Ministry update",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Fresh intake was paused after active applications reached the one-crore cap; the national portal alone confirms a new slot. Subsequent installation milestones do not prove intake reopened.",
+      "ta": "ஒரு கோடி நடப்பு விண்ணப்ப வரம்பை அடைந்ததால் புதிய பதிவு நிறுத்தப்பட்டது; புதிய இடம் தேசிய தளத்தில் மட்டும் உறுதி. நிறுவல் எண்ணிக்கை உயர்வு பதிவு திறந்ததற்குச் சான்றல்ல.",
+      "hi": "एक करोड़ सक्रिय आवेदन सीमा पर नया पंजीकरण रुका; नया स्लॉट केवल राष्ट्रीय पोर्टल से पुष्ट करें। बाद की स्थापना उपलब्धि से आवेदन खुलना सिद्ध नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-surya-ghar",
+    "id": "surya-archiving",
+    "topics": [
+      "apply",
+      "exclusions"
+    ],
+    "url": "https://mnre.gov.in/static/uploads/2026/12/489e528f9cdb91c1248287fe7312fee4.pdf#page=5",
+    "section": "23 November 2026 OM summarized in MNRE updates",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For the specified non-ULA applications without JanSamarth bank loans, vendor selection within 15 days and installation within 45 days of selection are required to avoid archiving; batches on Dec 10, 20 and 30. Archived applicants can reapply only when slots reopen.",
+      "ta": "JanSamarth வங்கிக் கடன் இல்லாத குறிப்பிட்ட non-ULA விண்ணப்பத்தில் 15 நாளில் நிறுவனம் தேர்வு, தேர்விலிருந்து 45 நாளில் நிறுவல் இல்லாவிட்டால் காப்பகப்படுத்தப்படும்; டிசம்பர் 10,20,30 கட்டங்கள். இடம் திறந்தால் மட்டும் மீண்டும் பதிவு.",
+      "hi": "निर्दिष्ट गैर-ULA बिना JanSamarth ऋण आवेदन में 15 दिन में विक्रेता चयन, चयन से 45 दिन में स्थापना; नहीं तो 10,20,30 दिसंबर चरणों में संग्रहित। स्लॉट खुलने पर ही पुनः आवेदन।"
+    }
+  },
+  {
+    "scheme": "pm-surya-ghar",
+    "id": "surya-deadline",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://mnre.gov.in/static/uploads/2026/12/489e528f9cdb91c1248287fe7312fee4.pdf#page=5",
+    "section": "National portal installation submission cutoff",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Installations must be completed and uploaded to the portal by 31 March 2027 for central financial assistance. This is an installation deadline, not a promise of fresh registration.",
+      "ta": "ஒன்றிய மானியத்திற்கு 31 மார்ச் 2027க்குள் நிறுவலை முடித்து தளத்தில் சமர்ப்பிக்க வேண்டும். இது நிறுவல் காலக்கெடு; புதிய பதிவுக்கு உறுதியல்ல.",
+      "hi": "केंद्रीय सहायता हेतु 31 मार्च 2027 तक स्थापना एवं पोर्टल पर विवरण जमा। यह स्थापना समयसीमा है, नया नामांकन सुनिश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-surya-ghar",
+    "id": "surya-consumer",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://mnre.gov.in/static/uploads/2025/07/fa89c9df8a171d9bfb30e3c7124fd12e.pdf#page=9",
+    "section": "Residential consumer eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "A valid residential electricity consumer ID, eligible roof access and approved grid-connected system are required. Commercial or stand-alone off-grid systems do not receive the household CFA.",
+      "ta": "செல்லுபடியாகும் வீட்டு மின் நுகர்வோர் எண், மேற்கூரை உரிமை/அனுமதி, விதிப்படி மின்கட்டமைப்பு இணைப்பு தேவை. வணிக அல்லது தனி மின்கட்டமைப்பில்லா அமைப்புக்கு வீட்டு மானியம் இல்லை.",
+      "hi": "वैध घरेलू बिजली उपभोक्ता ID, पात्र छत उपयोग अधिकार और नियमानुसार ग्रिड जुड़ा सिस्टम आवश्यक। वाणिज्यिक या स्वतंत्र ऑफ-ग्रिड सिस्टम को घरेलू CFA नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-surya-ghar",
+    "id": "surya-standard-cfa",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf#page=9",
+    "section": "Standard household central assistance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Standard benchmark CFA is ₹30,000 for 1 kW, ₹60,000 for 2 kW and ₹78,000 for 3 kW or more; regional/state variations and installation verification apply. Costs and electricity savings vary; no universal free electricity guarantee.",
+      "ta": "பொது அளவிலான ஒன்றிய மானியம் 1 kW ₹30,000, 2 kW ₹60,000, 3 kW அல்லது மேல் ₹78,000; மாநில/பகுதி மாறுபாடு, நிறுவல் சரிபார்ப்பு பொருந்தும். செலவு, மின் சேமிப்பு மாறும்; அனைவருக்கும் இலவச மின்சாரம் உறுதி அல்ல.",
+      "hi": "सामान्य केंद्रीय CFA 1 kW ₹30,000, 2 kW ₹60,000, 3 kW या अधिक ₹78,000; क्षेत्र/राज्य भिन्नता व स्थापना जाँच लागू। लागत व बचत अलग; सभी को मुफ्त बिजली की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "pm-surya-ghar",
+    "id": "surya-project-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf#page=12",
+    "section": "After installation, portal and DISCOM steps",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Vendor supplies installed-system details and relevant documents; consumer uploads geo-tagged photos and system records. DISCOM inspects and completes metering/commissioning process.",
+      "ta": "நிறுவனம் நிறுவல் விவரம், உரிய ஆவணங்களை அளிக்கும்; நுகர்வோர் நிலஅடையாள புகைப்படம், அமைப்பு பதிவு பதிவேற்றம். DISCOM ஆய்வு, மீட்டர்/செயல்படுத்தல்.",
+      "hi": "विक्रेता स्थापना विवरण व संबंधित दस्तावेज़ देता है; उपभोक्ता जियो-टैग फोटो व सिस्टम रिकॉर्ड अपलोड करता है। DISCOM निरीक्षण, मीटर व कमीशनिंग।"
+    }
+  },
+  {
+    "scheme": "pm-surya-ghar",
+    "id": "surya-bank-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://mnre.gov.in/static/uploads/2025/07/fa89c9df8a171d9bfb30e3c7124fd12e.pdf#page=12",
+    "section": "Consumer account proof",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For the subsidy claim submit consumer-owned account evidence: cancelled cheque, bank e-statement, passbook scan or other electronic proof; loan account details only if a loan was used. Never put these identifiers into JanMitra.",
+      "ta": "மானியத்திற்கு நுகர்வோரின் கணக்குச் சான்று: ரத்து காசோலை, வங்கி e-statement, புத்தக நகல் அல்லது மின்னணு ஆதாரம்; கடன் பெற்றால் மட்டும் கடன் கணக்கு. ஜனமித்ராவில் எண்களை உள்ளிட வேண்டாம்.",
+      "hi": "सब्सिडी दावे में उपभोक्ता के खाते का प्रमाण: रद्द चेक, बैंक ई-स्टेटमेंट, पासबुक स्कैन या अन्य इलेक्ट्रॉनिक प्रमाण; ऋण लिया हो तो ऋण खाता। जनमित्र में नंबर न दें।"
+    }
+  },
+  {
+    "scheme": "tn-solar-pumpset",
+    "id": "tn-solar-pump-budget",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=56",
+    "section": "2026–27 agriculture budget §49",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Tamil Nadu budget allocates ₹23.06 crore for 1,000 standalone solar pumps for farmers with a reliable water source but no electricity connection. Allocation is not proof of an open application or individual sanction.",
+      "ta": "நீர் ஆதாரம், மின் இணைப்பு இல்லாத 1,000 விவசாயிகளுக்கு தனி சூரிய பம்பு ₹23.06 கோடி ஒதுக்கீடு. ஒதுக்கீடு நடப்பு விண்ணப்பம் அல்லது தனிநபர் ஒப்புதல் அல்ல.",
+      "hi": "जल स्रोत लेकिन बिजली कनेक्शन न होने वाले 1,000 किसानों हेतु स्वतंत्र सौर पंपों पर ₹23.06 करोड़ आवंटित। आवंटन खुला आवेदन या व्यक्तिगत मंजूरी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-solar-pumpset",
+    "id": "tn-solar-pump-rates",
+    "topics": [
+      "benefits",
+      "eligibility"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=184",
+    "section": "2026–27 Citizen Charter scheme 21",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "2026–27 charter: 80% for SC/ST small/marginal farmers; 70% for other SC/ST and general small/marginal; 60% for other general farmers. Standalone AC/DC 3–15 HP, subsidy limited to 7.5 HP above that rating.",
+      "ta": "2026–27 சாசனம்: SC/ST சிறு/குறு 80%, பிற SC/ST மற்றும் பொதுப் பிரிவு சிறு/குறு 70%, பிற பொதுப் பிரிவு 60%. தனி AC/DC 3–15 HP; 7.5 HPக்கு மேல் மானியம் 7.5 HP அளவிற்கு.",
+      "hi": "2026–27 चार्टर: SC/ST लघु/सीमांत 80%, अन्य SC/ST व सामान्य लघु/सीमांत 70%, अन्य सामान्य 60%। स्वतंत्र AC/DC 3–15 HP; 7.5 HP से ऊपर सहायता 7.5 HP तक।"
+    }
+  },
+  {
+    "scheme": "tn-solar-pumpset",
+    "id": "tn-solar-pump-water",
+    "topics": [
+      "eligibility",
+      "exclusions"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=184",
+    "section": "Scheme 21 eligibility and project area",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "All districts except Chennai; reliable irrigation water source without electricity connection. New well only in safe groundwater firka; existing diesel pump conversion may qualify in other areas under scheme rules.",
+      "ta": "சென்னை தவிர மாவட்டங்கள்; மின் இணைப்பில்லாத நம்பகமான பாசன நீர் ஆதாரம். புதிய கிணறுக்கு பாதுகாப்பான நிலத்தடி நீர் குறுவட்டம்; பிற பகுதியில் ஏற்கெனவே உள்ள டீசல் பம்பு மாற்றம் விதிப்படி.",
+      "hi": "चेन्नई छोड़ सभी जिले; बिना बिजली कनेक्शन विश्वसनीय सिंचाई जल स्रोत। नया कुआँ सुरक्षित भूजल फिरका में; अन्य क्षेत्र में मौजूदा डीजल पंप परिवर्तन नियमों अनुसार।"
+    }
+  },
+  {
+    "scheme": "tn-solar-pumpset",
+    "id": "tn-solar-pump-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://pmkusum.mnre.gov.in/assets/pdf/PM%20KUSUM%20FAQs%20-%20Revised_%20April%20%28Brand%29.pdf#page=8",
+    "section": "PM-KUSUM FAQ 20 / state implementing agency",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "PM-KUSUM FAQ calls for identity and land records through the implementing agency. TN-specific verification covers water source, electricity connection, groundwater location and category for subsidy; exact current form not independently confirmed.",
+      "ta": "PM-KUSUM கேள்வி பதில்: அடையாளம், நில ஆவணங்கள் மாநில செயலாக்கத் துறையில். தமிழகத்திற்கு நீர், மின் இணைப்பு, நிலத்தடி நீர் பகுதி, மானிய பிரிவு சரிபார்ப்பு; நடப்பு படிவம் உறுதி இல்லை.",
+      "hi": "PM-KUSUM FAQ अनुसार राज्य एजेंसी में पहचान और भूमि दस्तावेज़। तमिलनाडु में जल स्रोत, बिजली कनेक्शन, भूजल क्षेत्र और सब्सिडी श्रेणी जाँच; वर्तमान फॉर्म अपुष्ट।"
+    }
+  },
+  {
+    "scheme": "tn-solar-pumpset",
+    "id": "tn-solar-pump-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=185",
+    "section": "Scheme 21 application route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Charter lists pmkusum.tn.gov.in and block/Revenue Division/district Agricultural Engineering offices. Payment of assessed contribution is after official verification; direct portal check returned 503. Ask the office about current intake, do not pay unofficial agents.",
+      "ta": "சாசனத்தில் pmkusum.tn.gov.in, வட்டார/வருவாய் கோட்ட/மாவட்ட வேளாண் பொறியியல் அலுவலகம். அரசு சரிபார்ப்புக்குப் பிறகு நிர்ணயித்த பங்கு; தளம் 503. நடப்பு விண்ணப்பத்தை அலுவலகத்தில் கேளுங்கள்; அங்கீகரிக்காதவருக்கு பணம் வேண்டாம்.",
+      "hi": "चार्टर में pmkusum.tn.gov.in व ब्लॉक/राजस्व मंडल/जिला कृषि इंजीनियरिंग कार्यालय। आधिकारिक जाँच के बाद तय योगदान; पोर्टल 503। वर्तमान आवेदन कार्यालय से पूछें, अनधिकृत एजेंट को भुगतान न करें।"
+    }
+  }
 ];

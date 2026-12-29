@@ -8387,4 +8387,79 @@ const SCHEME_EXPANSION = [
   },
   "verifiedOn": "2026-12-29"
 }
+,
+{
+  "id": "tn-solar-pumpset",
+  "state": "tamil_nadu",
+  "category": "agriculture",
+  "criteria": {
+    "occupation": [
+      "farmer"
+    ]
+  },
+  "browseOnly": true,
+  "officialUrl": "https://pmkusum.tn.gov.in/",
+  "statusSourceUrl": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=56",
+  "documentsSourceUrl": "https://pmkusum.mnre.gov.in/assets/pdf/PM%20KUSUM%20FAQs%20-%20Revised_%20April%20%28Brand%29.pdf#page=8",
+  "documentEvidence": "partial",
+  "documentsSourceSection": "PM-KUSUM FAQ 20 and TN Charter scheme 21; exact local documents unconfirmed",
+  "documentsChecked": "2026-12-29",
+  "aliases": [
+    "tn solar pumpset",
+    "pm kusum tamil nadu",
+    "solar powered pumpsets",
+    "சூரிய சக்தி பம்புசெட்",
+    "सौर पंप तमिलनाडु"
+  ],
+  "name": {
+    "en": "Tamil Nadu Solar Powered Pumpsets Scheme (PM-KUSUM route)",
+    "ta": "தமிழ்நாடு சூரியசக்தி பம்புசெட் திட்டம் (PM-KUSUM)",
+    "hi": "तमिलनाडु सौर पंपसेट योजना (PM-KUSUM मार्ग)"
+  },
+  "description": {
+    "en": "2026–27 state allocation for standalone 3–15 HP solar irrigation pumps for farmers with a reliable water source and no electric connection; subsidy 60–80% by category, capped at 7.5 HP equivalent above that size. All districts except Chennai. Fresh local intake unconfirmed.",
+    "ta": "2026–27 நம்பகமான நீர் ஆதாரம், மின் இணைப்பு இல்லாத விவசாயிகளுக்கு 3–15 HP தனி சூரிய பம்பு; பிரிவுப்படி 60–80%, 7.5 HPக்கு மேல் அதே அளவு மானியம். சென்னை தவிர. நடப்பு விண்ணப்ப காலம் உறுதி இல்லை.",
+    "hi": "2026–27 में विश्वसनीय जल स्रोत बिना बिजली कनेक्शन वाले किसान के लिए 3–15 HP स्वतंत्र सौर पंप; श्रेणी अनुसार 60–80%, 7.5 HP से ऊपर उसी स्तर की सब्सिडी। चेन्नई छोड़ जिले। नया आवेदन अपुष्ट।"
+  },
+  "documents": {
+    "en": [
+      "Identity and agricultural land records for the State Implementing Agency",
+      "Proof of irrigation water source, current electricity connection status and safe-firka location or diesel-conversion eligibility; confirm exact local evidence",
+      "Small/marginal farmer and SC/ST category proof only where claiming corresponding subsidy; department undertaking and assessed contribution if applicable"
+    ],
+    "ta": [
+      "மாநில செயலாக்கத்துறைக்கு அடையாளம் மற்றும் விவசாய நில ஆவணங்கள்",
+      "பாசன நீர் ஆதாரம், மின் இணைப்பு நிலை, பாதுகாப்பான குறுவட்டம் அல்லது டீசல் மாற்றத் தகுதி சான்று; சரியான உள்ளூர் ஆதாரம் உறுதி",
+      "உரிய மானியம் கோரினால் சிறு/குறு விவசாயி, SC/ST சான்று; துறை உறுதிமொழி மற்றும் பொருந்தும் பங்களிப்பு"
+    ],
+    "hi": [
+      "राज्य कार्यान्वयन एजेंसी हेतु पहचान और कृषि भूमि दस्तावेज़",
+      "सिंचाई जल स्रोत, बिजली कनेक्शन स्थिति, सुरक्षित फिरका या डीजल परिवर्तन पात्रता का प्रमाण; स्थानीय दस्तावेज़ पुष्टि",
+      "संबंधित सब्सिडी हेतु लघु/सीमांत किसान व SC/ST प्रमाण; विभागीय वचनपत्र और लागू योगदान"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Check current intake with Block/Revenue Division/District Agricultural Engineering office. Official charter lists pmkusum.tn.gov.in but direct portal check returned 503.",
+      "Confirm eligible district, water source, electrical status, groundwater classification, pump size, category and documents. Do not pay an unofficial agent.",
+      "Submit through official state route if intake available; department verifies and sanctions eligible capacity and contribution. No individual sanction or open slot is established."
+    ],
+    "ta": [
+      "வட்டார/வருவாய் கோட்ட/மாவட்ட வேளாண் பொறியியல் அலுவலகத்தில் நடப்பு விண்ணப்பம் உறுதி. சாசனத்தில் pmkusum.tn.gov.in; நேரடி சோதனை 503.",
+      "மாவட்டம், நீர், மின் இணைப்பு, நிலத்தடி நீர் வகை, பம்பு அளவு, பிரிவு, சான்று உறுதி. அங்கீகரிக்காதவருக்கு பணம் வேண்டாம்.",
+      "விண்ணப்பம் திறந்தால் அரசு மாநில வழி; துறை தகுதி திறன் மற்றும் பங்களிப்பு சரிபார்த்து ஒப்புதல். தனிநபர் ஒப்புதல்/இடம் உறுதி இல்லை."
+    ],
+    "hi": [
+      "ब्लॉक/राजस्व मंडल/जिला कृषि इंजीनियरिंग कार्यालय से वर्तमान आवेदन जाँचें। चार्टर में pmkusum.tn.gov.in; प्रत्यक्ष जाँच 503।",
+      "जिला, जल स्रोत, बिजली स्थिति, भूजल श्रेणी, पंप आकार, श्रेणी और प्रमाण पुष्टि। अनधिकृत एजेंट को भुगतान न करें।",
+      "आवेदन खुला हो तो सरकारी राज्य मार्ग; विभाग पात्र क्षमता और योगदान तय करता है। व्यक्तिगत मंजूरी या खुला स्लॉट पुष्ट नहीं।"
+    ]
+  },
+  "verification": {
+    "en": "Current district allocation and intake, reliable irrigation source with no electricity connection, eligible safe firka or permitted diesel conversion, category, pump size and contribution.",
+    "ta": "நடப்பு மாவட்ட ஒதுக்கீடு, விண்ணப்ப காலம், மின் இணைப்பில்லாத நம்பக நீர், பாதுகாப்பான குறுவட்டம் அல்லது அனுமதிக்கப்பட்ட டீசல் மாற்றம், பிரிவு, அளவு, பங்கு.",
+    "hi": "वर्तमान जिला आवंटन/आवेदन, बिना बिजली विश्वसनीय सिंचाई स्रोत, सुरक्षित फिरका या अनुमत डीजल परिवर्तन, श्रेणी, पंप आकार और योगदान।"
+  },
+  "verifiedOn": "2026-12-29"
+}
 ];

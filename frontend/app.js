@@ -2232,6 +2232,56 @@ function setupGuideStages(lang) {
 // Only real, specifically sourced videos are shown. No generic animation or
 // invented walkthrough is substituted when an official tutorial is unavailable.
 const OFFICIAL_APPLICATION_VIDEOS = {
+    "pm-surya-ghar": [
+    {
+        "kind": "youtube",
+        "id": "ybAm15bn6ok",
+        "source": "https://mnre.gov.in/en/video/akshay-urja/",
+        "publisher": "mnreindia · Ministry of New and Renewable Energy",
+        "title": {
+            "en": "Consumer application — 2025-02-16",
+            "ta": "நுகர்வோர் விண்ணப்பம் — 2025-02-16",
+            "hi": "उपभोक्ता आवेदन — 2025-02-16"
+        },
+        "scope": {
+            "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
+            "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
+            "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
+        }
+    },
+    {
+        "kind": "youtube",
+        "id": "V8s0QiYYncg",
+        "source": "https://mnre.gov.in/en/video/akshay-urja/",
+        "publisher": "mnreindia · Ministry of New and Renewable Energy",
+        "title": {
+            "en": "Submit installation details — 2025-02-18",
+            "ta": "நிறுவல் விவரங்களைச் சமர்ப்பிக்கவும் — 2025-02-18",
+            "hi": "स्थापना विवरण जमा — 2025-02-18"
+        },
+        "scope": {
+            "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
+            "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
+            "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
+        }
+    },
+    {
+        "kind": "youtube",
+        "id": "xAOc5eP1mkA",
+        "source": "https://mnre.gov.in/en/video/akshay-urja/",
+        "publisher": "mnreindia · Ministry of New and Renewable Energy",
+        "title": {
+            "en": "Redeem subsidy — 2025-02-16",
+            "ta": "மானியம் கோருவது — 2025-02-16",
+            "hi": "सब्सिडी दावा — 2025-02-16"
+        },
+        "scope": {
+            "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
+            "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
+            "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
+        }
+    }
+],
     "pmay": [
     {
         "kind": "youtube",

@@ -86,9 +86,10 @@ test('The actual Q&A path never claims a provisional student match is government
 test('The official solar registration pause is preserved in the grounded application answer',()=>{
     const h=harness();
     const answer=h.ask('How to apply for PM Surya Ghar?');
-    assert.match(answer,/New applications were paused/);
+    assert.match(answer,/Fresh registrations were paused/);
+    assert.match(answer,/No fresh slot confirmed/);
     assert.match(h.data().website,/pmsuryaghar\.gov\.in/);
-    assert.match(h.ask('documents?'),/Electricity consumer number/);
+    assert.match(h.ask('documents?'),/Residential consumer account number/);
 });
 
 test('multiple schemes ask which scheme first instead of returning a wrong source or inheriting context',()=>{
@@ -177,6 +178,10 @@ test('ordinary question families return distinct grounded answers and context',(
     assert.match(h.ask('APAAR required?'),/APAAR ID/);
     h.ask('PM Surya Ghar');
     assert.match(h.ask('when can i apply?'),/new applications paused/i);
+    assert.match(h.ask('video?'),/Consumer application/);
+    assert.equal(h.data().links.length,3);
+    assert.match(h.data().links[0].url,/ybAm15bn6ok/);
+    h.ask('Vetri Laptop');
     assert.match(h.ask('video?'),/No verified official application video/);
     assert.equal(h.data().links.length,0);
 });

@@ -2437,3 +2437,56 @@ Object.assign(SCHEME_GUIDES["tn-free-milch-cow"], {
     ]
   }
 });
+
+Object.assign(SCHEME_GUIDES["pm-surya-ghar"], {
+  "documentsSourceUrl": "https://mnre.gov.in/static/uploads/2025/07/fa89c9df8a171d9bfb30e3c7124fd12e.pdf#page=12",
+  "documentsSourceSection": "Residential CFA guidelines: consumer account proof, DISCOM and installation records",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Residential consumer account number and contact details for initial official application",
+      "Roof right/permission and eligible site details; confirm DISCOM requirements",
+      "Registered vendor system details, geo-tagged installation photographs and applicable metering/commissioning approval",
+      "Consumer bank account proof: cancelled cheque, bank e-statement, passbook scan or other accepted electronic proof for subsidy",
+      "Loan account details only if financing used; submit identifiers on official portal only"
+    ],
+    "ta": [
+      "ஆரம்ப அரசு விண்ணப்பத்திற்கு வீட்டு மின் நுகர்வோர் எண் மற்றும் தொடர்பு விவரம்",
+      "மேற்கூரை உரிமை/அனுமதி, இட விவரங்கள்; DISCOM விதிகள் உறுதி",
+      "பதிவு நிறுவனம் வழங்கும் அமைப்பு விவரம், நிலஅடையாள புகைப்படம், பொருந்தும் மீட்டர்/செயல்படுத்தல் ஒப்புதல்",
+      "மானியத்திற்கு நுகர்வோர் வங்கி கணக்கு சான்று: ரத்து காசோலை, e-statement, புத்தக நகல் அல்லது ஏற்ற மின்னணு சான்று",
+      "கடன் பெற்றால் மட்டும் கடன் கணக்கு; அரசு தளத்தில் மட்டுமே எண்களை உள்ளிடவும்"
+    ],
+    "hi": [
+      "प्रारंभिक सरकारी आवेदन हेतु घरेलू उपभोक्ता संख्या और संपर्क",
+      "छत अधिकार/अनुमति और पात्र स्थल विवरण; DISCOM शर्त पुष्टि",
+      "पंजीकृत विक्रेता सिस्टम विवरण, जियो-टैग स्थापना फोटो, लागू मीटर/कमीशनिंग मंजूरी",
+      "सब्सिडी हेतु उपभोक्ता खाते का प्रमाण: रद्द चेक, ई-स्टेटमेंट, पासबुक स्कैन या अन्य स्वीकृत इलेक्ट्रॉनिक प्रमाण",
+      "ऋण लिया हो तभी ऋण खाता; पहचान विवरण केवल सरकारी पोर्टल पर"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Fresh registrations were paused on 18 December 2026; check only the national portal for current availability. No fresh slot confirmed.",
+      "If a slot is available or you already have an active application, review portal category and DISCOM conditions; choose a registered vendor.",
+      "Specified non-ULA/no JanSamarth loan applicants: vendor selection within 15 days, installation within 45 days after selection to avoid archiving. Confirm own case on portal.",
+      "Upload system details and geo-tagged photographs; complete DISCOM inspection, metering and commissioning. Installation submission cutoff 31 March 2027.",
+      "Submit the consumer bank proof on the official portal to redeem the verified CFA; financing is optional and sanction is not guaranteed."
+    ],
+    "ta": [
+      "18 டிசம்பர் 2026 புதிய பதிவு நிறுத்தம்; நடப்பு இடம் தேசிய தளத்தில் மட்டும் உறுதி. புதிய இடம் உறுதி இல்லை.",
+      "இடம் திறந்தால் அல்லது நடப்பு விண்ணப்பம் இருந்தால் பிரிவு/DISCOM விதிகள் பார்த்து பதிவு நிறுவனத்தைத் தேர்வு செய்யவும்.",
+      "குறிப்பிட்ட non-ULA/JanSamarth கடன் இல்லாத விண்ணப்பத்திற்கு 15 நாளில் நிறுவனம், தேர்விலிருந்து 45 நாளில் நிறுவல்; உங்கள் நிலையை தளத்தில் உறுதிசெய்யவும்.",
+      "அமைப்பு விவரம், நிலஅடையாள புகைப்படம் பதிவேற்றம்; DISCOM ஆய்வு, மீட்டர், செயல்படுத்தல். நிறுவல் 31 மார்ச் 2027க்குள் சமர்ப்பிக்கவும்.",
+      "அரசு தளத்தில் வங்கி சான்று அளித்து சரிபார்த்த மானியத்தை கோரவும்; கடன் விருப்பம், ஒப்புதல் உறுதி இல்லை."
+    ],
+    "hi": [
+      "18 दिसंबर 2026 नया पंजीकरण रुका; वर्तमान उपलब्धता केवल राष्ट्रीय पोर्टल से पुष्टि। नया स्लॉट अपुष्ट।",
+      "स्लॉट खुले या सक्रिय आवेदन हो तो श्रेणी/DISCOM शर्त देखकर पंजीकृत विक्रेता चुनें।",
+      "निर्दिष्ट गैर-ULA/बिना JanSamarth ऋण में 15 दिन में विक्रेता चयन, चयन के 45 दिन में स्थापना; अपने मामले की पोर्टल से पुष्टि।",
+      "सिस्टम विवरण व जियो-टैग फोटो अपलोड; DISCOM निरीक्षण, मीटर, कमीशनिंग। स्थापना विवरण 31 मार्च 2027 तक जमा।",
+      "मान्य सब्सिडी के लिए सरकारी पोर्टल में बैंक प्रमाण दें; ऋण वैकल्पिक, मंजूरी सुनिश्चित नहीं।"
+    ]
+  }
+});

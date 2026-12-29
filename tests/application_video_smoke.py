@@ -16,6 +16,7 @@ SOURCES={
     'pm-matru-vandana':'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html',
     'e-shram-registration':'https://www.youtube.com/watch?v=xiFIAkMycC4',
     'pmay':'https://www.youtube.com/watch?v=7tPaQyig528',
+    'pm-surya-ghar':'https://www.youtube.com/watch?v=ybAm15bn6ok',
     'pm-employment-generation':'https://www.youtube.com/watch?v=7ngtHGNQvcM',
 }
 with sync_playwright() as p:
@@ -119,6 +120,20 @@ with sync_playwright() as p:
         details.locator('summary').click()
         page.wait_for_function('activeApplicationVideo===null')
         assert videos.locator('iframe').count()==0
+        catalog.get_by_role('searchbox').fill('PM Surya Ghar')
+        solar=catalog.locator('.catalog-card').filter(has=page.locator('.application-video-guide[data-scheme-id=pm-surya-ghar]'))
+        detail=solar.locator('details.catalog-application-guide')
+        detail.locator('summary').click()
+        panel=solar.locator('.application-video-guide')
+        assert panel.locator('a.application-official-video').count()==3
+        assert panel.locator('iframe').count()==0
+        for i,vid in enumerate(['ybAm15bn6ok','V8s0QiYYncg','xAOc5eP1mkA']):
+            assert panel.locator('a.application-official-video').nth(i).get_attribute('href')=='https://www.youtube.com/watch?v='+vid
+            panel.locator('.application-video-play').nth(i).click()
+            assert panel.locator('iframe').get_attribute('src')=='https://www.youtube-nocookie.com/embed/'+vid
+        detail.locator('summary').click()
+        page.wait_for_function('activeApplicationVideo===null')
+        assert panel.locator('iframe').count()==0
         before=len(requests)
         catalog.get_by_role('searchbox').fill('Vetri Laptop')
         card=catalog.locator('.catalog-card').first
@@ -127,5 +142,5 @@ with sync_playwright() as p:
         assert card.locator('.application-video-guide,video,iframe').count()==0
         assert len(requests)==before
         page.close()
-        print(f'PASS {lang}: NSP source MP4 + YouTube routing; ten source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
+        print(f'PASS {lang}: NSP source MP4 + YouTube routing; eleven source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
     browser.close()

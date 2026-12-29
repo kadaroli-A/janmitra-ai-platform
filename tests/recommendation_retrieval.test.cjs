@@ -6,8 +6,8 @@ for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-g
 const read=x=>vm.runInContext(x,ctx);
 test('retrieval orders exact role and state before unrelated records without dropping any',()=>{
  const result=read('RecommendationRetrieval.retrieve({state:"Tamil Nadu",occupation:"daily-wage-worker",name:"DO NOT RETRIEVE"},VERIFIED_SCHEMES,JANMITRA_OFFICIAL_EVIDENCE)');
- assert.equal(result.length,171);
- assert.equal(new Set(result.map(x=>x.id)).size,171);
+ assert.equal(result.length,172);
+ assert.equal(new Set(result.map(x=>x.id)).size,172);
  assert.equal(result[0].retrieval.roleMatch,true);
  assert.equal(result[0].retrieval.stateMatch,true);
  assert.equal(result.find(x=>x.id==='pm-kisan').retrieval.roleConflict,true);
@@ -20,7 +20,7 @@ test('retrieval never changes rule eligibility or removes screenable records acr
   const r=read('evaluateDemoSchemes('+JSON.stringify(p)+','+JSON.stringify(lang)+')');
   const expected=read('Object.entries(VERIFIED_SCHEMES).filter(([,s])=>!s.browseOnly).map(([id,s])=>({id,result:checkEligibility('+JSON.stringify(p)+',s,'+JSON.stringify(lang)+')}))');
   const flatten=[...r.eligible,...r.notEligible,...r.needsInfo,...r.verifyOfficial];
-  assert.equal(r.catalogCount,171);assert.equal(flatten.length,expected.length);
+  assert.equal(r.catalogCount,172);assert.equal(flatten.length,expected.length);
   assert.equal(r.evaluatedCount,expected.length);
   const a=new Map(flatten.map(x=>[x.id,x.result]));
   for(const e of expected) assert.equal(JSON.stringify(a.get(e.id)),JSON.stringify(e.result),occupation+' '+state+' '+e.id);
@@ -237,4 +237,22 @@ test('current livestock Gazette and rural employment rules remain distinct and c
  assert.equal(check('vb-g-ram-g',{age:17,residence:'rural'}).status,'not_eligible');
  assert.equal(check('vb-g-ram-g',{age:40,residence:'urban'}).status,'not_eligible');
  assert.equal(read('findSchemeByName("MGNREGA").id'),'vb-g-ram-g');
+});
+
+test('current rooftop intake pause and Tamil Nadu pump assistance are separated',()=>{
+ const solar=read('VERIFIED_SCHEMES["pm-surya-ghar"]');
+ assert.equal(solar.browseOnly,true);
+ const a=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==="pm-surya-ghar")');
+ assert.equal(a.length,7);
+ assert.ok(a.some(x=>x.summary.en.includes('31 March 2027')&&x.summary.en.includes('not a promise')));
+ assert.ok(a.some(x=>x.summary.en.includes('15 days')&&x.summary.en.includes('45 days')));
+ assert.match(read('SCHEME_GUIDES["pm-surya-ghar"].documents.en.join(" ")'),/bank e-statement/);
+ const pump=read('VERIFIED_SCHEMES["tn-solar-pumpset"]');
+ assert.equal(pump.browseOnly,true);
+ assert.equal(pump.criteria.state,'tamil_nadu');
+ assert.equal(read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==="tn-solar-pumpset").length'),5);
+ assert.match(pump.description.en,/60–80%/);
+ assert.match(read('SCHEME_GUIDES["tn-solar-pumpset"].documents.en.join(" ")'),/water source/);
+ assert.match(read('SCHEME_GUIDES["tn-solar-pumpset"].apply.en.join(" ")'),/503/);
+ assert.match(read('findSchemeByName("pm kusum tamil nadu").id'),/tn-solar-pumpset/);
 });

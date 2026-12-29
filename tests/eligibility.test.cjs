@@ -310,7 +310,7 @@ test('Tamil Nadu pensions and other new records require specific recipient facts
     assert.equal(assess('tn-unemployment-assistance',unemployed).status,'verify_official');
     assert.equal(assess('tn-unemployment-assistance',{...unemployed,annualFamilyIncome:73000}).profile_match,false);
     assert.equal(assess('tn-free-bicycle',{age:21,occupation:'student',state:'Tamil Nadu'}).profile_match,false);
-    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),171);
+    assert.equal(read('Object.keys(VERIFIED_SCHEMES).length'),172);
 });
 
 test('health, disability and fisheries programmes do not infer sensitive conditions', () => {
@@ -396,7 +396,7 @@ test('new TABCEDCO loans and hostel assistance remain browse-only and substantiv
     assert.match(read('SCHEME_GUIDES["tn-adw-welfare-hostels"].documents.en.join(" ")'),/never enter them in JanMitra/);
     assert.equal(read('findSchemeByName("Nallosai hostel").id'),'tn-adw-welfare-hostels');
     assert.equal(read('findSchemeByName("tabcedco aavin loan").id'),'tn-tabcedco-milch');
-    assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>normalizeEligibilityState(s.criteria?.state )==="tamilnadu").length'),102);
+    assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>normalizeEligibilityState(s.criteria?.state )==="tamilnadu").length'),103);
 });
 
 test('tribal education guides preserve distinct criteria and no automatic match', () => {
