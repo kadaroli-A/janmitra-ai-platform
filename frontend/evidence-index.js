@@ -1196,13 +1196,13 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "topics": [
       "documents"
     ],
-    "url": "https://msmeonline.tn.gov.in/uyegp/pdf/Dos_Donot.pdf#page=1",
-    "section": "Online filing instructions, DOs 3 and 6; DIC may require additional documents",
+    "url": "https://www.msmeonline.tn.gov.in/uyegp/pdf/faqs.pdf#page=2",
+    "section": "UYEGP FAQ Q7: DIC application enclosures",
     "checked": "2026-12-29",
     "summary": {
-      "en": "School transfer certificate or qualification record sheet; Ration card / residence evidence; Community certificate where applicable; Scan passport-size photo in JPEG under 50 KB; New business project report and vendor quotation; confirm current income evidence and special-category checklist with DIC",
-      "ta": "பள்ளி மாற்றுச் சான்று அல்லது கல்வித் தகுதிச் சான்று; குடும்ப அட்டை / இருப்பிடச் சான்று; பொருந்தும் சமூகச் சான்று; 50 KB-க்கு குறைந்த JPEG பாஸ்போர்ட் புகைப்படம்; புதிய தொழில் திட்ட அறிக்கை மற்றும் விலைப்புள்ளி; நடப்பு வருமானம், சிறப்புப் பிரிவு சான்றுகளை DIC-யில் உறுதி செய்யவும்",
-      "hi": "स्कूल ट्रांसफर या योग्यता रिकॉर्ड; राशन कार्ड / निवास प्रमाण; लागू समुदाय प्रमाणपत्र; 50 KB से कम JPEG पासपोर्ट फोटो; नई व्यवसाय परियोजना रिपोर्ट व कोटेशन; वर्तमान आय और विशेष श्रेणी प्रमाण DIC से जाँचें"
+      "en": "Education proof: school transfer certificate or school record sheet.; Ration card copy or nativity certificate issued by the Revenue Department.; Business project report and vendor quotation.; Community certificate, where applicable; ex-serviceman or disability proof only for the applicable special category.",
+      "ta": "கல்வித் தகுதி: பள்ளி மாற்றுச் சான்று அல்லது பள்ளிப் பதிவேடு.; குடும்ப அட்டை நகல் அல்லது வருவாய்த் துறை வழங்கும் பிறப்பிடச் சான்று.; தொழில் திட்ட அறிக்கை, விற்பனையாளர் விலைப்புள்ளி.; பொருந்தும் சமூகச் சான்று; முன்னாள் படைவீரர் அல்லது மாற்றுத்திறன் சான்று அந்தச் சிறப்புப் பிரிவினருக்கு மட்டும்.",
+      "hi": "शिक्षा प्रमाण: स्कूल स्थानांतरण प्रमाणपत्र या स्कूल रिकॉर्ड शीट।; राशन कार्ड की प्रति या राजस्व विभाग द्वारा जारी मूल-निवास प्रमाणपत्र।; व्यवसाय परियोजना रिपोर्ट और कोटेशन।; लागू समुदाय प्रमाणपत्र; पूर्व सैनिक या दिव्यांग प्रमाण केवल संबंधित विशेष वर्ग के लिए।"
     }
   },
   {
@@ -3332,13 +3332,13 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "topics": [
       "documents"
     ],
-    "url": "https://pmay-urban.gov.in/uploads/guidelines/AHP-SOP.pdf#page=23",
-    "section": "Documents page",
+    "url": "https://www.pmaymis.gov.in/PMAYMIS2_2024/PDF/UserManual/BeneficairyApplication_for_SoP_27_12_24.pdf#page=18",
+    "section": "Official applicant SOP, page 18: six document categories; category and BLC conditional",
     "checked": "2026-12-29",
     "summary": {
-      "en": "Official demand form requests applicant and family Aadhaar details, active Aadhaar-linked bank account, income proof PDF up to 100 KB; land document PDF up to 1 MB specifically for BLC.",
-      "ta": "அரசு விண்ணப்பத்தில் விண்ணப்பதாரர்/குடும்ப ஆதார், ஆதார் இணைத்த செயலில் உள்ள வங்கிக் கணக்கு, வருமான PDF 100 KB வரை; BLCக்கு மட்டும் நில PDF 1 MB வரை.",
-      "hi": "आधिकारिक मांग फॉर्म में आवेदक/परिवार आधार, सक्रिय आधार-लिंक बैंक खाता, आय PDF 100 KB तक; केवल BLC में भूमि PDF 1 MB तक।"
+      "en": "Applicant Aadhaar details and date of birth (only on the official form).; Family members’ Aadhaar details and dates of birth (official form only).; Active Aadhaar-linked bank account; account, branch and IFSC details.; Income proof certificate.; Caste certificate only for SC, ST or OBC applicants.; Land ownership document only for BLC construction. Follow the current portal file-size limits.",
+      "ta": "விண்ணப்பதாரரின் ஆதார் விவரம், பிறந்த தேதி (அரசுப் படிவத்தில் மட்டும்).; குடும்ப உறுப்பினர்களின் ஆதார் விவரம், பிறந்த தேதி (அரசுப் படிவத்தில் மட்டும்).; ஆதார் இணைக்கப்பட்ட செயலில் உள்ள வங்கிக் கணக்கு, கிளை, IFSC விவரம்.; வருமானச் சான்றிதழ்.; SC, ST அல்லது OBC விண்ணப்பதாரர்களுக்கு மட்டும் சமூகச் சான்றிதழ்.; BLC கட்டுமானப் பிரிவுக்கு மட்டும் நில உரிமை ஆவணம். நடப்புத் தளத்தின் கோப்பு அளவு விதிகளைப் பின்பற்றவும்.",
+      "hi": "आवेदक का आधार विवरण और जन्म तिथि (केवल सरकारी फॉर्म में)।; परिवार के सदस्यों का आधार विवरण और जन्म तिथि (केवल सरकारी फॉर्म में)।; सक्रिय आधार-लिंक बैंक खाता, शाखा और IFSC विवरण।; आय प्रमाणपत्र।; केवल SC, ST या OBC आवेदकों के लिए जाति प्रमाणपत्र।; केवल BLC निर्माण के लिए भूमि स्वामित्व दस्तावेज़। वर्तमान पोर्टल की फाइल आकार सीमा देखें।"
     }
   },
   {
@@ -10850,6 +10850,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Official department lists its hostel admission form on this page. Direct PDF was unavailable at review; obtain the current form and exact enclosures from the warden or district BC welfare officer. No invented checklist.",
       "ta": "இத்தளத்தில் அரசு விடுதி சேர்க்கை படிவம் பட்டியலிட்டுள்ளது. ஆய்வில் PDF கிடைக்கவில்லை; தற்போதைய படிவம் மற்றும் உரிய ஆவணங்களை விடுதி காப்பாளர் அல்லது மாவட்ட BC அலுவலரிடம் பெறவும்.",
       "hi": "आधिकारिक विभाग इस पृष्ठ पर छात्रावास आवेदन सूचीबद्ध करता है। समीक्षा में PDF उपलब्ध नहीं; वर्तमान फॉर्म और सही संलग्नक वार्डन या जिला कार्यालय से लें।"
+    }
+  },
+  {
+    "scheme": "tn-uyegp",
+    "id": "uyegp-online-photo-affidavit",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.msmeonline.tn.gov.in/uyegp/pdf/guideline_tofill_application.pdf#page=4",
+    "section": "Online filing guide p.4: affidavit and conditional training/registration details",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Online filing guide: applicant JPEG photo no more than 50 KB and family-income affidavit; confirm the current form and additional DIC enclosures.; If already registered at the Employment Exchange or trained, have those details ready; the official filing guide asks only if applicable.",
+      "ta": "ஆன்லைன் படிவ வழிகாட்டி: 50 KB-க்கு மிகாத JPEG புகைப்படம், குடும்ப வருமான உறுதிமொழி; நடப்புப் படிவம் மற்றும் கூடுதல் DIC ஆவணம் உறுதி செய்யவும்.; வேலைவாய்ப்பு அலுவலகத்தில் பதிவு செய்திருந்தால் அல்லது பயிற்சி பெற்றிருந்தால் மட்டும் அந்த விவரங்களைத் தயாராக வைத்திருக்கவும்.",
+      "hi": "ऑनलाइन गाइड: अधिकतम 50 KB JPEG फोटो और पारिवारिक आय शपथपत्र; वर्तमान फॉर्म व अतिरिक्त DIC संलग्नक की पुष्टि करें।; रोजगार कार्यालय पंजीकरण या प्रशिक्षण किया हो तो ही उसका विवरण तैयार रखें।"
     }
   }
 ];

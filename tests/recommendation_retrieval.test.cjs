@@ -206,7 +206,7 @@ test('housing, banking, skill training and PM-JAY retrieve distinct verified fac
   for(const lang of ['en','ta','hi']) assert.ok(rows.every(r=>r.summary[lang]&&r.checked==='2026-12-29'));
  }
  const housing=read('SCHEME_GUIDES.pmay');
- assert.match(housing.documents.en[3],/only for BLC/);
+ assert.match(housing.documents.en.join(' '),/only for BLC/);
  assert.match(read('SCHEME_GUIDES.pmjdy.documents.en.join(" ")'),/PAN or Form 60/);
  assert.match(read('SCHEME_GUIDES["ayushman-bharat"].documents.en.join(" ")'),/alternate/);
  assert.match(read('SCHEME_GUIDES["ayushman-bharat"].variants.seniorPmjay.documents.en.join(" ")'),/only enrollment document/);
@@ -802,5 +802,25 @@ test('Kerala employment forms preserve distinct current document evidence and pa
   const e=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==='+JSON.stringify(id+'-documents')+')');
   assert.equal(e.url,g.documentsSourceUrl);
   for(const lang of ['en','ta','hi'])assert.equal(e.summary[lang],g.documents[lang].join('; '));
+ }
+});
+
+test('PMAY and UYEGP official form checklists retain scheme-specific and conditional proofs',()=>{
+ const p=read('SCHEME_GUIDES.pmay'), u=read('SCHEME_GUIDES["tn-uyegp"]');
+ assert.equal(p.documentEvidence,'published');
+ assert.match(p.documentsSourceUrl,/BeneficairyApplication_for_SoP_27_12_24.pdf#page=18/);
+ assert.equal(p.documents.en.length,6);
+ assert.match(p.documents.en.join(' '),/Caste certificate only for SC, ST or OBC/);
+ assert.match(p.documents.en.join(' '),/only for BLC construction/);
+ assert.equal(u.documentEvidence,'partial');
+ assert.match(u.documentsSourceUrl,/uyegp\/pdf\/faqs.pdf#page=2/);
+ assert.match(u.documents.en.join(' '),/ex-serviceman or disability proof only/);
+ assert.match(u.documents.en.join(' '),/family-income affidavit/);
+ for(const lang of ['en','ta','hi']){
+  const pm=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="pmay-u2-docs")');
+  assert.equal(pm.summary[lang],p.documents[lang].join('; '));
+  const first=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-uyegp-specific-registration-documents")');
+  const second=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="uyegp-online-photo-affidavit")');
+  assert.equal(first.summary[lang]+'; '+second.summary[lang],u.documents[lang].join('; '));
  }
 });
