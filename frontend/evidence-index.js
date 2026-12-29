@@ -11510,5 +11510,56 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "காம்ரூப் மாவட்டம் 2026–27 நிதியில் தேர்ந்தெடுக்கப்பட்ட Orunodoi 3.0 பயனாளிகளுக்கு உதவி வழங்கப்படுவதாக உறுதி. திட்டம் செயல்படுவதற்கான ஆதாரம்; விண்ணப்பம் திறந்தது அல்லது பணம் உறுதி அல்ல. நிதித்துறை 2024 விதி, மாவட்ட நடப்பு தேர்வு உறுதி.",
       "hi": "कामरूप जिला 2026–27 बजट में चयनित लाभार्थियों को Orunodoi 3.0 सहायता मिलने की पुष्टि करता है। संचालन का प्रमाण है, खुला आवेदन या भुगतान गारंटी नहीं। वित्त 2024 सूचना व वर्तमान जिला चयन जाँचें।"
     }
+  },
+  {
+    "scheme": "punjab-aashirwad",
+    "id": "pb-aa-nic2026-rules",
+    "topics": [
+      "eligibility",
+      "income",
+      "age",
+      "benefit"
+    ],
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8bf09f5fceaea80e1f864a1b48938bf/uploads/2026/11/2026111265.pdf#page=44",
+    "section": "NIC Punjab Version 4.0 October 2026, Ashirwad portal eligibility, p44–45",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "NIC Punjab October 2026 lists bride age 18+, permanent Punjab domicile and annual applicant income no more than ₹32,790. Older family-income forms differ at the exact boundary; official confirmation is required there. Older categories include SC, Christian, BC, economically disadvantaged brides, widows’ daughters, and SC widows/divorced women remarrying; the current department must confirm category, family benefit limit, any BPL rules and filing window. Historical 30-day timing must not be treated as current. The ₹51,000 aid is subject to official sanction.",
+      "ta": "NIC பஞ்சாப் அக்டோபர் 2026: மணப்பெண் 18+, நிரந்தர பஞ்சாப் இருப்பு, ஆண்டு வருமானம் ₹32,790க்கு மிகாமல். பழைய குடும்ப வருமானப் படிவங்களில் சரியான வரம்பில் முரண்பாடு; அலுவலர் உறுதி தேவை. பழைய பிரிவுகள் SC, கிறிஸ்தவர், BC, பொருளாதாரத்தில் பின்தங்கிய மணப்பெண்கள், விதவையின் மகள், மறுமணம் செய்யும் SC விதவை/விவாகரத்தானவர்; நடப்பு பிரிவு, குடும்ப உதவி வரம்பு, BPL, விண்ணப்ப காலம் துறையில் உறுதி. பழைய 30 நாள் விதி நடப்பு எனக் கருத வேண்டாம். ₹51,000 அதிகாரப்பூர்வ ஒப்புதலுக்கு உட்பட்டது.",
+      "hi": "NIC पंजाब अक्टूबर 2026: वधू 18+, स्थायी पंजाब निवास, वार्षिक आय ₹32,790 से अधिक नहीं। पुराने परिवार आय फॉर्म में ठीक सीमा पर अंतर है; अधिकारी पुष्टि। पुराने वर्ग SC, ईसाई, BC, आर्थिक रूप से कमजोर वधू, विधवा की बेटी, पुनर्विवाह करने वाली SC विधवा/तलाकशुदा महिला; वर्तमान श्रेणी, परिवार लाभ सीमा, BPL और आवेदन अवधि विभाग से जाँचें। पुरानी 30 दिन की अवधि वर्तमान न मानें। ₹51,000 सरकारी मंजूरी पर निर्भर है।"
+    }
+  },
+  {
+    "scheme": "punjab-aashirwad",
+    "id": "pb-aa-form-conflict",
+    "topics": [
+      "income",
+      "eligibility",
+      "documents"
+    ],
+    "url": "https://punjab.gov.in/wp-content/uploads/2020/05/Aashirwad-Scheme.pdf#page=4",
+    "section": "State application form p4; compare district-hosted Aug 2017 form",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Two published forms differ between less than and not more than ₹32,790; equal is referred for official verification. Historical family limit and timing cannot establish current rules.",
+      "ta": "இரு அரசு படிவங்களில் ₹32,790க்கு கீழ் அல்லது மிகாமல் என வேறுபாடு; சரியான தொகைக்கு அதிகாரி உறுதி. பழைய குடும்ப வரம்பு, காலம் நடப்பு விதி அல்ல.",
+      "hi": "दो सरकारी फॉर्म ₹32,790 से कम और अधिक नहीं में अलग हैं; ठीक सीमा पर अधिकारी पुष्टि। पुरानी परिवार सीमा व समय वर्तमान नियम नहीं।"
+    }
+  },
+  {
+    "scheme": "ka-anna-bhagya",
+    "id": "ka-ab-roster-note",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://www.ahara.karnataka.gov.in/fcs_office_statistics/stat_ration_taken_details_anna.aspx",
+    "section": "Current Food and Civil Supplies department Anna Bhagya ration distribution report, AAY note",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The department’s Anna Bhagya distribution report restricts its listed AAY eligibility to cards with at least four members. Do not infer entitlement from BPL/AAY labels alone, deny basic NFSA rations or promise an amount. Check the official current ration roster and applicable benefit.",
+      "ta": "துறை அன்ன பாக்யா விநியோக அறிக்கையில் குறைந்தது நான்கு பேர் கொண்ட AAY அட்டைகள் எனக் குறிப்பு. BPL/AAY பெயரால் மட்டும் உதவி உறுதி, அடிப்படை NFSA மறுப்பு அல்லது தொகை வாக்குறுதி வேண்டாம். நடப்பு அரசு ரேஷன் பதிவும் பலனும் உறுதி.",
+      "hi": "विभाग के अन्न भाग्य वितरण रिपोर्ट में कम से कम चार सदस्यों वाले AAY कार्ड की टिप्पणी है। केवल BPL/AAY से लाभ न मानें, मूल NFSA राशन न रोकें या राशि का वादा न करें। सरकारी वर्तमान राशन सूची व लाभ जाँचें।"
+    }
   }
 ];

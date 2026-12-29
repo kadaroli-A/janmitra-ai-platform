@@ -462,4 +462,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans.update(scopeOruNomination="woman",scopeOruInclusion="lowIncome")
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS Orunodoi: nominated disability/woman pathways, household exclusions and no automatic approval")
+    page.close();print("PASS Orunodoi: nominated disability/woman pathways, household exclusions and no automatic approval")
+    page,dlg=catalogue_check("Aashirwad")
+    ans={"scopePunjabBride18":"yes","scopePunjabDomicile":"yes","scopePunjabMarriageRoute":"listed","scopePunjabIncome":"equal"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopePunjabIncome"]="below"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS Aashirwad: verified bride age and domicile, income boundary pending, no automatic sanction")

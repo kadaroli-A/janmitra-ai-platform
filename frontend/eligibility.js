@@ -744,6 +744,14 @@ function checkEligibility(profile, scheme, lang) {
         }
     }
 
+    if(scheme.id==='punjab-aashirwad'&&scheme.scopedScreening){
+        const route=profile.scopePunjabMarriageRoute,income=profile.scopePunjabIncome;
+        // The historical list is not necessarily exhaustive today; other routes remain unresolved.
+        check('scopePunjabMarriageRoute',route==='listed',route==='listed',null);
+        // The two official form versions disagree at the exact threshold.
+        check('scopePunjabIncome',['below','above'].includes(income),income==='below',null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

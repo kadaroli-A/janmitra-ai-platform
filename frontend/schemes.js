@@ -6676,3 +6676,90 @@ Object.assign(VERIFIED_SCHEMES["ap-deepam2"],{browseOnly:false,scopedScreening:t
 Object.assign(VERIFIED_SCHEMES["assam-orunodoi"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state": "assam"},profileChecks:SCOPED_RULE_SCHEMES["assam-orunodoi"],verify:["sourceRules"],verification:{"en": "Assam Finance 19 Sep 2024 Orunodoi 3.0 §§2–3: ordinary nominee adult woman 18+, or the person with disability in household regardless of gender; permanent and current Assam residence, valid seeded NFSA ration record and matching bank KYC. At least one listed inclusion category and no household exclusions apply. Discretionary cases including homeless/transgender/disaster-affected people require district decision. District quotas, NFSA database validation and current rules govern official selection; no direct self-registration guarantee or inferred eligibility from gender.", "ta": "அசாம் நிதித்துறை 19 செப்டம்பர் 2024 Orunodoi 3.0 §§2–3: சாதாரண நியமனம் 18+ பெண் அல்லது குடும்பத்தில் மாற்றுத்திறனாளி எந்தப் பாலினமும்; அசாம் நிரந்தர/தற்போதைய வசிப்பு, NFSA ஆதார் இணைந்த அட்டை, வங்கி KYC பெயர் பொருத்தம். ஒரு சேர்க்கைப் பிரிவு, குடும்ப விலக்குகள் இல்லை. வீடற்ற/திருநங்கை/பேரிடர் சிறப்பு வழி மாவட்ட முடிவு. மாவட்ட ஒதுக்கீடு, NFSA தரவு, நடப்பு விதி அரசு தேர்வை நிர்ணயிக்கும்; நேரடி பதிவு/பாலினத்தின் அடிப்படையில் தகுதி உறுதி இல்லை.", "hi": "असम वित्त 19 सितंबर 2024 Orunodoi 3.0 §§2–3: सामान्य नामांकित 18+ महिला या परिवार का दिव्यांग किसी लिंग का; स्थायी/वर्तमान असम निवास, आधार-लिंक NFSA राशन और बैंक KYC नाम मिलान। एक समावेशन श्रेणी और घरेलू अपवर्जन नहीं। बेघर/ट्रांसजेंडर/आपदा विशेष मार्ग जिला निर्णय। कोटा, NFSA डेटा व वर्तमान नियम आधिकारिक चयन तय करते हैं; सीधा पंजीकरण या लिंग से पात्रता सुनिश्चित नहीं।"},verifiedOn:"2026-12-30"});
 
 Object.assign(SCOPED_RULE_FIELDS["scopeOruInclusion"],{"q": {"en": "Which Orunodoi inclusion group applies to the nominated woman?", "ta": "நியமிக்கப்பட்ட பெண்ணுக்கு எந்த Orunodoi சேர்க்கைப் பிரிவு பொருந்தும்?", "hi": "नामित महिला पर कौन सी Orunodoi समावेशन श्रेणी लागू है?"}, "options": {"lowIncome": {"en": "AAY or family income below ₹2 lakh/year", "ta": "AAY அல்லது ஆண்டு குடும்ப வருமானம் ₹2 லட்சத்திற்குக் கீழ்", "hi": "AAY या पारिवारिक आय ₹2 लाख/वर्ष से कम"}, "widow": {"en": "Widowed, divorced, deserted or unmarried over 45", "ta": "விதவை, விவாகரத்து, கணவரால் கைவிடப்பட்டவர் அல்லது 45க்கு மேல் திருமணமாகாதவர்", "hi": "विधवा, तलाकशुदा, परित्यक्ता या 45 से ऊपर अविवाहित"}, "older": {"en": "Older or infirm woman", "ta": "முதிய அல்லது உடல்நலமற்ற பெண்", "hi": "वृद्ध या अशक्त महिला"}, "vulnerable": {"en": "Government-listed vulnerable household (aged/disabled earners, shelterless or another certified category)", "ta": "அரசு பட்டியலிட்ட பாதிக்கப்பட்ட குடும்பம் (முதிய/மாற்றுத்திறனாளி சம்பாதிப்பவர், வீடற்றவர் அல்லது வேறு சான்றுப் பிரிவு)", "hi": "सरकारी सूची का वंचित परिवार (वृद्ध/दिव्यांग कमाने वाले, बेघर या अन्य प्रमाणित श्रेणी)"}, "none": {"en": "None of these", "ta": "இவை எதுவும் இல்லை", "hi": "इनमें से कोई नहीं"}}});
+
+// Punjab NIC October 2026 baseline, with historical form conflicts retained as official review.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopePunjabBride18": {
+    "label": {
+      "en": "Bride age at least 18",
+      "ta": "மணப்பெண் வயது குறைந்தது 18",
+      "hi": "वधू की आयु कम से कम 18"
+    },
+    "q": {
+      "en": "Is the bride aged 18 or older?",
+      "ta": "மணப்பெண்ணுக்கு 18 வயது அல்லது அதற்கு மேலா?",
+      "hi": "क्या वधू की उम्र 18 वर्ष या अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopePunjabDomicile": {
+    "label": {
+      "en": "Punjab permanent residence",
+      "ta": "பஞ்சாப் நிரந்தர வசிப்பு",
+      "hi": "पंजाब स्थायी निवास"
+    },
+    "q": {
+      "en": "Is the applicant a permanent resident of Punjab?",
+      "ta": "விண்ணப்பதாரர் பஞ்சாபில் நிரந்தரமாக வசிப்பவரா?",
+      "hi": "क्या आवेदक पंजाब का स्थायी निवासी है?"
+    },
+    "scoped": true
+  },
+  "scopePunjabMarriageRoute": {
+    "label": {
+      "en": "Published marriage category",
+      "ta": "வெளியிட்ட திருமணப் பிரிவு",
+      "hi": "प्रकाशित विवाह श्रेणी"
+    },
+    "q": {
+      "en": "Does the bride fit a listed marriage category?",
+      "ta": "மணப்பெண் பட்டியலிட்ட திருமணப் பிரிவில் உள்ளவரா?",
+      "hi": "क्या वधू सूचीबद्ध विवाह श्रेणी में आती है?"
+    },
+    "scoped": true,
+    "options": {
+      "listed": {
+        "en": "SC, Christian, BC, economically disadvantaged bride; widow’s daughter; SC widow/divorced woman remarrying",
+        "ta": "SC, கிறிஸ்தவர், BC, பொருளாதாரத்தில் பின்தங்கிய மணப்பெண்; விதவையின் மகள்; மறுமணம் செய்யும் SC விதவை/விவாகரத்தானவர்",
+        "hi": "SC, ईसाई, BC, आर्थिक रूप से कमजोर वधू; विधवा की बेटी; पुनर्विवाह करने वाली SC विधवा/तलाकशुदा महिला"
+      },
+      "other": {
+        "en": "Another category; confirm with department",
+        "ta": "வேறு பிரிவு; துறையில் உறுதி",
+        "hi": "अन्य श्रेणी; विभाग से पुष्टि"
+      }
+    }
+  },
+  "scopePunjabIncome": {
+    "label": {
+      "en": "Annual family income ₹32,790 boundary",
+      "ta": "குடும்ப ஆண்டு வருமானம் ₹32,790 வரம்பு",
+      "hi": "वार्षिक परिवार आय ₹32,790 सीमा"
+    },
+    "q": {
+      "en": "What is the applicant family’s annual income?",
+      "ta": "விண்ணப்பதாரர் குடும்பத்தின் ஆண்டு வருமானம் எவ்வளவு?",
+      "hi": "आवेदक के परिवार की वार्षिक आय कितनी है?"
+    },
+    "scoped": true,
+    "options": {
+      "below": {
+        "en": "Below ₹32,790",
+        "ta": "₹32,790 க்குக் கீழ்",
+        "hi": "₹32,790 से कम"
+      },
+      "equal": {
+        "en": "Exactly ₹32,790; check current rule",
+        "ta": "சரியாக ₹32,790; நடப்பு விதி உறுதி",
+        "hi": "ठीक ₹32,790; वर्तमान नियम जाँचें"
+      },
+      "above": {
+        "en": "Above ₹32,790",
+        "ta": "₹32,790 க்கு மேல்",
+        "hi": "₹32,790 से अधिक"
+      }
+    }
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"punjab-aashirwad":{"scopePunjabBride18":"yes","scopePunjabDomicile":"yes"}});
+Object.assign(VERIFIED_SCHEMES["punjab-aashirwad"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"punjab"},profileChecks:SCOPED_RULE_SCHEMES["punjab-aashirwad"],verify:["sourceRules"],officialUrl:"https://punjab.gov.in/aashirwad-scheme/",statusSourceUrl:"https://cdnbbsr.s3waas.gov.in/s3f8bf09f5fceaea80e1f864a1b48938bf/uploads/2026/11/2026111265.pdf#page=44",verification:{"en": "NIC Punjab October 2026 lists bride age 18+, permanent Punjab domicile and annual applicant income no more than ₹32,790. Older family-income forms differ at the exact boundary; official confirmation is required there. Older categories include SC, Christian, BC, economically disadvantaged brides, widows’ daughters, and SC widows/divorced women remarrying; the current department must confirm category, family benefit limit, any BPL rules and filing window. Historical 30-day timing must not be treated as current. The ₹51,000 aid is subject to official sanction.", "ta": "NIC பஞ்சாப் அக்டோபர் 2026: மணப்பெண் 18+, நிரந்தர பஞ்சாப் இருப்பு, ஆண்டு வருமானம் ₹32,790க்கு மிகாமல். பழைய குடும்ப வருமானப் படிவங்களில் சரியான வரம்பில் முரண்பாடு; அலுவலர் உறுதி தேவை. பழைய பிரிவுகள் SC, கிறிஸ்தவர், BC, பொருளாதாரத்தில் பின்தங்கிய மணப்பெண்கள், விதவையின் மகள், மறுமணம் செய்யும் SC விதவை/விவாகரத்தானவர்; நடப்பு பிரிவு, குடும்ப உதவி வரம்பு, BPL, விண்ணப்ப காலம் துறையில் உறுதி. பழைய 30 நாள் விதி நடப்பு எனக் கருத வேண்டாம். ₹51,000 அதிகாரப்பூர்வ ஒப்புதலுக்கு உட்பட்டது.", "hi": "NIC पंजाब अक्टूबर 2026: वधू 18+, स्थायी पंजाब निवास, वार्षिक आय ₹32,790 से अधिक नहीं। पुराने परिवार आय फॉर्म में ठीक सीमा पर अंतर है; अधिकारी पुष्टि। पुराने वर्ग SC, ईसाई, BC, आर्थिक रूप से कमजोर वधू, विधवा की बेटी, पुनर्विवाह करने वाली SC विधवा/तलाकशुदा महिला; वर्तमान श्रेणी, परिवार लाभ सीमा, BPL और आवेदन अवधि विभाग से जाँचें। पुरानी 30 दिन की अवधि वर्तमान न मानें। ₹51,000 सरकारी मंजूरी पर निर्भर है।"},verifiedOn:"2026-12-30"});

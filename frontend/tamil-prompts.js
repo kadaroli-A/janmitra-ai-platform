@@ -372,5 +372,9 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "குடும்பத்தில் விலக்கப்பட்ட தேர்ந்தெடுக்கப்பட்ட பதவி அல்லது அரசு வேலை/ஓய்வூதியம் உள்ளவரா (ஒப்பந்தம், அங்கன்வாடி, ASHA, மதிய உணவு பணியும்)?": "assets/audio/ta/scope-scopeorupublicexclusion.mp3?v=20261229scoped",
   "குடும்பத்தில் பட்டியலிட்ட மருத்துவர், பொறியாளர், கட்டிடக் கலைஞர், கணக்காய்வாளர், வங்கி அலுவலர், வழக்கறிஞர், ஆசிரியர், அரசு ஒப்பந்ததாரர்/வழங்குநர், கட்டுமான/தொழில் அதிபர் அல்லது வரி செலுத்தும் வணிகர் உள்ளாரா?": "assets/audio/ta/scope-scopeoruprofessionexclusion.mp3?v=20261229scoped",
   "குடும்பத்திற்கு மோட்டார் நான்கு சக்கர வாகனம், சிறு/குறு விவசாயத்தை விட அதிக நிலம், NFSA வருமான வரம்பு மீறல், அல்லது சமமான/அதிகமான மாநில பண உதவி உள்ளதா?": "assets/audio/ta/scope-scopeoruassetexclusion.mp3?v=20261229scoped",
-  "நியமிக்கப்பட்ட பெண்ணுக்கு எந்த Orunodoi சேர்க்கைப் பிரிவு பொருந்தும்?": "assets/audio/ta/scope-scopeoruinclusion.mp3?v=20261229scoped"
+  "நியமிக்கப்பட்ட பெண்ணுக்கு எந்த Orunodoi சேர்க்கைப் பிரிவு பொருந்தும்?": "assets/audio/ta/scope-scopeoruinclusion.mp3?v=20261229scoped",
+  "மணப்பெண்ணுக்கு 18 வயது அல்லது அதற்கு மேலா?": "assets/audio/ta/scope-scopepunjabbride18.mp3?v=20261229scoped",
+  "விண்ணப்பதாரர் பஞ்சாபில் நிரந்தரமாக வசிப்பவரா?": "assets/audio/ta/scope-scopepunjabdomicile.mp3?v=20261229scoped",
+  "மணப்பெண் பட்டியலிட்ட திருமணப் பிரிவில் உள்ளவரா?": "assets/audio/ta/scope-scopepunjabmarriageroute.mp3?v=20261229scoped",
+  "விண்ணப்பதாரர் குடும்பத்தின் ஆண்டு வருமானம் எவ்வளவு?": "assets/audio/ta/scope-scopepunjabincome.mp3?v=20261229scoped"
 });
