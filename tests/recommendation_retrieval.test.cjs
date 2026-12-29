@@ -94,7 +94,7 @@ test('new official PMUY, Maandhan and MUDRA evidence keeps scheme-specific condi
 test('health and unemployment evidence separate different routes and document certainty',()=>{
  for(const id of ['tn-cmchis','tn-unemployment-assistance','tn-disability-unemployment-assistance','employees-state-insurance']){
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
-  assert.equal(g.documentsChecked,'2026-12-29');
+  assert.equal(g.documentsChecked,id.includes('unemployment')?'2026-12-30':'2026-12-29');
   assert.ok(g.documentsSourceUrl);
   for(const lang of ['en','ta','hi']) assert.ok(g.documents[lang].length>=3);
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+').length')>=3);
@@ -103,7 +103,7 @@ test('health and unemployment evidence separate different routes and document ce
  const dua=read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="tn-dua-rules").summary.en');
  assert.match(ua,/Professional degree holders/);
  assert.match(dua,/no upper age or parental income limit/);
- assert.equal(read('SCHEME_GUIDES["tn-unemployment-assistance"].documentEvidence'),'partial');
+ assert.equal(read('SCHEME_GUIDES["tn-unemployment-assistance"].documentEvidence'),'published');
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="cmchis-conflict").summary.en'),/₹72,000.*₹1,20,000/);
  assert.equal(read('SCHEME_GUIDES["tn-cmchis"].documentEvidence'),'published');
  assert.match(read('SCHEME_GUIDES["employees-state-insurance"].documents.en.join(" ")'),/voluntary/i);
@@ -771,8 +771,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),96);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),76);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),98);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),74);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1072,4 +1072,17 @@ test('Goa marriage exceptions and Rajasthan child eligibility isolate the benefi
   assert.equal(assess('rj-palanhar',{...p,scopePalanharIncome:'above'},l).status,'not_eligible');
   assert.equal(assess('rj-palanhar',{...p,scopePalanharAge:'adult'},l).status,'not_eligible');
  }
+});
+
+test('employment relief and disabled unemployment documents differ with source-backed conditional affidavit',()=>{
+ const g=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+ const a=g('tn-unemployment-assistance'),b=g('tn-disability-unemployment-assistance');
+ assert.equal(a.documentEvidence,'published');assert.equal(b.documentEvidence,'published');
+ assert.match(a.documents.en.join(' '),/Family income certificate from VAO/);
+ assert.match(a.documents.en.join(' '),/enrolment slip.*alternate ID/);
+ assert.doesNotMatch(a.documents.en.join(' '),/Disability priority certificate/);
+ assert.match(b.documents.en.join(' '),/Disability priority certificate/);
+ assert.match(b.documents.en.join(' '),/older than 45: self-affidavit/);
+ assert.match(b.documents.en.join(' '),/No parental income certificate as an eligibility condition/);
+ for (const id of ['tn-unemployment-aadhaar-alternatives','tn-disability-unemployment-self-declaration'])assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.id==='+JSON.stringify(id)+'&&x.topics.includes("documents"))'));
 });

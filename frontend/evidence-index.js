@@ -11331,5 +11331,69 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "அரசு விளக்கம் கைவினைஞர்களை CSC உயிரளவியல் பதிவு வழிக்கு அறிவுறுத்தி அரசு விஸ்வகர்மா வீடியோ சேனலை இணைக்கிறது. Registration and Verification Process பட்டியலில் தமிழ், ஆங்கிலம், இந்தி வழிகாட்டிகள். தற்போதைய பதிவை அரசு தளத்தில் உறுதி; வீடியோ வழிகாட்டி மட்டுமே.",
       "hi": "सरकारी जानकारी CSC की सहायता से बायोमेट्रिक पंजीकरण बताती है और आधिकारिक PM विश्वकर्मा चैनल जोड़ती है। Registration and Verification Process सूची में तमिल, अंग्रेज़ी व हिंदी वीडियो हैं। वर्तमान पंजीकरण सरकारी पोर्टल पर जाँचें; वीडियो स्वीकृति नहीं।"
     }
+  },
+  {
+    "scheme": "tn-unemployment-assistance",
+    "id": "tn-unemployment-assistance-specific-application-checklist",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tiruvarur.nic.in/departments/district-employment-office/",
+    "section": "Tiruvarur Employment Office general relief checklist, 7 May 2026; GO47 2023 identity alternatives",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Free relief application with photograph; Family income certificate from VAO/Revenue Inspector; confirm current state income limit; Original educational certificates and employment registration card; Nationalised-bank savings passbook in applicant name",
+      "ta": "புகைப்படத்துடன் இலவச நிவாரண விண்ணப்பம்; VAO/வருவாய் ஆய்வாளர் குடும்ப வருமானச் சான்று; நடப்பு மாநில வரம்பு உறுதி; அசல் கல்விச் சான்றுகள், வேலைவாய்ப்புப் பதிவு அட்டை; விண்ணப்பதாரர் பெயரில் தேசியமய வங்கி சேமிப்புப் புத்தகம்",
+      "hi": "फोटो सहित मुफ्त राहत आवेदन; VAO/राजस्व निरीक्षक परिवार आय प्रमाण; वर्तमान राज्य सीमा जाँचें; मूल शैक्षिक प्रमाणपत्र और रोजगार पंजीकरण कार्ड; आवेदक के नाम राष्ट्रीयकृत बैंक बचत पासबुक"
+    }
+  },
+  {
+    "scheme": "tn-disability-unemployment-assistance",
+    "id": "tn-disability-unemployment-assistance-specific-application-checklist",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tiruvarur.nic.in/departments/district-employment-office/",
+    "section": "Tiruvarur Employment Office disability relief checklist, 7 May 2026; state department 45+ affidavit rule",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Differently abled relief application; Disability priority certificate registered at Employment Office; confirm accepted current proof; Original educational certificates and employment registration card; Applicant’s nationalised-bank savings passbook",
+      "ta": "மாற்றுத்திறனாளி நிவாரண விண்ணப்பம்; வேலைவாய்ப்பு அலுவலகத்தில் பதிவு செய்த மாற்றுத்திறன் முன்னுரிமைச் சான்று; நடப்பு ஏற்ற சான்று உறுதி; அசல் கல்விச் சான்றுகள், வேலைவாய்ப்புப் பதிவு அட்டை; விண்ணப்பதாரரின் தேசியமய வங்கி சேமிப்புப் புத்தகம்",
+      "hi": "दिव्यांग राहत आवेदन; रोजगार कार्यालय में दर्ज दिव्यांगता प्राथमिकता प्रमाण; वर्तमान मान्य प्रमाण जाँचें; मूल शैक्षिक प्रमाणपत्र और रोजगार पंजीकरण कार्ड; आवेदक की राष्ट्रीयकृत बैंक बचत पासबुक"
+    }
+  },
+  {
+    "scheme": "tn-unemployment-assistance",
+    "id": "tn-unemployment-aadhaar-alternatives",
+    "topics": [
+      "documents",
+      "status"
+    ],
+    "url": "https://www.stationeryprinting.tn.gov.in/gazette/2023/16_II_1_2023.pdf#page=3",
+    "section": "GO47 13 March 2023 identity and authentication exceptions",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "While awaiting Aadhaar, bring enrolment slip and one listed alternate identity proof, such as photo bank/post-office passbook, ration card or voter ID. Official officer checks proof; fallback authentication exists. JanMitra never collects these identifiers.",
+      "ta": "ஆதார் நிலுவையில் பதிவு சீட்டு, புகைப்பட வங்கி/அஞ்சல் புத்தகம், குடும்ப அட்டை அல்லது வாக்காளர் அட்டை போன்ற பட்டியலில் ஒன்று. அரசு அலுவலர் சரிபார்த்து மாற்று வழி வழங்குவார். JanMitra அடையாள எண்களைச் சேகரிக்காது.",
+      "hi": "आधार लंबित हो तो नामांकन पर्ची और सूची में एक वैकल्पिक पहचान जैसे फोटो बैंक/डाक पासबुक, राशन या मतदाता कार्ड। सरकारी अधिकारी जाँचता है; वैकल्पिक प्रमाणीकरण उपलब्ध। JanMitra पहचान संख्या नहीं लेता।"
+    }
+  },
+  {
+    "scheme": "tn-disability-unemployment-assistance",
+    "id": "tn-disability-unemployment-self-declaration",
+    "topics": [
+      "documents",
+      "eligibility"
+    ],
+    "url": "https://tnvelaivaaippu.gov.in/pdf/dept_books/Additional_syllabus_for_Departmental_exam.pdf#page=51",
+    "section": "Employment Department rule summary, GO1 31 Jan 2017",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Provide self-declaration of continuing unemployment; over age 45 also affirm that disability pension is not received. No general age or parental income cap; official office confirms attachments.",
+      "ta": "தொடர்ந்து வேலையில்லாதவர் சுய உறுதிமொழி; 45 வயதுக்கு மேல் மாற்றுத்திறன் ஓய்வூதியம் பெறவில்லை என உறுதி. பொது வயது/பெற்றோர் வருமான வரம்பு இல்லை; அரசு அலுவலகம் உறுதி.",
+      "hi": "बेरोजगारी की स्वघोषणा; 45 से अधिक पर दिव्यांग पेंशन नहीं मिलने का शपथपत्र। सामान्य आयु या अभिभावक आय सीमा नहीं; कार्यालय संलग्नक जाँचे।"
+    }
   }
 ];
