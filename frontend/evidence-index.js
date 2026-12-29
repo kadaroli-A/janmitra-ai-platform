@@ -12065,5 +12065,59 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "preferredTopics": [
       "apply"
     ]
+  },
+  {
+    "scheme": "rj-palanhar",
+    "id": "rj-pal-docs-caregiver-child",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402061159256361.pdf",
+    "section": "Rajasthan SJE Palanhar official required documents, pp.1–2; caregiver/child records and exemptions",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Caregiver Jan Aadhaar card.; Rajasthan domicile, ration card or voter ID to establish residency or three-year residence. The document list exempts BPL/Aastha/AAY, specified pensioners and PDS beneficiaries from this separate proof.; Evidence annual caregiver family income does not exceed ₹1.2 lakh. BPL/Aastha/AAY and listed pensioner/certificate categories have a separate-proof exemption; verify applicability, not automatic eligibility.; Child Aadhaar and linkage to caregiver Jan Aadhaar.; Applicable Anganwadi enrolment or school attendance certificate; school proof is not needed if Shala Darpan verification succeeds.",
+      "ta": "பராமரிப்பாளர் ஜன் ஆதார் அட்டை.; ராஜஸ்தான் குடியிருப்பு அல்லது மூன்று ஆண்டு வசிப்பு சான்றுக்கு இருப்பிடச் சான்று, குடும்ப அட்டை அல்லது வாக்காளர் அட்டை. BPL/ஆஸ்தா/அந்தியோதய அட்டை, குறிப்பிட்ட ஓய்வூதியர், PDS பயனாளிக்கு தனி சான்று விலக்கு.; பராமரிப்பாளர் குடும்ப ஆண்டு வருமானம் ₹1.2 லட்சம் தாண்டாத சான்று; BPL/ஆஸ்தா/அந்தியோதய அட்டை, பட்டியலிட்ட ஓய்வூதியர்/சான்று வகைக்கு தனிச் சான்று விலக்கு. பொருந்துமா உறுதி; தானியங்கி தகுதி அல்ல.; குழந்தை ஆதார் மற்றும் பராமரிப்பாளரின் ஜன் ஆதார் இணைப்பு.; பொருந்தும் அங்கன்வாடி அல்லது பள்ளிப் படிப்பு சான்று; Shala Darpan சரிபார்ப்பு வெற்றி என்றால் பள்ளிச் சான்று தேவையில்லை.",
+      "hi": "पालनहार का जन आधार कार्ड।; राजस्थान निवास या तीन वर्ष के निवास हेतु मूल निवास, राशन कार्ड या मतदाता पहचान। BPL/आस्था/AAY, निर्दिष्ट पेंशनधारक और PDS लाभार्थी को अलग प्रमाण से छूट।; पालनहार परिवार की सालाना आय ₹1.2 लाख से अधिक न होने का प्रमाण; BPL/आस्था/AAY तथा सूचीबद्ध पेंशन/प्रमाण श्रेणियों को अलग प्रमाण से छूट। लागू नियम जांचें; स्वतः पात्रता नहीं।; बच्चे का आधार और पालनहार के जन आधार से लिंक।; लागू आंगनवाड़ी पंजीकरण या स्कूल अध्ययन प्रमाण; शाला दर्पण सत्यापन होने पर स्कूल प्रमाण नहीं चाहिए।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "rj-palanhar",
+    "id": "rj-pal-docs-category",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402061159256361.pdf",
+    "section": "Rajasthan SJE Palanhar official required documents, pp.1–2; category-specific certificates",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Only the applicable child category: orphan parent death certificates; court sentence order for death/life imprisonment of parent.; Widowed or divorced/deserted mother: social security pension payment order (PPO); remarried widow: remarriage certificate.; Parent with HIV/AIDS: Rajasthan AIDS Control Society registration proof or green diary; leprosy or silicosis: authorized medical officer/board certificate.; Nata-related mother: Sub-Divisional Officer certificate from the prescribed joint rural/urban report; parent with disability: authorized board/officer disability certificate of 40% or more. Do not submit other categories’ documents.",
+      "ta": "பொருந்தும் குழந்தை வகை மட்டும்: ஆதரவற்ற குழந்தைக்கு பெற்றோர் இறப்புச் சான்றுகள்; மரண தண்டனை/ஆயுள் தண்டனை பெற்ற பெற்றோருக்கு நீதிமன்ற தீர்ப்பு நகல்.; விதவை அல்லது விவாகரத்து/கைவிடப்பட்ட தாய்: சமூகப் பாதுகாப்பு ஓய்வூதிய PPO; மறுமணம் செய்த விதவை: மறுமணச் சான்று.; HIV/AIDS பெற்றோருக்கு ராஜஸ்தான் AIDS கட்டுப்பாட்டு சங்க பதிவு ஆதாரம்/பச்சை டைரி; தொழுநோய் அல்லது சிலிகோசிஸுக்கு அங்கீகரிக்கப்பட்ட மருத்துவ அலுவலர்/வாரியச் சான்று.; Nata வகை தாய்: கிராம/நகர இணை அறிக்கையின் அடிப்படையில் துணைக் கோட்ட அலுவலர் சான்று; மாற்றுத்திறன் பெற்றோருக்கு அங்கீகரிக்கப்பட்ட 40% அல்லது மேற்பட்ட மாற்றுத்திறன் சான்று. பிற வகை ஆவணம் தேவையில்லை.",
+      "hi": "केवल लागू बाल श्रेणी: अनाथ के माता-पिता के मृत्यु प्रमाण; मृत्युदंड/आजीवन कारावास वाले अभिभावक के न्यायालय आदेश की प्रति।; विधवा या तलाकशुदा/परित्यक्ता मां: सामाजिक सुरक्षा पेंशन आदेश (PPO); पुनर्विवाहित विधवा: पुनर्विवाह प्रमाण।; HIV/AIDS वाले अभिभावक: राजस्थान एड्स नियंत्रण सोसायटी का पंजीकरण प्रमाण/ग्रीन डायरी; कुष्ठ या सिलिकोसिस के लिए अधिकृत चिकित्सा अधिकारी/बोर्ड का प्रमाण।; नाता श्रेणी की मां: निर्धारित ग्रामीण/शहरी संयुक्त रिपोर्ट के आधार पर उपखंड अधिकारी प्रमाण; दिव्यांग अभिभावक: अधिकृत अधिकारी/बोर्ड का 40% या अधिक दिव्यांगता प्रमाण। दूसरी श्रेणी का प्रमाण नहीं।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "haryana-old-age-samman",
+    "id": "hr-oas-proactive-official",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://sewa.haryana.gov.in/pro-active-service/",
+    "section": "SEWA official proactive service, updated 20 Apr 2023",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Haryana’s official proactive service sends eligible senior-citizen records from CRID to SEWA automatically; staff collect photo and Aadhaar via mobile app at doorstep and issue pension ID. If missed, contact district SEWA/Family ID grievance route to correct records. Do not treat an old paper form or a CSC visit as mandatory for every person.",
+      "ta": "ஹரியானா அதிகாரப்பூர்வ முன்முயற்சி சேவையில் CRID தகுதியான மூத்த குடிமக்கள் பதிவுகளை SEWAக்கு தானாக அனுப்புகிறது; பணியாளர் வீட்டிற்கு வந்து செயலியில் புகைப்படம், ஆதார் எடுத்து ஓய்வூதிய ID வழங்குகிறார். விடுபட்டால் மாவட்ட SEWA/Family ID குறைதீர்ப்பு வழியில் பதிவு திருத்தவும். பழைய காகிதப் படிவம் அல்லது CSC பயணம் எல்லோருக்கும் கட்டாயம் அல்ல.",
+      "hi": "हरियाणा की आधिकारिक सक्रिय सेवा में CRID पात्र वरिष्ठ नागरिक का रिकॉर्ड स्वतः SEWA को भेजता है; कर्मचारी घर जाकर मोबाइल ऐप में फोटो और आधार लेकर पेंशन आईडी जारी करते हैं। छूटने पर जिला SEWA/परिवार पहचान पत्र शिकायत मार्ग से रिकॉर्ड सुधारें। पुराना कागजी फॉर्म या CSC जाना हर व्यक्ति के लिए आवश्यक नहीं।"
+    },
+    "preferredTopics": [
+      "apply"
+    ]
   }
 ];

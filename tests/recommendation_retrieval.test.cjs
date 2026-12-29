@@ -611,7 +611,7 @@ test('all 174 catalogue schemes now have localized official evidence; last seven
  assert.match(g('mh-majhi-ladki-bahin').documents.en.join(),/Yellow\/orange/);
  assert.match(g('meghalaya-cm-scholarship').documents.en.join(),/cancelled cheque/);
  assert.match(g('punjab-aashirwad').documents.en.join(),/BPL card optional/);
- assert.match(g('rj-palanhar').documents.en.join(),/orphan death/);
+ assert.match(g('rj-palanhar').documents.en.join(),/orphan parent death certificates/);
  assert.match(evidence.find(x=>x.id==='ml-cm-window').summary.en,/extension/);
  assert.match(evidence.find(x=>x.id==='jh-ms-benefit').summary.en,/2,500/);
 });
@@ -771,8 +771,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),108);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),66);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),109);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),65);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1294,4 +1294,11 @@ test('NHIS 2026 current claim checklists keep employee DDO and pension TO/PPO se
  assert.match(e.documents.en.join(' '),/complete itemized hospital bill/);assert.match(p.documents.en.join(' '),/IFHRMS ID number/);
  assert.match(e.apply.en.join(' '),/DDO.*60 days.*90 days/);assert.match(p.apply.en.join(' '),/TO\/PPO.*60 days.*90 days/);
  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.id==="nhis-employee-2026-claim-docs"&&x.preferredTopics.includes("documents"))'));
+});
+
+
+test('Palanhar source separates caregiver, child and conditional category certificates; Haryana proactive route is not a generic paper form',()=>{
+ const g=read('SCHEME_GUIDES["rj-palanhar"]');assert.equal(g.documentEvidence,'published');assert.match(g.documentsSourceUrl,/202402061159256361/);
+ const s=g.documents.en.join(' ');assert.match(s,/Shala Darpan/);assert.match(s,/PDS beneficiaries/);assert.match(s,/court sentence order/);assert.match(s,/40% or more/);assert.match(s,/Only the applicable child category/);
+ const h=read('SCHEME_GUIDES["haryana-old-age-samman"]');assert.equal(h.documentEvidence,'partial');assert.match(h.apply.en.join(' '),/CRID.*SEWA automatically/);
 });
