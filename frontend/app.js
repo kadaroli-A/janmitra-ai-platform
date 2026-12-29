@@ -1873,7 +1873,8 @@ function mainRagRows(entry,lang) {
     const pool=(entry.retrieval?.passages||[]).filter(r=>r.summary?.[lang]);
     const rows=[];
     for(const topic of ['eligibility','benefit','documents','apply','status','income','age','fee']){
-        const found=pool.find(r=>!rows.includes(r)&&r.topics.includes(topic));
+        const ranked=[...pool].sort((a,b)=>Number((b.preferredTopics||[]).includes(topic))-Number((a.preferredTopics||[]).includes(topic)));
+        const found=ranked.find(r=>!rows.includes(r)&&r.topics.includes(topic));
         if(found)rows.push(found);
         if(rows.length===6)break;
     }

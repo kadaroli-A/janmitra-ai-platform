@@ -217,3 +217,21 @@ class ExplicitEvidencePriorityTests(unittest.TestCase):
                 self.assertTrue(all(x["text"]==source[x["id"]]["summary"][lang] for x in rows))
         for row in index():
             self.assertTrue(set(row.get("preferredTopics",[]))<=set(row["topics"]))
+
+    def test_main_browser_backend_ranked_source_contract_all_schemes(self):
+        import subprocess, json
+        from pathlib import Path
+        from backend.evidence import RecommendationQuery, recommendation_passages
+        root=Path(__file__).resolve().parents[1]
+        # Run exactly the browser's mainRagRows and compare every scheme/locale
+        # with backend recommendation_passages; no network or model invocation.
+        js="""const vm=require('node:vm'),fs=require('node:fs');
+const c=vm.createContext({window:{},document:{addEventListener(){},getElementById(id){return id==='voice-status-css'?{}:null}},URL,console,setTimeout,clearTimeout});
+for(const name of ['config','scheme-expansion','schemes','eligibility','scheme-guides','i18n','scheme-images','tamil-prompts','evidence-index','recommendation-retrieval','citizen-tools','app'])vm.runInContext(fs.readFileSync('frontend/'+name+'.js','utf8'),c);
+console.log(JSON.stringify(vm.runInContext('Object.fromEntries(Object.keys(VERIFIED_SCHEMES).map(id=>[id,Object.fromEntries(["en","ta","hi"].map(l=>[l,mainRagRows({retrieval:{passages:JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme===id)}},l).map(r=>r.id)]))]))',c)));"""
+        frontend=json.loads(subprocess.check_output(["node","-e",js],cwd=root,text=True))
+        self.assertEqual(len(frontend),172)
+        for scheme,locales in frontend.items():
+            for lang,ids in locales.items():
+                backend=[r["id"] for r in recommendation_passages(RecommendationQuery(scheme_id=scheme,language=lang))]
+                self.assertEqual(ids,backend,f"{scheme} {lang}")
