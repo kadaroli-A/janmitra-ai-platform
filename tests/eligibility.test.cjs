@@ -374,7 +374,7 @@ test('Dec 24 worker, ADW and irrigation guides cannot infer eligibility', () => 
     for (const occupation of ['farmer','worker','student','retired']) {
         for (const id of ids) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:40,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,['tn-adw-funeral','tn-adw-occupational-tools','tn-uwwb-family-pension','tn-uwwb-funeral','tn-micro-irrigation'].includes(id)?'need_more_info':'catalog_only',id);
+            assert.equal(r.status,['tn-adw-funeral','tn-adw-occupational-tools','tn-uwwb-family-pension','tn-uwwb-funeral','tn-micro-irrigation','tn-uwwb-accident'].includes(id)?'need_more_info':'catalog_only',id);
             assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }

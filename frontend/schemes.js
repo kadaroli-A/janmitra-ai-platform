@@ -5460,3 +5460,114 @@ Object.assign(VERIFIED_SCHEMES["tn-free-milch-cow"],{browseOnly:false,discoveryO
 
 Object.assign(SCOPED_RULE_FIELDS,{"scopeCowOtherAnimals": {"label": {"en": "Applicant has no existing livestock other than permitted poultry", "ta": "அனுமதிக்கப்பட்ட கோழி தவிர விண்ணப்பதாரரிடம் கால்நடை இல்லை", "hi": "अनुमत मुर्गियों के अलावा आवेदक के पास पशुधन नहीं"}, "q": {"en": "Do you already own cattle, goats, sheep or other livestock apart from poultry?", "ta": "கோழிகளைத் தவிர உங்களிடம் ஏற்கெனவே மாடு, ஆடு அல்லது பிற கால்நடைகள் உள்ளனவா?", "hi": "क्या आपके पास मुर्गियों के अलावा पहले से मवेशी, बकरी, भेड़ या अन्य पशुधन है?"}, "scoped": true}});
 Object.assign(SCOPED_RULE_SCHEMES["tn-free-milch-cow"],{scopeCowOtherAnimals:"no"});
+
+// Scope accident checks to the affected worker, never claimant age.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeAccidentTNBoard": {
+    "label": {
+      "en": "Tamil Nadu worker welfare claim",
+      "ta": "தமிழ்நாடு தொழிலாளர் நலவாரிய கோரிக்கை",
+      "hi": "तमिलनाडु श्रमिक कल्याण दावा"
+    },
+    "q": {
+      "en": "Is this an accident-assistance claim under the Tamil Nadu worker welfare boards?",
+      "ta": "இது தமிழ்நாடு தொழிலாளர் நல வாரியத்தின் விபத்து உதவிக்கான கோரிக்கையா?",
+      "hi": "क्या यह तमिलनाडु श्रमिक कल्याण बोर्ड के तहत दुर्घटना सहायता का दावा है?"
+    },
+    "scoped": true
+  },
+  "scopeAccidentRoute": {
+    "label": {
+      "en": "Accident assistance claim type",
+      "ta": "விபத்து உதவி கோரிக்கை வகை",
+      "hi": "दुर्घटना सहायता दावा प्रकार"
+    },
+    "q": {
+      "en": "Which accident assistance are you checking?",
+      "ta": "எந்த விபத்து உதவியைச் சரிபார்க்க வேண்டும்?",
+      "hi": "आप किस दुर्घटना सहायता की जाँच कर रहे हैं?"
+    },
+    "scoped": true,
+    "options": {
+      "ordinaryDeath": {
+        "en": "Registered worker accidental death",
+        "ta": "பதிவு பெற்ற தொழிலாளரின் விபத்து மரணம்",
+        "hi": "पंजीकृत श्रमिक की दुर्घटना मृत्यु"
+      },
+      "ordinaryDisability": {
+        "en": "Registered worker accidental disability",
+        "ta": "பதிவு பெற்ற தொழிலாளரின் விபத்து ஊனம்",
+        "hi": "पंजीकृत श्रमिक की दुर्घटना दिव्यांगता"
+      },
+      "worksiteDeath": {
+        "en": "Construction worksite accidental death (registered or unregistered)",
+        "ta": "கட்டுமானப் பணியிட விபத்து மரணம் (பதிவு பெற்றவர் அல்லது பெறாதவர்)",
+        "hi": "निर्माण कार्यस्थल दुर्घटना मृत्यु (पंजीकृत या अपंजीकृत)"
+      },
+      "worksiteDisability": {
+        "en": "Construction worksite accidental disability (registered or unregistered)",
+        "ta": "கட்டுமானப் பணியிட விபத்து ஊனம் (பதிவு பெற்றவர் அல்லது பெறாதவர்)",
+        "hi": "निर्माण कार्यस्थल दुर्घटना दिव्यांगता (पंजीकृत या अपंजीकृत)"
+      },
+      "other": {
+        "en": "Other or not an accident claim",
+        "ta": "வேறு அல்லது விபத்து கோரிக்கை அல்ல",
+        "hi": "अन्य या दुर्घटना दावा नहीं"
+      }
+    }
+  },
+  "scopeAccidentOrdinaryLive": {
+    "label": {
+      "en": "Worker had live board registration at event",
+      "ta": "விபத்து நேரத்தில் தொழிலாளர் வாரிய பதிவு நடப்பில் இருந்தது",
+      "hi": "घटना के समय श्रमिक बोर्ड पंजीकरण सक्रिय"
+    },
+    "q": {
+      "en": "Was the affected worker’s relevant board registration active when the accident occurred?",
+      "ta": "விபத்து ஏற்பட்டபோது பாதிக்கப்பட்ட தொழிலாளரின் பொருந்தும் வாரியப் பதிவு நடப்பில் இருந்ததா?",
+      "hi": "क्या दुर्घटना के समय प्रभावित श्रमिक का संबंधित बोर्ड पंजीकरण सक्रिय था?"
+    },
+    "scoped": true
+  },
+  "scopeAccidentConstructionWork": {
+    "label": {
+      "en": "Construction worksite accident",
+      "ta": "கட்டுமானப் பணியிட விபத்து",
+      "hi": "निर्माण कार्यस्थल दुर्घटना"
+    },
+    "q": {
+      "en": "Was the affected person doing construction work and did the accident happen at the construction worksite?",
+      "ta": "பாதிக்கப்பட்டவர் கட்டுமானத் தொழிலில் ஈடுபட்டிருந்தாரா, விபத்து கட்டுமானப் பணியிடத்தில் நடந்ததா?",
+      "hi": "क्या प्रभावित व्यक्ति निर्माण कार्य में था और दुर्घटना निर्माण कार्यस्थल पर हुई?"
+    },
+    "scoped": true
+  },
+  "scopeAccidentJobDisability": {
+    "label": {
+      "en": "Disability arose during or from employment",
+      "ta": "பணியின்போது அல்லது பணியால் விபத்து ஊனம்",
+      "hi": "काम के दौरान या काम से दुर्घटना दिव्यांगता"
+    },
+    "q": {
+      "en": "Did the accidental disability arise from the person’s employment or occur during work?",
+      "ta": "விபத்து ஊனம் பணியின்போது அல்லது பணியின் காரணமாக ஏற்பட்டதா?",
+      "hi": "क्या दुर्घटना से दिव्यांगता काम के कारण या काम के दौरान हुई?"
+    },
+    "scoped": true
+  },
+  "scopeAccidentDeathESIPF": {
+    "label": {
+      "en": "Deceased construction worker not in ESI/PF establishment",
+      "ta": "இறந்த கட்டுமானத் தொழிலாளர் ESI/PF நிறுவனத்தில் பணியில் இல்லை",
+      "hi": "मृत निर्माण श्रमिक ESI/PF प्रतिष्ठान में कार्यरत नहीं"
+    },
+    "q": {
+      "en": "Was the deceased construction worker employed by an establishment covered by ESI or PF?",
+      "ta": "இறந்த கட்டுமானத் தொழிலாளர் ESI அல்லது PF பொருந்தும் நிறுவனத்தில் பணிபுரிந்தாரா?",
+      "hi": "क्या मृत निर्माण श्रमिक ESI या PF से आच्छादित प्रतिष्ठान में कार्यरत था?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"tn-uwwb-accident": {"scopeAccidentTNBoard": "yes"}});
+Object.assign(VERIFIED_SCHEMES["tn-uwwb-accident"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"tamil_nadu"},profileChecks:SCOPED_RULE_SCHEMES["tn-uwwb-accident"],verify:["sourceRules"],verification:{"en": "Board verifies ordinary live registration, correct board and accident-intimation forms, or construction worksite Form B/B1 including unregistered workers. Ordinary disability must arise out of employment; construction disability at worksite. ESI/PF establishment exclusion in the construction SOP refers to deceased worker, not automatically the living disability applicant. Death claim uses nominee/heir and death documents; for disability confirm authorized claimant and government medical evidence. Current rate, official approval and deadlines remain board decisions; never delay urgent care.", "ta": "வாரியம் வழக்கமான விபத்துக்கான நடப்பு பதிவு, சரியான படிவங்கள் அல்லது பதிவு பெறாதவர்களையும் உள்ளடக்கிய கட்டுமானப் பணியிட B/B1 படிவங்களை உறுதி செய்யும். வழக்கமான விபத்து ஊனம் பணியால்; கட்டுமான ஊனம் பணியிடத்தில். கட்டுமான SOP ESI/PF விலக்கு இறந்தவருக்கே குறிப்பிடப்பட்டுள்ளது; உயிருடன் உள்ள ஊனமுற்றவரை தானாக விலக்க வேண்டாம். மரண கோரிக்கைக்கு நியமனதாரர்/வாரிசு மற்றும் இறப்பு ஆவணங்கள்; ஊனத்திற்கு அங்கீகரிக்கப்பட்ட விண்ணப்பதாரர், அரசு மருத்துவச் சான்று உறுதி. தொகை, காலம், அனுமதி வாரியத் தீர்வு; அவசர சிகிச்சை தாமதிக்க வேண்டாம்.", "hi": "बोर्ड सामान्य सक्रिय पंजीकरण, सही बोर्ड और दुर्घटना सूचना प्रपत्र या निर्माण कार्यस्थल B/B1, अपंजीकृत सहित, जाँचे। सामान्य दिव्यांगता काम से उत्पन्न; निर्माण दिव्यांगता कार्यस्थल पर। निर्माण SOP का ESI/PF अपवर्जन मृत श्रमिक के लिए है, जीवित दिव्यांग आवेदक स्वतः अपात्र नहीं। मृत्यु दावा नामित/वारिस और मृत्यु प्रमाण; दिव्यांगता के लिए अधिकृत दावेदार व सरकारी चिकित्सा प्रमाण जाँचे। राशि, समय और मंजूरी बोर्ड निर्णय; तत्काल उपचार न टालें।"},verifiedOn:"2026-12-30"});

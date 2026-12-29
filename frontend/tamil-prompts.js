@@ -312,5 +312,11 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "உங்கள் பெயரில் இரண்டரை ஏக்கருக்கு மேல் நிலம் உள்ளதா?": "assets/audio/ta/scope-scopecowland.mp3?v=20261229scoped",
   "உங்கள் குடும்பத்தில் ஏற்கெனவே கறவை கால்நடை உள்ளதா?": "assets/audio/ta/scope-scopecowmilch.mp3?v=20261229scoped",
   "மாட்டிற்கு தேவையான இடம், தீவனம் மற்றும் தண்ணீர் வழங்க முடியுமா?": "assets/audio/ta/scope-scopecowcare.mp3?v=20261229scoped",
-  "கோழிகளைத் தவிர உங்களிடம் ஏற்கெனவே மாடு, ஆடு அல்லது பிற கால்நடைகள் உள்ளனவா?": "assets/audio/ta/scope-scopecowotheranimals.mp3?v=20261229scoped"
+  "கோழிகளைத் தவிர உங்களிடம் ஏற்கெனவே மாடு, ஆடு அல்லது பிற கால்நடைகள் உள்ளனவா?": "assets/audio/ta/scope-scopecowotheranimals.mp3?v=20261229scoped",
+  "இது தமிழ்நாடு தொழிலாளர் நல வாரியத்தின் விபத்து உதவிக்கான கோரிக்கையா?": "assets/audio/ta/scope-scopeaccidenttnboard.mp3?v=20261229scoped",
+  "எந்த விபத்து உதவியைச் சரிபார்க்க வேண்டும்?": "assets/audio/ta/scope-scopeaccidentroute.mp3?v=20261229scoped",
+  "விபத்து ஏற்பட்டபோது பாதிக்கப்பட்ட தொழிலாளரின் பொருந்தும் வாரியப் பதிவு நடப்பில் இருந்ததா?": "assets/audio/ta/scope-scopeaccidentordinarylive.mp3?v=20261229scoped",
+  "பாதிக்கப்பட்டவர் கட்டுமானத் தொழிலில் ஈடுபட்டிருந்தாரா, விபத்து கட்டுமானப் பணியிடத்தில் நடந்ததா?": "assets/audio/ta/scope-scopeaccidentconstructionwork.mp3?v=20261229scoped",
+  "விபத்து ஊனம் பணியின்போது அல்லது பணியின் காரணமாக ஏற்பட்டதா?": "assets/audio/ta/scope-scopeaccidentjobdisability.mp3?v=20261229scoped",
+  "இறந்த கட்டுமானத் தொழிலாளர் ESI அல்லது PF பொருந்தும் நிறுவனத்தில் பணிபுரிந்தாரா?": "assets/audio/ta/scope-scopeaccidentdeathesipf.mp3?v=20261229scoped"
 });

@@ -374,4 +374,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans["scopeGoatLand"]="other"
     asked,out=answer_until_result(dlg,ans)
     assert out=="notMatched",(asked,out)
-    b.close();print("PASS Vetri goats: explicit beneficiary category, house exception pending official review, other land excluded")
+    page.close();print("PASS Vetri goats: explicit beneficiary category, house exception pending official review, other land excluded")
+    page,dlg=catalogue_check("Unorganised Workers Board Accident Assistance")
+    ans={"scopeAccidentTNBoard":"yes","scopeAccidentRoute":"worksiteDeath","scopeAccidentConstructionWork":"yes","scopeAccidentDeathESIPF":"yes","scopeBoardHeirNominee":"yes"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="notMatched" and "scopeAccidentOrdinaryLive" not in asked,(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeAccidentRoute"]="worksiteDisability"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and "scopeAccidentDeathESIPF" not in asked and "scopeBoardHeirNominee" not in asked and "age" not in asked,(asked,out)
+    b.close();print("PASS construction accident: unregistered route, death-only ESI/PF exclusion, disability no claimant age")

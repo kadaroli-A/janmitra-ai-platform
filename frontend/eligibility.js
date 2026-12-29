@@ -655,6 +655,18 @@ function checkEligibility(profile, scheme, lang) {
         check('scopeLivestockPoultry',['under','over'].includes(count),count==='under',null);
     }
 
+    if(scheme.id==='tn-uwwb-accident'&&scheme.scopedScreening&&profile.scopeAccidentTNBoard==='yes'){
+        const route=profile.scopeAccidentRoute,allowed=['ordinaryDeath','ordinaryDisability','worksiteDeath','worksiteDisability'];
+        check('scopeAccidentRoute',[...allowed,'other'].includes(route),allowed.includes(route),null);
+        const yes=(field,expect='yes')=>check(field,['yes','no'].includes(profile[field]),profile[field]===expect,null);
+        if(['ordinaryDeath','ordinaryDisability'].includes(route))yes('scopeAccidentOrdinaryLive');
+        if(['worksiteDeath','worksiteDisability'].includes(route))yes('scopeAccidentConstructionWork');
+        if(route==='ordinaryDisability')yes('scopeAccidentJobDisability');
+        if(route==='worksiteDeath')yes('scopeAccidentDeathESIPF','no');
+        // Death documents/nominee are not required from a living disability claimant.
+        if(['ordinaryDeath','worksiteDeath'].includes(route))yes('scopeBoardHeirNominee');
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

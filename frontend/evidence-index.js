@@ -11157,5 +11157,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "2026–27 மாவட்ட அறிவிப்பு வயது 18–60, தேர்ந்தெடுத்த கிராம நிரந்தர குடியிருப்பு, 2.5 ஏக்கர் வரை நிலம், ₹2.5 லட்சம் வரை குடும்ப வருமானம், 100க்கு குறைவான கோழி, குறிப்பிட்ட கால்நடை/கறவை மாடு இல்லை, முந்தைய பட்டியலிட்ட உதவி அல்லது விலக்கு அரசு/உள்ளாட்சி பணி இல்லை, பராமரிப்பு உறுதிமொழி. தளப் பிரிவு வேறுபாடு மற்றும் மாவட்ட வாய்ப்பை உறுதி.",
       "hi": "2026–27 जिला सूचना आयु 18–60, चयनित गांव स्थायी निवास, 2.5 एकड़ तक भूमि, ₹2.5 लाख तक परिवार आय, 100 से कम मुर्गियाँ और निर्दिष्ट मौजूदा पशुधन/दुधारू गाय नहीं, पूर्व सूचीबद्ध लाभ या अपवर्जित सरकारी/स्थानीय नौकरी नहीं, देखभाल वचन। पोर्टल श्रेणी व जिला उपलब्धता की पुष्टि।"
     }
+  },
+  {
+    "scheme": "tn-uwwb-accident",
+    "id": "uwwb-accident-route-distinction",
+    "topics": [
+      "eligibility",
+      "documents"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "Sections 10–11, current claim instructions",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Ordinary registered board accident disability must arise out of or during employment. Form B1 construction worksite death/disability covers registered and unregistered construction workers. The ESI/PF establishment exclusion explicitly refers to the deceased in the construction worksite route. Disability requires medical certificate/discharge; death requires death records, nominee or legal heir. Confirm authorized applicant for living disability directly with board.",
+      "ta": "பதிவு பெற்ற வாரிய விபத்து ஊனம் பணியின் காரணமாக அல்லது பணியின்போது. B1 கட்டுமான பணியிட மரணம்/ஊனம் பதிவு பெற்ற மற்றும் பெறாத கட்டுமான தொழிலாளர்களுக்கு. ESI/PF விலக்கு கட்டுமானப் பணியிடத்தில் இறந்தவருக்கு குறிப்பிடப்பட்டுள்ளது. ஊனம் மருத்துவ சான்று/டிஸ்சார்ஜ்; மரணம் இறப்பு ஆவணம், நியமனதாரர்/வாரிசு. உயிருடன் உள்ள ஊனமுற்றவரின் விண்ணப்பதாரர் வாரியத்தில் உறுதி.",
+      "hi": "सामान्य पंजीकृत बोर्ड दुर्घटना दिव्यांगता काम से या काम के दौरान हो। B1 निर्माण कार्यस्थल मृत्यु/दिव्यांगता पंजीकृत और अपंजीकृत निर्माण श्रमिक दोनों। ESI/PF रोक स्पष्ट रूप से निर्माण कार्यस्थल मृतक के लिए है। दिव्यांगता हेतु चिकित्सा प्रमाण/डिस्चार्ज; मृत्यु हेतु मृत्यु अभिलेख, नामित/वारिस। जीवित दिव्यांगता के अधिकृत आवेदक की बोर्ड पुष्टि करें।"
+    }
   }
 ];
