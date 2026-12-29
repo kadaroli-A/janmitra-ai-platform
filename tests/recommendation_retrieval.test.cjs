@@ -786,3 +786,21 @@ test('2026–27 premier scholarship uses distinct fresh and renewal official lis
  assert.match(read('SCOPED_RULE_FIELDS.scopePremierOtherScholarship.q.en'),/any institution or agency/);
  assert.equal(read('SCHEME_GUIDES["tn-bc-welfare-hostels"].documentEvidence'),'partial');
 });
+
+test('Kerala employment forms preserve distinct current document evidence and partial status',()=>{
+ const expected={
+  'kl-navajeevan':['U1-Navajeevan-Application-Form',/six months/,/Form 2/,/Village Officer/],
+  'kl-kaivalya':['Kaivalya_Application_Form',/photograph attested/,/skills training/,/do not enter account numbers/],
+  'kl-saranya':['Saranya-scheme-Guidelines',/SSLC/,/Tahsildar/,/currently prescribed proof/]
+ };
+ for(const [id,[url,...patterns]] of Object.entries(expected)){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.equal(g.documentEvidence,'partial');
+  assert.ok(g.documentsSourceUrl.includes(url));
+  for(const re of patterns)assert.match(g.documents.en.join(' '),re);
+  for(const lang of ['ta','hi'])assert.equal(g.documents[lang].length,g.documents.en.length);
+  const e=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==='+JSON.stringify(id+'-documents')+')');
+  assert.equal(e.url,g.documentsSourceUrl);
+  for(const lang of ['en','ta','hi'])assert.equal(e.summary[lang],g.documents[lang].join('; '));
+ }
+});

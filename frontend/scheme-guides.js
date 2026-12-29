@@ -6075,3 +6075,88 @@ for(const [id,meta] of Object.entries({
 SCHEME_GUIDES["tn-bc-welfare-hostels"].apply.en.push("Official BCW Hostel Admission Form is listed at https://www.bcw.tn.gov.in/sub_page/21; the PDF did not open when reviewed, so confirm exact enclosures with the warden.");
 SCHEME_GUIDES["tn-bc-welfare-hostels"].apply.ta.push("அரசு BCW விடுதி சேர்க்கைப் படிவம் https://www.bcw.tn.gov.in/sub_page/21 தளத்தில் பட்டியலிடப்பட்டுள்ளது; ஆய்வில் PDF திறக்கவில்லை; உறுதியான ஆவணப் பட்டியலை விடுதி காப்பாளரிடம் பெறவும்.");
 SCHEME_GUIDES["tn-bc-welfare-hostels"].apply.hi.push("आधिकारिक BCW छात्रावास फॉर्म https://www.bcw.tn.gov.in/sub_page/21 पर सूचीबद्ध है; समीक्षा में PDF नहीं खुली; संलग्नक वार्डन से पुष्टि करें।");
+
+// Direct official Kerala employment forms: keep incomplete attachment lists explicitly partial.
+for(const [id,verified] of Object.entries({
+  "kl-navajeevan": {
+    "documentsSourceUrl": "https://employment.kerala.gov.in/wp-content/uploads/2021/01/U1-Navajeevan-Application-Form-dtd-18-11-2020-NEW.pdf#page=1",
+    "documentsSourceSection": "Official form 1 pp. 1–3; form 2 project report; check current extra enclosures",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Official Navajeevan Form 1, photograph taken within the last six months, date of birth and Employment Exchange registration/renewal record",
+        "Village Officer income certificate (check the current individual-income rule with the exchange)",
+        "Details of proposed self-employment, project report in Form 2, qualifications and relevant experience",
+        "The official form asks for Aadhaar, voter ID, ration card and bank account/IFSC information; provide only through the official office. Confirm which supporting copies are needed."
+      ],
+      "ta": [
+        "அரசு நவஜீவன் படிவம் 1, கடந்த ஆறு மாதத்திற்குள் எடுத்த புகைப்படம், பிறந்த தேதி, வேலைவாய்ப்பு அலுவலக பதிவு/புதுப்பிப்பு",
+        "கிராம அலுவலரின் வருமானச் சான்று (தற்போதைய தனிநபர் வருமான விதியை அலுவலகத்தில் உறுதி செய்யவும்)",
+        "திட்டமிட்ட சுயதொழில் விவரம், படிவம் 2 திட்ட அறிக்கை, கல்வி மற்றும் பொருந்தும் அனுபவம்",
+        "அரசுப் படிவத்தில் ஆதார், வாக்காளர் அட்டை, குடும்ப அட்டை, வங்கிக் கணக்கு/IFSC விவரங்கள் கேட்கப்படுகின்றன; அரசு அலுவலகத்தில் மட்டும் அளிக்கவும். தேவையான நகல்களை உறுதி செய்யவும்."
+      ],
+      "hi": [
+        "आधिकारिक नवजीवन फॉर्म 1, पिछले छह माह की फोटो, जन्म तिथि और रोजगार कार्यालय पंजीकरण/नवीनीकरण रिकॉर्ड",
+        "ग्राम अधिकारी का आय प्रमाणपत्र (वर्तमान व्यक्तिगत आय नियम कार्यालय से जाँचें)",
+        "प्रस्तावित स्वरोजगार, फॉर्म 2 परियोजना रिपोर्ट, योग्यता और संबंधित अनुभव",
+        "सरकारी फॉर्म में आधार, मतदाता पहचान, राशन कार्ड और बैंक खाता/IFSC की जानकारी माँगी गई है; केवल सरकारी कार्यालय में दें। आवश्यक प्रतियों की पुष्टि करें।"
+      ]
+    }
+  },
+  "kl-kaivalya": {
+    "documentsSourceUrl": "https://employment.kerala.gov.in/wp-content/uploads/2020/12/Kaivalya_Application_Form.pdf#page=1",
+    "documentsSourceSection": "Official Kaivalya personal details form pp. 1–2; department self-employment guidance",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Official Kaivalya application with applicant photograph attested by the Employment Officer; live registration details",
+        "Disability and income evidence as required by the exchange; form records annual family income and current disability pension or other assistance",
+        "Details of education, technical qualifications, skills training and desired self-employment project or joint venture; check exact supporting copies at the exchange",
+        "Official application asks for bank account details; do not enter account numbers or identity documents in JanMitra."
+      ],
+      "ta": [
+        "அரசு கைவல்யா விண்ணப்பம், வேலைவாய்ப்பு அலுவலர் சான்றளிக்கும் விண்ணப்பதாரர் புகைப்படம்; நடப்பு பதிவு விவரம்",
+        "அலுவலகம் கோரும் மாற்றுத்திறன் மற்றும் வருமான ஆதாரம்; குடும்ப ஆண்டு வருமானம், பெறும் மாற்றுத்திறன் ஓய்வூதியம்/பிற உதவி விவரங்கள் படிவத்தில்",
+        "படிப்பு, தொழில்நுட்ப தகுதி, திறன் பயிற்சி, சுயதொழில் அல்லது கூட்டுத் தொழில் விவரம்; தேவையான நகல்களை அலுவலகத்தில் கேளுங்கள்",
+        "அரசுப் படிவத்தில் வங்கிக் கணக்கு விவரம் கேட்கப்படுகிறது; JanMitraவில் கணக்கு எண்கள் அல்லது அடையாள ஆவணங்களை அளிக்க வேண்டாம்."
+      ],
+      "hi": [
+        "सरकारी कैवल्य आवेदन, रोजगार अधिकारी द्वारा सत्यापित आवेदक फोटो और लाइव पंजीकरण विवरण",
+        "कार्यालय के अनुसार दिव्यांगता और आय प्रमाण; फॉर्म में वार्षिक पारिवारिक आय और वर्तमान दिव्यांग पेंशन/अन्य सहायता दर्ज होती है",
+        "शिक्षा, तकनीकी योग्यता, कौशल प्रशिक्षण तथा स्वरोजगार या संयुक्त उद्यम का विवरण; आवश्यक प्रतियाँ कार्यालय से पूछें",
+        "सरकारी आवेदन में बैंक विवरण माँगा गया है; JanMitra में खाता संख्या या पहचान दस्तावेज न दें।"
+      ]
+    }
+  },
+  "kl-saranya": {
+    "documentsSourceUrl": "https://employment.kerala.gov.in/wp-content/uploads/2020/12/Saranya-scheme-Guidelines.pdf#page=2",
+    "documentsSourceSection": "Official guidelines pp. 1–3, category-specific certificates; current department Saranya page and newer routes",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Prescribed Saranya application, live Employment Exchange registration, detailed project report and Village Officer family income certificate",
+        "Widow/non-remarriage or divorced/non-remarriage: obtain the applicable official status certificate as set out in the department guidelines",
+        "Never-married age 30+ route: birth or SSLC age certificate and Village Officer unmarried certificate; ST unmarried mother: Village Officer certificate showing community and status",
+        "Deserted or missing husband route: Tahsildar certificate and non-remarriage proof; confirm the current qualifying period and certificate with the exchange",
+        "For disability or spouse-bedridden categories, confirm the currently prescribed proof. The older guidelines also describe renewed no-remarriage proof if release is delayed and the prescribed undertaking before loan release."
+      ],
+      "ta": [
+        "அரசு சரண்யா விண்ணப்பம், நடப்பு வேலைவாய்ப்பு பதிவு, விரிவான தொழில் திட்ட அறிக்கை, கிராம அலுவலரின் குடும்ப வருமானச் சான்று",
+        "விதவை/மறுமணம் செய்யாதவர் அல்லது விவாகரத்து/மறுமணம் செய்யாதவர்: துறை வழிகாட்டியின்படி பொருந்தும் நிலைச் சான்று",
+        "30+ திருமணமாகாதவர்: பிறப்பு அல்லது SSLC வயதுச் சான்று, கிராம அலுவலரின் திருமணமாகாதவர் சான்று; ST திருமணமாகாத தாய்: சமூகம் மற்றும் நிலை காட்டும் கிராம அலுவலர் சான்று",
+        "கணவரால் கைவிடப்பட்டவர்/கணவர் காணாமற்போனவர்: வட்டாட்சியர் சான்று, மறுமணம் செய்யாத ஆதாரம்; தற்போதைய கால விதி மற்றும் சான்றை அலுவலகத்தில் உறுதி",
+        "மாற்றுத்திறன் அல்லது படுக்கையிலுள்ள கணவர் பிரிவுக்கு நடப்பு சான்றை உறுதிசெய்யவும். கடன் தாமதமானால் புதுப்பித்த மறுமணமின்மை சான்று மற்றும் கடன் விடுவிக்கும் முன் உரிய உறுதிமொழியும் பழைய வழிகாட்டியில் உள்ளன."
+      ],
+      "hi": [
+        "निर्धारित शरण्य आवेदन, लाइव रोजगार कार्यालय पंजीकरण, विस्तृत परियोजना रिपोर्ट तथा ग्राम अधिकारी का पारिवारिक आय प्रमाणपत्र",
+        "विधवा/पुनर्विवाह न किया हो या तलाकशुदा/पुनर्विवाह न किया हो: विभागीय दिशानिर्देश अनुसार लागू स्थिति प्रमाणपत्र",
+        "30+ अविवाहित: जन्म या SSLC आयु प्रमाण और ग्राम अधिकारी का अविवाहित प्रमाणपत्र; ST अविवाहित माँ: समुदाय व स्थिति दर्शाने वाला ग्राम अधिकारी प्रमाण",
+        "परित्यक्ता या पति लापता: तहसीलदार प्रमाण और पुनर्विवाह न करने का प्रमाण; वर्तमान अवधि एवं प्रमाण कार्यालय से जाँचें",
+        "दिव्यांग या बिस्तर पर आश्रित पति वाले वर्ग हेतु वर्तमान प्रमाण जाँचें। पुराने दिशानिर्देश में ऋण देर होने पर नया पुनर्विवाह न करने का प्रमाण एवं ऋण जारी होने से पूर्व निर्धारित घोषणा भी है।"
+      ]
+    }
+  }
+}))Object.assign(SCHEME_GUIDES[id],verified);
