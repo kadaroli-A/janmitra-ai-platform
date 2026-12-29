@@ -2413,3 +2413,207 @@ Object.assign(SCOPED_RULE_SCHEMES,{
   }
 });
 for(const id of ["tn-tabcedco-individual", "tn-tabcedco-group", "tn-tabcedco-milch", "tn-high-support-caregiver"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});if(id.startsWith("tn-tabcedco"))s.criteria={state:"tamil_nadu",minAge:18,maxAge:60,maxAnnualIncome:500000};}
+
+// Fourth screening batch: subject-specific household, student, parent and deceased member facts.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeUzhavarMainMember": {
+    "label": {
+      "en": "Registered main CMUPT member",
+      "ta": "CMUPT முதன்மை உறுப்பினர் பதிவு",
+      "hi": "CMUPT मुख्य सदस्य पंजीकरण"
+    },
+    "q": {
+      "en": "Are you a currently registered main member of the Chief Minister's Uzhavar Protection Scheme?",
+      "ta": "முதலமைச்சர் உழவர் பாதுகாப்புத் திட்டத்தில் தற்போது முதன்மை உறுப்பினராகப் பதிவு பெற்றுள்ளீர்களா?",
+      "hi": "क्या आप मुख्यमंत्री उझवर सुरक्षा योजना के वर्तमान पंजीकृत मुख्य सदस्य हैं?"
+    },
+    "scoped": true
+  },
+  "scopeUzhavarMedIncapacity": {
+    "label": {
+      "en": "Government-certified temporary work incapacity",
+      "ta": "அரசுச் சான்றுள்ள தற்காலிக வேலை இயலாமை",
+      "hi": "सरकारी प्रमाणित अस्थायी कार्य असमर्थता"
+    },
+    "q": {
+      "en": "Has a government medical officer certified that a covered condition temporarily prevents you from working?",
+      "ta": "திட்டத்தில் பொருந்தும் உடல்நிலையால் தற்காலிகமாக வேலை செய்ய இயலாது என அரசு மருத்துவர் சான்றளித்தாரா?",
+      "hi": "क्या सरकारी चिकित्सक ने प्रमाणित किया है कि योजना में शामिल स्वास्थ्य स्थिति के कारण आप अस्थायी रूप से काम नहीं कर सकते?"
+    },
+    "scoped": true
+  },
+  "scopeUzhavarDependent": {
+    "label": {
+      "en": "Registered non-earning CMUPT dependent",
+      "ta": "வருமானமற்ற CMUPT சார்ந்தவர் பதிவு",
+      "hi": "CMUPT पंजीकृत गैर-कमाऊ आश्रित"
+    },
+    "q": {
+      "en": "Are you registered as a non-earning dependent of a qualifying Uzhavar Protection Scheme main member?",
+      "ta": "தகுதியான உழவர் பாதுகாப்புத் திட்ட முதன்மை உறுப்பினரின் வருமானமற்ற சார்ந்தவராகப் பதிவு பெற்றுள்ளீர்களா?",
+      "hi": "क्या आप पात्र उझवर सुरक्षा योजना मुख्य सदस्य के गैर-कमाऊ पंजीकृत आश्रित हैं?"
+    },
+    "scoped": true
+  },
+  "scopeUzhavarStudy": {
+    "label": {
+      "en": "Covered vocational or higher course",
+      "ta": "திட்டத்திற்கு பொருந்தும் தொழில் அல்லது உயர்கல்வி",
+      "hi": "पात्र व्यावसायिक या उच्च शिक्षा"
+    },
+    "q": {
+      "en": "Are you enrolled in an eligible ITI, polytechnic or higher professional course covered by Uzhavar education assistance?",
+      "ta": "உழவர் கல்வி உதவிக்குப் பொருந்தும் ITI, பல்தொழில் அல்லது உயர்தொழில்முறை படிப்பில் சேர்ந்துள்ளீர்களா?",
+      "hi": "क्या आप उझवर शिक्षा सहायता में शामिल ITI, पॉलिटेक्निक या उच्च व्यावसायिक पाठ्यक्रम में पढ़ रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeADWFuneralCommunity": {
+    "label": {
+      "en": "Bereaved family's qualifying AD/ST/Christian AD community",
+      "ta": "இறப்பு ஏற்பட்ட குடும்பத்தின் பொருந்தும் AD/ST/கிறிஸ்தவ AD பிரிவு",
+      "hi": "शोकग्रस्त परिवार का पात्र AD/ST/ईसाई AD वर्ग"
+    },
+    "q": {
+      "en": "Does the bereaved family belong to Adi Dravidar, Scheduled Tribe or Christian Adi Dravidar community?",
+      "ta": "இறப்பு ஏற்பட்ட குடும்பம் ஆதிதிராவிடர், பழங்குடியினர் அல்லது கிறிஸ்தவ ஆதிதிராவிடர் பிரிவைச் சேர்ந்ததா?",
+      "hi": "क्या शोकग्रस्त परिवार आदि द्रविड़, अनुसूचित जनजाति या ईसाई आदि द्रविड़ समुदाय से है?"
+    },
+    "scoped": true
+  },
+  "scopeADWFuneral": {
+    "label": {
+      "en": "Funeral support for bereaved family",
+      "ta": "இறப்பு ஏற்பட்ட குடும்பத்தின் இறுதிச்சடங்கு உதவி",
+      "hi": "शोकग्रस्त परिवार की अंतिम संस्कार सहायता"
+    },
+    "q": {
+      "en": "Has your family suffered a bereavement for which you are seeking funeral support?",
+      "ta": "குடும்பத்தில் ஏற்பட்ட இறப்புக்கான இறுதிச்சடங்கு உதவி கோருகிறீர்களா?",
+      "hi": "क्या आपके परिवार में मृत्यु हुई है जिसके अंतिम संस्कार के लिए आप सहायता चाहते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeWeaverDeceasedMember": {
+    "label": {
+      "en": "Deceased weaver enrolled in family pension scheme",
+      "ta": "இறந்த நெசவாளர் குடும்ப ஓய்வூதிய உறுப்பினர்",
+      "hi": "मृत बुनकर परिवार पेंशन योजना सदस्य"
+    },
+    "q": {
+      "en": "Was the deceased handloom weaver enrolled in the Tamil Nadu cooperative handloom family pension scheme?",
+      "ta": "இறந்த கைத்தறி நெசவாளர் தமிழ்நாடு கூட்டுறவு கைத்தறி குடும்ப ஓய்வூதியத் திட்டத்தில் உறுப்பினராக இருந்தாரா?",
+      "hi": "क्या मृत हथकरघा बुनकर तमिलनाडु सहकारी हथकरघा परिवार पेंशन योजना में पंजीकृत थे?"
+    },
+    "scoped": true
+  },
+  "scopeWeaverDeathUnder60": {
+    "label": {
+      "en": "Weaver died before age 60",
+      "ta": "நெசவாளர் 60 வயதுக்கு முன் இறந்தார்",
+      "hi": "बुनकर की मृत्यु 60 वर्ष से पहले"
+    },
+    "q": {
+      "en": "Did the enrolled weaver die before turning 60?",
+      "ta": "உறுப்பினராக இருந்த நெசவாளர் 60 வயது நிறைவடையும் முன் இறந்தாரா?",
+      "hi": "क्या पंजीकृत बुनकर की मृत्यु 60 वर्ष पूरे होने से पहले हुई?"
+    },
+    "scoped": true
+  },
+  "scopeWeaverNominee": {
+    "label": {
+      "en": "Registered nominee of deceased weaver",
+      "ta": "இறந்த நெசவாளரின் பதிவு செய்யப்பட்ட நியமனதாரர்",
+      "hi": "मृत बुनकर का पंजीकृत नामित व्यक्ति"
+    },
+    "q": {
+      "en": "Are you the registered nominee of that deceased weaver?",
+      "ta": "அந்த இறந்த நெசவாளரின் பதிவு செய்யப்பட்ட நியமனதாரர் நீங்களா?",
+      "hi": "क्या आप उस मृत बुनकर के पंजीकृत नामित व्यक्ति हैं?"
+    },
+    "scoped": true
+  },
+  "scopeWeaverPeriod": {
+    "label": {
+      "en": "Within family pension period",
+      "ta": "குடும்ப ஓய்வூதியக் காலத்திற்குள்",
+      "hi": "परिवार पेंशन अवधि के भीतर"
+    },
+    "q": {
+      "en": "Is it less than ten years since the weaver died, or would the weaver still be under 60 if alive?",
+      "ta": "நெசவாளர் இறந்து பத்து ஆண்டுகளுக்கு குறைவாக உள்ளதா, அல்லது உயிருடன் இருந்தால் இன்னும் 60 வயதுக்கு குறைவாக இருப்பாரா?",
+      "hi": "क्या बुनकर की मृत्यु को दस वर्ष से कम हुए हैं, या वे जीवित होते तो अभी 60 से कम आयु के होते?"
+    },
+    "scoped": true
+  },
+  "scopeWeaverWard": {
+    "label": {
+      "en": "Ward of a handloom weaver",
+      "ta": "கைத்தறி நெசவாளரின் வாரிசு மாணவர்",
+      "hi": "हथकरघा बुनकर का आश्रित छात्र"
+    },
+    "q": {
+      "en": "Are you the child or ward of a handloom weaver?",
+      "ta": "கைத்தறி நெசவாளரின் மகன், மகள் அல்லது சார்ந்த மாணவரா?",
+      "hi": "क्या आप हथकरघा बुनकर की संतान या आश्रित छात्र हैं?"
+    },
+    "scoped": true
+  },
+  "scopeWeaverHigherStudy": {
+    "label": {
+      "en": "Higher studies for merit scholarship",
+      "ta": "திறமை உதவித்தொகைக்கான உயர்கல்வி",
+      "hi": "मेधा छात्रवृत्ति हेतु उच्च शिक्षा"
+    },
+    "q": {
+      "en": "Are you pursuing higher studies and applying using your Class 10, Class 12 or relevant undergraduate marks?",
+      "ta": "உயர்கல்வி பயின்று 10, 12ஆம் வகுப்பு அல்லது பொருந்தும் இளநிலை மதிப்பெண் அடிப்படையில் விண்ணப்பிக்கிறீர்களா?",
+      "hi": "क्या आप उच्च शिक्षा में हैं और दसवीं, बारहवीं या लागू स्नातक अंकों के आधार पर आवेदन कर रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeCurrentGovtSchool": {
+    "label": {
+      "en": "Currently in government school",
+      "ta": "தற்போது அரசு பள்ளியில்",
+      "hi": "वर्तमान में सरकारी स्कूल"
+    },
+    "q": {
+      "en": "Are you currently studying in a government school, rather than a private or aided school?",
+      "ta": "தனியார் அல்லது அரசு உதவி பெறும் பள்ளி அல்லாமல் தற்போது அரசு பள்ளியில் படிக்கிறீர்களா?",
+      "hi": "क्या आप अभी निजी या सहायता प्राप्त विद्यालय के बजाय सरकारी विद्यालय में पढ़ रहे हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-uzhavar-incapacity": {
+    "scopeUzhavarMainMember": "yes",
+    "scopeUzhavarMedIncapacity": "yes"
+  },
+  "tn-uzhavar-dependent-education": {
+    "scopeUzhavarDependent": "yes",
+    "scopeUzhavarStudy": "yes"
+  },
+  "tn-adw-funeral": {
+    "scopeADWFuneralCommunity": "yes",
+    "scopeADWFuneral": "yes"
+  },
+  "tn-handloom-family-pension": {
+    "scopeWeaverDeceasedMember": "yes",
+    "scopeWeaverDeathUnder60": "yes",
+    "scopeWeaverNominee": "yes",
+    "scopeWeaverPeriod": "yes"
+  },
+  "tn-mgr-handloom-scholarship": {
+    "scopeWeaverWard": "yes",
+    "scopeWeaverHigherStudy": "yes"
+  },
+  "tn-yasasvi-prematric-girls": {
+    "bcCommunity": "yes",
+    "scopeIXtoX": "yes",
+    "scopeCurrentGovtSchool": "yes",
+    "parentIncomeAtMost250k": "yes"
+  }
+});
+for(const [id,criteria] of Object.entries({"tn-uzhavar-incapacity": {"state": "tamil_nadu", "minAge": 18, "maxAge": 65}, "tn-uzhavar-dependent-education": {"state": "tamil_nadu"}, "tn-adw-funeral": {"state": "tamil_nadu", "maxAnnualIncome": 72000}, "tn-handloom-family-pension": {"state": "tamil_nadu"}, "tn-mgr-handloom-scholarship": {"state": "tamil_nadu"}, "tn-yasasvi-prematric-girls": {"state": "tamil_nadu", "gender": "female"}})){const s=VERIFIED_SCHEMES[id];Object.assign(s,{criteria,browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}

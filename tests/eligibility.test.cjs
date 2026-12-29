@@ -373,7 +373,8 @@ test('Dec 24 worker, ADW and irrigation guides cannot infer eligibility', () => 
     for (const occupation of ['farmer','worker','student','retired']) {
         for (const id of ids) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:40,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,'catalog_only',id);
+            assert.equal(r.status,id==='tn-adw-funeral'?'need_more_info':'catalog_only',id);
+            assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }
     }
@@ -387,7 +388,7 @@ test('TABCEDCO loans require verified scheme-specific criteria; hostel assistanc
     for(const id of ids) {
         for(const occupation of ['farmer','worker','student']) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:25,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,id.startsWith('tn-tabcedco-')?'need_more_info':'catalog_only',id);
+            assert.equal(r.status,(id.startsWith('tn-tabcedco-')||id==='tn-yasasvi-prematric-girls')?'need_more_info':'catalog_only',id);
             assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }
@@ -665,8 +666,8 @@ test('handloom schemes use verified membership, no guess from occupation or age'
  assert.equal(check('tn-handloom-old-age-pension',{...p,age:59,handloomSavingsMember:'yes'}).status,'not_eligible');
  assert.equal(check('tn-handloom-old-age-pension',{...p,state:'Kerala',handloomSavingsMember:'yes'}).status,'not_eligible');
  assert.equal(check('tn-handloom-savings-security',{...p,handloomCoopMember:'yes'}).status,'verify_official');
- assert.equal(check('tn-handloom-family-pension',p).status,'catalog_only');
- assert.equal(check('tn-mgr-handloom-scholarship',{...p,occupation:'student'}).status,'catalog_only');
+ assert.equal(check('tn-handloom-family-pension',p).status,'need_more_info');
+ assert.equal(check('tn-mgr-handloom-scholarship',{...p,occupation:'student'}).status,'need_more_info');
  const a=read('SCHEME_GUIDES["tn-handloom-old-age-pension"]'), b=read('SCHEME_GUIDES["tn-handloom-family-pension"]');
  assert.match(a.documents.en.join(' '),/admission order/i);assert.match(b.documents.en.join(' '),/Death certificate of weaver/);
  assert.doesNotMatch(a.documents.en.join(' '),/Death certificate/);

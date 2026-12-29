@@ -357,7 +357,7 @@ test('farmer, funeral, livelihood-tool and accident evidence keeps forms, docume
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=5,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-uzhavar-incapacity','tn-uzhavar-dependent-education','tn-adw-funeral'].includes(id));
  }
  assert.match(read('SCHEME_GUIDES["tn-uzhavar-incapacity"].documents.en.join(" ")'),/Government Medical Officer/);
  assert.match(read('SCHEME_GUIDES["tn-uzhavar-dependent-education"].apply.en.join(" ")'),/six months/);
@@ -408,7 +408,7 @@ test('education and transport retrieval distinguishes closed intake, fee receipt
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.ok(rows.length>=4,id);assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession'].includes(id),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-yasasvi-prematric-girls'].includes(id),id);
  }
  assert.match(read('VERIFIED_SCHEMES["tn-bc-premier-institution"].description.en'),/30 Nov 2026 have passed.*15 Jan 2027/);
  assert.match(read('SCHEME_GUIDES["tn-bc-premier-institution"].documents.en.join(" ")'),/2021–22.*2026–27/);
@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('twenty-five newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('thirty-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,25);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),94);
+ assert.equal(Object.keys(rules).length,31);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),100);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -523,7 +523,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,61);
+ assert.equal(Object.keys(fields).length,74);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -629,5 +629,29 @@ test('TABCEDCO schemes ask different group and dairy facts; no automatic loan or
   assert.equal(a('tn-tabcedco-milch',{...base,bcCommunity:'yes',scopeTabDairySkill:'yes',scopeTabMilkMember:'yes'}).status,'verify_official');
   assert.equal(a('tn-high-support-caregiver',{state:'Tamil Nadu',age:25,scopeDisability80:'yes',scopeHighSupportCare:'yes'}).status,'need_more_info');
   assert.equal(a('tn-high-support-caregiver',{state:'Tamil Nadu',age:25,scopeHighSupportCertificate:'yes',scopeHighSupportCare:'yes'}).status,'verify_official');
+ }
+});
+
+test('family, agricultural dependent and school routes use the right person and distinct criteria',()=>{
+ const base={state:'Tamil Nadu',age:40,annualFamilyIncome:72000,occupation:'other',gender:'female'};
+ for(const lang of ['en','ta','hi']){
+  const a=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+  assert.equal(a('tn-uzhavar-incapacity',{...base,scopeUzhavarMainMember:'yes'}).status,'need_more_info');
+  assert.equal(a('tn-uzhavar-incapacity',{...base,scopeUzhavarMainMember:'yes',scopeUzhavarMedIncapacity:'yes'}).status,'verify_official');
+  assert.equal(a('tn-uzhavar-incapacity',{...base,age:66,scopeUzhavarMainMember:'yes',scopeUzhavarMedIncapacity:'yes'}).status,'not_eligible');
+  assert.equal(a('tn-uzhavar-dependent-education',{...base,scopeUzhavarMainMember:'yes',scopeUzhavarStudy:'yes'}).status,'need_more_info');
+  assert.equal(a('tn-uzhavar-dependent-education',{...base,scopeUzhavarDependent:'yes',scopeUzhavarStudy:'yes'}).status,'verify_official');
+  assert.equal(a('tn-adw-funeral',{...base,scopeADWCommunity:'yes',scopeADWFuneral:'yes'}).status,'need_more_info');
+  assert.equal(a('tn-adw-funeral',{...base,scopeADWFuneralCommunity:'yes',scopeADWFuneral:'yes'}).status,'verify_official');
+  assert.equal(a('tn-adw-funeral',{...base,annualFamilyIncome:72001,scopeADWFuneralCommunity:'yes',scopeADWFuneral:'yes'}).status,'not_eligible');
+  const family={...base,age:70,scopeWeaverDeceasedMember:'yes',scopeWeaverDeathUnder60:'yes',scopeWeaverNominee:'yes',scopeWeaverPeriod:'yes'};
+  assert.equal(a('tn-handloom-family-pension',family).status,'verify_official');
+  assert.equal(a('tn-handloom-family-pension',{...family,scopeWeaverPeriod:'no'}).status,'not_eligible');
+  assert.equal(a('tn-mgr-handloom-scholarship',{...base,scopeWeaverWard:'yes',scopeWeaverHigherStudy:'yes'}).status,'verify_official');
+  const girl={...base,age:14,bcCommunity:'yes',scopeIXtoX:'yes',scopeCurrentGovtSchool:'yes',parentIncomeAtMost250k:'yes'};
+  assert.equal(a('tn-yasasvi-prematric-girls',girl).status,'verify_official');
+  assert.equal(a('tn-yasasvi-prematric-girls',{...girl,gender:'male'}).status,'not_eligible');
+  assert.equal(a('tn-yasasvi-prematric-girls',{...girl,scopeCurrentGovtSchool:'no',scopeGovtAidedSchool:'yes'}).status,'not_eligible');
+  assert.equal(a('tn-yasasvi-prematric-girls',{...girl,parentIncomeAtMost250k:undefined,annualFamilyIncome:1}).status,'need_more_info');
  }
 });

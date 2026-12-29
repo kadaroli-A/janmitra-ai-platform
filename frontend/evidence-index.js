@@ -10141,5 +10141,95 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "அதிக உதவி தேவையென அரசு மதிப்பீட்டுக் குழு சான்று அவசியம். சுயமாகக் கூறும் மாற்றுத்திறன் சதவீதம் மட்டும் தகுதியை உறுதி செய்யாது.",
       "hi": "देखभाल सहायता के लिए उच्च सहायता आवश्यकता का आधिकारिक मूल्यांकन बोर्ड प्रमाण चाहिए; केवल स्वयं बताया दिव्यांगता प्रतिशत पर्याप्त नहीं।"
     }
+  },
+  {
+    "scheme": "tn-uzhavar-incapacity",
+    "id": "uz-incapacity-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=3",
+    "section": "Prescribed medical evidence",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Screen the actual registered main member and ask about prescribed government medical certification of temporary incapacity. Do not collect a diagnosis or assume a private certificate is accepted.",
+      "ta": "பதிவு பெற்ற முதன்மை உறுப்பினர், தற்காலிக வேலை இயலாமைக்கான அரசு மருத்துவச் சான்று உறுதி. நோய் விவரம் கேட்க வேண்டாம்; தனியார் சான்றை ஏற்றதாக கருத வேண்டாம்.",
+      "hi": "पंजीकृत मुख्य सदस्य और अस्थायी कार्य असमर्थता हेतु सरकारी चिकित्सकीय प्रमाण जाँचें। निदान न पूछें, निजी प्रमाण स्वीकृत न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "uz-dep-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://cra.tn.gov.in/CM_UPT_t.php",
+    "section": "Education assistance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Non-earning registered dependents in eligible courses; distinguish the student from the main agricultural worker. Official course and registration verification remain required.",
+      "ta": "வருமானமற்ற பதிவு பெற்ற சார்ந்தவர் பொருந்தும் படிப்பில்; மாணவர் மற்றும் முதன்மை விவசாய உறுப்பினர் வேறு. அரசு படிப்பு மற்றும் பதிவு உறுதி தேவை.",
+      "hi": "गैर-कमाऊ पंजीकृत आश्रित पात्र पाठ्यक्रम में; छात्र और मुख्य कृषि सदस्य अलग। सरकारी पाठ्यक्रम व पंजीकरण जाँच जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-adw-funeral",
+    "id": "adw-funeral-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Bereaved qualifying Adi Dravidar, Tribal or Christian Adi Dravidar family; household annual income at most ₹72,000 irrespective of rural/urban location. Local authority verifies the claim.",
+      "ta": "இறப்பு ஏற்பட்ட தகுதியான ஆதிதிராவிடர், பழங்குடியினர் அல்லது கிறித்தவ ஆதிதிராவிடர் குடும்பம்; கிராமம்/நகரம் ஆண்டு குடும்ப வருமானம் ₹72,000 வரை. உள்ளூர் அதிகாரி உறுதி.",
+      "hi": "शोकग्रस्त पात्र आदि द्रविड़, जनजाति या ईसाई आदि द्रविड़ परिवार; ग्रामीण/शहरी वार्षिक परिवार आय ₹72,000 तक। स्थानीय अधिकारी जाँचता है।"
+    }
+  },
+  {
+    "scheme": "tn-handloom-family-pension",
+    "id": "weaver-family-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
+    "section": "Family Pension Scheme",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Nominee of enrolled weaver deceased before 60; benefit for ten years from death or until notional age 60, whichever is longer. Verify nominee, scheme membership and dates; do not use nominee age.",
+      "ta": "60க்கு முன் இறந்த பதிவு பெற்ற நெசவாளரின் நியமனதாரர்; இறப்பிலிருந்து பத்து ஆண்டு அல்லது நெசவாளர் உயிருடன் இருந்தால் 60 வயது வரை, நீண்ட காலம். நியமனம், பதிவு, தேதி உறுதி; நியமனதாரர் வயதை பயன்படுத்த வேண்டாம்.",
+      "hi": "60 से पहले मृत पंजीकृत बुनकर का नामित व्यक्ति; मृत्यु से दस साल या काल्पनिक आयु 60 तक, जो अधिक हो। नामांकन, सदस्यता, तारीख सत्यापित करें, नामित व्यक्ति की आयु नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-mgr-handloom-scholarship",
+    "id": "weaver-mgr-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
+    "section": "Dr MGR Handloom Weavers Welfare Trust",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ward of handloom weaver pursuing higher studies, merit selection by official marks and limited awards. Preliminary screening does not declare rank, selection or scholarship entitlement.",
+      "ta": "கைத்தறி நெசவாளரின் சார்ந்த உயர்கல்வி மாணவர்; அரசு மதிப்பெண், குறைந்த இடங்கள் மூலம் திறமை தேர்வு. ஆரம்ப மதிப்பீடு தரவரிசை, தேர்வு அல்லது உதவித்தொகை உறுதி அல்ல.",
+      "hi": "हथकरघा बुनकर का उच्च शिक्षा आश्रित; सरकारी अंक व सीमित पुरस्कार पर मेधा चयन। प्रारंभिक जाँच रैंक, चयन या राशि की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-yasasvi-prematric-girls",
+    "id": "bc-yasasvi-girls-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "PM-YASASVI pre-matric",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "State route describes BC/MBC/DNC girls in Class IX or X in government schools, parental income no more than ₹2.5 lakh. School registration and official checks remain.",
+      "ta": "BC/MBC/DNC மாணவிகள் அரசு பள்ளியில் 9 அல்லது 10ஆம் வகுப்பு, பெற்றோர் வருமானம் ₹2.5 லட்சம் வரை. பள்ளி பதிவு மற்றும் அரசு சரிபார்ப்பு தேவை.",
+      "hi": "सरकारी विद्यालय कक्षा IX या X की BC/MBC/DNC छात्रा, अभिभावक आय ₹2.5 लाख तक। विद्यालय पंजीकरण व सरकारी सत्यापन आवश्यक।"
+    }
   }
 ];

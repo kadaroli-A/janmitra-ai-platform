@@ -39,3 +39,8 @@ Third screening batch: 11 Tamil prompts for TABCEDCO enterprise loans and
 certified high-support caregiver assistance. Same pinned local Piper model,
 CC BY-SA attribution and two speaker variants. All 22 clips decoded and
 non-silent; no metered services and no applicant data.
+
+Fourth screening batch: 13 Tamil prompts for agricultural workers and
+dependents, bereaved families, handloom nominee/wards, and school scholarships.
+Same pinned local Piper model, attribution and two speaker variants.
+All 26 clips decoded and non-silent with no metered services or applicant data.
