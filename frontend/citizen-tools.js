@@ -38,6 +38,7 @@ function answerableMissingFields(result) {
 }
 
 function clearCitizenSession() {
+    if (typeof closeSchemeEligibilityCheck === 'function') closeSchemeEligibilityCheck();
     conversationScheme = null; lastGroundedAnswer = null; skippedFollowUps.clear();
     document.getElementById('citizen-print-sheet')?.remove();
     document.getElementById('chatbot-messages')?.replaceChildren();

@@ -580,6 +580,7 @@ function clearPersonalizedView() {
 }
 
 function navigateToPage(pageNum, preserveSpeech = null) {
+    if (typeof closeSchemeEligibilityCheck === 'function') closeSchemeEligibilityCheck();
     cancelPendingAnalysis();
     document.getElementById('citizen-print-sheet')?.remove();
     if (pageNum === 2 && currentPage >= 3) {
@@ -1605,6 +1606,7 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
         const summary = document.createElement('summary');
         summary.textContent = copy.details;
         detail.appendChild(summary);
+        if (typeof makeSchemeEligibilityButton === 'function') detail.appendChild(makeSchemeEligibilityButton(scheme,lang));
         for (const [title, items, fallback, tag] of [
             [copy.apply, guide.apply?.[lang], copy.applyUnknown, 'ol'],
             [copy.documents, guide.documents?.[lang], copy.docsUnknown, 'ul']
@@ -1639,7 +1641,7 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
         const docSource = makeDocumentSource(guide, lang);
         if (docSource) detail.appendChild(docSource);
         body.appendChild(detail);
-    }
+    } else if (typeof makeSchemeEligibilityButton === 'function') body.appendChild(makeSchemeEligibilityButton(scheme,lang));
     if (scheme.verifiedOn || scheme.sourceDate) {
         const source = document.createElement('small');
         source.textContent = scheme.verifiedOn ?
@@ -1654,9 +1656,10 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
     return card;
 }
 
-function makeSchemeCatalog(lang) {
+function makeSchemeCatalog(lang, regionId = 'local-scheme-catalog') {
     const region = document.createElement('section');
-    region.id = 'local-scheme-catalog';
+    region.id = regionId;
+    const prefix = regionId === 'local-scheme-catalog' ? '' : 'results-';
     const title = document.createElement('h3');
     title.textContent = lang === 'ta' ? 'திட்டங்களின் முழுப் பட்டியல்' :
         lang === 'hi' ? 'योजना सूची' : 'Browse this catalog';
@@ -1699,12 +1702,12 @@ function makeSchemeCatalog(lang) {
     const state = makeFilter(copy.state, copy.anyState, stateKeys.map(key => [
         key, key === 'central' ? copy.central : DIRECTORY_STATE_NAMES[key] ?
             directoryLabel(DIRECTORY_STATE_NAMES[key], lang) : key.replaceAll('_', ' ')
-    ]), 'catalog-state');
+     ]), prefix + 'catalog-state');
     const category = makeFilter(copy.category, copy.anyCategory, categoryKeys.map(key => [
         key, directoryLabel(SCHEME_DIRECTORY_CATEGORIES[key], lang)
-    ]), 'catalog-category');
+     ]), prefix + 'catalog-category');
     const grouping = document.createElement('select');
-    grouping.id = 'catalog-grouping';
+    grouping.id = prefix + 'catalog-grouping';
     const groupLabel = document.createElement('label');
     const [groupTitle, byState, byCategory, schemesLabel] = lang === 'ta' ?
         ['பட்டியலைத் தொகுக்க', 'மாநிலம் / ஒன்றியப் பகுதி', 'திட்டப் பிரிவு', 'JanMitra திட்டங்கள்'] :
@@ -2094,6 +2097,7 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     const missingSection = makeMissingSchemeSection(lang, edit.onclick);
     if (missingSection) container.appendChild(missingSection);
     container.append(edit, makeOfficialSchemeLink(lang));
+    if (typeof makeSchemeCheckCatalog === 'function') container.appendChild(makeSchemeCheckCatalog(lang));
     const credits = makeImageCredits(lang, entries.map(entry => entry.scheme));
     if (credits) container.appendChild(credits);
     const fields = [...new Set(analysisResults.needsInfo.flatMap(({ result }) => answerableMissingFields(result)))];

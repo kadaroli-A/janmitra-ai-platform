@@ -11,3 +11,11 @@ Dec 28 occupation update: thirteen new role-specific Tamil follow-up prompts, pl
 Dec 28 later update: three additional Tamil neural prompts for registered welfare board membership, spectacles claim and parent education claim; same synthetic voice, no personal data.
 
 Optional Tamil voices A/B: generated locally from JanMitra-authored prompts with Piper 1.5+ and the [Tamil Google medium multi-speaker model](https://huggingface.co/rhasspy/piper-voices/tree/b35e8d70c72a6e090b48d2886a80bce91d8a9593/ta/ta_IN/google/medium). Speakers 1 and 2 are synthetic variants of the volunteer-trained model, not individual identity claims. Dataset: [OpenSLR SLR65](https://www.openslr.org/65/), © 2018–2019 Google Inc., attribution to He et al., LREC 2020. These synthesized MP3 variants are provided under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original voice remains the default; alternate clips are selected only by user choice and fall back to original then device voice if unavailable. Dynamic prompts without bundled clips still use a compatible device voice. We do not collect any personal information for synthesis. Model weights are not shipped. Reproduce with scripts/generate_tamil_voice_variants.py and the pinned model/checksums.
+
+Scheme-specific eligibility check: six new Tamil recordings cover the scoped
+occupation question and five cautious screening summaries (including unavailable
+assessment). Generated locally from JanMitra-authored text using the same pinned
+Tamil Google medium model and license noted above. The new default and Voice A
+clips use speaker 1; Voice B uses speaker 2. Existing default clips are unchanged.
+These recordings read a summary without asserting government approval; full
+dynamic explanations use a matching device voice when available.

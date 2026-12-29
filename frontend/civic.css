@@ -343,3 +343,23 @@ html { scroll-behavior: auto; }
 .recommendation-flow{margin:.6rem 0 1rem}
 .recommendation-passage{border-top:1px solid #d4e5d9;padding-top:.4rem;margin-top:.4rem}
 .recommendation-source{display:inline-block;text-decoration:underline;color:#17613a;font-weight:600}
+
+/* Scheme-first screening stays in one private, keyboard-accessible dialog. */
+.scheme-specific-dialog {
+  width: min(92vw, 48rem); max-height: 90dvh; padding: 1.1rem;
+  border: 1px solid #7e9c85; border-radius: 1rem; background: #f7fbf7;
+  color: #19382d; overflow: auto; text-align: start;
+}
+.scheme-specific-dialog::backdrop { background: rgb(16 38 27 / .62); }
+.scheme-check-header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .6rem; }
+.scheme-check-header h2 { font-size: 1.25rem; flex: 1 1 16rem; margin: 0; }
+.scheme-check-body h3 { font-size: 1.06rem; margin-top: .9rem; }
+.scheme-check-question { border: 1px solid #aac0ad; border-radius: .7rem; padding: .85rem; margin: .7rem 0; }
+.scheme-check-question label { display: block; font-weight: 600; margin-bottom: .5rem; }
+.scheme-check-question input,.scheme-check-question select { min-height: 2.75rem; width: 100%; padding: .5rem; border: 1px solid #9bac9f; border-radius: .4rem; background: white; color: #19382d; }
+.scheme-check-outcome { padding: .55rem; background: #e6efe6; border-radius: .5rem; }
+.scheme-check-outcome[data-status="notMatched"] { background: #f9e9e6; color: #772c23; }
+.scheme-check-outcome[data-status="pending"],.scheme-check-outcome[data-status="official"] { background: #fff5da; color: #694a14; }
+.scheme-specific-catalog { margin-block: 1rem; text-align: start; }
+.scheme-specific-catalog > summary { font-weight: 600; cursor: pointer; padding: .65rem; border-radius: .5rem; background: #e5f1e6; }
+.scheme-specific-check-button { margin: .4rem 0; }

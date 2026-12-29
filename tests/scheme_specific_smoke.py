@@ -1,0 +1,165 @@
+"""Actual scheme-first UI; synthetic speech events, no microphone/network/model."""
+import os
+from playwright.sync_api import sync_playwright
+from voice_smoke import BOOT
+BASE=os.getenv("JANMITRA_TEST_URL","http://127.0.0.1:5500/")
+LOCALE={"en":"en-IN","ta":"ta-IN","hi":"hi-IN"}
+YES={"en":"yes","ta":"ஆம்","hi":"हाँ"}
+SEARCH={"en":"vishwakarma","ta":"vishwakarma","hi":"vishwakarma"}
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.getenv("JANMITRA_TEST_CHROMIUM"),args=["--no-sandbox","--disable-gpu"])
+    for lang in ["en","ta","hi"]:
+        page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+        errors=[];external=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        def route(r):
+            if r.request.url.startswith(BASE):r.continue_()
+            else:external.append(r.request.url);r.abort()
+        page.route("**/*",route)
+        page.add_init_script(BOOT)
+        page.goto(BASE,wait_until="domcontentloaded")
+        page.locator("#lang-card-"+lang).click()
+        page.locator("#start-btn").click();page.locator("#manual-mode-btn").click()
+        page.locator("#input-age").fill("19")
+        page.locator("#input-gender").select_option("male")
+        page.locator("#input-occupation").select_option("student")
+        page.locator("#input-state").select_option("Tamil Nadu")
+        page.locator("#applicant-form button[type=submit]").click()
+        page.locator("#eligible-title-page4").wait_for(timeout=16000)
+        before=page.evaluate("JSON.stringify(analysisResults)")
+        assert page.locator("#input-pmvtrade").is_disabled()
+        page.locator(".scheme-specific-catalog > summary").click()
+        catalog=page.locator("#results-scheme-catalog")
+        catalog.wait_for()
+        def open_scheme(search):
+            catalog.locator("input[type=search]").fill(search)
+            assert catalog.locator(".catalog-card").count()==1,search
+            catalog.locator(".catalog-application-guide > summary").click()
+            catalog.locator(".scheme-specific-check-button").click()
+            dlg=page.locator("#scheme-specific-check[open]");dlg.wait_for()
+            return dlg
+        dlg=open_scheme(SEARCH[lang])
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="pmvTrade"
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="pending"
+        assert dlg.locator("#scheme-check-answer").is_enabled()
+        assert dlg.locator(".criterion-row[data-status=matched]").count()>=1
+        assert not dlg.locator(".scheme-check-question[data-field=age]").count()
+        assert dlg.locator(".recommendation-evidence[data-evidence-kind=indexed]").count()==1
+        assert not dlg.locator(".rag-explanation-button").count()
+        # A read-aloud question uses the correct locale, or valid bundled Tamil
+        # audio. No unrelated language substitutes are permitted.
+        dlg.locator(".scheme-check-listen").click()
+        if lang!="ta":
+            assert page.evaluate("testSpoken.at(-1).lang")==LOCALE[lang]
+        else:
+            assert page.evaluate("!!currentAudio || testSpoken.at(-1)?.lang==='ta-IN'")
+        dlg.locator(".scheme-check-stop").click()
+        # Recognition populates the draft answer only. Confirm commits solely
+        # to the temporary scheme evaluation; not the global profile.
+        page.evaluate("value=>window.testVoiceResult={text:value}",YES[lang])
+        dlg.locator(".scheme-check-mic").click()
+        page.wait_for_function("document.querySelector('#scheme-check-answer').value==='yes'")
+        assert page.evaluate("testCapture.at(-1)")==LOCALE[lang]
+        assert page.evaluate("JSON.stringify(analysisResults)")==before
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="pmvTrade"
+        dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="pmvFamilyClear"
+        dlg.locator("#scheme-check-answer").select_option("yes")
+        dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="pmvLoanClear"
+        dlg.locator(".scheme-check-skip").click()
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="pending"
+        assert dlg.locator(".criterion-row[data-status=missing]").count()>=1
+        assert not dlg.locator(".scheme-check-confirm").count()
+        dlg.locator(".scheme-check-reset").click()
+        dlg.locator("#scheme-check-answer").select_option("no")
+        dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+        assert dlg.locator(".criterion-row[data-status=not_matched]").count()>=1
+        assert not dlg.locator(".scheme-check-question").count()
+        assert dlg.locator("a[href^='https://pmvishwakarma.gov.in']").count()
+        assert dlg.locator("ol li").count() and dlg.locator("ul li").count()
+        assert page.evaluate("JSON.stringify(analysisResults)")==before
+        dlg.locator(".scheme-check-close").click()
+        assert not page.locator("#scheme-specific-check").count()
+        assert page.locator("#input-occupation").input_value()=="student"
+        # An occupation conflict can be answered locally with a genuine
+        # secondary occupation; never forces an edit or silently changes role.
+        dlg=open_scheme("pm-kisan samman nidhi")
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="occupation"
+        dlg.locator("#scheme-check-answer").select_option("farmer")
+        dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="familyLand"
+        dlg.locator("#scheme-check-answer").select_option("yes")
+        dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status") in ["official","pending"]
+        assert dlg.locator(".criterion-row[data-status=official_check]").count()
+        assert page.evaluate("JSON.stringify(analysisResults)")==before
+        assert page.locator("#input-occupation").input_value()=="student"
+        dlg.locator(".scheme-check-close").click()
+        # Browse-only schemes never ask profile questions or claim a match.
+        dlg=open_scheme("tn-st-girls-incentive")
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="catalog"
+        assert not dlg.locator(".scheme-check-question").count()
+        assert dlg.locator("ol li").count()
+        dlg.locator(".scheme-check-close").click()
+        assert not errors,errors
+        assert not any("/recommendation-evidence" in url or "/main-recommendations" in url for url in external),external
+        page.close()
+        print(f"PASS {lang}: profile reuse, contextual questions, voice review, missing/negative rules, occupation conflict, source and browse-only guard")
+    # Home catalogue without a profile: only the required age is requested.
+    page=b.new_page()
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+    page.goto(BASE,wait_until="domcontentloaded")
+    page.locator("#home-official-scheme > details > summary").click()
+    catalog=page.locator("#local-scheme-catalog")
+    catalog.locator("input[type=search]").fill("vishwakarma")
+    catalog.locator(".catalog-application-guide > summary").click()
+    catalog.locator(".scheme-specific-check-button").click()
+    dlg=page.locator("#scheme-specific-check[open]")
+    assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="age"
+    dlg.locator("#scheme-check-answer").fill("12")
+    dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+    assert not dlg.locator(".scheme-check-question").count()
+    assert page.evaluate("analysisResults") is None
+    dlg.locator(".scheme-check-close").click()
+    page.close()
+    print("PASS: home catalogue without a confirmed profile; underage applicant never receives approval")
+
+    # Real locally bundled audio on a Tamil device with no installed TTS voice.
+    page=b.new_page()
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+    page.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel:()=>{},speak:()=>{throw Error('Unexpected native voice')}}})")
+    page.goto(BASE,wait_until="domcontentloaded")
+    page.locator("#lang-card-ta").click()
+    page.locator("#tamil-voice-tone").select_option("b")
+    page.locator("#home-official-scheme > details > summary").click()
+    catalog=page.locator("#local-scheme-catalog")
+    catalog.locator("input[type=search]").fill("vishwakarma")
+    catalog.locator(".catalog-application-guide > summary").click()
+    catalog.locator(".scheme-specific-check-button").click()
+    dlg=page.locator("#scheme-specific-check[open]")
+    dlg.locator("#scheme-check-answer").fill("12")
+    dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+    dlg.locator(".scheme-check-read").click()
+    page.wait_for_function("currentAudio?.src.includes('/ta-b/scheme-check-notmatched.mp3') && currentAudio.currentTime>0.15 && !currentAudio.paused",timeout=15000)
+    dlg.locator(".scheme-check-stop").click()
+    assert page.evaluate("currentAudio === null")
+    dlg.locator(".scheme-check-close").click()
+    catalog.locator("input[type=search]").fill("pm-kisan samman nidhi")
+    catalog.locator(".catalog-application-guide > summary").click()
+    catalog.locator(".scheme-specific-check-button").click()
+    dlg=page.locator("#scheme-specific-check[open]")
+    dlg.locator("#scheme-check-answer").fill("19")
+    dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="occupation"
+    dlg.locator(".scheme-check-listen").click()
+    page.wait_for_function("currentAudio?.src.includes('/ta-b/scheme-check-scope.mp3') && currentAudio.currentTime>0.15 && !currentAudio.paused",timeout=15000)
+    dlg.locator(".scheme-check-stop").click()
+    assert page.evaluate("currentAudio === null")
+    dlg.locator(".scheme-check-close").click()
+    b.close()
+    print("PASS: actual bundled Tamil Voice B outcome and scoped occupation prompt; Stop works")
