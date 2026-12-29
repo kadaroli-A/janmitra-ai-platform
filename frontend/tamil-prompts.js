@@ -126,5 +126,16 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "உங்கள் பாடங்களைப் படித்துக் காட்டும் நபரின் சான்றை வழங்க முடியுமா?": "assets/audio/ta/scope-scopereadercertificate.mp3?v=20261229scoped",
   "மாற்றுத்திறன் சான்றில் 40% அல்லது அதற்கு மேல் உள்ளதா?": "assets/audio/ta/scope-scopedisability40.mp3?v=20261229scoped",
   "உங்கள் வேலை நிலை எது? வேலையில்லாதவர், தனியார் ஊழியர், சுயதொழில் அல்லது பிற வேலை?": "assets/audio/ta/scope-scopedapsemployment.mp3?v=20261229scoped",
-  "உங்கள் தனிப்பட்ட ஆண்டு வருமானம் ₹3 லட்சம் அல்லது குறைவா? குடும்ப வருமானம் அல்ல.": "assets/audio/ta/scope-scopeownincome300k.mp3?v=20261229scoped"
+  "உங்கள் தனிப்பட்ட ஆண்டு வருமானம் ₹3 லட்சம் அல்லது குறைவா? குடும்ப வருமானம் அல்ல.": "assets/audio/ta/scope-scopeownincome300k.mp3?v=20261229scoped",
+  "சட்டப்படி விவாகரத்து, நீதிமன்ற சட்டப்பிரிவு சான்று அல்லது கணவரால் குறைந்தது ஐந்து ஆண்டுகள் கைவிடப்பட்ட நிலை உள்ளதா?": "assets/audio/ta/scope-scopedesertionroute.mp3?v=20261229scoped",
+  "நீங்கள் இதுவரை திருமணம் செய்யாதவரா?": "assets/audio/ta/scope-scopeunmarried.mp3?v=20261229scoped",
+  "நீங்கள் நிலமற்ற விவசாயத் தொழிலாளரா?": "assets/audio/ta/scope-scopelandlessagriculturallabour.mp3?v=20261229scoped",
+  "விதிப்படி விலக்கப்படும் அரசு இலவச வீட்டைத் தவிர்த்து உங்கள் அசையாச் சொத்து மதிப்பு ₹1 லட்சம் அல்லது குறைவா?": "assets/audio/ta/scope-scopeuzhavarassets.mp3?v=20261229scoped",
+  "அரசு மாற்றுத்திறன் சான்று உள்ளதா?": "assets/audio/ta/scope-scopecertifieddisability.mp3?v=20261229scoped",
+  "தமிழ்நாடு வேலைவாய்ப்பு அலுவலக உயிர்ப்புப் பதிவில் குறைந்தது ஓராண்டு இருந்துள்ளீர்களா?": "assets/audio/ta/scope-scopeemploymentregister1y.mp3?v=20261229scoped",
+  "10ஆம் வகுப்புக்குப் பிறகு அங்கீகரிக்கப்பட்ட கல்வி நிறுவனத்தில் படிக்கிறீர்களா?": "assets/audio/ta/scope-scopepostmatricstudy.mp3?v=20261229scoped",
+  "தற்போது பள்ளி அல்லது கல்லூரியில் முறையாகப் படிக்கிறீர்களா?": "assets/audio/ta/scope-scopecurrentlystudent.mp3?v=20261229scoped",
+  "தற்போது அரசு, தனியார் வேலை அல்லது சுயதொழில் செய்கிறீர்களா?": "assets/audio/ta/scope-scopecurrentlyemployed.mp3?v=20261229scoped",
+  "45 வயதுக்கு மேற்பட்டவரா?": "assets/audio/ta/scope-scopeageover45.mp3?v=20261229scoped",
+  "தற்போது மாற்றுத்திறனாளர் ஓய்வூதியம் பெறுகிறீர்களா?": "assets/audio/ta/scope-scopedisabilitypensionnow.mp3?v=20261229scoped"
 });

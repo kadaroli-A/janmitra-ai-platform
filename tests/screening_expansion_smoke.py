@@ -115,4 +115,32 @@ with sync_playwright() as p:
     page.wait_for_function("currentAudio?.src.includes('/ta-b/scope-scopeclassxi.mp3') && currentAudio.currentTime>0.15 && !currentAudio.paused",timeout=15000)
     dlg.locator(".scheme-check-stop").click()
     assert page.evaluate("currentAudio===null")
-    b.close();print("PASS real Tamil B local audio for new scheme question and Stop")
+    page.close();print("PASS real Tamil B local audio for new scheme question and Stop")
+    # The additional disability-unemployment route must not treat age alone,
+    # a student concurrently unemployed, or disability certification as enough.
+    page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+    page.goto(BASE,wait_until="domcontentloaded")
+    page.locator("#home-official-scheme > details > summary").click()
+    cat=page.locator("#local-scheme-catalog")
+    cat.locator("input[type=search]").fill("Unemployment Assistance for Differently Abled Persons")
+    assert cat.locator(".catalog-card").count()==1
+    cat.locator(".catalog-application-guide > summary").click()
+    cat.locator(".scheme-specific-check-button").click()
+    dlg=page.locator("#scheme-specific-check[open]")
+    answers={"occupation":"unemployed","state":"Tamil Nadu","scopeCertifiedDisability":"yes","scopeEmploymentRegister1y":"yes","scopeCurrentlyStudent":"no","scopeCurrentlyEmployed":"no","scopeAgeOver45":"yes","scopeDisabilityPensionNow":"yes"}
+    for _ in range(len(answers)):
+        field=dlg.locator(".scheme-check-question").get_attribute("data-field")
+        assert field in answers,field
+        dlg.locator("#scheme-check-answer").select_option(answers[field]);dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+    dlg.locator(".scheme-check-reset").click()
+    answers["scopeAgeOver45"]="no"
+    for _ in range(len(answers)-1):
+        field=dlg.locator(".scheme-check-question").get_attribute("data-field")
+        assert field in answers and field!="scopeDisabilityPensionNow"
+        dlg.locator("#scheme-check-answer").select_option(answers[field]);dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
+    assert not dlg.locator(".scheme-check-question").count()
+    assert page.evaluate("analysisResults") is None
+    b.close();print("PASS disability unemployment: above-45 pension exclusion versus no age cap; no profile persistence")

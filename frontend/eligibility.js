@@ -493,6 +493,16 @@ function checkEligibility(profile, scheme, lang) {
         }
     }
 
+    if(scheme.id==='tn-disability-unemployment-assistance' && scheme.scopedScreening && profile.scopeCertifiedDisability==='yes' && profile.scopeEmploymentRegister1y==='yes' && profile.scopeCurrentlyStudent==='no' && profile.scopeCurrentlyEmployed==='no'){
+        const ageKnown=Number.isInteger(profile.age)&&profile.age>=0&&profile.age<=120;
+        const over=ageKnown?profile.age>45:profile.scopeAgeOver45==='yes';
+        const known=ageKnown||['yes','no'].includes(profile.scopeAgeOver45);
+        if(!known)check('scopeAgeOver45',false,false,'');
+        // Above 45 is not a disqualifying age; only the concurrent pension condition applies.
+        if(known&&over){const value=profile.scopeDisabilityPensionNow,k=['yes','no'].includes(value);
+            check('scopeDisabilityPensionNow',k,value==='no',k&&value==='yes'?detailMismatch[lang]||detailMismatch.en:null);}
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

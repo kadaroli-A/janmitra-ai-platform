@@ -1974,3 +1974,216 @@ VERIFIED_SCHEMES["vidiyal-payanam"].verify=["sourceRules"];VERIFIED_SCHEMES["vid
 };
 // A recent graduate claiming a skill voucher need not change primary occupation.
 delete VERIFIED_SCHEMES["tn-adw-skill-voucher"].criteria.occupation;
+
+// Second screening batch; official verification is still required.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeDesertionRoute": {
+    "label": {
+      "en": "Divorce/separation/desertion",
+      "ta": "விவாகரத்து/சட்டப் பிரிவு/கைவிடப்பட்ட நிலை",
+      "hi": "तलाक/कानूनी अलगाव/परित्याग"
+    },
+    "q": {
+      "en": "Are you legally divorced, have a court separation certificate, or have been deserted by your husband for at least five years?",
+      "ta": "சட்டப்படி விவாகரத்து, நீதிமன்ற சட்டப்பிரிவு சான்று அல்லது கணவரால் குறைந்தது ஐந்து ஆண்டுகள் கைவிடப்பட்ட நிலை உள்ளதா?",
+      "hi": "क्या कानूनी तलाक, अदालत से अलगाव प्रमाण या पति द्वारा कम से कम पाँच वर्ष से परित्याग हुआ है?"
+    },
+    "scoped": true
+  },
+  "scopeUnmarried": {
+    "label": {
+      "en": "Unmarried",
+      "ta": "திருமணமாகாதவர்",
+      "hi": "अविवाहित"
+    },
+    "q": {
+      "en": "Have you never been married?",
+      "ta": "நீங்கள் இதுவரை திருமணம் செய்யாதவரா?",
+      "hi": "क्या आपने कभी विवाह नहीं किया है?"
+    },
+    "scoped": true
+  },
+  "scopeLandlessAgriculturalLabour": {
+    "label": {
+      "en": "Landless agricultural labour",
+      "ta": "நிலமற்ற விவசாயத் தொழிலாளர்",
+      "hi": "भूमिहीन कृषि मजदूर"
+    },
+    "q": {
+      "en": "Are you a landless agricultural labourer?",
+      "ta": "நீங்கள் நிலமற்ற விவசாயத் தொழிலாளரா?",
+      "hi": "क्या आप भूमिहीन कृषि मजदूर हैं?"
+    },
+    "scoped": true
+  },
+  "scopeUzhavarAssets": {
+    "label": {
+      "en": "Immovable property up to ₹1 lakh",
+      "ta": "அசையாச் சொத்து ₹1 லட்சம் வரை",
+      "hi": "अचल संपत्ति ₹1 लाख तक"
+    },
+    "q": {
+      "en": "Is the value of your immovable property ₹1 lakh or less, excluding a qualifying government-allotted free house?",
+      "ta": "விதிப்படி விலக்கப்படும் அரசு இலவச வீட்டைத் தவிர்த்து உங்கள் அசையாச் சொத்து மதிப்பு ₹1 லட்சம் அல்லது குறைவா?",
+      "hi": "क्या पात्र सरकारी आवंटित निःशुल्क मकान छोड़कर आपकी अचल संपत्ति ₹1 लाख या कम है?"
+    },
+    "scoped": true
+  },
+  "scopeCertifiedDisability": {
+    "label": {
+      "en": "Disability certification",
+      "ta": "மாற்றுத்திறன் சான்று",
+      "hi": "दिव्यांगता प्रमाण"
+    },
+    "q": {
+      "en": "Do you have an official disability certificate?",
+      "ta": "அரசு மாற்றுத்திறன் சான்று உள்ளதா?",
+      "hi": "क्या आपके पास आधिकारिक दिव्यांगता प्रमाणपत्र है?"
+    },
+    "scoped": true
+  },
+  "scopeEmploymentRegister1y": {
+    "label": {
+      "en": "One year in live employment register",
+      "ta": "ஓராண்டு வேலைவாய்ப்பு உயிர்ப்புப் பதிவு",
+      "hi": "रोजगार की सक्रिय सूची में एक वर्ष"
+    },
+    "q": {
+      "en": "Have you been on the live Tamil Nadu employment exchange register for at least one year?",
+      "ta": "தமிழ்நாடு வேலைவாய்ப்பு அலுவலக உயிர்ப்புப் பதிவில் குறைந்தது ஓராண்டு இருந்துள்ளீர்களா?",
+      "hi": "क्या आप तमिलनाडु रोजगार कार्यालय की सक्रिय सूची में कम से कम एक वर्ष से हैं?"
+    },
+    "scoped": true
+  },
+  "scopePostMatricStudy": {
+    "label": {
+      "en": "Recognized post-Class X studies",
+      "ta": "அங்கீகரிக்கப்பட்ட 10ஆம் வகுப்புக்குப் பிந்தைய படிப்பு",
+      "hi": "मान्यता प्राप्त दसवीं के बाद की पढ़ाई"
+    },
+    "q": {
+      "en": "Are you studying after Class X in a recognized educational institution?",
+      "ta": "10ஆம் வகுப்புக்குப் பிறகு அங்கீகரிக்கப்பட்ட கல்வி நிறுவனத்தில் படிக்கிறீர்களா?",
+      "hi": "क्या आप दसवीं के बाद मान्यता प्राप्त संस्थान में पढ़ रहे हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-deserted-women-pension": {
+    "scopeDestitute": "yes",
+    "scopeDesertionRoute": "yes",
+    "scopeAssets1L": "yes"
+  },
+  "tn-unmarried-women-pension": {
+    "scopeDestitute": "yes",
+    "scopeUnmarried": "yes",
+    "scopeAssets1L": "yes"
+  },
+  "tn-uzhavar-old-age-pension": {
+    "scopeDestitute": "yes",
+    "scopeLandlessAgriculturalLabour": "yes",
+    "scopeUzhavarAssets": "yes"
+  },
+  "tn-disability-unemployment-assistance": {
+    "scopeCertifiedDisability": "yes",
+    "scopeEmploymentRegister1y": "yes"
+  },
+  "tn-postmatric-adw": {
+    "scopeADWCommunity": "yes",
+    "scopePostMatricStudy": "yes",
+    "parentIncomeAtMost250k": "yes"
+  }
+});
+for(const id of ["tn-deserted-women-pension", "tn-unmarried-women-pension", "tn-uzhavar-old-age-pension", "tn-disability-unemployment-assistance", "tn-postmatric-adw"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}
+
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeCurrentlyStudent": {
+    "label": {
+      "en": "Current school/college student",
+      "ta": "தற்போதைய பள்ளி/கல்லூரி மாணவர்",
+      "hi": "वर्तमान स्कूल/कॉलेज छात्र"
+    },
+    "q": {
+      "en": "Are you currently a bona fide school or college student?",
+      "ta": "தற்போது பள்ளி அல்லது கல்லூரியில் முறையாகப் படிக்கிறீர்களா?",
+      "hi": "क्या आप अभी किसी स्कूल या कॉलेज के नियमित छात्र हैं?"
+    },
+    "scoped": true
+  },
+  "scopeCurrentlyEmployed": {
+    "label": {
+      "en": "Current employment",
+      "ta": "தற்போதைய வேலை",
+      "hi": "वर्तमान रोजगार"
+    },
+    "q": {
+      "en": "Are you currently employed in government, private work or self-employment?",
+      "ta": "தற்போது அரசு, தனியார் வேலை அல்லது சுயதொழில் செய்கிறீர்களா?",
+      "hi": "क्या आप वर्तमान में सरकारी, निजी नौकरी या स्वरोजगार में हैं?"
+    },
+    "scoped": true
+  },
+  "scopeAgeOver45": {
+    "label": {
+      "en": "Age above 45",
+      "ta": "45 வயதுக்கு மேல்",
+      "hi": "45 वर्ष से ऊपर"
+    },
+    "q": {
+      "en": "Are you above 45 years of age?",
+      "ta": "45 வயதுக்கு மேற்பட்டவரா?",
+      "hi": "क्या आपकी उम्र 45 वर्ष से अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeDisabilityPensionNow": {
+    "label": {
+      "en": "Currently receive disability pension",
+      "ta": "தற்போது மாற்றுத்திறன் ஓய்வூதியம்",
+      "hi": "वर्तमान दिव्यांगता पेंशन"
+    },
+    "q": {
+      "en": "Do you currently receive a differently abled pension?",
+      "ta": "தற்போது மாற்றுத்திறனாளர் ஓய்வூதியம் பெறுகிறீர்களா?",
+      "hi": "क्या आपको वर्तमान में दिव्यांगता पेंशन मिलती है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(VERIFIED_SCHEMES["tn-disability-unemployment-assistance"].profileChecks,{scopeCurrentlyStudent:"no",scopeCurrentlyEmployed:"no"});
+Object.assign(SCOPED_RULE_SCHEMES["tn-disability-unemployment-assistance"],{scopeCurrentlyStudent:"no",scopeCurrentlyEmployed:"no"});
+
+Object.assign(VERIFIED_SCHEMES["od-cm-kisan"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://gajapati.odisha.gov.in/en/departments/agriculture"
+});
+Object.assign(VERIFIED_SCHEMES["od-krishi-vidya"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=5"
+});
+Object.assign(VERIFIED_SCHEMES["ap-annadata"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://tirupati.ap.gov.in/agriculture/"
+});
+Object.assign(VERIFIED_SCHEMES["ap-jnanabhumi-postmatric"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://jnanabhumi.ap.gov.in/"
+});
+Object.assign(VERIFIED_SCHEMES["ap-deepam2"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://westgodavari.ap.gov.in/civil-supplies/"
+});
+Object.assign(VERIFIED_SCHEMES["tn-postmatric-adw"],{verify:["scholarship","sourceRules"],verification:{en:"official community/course and separate post-matric track, parental income certificate, current institution and intake",ta:"அரசு சமூக/படிப்பு மற்றும் தனி பிந்தைய உதவித்தொகைப் பிரிவு, பெற்றோர் வருமானச் சான்று, நடப்பு நிறுவனம் மற்றும் காலம்",hi:"आधिकारिक वर्ग/पाठ्यक्रम व अलग पोस्ट-मैट्रिक मार्ग, अभिभावक आय प्रमाण, वर्तमान संस्था व आवेदन अवधि"}});
+
+// Criterion labels describe the rule, not a positive answer to an exclusion question.
+SCOPED_RULE_FIELDS["scopeResidentialSchool"].label={"en": "No school-campus hostel/residential school", "ta": "பள்ளி வளாக விடுதி/உறைவிடப் பள்ளி இல்லை", "hi": "स्कूल परिसर छात्रावास/आवासीय स्कूल नहीं"};
+SCOPED_RULE_FIELDS["scopeHasHouseSite"].label={"en": "No own house or house site", "ta": "சொந்த வீடு அல்லது வீட்டுமனை இல்லை", "hi": "अपना मकान या भूखंड नहीं"};
+SCOPED_RULE_FIELDS["scopePriorPlot"].label={"en": "No previous free house site", "ta": "முந்தைய இலவச வீட்டுமனை இல்லை", "hi": "पहले निःशुल्क घर का भूखंड नहीं"};
+SCOPED_RULE_FIELDS["scopeAnotherFamilyApplication"].label={"en": "No other family application", "ta": "வேறு குடும்ப விண்ணப்பம் இல்லை", "hi": "परिवार का दूसरा आवेदन नहीं"};
+SCOPED_RULE_FIELDS["scopePuccaHouse"].label={"en": "Family has no pucca house", "ta": "குடும்பத்தில் நிரந்தர வீடு இல்லை", "hi": "परिवार का पक्का मकान नहीं"};
+SCOPED_RULE_FIELDS["scopePriorHousing"].label={"en": "No previous house-construction benefit", "ta": "முந்தைய வீடு கட்டும் உதவி இல்லை", "hi": "पहले मकान निर्माण सहायता नहीं"};
+SCOPED_RULE_FIELDS["scopeRationOtherApplication"].label={"en": "No second application on ration card", "ta": "குடும்ப அட்டையில் இரண்டாம் மனு இல்லை", "hi": "राशन कार्ड पर दूसरा आवेदन नहीं"};
+SCOPED_RULE_FIELDS["scopeCurrentlyStudent"].label={"en": "Not currently a school/college student", "ta": "தற்போது பள்ளி/கல்லூரி மாணவர் அல்ல", "hi": "वर्तमान स्कूल/कॉलेज छात्र नहीं"};
+SCOPED_RULE_FIELDS["scopeCurrentlyEmployed"].label={"en": "Not currently employed", "ta": "தற்போது வேலையில் இல்லை", "hi": "वर्तमान में रोजगार नहीं"};
+SCOPED_RULE_FIELDS["scopeDisabilityPensionNow"].label={"en": "No disability pension (above age 45)", "ta": "45 வயதுக்கு மேல் மாற்றுத்திறன் ஓய்வூதியம் இல்லை", "hi": "45 से अधिक आयु पर दिव्यांगता पेंशन नहीं"};

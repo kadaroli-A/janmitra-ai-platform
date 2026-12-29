@@ -30,3 +30,7 @@ school, pension, housing, transport and scholarship criteria. All recordings
 generated locally using the same pinned Google Tamil medium Piper model, with
 the same CC BY-SA 4.0 attribution above; default/A is speaker 1 and B is
 speaker 2. No paid calls and no applicant data. Existing original clips unchanged.
+
+Further screening: 11 additional Tamil questions for pension, disability employment
+and education checks, generated with the same pinned local model, license and
+speaker variants; each validated for actual non-silent audio.

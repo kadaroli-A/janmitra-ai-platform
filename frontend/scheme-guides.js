@@ -4956,3 +4956,202 @@ Object.assign(SCHEME_GUIDES, {
     }
   }
 });
+
+Object.assign(SCHEME_GUIDES, {
+  "od-cm-kisan": {
+    "sourceUrl": "https://cmkisan.odisha.gov.in/",
+    "documentsSourceUrl": "https://gajapati.odisha.gov.in/en/departments/agriculture",
+    "documentsSourceSection": "CM-KISAN Documents Required",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Aadhaar and valid ration card",
+        "Bank passbook first page, mobile number and AgriStack Farmer ID",
+        "Cultivator: land RoR; landless household: applicable MGNREGA job card"
+      ],
+      "ta": [
+        "ஆதார், குடும்ப அட்டை",
+        "வங்கிப் புத்தக முதல் பக்கம், கைப்பேசி, AgriStack விவசாயி ID",
+        "பயிரிடுபவர் நில RoR; நிலமற்ற குடும்பத்துக்கு பொருந்தினால் MGNREGA வேலை அட்டை"
+      ],
+      "hi": [
+        "आधार और राशन कार्ड",
+        "पासबुक पहला पृष्ठ, मोबाइल, AgriStack किसान ID",
+        "कृषक भूमि RoR; भूमिहीन के लिए लागू MGNREGA जॉब कार्ड"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Complete official farmer registration using the mandatory AgriStack Farmer ID and check the right support category.",
+        "Apply through CM-KISAN portal and save token; correct returned records and await field verification."
+      ],
+      "ta": [
+        "கட்டாய AgriStack விவசாயி ID மூலம் அரசு விவசாயி பதிவை முடித்து சரியான பிரிவை உறுதிசெய்யுங்கள்.",
+        "CM-KISAN தளத்தில் மனு அளித்து எண்ணைப் பாதுகாத்து, திருத்தம் மற்றும் களச் சரிபார்ப்பை முடிக்கவும்."
+      ],
+      "hi": [
+        "अनिवार्य AgriStack किसान ID से आधिकारिक किसान पंजीकरण कर सही सहायता श्रेणी जाँचें।",
+        "CM-KISAN में आवेदन कर टोकन रखें; रिकॉर्ड सुधार व क्षेत्र सत्यापन पूरा करें।"
+      ]
+    }
+  },
+  "od-krishi-vidya": {
+    "sourceUrl": "https://agri.odisha.gov.in/en/schemes-agriculture/agriculture/cm-kisan",
+    "documentsSourceUrl": "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=4",
+    "documentsSourceSection": "Guideline §§6–7",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Parent CM-KISAN beneficiary confirmation",
+        "Admission/roll number records and Class 10 certificate for parent-name verification",
+        "Student own Aadhaar-linked bank account and IFSC",
+        "Declaration about other scholarship / switching; PhD fellowship disclosure if relevant"
+      ],
+      "ta": [
+        "பெற்றோர் CM-KISAN பயனாளர் உறுதி",
+        "சேர்க்கை/ரோல் எண், பெற்றோர் பெயருக்கு 10ஆம் வகுப்புச் சான்று",
+        "மாணவரின் ஆதார் இணைத்த வங்கி, IFSC",
+        "பிற உதவித்தொகை/மாற்றம் உறுதிமொழி; பொருந்தினால் PhD உதவித்தொகை விவரம்"
+      ],
+      "hi": [
+        "अभिभावक CM-KISAN लाभार्थी पुष्टि",
+        "प्रवेश/रोल रिकॉर्ड, अभिभावक नाम के लिए दसवीं प्रमाण",
+        "छात्र का आधार-लिंक बैंक खाता, IFSC",
+        "अन्य छात्रवृत्ति/बदलने की घोषणा; लागू PhD फेलोशिप"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Check current intake at scholarship.odisha.gov.in and verify eligible course and parent beneficiary.",
+        "Submit online, keep applicant copy; institution and district agriculture officer must authenticate.",
+        "After approval the award is transferred to the student account."
+      ],
+      "ta": [
+        "scholarship.odisha.gov.in நடப்பு காலம், படிப்பு, பெற்றோர் தகுதி சரிபார்க்கவும்.",
+        "இணைய மனு நகலைப் பாதுகாக்கவும்; நிறுவனம், மாவட்ட வேளாண் அலுவலர் சரிபார்க்க வேண்டும்.",
+        "அனுமதிக்குப் பிறகு மாணவர் கணக்கில் உதவித்தொகை வரவு."
+      ],
+      "hi": [
+        "scholarship.odisha.gov.in पर समय, पाठ्यक्रम एवं अभिभावक पात्रता जाँचें।",
+        "ऑनलाइन आवेदन की प्रति रखें; संस्था व जिला कृषि अधिकारी सत्यापित करें।",
+        "स्वीकृति के बाद छात्र खाते में भुगतान।"
+      ]
+    }
+  },
+  "ap-annadata": {
+    "sourceUrl": "https://tirupati.ap.gov.in/agriculture/",
+    "documentsSourceUrl": "https://tirupati.ap.gov.in/agriculture/",
+    "documentsSourceSection": "Agriculture: CCRC and Annadatha",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Landholder/ROFR route: appropriate land/cultivation evidence; confirm current checklist",
+        "Tenant/landless cultivator: applicable CCRC crop-rights record; verify state route"
+      ],
+      "ta": [
+        "நிலஉடைமை/ROFR: உரிய நிலம்/பயிர்ச்சான்று; நடப்பு பட்டியல் கேட்கவும்",
+        "குத்தகை/நிலமற்றவர்: பொருந்தும் CCRC பயிர் உரிமை; மாநில வழி உறுதி"
+      ],
+      "hi": [
+        "भूमिधर/ROFR: लागू भूमि/खेती प्रमाण; वर्तमान सूची जाँचें",
+        "किरायेदार/भूमिहीन: लागू CCRC फसल अधिकार; राज्य मार्ग जाँचें"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Ask the district/local agriculture office to verify your farmer category.",
+        "Check current scheme processing and complete the official record verification."
+      ],
+      "ta": [
+        "மாவட்ட/உள்ளூர் வேளாண் அலுவலகத்தில் விவசாயப் பிரிவு உறுதிசெய்யுங்கள்.",
+        "நடப்பு திட்ட செயல்முறை, அரசு பதிவு சரிபார்ப்பை முடிக்கவும்."
+      ],
+      "hi": [
+        "स्थानीय कृषि कार्यालय से किसान श्रेणी जाँचें।",
+        "वर्तमान योजना प्रक्रिया और आधिकारिक रिकॉर्ड सत्यापन पूरा करें।"
+      ]
+    }
+  },
+  "ap-jnanabhumi-postmatric": {
+    "sourceUrl": "https://jnanabhumi.ap.gov.in/",
+    "documentsSourceUrl": "https://jnanabhumi.ap.gov.in/downloads/Jnanabhumi_Application.pdf#page=3",
+    "documentsSourceSection": "JSAF Form 3",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Community/caste certificate",
+        "Rice card or income certificate if no rice card",
+        "Admission/roll and local nativity information",
+        "Mother/guardian bank record for applicable route; official identity verification, ST OTR where required"
+      ],
+      "ta": [
+        "சமூகச் சான்று",
+        "அரிசி அட்டை அல்லது அது இல்லாவிட்டால் வருமானச் சான்று",
+        "சேர்க்கை/ரோல், உள்ளூர் பிறப்பிடம்",
+        "பொருந்தும் தாய்/பாதுகாவலர் வங்கிப் பதிவு; அரசு அடையாள உறுதி, தேவைப்பட்டால் ST OTR"
+      ],
+      "hi": [
+        "जाति प्रमाण",
+        "चावल कार्ड या अनुपलब्ध होने पर आय प्रमाण",
+        "प्रवेश/रोल, स्थानीय निवास",
+        "लागू माँ/अभिभावक बैंक रिकॉर्ड; आधिकारिक पहचान और आवश्यक ST OTR"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Ask college for current JSAF and scholarship rules; submit signed form.",
+        "Principal submits online; use application ID at MeeSeva for prescribed verification.",
+        "Renewal through the college and follow its verification steps."
+      ],
+      "ta": [
+        "கல்லூரியில் நடப்பு JSAF, விதிகளைப் பெற்று கையொப்ப மனு அளிக்கவும்.",
+        "முதல்வர் இணையத்தில் அளிப்பார்; MeeSeva மனு எண் மூலம் சரிபார்க்கவும்.",
+        "புதுப்பிப்பு கல்லூரி வழியாக."
+      ],
+      "hi": [
+        "कॉलेज से वर्तमान JSAF व नियम लेकर हस्ताक्षरित फॉर्म दें।",
+        "प्रधानाचार्य ऑनलाइन जमा करता है; MeeSeva में आवेदन ID से सत्यापन।",
+        "नवीनीकरण कॉलेज के माध्यम से।"
+      ]
+    }
+  },
+  "ap-deepam2": {
+    "sourceUrl": "https://westgodavari.ap.gov.in/civil-supplies/",
+    "documentsSourceUrl": "https://westgodavari.ap.gov.in/civil-supplies/",
+    "documentsSourceSection": "Deepam-2 beneficiary identification",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Rice card and current LPG consumer/connection record",
+        "Confirm any further identity or booking evidence with Civil Supplies or authorized distributor"
+      ],
+      "ta": [
+        "அரிசி அட்டை, நடப்பு LPG நுகர்வோர்/இணைப்பு பதிவு",
+        "கூடுதல் அடையாள/முன்பதிவு ஆதாரம் துறை அல்லது விநியோகஸ்தரிடம் கேட்கவும்"
+      ],
+      "hi": [
+        "चावल कार्ड तथा वर्तमान LPG उपभोक्ता/कनेक्शन रिकॉर्ड",
+        "अतिरिक्त पहचान/बुकिंग प्रमाण आपूर्ति विभाग या अधिकृत वितरक से पूछें"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Confirm your rice-card and LPG connection match with the authorized distributor or Civil Supplies.",
+        "Check current refill window and official booking procedure; do not submit personal records to JanMitra."
+      ],
+      "ta": [
+        "அங்கீகரித்த விநியோகஸ்தர் அல்லது துறையில் அட்டை மற்றும் LPG இணைப்பு பொருத்தம் உறுதி.",
+        "நடப்பு நிரப்பு காலம், அரசு முன்பதிவு வழி கேளுங்கள்; JanMitraவில் ஆவணம் அளிக்க வேண்டாம்."
+      ],
+      "hi": [
+        "अधिकृत वितरक या आपूर्ति विभाग से कार्ड/कनेक्शन मिलान जाँचें।",
+        "वर्तमान रीफिल अवधि व आधिकारिक बुकिंग प्रक्रिया जाँचें; JanMitra में व्यक्तिगत रिकॉर्ड न दें।"
+      ]
+    }
+  }
+});

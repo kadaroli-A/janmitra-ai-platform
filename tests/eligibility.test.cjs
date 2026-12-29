@@ -166,7 +166,7 @@ test('new state programs have official links and localized application/document 
         'od-cm-kisan', 'od-krishi-vidya', 'kl-kasp']) {
         const [scheme, guide] = read(`[VERIFIED_SCHEMES['${id}'], SCHEME_GUIDES['${id}']]`);
         assert.ok(scheme.criteria.state && scheme.category, id);
-        assert.equal(scheme.verifiedOn, id === 'tn-uyegp' ? '2026-12-23' : ['od-subhadra','wb-kanyashree','tg-mahalaxmi-bus'].includes(id) ? '2026-12-29' : '2026-12-20');
+        assert.equal(scheme.verifiedOn, id === 'tn-uyegp' ? '2026-12-23' : ['od-subhadra','wb-kanyashree','tg-mahalaxmi-bus','od-cm-kisan','od-krishi-vidya'].includes(id) ? '2026-12-29' : '2026-12-20');
         assert.match(scheme.officialUrl, /^https:\/\/[^/]+\.gov\.in\//, id);
         assert.match(guide.sourceUrl, /^https:\/\/[^/]+\.gov\.in\//, id);
         for (const lang of ['en', 'ta', 'hi']) {

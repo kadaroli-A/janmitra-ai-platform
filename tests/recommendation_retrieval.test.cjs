@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('sixteen newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('twenty-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,16);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),85);
+ assert.equal(Object.keys(rules).length,21);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),90);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -523,7 +523,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,39);
+ assert.equal(Object.keys(fields).length,50);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -533,4 +533,33 @@ test('every new scoped Tamil question has original and both playable variant ass
   assert.deepEqual(fs.readFileSync(file),fs.readFileSync(a),id);
   assert.notDeepEqual(fs.readFileSync(a),fs.readFileSync(b),id);
  }
+});
+
+test('disability unemployment route requires actual registration, no student/employment and age-specific no-pension rule',()=>{
+ const id='tn-disability-unemployment-assistance';
+ const base={state:'Tamil Nadu',occupation:'unemployed',age:26,scopeCertifiedDisability:'yes',scopeEmploymentRegister1y:'yes',scopeCurrentlyStudent:'no',scopeCurrentlyEmployed:'no'};
+ for(const lang of ['en','ta','hi']){
+  const assess=p=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+  assert.equal(assess(base).status,'verify_official');
+  for(const field of ['scopeCurrentlyStudent','scopeCurrentlyEmployed'])assert.equal(assess({...base,[field]:'yes'}).status,'not_eligible');
+  assert.equal(assess({...base,scopeEmploymentRegister1y:'no'}).status,'not_eligible');
+  assert.equal(assess({...base,age:46}).status,'need_more_info');
+  assert.equal(assess({...base,age:46,scopeDisabilityPensionNow:'yes'}).status,'not_eligible');
+  assert.equal(assess({...base,age:46,scopeDisabilityPensionNow:'no'}).status,'verify_official');
+  assert.equal(assess({...base,age:45}).status,'verify_official');
+  assert.equal(assess({...base,age:null}).status,'need_more_info');
+ }
+});
+
+test('Odisha and Andhra source guides preserve distinct eligibility, current limitations and documents',()=>{
+ for(const id of ['od-cm-kisan','od-krishi-vidya','ap-annadata','ap-jnanabhumi-postmatric','ap-deepam2']){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  const guide=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(rows.length>=3,id);assert.ok(rows.some(x=>x.url===guide.documentsSourceUrl&&x.topics.includes('documents')),id);
+ }
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="odcmk-urban").summary.en'),/urban small and marginal/);
+ assert.match(read('SCHEME_GUIDES["od-cm-kisan"].documents.en.join(" ")'),/MGNREGA job card/);
+ assert.doesNotMatch(read('SCHEME_GUIDES["od-krishi-vidya"].documents.en.join(" ")'),/MGNREGA job card/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="ap-annadata-support").summary.en'),/inclusive of ₹6,000/);
+ assert.equal(read('SCHEME_GUIDES["ap-deepam2"].documentEvidence'),'partial');
 });

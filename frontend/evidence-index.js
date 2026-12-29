@@ -9101,5 +9101,334 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "தனி அரசு திட்டப் பக்கத்தில் அங்கீகரிக்கப்பட்ட திறன் பயிற்சிச் சேர்க்கை, சேர்க்கைச் சான்று, வருமானம், சமூகச் சான்று, ஆதார், வங்கிப் புத்தகம் உள்ளன. விரிவான உதவித்தொகைப் பக்கத்தின் முந்தைய உதவி மற்றும் மதிப்பெண் விதிகளையும் கல்வி நிறுவனத்திடம் உறுதிசெய்யுங்கள்.",
       "hi": "अलग सरकारी योजना पृष्ठ मान्यता प्राप्त कौशल पाठ्यक्रम में प्रवेश व प्रवेश प्रमाण, आय, जाति प्रमाण, आधार, पासबुक बताता है। विस्तृत छात्रवृत्ति पृष्ठ के पोस्ट-मैट्रिक और अंक नियम भी संस्था से जाँचें।"
     }
+  },
+  {
+    "scheme": "tn-deserted-women-pension",
+    "id": "deserted-current-gates",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "State pension table, row 4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Destitute women aged 30+ who are legally divorced, deserted at least five years, or have a legal separation certificate from court; immovable assets at most ₹1 lakh. Official assessment required.",
+      "ta": "30 வயது முதல் ஆதரவற்ற பெண்கள்; சட்ட விவாகரத்து, குறைந்தது 5 ஆண்டு கைவிடப்பட்ட நிலை அல்லது நீதிமன்றச் சட்டப் பிரிவுச் சான்று; அசையாச் சொத்து ₹1 லட்சம் வரை. அரசு சரிபார்ப்பு தேவை.",
+      "hi": "30 वर्ष या अधिक निराश्रित महिला; कानूनी तलाक, पाँच वर्ष परित्याग या अदालती अलगाव; अचल संपत्ति ₹1 लाख तक। आधिकारिक जाँच जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-unmarried-women-pension",
+    "id": "unmarried-current-gates",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "State pension table, row 5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Destitute unmarried women aged 50+ with immovable assets at most ₹1 lakh. Official assessment required.",
+      "ta": "50 வயது முதல் ஆதரவற்ற திருமணமாகாத பெண்கள்; அசையாச் சொத்து ₹1 லட்சம் வரை. அரசு சரிபார்ப்பு தேவை.",
+      "hi": "50 वर्ष या अधिक निराश्रित अविवाहित महिला; अचल संपत्ति ₹1 लाख तक। आधिकारिक जाँच जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-disability-unemployment-assistance",
+    "id": "disability-ua-extra-rules",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.employmentexchange.tn.gov.in/pdf/dept_books/Additional_syllabus_for_Departmental_exam.pdf#page=51",
+    "section": "Conditions to avail assistance; GO1 31 January 2017",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The department training handbook says no current school/college enrollment or government/private/self-employment. Above age 45, the applicant must not receive disability pension and must give the prescribed affidavit. There is no general upper age limit.",
+      "ta": "துறை கையேட்டின்படி தற்போதைய பள்ளி/கல்லூரி மாணவர் அல்ல, அரசு/தனியார்/சுயவேலை இல்லை. 45 வயதுக்கு மேல் மாற்றுத்திறன் ஓய்வூதியம் பெறக்கூடாது; உரிய உறுதிமொழி தேவை. பொதுவான அதிகபட்ச வயது இல்லை.",
+      "hi": "विभाग की पुस्तिका में वर्तमान स्कूल/कॉलेज नामांकन व सरकारी/निजी/स्वरोजगार नहीं। 45 वर्ष से ऊपर दिव्यांगता पेंशन नहीं और निर्धारित शपथपत्र। सामान्य ऊपरी आयु सीमा नहीं।"
+    }
+  },
+  {
+    "scheme": "od-cm-kisan",
+    "id": "odcmk-benefits",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://gajapati.odisha.gov.in/en/departments/agriculture",
+    "section": "CM-KISAN",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Eligible Odisha small and marginal farmers receive ₹4,000 yearly in two crop seasons. Eligible landless agricultural households get ₹12,500 livelihood aid; it is separate from PM-KISAN.",
+      "ta": "ஒடிசா தகுதியான சிறு குறு விவசாயிகளுக்கு இரண்டு பருவத்தில் ஆண்டுக்கு ₹4,000; தகுதியான நிலமற்ற விவசாயக் குடும்பங்களுக்கு ₹12,500 வாழ்வாதார உதவி. PM-KISAN தனித் திட்டம்.",
+      "hi": "ओडिशा के पात्र छोटे/सीमांत किसानों को दो फसल मौसम में ₹4,000 वार्षिक; पात्र भूमिहीन कृषि परिवारों को ₹12,500 आजीविका सहायता। PM-KISAN अलग है।"
+    }
+  },
+  {
+    "scheme": "od-cm-kisan",
+    "id": "odcmk-urban",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://cmkisan.odisha.gov.in/pdf/InclusionOfCm-Scheme.pdf#page=1",
+    "section": "Government letter 6 February 2025",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The later government instruction includes eligible urban small and marginal farmers in addition to rural ones. Do not reject an urban small farmer based on the older SOP. Landless household eligibility remains a separate route.",
+      "ta": "6 பிப்ரவரி 2025 அரசு ஆணை ஊரகத்துடன் தகுதியான நகரச் சிறு குறு விவசாயிகளையும் சேர்த்தது. பழைய வழிமுறையால் நகர விவசாயியை நிராகரிக்க வேண்டாம். நிலமற்ற குடும்பம் தனிப் பிரிவு.",
+      "hi": "6 फरवरी 2025 के बाद पात्र शहरी छोटे/सीमांत किसान भी शामिल। पुराने SOP के कारण शहरी किसान को अस्वीकार न करें; भूमिहीन परिवार का अलग मार्ग है।"
+    }
+  },
+  {
+    "scheme": "od-cm-kisan",
+    "id": "odcmk-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://gajapati.odisha.gov.in/en/departments/agriculture",
+    "section": "CM-KISAN document list",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Current district guidance lists Aadhaar, ration card, passbook first page and mobile, AgriStack Farmer ID; cultivator land record and, where applicable, landless MGNREGA job card.",
+      "ta": "மாவட்ட பட்டியல் ஆதார், குடும்ப அட்டை, வங்கிப் புத்தக முதல் பக்கம், கைப்பேசி, AgriStack விவசாயி ID; பயிரிடுபவருக்கு நிலப் பதிவு, நிலமற்றவருக்கு பொருந்தினால் MGNREGA வேலை அட்டை.",
+      "hi": "वर्तमान जिला सूची आधार, राशन कार्ड, पासबुक प्रथम पृष्ठ, मोबाइल, AgriStack किसान ID; कृषक का भूमि रिकॉर्ड और भूमिहीन के लिए लागू MGNREGA जॉब कार्ड।"
+    }
+  },
+  {
+    "scheme": "od-cm-kisan",
+    "id": "odcmk-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://cmkisan.odisha.gov.in/pdf/SOP-for-CM-KISAN.pdf#page=3",
+    "section": "Registration, verification",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The CM-KISAN portal accepts farmer registration and grievances. Complete Krushak Odisha/AgriStack requirements, Aadhaar-linked bank and official verification; retain registration token. Confirm current eligibility category and deductions.",
+      "ta": "CM-KISAN தளத்தில் பதிவு மற்றும் குறைதீர். Krushak Odisha/AgriStack தேவைகள், ஆதார் இணைத்த வங்கி, அரசு சரிபார்ப்பை முடித்து பதிவு எண்ணைப் பாதுகாக்கவும். பிரிவை உறுதிசெய்யுங்கள்.",
+      "hi": "CM-KISAN पोर्टल पर पंजीकरण व शिकायत। Krushak Odisha/AgriStack, आधार-लिंक बैंक एवं आधिकारिक सत्यापन पूरा करें; टोकन रखें। पात्र श्रेणी जाँचें।"
+    }
+  },
+  {
+    "scheme": "od-krishi-vidya",
+    "id": "odkvn-eligible",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=2",
+    "section": "Guideline §4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The applicant’s parent must be an eligible CM-KISAN cultivation or landless-support beneficiary at district verification. Merit admission to covered professional/technical course is needed; private institutions outside Odisha are excluded.",
+      "ta": "மாவட்ட சரிபார்ப்பில் பெற்றோர் தகுதியான CM-KISAN பயிர் அல்லது நிலமற்ற உதவிப் பயனாளர் வேண்டும். பொருந்தும் தொழில்முறை/தொழில்நுட்ப படிப்பில் திறமை அடிப்படை சேர்க்கை; ஒடிசா வெளி தனியார் கல்வி நிறுவனம் இல்லை.",
+      "hi": "जिला सत्यापन पर माता-पिता पात्र CM-KISAN खेती या भूमिहीन सहायता लाभार्थी हों। पात्र व्यावसायिक/तकनीकी पाठ्यक्रम में मेरिट प्रवेश; ओडिशा से बाहर निजी संस्थान नहीं।"
+    }
+  },
+  {
+    "scheme": "od-krishi-vidya",
+    "id": "odkvn-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=3",
+    "section": "Guideline §5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Covered government institution fees subject to admissibility exclude refundable deposits; private/self-financing fees are capped. Premier government institution actual recommended fees capped ₹1 lakh. Mess/hostel allowance ₹1,200/month for UG/PG/PhD and ₹1,000 for diploma/ITI for ten months.",
+      "ta": "அரசு நிறுவன அனுமதிக்கப்பட்ட கட்டணம், திருப்பித் தரும் வைப்புத் தொகை தவிர; தனியார்/சுயநிதி கட்டண வரம்பு. முன்னணி அரசு நிறுவனம் பரிந்துரைத்த கட்டணம் ₹1 லட்சம் வரை. 10 மாதங்கள் UG/PG/PhD ₹1,200, பட்டயம்/ITI ₹1,000 விடுதி/உணவுப்படி.",
+      "hi": "सरकारी संस्थान की अनुमत फीस, वापसी योग्य जमा नहीं; निजी/स्ववित्तपोषित फीस पर सीमा। प्रमुख सरकारी संस्थान अनुशंसित फीस ₹1 लाख तक। दस माह UG/PG/PhD ₹1,200 और डिप्लोमा/ITI ₹1,000 मेस/छात्रावास।"
+    }
+  },
+  {
+    "scheme": "od-krishi-vidya",
+    "id": "odkvn-docs",
+    "topics": [
+      "documents",
+      "eligibility"
+    ],
+    "url": "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=4",
+    "section": "Guideline §§6–7",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Parent beneficiary confirmation, admission/roll records and class 10 certificate for parent-name check; own Aadhaar-linked student bank account. Declare no other scholarship or opt to shift; one professional course only, with separate PhD fellowship adjustment.",
+      "ta": "பெற்றோர் பயனாளர் உறுதி, சேர்க்கை/ரோல் பதிவு, பெற்றோர் பெயர் சரிபார்க்க 10ஆம் வகுப்புச் சான்று; மாணவரின் ஆதார் இணைத்த சொந்த வங்கிக் கணக்கு. பிற உதவித்தொகை இல்லை அல்லது மாற்றம், ஒரு தொழில்முறை படிப்பு மட்டும்; PhD உதவித்தொகை தனிக் கழிப்பு.",
+      "hi": "अभिभावक लाभार्थी पुष्टि, प्रवेश/रोल रिकॉर्ड, नाम के लिए दसवीं प्रमाण; छात्र का स्वयं आधार-लिंक बैंक खाता। अन्य छात्रवृत्ति नहीं या बदलने की घोषणा; एक व्यावसायिक पाठ्यक्रम, PhD फेलोशिप का अलग समायोजन।"
+    }
+  },
+  {
+    "scheme": "od-krishi-vidya",
+    "id": "odkvn-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=5",
+    "section": "Guideline §§8–10",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Only online verified application via Odisha State Scholarship portal. Institution and CDAO verify, then DBT. Guidelines plan July/August and November/December windows, subject to revision; check the current announcement.",
+      "ta": "ஒடிசா உதவித்தொகைத் தளத்தில் சரிபார்த்த இணைய மனு மட்டும். கல்வி நிறுவனம், CDAO சரிபார்த்து வங்கியில் வரவு. ஜூலை/ஆகஸ்ட், நவம்பர்/டிசம்பர் திட்டமிடப்பட்ட காலம் மாற்றப்படலாம்; நடப்பு அறிவிப்பு பாருங்கள்.",
+      "hi": "ओडिशा छात्रवृत्ति पोर्टल में केवल सत्यापित ऑनलाइन आवेदन। संस्थान व CDAO जाँच के बाद DBT। जुलाई/अगस्त और नवंबर/दिसंबर समय प्रस्तावित, बदल सकता है; वर्तमान सूचना देखें।"
+    }
+  },
+  {
+    "scheme": "ap-annadata",
+    "id": "ap-annadata-support",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://tirupati.ap.gov.in/agriculture/",
+    "section": "Annadatha Sukhibhava–PM KISAN",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For eligible landholder and ROFR cultivator families, the district lists ₹20,000 annually inclusive of ₹6,000 central PM-KISAN, not an extra ₹20,000 on top. Eligible landless cultivators have a separate state-funded ₹20,000 route.",
+      "ta": "தகுதியான நிலஉடைமை, ROFR பயிரிடும் குடும்பங்களுக்கு ஆண்டு ₹20,000, மத்திய ₹6,000 PM-KISAN உட்பட. நிலமற்ற பயிரிடுவோருக்கு தனி மாநில ₹20,000 வழி.",
+      "hi": "पात्र भूमिधर और ROFR कृषक परिवार को वार्षिक ₹20,000 में केंद्रीय ₹6,000 PM-KISAN शामिल। पात्र भूमिहीन कृषकों के लिए अलग राज्य-वित्तपोषित ₹20,000 मार्ग।"
+    }
+  },
+  {
+    "scheme": "ap-annadata",
+    "id": "ap-annadata-docs",
+    "topics": [
+      "documents",
+      "eligibility"
+    ],
+    "url": "https://tirupati.ap.gov.in/agriculture/",
+    "section": "Agricultural credit / CCRC",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Crop Cultivator Rights Card (CCRC) is the tenant farmer’s 11-month crop-right record for scheme benefits. Landholder/ROFR evidence is a separate route; confirm the exact current checklist with agriculture officials.",
+      "ta": "குத்தகை விவசாயிக்கு CCRC 11 மாத பயிர் உரிமைச் சான்று. நிலஉடைமை/ROFR தனி வழி; நடப்பு ஆவணங்களை வேளாண் அலுவலகத்தில் உறுதிசெய்யுங்கள்.",
+      "hi": "किरायेदार कृषक का CCRC 11 माह का फसल अधिकार रिकॉर्ड है। भूमिधर/ROFR का अलग मार्ग; वर्तमान सूची कृषि कार्यालय से जाँचें।"
+    }
+  },
+  {
+    "scheme": "ap-annadata",
+    "id": "ap-annadata-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tirupati.ap.gov.in/agriculture/",
+    "section": "District agriculture office",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Request verification of the correct landholder or landless cultivator record from the local agriculture office. The page does not confirm a current universal application window.",
+      "ta": "உரிய நிலஉடைமை அல்லது நிலமற்ற பயிரிடுபவர் பதிவை உள்ளூர் வேளாண் அலுவலகத்தில் உறுதிசெய்யுங்கள். நடப்பு பொதுவான விண்ணப்ப காலம் பக்கத்தில் உறுதி இல்லை.",
+      "hi": "स्थानीय कृषि कार्यालय से भूमिधर या भूमिहीन कृषक रिकॉर्ड जाँचें। पृष्ठ वर्तमान सार्वभौमिक आवेदन समय की पुष्टि नहीं करता।"
+    }
+  },
+  {
+    "scheme": "ap-jnanabhumi-postmatric",
+    "id": "apjnb-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://jnanabhumi.ap.gov.in/",
+    "section": "Post Matric Scholarships, eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Official portal lists SC/ST/BC/EBC/Kapu/Minority and differently abled students in eligible ITI, polytechnic and higher courses, 75% attendance and family annual income at most ₹2.5 lakh. Management/spot quota, distance education and private/deemed universities are exclusions; PG restrictions and family land/asset/employment checks apply.",
+      "ta": "அரசுத் தளத்தில் தகுதியான ITI, பட்டயம், உயர்கல்வியில் SC/ST/BC/EBC/Kapu/சிறுபான்மை/மாற்றுத்திறனாளர் மாணவர், 75% வருகை, குடும்ப ஆண்டு வருமானம் ₹2.5 லட்சம் வரை. மேலாண்மை/spot quota, தொலைக்கல்வி, தனியார்/deemed பல்கலைக்கழகம் விலக்கு; PG, நிலம்/சொத்து/பணி நிபந்தனை உண்டு.",
+      "hi": "पात्र ITI, पॉलिटेक्निक व उच्च पाठ्यक्रम के SC/ST/BC/EBC/Kapu/अल्पसंख्यक/दिव्यांग छात्र, 75% उपस्थिति, पारिवारिक वार्षिक आय ₹2.5 लाख तक। प्रबंधन/स्पॉट कोटा, दूरस्थ व निजी/डीम्ड विश्वविद्यालय अपवर्जित; PG व भूमि/संपत्ति/रोजगार शर्तें।"
+    }
+  },
+  {
+    "scheme": "ap-jnanabhumi-postmatric",
+    "id": "apjnb-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://jnanabhumi.ap.gov.in/",
+    "section": "RTF and MTF",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "RTF reimburses admissible fees. MTF listed yearly food/hostel assistance is ₹10,000 ITI, ₹15,000 polytechnic, ₹20,000 degree and above. The portal lists a 2024 order changing RTF disbursement; ask the institution for current payment route.",
+      "ta": "RTF அனுமதிக்கப்பட்ட கட்டணத் திருப்பிச் செலுத்தல். MTF ஆண்டு உணவு/விடுதி: ITI ₹10,000, பட்டயம் ₹15,000, பட்டம் மற்றும் மேல் ₹20,000. 2024 RTF செலுத்தும் முறை மாற்ற ஆணை உள்ளது; நடப்பு வழி கல்வி நிறுவனத்தில் கேளுங்கள்.",
+      "hi": "RTF अनुमत फीस प्रतिपूर्ति। MTF वार्षिक भोजन/छात्रावास सहायता ITI ₹10,000, पॉलिटेक्निक ₹15,000, डिग्री व ऊपर ₹20,000। 2024 RTF भुगतान परिवर्तन आदेश है; वर्तमान मार्ग संस्था से पूछें।"
+    }
+  },
+  {
+    "scheme": "ap-jnanabhumi-postmatric",
+    "id": "apjnb-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://jnanabhumi.ap.gov.in/downloads/Jnanabhumi_Application.pdf#page=3",
+    "section": "Fresh registration Form 3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "JSAF includes caste certificate, rice card or income certificate, mother/guardian bank records, student admission and local nativity details. The form and website give differing dry-land thresholds; confirm controlling rules rather than guessing.",
+      "ta": "JSAFல் சமூகச் சான்று, அரிசி அட்டை அல்லது வருமானச் சான்று, தாய்/பாதுகாவலர் வங்கிப் பதிவு, சேர்க்கை, உள்ளூர் பிறப்பிடத் தகவல். படிவம், தளத்தில் உலர் நில வரம்பு வேறுபடுகிறது; உரிய விதியை உறுதிசெய்யுங்கள்.",
+      "hi": "JSAF में जाति प्रमाण, चावल कार्ड या आय प्रमाण, माँ/अभिभावक बैंक रिकॉर्ड, प्रवेश व स्थानीय निवास जानकारी। सूखी भूमि सीमा फॉर्म व वेबसाइट में भिन्न है; लागू नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "ap-jnanabhumi-postmatric",
+    "id": "apjnb-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://jnanabhumi.ap.gov.in/",
+    "section": "Fresh and renewal workflow",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For fresh application give signed college JSAF, principal submits online, receive application ID then MeeSeva identity/biometric verification. Renewal uses institution records and college biometric verification. ST students are told to complete OTR first.",
+      "ta": "புதிய மனுவுக்கு கையொப்ப JSAF கல்லூரியில் அளிக்கவும்; முதல்வர் இணையத்தில் சமர்ப்பித்து மனு எண் கிடைத்தபின் MeeSeva அடையாள/உயிர் அங்கீகாரம். புதுப்பிப்புக்கு கல்லூரி பதிவும் உயிர் அங்கீகாரமும். ST மாணவர்களுக்கு OTR முதலில்.",
+      "hi": "नए आवेदन में हस्ताक्षरित JSAF कॉलेज को दें; प्रधानाचार्य ऑनलाइन जमा करता है, आवेदन ID के बाद MeeSeva पहचान/बायोमेट्रिक। नवीनीकरण में संस्था रिकॉर्ड व कॉलेज बायोमेट्रिक; ST छात्रों को पहले OTR।"
+    }
+  },
+  {
+    "scheme": "ap-deepam2",
+    "id": "ap-deepam-benefit",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://westgodavari.ap.gov.in/civil-supplies/",
+    "section": "Implementation of Deepam-2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The district describes three free LPG refills for eligible LPG consumers holding rice cards, launched 1 November 2024. It is a refill benefit, not the central Ujjwala new-connection subsidy.",
+      "ta": "1 நவம்பர் 2024 தொடங்கிய திட்டத்தில் அரிசி அட்டை உள்ள தகுதியான LPG நுகர்வோருக்கு மூன்று இலவச நிரப்புகள். இது நிரப்பு உதவி, மத்திய உஜ்வாலா புதிய இணைப்பு அல்ல.",
+      "hi": "1 नवंबर 2024 से पात्र चावल कार्डधारी LPG उपभोक्ताओं को तीन निःशुल्क रीफिल। यह रीफिल सहायता है, केंद्रीय उज्ज्वला नया कनेक्शन नहीं।"
+    }
+  },
+  {
+    "scheme": "ap-deepam2",
+    "id": "ap-deepam-docs",
+    "topics": [
+      "documents",
+      "eligibility"
+    ],
+    "url": "https://westgodavari.ap.gov.in/civil-supplies/",
+    "section": "Deepam-2 beneficiary identification",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The district guidance describes rice-card and LPG-consumer matching; verify your current rice card and connection record with the designated authority. A full current document list is not published on this page.",
+      "ta": "மாவட்ட வழிகாட்டி அரிசி அட்டை மற்றும் LPG நுகர்வோர் பொருத்தத்தைச் சொல்கிறது. நடப்பு அட்டை, இணைப்பு பதிவைத் துறையில் உறுதிசெய்யுங்கள். முழு ஆவணப் பட்டியல் இப்பக்கத்தில் இல்லை.",
+      "hi": "जिला मार्गदर्शन चावल कार्ड और LPG उपभोक्ता मिलान बताता है। वर्तमान कार्ड व कनेक्शन रिकॉर्ड अधिकारी से जाँचें। संपूर्ण वर्तमान दस्तावेज सूची इस पृष्ठ पर नहीं।"
+    }
+  },
+  {
+    "scheme": "ap-deepam2",
+    "id": "ap-deepam-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://westgodavari.ap.gov.in/civil-supplies/",
+    "section": "Civil Supplies department",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Contact Civil Supplies or authorized LPG distributor to check identified beneficiary status and current refill period. Do not assume a booking is available or invent payment/reimbursement timing.",
+      "ta": "குடிமைப் பொருள் வழங்கல் துறை அல்லது அங்கீகரித்த LPG விநியோகஸ்தரிடம் பயனாளர் நிலை, நடப்பு நிரப்பு காலம் கேளுங்கள். முன்பதிவு அல்லது பணம் திரும்பும் காலம் ஊகிக்க வேண்டாம்.",
+      "hi": "नागरिक आपूर्ति या अधिकृत LPG वितरक से लाभार्थी स्थिति व वर्तमान रीफिल अवधि पूछें। बुकिंग या भुगतान समय का अनुमान न लगाएँ।"
+    }
   }
 ];
