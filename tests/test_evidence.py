@@ -48,6 +48,9 @@ class EvidenceTests(unittest.TestCase):
                     ("tn-aabcs","documents","tn-aabcs-dic2025-checklist"),
                     ("pm-vishwakarma","status","pmv-current-registration-target"),
                     ("ka-anna-bhagya","status","ka-ab-roster-note"),
+                    ("tn-bc-sewing-machine","documents","bc-sewing-cuddalore-checklist"),
+                    ("tn-rural-girls-incentive","documents","rural-girls-cuddalore-checklist"),
+                    ("tn-disability-bus-concession","documents","dis-bus-cuddalore-checklist"),
                 ):
                     response=self.client.post("/evidence-answer",json={"scheme_id":scheme,"topic":topic,"language":lang}).json()
                     self.assertEqual(response["mode"],"retrieval")

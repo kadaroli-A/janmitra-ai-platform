@@ -11641,5 +11641,59 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "preferredTopics": [
       "status"
     ]
+  },
+  {
+    "scheme": "tn-bc-sewing-machine",
+    "id": "bc-sewing-cuddalore-checklist",
+    "topics": [
+      "documents"
+    ],
+    "preferredTopics": [
+      "documents"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore BC/MBC/DNC Motorized Sewing Machines row — documents to prepare",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Official applicant Aadhaar and family ration card; Tailoring training certificate; Applicable income, BC/MBC/DNC community and nativity certificates; Two applicant photographs (Cuddalore district list); Confirm current district form, repeat-benefit and other welfare exclusions with BC Welfare Officer. This is not the Social Welfare Sathiyavani sewing scheme.",
+      "ta": "அரசு விண்ணப்பதாரர் ஆதார், குடும்ப அட்டை; தையல் பயிற்சிச் சான்று; பொருந்தும் வருமானம், BC/MBC/DNC சமூக மற்றும் பிறப்பிடச் சான்றுகள்; விண்ணப்பதாரரின் இரண்டு புகைப்படங்கள் (கடலூர் பட்டியல்); நடப்பு மாவட்ட படிவம், மீண்டும் உதவி, பிற நலத்திட்ட விலக்கு BC அலுவலரில் உறுதி. இது சமூக நல Sathiyavani திட்டம் அல்ல.",
+      "hi": "सरकारी आवेदक आधार और परिवार राशन कार्ड; सिलाई प्रशिक्षण प्रमाणपत्र; लागू आय, BC/MBC/DNC समुदाय और मूल निवास प्रमाण; आवेदक के दो फोटो (कडलूर सूची); वर्तमान जिला फॉर्म, दोबारा लाभ व अन्य कल्याण अपवर्जन BC अधिकारी से जाँचें। यह समाज कल्याण सत्यवाणी मशीन योजना नहीं है।"
+    }
+  },
+  {
+    "scheme": "tn-rural-girls-incentive",
+    "id": "rural-girls-cuddalore-checklist",
+    "topics": [
+      "documents"
+    ],
+    "preferredTopics": [
+      "documents"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore Educational Incentive Scheme for Rural Girl Students MBC/DNC row — documents to prepare",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Student Aadhaar through official school/department and family ration card; Applicable parental income certificate and MBC/DNC community certificate; Nativity certificate (Cuddalore district list); School must confirm rural government/aided enrollment in Class III–VI, maximum two girls per family rule and relevant priority case; confirm any extra current district proof.",
+      "ta": "அரசு பள்ளி/துறையில் மாணவி ஆதார், குடும்ப அட்டை; பொருந்தும் பெற்றோர் வருமானம் மற்றும் MBC/DNC சமூகச் சான்று; பிறப்பிடச் சான்று (கடலூர் பட்டியல்); கிராம அரசு/உதவி பெறும் பள்ளி III–VI சேர்க்கை, குடும்பத்தில் அதிகபட்சம் இரண்டு பெண் குழந்தை விதி, பொருந்தும் முன்னுரிமை பள்ளியில் உறுதி; கூடுதல் மாவட்ட ஆவணம் கேளுங்கள்.",
+      "hi": "सरकारी स्कूल/विभाग में छात्रा का आधार और परिवार राशन कार्ड; लागू अभिभावक आय और MBC/DNC समुदाय प्रमाण; मूल निवास प्रमाण (कडलूर सूची); ग्रामीण सरकारी/सहायता प्राप्त स्कूल कक्षा III–VI, परिवार में अधिकतम दो बेटियों की शर्त और लागू प्राथमिकता स्कूल से पुष्टि; अतिरिक्त जिला प्रमाण पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-disability-bus-concession",
+    "id": "dis-bus-cuddalore-checklist",
+    "topics": [
+      "documents"
+    ],
+    "preferredTopics": [
+      "documents"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore Differently Abled Persons Free Bus Travel Concession row — documents to prepare",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "UDID card and Aadhaar, family ration card for official verification (Cuddalore district list); Employment or study certificate for the applicable travel route; the Cuddalore list excludes visually impaired people from that particular requirement; Ask District Differently Abled Welfare Officer to confirm the latest disability, vehicle type, route, distance and escort rules and any proof for treatment/training. Do not infer free travel for every route.",
+      "ta": "UDID அட்டை, ஆதார், குடும்ப அட்டை (கடலூர் அரசு சரிபார்ப்பு பட்டியல்); பொருந்தும் பயணத்திற்கு வேலை/படிப்புச் சான்று; கடலூர் பட்டியலில் பார்வை மாற்றுத்திறனாளிகளுக்கு இந்த குறிப்பிட்ட சான்று விலக்கு; நடப்பு மாற்றுத்திறன், பேருந்து வகை, பயண வழி, தூரம், துணைவர் மற்றும் சிகிச்சை/பயிற்சி ஆதாரம் மாவட்ட அலுவலரில் உறுதி. எல்லா வழிகளும் இலவசம் எனக் கருத வேண்டாம்.",
+      "hi": "UDID कार्ड, आधार और परिवार राशन कार्ड (कडलूर सरकारी सूची); लागू यात्रा के लिए काम या अध्ययन प्रमाण; कडलूर सूची में दृष्टिबाधित व्यक्ति इस विशेष आवश्यकता से मुक्त; नवीनतम दिव्यांगता, बस प्रकार, मार्ग, दूरी, सहायक और उपचार/प्रशिक्षण प्रमाण जिला अधिकारी से पुष्टि। सभी मार्ग मुफ्त न मानें।"
+    }
   }
 ];

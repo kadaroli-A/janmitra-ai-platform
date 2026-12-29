@@ -669,7 +669,7 @@ test('every catalogue guide has explicit document source status; uncertain lists
   for(const l of ['en','ta','hi'])assert.ok(g.documents[l].length,id+l);
  }
  const g=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+']');
- for(const id of ['vetri-laptop','magalir-urimai','tn-disability-bus-concession','tn-muthulakshmi-maternity'])assert.equal(g(id).documentEvidence,'partial');
+ for(const id of ['vetri-laptop','magalir-urimai','tn-vetri-illatharasi-home-garden','tn-muthulakshmi-maternity'])assert.equal(g(id).documentEvidence,'partial');
  for(const id of ['pm-kisan','tn-uwwb-spectacles','tn-uwwb-family-pension','tn-uwwb-funeral','nps-traders-maandhan']){
   assert.equal(g(id).documentEvidence,'published');
   assert.ok(rows.some(x=>x.scheme===id&&x.topics.includes('documents')),id);
@@ -771,8 +771,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),101);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),71);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),104);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),68);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1211,4 +1211,16 @@ test('local chat pulls explicit best current reviewed document source before old
    assert.ok(evidence[0].url.includes(expected),query+' '+l+' '+JSON.stringify(evidence));
   }
  }
+});
+
+test('three district-published lists retain unique tailoring, student and disability travel requirements',()=>{
+ const d=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+ const a=d('tn-bc-sewing-machine'),b=d('tn-rural-girls-incentive'),c=d('tn-disability-bus-concession');
+ for(const g of [a,b,c]){assert.equal(g.documentEvidence,'published');assert.match(g.documentsSourceSection,/district-published checklist/)}
+ assert.match(a.documents.en.join(' '),/Tailoring training certificate/);
+ assert.match(a.documents.en.join(' '),/Two applicant photographs/);
+ assert.match(b.documents.en.join(' '),/Class III–VI/);
+ assert.match(c.documents.en.join(' '),/UDID card/);
+ assert.match(c.documents.en.join(' '),/excludes visually impaired/);
+ assert.equal(read('VERIFIED_SCHEMES["tn-disability-bus-concession"].browseOnly'),true);
 });
