@@ -79,17 +79,18 @@ function makeSchemeCheckCatalog(lang) {
 }
 function openSchemeEligibilityCheck(scheme,lang,trigger) {
     closeSchemeEligibilityCheck();cancelVoiceCapture();stopSpeech();
-    const copy=schemeCheckCopy(lang),base={...(analysisResults?.profile||{})};
+    const copy=schemeCheckCopy(lang),plain=schemeCheckPlain(lang),base={...(analysisResults?.profile||{})};
     // Do not keep identifiers in a scheme-only profile even if supplied by
     // another caller. Only rule fields are ever consulted by checkEligibility.
     delete base.name;delete base.district;
-    let profile={...base};const skipped=new Set(),answered=new Set();
+    let profile={...base},tradeSelection=null;const skipped=new Set(),answered=new Set();
     const dialog=document.createElement('dialog');dialog.id='scheme-specific-check';dialog.className='scheme-specific-dialog';
     dialog.setAttribute('aria-labelledby','scheme-check-title');
     const header=document.createElement('div');header.className='scheme-check-header';
     const title=document.createElement('h2');title.id='scheme-check-title';title.textContent=copy.title+': '+(scheme.name[lang]||scheme.name.en);title.tabIndex=-1;
     const close=guideAudioButton(copy.close,copy.close,'scheme-check-close',closeSchemeEligibilityCheck);
-    const stop=guideAudioButton(copy.stop,copy.stop,'scheme-check-stop',()=>{cancelVoiceCapture();stopSpeech();});
+    const stop=guideAudioButton('■ '+copy.stop,copy.stop,'scheme-check-stop',()=>{cancelVoiceCapture();stopSpeech();stop.hidden=true;});
+    stop.hidden=true;
     header.append(title,stop,close);
     const info=document.createElement('p');info.textContent=copy.private;
     const reuse=document.createElement('p');reuse.textContent=analysisResults?.profile?copy.known:copy.noProfile;
@@ -106,13 +107,13 @@ function openSchemeEligibilityCheck(scheme,lang,trigger) {
         const mapped=lang==='ta'&&typeof TAMIL_PROMPT_AUDIO!=='undefined'&&TAMIL_PROMPT_AUDIO[text];
         const alternative=lang==='ta'&&fallback&&typeof TAMIL_PROMPT_AUDIO!=='undefined'&&TAMIL_PROMPT_AUDIO[fallback];
         playback.textContent='';
-        if(mapped||findVoiceForLang(lang))speakText(text,lang);
-        else if(alternative){speakText(fallback,lang);playback.textContent=copy.voiceSummary;}
+        if(mapped||findVoiceForLang(lang)){stop.hidden=false;speakText(text,lang,()=>{stop.hidden=true;});}
+        else if(alternative){stop.hidden=false;speakText(fallback,lang,()=>{stop.hidden=true;});playback.textContent=copy.voiceSummary;}
         else playback.textContent=copy.voiceUnavailable;
     };
     function render() {
         if(!current())return;
-        cancelVoiceCapture();stopSpeech();playback.textContent='';body.replaceChildren();
+        cancelVoiceCapture();stopSpeech();stop.hidden=true;playback.textContent='';body.replaceChildren();
         // Browse-only records cannot be approved, even if all known fields
         // happen to match. Do not solicit sensitive details without rules.
         const catalogOnly=scheme.browseOnly===true||scheme.discoveryOnly===true;
@@ -131,48 +132,92 @@ function openSchemeEligibilityCheck(scheme,lang,trigger) {
             // the criteria remain available and open on the final result.
             criteria.open=!field;
             if(field){
-                const cfg=schemeCheckConfig(field),original=src(field),control=original.cloneNode(true);
+                const cfg=schemeCheckConfig(field),original=src(field);
+                const pmv=scheme.id==='pm-vishwakarma';
+                const kind=pmv&&field==='pmvTrade'&&!tradeSelection?'trade':pmv&&field==='pmvFamilyClear'?'family':pmv&&field==='pmvLoanClear'?'loan':null;
+                const own=pmv&&field==='pmvTrade'&&!!tradeSelection;
+                const compound=SCHEME_CHECK_COMPOUND.has(field);
+                const control=kind?document.createElement('select'):original.cloneNode(true);
                 control.disabled=false;control.hidden=false;control.removeAttribute('required');control.removeAttribute('aria-describedby');control.id='scheme-check-answer';control.value='';
-                if (control.tagName==='SELECT') {
+                const option=(label,value)=>control.add(new Option(label,value));
+                if(kind){
+                    option(kind==='trade'?plain.choose:({en:'Choose an answer',ta:'பதிலைத் தேர்வு செய்யுங்கள்',hi:'उत्तर चुनें'})[lang],'');
+                    if(kind==='trade'){
+                        for(const trade of SCHEME_CHECK_TRADES)option(trade[tradeColumn(lang)],trade[0]);
+                        option(plain.none,'none');
+                    } else if(kind==='family'){option(plain.familyNo,'none');option(plain.familyYes,'any');}
+                    else if(kind==='loan'){option(plain.loanNone,'none');option(plain.loanRepaid,'repaid');option(plain.loanBlocked,'blocked');}
+                    option(plain.unsure,'unsure');
+                }else if(control.tagName==='SELECT'){
                     const blank=control.querySelector('option[value=""]');
                     if(blank)blank.textContent=({en:'Choose / not sure',ta:'தேர்வு செய் / உறுதியாகத் தெரியவில்லை',hi:'चुनें / निश्चित नहीं'})[lang]||'Choose / not sure';
-                    if(field==='state')for(const option of control.options)if(option.value){
-                        const stateKey=Object.keys(DIRECTORY_STATE_NAMES).find(key=>normalizeEligibilityState(key)===normalizeEligibilityState(option.value));
-                        if(stateKey)option.textContent=directoryLabel(DIRECTORY_STATE_NAMES[stateKey],lang);
+                    if(compound)for(const opt of control.options){
+                        if(opt.value==='yes')opt.textContent=plain.allYes;
+                        if(opt.value==='no')opt.textContent=plain.allNo;
+                    }
+                    if(field==='state')for(const opt of control.options)if(opt.value){
+                        const stateKey=Object.keys(DIRECTORY_STATE_NAMES).find(key=>normalizeEligibilityState(key)===normalizeEligibilityState(opt.value));
+                        if(stateKey)opt.textContent=directoryLabel(DIRECTORY_STATE_NAMES[stateKey],lang);
                     }
                 }
                 for(const el of [control,...control.querySelectorAll('*')])for(const attr of [...el.attributes])if(attr.name.startsWith('on'))el.removeAttribute(attr.name);
-                const question=field==='occupation'?copy.scope:(cfg.q?.[lang]||document.getElementById('label-'+cfg.id)?.textContent||guideCopy(lang).labels[field]||field);
+                const originalQuestion=cfg.q?.[lang]||document.getElementById('label-'+cfg.id)?.textContent||guideCopy(lang).labels[field]||field;
+                // Short topic headings help scanning; the exact qualification
+                // stays visible so a simple answer never relaxes the rule.
+                const question=kind==='trade'?plain.trade:kind==='family'?plain.family:kind==='loan'?plain.loan:own?plain.own:field==='occupation'?copy.scope:compound?plain.conditions:shortSchemeQuestion(field,lang)||originalQuestion;
+                const detail=kind==='trade'?plain.tradeNote:kind==='family'?plain.familyNote:kind==='loan'?plain.loanNote:own?plain.ownNote:compound?originalQuestion:question!==originalQuestion&&field!=='occupation'?originalQuestion:null;
                 const box=document.createElement('section');box.className='scheme-check-question';box.dataset.field=field;
+                if(kind)box.dataset.kind=kind;else if(own)box.dataset.kind='own';
+                const topic=document.createElement('p');topic.className='scheme-check-topic';topic.textContent=shortSchemeCriterion(field,lang);
                 const label=document.createElement('label');label.htmlFor=control.id;label.textContent=question;
                 const status=document.createElement('p');status.setAttribute('role','status');status.className='scheme-check-voice-status';
-                const buttons=document.createElement('div');buttons.className='followup-actions';
-                const listen=guideAudioButton(copy.listen,copy.listen,'scheme-check-listen',()=>speak(question,document.getElementById('label-'+cfg.id)?.textContent||''));
-                const microphone=guideAudioButton(copy.voice,copy.voice,'scheme-check-mic',()=>{
-                    if(activeVoiceCapture){cancelVoiceCapture();return;}
-                    status.textContent='';
+                const buttons=document.createElement('div');buttons.className='followup-actions scheme-check-actions';
+                const listen=guideAudioButton('🔊 '+copy.listen,copy.listen,'scheme-check-listen',()=>speak(question+(detail?' '+detail:''),kind||own?question:originalQuestion));
+                const microphone=guideAudioButton('🎤 '+copy.voice,copy.voice,'scheme-check-mic',()=>{
+                    if(activeVoiceCapture){cancelVoiceCapture();stop.hidden=true;return;}
+                    status.textContent='';stop.hidden=false;
                     captureVoice({onTranscript:transcript=>{
                         if(!current()||!control.isConnected)return;
-                        const value=schemeCheckParseVoice(field,transcript,control,lang);
+                        const value=kind?schemeCheckVoiceChoice(kind,transcript,control,lang):schemeCheckParseVoice(field,transcript,control,lang);
                         if(value==null||value===''){status.textContent=copy.invalid;return;}
                         control.value=String(value);
-                        status.textContent=schemeCheckAnswer(field,control)===null?copy.invalid:copy.reviewVoice;
+                        status.textContent=(kind?schemeCheckChoice(kind,control.value):schemeCheckAnswer(field,control))===null?copy.invalid:copy.reviewVoice;
                     },onFailure:reason=>{if(current()&&control.isConnected)status.textContent=voiceMessage(reason);},
-                    onFinish:()=>microphone.removeAttribute('aria-pressed')});
+                    onFinish:()=>{microphone.removeAttribute('aria-pressed');stop.hidden=true;}});
                     if(activeVoiceCapture)microphone.setAttribute('aria-pressed','true');
                 });
                 const confirm=guideAudioButton(copy.next,copy.next,'scheme-check-confirm',()=>{
+                    if(kind){
+                        const choice=schemeCheckChoice(kind,control.value);
+                        if(!choice){status.textContent=copy.invalid;return;}
+                        if(choice.skip){skipped.add(field);render();return;}
+                        if(choice.trade){tradeSelection=choice.trade;render();return;}
+                        profile={...profile,[cfg.key]:choice.value};answered.add(field);render();return;
+                    }
                     const value=schemeCheckAnswer(field,control);
                     if(value===null){status.textContent=copy.invalid;return;}
                     profile={...profile,[cfg.key]:value};answered.add(field);render();
                 });
                 const skip=guideAudioButton(copy.skip,copy.skip,'scheme-check-skip',()=>{skipped.add(field);render();});
                 control.addEventListener('change',cancelVoiceCapture);control.addEventListener('input',cancelVoiceCapture);
-                buttons.append(listen,microphone,confirm,skip);box.append(label,control,status,buttons);body.appendChild(box);
+                buttons.append(listen,microphone,confirm,skip);box.append(topic,label);
+                if(own&&tradeSelection){const selected=document.createElement('p');selected.className='scheme-check-trade-selected';selected.textContent=SCHEME_CHECK_TRADES.find(x=>x[0]===tradeSelection)?.[tradeColumn(lang)]||'';box.appendChild(selected);}
+                if(detail){const hint=document.createElement('p');hint.className='scheme-check-question-hint';hint.textContent=detail;box.appendChild(hint);}
+                if(kind==='trade'){const source=document.createElement('a');source.href=SCHEME_CHECK_TRADE_SOURCE;source.target='_blank';source.rel='noopener noreferrer';source.textContent=plain.tradeSource;box.appendChild(source);}
+                box.append(control,status,buttons);body.appendChild(box);
             }
-            body.appendChild(criteria);
-            body.appendChild(guideAudioButton(copy.read,copy.read,'scheme-check-read',()=>speak([copy[outcome],explanation.textContent,copy.finish].join('. '),[copy[outcome],copy.finish].join('. '))));
-            if(answered.size||skipped.size)body.appendChild(guideAudioButton(copy.reset,copy.reset,'scheme-check-reset',()=>{profile={...base};answered.clear();skipped.clear();render();}));
+            const summary=document.createElement('section');summary.className='scheme-check-summary';
+            const summaryTitle=document.createElement('h3');summaryTitle.textContent=plain.summary;summary.appendChild(summaryTitle);
+            const list=document.createElement('ul');
+            for(const row of schemeCheckCompactSummary(result,lang)){
+                const item=document.createElement('li');item.dataset.status=row.status;
+                const label=document.createElement('span');label.textContent=row.name+(row.field==='pmvTrade'&&tradeSelection?' ('+(SCHEME_CHECK_TRADES.find(t=>t[0]===tradeSelection)?.[tradeColumn(lang)]||'')+')':'');
+                const badge=document.createElement('strong');badge.textContent=row.text;item.append(label,badge);list.appendChild(item);
+            }
+            summary.appendChild(list);body.appendChild(summary);
+            criteria.querySelector('summary').textContent=plain.criteria;criteria.open=!field;body.appendChild(criteria);
+            if(!field)body.appendChild(guideAudioButton('🔊 '+copy.read,copy.read,'scheme-check-read',()=>speak([copy[outcome],explanation.textContent,copy.finish].join('. '),[copy[outcome],copy.finish].join('. '))));
+            if(answered.size||skipped.size||tradeSelection)body.appendChild(guideAudioButton(copy.reset,copy.reset,'scheme-check-reset',()=>{profile={...base};tradeSelection=null;answered.clear();skipped.clear();render();}));
         } else body.appendChild(guideAudioButton(copy.read,copy.read,'scheme-check-read',()=>speak([copy.catalog,copy.finish].join('. '))));
         const disclaimer=document.createElement('p');disclaimer.className='guide-helper';disclaimer.textContent=copy.finish;body.appendChild(disclaimer);
         // Retrieve reviewed passages locally using the existing index; do not

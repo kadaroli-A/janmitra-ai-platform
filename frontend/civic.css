@@ -364,3 +364,21 @@ html { scroll-behavior: auto; }
 .scheme-specific-catalog { margin-block: 1rem; text-align: start; }
 .scheme-specific-catalog > summary { font-weight: 600; cursor: pointer; padding: .65rem; border-radius: .5rem; background: #e5f1e6; }
 .scheme-specific-check-button { margin: .4rem 0; }
+.scheme-check-stop[hidden] { display:none!important; }
+.scheme-check-topic { font-size:.78rem; color:#45604b; font-weight:700; margin:0 0 .25rem; }
+.scheme-check-question-hint { font-size:.92rem; margin:.3rem 0 .6rem; }
+.scheme-check-question > a { display:block; margin:.25rem 0 .5rem; color:#13532c; text-decoration:underline; }
+.scheme-check-trade-selected { font-weight:700; color:#235b38; }
+.scheme-check-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; margin-top:.45rem; }
+.scheme-check-actions button { margin:0; overflow-wrap:anywhere; padding:.6rem .5rem; }
+.scheme-check-actions .scheme-check-confirm { color:#fff; background:#175b38; border:1px solid #175b38; font-weight:700; }
+.scheme-check-actions .scheme-check-skip { color:#365442; background:transparent; border:1px solid #b3c7b7; }
+.scheme-check-summary { margin:.75rem 0; padding:.65rem; background:#fff; border:1px solid #c2d4c5; border-radius:.6rem; }
+.scheme-check-summary h3 { margin:0 0 .4rem; }
+.scheme-check-summary ul { list-style:none; padding:0; margin:0; }
+.scheme-check-summary li { display:flex; align-items:start; justify-content:space-between; gap:.6rem; padding:.45rem 0; border-top:1px solid #dce5dd; }
+.scheme-check-summary li span { flex:1; overflow-wrap:anywhere; }
+.scheme-check-summary li strong { font-size:.82rem; border-radius:.3rem; padding:.2rem .34rem; max-width:52%; text-align:end; color:#4b5d50; background:#edf0ed; }
+.scheme-check-summary li[data-status=matched] strong { color:#145332; background:#e4f2e7; }
+.scheme-check-summary li[data-status=not_matched] strong { color:#772c23; background:#f9e9e6; }
+.scheme-check-summary li[data-status=official_check] strong,.scheme-check-summary li[data-status=missing] strong { color:#694a14; background:#fff5da; }

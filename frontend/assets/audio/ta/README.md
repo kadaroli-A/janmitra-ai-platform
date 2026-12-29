@@ -19,3 +19,8 @@ Tamil Google medium model and license noted above. The new default and Voice A
 clips use speaker 1; Voice B uses speaker 2. Existing default clips are unchanged.
 These recordings read a summary without asserting government approval; full
 dynamic explanations use a matching device voice when available.
+
+Plain-language scheme-specific update: four additional Tamil recordings explain
+the official trade picker, independent current work, family restrictions and
+prior government credit choices. Generated with the same pinned Piper model,
+speaker 1 (default/A) and speaker 2 (B); no paid TTS or model call.
