@@ -274,14 +274,16 @@ body {
     body:has(#citizen-print-sheet) > *:not(#citizen-print-sheet) { display: none !important; }
     body:has(#citizen-print-sheet) { background: white !important; color: black !important; overflow: visible !important; min-height: 0 !important; }
     #citizen-print-sheet { display: block !important; color: black !important; background: white !important;
-        font-family: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', system-ui, sans-serif; font-size: 11pt; line-height: 1.6; padding: 0; }
-    #citizen-print-sheet h1 { font-size: 20pt; margin-bottom: .6em; }
-    #citizen-print-sheet h2 { font-size: 16pt; margin-bottom: .6em; }
-    #citizen-print-sheet h3 { font-size: 13pt; margin-top: 1em; break-after: avoid; }
+        font-family: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', system-ui, sans-serif; font-size: 11pt; line-height: 1.4; padding: 0; }
+    #citizen-print-sheet h1 { font-size: 20pt; margin-bottom: .4em; break-after: avoid; }
+    #citizen-print-sheet h2 { font-size: 16pt; margin-bottom: .4em; break-after: avoid; }
+    #citizen-print-sheet h3 { font-size: 13pt; margin-top: .7em; break-after: avoid; }
     #citizen-print-sheet ul, #citizen-print-sheet ol { padding-left: 1.5em; }
-    #citizen-print-sheet li { margin-bottom: .5em; break-inside: avoid; }
+    #citizen-print-sheet li { margin-bottom: .25em; break-inside: avoid; }
+    #citizen-print-sheet p { margin: .2em 0; orphans: 2; widows: 2; break-inside: avoid; }
+    #citizen-print-sheet .print-source-link { break-inside: avoid; }
     #citizen-print-sheet a { color: black; overflow-wrap: anywhere; }
-    @page { margin: 16mm; }
+    @page { margin: 14mm; }
 }
 .chatbot-official-link { display: inline-block; color: #126044; text-decoration: underline; padding-top: .3rem; }
 

@@ -436,7 +436,7 @@ async function printApplicationChecklist(scheme,result,lang){
     add('h3',resultCopy(lang).apply);
     const steps=document.createElement('ol');facts.apply.forEach(step=>{const li=document.createElement('li');li.textContent=step;steps.append(li);});sheet.append(steps);
     for(const url of [...new Set([facts.website,facts.source,facts.documentSource].filter(Boolean))]){
-        const p=add('p',copy.source+': '); const link=document.createElement('a');link.href=url;link.textContent=url;p.append(link);
+        const p=add('p',copy.source+': '); p.className='print-source-link'; const link=document.createElement('a');link.href=url;link.textContent=url;p.append(link);
     }
     document.body.append(sheet);stopSpeech();
     // The sheet is hidden on screen. Explicitly request its embedded

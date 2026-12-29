@@ -164,4 +164,25 @@ with sync_playwright() as p:
     assert "आवेदन कैसे करें" in page.evaluate("localSchemeAnswer('कैसे आवेदन करें','hi')")
     assert not errors,errors
     print("PASS: Tamil context and PDF generation; Hindi contextual answer")
+    # A long, category-specific checklist must retain the entire set of source
+    # links without splitting a URL between printed pages. Use actual A4 PDFs.
+    import tempfile, re
+    for lang in ("en","ta","hi"):
+        page.emulate_media(media="screen")
+        page.evaluate("""lang=>{selectLanguage(lang);window.printInvoked=false;
+          const s=VERIFIED_SCHEMES['rj-palanhar'],r=checkEligibility({age:40,state:'Rajasthan',occupation:'other'},s,lang);
+          return printApplicationChecklist(s,r,lang)}""",lang)
+        page.wait_for_function("window.printInvoked===true")
+        page.emulate_media(media="print")
+        assert page.locator(".print-source-link").count()==3
+        assert page.locator(".print-source-link").first.evaluate("el=>getComputedStyle(el).breakInside")=="avoid"
+        with tempfile.TemporaryDirectory() as folder:
+            path=folder+"/check.pdf"
+            data=page.pdf(path=path,format="A4")
+            assert data.startswith(b"%PDF") and len(data)>1000
+            if shutil.which("pdfinfo"):
+                info=subprocess.check_output(["pdfinfo",path],text=True)
+                assert re.search(r"^Pages:\s+1\s*$",info,re.M),info
+    page.emulate_media(media="screen")
+    print("PASS: one-page A4 Palanhar forms in English, Tamil, Hindi; source links cannot split across pages")
     browser.close()
