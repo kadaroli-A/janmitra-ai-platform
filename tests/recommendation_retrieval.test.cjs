@@ -332,3 +332,21 @@ test('ADW scholarships retain distinct documents, current law notice and conserv
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-law-judge").summary.en'),/30 selected/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-law-conflict").summary.en'),/15 selected.*30 recent graduates/);
 });
+
+test('disability maintenance, caregiver, air-bed, education and reader guidance remains distinct and conservative',()=>{
+ const ids=['tn-disability-maintenance','tn-high-support-caregiver','tn-air-bed-support','tn-disability-student-scholarship','tn-visual-reader-allowance'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(rows.length>=4,id);
+  assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+ }
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-disability-maintenance-conflict").summary.en'),/inclusive thresholds/);
+ assert.match(read('SCHEME_GUIDES["tn-disability-maintenance"].documents.en.join(" ")'),/joint bank passbook/);
+ assert.match(read('SCHEME_GUIDES["tn-high-support-caregiver"].documents.en.join(" ")'),/assessment board recommendation/);
+ assert.match(read('SCHEME_GUIDES["tn-air-bed-support"].documents.en.join(" ")'),/Board membership/);
+ assert.match(read('SCHEME_GUIDES["tn-disability-student-scholarship"].apply.en.join(" ")'),/31 Jan 2027.*other districts/);
+ assert.match(read('SCHEME_GUIDES["tn-visual-reader-allowance"].documents.en.join(" ")'),/person who reads lessons/);
+ assert.match(read('SCHEME_GUIDES["tn-visual-reader-allowance"].apply.en.join(" ")'),/separate deadline/);
+ assert.doesNotMatch(read('SCHEME_GUIDES["tn-visual-reader-allowance"].apply.en.join(" ")'),/e-Sevai/);
+});

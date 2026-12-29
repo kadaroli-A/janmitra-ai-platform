@@ -3060,3 +3060,204 @@ SCHEME_GUIDES["tn-adw-phd"] = {
     ]
   }
 };
+
+SCHEME_GUIDES["tn-disability-maintenance"] = {
+  "sourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "documentsSourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "documentsSourceSection": "Erode rows 2–6, category-specific",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Disability identity card or UDID; intellectual disability route requires government doctor disability certificate",
+      "Passport photo, Aadhaar and ration card",
+      "For intellectual disability, parent/person joint bank passbook; other listed categories use savings passbook",
+      "Ask officer about existing revenue disability allowance and exact certified threshold"
+    ],
+    "ta": [
+      "மாற்றுத்திறன் அட்டை/UDID; அறிவுசார் குறைபாட்டிற்கு அரசு மருத்துவர் சான்று",
+      "பாஸ்போர்ட் படம், ஆதார், குடும்ப அட்டை",
+      "அறிவுசார் குறைபாட்டிற்கு பெற்றோர்/மாற்றுத்திறனாளி இணை வங்கி புத்தகம்; பிற பிரிவுக்கு சேமிப்பு புத்தகம்",
+      "ஏற்கெனவே வருவாய்த்துறை உதவி, சான்று சதவீதம் மாவட்டத்தில் உறுதி"
+    ],
+    "hi": [
+      "दिव्यांग ID/UDID; बौद्धिक श्रेणी के लिए सरकारी चिकित्सक प्रमाण",
+      "पासपोर्ट फोटो, आधार, राशन",
+      "बौद्धिक श्रेणी में अभिभावक/व्यक्ति संयुक्त पासबुक; अन्य सूचीबद्ध श्रेणियों में बचत पासबुक",
+      "मौजूदा राजस्व भत्ता और सही प्रमाणित प्रतिशत अधिकारी से जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Check disability type, assessed percentage and overlap rules with district welfare office.",
+      "Submit the correct category through e-Sevai; district officer verifies and arranges DBT if approved."
+    ],
+    "ta": [
+      "வகை, மதிப்பீட்டுச் சதவீதம், இரட்டைப் பயன் விதியை மாவட்டத்தில் உறுதி.",
+      "உரிய பிரிவில் இ-சேவை மூலம் விண்ணப்பிக்கவும்; மாவட்டம் சரிபார்த்து ஒப்புதல் கிடைத்தால் DBT."
+    ],
+    "hi": [
+      "जिला कार्यालय से प्रकार, प्रतिशत और दोहरे लाभ नियम जाँचें।",
+      "ई-सेवई में उचित श्रेणी जमा करें; जिला जाँच के बाद पात्र DBT।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-high-support-caregiver"] = {
+  "sourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "documentsSourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "documentsSourceSection": "Erode high support row 7; assessment board",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Disability ID and passport photograph",
+      "Aadhaar and ration card; savings bank passbook",
+      "Confirm medical team/assessment board recommendation for a helper and current maintenance allowance proof"
+    ],
+    "ta": [
+      "மாற்றுத்திறன் அட்டை, படம்",
+      "ஆதார், குடும்ப அட்டை, சேமிப்பு வங்கி புத்தகம்",
+      "ஒரு உதவியாளர் மருத்துவ/மதிப்பீட்டுக் குழு பரிந்துரை, நடப்பு பராமரிப்பு உதவி ஆதாரம் உறுதி"
+    ],
+    "hi": [
+      "दिव्यांग ID और फोटो",
+      "आधार, राशन कार्ड, बचत पासबुक",
+      "सहायक हेतु चिकित्सा/आकलन बोर्ड अनुशंसा तथा मौजूदा भत्ता प्रमाण की पुष्टि"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Contact your District Differently Abled Welfare Officer for assessment and current eligibility.",
+      "Submit prescribed form and evidence in person; Erode lists offline submission."
+    ],
+    "ta": [
+      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலரை மதிப்பீடு/தகுதிக்காக அணுகவும்.",
+      "உரிய படிவம்/ஆதாரத்தை நேரில் சமர்ப்பிக்கவும்; ஈரோட்டில் நேரடி வழி."
+    ],
+    "hi": [
+      "आकलन व पात्रता हेतु जिला अधिकारी से संपर्क करें।",
+      "फॉर्म व प्रमाण सीधे कार्यालय में दें; ईरोड में ऑफलाइन मार्ग।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-air-bed-support"] = {
+  "sourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "documentsSourceUrl": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+  "documentsSourceSection": "Erode air bed row 38",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "National disability identity card / UDID",
+      "Differently Abled Welfare Board membership ID",
+      "Ration card and Aadhaar copies"
+    ],
+    "ta": [
+      "தேசிய மாற்றுத்திறன் அட்டை/UDID",
+      "மாற்றுத்திறனாளிகள் நல வாரிய உறுப்பினர் அட்டை",
+      "குடும்ப அட்டை, ஆதார் நகல்"
+    ],
+    "hi": [
+      "राष्ट्रीय दिव्यांग ID/UDID",
+      "दिव्यांग कल्याण बोर्ड सदस्यता ID",
+      "राशन कार्ड और आधार प्रतियाँ"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Confirm spinal cord injury and bedridden status with your district welfare office.",
+      "Collect and submit the prescribed air-bed assistance form at the district office."
+    ],
+    "ta": [
+      "முதுகுத்தண்டு காயம் மற்றும் படுத்த படுக்கையான நிலையை அலுவலகத்தில் உறுதி.",
+      "மாவட்ட அலுவலகத்தில் ஏர் பெட் உதவிப் படிவம் பெற்று சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "जिला कार्यालय से रीढ़ की चोट व बिस्तर पर निर्भर स्थिति की पुष्टि।",
+      "जिला कार्यालय में एयर बेड सहायता फॉर्म लेकर जमा करें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-disability-student-scholarship"] = {
+  "sourceUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+  "documentsSourceUrl": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+  "documentsSourceSection": "Cuddalore 7 Aug 2026 notice",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "National disability ID all pages with medical certificate and UDID",
+      "2026–27 institution bonafide certificate",
+      "Previous annual pass marksheet for students above class 9",
+      "Family card, Aadhaar and bank passbook for official application"
+    ],
+    "ta": [
+      "தேசிய மாற்றுத்திறன் அட்டை அனைத்து பக்கங்கள், மருத்துவச் சான்று, UDID",
+      "2026–27 பயிலும் சான்று",
+      "9ஆம் வகுப்புக்கு மேல் முந்தைய ஆண்டு தேர்ச்சி மதிப்பெண்",
+      "அரசு விண்ணப்பத்திற்கான குடும்ப அட்டை, ஆதார், வங்கி புத்தகம்"
+    ],
+    "hi": [
+      "राष्ट्रीय दिव्यांग ID सभी पृष्ठ, चिकित्सा प्रमाण, UDID",
+      "2026–27 संस्था बोनाफाइड",
+      "कक्षा 9 से ऊपर पिछली वार्षिक उत्तीर्ण अंकतालिका",
+      "सरकारी आवेदन हेतु परिवार कार्ड, आधार, बैंक पासबुक"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Confirm class/course and district intake with the institution or district office.",
+      "Cuddalore: apply by 31 Jan 2027 through e-Sevai centre or the state portal linked in notice; other districts confirm dates."
+    ],
+    "ta": [
+      "படிப்பு/மாவட்ட நடப்பு காலத்தை நிறுவனம்/அலுவலகத்தில் உறுதி.",
+      "கடலூர்: 31 ஜனவரி 2027க்குள் இ-சேவை/அறிவிப்பின் அரசு தளம்; பிற மாவட்ட தேதி உறுதி."
+    ],
+    "hi": [
+      "संस्थान/जिला कार्यालय से श्रेणी और आवेदन अवधि जाँचें।",
+      "कुड्डालोर: 31 जनवरी 2027 तक ई-सेवई/सूचना के सरकारी पोर्टल; अन्य जिले तारीख जाँचें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-visual-reader-allowance"] = {
+  "sourceUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+  "documentsSourceUrl": "https://www.scd.tn.gov.in/pdf/schemes/pdf/READERS%20ALLOWANCE%20TO%20VISUALLY%20IMPAIRED%20PERSONS.pdf#page=1",
+  "documentsSourceSection": "Commissionerate reader allowance scheme 11; district submission in Cuddalore notice",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Certificate from the person who reads lessons",
+      "Certificate from head of institution",
+      "National disability identity card; marks from previous qualifying exam"
+    ],
+    "ta": [
+      "பாடம் வாசிக்கும் வாசிப்பாளரின் சான்று",
+      "கல்வி நிறுவனத் தலைவர் சான்று",
+      "தேசிய மாற்றுத்திறன் அட்டை, முந்தைய தகுதித் தேர்வு மதிப்பெண்"
+    ],
+    "hi": [
+      "पाठ पढ़ने वाले रीडर का प्रमाण",
+      "संस्थान प्रमुख प्रमाण",
+      "राष्ट्रीय दिव्यांग ID, पिछली अर्हता परीक्षा अंक"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Collect reader allowance form from District Differently Abled Welfare Office and confirm separate deadline.",
+      "Cuddalore: submit the completed reader form and supporting certificates in person at district office."
+    ],
+    "ta": [
+      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் வாசிப்பாளர் படிவம் பெற்று தனி கடைசி தேதி உறுதி.",
+      "கடலூர்: வாசிப்பாளர் படிவம்/சான்றுகளை மாவட்ட அலுவலகத்தில் நேரில் சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "जिला कार्यालय से रीडर भत्ता फॉर्म लें और अलग अंतिम तिथि जाँचें।",
+      "कुड्डालोर: पूरा रीडर फॉर्म व प्रमाण जिला कार्यालय में सीधे दें।"
+    ]
+  }
+};

@@ -3234,30 +3234,42 @@ const SCHEME_EXPANSION = [
     "hi": "तमिलनाडु दिव्यांग रखरखाव भत्ता"
   },
   "description": {
-    "en": "State 2025–26 policy confirms ₹2,000/month, no income ceiling, for eligible certified categories; intellectual disability/autism/muscular dystrophy/leprosy/Parkinson/spinal injury/MS at applicable ≥40% category thresholds or severe disability ≥75%. Confirm exact certification and overlap rules with district office.",
-    "ta": "2025–26 மாநிலக் கொள்கைப்படி தகுதியான சான்றளிக்கப்பட்ட மாற்றுத்திறன் வகைகளுக்கு மாதம் ₹2,000, வருமான உச்சவரம்பில்லை. குறிப்பிட்ட 40% அல்லது 75% வரம்புகள் வகைப்படி பொருந்தும்; மாவட்ட அலுவலகத்தில் சான்று மற்றும் இரட்டைப் பயன் விதிகளை உறுதிசெய்யுங்கள்.",
-    "hi": "2025–26 राज्य नीति के अनुसार पात्र प्रमाणित दिव्यांग श्रेणियों को ₹2,000/माह, आय सीमा नहीं। लागू श्रेणी में ≥40% या गंभीर दिव्यांगता में ≥75% सीमा; जिला कार्यालय से प्रमाणन व दोहरे लाभ नियम जाँचें."
+    "en": "₹2,000/month with medical certification; no income ceiling. State table uses ≥40% for named categories, ≥75% severe disability; Erode wording differs at the boundary. Confirm overlap and type with district.",
+    "ta": "மாதம் ₹2,000; மருத்துவச் சான்று; வருமான வரம்பில்லை. மாநிலம் குறிப்பிட்ட பிரிவுக்கு ≥40%, கடுமைக்கு ≥75%; ஈரோடு வரம்பு சொற்றொடர் வேறுபடும். மாவட்டத்தில் உறுதி.",
+    "hi": "₹2,000 मासिक, चिकित्सा प्रमाण, आय सीमा नहीं। राज्य में निर्दिष्ट श्रेणी ≥40%, गंभीर ≥75%; ईरोड में सीमा शब्द अलग। जिला पुष्टि।"
   },
   "apply": {
     "en": [
-      "Apply through e-Sevai for the appropriate maintenance-allowance category; District Differently Abled Welfare Officer scrutinizes documents and confirms DBT, including whether a revenue disability allowance can be combined."
+      "Check disability type, assessed percentage and overlap rules with district welfare office.",
+      "Submit the correct category through e-Sevai; district officer verifies and arranges DBT if approved."
     ],
     "ta": [
-      "பொருந்தும் பராமரிப்பு உதவித்தொகை வகையில் இ-சேவை மூலம் விண்ணப்பிக்கவும். மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலர் ஆவணங்களைச் சரிபார்த்து பணப்பரிமாற்றம் மற்றும் வருவாய்த்துறை உதவி இரட்டைப் பயன் விதிகளை உறுதிசெய்வார்."
+      "வகை, மதிப்பீட்டுச் சதவீதம், இரட்டைப் பயன் விதியை மாவட்டத்தில் உறுதி.",
+      "உரிய பிரிவில் இ-சேவை மூலம் விண்ணப்பிக்கவும்; மாவட்டம் சரிபார்த்து ஒப்புதல் கிடைத்தால் DBT."
     ],
     "hi": [
-      "ई-सेवई में उचित रखरखाव भत्ता श्रेणी में आवेदन करें। जिला दिव्यांग कल्याण अधिकारी दस्तावेज़ों और DBT तथा राजस्व दिव्यांग भत्ते के साथ लाभ नियमों की समीक्षा करते हैं."
+      "जिला कार्यालय से प्रकार, प्रतिशत और दोहरे लाभ नियम जाँचें।",
+      "ई-सेवई में उचित श्रेणी जमा करें; जिला जाँच के बाद पात्र DBT।"
     ]
   },
   "documents": {
     "en": [
-      "Certified disability identity/assessment, photograph, ration card, prescribed official Aadhaar and bank proof; ask district about current form and overlap rule. Never enter IDs here."
+      "Disability identity card or UDID; intellectual disability route requires government doctor disability certificate",
+      "Passport photo, Aadhaar and ration card",
+      "For intellectual disability, parent/person joint bank passbook; other listed categories use savings passbook",
+      "Ask officer about existing revenue disability allowance and exact certified threshold"
     ],
     "ta": [
-      "மாற்றுத்திறன் அடையாள/மதிப்பீட்டுச் சான்று, புகைப்படம், குடும்ப அட்டை, அரசு விண்ணப்பத்திற்கான ஆதார்/வங்கிச் சான்று; நடப்பு படிவம் மாவட்டத்தில் கேளுங்கள். இங்கு அடையாள எண்கள் வேண்டாம்."
+      "மாற்றுத்திறன் அட்டை/UDID; அறிவுசார் குறைபாட்டிற்கு அரசு மருத்துவர் சான்று",
+      "பாஸ்போர்ட் படம், ஆதார், குடும்ப அட்டை",
+      "அறிவுசார் குறைபாட்டிற்கு பெற்றோர்/மாற்றுத்திறனாளி இணை வங்கி புத்தகம்; பிற பிரிவுக்கு சேமிப்பு புத்தகம்",
+      "ஏற்கெனவே வருவாய்த்துறை உதவி, சான்று சதவீதம் மாவட்டத்தில் உறுதி"
     ],
     "hi": [
-      "दिव्यांग पहचान/मूल्यांकन, फोटो, राशन कार्ड, आधिकारिक आधार व बैंक प्रमाण; जिला से वर्तमान फॉर्म और दोहरे लाभ नियम पूछें। यहाँ आईडी न डालें."
+      "दिव्यांग ID/UDID; बौद्धिक श्रेणी के लिए सरकारी चिकित्सक प्रमाण",
+      "पासपोर्ट फोटो, आधार, राशन",
+      "बौद्धिक श्रेणी में अभिभावक/व्यक्ति संयुक्त पासबुक; अन्य सूचीबद्ध श्रेणियों में बचत पासबुक",
+      "मौजूदा राजस्व भत्ता और सही प्रमाणित प्रतिशत अधिकारी से जाँचें"
     ]
   },
   "verification": {
@@ -3265,7 +3277,7 @@ const SCHEME_EXPANSION = [
     "ta": "சான்றளிக்கப்பட்ட மாற்றுத்திறன் வகை/சதவீதம், பிற உதவி விதிகள்",
     "hi": "प्रमाणित दिव्यांग श्रेणी/प्रतिशत और अन्य भत्ते"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-high-support-caregiver",
@@ -3283,30 +3295,39 @@ const SCHEME_EXPANSION = [
     "hi": "उच्च सहायता आवश्यकता देखभालकर्ता भत्ता"
   },
   "description": {
-    "en": "₹1,000/month assistance for eligible high-support-needs persons requiring daily support, subject to an authorized assessment board recommendation and district rules.",
-    "ta": "தினசரி உதவி தேவைப்படும் தகுதியான உயர் உதவித் தேவையுள்ள மாற்றுத்திறனாளிகளுக்கு மாதம் ₹1,000; அங்கீகரிக்கப்பட்ட மதிப்பீட்டுக் குழு பரிந்துரை, மாவட்ட விதிகள்.",
-    "hi": "रोज़मर्रा की सहायता की जरूरत वाले पात्र उच्च सहायता आवश्यकता व्यक्तियों को ₹1,000/माह; अधिकृत बोर्ड आकलन और जिला नियम."
+    "en": "₹1,000/month for eligible caregiver of assessed high-support-needs person. Erode also specifies current ₹2,000 maintenance and medical recommendation for a helper.",
+    "ta": "மதிப்பீடு செய்யப்பட்ட உயர் உதவித் தேவை பராமரிப்பாளருக்கு மாதம் ₹1,000. ஈரோடு நடப்பு ₹2,000 பராமரிப்பு, மருத்துவ உதவியாளர் பரிந்துரை குறிப்பிடுகிறது.",
+    "hi": "आकलित उच्च सहायता आवश्यकता देखभालकर्ता हेतु ₹1,000 मासिक। ईरोड वर्तमान ₹2,000 रखरखाव व सहायक चिकित्सा अनुशंसा भी निर्दिष्ट करता है।"
   },
   "apply": {
     "en": [
-      "Contact District Differently Abled Welfare Officer offline. Obtain certified assessment and ask if maintenance allowance proof is required in your district; submit prescribed form and supporting evidence."
+      "Contact your District Differently Abled Welfare Officer for assessment and current eligibility.",
+      "Submit prescribed form and evidence in person; Erode lists offline submission."
     ],
     "ta": [
-      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தை நேரில் அணுகி அங்கீகரிக்கப்பட்ட மதிப்பீடு மற்றும் மாவட்டத்தில் பராமரிப்பு உதவிச் சான்று தேவையா கேட்டு படிவத்துடன் சமர்ப்பிக்கவும்."
+      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலரை மதிப்பீடு/தகுதிக்காக அணுகவும்.",
+      "உரிய படிவம்/ஆதாரத்தை நேரில் சமர்ப்பிக்கவும்; ஈரோட்டில் நேரடி வழி."
     ],
     "hi": [
-      "जिला दिव्यांग कल्याण अधिकारी से ऑफ़लाइन मिलें। प्रमाणित आकलन और आपके जिले में रखरखाव भत्ता प्रमाण की आवश्यकता जाँचें, फिर फॉर्म दें."
+      "आकलन व पात्रता हेतु जिला अधिकारी से संपर्क करें।",
+      "फॉर्म व प्रमाण सीधे कार्यालय में दें; ईरोड में ऑफलाइन मार्ग।"
     ]
   },
   "documents": {
     "en": [
-      "Assessment board recommendation, disability ID/UDID, photo, ration card, prescribed official identity/account proof and maintenance receipt where required."
+      "Disability ID and passport photograph",
+      "Aadhaar and ration card; savings bank passbook",
+      "Confirm medical team/assessment board recommendation for a helper and current maintenance allowance proof"
     ],
     "ta": [
-      "மதிப்பீட்டுக் குழு பரிந்துரை, மாற்றுத்திறன்/UDID அட்டை, புகைப்படம், குடும்ப அட்டை, அரசு அடையாள/வங்கிச் சான்று, தேவையெனில் பராமரிப்பு ரசீது."
+      "மாற்றுத்திறன் அட்டை, படம்",
+      "ஆதார், குடும்ப அட்டை, சேமிப்பு வங்கி புத்தகம்",
+      "ஒரு உதவியாளர் மருத்துவ/மதிப்பீட்டுக் குழு பரிந்துரை, நடப்பு பராமரிப்பு உதவி ஆதாரம் உறுதி"
     ],
     "hi": [
-      "आकलन बोर्ड अनुशंसा, दिव्यांग ID/UDID, फोटो, राशन कार्ड, आधिकारिक पहचान/खाता प्रमाण और जहाँ जरूरी रखरखाव रसीद."
+      "दिव्यांग ID और फोटो",
+      "आधार, राशन कार्ड, बचत पासबुक",
+      "सहायक हेतु चिकित्सा/आकलन बोर्ड अनुशंसा तथा मौजूदा भत्ता प्रमाण की पुष्टि"
     ]
   },
   "verification": {
@@ -3314,7 +3335,7 @@ const SCHEME_EXPANSION = [
     "ta": "உயர் உதவி தேவை மதிப்பீடு, பராமரிப்பு, மாவட்ட சரிபார்ப்பு",
     "hi": "उच्च सहायता आकलन, देखभाल की जरूरत और जिला सत्यापन"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-air-bed-support",
@@ -3338,24 +3359,33 @@ const SCHEME_EXPANSION = [
   },
   "apply": {
     "en": [
-      "Ask the District Differently Abled Welfare Officer in person or through an authorized caregiver for the air bed application and latest district allocation. Submit evidence and wait for official decision."
+      "Confirm spinal cord injury and bedridden status with your district welfare office.",
+      "Collect and submit the prescribed air-bed assistance form at the district office."
     ],
     "ta": [
-      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலரிடம் நேரில் அல்லது அங்கீகரிக்கப்பட்ட பராமரிப்பாளர் மூலம் ஏர் பெட் படிவம், ஒதுக்கீடு கேட்டு ஆவணத்துடன் சமர்ப்பிக்கவும்."
+      "முதுகுத்தண்டு காயம் மற்றும் படுத்த படுக்கையான நிலையை அலுவலகத்தில் உறுதி.",
+      "மாவட்ட அலுவலகத்தில் ஏர் பெட் உதவிப் படிவம் பெற்று சமர்ப்பிக்கவும்."
     ],
     "hi": [
-      "जिला दिव्यांग कल्याण अधिकारी से स्वयं या अधिकृत देखभालकर्ता के माध्यम से एयर बेड फॉर्म और जिला आवंटन पूछें; प्रमाण जमा करके निर्णय की प्रतीक्षा करें."
+      "जिला कार्यालय से रीढ़ की चोट व बिस्तर पर निर्भर स्थिति की पुष्टि।",
+      "जिला कार्यालय में एयर बेड सहायता फॉर्म लेकर जमा करें।"
     ]
   },
   "documents": {
     "en": [
-      "UDID, disability welfare board membership card, family card and official Aadhaar proof as applicable. Confirm the clinical evidence checklist with the district officer."
+      "National disability identity card / UDID",
+      "Differently Abled Welfare Board membership ID",
+      "Ration card and Aadhaar copies"
     ],
     "ta": [
-      "UDID, நல வாரிய உறுப்பினர் அட்டை, குடும்ப அட்டை, அரசு ஆதார் சான்று; மருத்துவ ஆவணப் பட்டியலை மாவட்ட அலுவலகத்தில் கேளுங்கள்."
+      "தேசிய மாற்றுத்திறன் அட்டை/UDID",
+      "மாற்றுத்திறனாளிகள் நல வாரிய உறுப்பினர் அட்டை",
+      "குடும்ப அட்டை, ஆதார் நகல்"
     ],
     "hi": [
-      "UDID, कल्याण बोर्ड सदस्यता कार्ड, परिवार कार्ड और लागू आधिकारिक आधार प्रमाण; चिकित्सा प्रमाण की सूची जिला कार्यालय से लें."
+      "राष्ट्रीय दिव्यांग ID/UDID",
+      "दिव्यांग कल्याण बोर्ड सदस्यता ID",
+      "राशन कार्ड और आधार प्रतियाँ"
     ]
   },
   "verification": {
@@ -3363,7 +3393,7 @@ const SCHEME_EXPANSION = [
     "ta": "படுக்கை நிலை, முதுகுத் தண்டு காயம், UDID, உறுப்பினர்",
     "hi": "बिस्तर पर निर्भरता, रीढ़ की चोट, UDID और सदस्यता"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-innuyir-kaappom-48",
@@ -3677,8 +3707,8 @@ const SCHEME_EXPANSION = [
   },
   "browseOnly": true,
   "officialUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
-  "statusSourceUrl": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=49",
-  "documentsSourceUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+  "statusSourceUrl": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+  "documentsSourceUrl": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
   "aliases": [],
   "name": {
     "en": "Tamil Nadu State Scholarship for Students with Disabilities",
@@ -3686,30 +3716,42 @@ const SCHEME_EXPANSION = [
     "hi": "तमिलनाडु दिव्यांग छात्र राज्य छात्रवृत्ति"
   },
   "description": {
-    "en": "Eligible certified students receive annual class-based scholarship: ₹2,000 classes 1–5, ₹6,000 classes 6–8, ₹8,000 classes 9–12, ₹12,000 UG, ₹14,000 PG/professional. Cuddalore district notice specifically gives 31 Jan 2027 deadline; other districts need verification.",
-    "ta": "தகுதியான சான்றளிக்கப்பட்ட மாணவர்களுக்கு ஆண்டு உதவித்தொகை: 1–5 ரூ.2,000, 6–8 ரூ.6,000, 9–12 ரூ.8,000, UG ரூ.12,000, PG/தொழில்முறை ரூ.14,000. கடலூர் மாவட்ட இறுதி நாள் 31 ஜனவரி 2027; பிற மாவட்டங்கள் உறுதிசெய்யப்பட வேண்டும்.",
-    "hi": "पात्र प्रमाणित छात्र की वार्षिक छात्रवृत्ति: कक्षा 1–5 ₹2,000, 6–8 ₹6,000, 9–12 ₹8,000, UG ₹12,000, PG/व्यावसायिक ₹14,000। कुड्डालोर की अंतिम तिथि 31 जनवरी 2027; अन्य जिलों की जाँच आवश्यक."
+    "en": "Annual scholarship classes 1–5 ₹2,000, 6–8 ₹6,000, 9–12/ITI/diploma ₹8,000, UG ₹12,000, PG ₹14,000. Cuddalore e-Sevai intake by 31 Jan 2027; other districts confirm.",
+    "ta": "ஆண்டு உதவி 1–5 ₹2,000; 6–8 ₹6,000; 9–12/ITI/டிப்ளமா ₹8,000; UG ₹12,000; PG ₹14,000. கடலூர் இ-சேவை 31 ஜனவரி 2027; பிற மாவட்டம் உறுதி.",
+    "hi": "वार्षिक कक्षा 1–5 ₹2,000; 6–8 ₹6,000; 9–12/ITI/डिप्लोमा ₹8,000; UG ₹12,000; PG ₹14,000। कुड्डालोर ई-सेवई 31 जनवरी 2027; अन्य जिला पुष्टि।"
   },
   "apply": {
     "en": [
-      "Ask your district Differently Abled Welfare Office about the academic-year intake. Apply through the official e-Sevai route with institutional proof and disability documentation; district officer verifies. For Cuddalore, check the district notice and its 31 Jan deadline."
+      "Confirm class/course and district intake with the institution or district office.",
+      "Cuddalore: apply by 31 Jan 2027 through e-Sevai centre or the state portal linked in notice; other districts confirm dates."
     ],
     "ta": [
-      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் நடப்பு கல்வியாண்டு விண்ணப்பம் கேட்டு இ-சேவை வழி கல்வி மற்றும் மாற்றுத்திறன் ஆவணங்களுடன் விண்ணப்பியுங்கள். கடலூருக்கு ஜனவரி 31 அறிவிப்பைப் பாருங்கள்."
+      "படிப்பு/மாவட்ட நடப்பு காலத்தை நிறுவனம்/அலுவலகத்தில் உறுதி.",
+      "கடலூர்: 31 ஜனவரி 2027க்குள் இ-சேவை/அறிவிப்பின் அரசு தளம்; பிற மாவட்ட தேதி உறுதி."
     ],
     "hi": [
-      "जिला दिव्यांग कल्याण कार्यालय से शैक्षणिक वर्ष की अवधि पूछें। आधिकारिक ई-सेवई में संस्थान और दिव्यांग प्रमाण जमा करें; जिला सत्यापन करता है। कुड्डालोर के लिए 31 जनवरी की सूचना देखें."
+      "संस्थान/जिला कार्यालय से श्रेणी और आवेदन अवधि जाँचें।",
+      "कुड्डालोर: 31 जनवरी 2027 तक ई-सेवई/सूचना के सरकारी पोर्टल; अन्य जिले तारीख जाँचें।"
     ]
   },
   "documents": {
     "en": [
-      "Disability ID/UDID, current-year bonafide, previous marksheet where applicable, and prescribed identity/ration/bank proof for the official portal. Verify exact district checklist."
+      "National disability ID all pages with medical certificate and UDID",
+      "2026–27 institution bonafide certificate",
+      "Previous annual pass marksheet for students above class 9",
+      "Family card, Aadhaar and bank passbook for official application"
     ],
     "ta": [
-      "மாற்றுத்திறன் ID/UDID, நடப்பு ஆண்டுப் பயிலும் சான்று, பொருந்தும் முந்தைய மதிப்பெண், அரசு அடையாள/குடும்ப அட்டை/வங்கி ஆதாரம். மாவட்டப் பட்டியல் உறுதி செய்யவும்."
+      "தேசிய மாற்றுத்திறன் அட்டை அனைத்து பக்கங்கள், மருத்துவச் சான்று, UDID",
+      "2026–27 பயிலும் சான்று",
+      "9ஆம் வகுப்புக்கு மேல் முந்தைய ஆண்டு தேர்ச்சி மதிப்பெண்",
+      "அரசு விண்ணப்பத்திற்கான குடும்ப அட்டை, ஆதார், வங்கி புத்தகம்"
     ],
     "hi": [
-      "दिव्यांग ID/UDID, वर्तमान वर्ष बोनाफाइड, लागू पिछली अंकतालिका, आधिकारिक पहचान/राशन/बैंक प्रमाण; जिले की सूची जाँचें."
+      "राष्ट्रीय दिव्यांग ID सभी पृष्ठ, चिकित्सा प्रमाण, UDID",
+      "2026–27 संस्था बोनाफाइड",
+      "कक्षा 9 से ऊपर पिछली वार्षिक उत्तीर्ण अंकतालिका",
+      "सरकारी आवेदन हेतु परिवार कार्ड, आधार, बैंक पासबुक"
     ]
   },
   "verification": {
@@ -3717,7 +3759,7 @@ const SCHEME_EXPANSION = [
     "ta": "மாற்றுத்திறன், வகுப்பு/படிப்பு, மாவட்டம், நடப்பு விண்ணப்ப காலம்",
     "hi": "प्रमाणित दिव्यांगता, कक्षा/पाठ्यक्रम, जिला एवं आवेदन अवधि"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-visual-reader-allowance",
@@ -3730,8 +3772,8 @@ const SCHEME_EXPANSION = [
   },
   "browseOnly": true,
   "officialUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
-  "statusSourceUrl": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=49",
-  "documentsSourceUrl": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+  "statusSourceUrl": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+  "documentsSourceUrl": "https://www.scd.tn.gov.in/pdf/schemes/pdf/READERS%20ALLOWANCE%20TO%20VISUALLY%20IMPAIRED%20PERSONS.pdf#page=1",
   "aliases": [],
   "name": {
     "en": "Reader Allowance for Students with Visual Impairment",
@@ -3739,30 +3781,39 @@ const SCHEME_EXPANSION = [
     "hi": "दृष्टिबाधित छात्रों के लिए रीडर भत्ता"
   },
   "description": {
-    "en": "Eligible visually impaired students in class 9–12 ₹3,000/year, UG ₹5,000, PG/professional ₹6,000. Cuddalore district reader scholarship intake ends Jan 31, 2027; verify your own district.",
-    "ta": "பார்வை மாற்றுத்திறனாளி தகுதியான 9–12 வகுப்பு மாணவர்களுக்கு ₹3,000/ஆண்டு, UG ₹5,000, PG/தொழில்முறை ₹6,000. கடலூர் மாவட்ட விண்ணப்பம் 31 ஜனவரி 2027 வரை; உங்கள் மாவட்டத்தை உறுதிசெய்யுங்கள்.",
-    "hi": "पात्र दृष्टिबाधित कक्षा 9–12 छात्र ₹3,000/वर्ष, UG ₹5,000, PG/व्यावसायिक ₹6,000। कुड्डालोर आवेदन 31 जनवरी 2027 तक; अपने जिले की पुष्टि करें."
+    "en": "Visually impaired students from class 9: 9–12/ITI/diploma ₹3,000, UG ₹5,000, PG ₹6,000 annually. Separate reader certificate and district office form; confirm reader deadline.",
+    "ta": "பார்வை மாற்றுத்திறன் 9ஆம் வகுப்பு முதல்: 9–12/ITI/டிப்ளமா ₹3,000, UG ₹5,000, PG ₹6,000 ஆண்டு. தனி வாசிப்பாளர் சான்று/மாவட்ட படிவம்; கடைசி தேதி உறுதி.",
+    "hi": "दृष्टिबाधित छात्र कक्षा 9 से: 9–12/ITI/डिप्लोमा ₹3,000, UG ₹5,000, PG ₹6,000 वार्षिक। अलग रीडर प्रमाण व जिला फॉर्म; अंतिम तिथि जाँचें।"
   },
   "apply": {
     "en": [
-      "Ask the district Differently Abled Welfare Office for the reader allowance form and academic-year eligibility. Use the official e-Sevai route and submit institution and visual impairment certificates for district verification."
+      "Collect reader allowance form from District Differently Abled Welfare Office and confirm separate deadline.",
+      "Cuddalore: submit the completed reader form and supporting certificates in person at district office."
     ],
     "ta": [
-      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் வாசிப்பாளர் உதவித்தொகைப் படிவம்/கல்வியாண்டு தகுதி கேட்டு இ-சேவை வழி கல்வி மற்றும் பார்வை சான்றுகளுடன் விண்ணப்பியுங்கள்."
+      "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் வாசிப்பாளர் படிவம் பெற்று தனி கடைசி தேதி உறுதி.",
+      "கடலூர்: வாசிப்பாளர் படிவம்/சான்றுகளை மாவட்ட அலுவலகத்தில் நேரில் சமர்ப்பிக்கவும்."
     ],
     "hi": [
-      "जिला दिव्यांग कल्याण कार्यालय से रीडर भत्ता फॉर्म और शैक्षणिक वर्ष पात्रता पूछें। आधिकारिक ई-सेवई में संस्थान और दृष्टिबाधिता प्रमाण देकर जिला सत्यापन कराएँ."
+      "जिला कार्यालय से रीडर भत्ता फॉर्म लें और अलग अंतिम तिथि जाँचें।",
+      "कुड्डालोर: पूरा रीडर फॉर्म व प्रमाण जिला कार्यालय में सीधे दें।"
     ]
   },
   "documents": {
     "en": [
-      "Visual disability certificate/ID, current institution enrolment, applicable prior marks and official supporting records; confirm reader-specific current checklist with district office."
+      "Certificate from the person who reads lessons",
+      "Certificate from head of institution",
+      "National disability identity card; marks from previous qualifying exam"
     ],
     "ta": [
-      "பார்வை மாற்றுத்திறன் சான்று/அட்டை, நடப்பு கல்விப் பதிவு, பொருந்தும் மதிப்பெண், அரசு ஆதாரங்கள்; வாசிப்பாளர் சிறப்புப் பட்டியலை மாவட்டத்தில் கேளுங்கள்."
+      "பாடம் வாசிக்கும் வாசிப்பாளரின் சான்று",
+      "கல்வி நிறுவனத் தலைவர் சான்று",
+      "தேசிய மாற்றுத்திறன் அட்டை, முந்தைய தகுதித் தேர்வு மதிப்பெண்"
     ],
     "hi": [
-      "दृष्टि दिव्यांग प्रमाण/ID, संस्थान नामांकन, लागू अंक और आधिकारिक सहायक रिकॉर्ड; रीडर भत्ता की वर्तमान सूची जिला कार्यालय से जाँचें."
+      "पाठ पढ़ने वाले रीडर का प्रमाण",
+      "संस्थान प्रमुख प्रमाण",
+      "राष्ट्रीय दिव्यांग ID, पिछली अर्हता परीक्षा अंक"
     ]
   },
   "verification": {
@@ -3770,7 +3821,7 @@ const SCHEME_EXPANSION = [
     "ta": "பார்வை மாற்றுத்திறன், படிப்பு, மாவட்ட விண்ணப்ப காலம்",
     "hi": "दृष्टिबाधिता, कक्षा/पाठ्यक्रम और जिला आवेदन अवधि"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-29"
 },
 {
   "id": "tn-samathuva-vettu-manai",

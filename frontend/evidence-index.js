@@ -5608,5 +5608,357 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ADW இணைத்த முனைவர் தளம் (adwphdscholarship.in); நடப்பு அறிவிப்பு, பல்கலை/வழிகாட்டி விதி உறுதி. 2025–26 வழிமுறை நடப்பு கடைசி தேதி அல்ல.",
       "hi": "ADW का लिंक पीएचडी पोर्टल (adwphdscholarship.in); वर्तमान सूचना व विश्वविद्यालय/गाइड नियम जाँचें। 2025–26 निर्देश वर्तमान अंतिम तिथि साबित नहीं करते।"
     }
+  },
+  {
+    "scheme": "tn-disability-maintenance",
+    "id": "tn-disability-maintenance-amount",
+    "topics": [
+      "benefit",
+      "income"
+    ],
+    "url": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=63",
+    "section": "2025–26 policy note §16.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "State maintenance allowance ₹2,000 monthly based on medical certification, without an income ceiling. District scrutiny and DBT apply; not a guaranteed payment date for a new application.",
+      "ta": "மருத்துவச் சான்றின் அடிப்படையில் மாதம் ₹2,000; வருமான உச்சவரம்பில்லை. மாவட்ட சரிபார்ப்பு மற்றும் DBT; புதிய விண்ணப்பத்திற்கு பணம் வரும் தேதி உறுதி அல்ல.",
+      "hi": "चिकित्सा प्रमाण के आधार पर ₹2,000 मासिक, आय सीमा नहीं। जिला जाँच और DBT; नए आवेदन की भुगतान तिथि निश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-disability-maintenance",
+    "id": "tn-disability-maintenance-threshold",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=64",
+    "section": "2025–26 policy note Table 9",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "State table: intellectual disability, autism, muscular dystrophy, leprosy, Parkinson’s, spinal cord injury and multiple sclerosis at 40% or more; severely affected category at 75% or more. Confirm actual category and certificate.",
+      "ta": "மாநில அட்டவணை: அறிவுசார் குறைபாடு, ஆட்டிசம், தசைச்சிதைவு, தொழுநோய், பார்கின்சன், முதுகுத்தண்டு காயம், மல்டிபிள் ஸ்க்ளீரோசிஸ் 40% மேல் அல்லது சமம்; கடுமையான பிரிவு 75% மேல் அல்லது சமம். சான்று/வகை உறுதி.",
+      "hi": "राज्य तालिका: बौद्धिक दिव्यांगता, ऑटिज्म, मस्कुलर डिस्ट्रॉफी, कुष्ठ, पार्किंसन, रीढ़ की चोट, मल्टीपल स्क्लेरोसिस ≥40%; गंभीर श्रेणी ≥75%। प्रमाण और श्रेणी जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-disability-maintenance",
+    "id": "tn-disability-maintenance-conflict",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode rows 2–6 (updated 24 Dec 2026)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Erode uses more than 40% for intellectual disability, dystrophy, leprosy and autism, and more than 75% for severe locomotor disability/cerebral palsy; state policy uses inclusive thresholds. At exactly 40% or 75%, confirm with district rather than reject or promise.",
+      "ta": "ஈரோடு பக்கம் அறிவுசார் குறைபாடு/தசைச்சிதைவு/தொழுநோய்/ஆட்டிசம் 40% விட அதிகம்; கடுமையான இயக்கக் குறைபாடு/மூளை முடக்குவாதம் 75% விட அதிகம். மாநில விதி சமத்தையும் சேர்க்கிறது. சரியாக 40/75% என்றால் மாவட்டத்தில் உறுதி.",
+      "hi": "ईरोड पृष्ठ बौद्धिक दिव्यांगता/डिस्ट्रॉफी/कुष्ठ/ऑटिज्म >40%, गंभीर चलन दिव्यांगता/सेरेब्रल पाल्सी >75% लिखता है; राज्य में सीमा समावेशी है। ठीक 40/75% पर जिला पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-disability-maintenance",
+    "id": "tn-disability-maintenance-overlap",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode rows 2–6",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District lists exclusion of revenue-department disability allowance for intellectual disability, dystrophy, leprosy and severe locomotor/CP categories. Autism row does not explicitly state it; ask officer about overlap, do not assume eligibility.",
+      "ta": "அறிவுசார் குறைபாடு, தசைச்சிதைவு, தொழுநோய், கடுமையான இயக்க/CP பிரிவுக்கு வருவாய்த்துறை உதவி பெற்றிருக்கக் கூடாது என மாவட்டம் கூறுகிறது. ஆட்டிசம் வரிசையில் தெளிவில்லை; அலுவலரிடம் உறுதி.",
+      "hi": "जिले में बौद्धिक, डिस्ट्रॉफी, कुष्ठ और गंभीर चलन/CP श्रेणी के लिए राजस्व दिव्यांग भत्ता नहीं होना चाहिए। ऑटिज्म पंक्ति स्पष्ट नहीं; अधिकारी से दोहरे लाभ की पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-disability-maintenance",
+    "id": "tn-disability-maintenance-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode category-specific checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Intellectual disability: UDID, government doctor disability certificate, photo, Aadhaar, ration card, joint parent/person bank account. Other listed categories: disability ID, photo, Aadhaar, ration card and savings passbook.",
+      "ta": "அறிவுசார் குறைபாடு: UDID, அரசு மருத்துவர் சான்று, படம், ஆதார், குடும்ப அட்டை, பெற்றோர்/மாற்றுத்திறனாளி இணை வங்கி கணக்கு. பிற பட்டியலிட்ட வகை: மாற்றுத்திறன் அட்டை, படம், ஆதார், குடும்ப அட்டை, சேமிப்பு கணக்குப் புத்தகம்.",
+      "hi": "बौद्धिक दिव्यांगता: UDID, सरकारी चिकित्सक प्रमाण, फोटो, आधार, राशन कार्ड, अभिभावक/व्यक्ति संयुक्त बैंक खाता। अन्य सूचीबद्ध श्रेणियाँ: दिव्यांग ID, फोटो, आधार, राशन, बचत पासबुक।"
+    }
+  },
+  {
+    "scheme": "tn-disability-maintenance",
+    "id": "tn-disability-maintenance-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=63",
+    "section": "2025–26 policy note §16.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use e-Sevai near your residence in the appropriate category. District Differently Abled Welfare Officer checks records and arranges eligible DBT. No current statewide closing date verified.",
+      "ta": "அருகிலுள்ள இ-சேவை மையத்தில் பொருந்தும் பிரிவில் விண்ணப்பிக்கவும். மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலர் ஆவணங்களைப் பரிசீலித்து தகுதியான DBT ஏற்பாடு செய்கிறார். மாநில கடைசி தேதி உறுதி இல்லை.",
+      "hi": "निवास के पास ई-सेवई में उचित श्रेणी चुनें; जिला दिव्यांग कल्याण अधिकारी प्रमाण जाँचकर पात्र DBT की व्यवस्था करें। राज्य की अंतिम तिथि सत्यापित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-high-support-caregiver",
+    "id": "tn-high-support-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=65",
+    "section": "2025–26 policy note §16.2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Authorized assessment board must certify high support needs; assistance supports the person’s caregiver, not every person with a disability.",
+      "ta": "அங்கீகரிக்கப்பட்ட மதிப்பீட்டுக் குழுவின் உயர் உதவித் தேவைச் சான்று அவசியம்; பராமரிப்பாளருக்கான உதவி, அனைவருக்கும் அல்ல.",
+      "hi": "अधिकृत आकलन बोर्ड उच्च सहायता आवश्यकता प्रमाणित करे; सहायता देखभालकर्ता के लिए, सभी दिव्यांग व्यक्तियों हेतु नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-high-support-caregiver",
+    "id": "tn-high-support-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode row 7",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹1,000 monthly assistance. District specifies severe disability, medical team recommendation for one helper and existing ₹2,000 disability maintenance allowance.",
+      "ta": "மாதம் ₹1,000. கடுமையான மாற்றுத்திறன், ஒரு உதவியாளர் மருத்துவக் குழு பரிந்துரை, ஏற்கெனவே ₹2,000 பராமரிப்பு உதவி வேண்டும் என ஈரோடு கூறுகிறது.",
+      "hi": "₹1,000 मासिक। ईरोड में गंभीर दिव्यांगता, एक सहायक हेतु चिकित्सा टीम की अनुशंसा और मौजूदा ₹2,000 रखरखाव भत्ता निर्दिष्ट है।"
+    }
+  },
+  {
+    "scheme": "tn-high-support-caregiver",
+    "id": "tn-high-support-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode row 7",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Disability ID, photo, Aadhaar, ration card, savings passbook. Confirm assessment recommendation and existing maintenance receipt with district; not a generic income certificate list.",
+      "ta": "மாற்றுத்திறன் அட்டை, படம், ஆதார், குடும்ப அட்டை, சேமிப்பு வங்கி புத்தகம். மதிப்பீடு பரிந்துரை, பராமரிப்பு பெறும் ஆதாரத்தை மாவட்டத்தில் உறுதி.",
+      "hi": "दिव्यांग ID, फोटो, आधार, राशन कार्ड, बचत पासबुक। आकलन अनुशंसा एवं मौजूदा भत्ता प्रमाण जिला कार्यालय में जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-high-support-caregiver",
+    "id": "tn-high-support-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode row 7",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply offline through District Differently Abled Welfare Office. Erode lists no online application here; confirm your district’s route. No closing date verified.",
+      "ta": "மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் நேரில் விண்ணப்பிக்கவும். ஈரோடு இணைய வழி குறிப்பிடவில்லை; உங்கள் மாவட்ட வழி உறுதி. கடைசி தேதி உறுதி இல்லை.",
+      "hi": "जिला दिव्यांग कल्याण कार्यालय में ऑफलाइन आवेदन। ईरोड यहाँ ऑनलाइन मार्ग नहीं बताता; अपने जिले में पुष्टि करें। अंतिम तिथि अपुष्ट।"
+    }
+  },
+  {
+    "scheme": "tn-air-bed-support",
+    "id": "tn-air-bed-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode row 38",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For a bedridden person with spinal cord injury, valid UDID and registration in Tamil Nadu Differently Abled Welfare Board are required. Not a general bed subsidy.",
+      "ta": "படுத்த படுக்கையான முதுகுத்தண்டு காயமுற்றவர்; செல்லுபடியான UDID மற்றும் மாற்றுத்திறனாளிகள் நல வாரியப் பதிவு தேவை. பொதுவான படுக்கை மானியம் அல்ல.",
+      "hi": "बिस्तर पर निर्भर रीढ़ की चोट वाला व्यक्ति, वैध UDID तथा तमिलनाडु दिव्यांग कल्याण बोर्ड पंजीकरण जरूरी। सामान्य बिस्तर सहायता नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-air-bed-support",
+    "id": "tn-air-bed-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode row 38",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹6,000 financial support toward an air/Alpha bed mattress purchase; not a recurring monthly allowance.",
+      "ta": "ஏர்/ஆல்பா படுக்கை மெத்தை வாங்க ₹6,000 உதவி; மாதாந்திர உதவி அல்ல.",
+      "hi": "एयर/अल्फा गद्दा खरीदने के लिए ₹6,000; मासिक भत्ता नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-air-bed-support",
+    "id": "tn-air-bed-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode row 38",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Copies of national disability ID/UDID, disability welfare board membership ID, ration card and Aadhaar. District may confirm medical eligibility; keep IDs off JanMitra.",
+      "ta": "தேசிய மாற்றுத்திறன் அட்டை/UDID, நல வாரிய உறுப்பினர் அட்டை, குடும்ப அட்டை, ஆதார் நகல்கள். மாவட்டம் மருத்துவத் தகுதி உறுதி செய்யும்; JanMitraவில் எண்கள் வேண்டாம்.",
+      "hi": "राष्ट्रीय दिव्यांग ID/UDID, कल्याण बोर्ड सदस्यता ID, राशन कार्ड और आधार की प्रतियाँ। जिला चिकित्सा पात्रता जाँचे; JanMitra पर ID न दें।"
+    }
+  },
+  {
+    "scheme": "tn-air-bed-support",
+    "id": "tn-air-bed-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+    "section": "Erode row 38",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Obtain and submit prescribed form at district welfare office; Erode office 0424-2258986. No current state-wide deadline verified.",
+      "ta": "மாவட்ட நல அலுவலகத்தில் படிவம் பெற்று சமர்ப்பிக்கவும்; ஈரோடு 0424-2258986. மாநில கடைசி தேதி உறுதி இல்லை.",
+      "hi": "जिला कल्याण कार्यालय से फॉर्म लेकर जमा करें; ईरोड 0424-2258986। राज्य अंतिम तिथि सत्यापित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-disability-student-scholarship",
+    "id": "tn-disability-student-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+    "section": "Cuddalore 7 Aug 2026 notice",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Students with certified disabilities studying from class 1 through PG and vocational courses; for students above class 9 the notice requires passing the preceding annual exam. District confirms course and certification.",
+      "ta": "சான்றளிக்கப்பட்ட மாற்றுத்திறனுடன் 1 முதல் PG மற்றும் தொழிற்கல்வி மாணவர்கள்; 9ஆம் வகுப்புக்கு மேல் முந்தைய ஆண்டு இறுதித் தேர்வில் தேர்ச்சி வேண்டும் என அறிவிப்பு. படிப்பு/சான்று மாவட்டத்தில் உறுதி.",
+      "hi": "प्रमाणित दिव्यांगता के साथ कक्षा 1 से PG व व्यावसायिक छात्र; कक्षा 9 से ऊपर पिछले वार्षिक परीक्षा में उत्तीर्ण होने की सूचना। जिला पाठ्यक्रम/प्रमाण जाँचे।"
+    }
+  },
+  {
+    "scheme": "tn-disability-student-scholarship",
+    "id": "tn-disability-student-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+    "section": "Cuddalore 2026–27 rates",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Annual rates: classes 1–5 ₹2,000; 6–8 ₹6,000; 9–12, ITI, diploma ₹8,000; UG ₹12,000; PG ₹14,000. Do not assume a different diploma/professional tier.",
+      "ta": "ஆண்டுக்கு 1–5 ₹2,000; 6–8 ₹6,000; 9–12/ITI/டிப்ளமா ₹8,000; UG ₹12,000; PG ₹14,000. பிற தொழில்முறை வகையை ஊகிக்க வேண்டாம்.",
+      "hi": "वार्षिक कक्षा 1–5 ₹2,000; 6–8 ₹6,000; 9–12/ITI/डिप्लोमा ₹8,000; UG ₹12,000; PG ₹14,000। अन्य व्यावसायिक श्रेणी न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-disability-student-scholarship",
+    "id": "tn-disability-student-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+    "section": "Cuddalore scholarship checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "National disability ID all pages with medical certificate, family card, current 2026–27 bonafide, bank passbook, Aadhaar and UDID; above class 9 previous annual pass marksheet.",
+      "ta": "தேசிய மாற்றுத்திறன் அட்டை அனைத்து பக்கங்கள்/மருத்துவச் சான்று, குடும்ப அட்டை, 2026–27 பயிலும் சான்று, வங்கி புத்தகம், ஆதார், UDID; 9ஆம் வகுப்புக்கு மேல் முந்தைய ஆண்டு தேர்ச்சி மதிப்பெண்.",
+      "hi": "दिव्यांग राष्ट्रीय ID सभी पृष्ठ व चिकित्सा प्रमाण, परिवार कार्ड, 2026–27 बोनाफाइड, बैंक पासबुक, आधार, UDID; कक्षा 9 से ऊपर पिछली वार्षिक परीक्षा उत्तीर्ण अंकपत्र।"
+    }
+  },
+  {
+    "scheme": "tn-disability-student-scholarship",
+    "id": "tn-disability-student-deadline",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+    "section": "Cuddalore notice application",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Cuddalore students are asked to apply through e-Sevai centre or official online portal by 31 Jan 2027. This date is for Cuddalore scholarship, not a verified statewide deadline.",
+      "ta": "கடலூரில் கல்வி உதவிக்கு இ-சேவை மையம்/அரசு தளத்தில் 31 ஜனவரி 2027க்குள் விண்ணப்பம். இது கடலூர் கல்வி உதவிக்கான தேதி; மாநிலம் முழுவதற்கும் உறுதி இல்லை.",
+      "hi": "कुड्डालोर छात्रों को ई-सेवई केंद्र/सरकारी पोर्टल पर 31 जनवरी 2027 तक आवेदन। यह कुड्डालोर छात्रवृत्ति की तारीख, राज्यव्यापी पुष्टि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-disability-student-scholarship",
+    "id": "tn-disability-student-contact",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+    "section": "Cuddalore notice",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ask local district welfare office for your current cycle and requirements. Cuddalore contact room 112, collectorate, phone 04142 284415. Do not submit Aadhaar here.",
+      "ta": "உங்கள் மாவட்ட நல அலுவலகத்தில் நடப்பு காலம்/விதியை உறுதி. கடலூர் அறை112 மாவட்ட ஆட்சியரகம், 04142 284415. இங்கு ஆதார் வேண்டாம்.",
+      "hi": "अपने जिले के कल्याण कार्यालय से अवधि व नियम जाँचें। कुड्डालोर कक्ष112 कलेक्टरेट, 04142 284415। यहाँ आधार न दें।"
+    }
+  },
+  {
+    "scheme": "tn-visual-reader-allowance",
+    "id": "tn-visual-reader-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.scd.tn.gov.in/pdf/schemes/pdf/READERS%20ALLOWANCE%20TO%20VISUALLY%20IMPAIRED%20PERSONS.pdf#page=1",
+    "section": "Commissionerate scheme 11",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Visually impaired student from class 9 in a bona fide institution; must produce a certificate from the reader who reads lessons.",
+      "ta": "9ஆம் வகுப்பு முதல் அங்கீகரிக்கப்பட்ட நிறுவனத்தில் பார்வை மாற்றுத்திறனாளி மாணவர்; பாடம் வாசிக்கும் வாசிப்பாளர் சான்று தேவை.",
+      "hi": "कक्षा 9 से मान्य संस्थान में दृष्टिबाधित छात्र; पाठ पढ़ने वाले रीडर का प्रमाण जरूरी।"
+    }
+  },
+  {
+    "scheme": "tn-visual-reader-allowance",
+    "id": "tn-visual-reader-amount",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+    "section": "Cuddalore 2026–27 reader rates",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Class 9–12, ITI and diploma ₹3,000 annually; UG ₹5,000; PG ₹6,000. Separate from educational scholarship.",
+      "ta": "9–12/ITI/டிப்ளமா ஆண்டுக்கு ₹3,000; UG ₹5,000; PG ₹6,000. கல்வி உதவித்தொகையிலிருந்து தனி திட்டம்.",
+      "hi": "कक्षा 9–12/ITI/डिप्लोमा ₹3,000 वार्षिक; UG ₹5,000; PG ₹6,000। शिक्षा छात्रवृत्ति से अलग।"
+    }
+  },
+  {
+    "scheme": "tn-visual-reader-allowance",
+    "id": "tn-visual-reader-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.scd.tn.gov.in/pdf/schemes/pdf/READERS%20ALLOWANCE%20TO%20VISUALLY%20IMPAIRED%20PERSONS.pdf#page=1",
+    "section": "Commissionerate scheme 11",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Reader certificate, head of institution certificate, national disability ID and marks from previous qualifying exam. Confirm any additional district form requirements.",
+      "ta": "வாசிப்பாளர் சான்று, கல்வி நிறுவனத் தலைவர் சான்று, தேசிய மாற்றுத்திறன் அட்டை, முந்தைய தகுதித் தேர்வு மதிப்பெண். மாவட்ட கூடுதல் விதி உறுதி.",
+      "hi": "रीडर प्रमाण, संस्थान प्रमुख प्रमाण, राष्ट्रीय दिव्यांग ID, पिछली अर्हता परीक्षा अंक। जिला फॉर्म की अन्य जरूरतें जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-visual-reader-allowance",
+    "id": "tn-visual-reader-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+    "section": "Cuddalore reader application route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Reader allowance requires separate prescribed form submitted in person to Cuddalore District Differently Abled Welfare Office. Jan 31 sentence applies to online education scholarship; verify reader form deadline separately.",
+      "ta": "வாசிப்பாளர் உதவிக்கு தனிப் படிவம் கடலூர் மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலகத்தில் நேரில். ஜனவரி31 ஆன்லைன் கல்வி உதவிக்கான வரி; வாசிப்பாளர் கடைசி தேதியை தனியாக உறுதி.",
+      "hi": "रीडर भत्ते का अलग फॉर्म कुड्डालोर जिला दिव्यांग कल्याण कार्यालय में सीधे दें। 31 जनवरी वाक्य ऑनलाइन शिक्षा छात्रवृत्ति के लिए; रीडर की तारीख अलग से जाँचें।"
+    }
   }
 ];
