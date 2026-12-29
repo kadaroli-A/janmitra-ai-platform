@@ -2187,3 +2187,53 @@ SCOPED_RULE_FIELDS["scopeRationOtherApplication"].label={"en": "No second applic
 SCOPED_RULE_FIELDS["scopeCurrentlyStudent"].label={"en": "Not currently a school/college student", "ta": "தற்போது பள்ளி/கல்லூரி மாணவர் அல்ல", "hi": "वर्तमान स्कूल/कॉलेज छात्र नहीं"};
 SCOPED_RULE_FIELDS["scopeCurrentlyEmployed"].label={"en": "Not currently employed", "ta": "தற்போது வேலையில் இல்லை", "hi": "वर्तमान में रोजगार नहीं"};
 SCOPED_RULE_FIELDS["scopeDisabilityPensionNow"].label={"en": "No disability pension (above age 45)", "ta": "45 வயதுக்கு மேல் மாற்றுத்திறன் ஓய்வூதியம் இல்லை", "hi": "45 से अधिक आयु पर दिव्यांगता पेंशन नहीं"};
+
+Object.assign(VERIFIED_SCHEMES["bihar-mvpy"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://www.sspmis.bihar.gov.in/aboutUs"
+});
+Object.assign(VERIFIED_SCHEMES["ga-laadli-laxmi"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://goaprintingpress.gov.in/downloads/2526/2526-19-SI-OG.pdf#page=44"
+});
+Object.assign(VERIFIED_SCHEMES["gj-ganga-swarupa"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://wcd.gujarat.gov.in/initiativedetails?id=231"
+});
+Object.assign(VERIFIED_SCHEMES["haryana-old-age-samman"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/"
+});
+Object.assign(VERIFIED_SCHEMES["uk-old-age-pension"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://socialwelfare.uk.gov.in/service/old-age-pension/"
+});
+
+Object.assign(VERIFIED_SCHEMES["ch-old-age-pension"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://chandigarhdistrict.nic.in/social-welfare/"
+});
+Object.assign(VERIFIED_SCHEMES["jharkhand-maiyan-samman"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://cm.jharkhand.gov.in/node/15691"
+});
+Object.assign(VERIFIED_SCHEMES["mp-ladli-behna"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://cmladlibahna.mp.gov.in/"
+});
+Object.assign(VERIFIED_SCHEMES["mh-majhi-ladki-bahin"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://www.womenchild.maharashtra.gov.in/sites/default/files/inline-files/2627_0.pdf#page=46"
+});
+Object.assign(VERIFIED_SCHEMES["meghalaya-cm-scholarship"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://www.megeducation.gov.in/dhte/pages/dhte_notice_board.html"
+});
+Object.assign(VERIFIED_SCHEMES["punjab-aashirwad"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://tarntaran.nic.in/punjab-government-increases-financial-assistance-under-ashirwad-scheme-from-rs-21000-to-rs-51000-deputy-commissioner/"
+});
+Object.assign(VERIFIED_SCHEMES["rj-palanhar"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402191521248425.pdf#page=2"
+});

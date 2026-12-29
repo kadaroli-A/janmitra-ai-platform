@@ -9430,5 +9430,650 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "குடிமைப் பொருள் வழங்கல் துறை அல்லது அங்கீகரித்த LPG விநியோகஸ்தரிடம் பயனாளர் நிலை, நடப்பு நிரப்பு காலம் கேளுங்கள். முன்பதிவு அல்லது பணம் திரும்பும் காலம் ஊகிக்க வேண்டாம்.",
       "hi": "नागरिक आपूर्ति या अधिकृत LPG वितरक से लाभार्थी स्थिति व वर्तमान रीफिल अवधि पूछें। बुकिंग या भुगतान समय का अनुमान न लगाएँ।"
     }
+  },
+  {
+    "scheme": "bihar-mvpy",
+    "id": "mvpy-age-benefit",
+    "topics": [
+      "age",
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://www.sspmis.bihar.gov.in/aboutUs",
+    "section": "Our Schemes: MVPY",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The state pension is ₹1,100 monthly, with minimum registration age 60. EPIC and Aadhaar, bank records and DBT consent are required.",
+      "ta": "மாதம் ₹1,100 மாநில ஓய்வூதியம்; பதிவு வயது குறைந்தது 60. EPIC, ஆதார், வங்கிப் பதிவு மற்றும் DBT ஒப்புதல் தேவை.",
+      "hi": "राज्य पेंशन ₹1,100 प्रति माह; पंजीकरण आयु कम से कम 60 वर्ष। EPIC, आधार, बैंक विवरण और DBT सहमति चाहिए।"
+    }
+  },
+  {
+    "scheme": "bihar-mvpy",
+    "id": "mvpy-residence",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://www.sspmis.bihar.gov.in/Epic%20Verification%20Doc_1.pdf",
+    "section": "EPIC verification instruction",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Bihar residence is checked by local authorities, with address declaration if Bihar districts differ in EPIC and Aadhaar. Prior pension exclusions must be confirmed; do not infer approval from age.",
+      "ta": "பீகார் இருப்பிடத்தை உள்ளூர் அரசு சரிபார்க்கும்; EPIC மற்றும் ஆதார் பீகார் மாவட்டம் வேறுபட்டால் முகவரி உறுதிமொழி. பிற ஓய்வூதிய விலக்கு உறுதி தேவை.",
+      "hi": "बिहार निवास स्थानीय अधिकारी जाँचते हैं; EPIC व आधार में बिहार जिले अलग हों तो पता घोषणा। अन्य पेंशन की अपात्रता भी जाँचें।"
+    }
+  },
+  {
+    "scheme": "bihar-mvpy",
+    "id": "mvpy-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.sspmis.bihar.gov.in/RegisterNewBeneficiary.action",
+    "section": "Uploads and consent",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Registration asks for PDFs of Aadhaar, voter identity and bank passbook (each up to 200 KB) and a JPG photo (30–50 KB). Use Bihar-linked bank branch information; confirm file limits on the form.",
+      "ta": "ஆதார், வாக்காளர் அடையாளம், வங்கிப் புத்தகம் தலா 200 KB வரை PDF; 30–50 KB JPG படம். பீகாருடன் இணைந்த வங்கிக் கிளை விவரத்தைப் பயன்படுத்தவும்; நடப்பு வரம்பைப் பார்க்கவும்.",
+      "hi": "आधार, मतदाता पहचान और पासबुक PDF, प्रत्येक अधिकतम 200 KB; 30–50 KB JPG फोटो। बिहार से जुड़े बैंक शाखा का विवरण दें; वर्तमान सीमा फॉर्म पर देखें।"
+    }
+  },
+  {
+    "scheme": "bihar-mvpy",
+    "id": "mvpy-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://www.sspmis.bihar.gov.in/CheckMvpyAadharAuth",
+    "section": "MVPY identity verification",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Enter district and block, verify EPIC and Aadhaar in the official workflow, then complete registration and retain the acknowledgement for local verification. JanMitra does not collect these identifiers.",
+      "ta": "மாவட்டம், வட்டாரம் தேர்ந்தெடுத்து அரசுத் தளத்தில் EPIC, ஆதார் உறுதி செய்து பதிவு செய்யுங்கள்; உள்ளூர் சரிபார்ப்புக்கு ஒப்புகை பாதுகாக்கவும். JanMitra இந்த எண்களைப் பெறாது.",
+      "hi": "जिला व प्रखंड चुनें, आधिकारिक प्रक्रिया में EPIC व आधार सत्यापन के बाद पंजीकरण पूरा करें; स्थानीय जाँच हेतु पावती रखें। JanMitra पहचान संख्या नहीं लेता।"
+    }
+  },
+  {
+    "scheme": "ga-laadli-laxmi",
+    "id": "ga-ll-routes",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://goaprintingpress.gov.in/downloads/2526/2526-19-SI-OG.pdf#page=44",
+    "section": "Gazette 7 Aug 2025, II",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Married women aged 18–45 generally need 15 years Goa residence, parental qualifying residence/birth route and combined parental income up to ₹3 lakh. Applicants born outside Goa also need seven continuous years of Goa education.",
+      "ta": "18–45 வயது திருமணமான பெண்கள் பொதுவாக 15 ஆண்டு கோவா இருப்பு, பெற்றோரின் பொருந்தும் பிறப்பு/வசிப்பு நிபந்தனை மற்றும் பெற்றோர் மொத்த வருமானம் ₹3 லட்சம் வரை. வெளியே பிறந்தவருக்கு கோவாவில் தொடர்ச்சியாக 7 ஆண்டு கல்வியும் தேவை.",
+      "hi": "18–45 वर्ष की विवाहित महिलाओं को सामान्यतः गोवा में 15 वर्ष निवास, माता-पिता की जन्म/निवास शर्त और संयुक्त अभिभावक आय ₹3 लाख तक चाहिए। गोवा से बाहर जन्म पर लगातार सात वर्ष गोवा में पढ़ाई भी चाहिए।"
+    }
+  },
+  {
+    "scheme": "ga-laadli-laxmi",
+    "id": "ga-ll-exceptions",
+    "topics": [
+      "eligibility",
+      "income",
+      "status"
+    ],
+    "url": "https://goaprintingpress.gov.in/downloads/2526/2526-19-SI-OG.pdf#page=44",
+    "section": "Gazette II(4),(6)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Orphans and other exceptional cases go to committee; both parents deceased may waive parental income proof with death records. Certified Tillari rehabilitation may relax domicile periods. Do not automatically reject exceptions.",
+      "ta": "அனாதை உள்ளிட்ட விதிவிலக்கு வழக்குகள் குழுவுக்கு; இரு பெற்றோரும் இறந்தால் இறப்புச் சான்றுடன் பெற்றோர் வருமானச் சான்று விலக்கு இருக்கலாம். Tillari மறுவாழ்வுச் சான்று இருப்புக் காலத்தைத் தளர்த்தலாம்.",
+      "hi": "अनाथ व अन्य अपवाद समिति तय करती है; दोनों अभिभावक मृत होने पर मृत्यु प्रमाण से अभिभावक आय प्रमाण में छूट। प्रमाणित Tillari पुनर्वास में निवास अवधि की छूट संभव।"
+    }
+  },
+  {
+    "scheme": "ga-laadli-laxmi",
+    "id": "ga-ll-benefit",
+    "topics": [
+      "benefit",
+      "status",
+      "apply"
+    ],
+    "url": "https://goaprintingpress.gov.in/downloads/2526/2526-19-SI-OG.pdf#page=44",
+    "section": "Gazette III–IV",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "One-time ₹1 lakh is transferred to an eligible beneficiary’s bank account, subject to official sanction and funding. Use the designated serial-numbered form within one year of applicable civil marriage registration.",
+      "ta": "அரசு ஒப்புதல் மற்றும் நிதிக்கு உட்பட்டு ஒருமுறை ₹1 லட்சம் வங்கிக் கணக்கில். பொருந்தும் சட்டத் திருமணப் பதிவிலிருந்து ஓராண்டுக்குள் நியமிக்கப்பட்ட வரிசை எண் படிவத்தில் விண்ணப்பிக்கவும்.",
+      "hi": "सरकारी स्वीकृति व बजट पर एक बार ₹1 लाख खाते में। लागू सिविल विवाह पंजीकरण से एक वर्ष के भीतर निर्धारित क्रमांकित प्रपत्र दें।"
+    }
+  },
+  {
+    "scheme": "ga-laadli-laxmi",
+    "id": "ga-ll-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://goaprintingpress.gov.in/downloads/2526/2526-19-SI-OG.pdf#page=44",
+    "section": "Gazette IV(1), Annexures I–II",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The gazette requests photographs, applicant birth and residence evidence, parent birth and residence records, parental income certificate, Aadhaar, marriage registration, declaration and savings passbook (IFSC/MICR). Exceptions use different proof.",
+      "ta": "புகைப்படம், விண்ணப்பதாரர் பிறப்பு/இருப்பு, பெற்றோர் பிறப்பு/இருப்பு, பெற்றோர் வருமானம், ஆதார், திருமணப் பதிவு, உறுதிமொழி மற்றும் IFSC/MICR வங்கிப் புத்தகம் தேவை. விதிவிலக்குக்கு தனி ஆதாரம்.",
+      "hi": "फोटो, आवेदिका जन्म/निवास, अभिभावक जन्म/निवास, अभिभावक आय प्रमाण, आधार, विवाह पंजीकरण, घोषणा और IFSC/MICR पासबुक। अपवाद में अलग प्रमाण।"
+    }
+  },
+  {
+    "scheme": "gj-ganga-swarupa",
+    "id": "gj-gs-criteria",
+    "topics": [
+      "eligibility",
+      "age",
+      "income",
+      "benefit"
+    ],
+    "url": "https://wcd.gujarat.gov.in/initiativedetails?id=231",
+    "section": "WCD scheme table",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Department lists widows aged 18 or above, annual income limit ₹1.2 lakh rural or ₹1.5 lakh urban, ₹1,250 monthly paid to post account. Older district page gives an inconsistent upper age; confirm with Mamlatdar rather than exclude.",
+      "ta": "துறை: 18 வயது முதல் விதவைகள், கிராம வருமானம் ₹1.2 லட்சம், நகரம் ₹1.5 லட்சம் வரை; அஞ்சல் கணக்கில் மாதம் ₹1,250. பழைய மாவட்டத் தளத்தில் வயது முரண்பாடு; மம்லதாரிடம் உறுதி செய்யுங்கள்.",
+      "hi": "विभाग: 18 वर्ष या अधिक की विधवा, ग्रामीण वार्षिक सीमा ₹1.2 लाख, शहरी ₹1.5 लाख; डाक खाते में ₹1,250 मासिक। पुराने जिला पृष्ठ में ऊपरी आयु अलग है; मामलतदार से जाँचें।"
+    }
+  },
+  {
+    "scheme": "gj-ganga-swarupa",
+    "id": "gj-gs-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://wcd.gujarat.gov.in/initiativedetails?id=231",
+    "section": "WCD application evidence",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Department lists photograph, ration card, school leaving/birth evidence, income certificate, husband’s death proof, Aadhaar or voter card, electricity bill and widow certificate. Confirm which alternatives apply.",
+      "ta": "புகைப்படம், குடும்ப அட்டை, பள்ளி விடுப்புச்/பிறப்புச் சான்று, வருமானச் சான்று, கணவர் இறப்புச் சான்று, ஆதார் அல்லது வாக்காளர் அட்டை, மின் ரசீது, விதவைச் சான்று. பொருந்தும் மாற்றுச் சான்று உறுதி.",
+      "hi": "फोटो, राशन कार्ड, स्कूल छोड़ने/जन्म का प्रमाण, आय प्रमाण, पति मृत्यु प्रमाण, आधार या मतदाता कार्ड, बिजली बिल और विधवा प्रमाण। लागू विकल्प जाँचें।"
+    }
+  },
+  {
+    "scheme": "gj-ganga-swarupa",
+    "id": "gj-gs-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://patan.nic.in/scheme/gujarat-ganga-swarupa-yojana/",
+    "section": "District route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Rural applicants may visit VCE; urban applicants can approach the Mamlatdar. Remarriage is excluded in the district guidance; Mamlatdar checks evidence and sanctions.",
+      "ta": "கிராமத்தில் VCE; நகரத்தில் மம்லதார் அலுவலகம். மாவட்ட வழிகாட்டியில் மறுமணம் விலக்கு; மம்லதார் சான்றுகளைச் சரிபார்த்து ஒப்புதல் அளிப்பார்.",
+      "hi": "ग्रामीण VCE और शहरी मामलतदार से संपर्क करें। जिला मार्गदर्शन में पुनर्विवाह अपात्र; मामलतदार प्रमाण जाँचकर मंजूरी देता है।"
+    }
+  },
+  {
+    "scheme": "haryana-old-age-samman",
+    "id": "hr-oas-criteria",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
+    "section": "Eligibility and exclusions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Haryana domicile and residence, age at least 60, applicant plus spouse annual income at most ₹3 lakh. Government or qualifying statutory body pension excludes; guidelines include provident fund and annuities in pension definition.",
+      "ta": "ஹரியானா குடியிருப்புத் தகுதி, 60 வயது முதல், விண்ணப்பதாரர் மற்றும் துணை ஆண்டு மொத்த வருமானம் ₹3 லட்சம் வரை. அரசு/பொருந்தும் சட்ட அமைப்பு ஓய்வூதியம் விலக்கு; PF, வருடாந்திரத் தொகையும் வரையறையில்.",
+      "hi": "हरियाणा अधिवास व निवास, आयु कम से कम 60, आवेदक और जीवनसाथी की संयुक्त वार्षिक आय ₹3 लाख तक। सरकारी/लागू वैधानिक संस्था की पेंशन अपात्र; परिभाषा में PF व वार्षिकी भी हैं।"
+    }
+  },
+  {
+    "scheme": "haryana-old-age-samman",
+    "id": "hr-oas-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
+    "section": "Pension rates and disbursement",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The department states ₹3,200 monthly from 1 Nov 2025, paid directly via PFMS. Confirm any later government order.",
+      "ta": "துறைப்படி 1 நவம்பர் 2025 முதல் மாதம் ₹3,200 PFMS மூலம் நேரடியாக. பிந்தைய அரசு ஆணை இருந்தால் உறுதிசெய்யுங்கள்.",
+      "hi": "विभाग के अनुसार 1 नवंबर 2025 से ₹3,200 मासिक PFMS द्वारा सीधे। बाद का शासनादेश जाँचें।"
+    }
+  },
+  {
+    "scheme": "haryana-old-age-samman",
+    "id": "hr-oas-apply",
+    "topics": [
+      "apply",
+      "documents",
+      "status"
+    ],
+    "url": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
+    "section": "Eligibility and notification 7 July 2022",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Contact district social welfare office to verify the proactive pension procedure and correct Family ID, residence, age, applicant/spouse income or pension records and bank details as requested. This page is not a complete document checklist.",
+      "ta": "மாவட்ட சமூக நல அலுவலகத்தில் தானாக வழங்கும் ஓய்வூதிய நடைமுறையும் குடும்ப ID, இருப்பு, வயது, விண்ணப்பதாரர்/துணை வருமானம் அல்லது ஓய்வூதியம், வங்கிப் பதிவையும் தேவைக்கேற்ப உறுதிசெய்யுங்கள். முழு ஆவணப் பட்டியல் இல்லை.",
+      "hi": "जिला समाज कल्याण कार्यालय में स्वतः पेंशन प्रक्रिया, Family ID, निवास, आयु, दंपति आय/पेंशन और बैंक रिकॉर्ड की पुष्टि करें। यह पृष्ठ पूरी दस्तावेज सूची नहीं है।"
+    }
+  },
+  {
+    "scheme": "uk-old-age-pension",
+    "id": "uk-oap-criteria",
+    "topics": [
+      "eligibility",
+      "age",
+      "income",
+      "benefit"
+    ],
+    "url": "https://socialwelfare.uk.gov.in/service/old-age-pension/",
+    "section": "Benefits and eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age at least 60, monthly applicant income no more than ₹4,000 from all sources OR BPL card, local open-meeting selection. Both spouses can qualify; state pension ₹1,500 monthly.",
+      "ta": "60 வயது முதல்; எல்லா மூலத்திலிருந்தும் விண்ணப்பதாரர் மாத வருமானம் ₹4,000 வரை அல்லது BPL அட்டை; உள்ளூர் திறந்த கூட்ட தேர்வு. இரு துணையும் தகுதி பெறலாம்; மாதம் ₹1,500.",
+      "hi": "60 वर्ष या अधिक; सभी स्रोतों से आवेदक की मासिक आय ₹4,000 तक या BPL कार्ड; खुली ग्राम सभा में चयन। दोनों पति-पत्नी पात्र हो सकते हैं; ₹1,500 मासिक।"
+    }
+  },
+  {
+    "scheme": "uk-old-age-pension",
+    "id": "uk-oap-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://socialwelfare.uk.gov.in/service/old-age-pension/",
+    "section": "Documents required",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Rural family register or urban ration card, income proof or BPL, local meeting proposal, photo certified by local authority, CBS bank passbook and Aadhaar.",
+      "ta": "கிராம குடும்பப் பதிவேடு அல்லது நகர குடும்ப அட்டை, வருமானச் சான்று அல்லது BPL, உள்ளூர் கூட்டத் தீர்மானம், உள்ளூர் அதிகாரி உறுதிசெய்த படம், CBS வங்கிப் புத்தகம், ஆதார்.",
+      "hi": "ग्रामीण परिवार रजिस्टर या शहरी राशन कार्ड, आय प्रमाण या BPL, स्थानीय बैठक प्रस्ताव, स्थानीय अधिकारी प्रमाणित फोटो, CBS पासबुक व आधार।"
+    }
+  },
+  {
+    "scheme": "uk-old-age-pension",
+    "id": "uk-oap-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://socialwelfare.uk.gov.in/service/old-age-pension/",
+    "section": "Application process",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use the state pension portal, UMANG or Apni Sarkar; attach evidence and await local selection and departmental checks.",
+      "ta": "மாநில ஓய்வூதியத் தளம், UMANG அல்லது Apni Sarkar வழியாக ஆதாரத்துடன் விண்ணப்பித்து உள்ளூர் தேர்வு, துறை சரிபார்ப்பு காத்திருக்கவும்.",
+      "hi": "राज्य पेंशन पोर्टल, UMANG या Apni Sarkar में प्रमाण सहित आवेदन; स्थानीय चयन व विभागीय जाँच की प्रतीक्षा।"
+    }
+  },
+  {
+    "scheme": "ch-old-age-pension",
+    "id": "ch-oap-context",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://chandigarhdistrict.nic.in/social-welfare/",
+    "section": "Social welfare services",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Chandigarh district lists an old-age pension service separately from the senior citizen identity card. Current full age, income and pension rules are not verified; check with Social Welfare rather than use another state’s rules.",
+      "ta": "சண்டிகரில் முதியோர் ஓய்வூதியம், முதியோர் அடையாள அட்டை தனித் தனிச் சேவைகள். நடப்பு முழு வயது, வருமானம், ஓய்வூதிய விதி உறுதி இல்லை; சமூக நலத்துறையில் கேளுங்கள்.",
+      "hi": "चंडीगढ़ की वृद्धावस्था पेंशन और वरिष्ठ नागरिक पहचान पत्र अलग सेवाएँ हैं। पूर्ण वर्तमान आयु, आय और पेंशन नियम सत्यापित नहीं हैं; समाज कल्याण से पूछें।"
+    }
+  },
+  {
+    "scheme": "ch-old-age-pension",
+    "id": "ch-oap-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://serviceonline.gov.in/dbt/getServiceDesc.html?serviceId=15950001",
+    "section": "ServicePlus document list",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Official listing identifies three years of residence evidence (accepted utility bill or ration card) and age evidence such as birth certificate. Verify full current upload requirements on the service itself.",
+      "ta": "அரசுப் பட்டியலில் மூன்று ஆண்டு இருப்புச் சான்று (ஏற்கப்படும் மின்/தொலைபேசி ரசீது அல்லது குடும்ப அட்டை), பிறப்புச் சான்று போன்ற வயது ஆதாரம். முழு நடப்புப் பட்டியல் தளத்தில் உறுதி.",
+      "hi": "सरकारी सूची में तीन साल निवास प्रमाण (मान्य बिल या राशन कार्ड) और जन्म प्रमाण जैसा आयु प्रमाण। पूरी वर्तमान सूची सेवा पर जाँचें।"
+    }
+  },
+  {
+    "scheme": "ch-old-age-pension",
+    "id": "ch-oap-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://serviceonline.gov.in/dbt/getServiceDesc.html?serviceId=15950001",
+    "section": "ServicePlus service listing",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Open Chandigarh Old Age Pension on ServicePlus; confirm the current requirements and submit only through the official service or designated office.",
+      "ta": "ServicePlusல் சண்டிகர் முதியோர் ஓய்வூதியத்தைத் திறந்து நடப்பு விதியை உறுதி செய்து அரசுச் சேவை அல்லது நியமிக்கப்பட்ட அலுவலகம் வழியாக அளிக்கவும்.",
+      "hi": "ServicePlus में चंडीगढ़ वृद्धावस्था पेंशन खोलें; वर्तमान शर्तें जाँचकर सरकारी सेवा या निर्धारित कार्यालय से आवेदन दें।"
+    }
+  },
+  {
+    "scheme": "jharkhand-maiyan-samman",
+    "id": "jh-ms-gates",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://www.jharkhand.gov.in/Home/fileDownload?UpdFileName=D031DO009SD002706092024084629206#page=1",
+    "section": "2024 amended form",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Form states Jharkhand resident women aged 18 to under 50 with ration card and individual Aadhaar-linked bank account. An economic survey still describes older age bands; confirm the controlling intake rule.",
+      "ta": "2024 படிவத்தில் ஜார்க்கண்ட் பெண்கள் 18 முதல் 50 வயதுக்கு குறைவாக, குடும்ப அட்டை, சொந்த ஆதார் இணைத்த வங்கி. பொருளாதார ஆய்வில் பழைய வயது வரம்பு; நடப்பு விதி உறுதி.",
+      "hi": "2024 फॉर्म में झारखंड निवासी महिला 18 से 50 से कम, राशन कार्ड व स्वयं का आधार-लिंक खाता। आर्थिक सर्वेक्षण पुरानी आयु बताता है; लागू नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "jharkhand-maiyan-samman",
+    "id": "jh-ms-exclusion",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.jharkhand.gov.in/Home/fileDownload?UpdFileName=D031DO009SD002706092024084629206#page=1",
+    "section": "Exclusion and declaration",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Excluded as stated: listed public employment/pension of woman, husband or unmarried applicant’s father; income-tax paying family, current/former MP/MLA family, other specified social security pension or applicant EPF account.",
+      "ta": "படிவ விலக்கு: பெண்/கணவர்/திருமணமாகாதவரின் தந்தை பொருந்தும் அரசு பணி/ஓய்வூதியம், குடும்ப வருமானவரி, தற்போதைய/முன்னாள் MP/MLA குடும்பம், குறிப்பிட்ட பிற சமூக ஓய்வூதியம் அல்லது விண்ணப்பதாரர் EPF.",
+      "hi": "फॉर्म की अपात्रता: महिला, पति या अविवाहित के पिता की निर्दिष्ट सरकारी नौकरी/पेंशन; करदाता परिवार, वर्तमान/पूर्व सांसद-विधायक परिवार, निर्दिष्ट अन्य सामाजिक पेंशन या आवेदिका EPF खाता।"
+    }
+  },
+  {
+    "scheme": "jharkhand-maiyan-samman",
+    "id": "jh-ms-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://cm.jharkhand.gov.in/node/15691",
+    "section": "Chief Minister statement 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The later official statement confirms ₹2,500 monthly DBT, replacing the ₹1,000 amount printed in the earlier form.",
+      "ta": "பிந்தைய அரசு அறிவிப்பு மாதம் ₹2,500 DBT உறுதி செய்கிறது; பழைய படிவத்தின் ₹1,000 அல்ல.",
+      "hi": "बाद के सरकारी वक्तव्य में ₹2,500 मासिक DBT, पुराने फॉर्म के ₹1,000 की जगह।"
+    }
+  },
+  {
+    "scheme": "jharkhand-maiyan-samman",
+    "id": "jh-ms-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.jharkhand.gov.in/Home/fileDownload?UpdFileName=D031DO009SD002706092024084629206#page=1",
+    "section": "Attachments and acknowledgement",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Form lists signed declaration, Aadhaar, voter card, passbook and ration card; PAN optional. Confirm active enrolment at block/district office; collect receipt, await official approval.",
+      "ta": "கையொப்ப உறுதிமொழி, ஆதார், வாக்காளர் அட்டை, வங்கிப் புத்தகம், குடும்ப அட்டை; PAN விருப்பம். நடப்பு பதிவை வட்டார/மாவட்ட அலுவலகத்தில் உறுதி செய்து ஒப்புகை பெறவும்.",
+      "hi": "हस्ताक्षरित घोषणा, आधार, मतदाता कार्ड, पासबुक, राशन कार्ड; PAN वैकल्पिक। प्रखंड/जिला में नामांकन की पुष्टि, पावती और मंजूरी की प्रतीक्षा।"
+    }
+  },
+  {
+    "scheme": "mp-ladli-behna",
+    "id": "mp-lb-gates",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://cmladlibahna.mp.gov.in/",
+    "section": "Eligibility and ineligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "MP resident married women including widowed, divorced and deserted, age 21 to under 60 on January 1 of application year. Household self-declared yearly income not above ₹2.5 lakh; tax, listed public employment/pension, officials, land over five acres and non-tractor four wheeler exclusions apply.",
+      "ta": "MP குடியிருப்பு திருமணமான பெண்கள் (விதவை, விவாகரத்து, கைவிடப்பட்டவர்), மனு ஆண்டின் ஜனவரி 1ல் 21 முதல் 60க்கு குறைவு. குடும்ப ஆண்டு வருமானம் ₹2.5 லட்சம் வரை; வரி, அரசு பணி/ஓய்வூதியம், பதவி, 5 ஏக்கருக்கு மேல் நிலம், டிராக்டர் அல்லாத நான்கு சக்கரம் விலக்கு.",
+      "hi": "MP निवासी विवाहित, विधवा, तलाकशुदा, परित्यक्ता; आवेदन वर्ष 1 जनवरी को 21 से 60 से कम। परिवार आय ₹2.5 लाख तक; कर, निर्दिष्ट सरकारी नौकरी/पेंशन, पद, पाँच एकड़ से अधिक भूमि व गैर-ट्रैक्टर चार पहिया वाहन अपात्र।"
+    }
+  },
+  {
+    "scheme": "mp-ladli-behna",
+    "id": "mp-lb-benefit",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://cmladlibahna.mp.gov.in/",
+    "section": "Benefit and exclusions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Current portal benefit ₹1,500 monthly through own DBT account, with top-up for qualifying social pension below ₹1,500. Portal separately retains ₹1,250 exclusion for other scheme payments; resolve overlap with official office.",
+      "ta": "நடப்புத் தளத்தில் சொந்த DBT கணக்குக்கு மாதம் ₹1,500; தகுதியான சமூக ஓய்வூதியம் ₹1,500க்கு குறைவெனில் வித்தியாசம். பிற திட்ட ₹1,250 விலக்கு தனியாக உள்ளது; துறையில் உறுதி செய்யுங்கள்.",
+      "hi": "वर्तमान लाभ ₹1,500 मासिक स्वयं के DBT खाते में; पात्र सामाजिक पेंशन कम होने पर अंतर। अन्य योजना भुगतान ₹1,250 की अलग अपात्रता भी पोर्टल पर है; अधिकारी से स्पष्ट करें।"
+    }
+  },
+  {
+    "scheme": "mp-ladli-behna",
+    "id": "mp-lb-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cmladlibahna.mp.gov.in/",
+    "section": "Required records and preparation",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Samagra family and member ID, Aadhaar and Samagra-registered mobile; complete Aadhaar e-KYC and own non-joint DBT-enabled bank account.",
+      "ta": "Samagra குடும்ப/உறுப்பினர் ID, ஆதார், Samagra கைப்பேசி; ஆதார் e-KYC, கூட்டு அல்லாத சொந்த DBT வங்கி.",
+      "hi": "समग्र परिवार व सदस्य ID, आधार, समग्र मोबाइल; आधार e-KYC और स्वयं का गैर-संयुक्त DBT खाता।"
+    }
+  },
+  {
+    "scheme": "mp-ladli-behna",
+    "id": "mp-lb-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://cmladlibahna.mp.gov.in/",
+    "section": "Application and notices",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "When intake is open, obtain form at ward, Gram Panchayat or camp; officer enters it free, captures live photo and issues acknowledgement. Check portal for application cycle, no current opening assumed.",
+      "ta": "பதிவு திறந்தால் ஊராட்சி/வார்டு/முகாமில் படிவம்; அதிகாரி இலவசமாக பதிவிட்டு நேரடி படம், ஒப்புகை. நடப்பு விண்ணப்ப காலத்தைத் தளத்தில் பாருங்கள்.",
+      "hi": "नामांकन खुला हो तो वार्ड/ग्राम पंचायत/शिविर से फॉर्म; अधिकारी मुफ्त प्रविष्टि, लाइव फोटो और पावती देता है। वर्तमान आवेदन अवधि पोर्टल पर देखें।"
+    }
+  },
+  {
+    "scheme": "mh-majhi-ladki-bahin",
+    "id": "mh-lb-gates",
+    "topics": [
+      "eligibility",
+      "age",
+      "income",
+      "benefit"
+    ],
+    "url": "https://www.womenchild.maharashtra.gov.in/sites/default/files/inline-files/2627_0.pdf#page=46",
+    "section": "Department budget scheme summary",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Women aged 21–65 with qualifying Maharashtra residence and marital category; one unmarried woman per family may qualify. ₹1,500 monthly or qualifying top-up. Family income rule and employment, tax, pension and asset exclusions need verification.",
+      "ta": "21–65 வயது பொருந்தும் மகாராஷ்டிர குடியிருப்பு, திருமணப் பிரிவு; குடும்பத்தில் ஒரு திருமணமாகாத பெண் தகுதி பெறலாம். மாதம் ₹1,500 அல்லது பொருந்தும் வித்தியாசத் தொகை; வருமானம், பணி, வரி, ஓய்வூதியம், சொத்து விலக்கு உறுதி.",
+      "hi": "21–65 की पात्र महाराष्ट्र निवासी व वैवाहिक श्रेणी; परिवार में एक अविवाहित महिला पात्र हो सकती है। ₹1,500 मासिक या लागू अंतर; आय, नौकरी, कर, पेंशन और संपत्ति अपात्रता जाँचें।"
+    }
+  },
+  {
+    "scheme": "mh-majhi-ladki-bahin",
+    "id": "mh-lb-proof",
+    "topics": [
+      "documents",
+      "income"
+    ],
+    "url": "https://www.ladakibahin.maharashtra.gov.in/DOCUMENTS.pdf",
+    "section": "Required document sheet",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Aadhaar; Maharashtra domicile or accepted older ration/voter/birth/school proof; outside-state birth may use husband’s specified records. Yellow/orange ration card waives income certificate, white/no card needs evidence up to ₹2.5 lakh; newlywed marriage certificate plus husband ration card may substitute.",
+      "ta": "ஆதார்; மகாராஷ்டிர குடியிருப்பு அல்லது ஏற்கப்படும் பழைய குடும்ப/வாக்காளர்/பிறப்பு/பள்ளி ஆதாரம்; வேறு மாநிலப் பிறப்புக்கு கணவர் பதிவுகள். மஞ்சள்/ஆரஞ்சு அட்டைக்கு வருமானச் சான்று விலக்கு; வெள்ளை/அட்டை இல்லையெனில் ₹2.5 லட்சம் வரை சான்று; புதுமணத்துக்கு திருமணச் சான்று+கணவர் அட்டை.",
+      "hi": "आधार; महाराष्ट्र अधिवास या मान्य पुराने राशन/मतदाता/जन्म/स्कूल प्रमाण; बाहर जन्म पर पति के निर्दिष्ट रिकॉर्ड। पीला/नारंगी कार्ड में आय प्रमाण छूट, सफेद/न होने पर ₹2.5 लाख तक प्रमाण; नवविवाहिता में विवाह प्रमाण व पति राशन कार्ड।"
+    }
+  },
+  {
+    "scheme": "mh-majhi-ladki-bahin",
+    "id": "mh-lb-apply",
+    "topics": [
+      "apply",
+      "status",
+      "documents"
+    ],
+    "url": "https://ladakibahin.maharashtra.gov.in/Working_Guidelines_for_MMLBY.pdf#page=3",
+    "section": "Working guideline and assistance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Prepare Aadhaar-linked bank details, declaration and photo. If current applications are accepted, use official portal or authorized Anganwadi/Setu/Aaple Sarkar help route; confirm fresh intake and e-KYC.",
+      "ta": "ஆதார் இணைத்த வங்கிப் பதிவு, உறுதிமொழி, படம் தயாரிக்கவும். நடப்பு பதிவு திறந்தால் அரசு தளம் அல்லது அங்கன்வாடி/Setu/Aaple Sarkar உதவி; புதிய பதிவு மற்றும் e-KYC உறுதி.",
+      "hi": "आधार-लिंक बैंक विवरण, हमीपत्र और फोटो रखें। नामांकन खुला हो तो सरकारी पोर्टल या अधिकृत आंगनवाड़ी/सेतु/आपले सरकार सहायता; नया आवेदन व e-KYC जाँचें।"
+    }
+  },
+  {
+    "scheme": "meghalaya-cm-scholarship",
+    "id": "ml-cm-gates",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://megeducation.gov.in/edu_dept/notices_and_circulars/2025/CM%20Scholarship%20guidelines.pdf#page=2",
+    "section": "Guidelines and 2026–27 advertisement",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Meghalaya permanent residents in recognized full-time regular Class XI through PhD courses inside or outside the state. Guideline sets ₹6,000 annually, subject to revised government rate, and allows other scholarship routes.",
+      "ta": "மேகாலயா நிரந்தர குடியிருப்பாளர், மாநிலத்துள்/வெளி அங்கீகரிக்கப்பட்ட முழுநேர 11ஆம் வகுப்பு முதல் PhD. வழிகாட்டியில் ஆண்டு ₹6,000, திருத்தத்துக்கு உட்பட்டது; பிற உதவித்தொகை வழியும் அனுமதி.",
+      "hi": "मेघालय स्थायी निवासी, राज्य में या बाहर मान्य नियमित पूर्णकालिक कक्षा XI से PhD। निर्देश में ₹6,000 वार्षिक, सरकारी संशोधन संभव; अन्य छात्रवृत्ति भी अनुमत।"
+    }
+  },
+  {
+    "scheme": "meghalaya-cm-scholarship",
+    "id": "ml-cm-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/Chief%20Minister%20Scholarship%202026.pdf#page=1",
+    "section": "2026–27 fresh and renewal lists",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Fresh: latest marksheet, bonafide certificate, photo, passbook or cancelled cheque, student/guardian accepted ID (MHIS, MGNREGA, EPIC or ration card). Renewal needs marksheet, current/new institute bonafide and photo; bank proof if details change.",
+      "ta": "புதிய மனு: அண்மை மதிப்பெண், கல்வி நிறுவனச் சான்று, படம், வங்கிப் புத்தகம்/ரத்து காசோலை, மாணவர்/பாதுகாவலர் MHIS/MGNREGA/EPIC/குடும்ப அட்டை. புதுப்பிப்பு: மதிப்பெண், நடப்பு/புதிய நிறுவனச் சான்று, படம்; வங்கி மாறினால் ஆதாரம்.",
+      "hi": "नया: अंतिम अंकपत्र, बोनाफाइड, फोटो, पासबुक/रद्द चेक, छात्र/अभिभावक MHIS, MGNREGA, EPIC या राशन कार्ड। नवीनीकरण: अंकपत्र, वर्तमान/नए संस्थान का बोनाफाइड, फोटो; बैंक बदले तो प्रमाण।"
+    }
+  },
+  {
+    "scheme": "meghalaya-cm-scholarship",
+    "id": "ml-cm-window",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://www.megeducation.gov.in/dhte/pages/dhte_notice_board.html",
+    "section": "2026–27 extension notice",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Fresh and renewal applications use Meghalaya One. Original advertisement listed 6 Nov 2026 deadline; official board subsequently lists an extension, so do not present original date as current or say intake open without the latest notice.",
+      "ta": "புதிய/புதுப்பிப்பு Meghalaya One. முதலில் 6 நவம்பர் 2026 முடிவு; அரசு அறிவிப்புப் பலகையில் நீட்டிப்பு உள்ளது. பழைய நாளை நடப்பு நாளாகவோ பதிவு திறந்ததாகவோ சொல்ல வேண்டாம்.",
+      "hi": "नया/नवीनीकरण Meghalaya One पर। मूल अंतिम तिथि 6 नवंबर 2026 थी; सरकारी बोर्ड पर बाद में विस्तार है। नवीन सूचना के बिना पुरानी तारीख वर्तमान या नामांकन खुला न कहें।"
+    }
+  },
+  {
+    "scheme": "punjab-aashirwad",
+    "id": "pb-aa-gates",
+    "topics": [
+      "eligibility",
+      "income",
+      "age"
+    ],
+    "url": "https://faridkot.nic.in/department-of-social-justice-empowerment-minorities/",
+    "section": "District norms",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Older district norms include girl age 18+, qualified community or vulnerable marriage route, Punjab domicile of parents/guardian, annual family income ≤₹32,790, maximum two daughters. Confirm current threshold and BPL handling with department.",
+      "ta": "பழைய மாவட்ட விதி: பெண் 18+, பொருந்தும் சமூக/பாதுகாப்புப் பிரிவு, பெற்றோர்/பாதுகாவலர் பஞ்சாப் குடியிருப்பு, ஆண்டு குடும்ப வருமானம் ₹32,790 வரை, அதிகபட்சம் இரு மகள்கள். நடப்பு வரம்பு BPL விதி உறுதி.",
+      "hi": "पुराने जिला नियम: लड़की 18+, पात्र समुदाय/वंचित विवाह श्रेणी, माता-पिता/अभिभावक पंजाब अधिवास, परिवार आय ₹32,790 तक, अधिकतम दो बेटियाँ। वर्तमान आय व BPL नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "punjab-aashirwad",
+    "id": "pb-aa-benefit",
+    "topics": [
+      "benefit",
+      "apply",
+      "status"
+    ],
+    "url": "https://tarntaran.nic.in/punjab-government-increases-financial-assistance-under-ashirwad-scheme-from-rs-21000-to-rs-51000-deputy-commissioner/",
+    "section": "2021 district rate revision",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "District notice records increase from ₹21,000 to ₹51,000 and form submission in the 30 days before/after marriage; confirm applicable dates on current portal.",
+      "ta": "மாவட்ட அறிவிப்பில் ₹21,000லிருந்து ₹51,000 உயர்வு, திருமணத்திற்கு முன்/பின் 30 நாள் படிவம். நடப்பு தேதியை அரசு தளத்தில் உறுதி.",
+      "hi": "जिला सूचना में ₹21,000 से ₹51,000 और विवाह से पहले/बाद 30 दिन की आवेदन अवधि; वर्तमान तिथि पोर्टल पर जाँचें।"
+    }
+  },
+  {
+    "scheme": "punjab-aashirwad",
+    "id": "pb-aa-proof",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://punjab.gov.in/wp-content/uploads/2020/05/Aashirwad-Scheme.pdf#page=2",
+    "section": "Form attachment checklist",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Residence, local official verification, bride birth date and income declaration/certificate are mandatory in the published form; BPL card listed optional there. Confirm current category, marriage and BPL evidence requirements before submission.",
+      "ta": "இருப்புச் சான்று, உள்ளூர் அதிகாரி உறுதி, மணப்பெண் பிறந்த தேதி, வருமான உறுதி/சான்று படிவத்தில் கட்டாயம்; BPL விருப்பம் என அப்படிவம். நடப்பு பிரிவு/திருமணம்/BPL சான்று உறுதி.",
+      "hi": "प्रकाशित फॉर्म में निवास, स्थानीय अधिकारी सत्यापन, वधू जन्मतिथि, आय घोषणा/प्रमाण अनिवार्य; BPL कार्ड वैकल्पिक लिखा है। वर्तमान श्रेणी, विवाह व BPL प्रमाण जाँचें।"
+    }
+  },
+  {
+    "scheme": "rj-palanhar",
+    "id": "rj-pal-gates",
+    "topics": [
+      "eligibility",
+      "age",
+      "income"
+    ],
+    "url": "https://sje.rajasthan.gov.in/Misc/GuidlineofPalanharScheme.pdf#page=2",
+    "section": "Published Palanhar guidelines",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Special care/protection child categories from birth up to 18 include orphan and specified vulnerable family situations; caregiver income and minimum Rajasthan residence are checked. Older guideline says ₹1.2 lakh yearly and three years’ residence; verify current category rules and benefit rate. Do not infer child eligibility from adult’s age.",
+      "ta": "பிறப்பு முதல் 18 வயது சிறப்பு பராமரிப்புக் குழந்தை, அனாதை மற்றும் குறிப்பிட்ட குடும்ப நிலைகள்; பாதுகாவலர் வருமானம், ராஜஸ்தான் இருப்பு உறுதி. பழைய விதியில் ஆண்டு ₹1.2 லட்சம், 3 ஆண்டு இருப்பு; நடப்பு பிரிவு, தொகை உறுதி. பெரியவரின் வயதால் குழந்தை தகுதி முடிவு இல்லை.",
+      "hi": "जन्म से 18 तक विशेष देखभाल श्रेणी, अनाथ व निर्दिष्ट परिवार स्थिति; पालक की आय व राजस्थान निवास जाँच। पुराने निर्देश में ₹1.2 लाख वार्षिक व तीन वर्ष निवास; वर्तमान श्रेणी व राशि जाँचें। वयस्क की आयु से बच्चे की पात्रता तय नहीं।"
+    }
+  },
+  {
+    "scheme": "rj-palanhar",
+    "id": "rj-pal-proof",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402191521248425.pdf#page=2",
+    "section": "Citizen and e-Mitra prerequisites",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Jan Aadhaar/Aadhaar, accepted residence proof, income or relevant card where applicable, care-category certificate; child study/Anganwadi evidence as applicable. Orphan route requires death and care proof. Upload only in official portal.",
+      "ta": "Jan Aadhaar/ஆதார், ஏற்கும் இருப்பு, பொருந்தும் வருமானம்/அட்டை, பராமரிப்பு பிரிவுச் சான்று; குழந்தையின் பள்ளி/அங்கன்வாடி ஆதாரம். அனாதைக்கு இறப்பு, பராமரிப்புச் சான்று. அரசு தளத்தில் மட்டும்.",
+      "hi": "जन आधार/आधार, मान्य निवास, लागू आय/कार्ड व देखभाल श्रेणी प्रमाण; बच्चे की स्कूल/आंगनवाड़ी प्रमाण। अनाथ के लिए मृत्यु व पालन प्रमाण। केवल सरकारी पोर्टल पर अपलोड करें।"
+    }
+  },
+  {
+    "scheme": "rj-palanhar",
+    "id": "rj-pal-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402191521248425.pdf#page=2",
+    "section": "Citizen, e-Mitra and renewal manual",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply through Rajasthan SSO Palanhaar service or e-Mitra. Create or renew enrolment, add caregiver and child records, official category proofs and save acknowledgement; follow objections and renewal requirements.",
+      "ta": "ராஜஸ்தான் SSO Palanhaar அல்லது e-Mitra. புதிய/புதுப்பிப்பு, பாதுகாவலர், குழந்தை பதிவு, பிரிவுச் சான்று அளித்து ஒப்புகை; குறை திருத்தம், புதுப்பிப்பு விதி பின்பற்றவும்.",
+      "hi": "राजस्थान SSO पालनहार या ई-मित्र से नया/नवीनीकरण, पालक-बच्चे रिकॉर्ड और श्रेणी प्रमाण दें, पावती रखें; आपत्ति व नवीनीकरण निर्देश अपनाएँ।"
+    }
   }
 ];

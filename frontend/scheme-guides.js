@@ -5155,3 +5155,486 @@ Object.assign(SCHEME_GUIDES, {
     }
   }
 });
+
+Object.assign(SCHEME_GUIDES, {
+  "bihar-mvpy": {
+    "sourceUrl": "https://www.sspmis.bihar.gov.in/CheckMvpyAadharAuth",
+    "documentsSourceUrl": "https://www.sspmis.bihar.gov.in/RegisterNewBeneficiary.action",
+    "documentsSourceSection": "MVPY uploaded documents",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Aadhaar PDF",
+        "EPIC voter ID PDF",
+        "Bank passbook PDF",
+        "Applicant JPG photo (check size limits)"
+      ],
+      "ta": [
+        "ஆதார் PDF",
+        "EPIC வாக்காளர் அட்டை PDF",
+        "வங்கிப் புத்தக PDF",
+        "விண்ணப்பதாரர் JPG படம் (அளவு பார்க்கவும்)"
+      ],
+      "hi": [
+        "आधार PDF",
+        "EPIC मतदाता पहचान PDF",
+        "बैंक पासबुक PDF",
+        "आवेदक JPG फोटो (आकार जाँचें)"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Verify Aadhaar and EPIC at official MVPY registration.",
+        "Complete application; upload documents with bank and consent details.",
+        "Retain acknowledgement and wait for local verification."
+      ],
+      "ta": [
+        "அரசு MVPY பதிவில் ஆதார், EPIC உறுதி.",
+        "வங்கிப் பதிவு, ஒப்புதல் மற்றும் ஆவணங்கள் அளிக்கவும்.",
+        "ஒப்புகை பாதுகாத்து உள்ளூர் சரிபார்ப்புக்குக் காத்திருக்கவும்."
+      ],
+      "hi": [
+        "आधिकारिक MVPY पंजीकरण में आधार व EPIC सत्यापित करें।",
+        "बैंक, सहमति और दस्तावेज के साथ आवेदन पूरा करें।",
+        "पावती रखें; स्थानीय सत्यापन की प्रतीक्षा करें।"
+      ]
+    }
+  },
+  "ga-laadli-laxmi": {
+    "sourceUrl": "https://www.goa.gov.in/department/women-and-child-development/",
+    "documentsSourceUrl": "https://goaprintingpress.gov.in/downloads/2526/2526-19-SI-OG.pdf#page=44",
+    "documentsSourceSection": "2025 Gazette IV",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Two photographs, applicant birth certificate and accepted 15-year residence/education records",
+        "Parent birth and 15/25-year residence proof as applicable; previous year combined parental income certificate unless waived",
+        "Aadhaar, civil marriage registration, prescribed declaration",
+        "Savings bank passbook with IFSC and MICR; applicable exception documents"
+      ],
+      "ta": [
+        "இரு புகைப்படம், பிறப்புச் சான்று, 15 ஆண்டு இருப்பு/கல்விச் சான்று",
+        "பெற்றோர் பிறப்பு, 15/25 ஆண்டு இருப்பு, முந்தைய ஆண்டு பெற்றோர் வருமானச் சான்று (விலக்கு இருந்தால் தவிர)",
+        "ஆதார், சட்டத் திருமணப் பதிவு, உறுதிமொழி",
+        "IFSC/MICR வங்கிப் புத்தகம்; விதிவிலக்குச் சான்றுகள்"
+      ],
+      "hi": [
+        "दो फोटो, जन्म प्रमाण व 15 वर्ष निवास/शिक्षा प्रमाण",
+        "अभिभावक जन्म व 15/25 वर्ष निवास प्रमाण, पिछले वर्ष संयुक्त अभिभावक आय प्रमाण (छूट छोड़कर)",
+        "आधार, सिविल विवाह पंजीकरण, निर्धारित घोषणा",
+        "IFSC/MICR पासबुक; लागू अपवाद प्रमाण"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Obtain designated serial-numbered Annexure I from the notified office.",
+        "Sign as prescribed and attach documents; submit to Director WCD, Panaji within the applicable one-year period.",
+        "Await official scrutiny, committee decision where needed and sanction."
+      ],
+      "ta": [
+        "நியமிக்கப்பட்ட அலுவலகத்தில் வரிசை எண் Annexure I பெறவும்.",
+        "விதிப்படி கையொப்பமிட்டு ஆவணங்களுடன் Panaji WCD இயக்குநரிடம் பொருந்தும் ஓராண்டுக்குள் அளிக்கவும்.",
+        "அரசு ஆய்வு, தேவைப்பட்டால் குழு முடிவு மற்றும் ஒப்புதல் காத்திருக்கவும்."
+      ],
+      "hi": [
+        "निर्धारित कार्यालय से क्रमांकित Annexure I लें।",
+        "निर्धारित हस्ताक्षर व दस्तावेज सहित लागू एक वर्ष में निदेशक WCD, पणजी को दें।",
+        "जाँच, जरूरत पर समिति और स्वीकृति की प्रतीक्षा करें।"
+      ]
+    }
+  },
+  "gj-ganga-swarupa": {
+    "sourceUrl": "https://wcd.gujarat.gov.in/initiativedetails?id=231",
+    "documentsSourceUrl": "https://wcd.gujarat.gov.in/initiativedetails?id=231",
+    "documentsSourceSection": "WCD application evidence",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Photograph and ration card",
+        "Income certificate; school leaving/birth evidence",
+        "Husband death certificate and widow certificate",
+        "Voter ID or Aadhaar and electricity bill as applicable"
+      ],
+      "ta": [
+        "புகைப்படம், குடும்ப அட்டை",
+        "வருமானச் சான்று, பள்ளி விடுப்பு/பிறப்புச் சான்று",
+        "கணவர் இறப்புச் சான்று, விதவைச் சான்று",
+        "பொருந்தும் வாக்காளர் அட்டை அல்லது ஆதார், மின் ரசீது"
+      ],
+      "hi": [
+        "फोटो व राशन कार्ड",
+        "आय प्रमाण, स्कूल छोड़ने/जन्म का प्रमाण",
+        "पति मृत्यु व विधवा प्रमाण",
+        "लागू मतदाता कार्ड या आधार, बिजली बिल"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Obtain WCD form and check applicable criteria with local VCE/Mamlatdar.",
+        "Submit with scheme documents to Taluka Mamlatdar; await verification."
+      ],
+      "ta": [
+        "WCD படிவம் பெற்று VCE/மம்லதாரிடம் விதி உறுதிசெய்யுங்கள்.",
+        "தாலுகா மம்லதாரிடம் ஆவணத்துடன் அளித்து சரிபார்ப்பு காத்திருக்கவும்."
+      ],
+      "hi": [
+        "WCD फॉर्म लेकर VCE/मामलतदार से शर्तें जाँचें।",
+        "तहसील मामलतदार को दस्तावेज सहित दें; सत्यापन की प्रतीक्षा करें।"
+      ]
+    }
+  },
+  "haryana-old-age-samman": {
+    "sourceUrl": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
+    "documentsSourceUrl": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
+    "documentsSourceSection": "Eligibility and pension notifications",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Ask district office which Family ID, age/domicile and combined income records require supporting evidence",
+        "Confirm pension/annuity exclusions and bank record; complete checklist not published here"
+      ],
+      "ta": [
+        "மாவட்டத்தில் குடும்ப ID, வயது/குடியிருப்பு, மொத்த வருமானச் சான்று தேவையா கேளுங்கள்",
+        "ஓய்வூதிய விலக்கு, வங்கிப் பதிவு உறுதி; முழுப் பட்டியல் இங்கு இல்லை"
+      ],
+      "hi": [
+        "जिले में पूछें Family ID, आयु/अधिवास, संयुक्त आय के कौन से प्रमाण चाहिए",
+        "पेंशन/वार्षिकी अपात्रता व बैंक रिकॉर्ड जाँचें; पूरी सूची यहाँ नहीं"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Check the official proactive pension process with district social welfare office.",
+        "Correct official records where required; wait for sanction."
+      ],
+      "ta": [
+        "மாவட்ட சமூக நல அலுவலகத்தில் தானாக ஓய்வூதிய நடைமுறை கேளுங்கள்.",
+        "தேவைப்பட்டால் பதிவைச் சரிசெய்து ஒப்புதல் காத்திருக்கவும்."
+      ],
+      "hi": [
+        "जिला समाज कल्याण कार्यालय से स्वतः पेंशन प्रक्रिया जाँचें।",
+        "जरूरत पर सरकारी रिकॉर्ड सुधारें; स्वीकृति की प्रतीक्षा करें।"
+      ]
+    }
+  },
+  "uk-old-age-pension": {
+    "sourceUrl": "https://ssp.uk.gov.in",
+    "documentsSourceUrl": "https://socialwelfare.uk.gov.in/service/old-age-pension/",
+    "documentsSourceSection": "Documents Required",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Rural family register issued by VPDO or urban ration card",
+        "Income certificate or BPL card",
+        "Gram Panchayat/councillor open meeting proposal and locally certified photograph",
+        "CBS passbook and Aadhaar"
+      ],
+      "ta": [
+        "VPDO கிராமக் குடும்பப் பதிவேடு அல்லது நகர குடும்ப அட்டை",
+        "வருமானச் சான்று அல்லது BPL",
+        "ஊராட்சி/கவுன்சிலர் திறந்த கூட்டத் தீர்மானம், சான்றளிக்கப்பட்ட படம்",
+        "CBS வங்கிப் புத்தகம், ஆதார்"
+      ],
+      "hi": [
+        "VPDO ग्रामीण परिवार रजिस्टर या शहरी राशन कार्ड",
+        "आय प्रमाण या BPL",
+        "पंचायत/पार्षद खुली बैठक प्रस्ताव और प्रमाणित फोटो",
+        "CBS पासबुक व आधार"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Use state pension portal, UMANG or Apni Sarkar.",
+        "Submit scheme evidence and retain acknowledgement; official selection/verification required."
+      ],
+      "ta": [
+        "மாநில ஓய்வூதியத் தளம், UMANG அல்லது Apni Sarkar பயன்படுத்தவும்.",
+        "ஆவணங்களுடன் மனு அளித்து ஒப்புகை பாதுகாக்கவும்; அரசு தேர்வு/சரிபார்ப்பு தேவை."
+      ],
+      "hi": [
+        "राज्य पेंशन पोर्टल, UMANG या Apni Sarkar का उपयोग करें।",
+        "प्रमाण सहित आवेदन की पावती रखें; आधिकारिक चयन/सत्यापन आवश्यक।"
+      ]
+    }
+  }
+});
+
+Object.assign(SCHEME_GUIDES, {
+  "ch-old-age-pension": {
+    "sourceUrl": "https://serviceonline.gov.in/dbt/getServiceDesc.html?serviceId=15950001",
+    "documentsSourceUrl": "https://serviceonline.gov.in/dbt/getServiceDesc.html?serviceId=15950001",
+    "documentsSourceSection": "ServicePlus accessible listing",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Three-year residence proof, such as an accepted utility bill or ration card",
+        "Age evidence, such as birth certificate",
+        "Confirm the current identity and bank-document upload list with ServicePlus"
+      ],
+      "ta": [
+        "மூன்று ஆண்டு இருப்புச் சான்று, ஏற்கப்படும் ரசீது அல்லது குடும்ப அட்டை",
+        "பிறப்புச் சான்று போன்ற வயது ஆதாரம்",
+        "அடையாளம், வங்கிப் பதிவு பட்டியலை ServicePlusல் உறுதி"
+      ],
+      "hi": [
+        "तीन साल निवास प्रमाण, मान्य बिल या राशन कार्ड",
+        "जन्म प्रमाण जैसा आयु प्रमाण",
+        "पहचान और बैंक दस्तावेज की वर्तमान सूची ServicePlus पर जाँचें"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Open the official pension service; check the latest rules.",
+        "Apply through official ServicePlus or designated social welfare office."
+      ],
+      "ta": [
+        "அரசுச் சேவையில் நடப்பு விதியைப் பார்க்கவும்.",
+        "ServicePlus அல்லது நியமிக்கப்பட்ட சமூக நல அலுவலகம் வழியாக அளிக்கவும்."
+      ],
+      "hi": [
+        "सरकारी सेवा पर नवीनतम नियम देखें।",
+        "ServicePlus या निर्धारित समाज कल्याण कार्यालय से आवेदन दें।"
+      ]
+    }
+  },
+  "jharkhand-maiyan-samman": {
+    "sourceUrl": "https://dumka.nic.in/notice/important-guidelines-and-forms-related-to-mukhyamantri-maiya-samman-yojna/",
+    "documentsSourceUrl": "https://www.jharkhand.gov.in/Home/fileDownload?UpdFileName=D031DO009SD002706092024084629206#page=1",
+    "documentsSourceSection": "2024 form: self-certified attachments",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Aadhaar and voter card",
+        "Individual Aadhaar-linked bank passbook and ration card",
+        "Original signed declaration; PAN optional"
+      ],
+      "ta": [
+        "ஆதார், வாக்காளர் அட்டை",
+        "சொந்த ஆதார் இணைத்த வங்கிப் புத்தகம், குடும்ப அட்டை",
+        "மூல கையொப்ப உறுதிமொழி; PAN விருப்பம்"
+      ],
+      "hi": [
+        "आधार व मतदाता कार्ड",
+        "स्वयं की आधार-लिंक पासबुक, राशन कार्ड",
+        "मूल हस्ताक्षरित घोषणा; PAN वैकल्पिक"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Ask block/district office about currently open intake and authorized centre.",
+        "Submit official form and documents; retain receipt and await verification."
+      ],
+      "ta": [
+        "வட்டார/மாவட்டத்தில் நடப்பு பதிவு, அங்கீகரித்த மையத்தை கேளுங்கள்.",
+        "அரசுப் படிவம், ஆவணம் அளித்து ஒப்புகை பாதுகாக்கவும்."
+      ],
+      "hi": [
+        "प्रखंड/जिला में वर्तमान नामांकन व अधिकृत केंद्र पूछें।",
+        "सरकारी फॉर्म और दस्तावेज दें; पावती रखें।"
+      ]
+    }
+  },
+  "mp-ladli-behna": {
+    "sourceUrl": "https://cmladlibahna.mp.gov.in/",
+    "documentsSourceUrl": "https://cmladlibahna.mp.gov.in/",
+    "documentsSourceSection": "Required documents and preparation",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Samagra family and individual member IDs",
+        "Aadhaar card, Samagra-registered mobile",
+        "Own Aadhaar-linked DBT bank account; no joint account"
+      ],
+      "ta": [
+        "Samagra குடும்ப/உறுப்பினர் ID",
+        "ஆதார், Samagra பதிவு கைப்பேசி",
+        "சொந்த ஆதார் இணைத்த DBT வங்கி (கூட்டு கணக்கு இல்லை)"
+      ],
+      "hi": [
+        "समग्र परिवार व सदस्य ID",
+        "आधार, समग्र दर्ज मोबाइल",
+        "स्वयं का आधार-लिंक DBT खाता, संयुक्त नहीं"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Check current intake; complete Samagra Aadhaar e-KYC and bank DBT.",
+        "Attend designated camp/ward/panchayat with records; live photograph and free data entry.",
+        "Retain acknowledgement and check official status."
+      ],
+      "ta": [
+        "நடப்பு பதிவைச் சரிபார்த்து Samagra ஆதார் e-KYC, வங்கி DBT முடிக்கவும்.",
+        "முகாம்/வார்டு/ஊராட்சியில் ஆவணத்துடன் சென்று படம், இலவசப் பதிவு.",
+        "ஒப்புகை பாதுகாத்து அரசு நிலை பார்க்கவும்."
+      ],
+      "hi": [
+        "वर्तमान नामांकन जाँचें; समग्र e-KYC व बैंक DBT पूरा करें।",
+        "निर्धारित शिविर/वार्ड/पंचायत में दस्तावेज, लाइव फोटो और मुफ्त प्रविष्टि।",
+        "पावती रखें और सरकारी स्थिति देखें।"
+      ]
+    }
+  },
+  "mh-majhi-ladki-bahin": {
+    "sourceUrl": "https://ladakibahin.maharashtra.gov.in/",
+    "documentsSourceUrl": "https://www.ladakibahin.maharashtra.gov.in/DOCUMENTS.pdf",
+    "documentsSourceSection": "WCD document sheet",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Aadhaar and domicile or accepted alternative residence evidence",
+        "Yellow/orange ration card, or income certificate for white/no card; applicable newlywed marriage and husband card",
+        "Aadhaar-linked bank details, declaration and photograph"
+      ],
+      "ta": [
+        "ஆதார், குடியிருப்பு அல்லது ஏற்கும் மாற்றுச் சான்று",
+        "மஞ்சள்/ஆரஞ்சு குடும்ப அட்டை; வெள்ளை/இல்லையெனில் வருமானச் சான்று; புதுமண திருமணச் சான்று, கணவர் அட்டை பொருந்தினால்",
+        "ஆதார் இணைத்த வங்கி, உறுதிமொழி, படம்"
+      ],
+      "hi": [
+        "आधार, अधिवास या मान्य वैकल्पिक निवास प्रमाण",
+        "पीला/नारंगी राशन कार्ड या सफेद/न होने पर आय प्रमाण; लागू नवविवाह विवाह व पति कार्ड",
+        "आधार-लिंक बैंक, हमीपत्र और फोटो"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Confirm current intake and exact exclusions on the scheme portal.",
+        "Apply via authorized channel when open, with documents and e-KYC as required."
+      ],
+      "ta": [
+        "திட்டத் தளத்தில் நடப்பு பதிவு, விலக்குகளை உறுதி.",
+        "திறந்திருந்தால் அங்கீகரித்த வழியில் ஆவணம் மற்றும் e-KYC உடன் விண்ணப்பிக்கவும்."
+      ],
+      "hi": [
+        "योजना पोर्टल पर वर्तमान नामांकन और अपात्रता जाँचें।",
+        "खुला हो तो अधिकृत माध्यम से दस्तावेज व e-KYC सहित आवेदन।"
+      ]
+    }
+  },
+  "meghalaya-cm-scholarship": {
+    "sourceUrl": "https://meghalayaone.gov.in/meghalaya-one",
+    "documentsSourceUrl": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/Chief%20Minister%20Scholarship%202026.pdf#page=1",
+    "documentsSourceSection": "2026–27 application document list",
+    "documentEvidence": "published",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Latest marksheet, bonafide from current/new institution, recent photo",
+        "Fresh: passbook/cancelled cheque and accepted student/guardian identity proof (MHIS, MGNREGA, EPIC or ration card)",
+        "Renewal: bank proof only if changing previous bank details"
+      ],
+      "ta": [
+        "அண்மை மதிப்பெண், நடப்பு/புதிய நிறுவனச் சான்று, படம்",
+        "புதிய மனு வங்கிப் புத்தகம்/ரத்து காசோலை, MHIS/MGNREGA/EPIC/குடும்ப அட்டை",
+        "புதுப்பிப்பில் வங்கி விவரம் மாறினால் மட்டும் சான்று"
+      ],
+      "hi": [
+        "अंतिम अंकपत्र, वर्तमान/नए संस्थान का बोनाफाइड, फोटो",
+        "नया: पासबुक/रद्द चेक, छात्र या अभिभावक MHIS/MGNREGA/EPIC/राशन कार्ड",
+        "नवीनीकरण में बैंक बदले तभी प्रमाण"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Read the latest extension notice on DHTE board; check actual portal status.",
+        "Choose fresh or renewal in Meghalaya One, upload route-specific records and retain acknowledgement."
+      ],
+      "ta": [
+        "DHTE பலகையில் அண்மை நீட்டிப்பைப் படித்து தள நிலை உறுதி.",
+        "Meghalaya Oneல் புதிய/புதுப்பிப்பு தேர்வு செய்து பொருந்தும் பதிவு மற்றும் ஒப்புகை."
+      ],
+      "hi": [
+        "DHTE बोर्ड की नवीन विस्तार सूचना और पोर्टल स्थिति जाँचें।",
+        "Meghalaya One में नया/नवीनीकरण चुनकर संबंधित प्रमाण दें और पावती रखें।"
+      ]
+    }
+  },
+  "punjab-aashirwad": {
+    "sourceUrl": "https://punjab.gov.in/aashirwad-scheme/",
+    "documentsSourceUrl": "https://punjab.gov.in/wp-content/uploads/2020/05/Aashirwad-Scheme.pdf#page=2",
+    "documentsSourceSection": "Published attachment checklist",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Residence proof and designated local official’s verification",
+        "Bride birth-date proof and family income declaration/certificate",
+        "BPL card optional in published form; confirm current category, marriage and BPL requirements"
+      ],
+      "ta": [
+        "இருப்புச் சான்று, நியமிக்கப்பட்ட உள்ளூர் அதிகாரி உறுதி",
+        "மணப்பெண் பிறப்பு, குடும்ப வருமான உறுதி/சான்று",
+        "படிவத்தில் BPL விருப்பம்; நடப்பு சமூக, திருமணம், BPL விதி உறுதி"
+      ],
+      "hi": [
+        "निवास प्रमाण व निर्धारित स्थानीय अधिकारी सत्यापन",
+        "वधू जन्मतिथि और परिवार आय घोषणा/प्रमाण",
+        "प्रकाशित फॉर्म में BPL वैकल्पिक; वर्तमान श्रेणी, विवाह, BPL नियम जाँचें"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Confirm current eligibility and filing window with department.",
+        "Use official Aashirwad application, attach current required evidence and retain reference."
+      ],
+      "ta": [
+        "துறையில் நடப்பு தகுதி, விண்ணப்ப காலம் உறுதி.",
+        "உரிய ஆஷீர்வாத் மனுவில் ஆவணம் இணைத்து எண் பாதுகாக்கவும்."
+      ],
+      "hi": [
+        "विभाग से वर्तमान पात्रता व अंतिम अवधि जाँचें।",
+        "सरकारी आशीर्वाद आवेदन में आवश्यक प्रमाण जोड़ें, संदर्भ रखें।"
+      ]
+    }
+  },
+  "rj-palanhar": {
+    "sourceUrl": "https://sso.rajasthan.gov.in/",
+    "documentsSourceUrl": "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402191521248425.pdf#page=2",
+    "documentsSourceSection": "Palanhar prerequisites; category and renewal",
+    "documentEvidence": "partial",
+    "documentsChecked": "2026-12-29",
+    "documents": {
+      "en": [
+        "Jan Aadhaar/Aadhaar, applicable residence proof",
+        "Caregiver income or applicable card; official care-category certificate",
+        "Child Aadhaar and study/Anganwadi proof as applicable; orphan death/care records for that route"
+      ],
+      "ta": [
+        "Jan Aadhaar/ஆதார், இருப்புச் சான்று",
+        "பொருந்தும் பாதுகாவலர் வருமானம்/அட்டை, பராமரிப்புப் பிரிவுச் சான்று",
+        "குழந்தை ஆதார், பள்ளி/அங்கன்வாடி; அனாதைக்கு இறப்பு/பராமரிப்புச் சான்று"
+      ],
+      "hi": [
+        "जन आधार/आधार, निवास प्रमाण",
+        "लागू पालक आय/कार्ड और देखभाल श्रेणी प्रमाण",
+        "बच्चे का आधार व स्कूल/आंगनवाड़ी; अनाथ में मृत्यु/पालन प्रमाण"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Use SSO or authorized e-Mitra for Palanhar enrolment.",
+        "Add caregiver and child details and category evidence; submit, keep receipt.",
+        "Check official objections and renewal before each cycle."
+      ],
+      "ta": [
+        "SSO அல்லது அங்கீகரித்த e-Mitraல் பதிவு.",
+        "பாதுகாவலர், குழந்தை, பிரிவுச் சான்று சேர்த்து மனு, ஒப்புகை.",
+        "அரசு குறை திருத்தம், புதுப்பிப்பு காலம் கேளுங்கள்."
+      ],
+      "hi": [
+        "SSO या अधिकृत ई-मित्र से नामांकन।",
+        "पालक बच्चे व श्रेणी प्रमाण दें, पावती रखें।",
+        "सरकारी आपत्तियाँ और नवीनीकरण चक्र जाँचें।"
+      ]
+    }
+  }
+});

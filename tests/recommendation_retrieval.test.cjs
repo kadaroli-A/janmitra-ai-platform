@@ -563,3 +563,53 @@ test('Odisha and Andhra source guides preserve distinct eligibility, current lim
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="ap-annadata-support").summary.en'),/inclusive of ₹6,000/);
  assert.equal(read('SCHEME_GUIDES["ap-deepam2"].documentEvidence'),'partial');
 });
+
+test('new pension and marriage-scheme evidence keeps official exceptions, distinct documents, and no unsupported screening',()=>{
+ const ids=['bihar-mvpy','ga-laadli-laxmi','gj-ganga-swarupa','haryana-old-age-samman','uk-old-age-pension'];
+ for(const id of ids){
+  const s=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']'), g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  const result=read('checkEligibility({state:VERIFIED_SCHEMES['+JSON.stringify(id)+'].criteria.state,age:65,gender:"female"},VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
+  assert.equal(result.eligible,false,id+' never treats age and state as approval');
+  assert.ok(['catalog_only','verify_official','not_eligible'].includes(result.status));
+  if(['ga-laadli-laxmi','gj-ganga-swarupa'].includes(id))assert.ok(s.browseOnly,id+' remains guidance only');
+  assert.ok(g.documentsSourceUrl.startsWith('https://'));
+  const e=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(e.length>=3);
+  for(const lang of ['en','ta','hi']){
+   assert.ok(g.documents[lang].length>=2&&g.apply[lang].length>=2);
+   assert.ok(e.every(x=>x.summary[lang]));
+  }
+ }
+ const guide=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+ assert.match(guide('bihar-mvpy').documents.en.join(' '),/EPIC/);
+ assert.match(guide('ga-laadli-laxmi').documents.en.join(' '),/15\/25-year/);
+ assert.match(guide('gj-ganga-swarupa').documents.en.join(' '),/widow certificate/);
+ assert.equal(guide('haryana-old-age-samman').documentEvidence,'partial');
+ assert.match(guide('uk-old-age-pension').documents.en.join(' '),/BPL/);
+ const all=read('JSON.stringify(JANMITRA_OFFICIAL_EVIDENCE.filter(x=>["ga-ll-exceptions","gj-gs-criteria","uk-oap-criteria"].includes(x.id)))');
+ assert.match(all,/Tillari/);assert.match(all,/inconsistent upper age/);assert.match(all,/OR BPL/);
+});
+
+test('all 172 catalogue schemes now have localized official evidence; last seven retain uncertainty and distinct documents',()=>{
+ const all=read('Object.keys(VERIFIED_SCHEMES)');
+ const evidence=read('JANMITRA_OFFICIAL_EVIDENCE');
+ assert.equal(new Set(evidence.map(x=>x.scheme)).size,172);
+ assert.equal(all.filter(id=>!evidence.some(r=>r.scheme===id)).length,0);
+ assert.ok(evidence.every(r=>r.url.startsWith('https://')&&r.summary.en&&r.summary.ta&&r.summary.hi));
+ const ids=['ch-old-age-pension','jharkhand-maiyan-samman','mp-ladli-behna','mh-majhi-ladki-bahin','meghalaya-cm-scholarship','punjab-aashirwad','rj-palanhar'];
+ for(const id of ids){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(g.documentsSourceUrl.startsWith('https://'));
+  for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=2&&g.apply[lang].length>=2,id+lang);
+ }
+ const g=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+ assert.equal(g('ch-old-age-pension').documentEvidence,'partial');
+ assert.match(g('jharkhand-maiyan-samman').documents.en.join(),/PAN optional/);
+ assert.match(g('mp-ladli-behna').documents.en.join(),/Samagra/);
+ assert.match(g('mh-majhi-ladki-bahin').documents.en.join(),/Yellow\/orange/);
+ assert.match(g('meghalaya-cm-scholarship').documents.en.join(),/cancelled cheque/);
+ assert.match(g('punjab-aashirwad').documents.en.join(),/BPL card optional/);
+ assert.match(g('rj-palanhar').documents.en.join(),/orphan death/);
+ assert.match(evidence.find(x=>x.id==='ml-cm-window').summary.en,/extension/);
+ assert.match(evidence.find(x=>x.id==='jh-ms-benefit').summary.en,/2,500/);
+});
