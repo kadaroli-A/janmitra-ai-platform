@@ -50,7 +50,7 @@ class RecommendationRagTests(unittest.TestCase):
 
     def test_live_corpus_status(self):
         result=self.client.get("/knowledge-base-status").json()
-        self.assertEqual(result,{"passages": 556, "schemes": 148, "latest_review": "2026-12-29"})
+        self.assertEqual(result,{"passages": 585, "schemes": 155, "latest_review": "2026-12-29"})
 
     def test_local_provider_remains_opt_in_and_auth_guarded(self):
         env={"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"1","JANMITRA_RECOMMENDATION_GENERATION_TOKEN":"local-test-only",
@@ -187,4 +187,18 @@ class RecommendationRagTests(unittest.TestCase):
                     self.assertEqual(d["mode"],"retrieval")
                     self.assertGreaterEqual(len(d["sources"]),4)
                     self.assertTrue(all(set(c["citations"]) <= {row["id"] for row in d["sources"]} for c in d["claims"]))
+            aws.assert_not_called()
+
+    def test_new_regional_central_grounded_retrieval(self):
+        ids=("tg-mahalaxmi-bus","py-disability-scholarship","py-disability-aid",
+             "py-old-age-pension","sukanya-samriddhi","scholarship-nsp","stand-up-india")
+        with patch.dict(os.environ, {"JANMITRA_RECOMMENDATION_GENERATION_ENABLED": "0"}), patch.object(api, "aws_client") as aws:
+            for lang in ("en", "ta", "hi"):
+                for ident in ids:
+                    r=self.client.post("/recommendation-evidence",json={"scheme_id":ident,"language":lang})
+                    self.assertEqual(r.status_code,200)
+                    data=r.json()
+                    self.assertEqual(data["mode"],"retrieval")
+                    self.assertGreaterEqual(len(data["sources"]),2)
+                    self.assertTrue(all(row["source_url"].startswith("https://") and row["text"] for row in data["sources"]))
             aws.assert_not_called()

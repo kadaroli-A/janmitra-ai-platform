@@ -1,0 +1,94 @@
+"""New scoped rule UI: synthetic test data, no model/network or actual microphone."""
+import os
+from playwright.sync_api import sync_playwright
+from voice_smoke import BOOT
+BASE=os.getenv("JANMITRA_TEST_URL","http://127.0.0.1:5500/")
+YES={"en":"yes","ta":"ஆம்","hi":"हाँ"}
+NO={"en":"no","ta":"இல்லை","hi":"नहीं"}
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.getenv("JANMITRA_TEST_CHROMIUM"),args=["--no-sandbox","--disable-gpu"])
+    for lang in YES:
+        page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+        errors=[];ext=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        def route(r):
+            if r.request.url.startswith(BASE):r.continue_()
+            else:ext.append(r.request.url);r.abort()
+        page.route("**/*",route);page.add_init_script(BOOT)
+        page.goto(BASE,wait_until="domcontentloaded")
+        page.locator("#lang-card-"+lang).click()
+        page.locator("#start-btn").click();page.locator("#manual-mode-btn").click()
+        page.locator("#input-age").fill("16")
+        page.locator("#input-gender").select_option("female")
+        page.locator("#input-occupation").select_option("student")
+        page.locator("#input-state").select_option("Tamil Nadu")
+        page.locator("#applicant-form button[type=submit]").click()
+        page.locator("#eligible-title-page4").wait_for(timeout=20000)
+        before=page.evaluate("JSON.stringify(analysisResults)")
+        section=page.locator(".scheme-specific-pending")
+        section.wait_for()
+        section.locator("summary").click()
+        # Scope-specific question button for the bicycle programme is available
+        # without adding hidden global form controls.
+        btn=section.locator("li").filter(has_text={"en":"Free Bicycle","ta":"மிதிவண்டி","hi":"साइकिल"}[lang]).locator("button")
+        # Some locales use a different transliteration; use stable aria-label via full catalogue if needed.
+        assert btn.count()==1
+        btn.click()
+        dlg=page.locator("#scheme-specific-check[open]");dlg.wait_for()
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="scopeClassXI"
+        assert dlg.locator("#scheme-check-answer option").count()==3
+        assert dlg.locator(".scopeClassXI").count()==0
+        page.evaluate("voice=>window.testVoiceResult={text:voice}",YES[lang])
+        dlg.locator(".scheme-check-mic").click()
+        page.wait_for_function("document.querySelector('#scheme-check-answer').value==='yes'")
+        assert page.evaluate("JSON.stringify(analysisResults)")==before
+        dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="scopeBicycleSchool"
+        dlg.locator("#scheme-check-answer").select_option("yes");dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="scopeResidentialSchool"
+        dlg.locator(".scheme-check-skip").click()
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="pending"
+        dlg.locator(".scheme-check-reset").click()
+        for val in ("yes","yes","yes"):
+            dlg.locator("#scheme-check-answer").select_option(val);dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+        dlg.locator(".scheme-check-reset").click()
+        for val in ("yes","yes","no"):
+            dlg.locator("#scheme-check-answer").select_option(val);dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
+        assert dlg.locator(".scheme-check-summary li[data-status=official_check]").count()==1
+        assert dlg.locator(".recommendation-evidence[data-evidence-kind=indexed]").count()
+        assert page.evaluate("JSON.stringify(analysisResults)")==before
+        dlg.locator(".scheme-check-close").click()
+        assert page.locator("#input-occupation").input_value()=="student"
+        assert not errors,errors
+        assert not any("/recommendation-evidence" in url or "/main-recommendations" in url for url in ext),ext
+        page.close()
+        print(f"PASS {lang}: actionable scoped bicycle flow, voice confirmed, skip/negative/official, profile unchanged")
+    # DAPS is a real dropdown with distinct employment alternatives.
+    page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+    page.goto(BASE,wait_until="domcontentloaded")
+    page.locator("#home-official-scheme > details > summary").click()
+    cat=page.locator("#local-scheme-catalog")
+    cat.locator("input[type=search]").fill("Tamil Nadu Differently Abled Pension")
+    assert cat.locator(".catalog-card").count()==1
+    cat.locator(".catalog-application-guide > summary").click()
+    cat.locator(".scheme-specific-check-button").click()
+    dlg=page.locator("#scheme-specific-check[open]")
+    for value in ("19","Tamil Nadu","yes","private","no"):
+        control=dlg.locator("#scheme-check-answer")
+        if value=="19":control.fill(value)
+        else:control.select_option(value)
+        dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+    dlg.locator(".scheme-check-reset").click()
+    for value in ("19","Tamil Nadu","yes","unemployed"):
+        control=dlg.locator("#scheme-check-answer")
+        if value=="19":control.fill(value)
+        else:control.select_option(value)
+        dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
+    assert dlg.locator(".scheme-check-question[data-field=scopeOwnIncome300k]").count()==0
+    assert page.evaluate("analysisResults") is None
+    b.close();print("PASS DAPS: unemployed route does not ask income; private high income rejected")

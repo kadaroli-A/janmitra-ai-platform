@@ -1300,3 +1300,677 @@ Object.assign(VERIFIED_SCHEMES["vidiyal-payanam"], {
     "மகளிர் பயணம்"
   ]
 });
+
+// Reviewed official-source updates, 29 December 2026.
+Object.assign(VERIFIED_SCHEMES["tg-mahalaxmi-bus"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/"
+});
+Object.assign(VERIFIED_SCHEMES["py-disability-scholarship"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://socwelfare.py.gov.in/differently-abled-persons-download-forms"
+});
+Object.assign(VERIFIED_SCHEMES["py-disability-aid"], {
+  "verifiedOn": "2026-12-29"
+});
+Object.assign(VERIFIED_SCHEMES["py-old-age-pension"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://styandptg.py.gov.in/2026/JANUARY/EXTRAORDINARYPART-II/1/03-PART-II%20dated%2012-01-2026.pdf#page=2"
+});
+Object.assign(VERIFIED_SCHEMES["sukanya-samriddhi"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf#page=2"
+});
+Object.assign(VERIFIED_SCHEMES["scholarship-nsp"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://scholarships.gov.in/Students"
+});
+Object.assign(VERIFIED_SCHEMES["stand-up-india"], {
+  "verifiedOn": "2026-12-29",
+  "statusSourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+  "description": {
+    "en": "Cabinet approved continuation to March 2031 for new enterprises by women, SC and ST entrepreneurs; loans above ₹10 lakh to ₹1 crore, up to 85% of project cost. Confirm current intake with a participating bank.",
+    "ta": "மார்ச் 2031 வரை தொடர ஒப்புதல்; பெண்கள், SC/ST புதிய தொழிலுக்கு ₹10 லட்சத்துக்கு மேல் ₹1 கோடி வரை, திட்டச் செலவில் 85% வரை கடன். நடப்பு விண்ணப்பத்தை வங்கியில் உறுதிசெய்யுங்கள்.",
+    "hi": "मार्च 2031 तक जारी; महिला, SC/ST के नए उद्यम हेतु ₹10 लाख से अधिक से ₹1 करोड़, परियोजना लागत के 85% तक ऋण। वर्तमान आवेदन बैंक से जाँचें।"
+  }
+});
+
+// Scheme-specific, intentionally session-only self-reported rules (reviewed 2026-12-29).
+const SCOPED_RULE_FIELDS = {
+  "scopeClassXI": {
+    "label": {
+      "en": "Class XI",
+      "ta": "11ஆம் வகுப்பு",
+      "hi": "कक्षा XI"
+    },
+    "q": {
+      "en": "Are you studying in Class XI now?",
+      "ta": "இப்போது 11ஆம் வகுப்பு படிக்கிறீர்களா?",
+      "hi": "क्या आप अभी कक्षा XI में पढ़ रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBicycleSchool": {
+    "label": {
+      "en": "Eligible school",
+      "ta": "தகுதியான பள்ளி",
+      "hi": "पात्र स्कूल"
+    },
+    "q": {
+      "en": "Is your school a Tamil Nadu government, government-aided or partially aided school?",
+      "ta": "உங்கள் பள்ளி தமிழக அரசு, அரசு உதவி அல்லது பகுதி அரசு உதவிப் பள்ளியா?",
+      "hi": "क्या आपका स्कूल तमिलनाडु का सरकारी, सहायता प्राप्त या आंशिक सहायता प्राप्त स्कूल है?"
+    },
+    "scoped": true
+  },
+  "scopeResidentialSchool": {
+    "label": {
+      "en": "Residential school/hostel",
+      "ta": "உறைவிடப் பள்ளி/விடுதி",
+      "hi": "आवासीय स्कूल/छात्रावास"
+    },
+    "q": {
+      "en": "Do you stay in a hostel on school premises or attend a residential school?",
+      "ta": "பள்ளி வளாக விடுதியில் தங்குகிறீர்களா அல்லது உறைவிடப் பள்ளியில் படிக்கிறீர்களா?",
+      "hi": "क्या आप स्कूल परिसर के छात्रावास में रहते हैं या आवासीय स्कूल में पढ़ते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeGovtPoly": {
+    "label": {
+      "en": "Government polytechnic",
+      "ta": "அரசு பாலிடெக்னிக்",
+      "hi": "सरकारी पॉलिटेक्निक"
+    },
+    "q": {
+      "en": "Are you enrolled at a Tamil Nadu government polytechnic college (not an aided or private college)?",
+      "ta": "தமிழக அரசு பாலிடெக்னிக் கல்லூரியில் படிக்கிறீர்களா? அரசு உதவி/தனியார் கல்லூரி அல்ல.",
+      "hi": "क्या आप तमिलनाडु के सरकारी पॉलिटेक्निक में पढ़ते हैं, सहायता प्राप्त या निजी में नहीं?"
+    },
+    "scoped": true
+  },
+  "scopeST": {
+    "label": {
+      "en": "Scheduled Tribe community",
+      "ta": "பழங்குடியினர் (ST) பிரிவு",
+      "hi": "अनुसूचित जनजाति"
+    },
+    "q": {
+      "en": "Do you belong to the Scheduled Tribe (ST) community?",
+      "ta": "நீங்கள் பழங்குடியினர் (ST) பிரிவைச் சேர்ந்தவரா?",
+      "hi": "क्या आप अनुसूचित जनजाति (ST) वर्ग से हैं?"
+    },
+    "scoped": true
+  },
+  "scopeIXtoX": {
+    "label": {
+      "en": "Class IX or X",
+      "ta": "9 அல்லது 10ஆம் வகுப்பு",
+      "hi": "कक्षा IX या X"
+    },
+    "q": {
+      "en": "Are you studying Class IX or X at a recognized school?",
+      "ta": "அங்கீகரிக்கப்பட்ட பள்ளியில் 9 அல்லது 10ஆம் வகுப்பு படிக்கிறீர்களா?",
+      "hi": "क्या आप मान्यता प्राप्त स्कूल में कक्षा IX या X में पढ़ते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeIIItoVIII": {
+    "label": {
+      "en": "Classes III–VIII",
+      "ta": "3 முதல் 8ஆம் வகுப்பு",
+      "hi": "कक्षा III–VIII"
+    },
+    "q": {
+      "en": "Are you studying in Classes III to VIII now?",
+      "ta": "இப்போது 3 முதல் 8ஆம் வகுப்புக்குள் படிக்கிறீர்களா?",
+      "hi": "क्या आप अभी कक्षा III से VIII में पढ़ते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeGovtAidedSchool": {
+    "label": {
+      "en": "Government/aided school",
+      "ta": "அரசு/அரசு உதவிப் பள்ளி",
+      "hi": "सरकारी/सहायता प्राप्त स्कूल"
+    },
+    "q": {
+      "en": "Is your school government or government-aided?",
+      "ta": "உங்கள் பள்ளி அரசு அல்லது அரசு உதவிப் பள்ளியா?",
+      "hi": "क्या आपका स्कूल सरकारी या सरकारी सहायता प्राप्त है?"
+    },
+    "scoped": true
+  },
+  "scopeWidow": {
+    "label": {
+      "en": "Widow",
+      "ta": "விதவை",
+      "hi": "विधवा"
+    },
+    "q": {
+      "en": "Are you a widow?",
+      "ta": "நீங்கள் விதவையா?",
+      "hi": "क्या आप विधवा हैं?"
+    },
+    "scoped": true
+  },
+  "scopeDestitute": {
+    "label": {
+      "en": "Destitution",
+      "ta": "ஆதரவற்ற நிலை",
+      "hi": "निराश्रित स्थिति"
+    },
+    "q": {
+      "en": "Are you without sufficient support or means of livelihood (destitute)?",
+      "ta": "போதிய ஆதரவு அல்லது வாழ்வாதாரம் இல்லாத ஆதரவற்ற நிலையிலா இருக்கிறீர்கள்?",
+      "hi": "क्या आप पर्याप्त सहायता या आजीविका के साधन के बिना निराश्रित हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBPL": {
+    "label": {
+      "en": "BPL status",
+      "ta": "வறுமைக்கோட்டுக்குக் கீழ்",
+      "hi": "गरीबी रेखा से नीचे"
+    },
+    "q": {
+      "en": "Are you officially listed as below the poverty line (BPL)?",
+      "ta": "அரசுப் பதிவில் வறுமைக்கோட்டுக்குக் கீழ் (BPL) உள்ளீர்களா?",
+      "hi": "क्या आप आधिकारिक रूप से गरीबी रेखा से नीचे (BPL) सूचीबद्ध हैं?"
+    },
+    "scoped": true
+  },
+  "scopeDisability80": {
+    "label": {
+      "en": "Certified disability 80%+",
+      "ta": "80% அல்லது மேல் மாற்றுத்திறன்",
+      "hi": "प्रमाणित दिव्यांगता 80%+"
+    },
+    "q": {
+      "en": "Does your disability certificate show 80% or more?",
+      "ta": "மாற்றுத்திறன் சான்றில் 80% அல்லது அதற்கு மேல் உள்ளதா?",
+      "hi": "क्या आपके दिव्यांगता प्रमाणपत्र में 80% या अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeAssets1L": {
+    "label": {
+      "en": "Immovable assets up to ₹1 lakh",
+      "ta": "அசையாச் சொத்து ₹1 லட்சம் வரை",
+      "hi": "अचल संपत्ति ₹1 लाख तक"
+    },
+    "q": {
+      "en": "Is the value of your immovable property ₹1 lakh or less?",
+      "ta": "உங்கள் அசையாச் சொத்து மதிப்பு ₹1 லட்சம் அல்லது அதற்குக் குறைவா?",
+      "hi": "क्या आपकी अचल संपत्ति का मूल्य ₹1 लाख या कम है?"
+    },
+    "scoped": true
+  },
+  "scopeSCST": {
+    "label": {
+      "en": "SC/ST community",
+      "ta": "SC/ST சமூகப் பிரிவு",
+      "hi": "SC/ST वर्ग"
+    },
+    "q": {
+      "en": "Do you belong to a Scheduled Caste (Adi Dravidar) or Scheduled Tribe community?",
+      "ta": "நீங்கள் ஆதிதிராவிடர் (SC) அல்லது பழங்குடியினர் (ST) பிரிவைச் சேர்ந்தவரா?",
+      "hi": "क्या आप अनुसूचित जाति (SC) या अनुसूचित जनजाति (ST) से हैं?"
+    },
+    "scoped": true
+  },
+  "scopeHasHouseSite": {
+    "label": {
+      "en": "Own house or house site",
+      "ta": "சொந்த வீடு அல்லது வீட்டுமனை",
+      "hi": "अपना मकान या आवासीय भूखंड"
+    },
+    "q": {
+      "en": "Do you own a house or a residential house site?",
+      "ta": "உங்களுக்குச் சொந்த வீடு அல்லது வீட்டுமனை உள்ளதா?",
+      "hi": "क्या आपके पास अपना मकान या आवासीय भूखंड है?"
+    },
+    "scoped": true
+  },
+  "scopePriorPlot": {
+    "label": {
+      "en": "Previous free house site",
+      "ta": "முந்தைய இலவச வீட்டுமனை",
+      "hi": "पहले निःशुल्क आवासीय भूखंड"
+    },
+    "q": {
+      "en": "Have you already received a government free house site?",
+      "ta": "ஏற்கெனவே அரசின் இலவச வீட்டுமனை பெற்றுள்ளீர்களா?",
+      "hi": "क्या पहले सरकारी निःशुल्क आवासीय भूखंड मिला है?"
+    },
+    "scoped": true
+  },
+  "scopeAnotherFamilyApplication": {
+    "label": {
+      "en": "Family application",
+      "ta": "குடும்பத்தின் மற்ற விண்ணப்பம்",
+      "hi": "परिवार का दूसरा आवेदन"
+    },
+    "q": {
+      "en": "Has another person in your family already applied for this same scheme?",
+      "ta": "உங்கள் குடும்பத்தில் வேறு ஒருவர் இதே திட்டத்திற்கு ஏற்கெனவே விண்ணப்பித்துள்ளாரா?",
+      "hi": "क्या परिवार में किसी और ने इसी योजना के लिए आवेदन किया है?"
+    },
+    "scoped": true
+  },
+  "scopeRationNamed": {
+    "label": {
+      "en": "Name on family ration card",
+      "ta": "குடும்ப அட்டையில் பெயர்",
+      "hi": "राशन कार्ड में नाम"
+    },
+    "q": {
+      "en": "Is your name on your family ration card?",
+      "ta": "உங்கள் குடும்ப அட்டையில் உங்கள் பெயர் உள்ளதா?",
+      "hi": "क्या आपका नाम पारिवारिक राशन कार्ड में है?"
+    },
+    "scoped": true
+  },
+  "scopeEPatta": {
+    "label": {
+      "en": "e-Patta in your name",
+      "ta": "உங்கள் பெயரில் இ-பட்டா",
+      "hi": "आपके नाम ई-पट्टा"
+    },
+    "q": {
+      "en": "Is the e-Patta for the house site registered in your own name?",
+      "ta": "வீட்டுமனையின் இ-பட்டா உங்கள் பெயரில் உள்ளதா?",
+      "hi": "क्या आवासीय भूखंड का ई-पट्टा आपके अपने नाम है?"
+    },
+    "scoped": true
+  },
+  "scopePuccaHouse": {
+    "label": {
+      "en": "Family owns pucca house",
+      "ta": "குடும்பத்தில் சொந்த கான்கிரீட் வீடு",
+      "hi": "परिवार का पक्का मकान"
+    },
+    "q": {
+      "en": "Does anyone in your family own a pucca (permanent) house?",
+      "ta": "உங்கள் குடும்பத்தில் யாருக்காவது சொந்த நிரந்தர (கான்கிரீட்) வீடு உள்ளதா?",
+      "hi": "क्या आपके परिवार में किसी के पास पक्का मकान है?"
+    },
+    "scoped": true
+  },
+  "scopePriorHousing": {
+    "label": {
+      "en": "Previous housing assistance",
+      "ta": "முந்தைய வீடு கட்டும் உதவி",
+      "hi": "पहले आवास सहायता"
+    },
+    "q": {
+      "en": "Has your family already benefited from another government house-construction scheme?",
+      "ta": "உங்கள் குடும்பம் ஏற்கெனவே வேறு அரசின் வீடு கட்டும் திட்டத்தில் பயன் பெற்றதா?",
+      "hi": "क्या आपके परिवार ने पहले किसी अन्य सरकारी मकान निर्माण योजना का लाभ लिया है?"
+    },
+    "scoped": true
+  },
+  "scopeRationOtherApplication": {
+    "label": {
+      "en": "Another application on same ration card",
+      "ta": "அதே குடும்ப அட்டையில் மற்ற விண்ணப்பம்",
+      "hi": "उसी राशन कार्ड पर दूसरा आवेदन"
+    },
+    "q": {
+      "en": "Has someone else on your ration card already applied for this scheme?",
+      "ta": "உங்கள் குடும்ப அட்டையில் உள்ள வேறு ஒருவர் இதே திட்டத்திற்கு விண்ணப்பித்துள்ளாரா?",
+      "hi": "क्या उसी राशन कार्ड पर किसी और ने इस योजना के लिए आवेदन किया है?"
+    },
+    "scoped": true
+  },
+  "scopeADWCommunity": {
+    "label": {
+      "en": "AD/ST/Christian AD community",
+      "ta": "ஆதி திராவிடர்/ST/கிறிஸ்தவ ஆதி திராவிடர்",
+      "hi": "AD/ST/ईसाई AD वर्ग"
+    },
+    "q": {
+      "en": "Do you belong to Adi Dravidar, Scheduled Tribe or Christian Adi Dravidar community?",
+      "ta": "ஆதிதிராவிடர், பழங்குடியினர் அல்லது கிறிஸ்தவ ஆதிதிராவிடர் பிரிவைச் சேர்ந்தவரா?",
+      "hi": "क्या आप आदि द्रविड़, अनुसूचित जनजाति या ईसाई आदि द्रविड़ समुदाय से हैं?"
+    },
+    "scoped": true
+  },
+  "scopeADWHigherInstitution": {
+    "label": {
+      "en": "Recognized government/aided higher education",
+      "ta": "அங்கீகரிக்கப்பட்ட அரசு/உதவி உயர்கல்வி",
+      "hi": "मान्यता प्राप्त सरकारी/सहायता प्राप्त उच्च शिक्षा"
+    },
+    "q": {
+      "en": "Are you in a recognized government or government-aided higher education institution?",
+      "ta": "அங்கீகரிக்கப்பட்ட அரசு அல்லது அரசு உதவி உயர்கல்வி நிறுவனத்தில் படிக்கிறீர்களா?",
+      "hi": "क्या आप मान्यता प्राप्त सरकारी या सरकारी सहायता प्राप्त उच्च शिक्षण संस्थान में पढ़ते हैं?"
+    },
+    "scoped": true
+  },
+  "scopePaidInstitutionHostel": {
+    "label": {
+      "en": "Paid institution hostel",
+      "ta": "கட்டண கல்வி நிறுவன விடுதி",
+      "hi": "सशुल्क संस्थागत छात्रावास"
+    },
+    "q": {
+      "en": "Are you staying in a paid hostel attached to your institution, rather than a free government hostel?",
+      "ta": "இலவச அரசு விடுதி அல்லாமல் கல்வி நிறுவனத்தின் கட்டண விடுதியில் தங்குகிறீர்களா?",
+      "hi": "क्या आप निःशुल्क सरकारी छात्रावास की बजाय संस्थान के सशुल्क छात्रावास में रहते हैं?"
+    },
+    "scoped": true
+  }
+};
+const SCOPED_RULE_SCHEMES = {
+  "tn-free-bicycle": {
+    "scopeClassXI": "yes",
+    "scopeBicycleSchool": "yes",
+    "scopeResidentialSchool": "no"
+  },
+  "tn-govt-polytechnic-waiver": {
+    "scopeGovtPoly": "yes"
+  },
+  "tn-st-prematric": {
+    "scopeST": "yes",
+    "scopeIXtoX": "yes",
+    "parentIncomeAtMost250k": "yes"
+  },
+  "tn-st-girls-incentive": {
+    "scopeST": "yes",
+    "scopeIIItoVIII": "yes",
+    "scopeGovtAidedSchool": "yes"
+  },
+  "tn-ignwps": {
+    "scopeWidow": "yes",
+    "scopeDestitute": "yes",
+    "scopeBPL": "yes"
+  },
+  "tn-igndaps": {
+    "scopeDisability80": "yes",
+    "scopeBPL": "yes"
+  },
+  "tn-destitute-widow-pension": {
+    "scopeWidow": "yes",
+    "scopeDestitute": "yes",
+    "scopeAssets1L": "yes"
+  },
+  "tn-samathuva-vettu-manai": {
+    "scopeSCST": "yes",
+    "scopeHasHouseSite": "no",
+    "scopePriorPlot": "no",
+    "scopeAnotherFamilyApplication": "no"
+  },
+  "tn-iniya-illam": {
+    "scopeSCST": "yes",
+    "scopeRationNamed": "yes",
+    "scopeEPatta": "yes",
+    "scopePuccaHouse": "no",
+    "scopePriorHousing": "no",
+    "scopeRationOtherApplication": "no"
+  },
+  "tn-adw-higher-special": {
+    "scopeADWCommunity": "yes",
+    "scopeADWHigherInstitution": "yes",
+    "scopePaidInstitutionHostel": "yes",
+    "parentIncomeAtMost250k": "yes"
+  }
+};
+for(const [id,checks] of Object.entries(SCOPED_RULE_SCHEMES)){const scheme=VERIFIED_SCHEMES[id];Object.assign(scheme,{browseOnly:false,scopedScreening:true,profileChecks:{...scheme.profileChecks,...checks},verifiedOn:"2026-12-29"});}
+VERIFIED_SCHEMES["tn-st-girls-incentive"].criteria.gender="female";
+VERIFIED_SCHEMES["tn-iniya-illam"].criteria.minAge=18;
+// Parent/guardian income is not interchangeable with the general family-income input.
+delete VERIFIED_SCHEMES["tn-adw-higher-special"].criteria.maxAnnualIncome;
+
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeBusIdentity": {
+    "label": {
+      "en": "Woman or transgender passenger",
+      "ta": "பெண் அல்லது திருநங்கை பயணி",
+      "hi": "महिला या ट्रांसजेंडर यात्री"
+    },
+    "q": {
+      "en": "Are you a woman or transgender passenger?",
+      "ta": "நீங்கள் பெண் அல்லது திருநங்கை பயணியா?",
+      "hi": "क्या आप महिला या ट्रांसजेंडर यात्री हैं?"
+    },
+    "scoped": true
+  },
+  "scopeOrdinaryBus": {
+    "label": {
+      "en": "Covered ordinary-fare bus",
+      "ta": "பொருந்தும் சாதாரண கட்டணப் பேருந்து",
+      "hi": "शामिल साधारण किराया बस"
+    },
+    "q": {
+      "en": "Will you travel on an ordinary-fare city bus operated by a Tamil Nadu state transport corporation?",
+      "ta": "தமிழக அரசுப் போக்குவரத்துக் கழகத்தின் சாதாரண கட்டண நகரப் பேருந்தில் பயணிக்கிறீர்களா?",
+      "hi": "क्या आप तमिलनाडु राज्य परिवहन की साधारण किराया शहरी बस में यात्रा करेंगे?"
+    },
+    "scoped": true
+  },
+  "scopeMTCFreeInstitution": {
+    "label": {
+      "en": "Eligible school or government college",
+      "ta": "தகுதியான பள்ளி அல்லது அரசு கல்லூரி",
+      "hi": "पात्र स्कूल या सरकारी कॉलेज"
+    },
+    "q": {
+      "en": "Are you in Class I–XII at a recognized school, or at a government ITI, arts and science college or polytechnic?",
+      "ta": "அங்கீகரித்த பள்ளியில் 1–12ஆம் வகுப்பு அல்லது அரசு ITI, கலை அறிவியல் கல்லூரி அல்லது பாலிடெக்னிக்கில் படிக்கிறீர்களா?",
+      "hi": "क्या आप मान्यता प्राप्त स्कूल की कक्षा I–XII, या सरकारी ITI, कला-विज्ञान कॉलेज या पॉलिटेक्निक में पढ़ते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeMTCRoute": {
+    "label": {
+      "en": "Chennai MTC route",
+      "ta": "சென்னை MTC வழித்தடம்",
+      "hi": "चेन्नई MTC मार्ग"
+    },
+    "q": {
+      "en": "Is your residence-to-institution commute on a Chennai MTC bus route?",
+      "ta": "வீட்டிலிருந்து கல்வி நிறுவனத்துக்கான பயணம் சென்னை MTC பேருந்து வழித்தடத்திலா?",
+      "hi": "क्या घर से संस्थान का आपका मार्ग चेन्नई MTC बस का है?"
+    },
+    "scoped": true
+  },
+  "scopeMTCCollege": {
+    "label": {
+      "en": "College enrollment",
+      "ta": "கல்லூரிப் படிப்பு",
+      "hi": "कॉलेज नामांकन"
+    },
+    "q": {
+      "en": "Are you enrolled at a college that confirms participation in the MTC student concession pass programme?",
+      "ta": "MTC மாணவர் சலுகைச் சீட்டுத் திட்டத்தில் பங்கேற்பதை உறுதிசெய்யும் கல்லூரியில் படிக்கிறீர்களா?",
+      "hi": "क्या आप MTC छात्र रियायत पास कार्यक्रम में भाग लेने की पुष्टि करने वाले कॉलेज में पढ़ते हैं?"
+    },
+    "scoped": true
+  },
+  "scopePostMatricBeneficiary": {
+    "label": {
+      "en": "Post-matric scholarship beneficiary",
+      "ta": "பத்தாம் வகுப்புக்குப் பிந்தைய உதவித்தொகை பயனாளர்",
+      "hi": "पोस्ट-मैट्रिक छात्रवृत्ति लाभार्थी"
+    },
+    "q": {
+      "en": "Did you receive the post-matric scholarship?",
+      "ta": "பத்தாம் வகுப்புக்குப் பிந்தைய உதவித்தொகையைப் பெற்றீர்களா?",
+      "hi": "क्या आपने पोस्ट-मैट्रिक छात्रवृत्ति प्राप्त की है?"
+    },
+    "scoped": true
+  },
+  "scopeHigherPassed60": {
+    "label": {
+      "en": "UG/PG/technical course passed with 60%+",
+      "ta": "UG/PG/தொழில்நுட்பப் படிப்பில் 60%+ தேர்ச்சி",
+      "hi": "UG/PG/तकनीकी पाठ्यक्रम में 60%+"
+    },
+    "q": {
+      "en": "Have you passed a UG, PG or technical course with at least 60% marks?",
+      "ta": "UG, PG அல்லது தொழில்நுட்பப் படிப்பில் குறைந்தது 60% மதிப்பெண்களுடன் தேர்ச்சி பெற்றுள்ளீர்களா?",
+      "hi": "क्या आपने UG, PG या तकनीकी पाठ्यक्रम कम से कम 60% अंकों से उत्तीर्ण किया है?"
+    },
+    "scoped": true
+  },
+  "scopeSkillAdmission": {
+    "label": {
+      "en": "Recognized skill-course admission",
+      "ta": "அங்கீகார திறன் பயிற்சி சேர்க்கை",
+      "hi": "मान्यता प्राप्त कौशल पाठ्यक्रम में प्रवेश"
+    },
+    "q": {
+      "en": "Have you been admitted to a recognized skill development course?",
+      "ta": "அங்கீகரிக்கப்பட்ட திறன் மேம்பாட்டுப் பயிற்சியில் சேர்ந்துள்ளீர்களா?",
+      "hi": "क्या आपने मान्यता प्राप्त कौशल विकास पाठ्यक्रम में प्रवेश लिया है?"
+    },
+    "scoped": true
+  },
+  "scopeVisualDisability": {
+    "label": {
+      "en": "Certified visual disability",
+      "ta": "சான்றளிக்கப்பட்ட பார்வை மாற்றுத்திறன்",
+      "hi": "प्रमाणित दृष्टि दिव्यांगता"
+    },
+    "q": {
+      "en": "Do you have certified visual impairment?",
+      "ta": "சான்றளிக்கப்பட்ட பார்வை மாற்றுத்திறன் உள்ளதா?",
+      "hi": "क्या आपकी दृष्टि दिव्यांगता प्रमाणित है?"
+    },
+    "scoped": true
+  },
+  "scopeIXAbove": {
+    "label": {
+      "en": "Class IX or higher",
+      "ta": "9ஆம் வகுப்பு அல்லது மேல்",
+      "hi": "कक्षा IX या ऊपर"
+    },
+    "q": {
+      "en": "Are you studying Class IX or above in a recognized institution?",
+      "ta": "அங்கீகரிக்கப்பட்ட கல்வி நிறுவனத்தில் 9ஆம் வகுப்பு அல்லது அதற்கு மேல் படிக்கிறீர்களா?",
+      "hi": "क्या आप मान्यता प्राप्त संस्थान में कक्षा IX या ऊपर पढ़ते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeReaderCertificate": {
+    "label": {
+      "en": "Reader certificate",
+      "ta": "வாசிப்பவரின் சான்று",
+      "hi": "रीडर का प्रमाणपत्र"
+    },
+    "q": {
+      "en": "Can you provide a certificate from the person who reads your lessons?",
+      "ta": "உங்கள் பாடங்களைப் படித்துக் காட்டும் நபரின் சான்றை வழங்க முடியுமா?",
+      "hi": "क्या आप पाठ पढ़कर सुनाने वाले व्यक्ति का प्रमाणपत्र दे सकते हैं?"
+    },
+    "scoped": true
+  },
+  "scopeDisability40": {
+    "label": {
+      "en": "Certified disability 40%+",
+      "ta": "40% அல்லது மேல் மாற்றுத்திறன்",
+      "hi": "प्रमाणित दिव्यांगता 40%+"
+    },
+    "q": {
+      "en": "Does your disability certificate show 40% or more?",
+      "ta": "மாற்றுத்திறன் சான்றில் 40% அல்லது அதற்கு மேல் உள்ளதா?",
+      "hi": "क्या दिव्यांगता प्रमाणपत्र में 40% या अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeDapsEmployment": {
+    "label": {
+      "en": "Current employment",
+      "ta": "தற்போதைய வேலை நிலை",
+      "hi": "वर्तमान रोजगार"
+    },
+    "q": {
+      "en": "Which describes your current employment?",
+      "ta": "உங்கள் தற்போதைய வேலை நிலை எது?",
+      "hi": "आपका वर्तमान रोजगार कौन-सा है?"
+    },
+    "scoped": true,
+    "options": {
+      "unemployed": {
+        "en": "Unemployed",
+        "ta": "வேலையில்லாதவர்",
+        "hi": "बेरोजगार"
+      },
+      "private": {
+        "en": "Private employee",
+        "ta": "தனியார் ஊழியர்",
+        "hi": "निजी कर्मचारी"
+      },
+      "self": {
+        "en": "Self-employed",
+        "ta": "சுயதொழில்",
+        "hi": "स्वरोजगार"
+      },
+      "other": {
+        "en": "Other employment",
+        "ta": "பிற வேலை",
+        "hi": "अन्य रोजगार"
+      }
+    }
+  },
+  "scopeOwnIncome300k": {
+    "label": {
+      "en": "Own annual income up to ₹3 lakh",
+      "ta": "தனிப்பட்ட ஆண்டு வருமானம் ₹3 லட்சம் வரை",
+      "hi": "व्यक्तिगत वार्षिक आय ₹3 लाख तक"
+    },
+    "q": {
+      "en": "Is your own annual income ₹3 lakh or less? Do not use family income.",
+      "ta": "உங்கள் தனிப்பட்ட ஆண்டு வருமானம் ₹3 லட்சம் அல்லது குறைவா? குடும்ப வருமானம் அல்ல.",
+      "hi": "क्या आपकी व्यक्तिगत सालाना आय ₹3 लाख या कम है? परिवार की आय नहीं।"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "vidiyal-payanam": {
+    "scopeBusIdentity": "yes",
+    "scopeOrdinaryBus": "yes"
+  },
+  "tn-mtc-free-student-pass": {
+    "scopeMTCFreeInstitution": "yes",
+    "scopeMTCRoute": "yes"
+  },
+  "tn-mtc-college-concession": {
+    "scopeMTCCollege": "yes",
+    "scopeMTCRoute": "yes"
+  },
+  "tn-adw-skill-voucher": {
+    "scopeADWCommunity": "yes",
+    "scopePostMatricBeneficiary": "yes",
+    "scopeHigherPassed60": "yes",
+    "scopeSkillAdmission": "yes"
+  },
+  "tn-visual-reader-allowance": {
+    "scopeVisualDisability": "yes",
+    "scopeIXAbove": "yes",
+    "scopeReaderCertificate": "yes"
+  },
+  "tn-disability-pension": {
+    "scopeDisability40": "yes"
+  }
+});
+for(const id of [
+  "vidiyal-payanam",
+  "tn-mtc-free-student-pass",
+  "tn-mtc-college-concession",
+  "tn-adw-skill-voucher",
+  "tn-visual-reader-allowance",
+  "tn-disability-pension"
+]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}
+// Bus use is a service-area condition, not a blanket gender or state-residency restriction.
+VERIFIED_SCHEMES["vidiyal-payanam"].scopedServiceArea=true;delete VERIFIED_SCHEMES["vidiyal-payanam"].criteria.gender;
+VERIFIED_SCHEMES["vidiyal-payanam"].verify=["sourceRules"];VERIFIED_SCHEMES["vidiyal-payanam"].verification={
+  "en": "covered ordinary-fare bus and current transport rules",
+  "ta": "சாதாரண கட்டண பேருந்து மற்றும் நடப்பு போக்குவரத்து விதிகள்",
+  "hi": "शामिल साधारण किराया बस और वर्तमान परिवहन नियम"
+};
+// A recent graduate claiming a skill voucher need not change primary occupation.
+delete VERIFIED_SCHEMES["tn-adw-skill-voucher"].criteria.occupation;

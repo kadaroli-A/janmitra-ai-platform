@@ -18,7 +18,7 @@ test('retrieval never changes rule eligibility or removes screenable records acr
  for(const occupation of roles) for(const state of ['Tamil Nadu','Kerala','Karnataka']) for(const lang of ['en','ta','hi']){
   const p={occupation,state,age:occupation==='retired'?65:29,gender:'female',annualFamilyIncome:120000,boardMembership:'yes',boardSpectacles:'yes',hasBankAccount:'no',insuranceAccount:'yes'};
   const r=read('evaluateDemoSchemes('+JSON.stringify(p)+','+JSON.stringify(lang)+')');
-  const expected=read('Object.entries(VERIFIED_SCHEMES).filter(([,s])=>!s.browseOnly).map(([id,s])=>({id,result:checkEligibility('+JSON.stringify(p)+',s,'+JSON.stringify(lang)+')}))');
+  const expected=read('Object.entries(VERIFIED_SCHEMES).filter(([,s])=>!s.browseOnly&&!s.discoveryOnly).map(([id,s])=>({id,result:checkEligibility('+JSON.stringify(p)+',s,'+JSON.stringify(lang)+')}))');
   const flatten=[...r.eligible,...r.notEligible,...r.needsInfo,...r.verifyOfficial];
   assert.equal(r.catalogCount,172);assert.equal(flatten.length,expected.length);
   assert.equal(r.evaluatedCount,expected.length);
@@ -323,7 +323,7 @@ test('ADW scholarships retain distinct documents, current law notice and conserv
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-adw-higher-special','tn-adw-skill-voucher'].includes(id),id);
  }
  assert.match(read('SCHEME_GUIDES["tn-adw-higher-special"].documents.en.join(" ")'),/hostel residence/);
  assert.match(read('SCHEME_GUIDES["tn-adw-law-internship"].documents.en.join(" ")'),/Internship joining/);
@@ -339,7 +339,7 @@ test('disability maintenance, caregiver, air-bed, education and reader guidance 
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
   assert.ok(rows.every(x=>x.checked==='2026-12-29'&&x.summary.en&&x.summary.ta&&x.summary.hi));
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),id!=='tn-visual-reader-allowance');
  }
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tn-disability-maintenance-conflict").summary.en'),/inclusive thresholds/);
  assert.match(read('SCHEME_GUIDES["tn-disability-maintenance"].documents.en.join(" ")'),/joint bank passbook/);
@@ -390,7 +390,7 @@ test('housing and marriage pathways distinguish titles, contacts, documents, dea
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.ok(rows.length>=4,id);assert.equal(g.documentEvidence,'published');
   assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-samathuva-vettu-manai', 'tn-iniya-illam'].includes(id),id);
   for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=4);
  }
  assert.doesNotMatch(read('SCHEME_GUIDES["tn-samathuva-vettu-manai"].documents.en.join(" ")'),/e-Patta/);
@@ -408,7 +408,7 @@ test('education and transport retrieval distinguishes closed intake, fee receipt
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.ok(rows.length>=4,id);assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
-  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-free-bicycle','tn-govt-polytechnic-waiver','tn-mtc-free-student-pass','tn-mtc-college-concession'].includes(id),id);
  }
  assert.match(read('VERIFIED_SCHEMES["tn-bc-premier-institution"].description.en'),/30 Nov 2026 have passed.*15 Jan 2027/);
  assert.match(read('SCHEME_GUIDES["tn-bc-premier-institution"].documents.en.join(" ")'),/2021–22.*2026–27/);
@@ -452,4 +452,71 @@ test('tribal top-up is not a second award, historic laptop not active, women bus
  assert.equal(read('VERIFIED_SCHEMES["tn-free-laptop"].discoveryOnly'),true);
  assert.equal(read('findSchemeByName("magalir payanam").id'),'vidiyal-payanam');
  assert.match(read('SCHEME_GUIDES["tn-st-girls-incentive"].documents.en.join(" ")'),/School bonafide/);
+});
+
+test('remaining regional and central evidence uses distinct documents and updated official conditions',()=>{
+ const ids=['tg-mahalaxmi-bus','py-disability-scholarship','py-disability-aid','py-old-age-pension','sukanya-samriddhi','scholarship-nsp','stand-up-india'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(rows.length>=2,id);
+  assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
+  assert.ok(['en','ta','hi'].every(l=>rows.every(x=>x.summary[l])&&g.documents[l].length&&g.apply[l].length),id);
+ }
+ assert.match(read('SCHEME_GUIDES["py-disability-scholarship"].documents.en.join(" ")'),/marksheet/);
+ assert.doesNotMatch(read('SCHEME_GUIDES["py-disability-aid"].documents.en.join(" ")'),/marksheet/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="py-oap-benefit").summary.en'),/₹2,500\/3,000\/4,000/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="supi-status").summary.en'),/31 March 2031/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="ssa-balance").summary.en'),/not a government cash grant/);
+ assert.match(read('SCHEME_GUIDES["scholarship-nsp"].documents.en.join(" ")'),/no universal list/);
+ assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
+});
+
+test('sixteen newly screenable records require all stated facts, never treat unknown as matched',()=>{
+ const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
+ assert.equal(Object.keys(rules).length,16);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),85);
+ for(const [id,expected] of Object.entries(rules)){
+  const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
+  const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(sourceRows.length,id);assert.ok(scheme.verify.includes('sourceRules'),id);
+  const base={age:scheme.criteria.minAge||19,state:'Tamil Nadu',gender:'female',occupation:scheme.criteria.occupation?.[0]||'other',annualFamilyIncome:50000};
+  for(const lang of ['en','ta','hi']){
+   const assess=p=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+   const omitted=assess(base);assert.equal(omitted.status,'need_more_info',id);assert.equal(omitted.eligible,false,id);
+   for(const field of Object.keys(expected)){
+    assert.ok(omitted.missing_fields.includes(field),id+':'+field);
+    if(fields[field])assert.ok(fields[field].label[lang]&&fields[field].q[lang],id);
+    const neg=assess({...base,...expected,[field]:expected[field]==='yes'?'no':'yes'});
+    assert.equal(neg.status,'not_eligible',id+':'+field);
+    assert.ok(neg.criterion_results.some(r=>r.field===field&&r.status==='not_matched'),id+':'+field);
+    const unknown=assess({...base,...expected,[field]:'unsure'});
+    assert.equal(unknown.status,'need_more_info',id+':'+field);
+   }
+   const yes=assess({...base,...expected,...(id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:{})});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
+   assert.equal(assess({...base,...expected,state:'Kerala'}).status,id==='vidiyal-payanam'?'verify_official':'not_eligible',id);
+  }
+ }
+ // Different income subjects do not become interchangeable; neither is gender nor age a substitute for class.
+ assert.equal(read('checkEligibility({age:19,state:"Tamil Nadu",occupation:"student",annualFamilyIncome:10000,scopeADWCommunity:"yes",scopeADWHigherInstitution:"yes",scopePaidInstitutionHostel:"yes"},VERIFIED_SCHEMES["tn-adw-higher-special"],"en").status'),'need_more_info');
+ assert.equal(read('checkEligibility({age:19,state:"Tamil Nadu",occupation:"student"},VERIFIED_SCHEMES["tn-free-bicycle"],"en").status'),'need_more_info');
+});
+
+test('DAPS asks income only for private or self employment; Tamil bus travel does not exclude transgender passengers or visitors',()=>{
+ const assess=(id,profile,lang='en')=>read('checkEligibility('+JSON.stringify(profile)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+ const base={state:'Tamil Nadu',age:26,scopeDisability40:'yes'};
+ for(const lang of ['en','ta','hi']){
+  let r=assess('tn-disability-pension',base,lang);
+  assert.equal(r.status,'need_more_info');assert.ok(r.missing_fields.includes('scopeDapsEmployment'));
+  assert.equal(assess('tn-disability-pension',{...base,scopeDapsEmployment:'unemployed'},lang).status,'verify_official');
+  for(const employment of ['private','self']){
+   r=assess('tn-disability-pension',{...base,scopeDapsEmployment:employment,annualFamilyIncome:50000},lang);
+   assert.equal(r.status,'need_more_info');assert.ok(r.missing_fields.includes('scopeOwnIncome300k'));
+   assert.equal(assess('tn-disability-pension',{...base,scopeDapsEmployment:employment,scopeOwnIncome300k:'no'},lang).status,'not_eligible');
+   assert.equal(assess('tn-disability-pension',{...base,scopeDapsEmployment:employment,scopeOwnIncome300k:'yes'},lang).status,'verify_official');
+  }
+  assert.equal(assess('tn-disability-pension',{...base,scopeDapsEmployment:'other'},lang).status,'not_eligible');
+  assert.equal(assess('vidiyal-payanam',{state:'Kerala',gender:'other',scopeBusIdentity:'yes',scopeOrdinaryBus:'yes'},lang).status,'verify_official');
+  assert.equal(assess('vidiyal-payanam',{state:'Tamil Nadu',gender:'female',scopeBusIdentity:'yes',scopeOrdinaryBus:'no'},lang).status,'not_eligible');
+ }
 });

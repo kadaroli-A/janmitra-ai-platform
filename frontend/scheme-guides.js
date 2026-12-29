@@ -4680,3 +4680,279 @@ SCHEME_GUIDES["vidiyal-payanam"] = {
   "documentsChecked": "2026-12-29",
   "documentEvidence": "partial"
 };
+
+// Reviewed central and other-state guides, 29 December 2026.
+Object.assign(SCHEME_GUIDES, {
+  "tg-mahalaxmi-bus": {
+    "sourceUrl": "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
+    "documentsSourceUrl": "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
+    "documentsSourceSection": "How to apply",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Aadhaar to show the conductor; confirm any accepted alternative with TGRTC"
+      ],
+      "ta": [
+        "நடத்துநரிடம் காட்ட ஆதார்; மாற்றுச் சான்றை TGRTC-யிடம் கேளுங்கள்"
+      ],
+      "hi": [
+        "कंडक्टर को दिखाने के लिए आधार; वैकल्पिक प्रमाण TGRTC से पूछें"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Board a covered Palle Velugu or Express bus within Telangana.",
+        "Show the residence evidence to the conductor and collect a zero-fare ticket."
+      ],
+      "ta": [
+        "தெலங்கானாவுக்குள் தகுதியான பல்லெ வெலுகு அல்லது எக்ஸ்பிரஸ் பேருந்தில் ஏறுங்கள்.",
+        "இருப்பிட ஆதாரத்தை நடத்துநரிடம் காட்டி இலவசச் சீட்டு பெறுங்கள்."
+      ],
+      "hi": [
+        "तेलंगाना के भीतर शामिल पल्ले वेलुगु या एक्सप्रेस बस में चढ़ें।",
+        "कंडक्टर को निवास प्रमाण दिखाकर शून्य किराया टिकट लें।"
+      ]
+    }
+  },
+  "py-disability-scholarship": {
+    "sourceUrl": "https://socwelfare.py.gov.in/award-scholarship-differently-abled-person-students",
+    "documentsSourceUrl": "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=15",
+    "documentsSourceSection": "Citizen Charter §1.9",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Medical/disability certificate, income and caste certificate",
+        "Aadhaar and ration card",
+        "Bank passbook and applicant photo",
+        "Institution bonafide and previous-year marksheet"
+      ],
+      "ta": [
+        "மருத்துவ/மாற்றுத்திறன், வருமானம் மற்றும் சமூகச் சான்று",
+        "ஆதார், குடும்ப அட்டை",
+        "வங்கிப் புத்தகம், விண்ணப்பதாரர் புகைப்படம்",
+        "கல்வி நிறுவன பயிலும் சான்று, முந்தைய ஆண்டு மதிப்பெண் பட்டியல்"
+      ],
+      "hi": [
+        "चिकित्सा/दिव्यांगता, आय और जाति प्रमाणपत्र",
+        "आधार व राशन कार्ड",
+        "बैंक पासबुक और फोटो",
+        "संस्थान बोनाफाइड व पिछले वर्ष की अंकसूची"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Ask the institution about the current fresh or renewal form and deadline.",
+        "Submit via the official Directorate route or regional Social Welfare office; confirm current rate and required attachments."
+      ],
+      "ta": [
+        "நடப்பு புதிய/புதுப்பிப்பு படிவம், கடைசித் தேதியை கல்வி நிறுவனத்திடம் கேளுங்கள்.",
+        "அரசுத் துறை வழி அல்லது பிராந்திய அலுவலகத்தில் சமர்ப்பித்து நடப்பு தொகை, இணைப்புகளை உறுதிசெய்யுங்கள்."
+      ],
+      "hi": [
+        "संस्था से नया/नवीनीकरण फॉर्म और अंतिम तिथि पूछें।",
+        "आधिकारिक निदेशालय या क्षेत्रीय कार्यालय में जमा कर वर्तमान दर और संलग्नक जाँचें।"
+      ]
+    }
+  },
+  "py-disability-aid": {
+    "sourceUrl": "https://socwelfare.py.gov.in/grant-financial-assistance-differently-abled-person",
+    "documentsSourceUrl": "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=7",
+    "documentsSourceSection": "Citizen Charter §1.1",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Medical/disability certificate",
+        "Income, residence and caste certificates",
+        "Aadhaar, ration card",
+        "Bank passbook and applicant photo"
+      ],
+      "ta": [
+        "மருத்துவ/மாற்றுத்திறன் சான்று",
+        "வருமானம், இருப்பிடம், சமூகச் சான்று",
+        "ஆதார், குடும்ப அட்டை",
+        "வங்கிப் புத்தகம், புகைப்படம்"
+      ],
+      "hi": [
+        "चिकित्सा/दिव्यांगता प्रमाण",
+        "आय, निवास व जाति प्रमाण",
+        "आधार, राशन कार्ड",
+        "बैंक पासबुक व फोटो"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Ask the Directorate or regional office for the financial assistance application.",
+        "Submit the disability and residence evidence through its official route; confirm the applicable rate and selection."
+      ],
+      "ta": [
+        "நிதியுதவி மனுவை இயக்குநரகம் அல்லது பிராந்திய அலுவலகத்தில் கேளுங்கள்.",
+        "மாற்றுத்திறன், இருப்பிட ஆதாரத்தை அரசு வழியில் அளித்து தொகை மற்றும் தேர்வை உறுதிசெய்யுங்கள்."
+      ],
+      "hi": [
+        "निदेशालय या क्षेत्रीय कार्यालय से वित्तीय सहायता का आवेदन लें।",
+        "आधिकारिक माध्यम से दिव्यांगता, निवास प्रमाण दें; दर व चयन जाँचें।"
+      ]
+    }
+  },
+  "py-old-age-pension": {
+    "sourceUrl": "https://wcd.py.gov.in/old-age-persons-and-destitutes-pension",
+    "documentsSourceUrl": "https://wcd.py.gov.in/old-age-persons-and-destitutes-pension",
+    "documentsSourceSection": "Certificates to enclose",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Identification and residence certificate",
+        "Income certificate (department lists ₹75,000)",
+        "Attested age proof/birth certificate and ration or identity card",
+        "Widow only: spouse death certificate; deserted-woman route: prescribed certificate and affidavit"
+      ],
+      "ta": [
+        "அடையாளம், இருப்பிடச் சான்று",
+        "வருமானச் சான்று (துறை ₹75,000 குறிப்பிடுகிறது)",
+        "சான்றொப்ப வயது/பிறப்புச் சான்று, குடும்ப அல்லது அடையாள அட்டை",
+        "விதவைக்கு மட்டும் கணவர் இறப்புச் சான்று; கைவிடப்பட்ட பெண்களுக்கு உரிய சான்று மற்றும் உறுதிமொழி"
+      ],
+      "hi": [
+        "पहचान और निवास प्रमाण",
+        "आय प्रमाण (विभाग ₹75,000 बताता है)",
+        "प्रमाणित आयु/जन्म प्रमाण, राशन या पहचान कार्ड",
+        "विधवा: पति मृत्यु प्रमाण; परित्यक्ता: निर्धारित प्रमाण और शपथपत्र"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Obtain Form I and confirm the category and current rules at the appropriate WCD office.",
+        "Submit supporting documents; confirm the 2026 amended rate and sanction with the office."
+      ],
+      "ta": [
+        "படிவம் I பெற்று, உரிய WCD அலுவலகத்தில் பிரிவு, நடப்பு விதிகளை உறுதிசெய்யுங்கள்.",
+        "சான்றுகளைச் சமர்ப்பித்து 2026 திருத்திய தொகை மற்றும் அனுமதியை உறுதிசெய்யுங்கள்."
+      ],
+      "hi": [
+        "फॉर्म I लेकर संबंधित WCD कार्यालय से श्रेणी व वर्तमान नियम जाँचें।",
+        "दस्तावेज जमा करें और 2026 संशोधित दर व मंजूरी की पुष्टि करें।"
+      ]
+    }
+  },
+  "sukanya-samriddhi": {
+    "sourceUrl": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf#page=2",
+    "documentsSourceUrl": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf#page=5",
+    "documentsSourceSection": "Form 1 / Rule 3",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "published",
+    "documents": {
+      "en": [
+        "Girl child birth certificate",
+        "Guardian identity and address KYC and account-opening Form 1",
+        "Multiple-birth exception only: prescribed affidavit and children’s birth certificates"
+      ],
+      "ta": [
+        "பெண் குழந்தை பிறப்புச் சான்று",
+        "பாதுகாவலர் அடையாளம், முகவரி KYC, படிவம் 1",
+        "பல குழந்தைப் பிறப்பு விதிவிலக்கு: உரிய உறுதிமொழி, குழந்தைகளின் பிறப்புச் சான்று"
+      ],
+      "hi": [
+        "बालिका जन्म प्रमाण",
+        "अभिभावक पहचान/पता KYC और फॉर्म 1",
+        "केवल बहु-जन्म अपवाद में निर्धारित शपथपत्र और जन्म प्रमाण"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Confirm age and family limit with an authorized post office or bank.",
+        "Submit Form 1, documents and at least ₹250 initial deposit; check the current interest rate. This is not a cash grant."
+      ],
+      "ta": [
+        "அங்கீகார அஞ்சலகம் அல்லது வங்கியில் வயது, குடும்ப வரம்பு உறுதிசெய்யுங்கள்.",
+        "படிவம் 1, ஆவணங்கள், குறைந்தது ₹250 வைப்பு அளித்து நடப்பு வட்டியைப் பாருங்கள். இது இலவச உதவித்தொகை அல்ல."
+      ],
+      "hi": [
+        "अधिकृत डाकघर या बैंक से आयु एवं परिवार सीमा जाँचें।",
+        "फॉर्म 1, दस्तावेज व कम से कम ₹250 प्रारंभिक जमा दें; वर्तमान ब्याज दर जाँचें। यह नकद अनुदान नहीं है।"
+      ]
+    }
+  },
+  "scholarship-nsp": {
+    "sourceUrl": "https://scholarships.gov.in/otrapplication/",
+    "documentsSourceUrl": "https://scholarships.gov.in/public/FAQ/OTR%20FAQ%20v1.4.pdf?v=1#page=3",
+    "documentsSourceSection": "OTR FAQ; scheme-specific application checklists",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "For OTR: Aadhaar or Aadhaar enrolment ID, or prescribed guardian Aadhaar for minor, and active mobile",
+        "For the scholarship itself: obtain the exact scheme’s current document checklist from NSP; there is no universal list"
+      ],
+      "ta": [
+        "OTR: ஆதார் அல்லது பதிவு EID; சிறார்களுக்கு விதிப்படி பாதுகாவலர் ஆதார், செயலில் உள்ள கைப்பேசி",
+        "உதவித்தொகைக்கு: NSP-ல் அந்தத் திட்டத்தின் நடப்பு ஆவணப் பட்டியல்; பொதுப் பட்டியல் இல்லை"
+      ],
+      "hi": [
+        "OTR: आधार या नामांकन ID; नाबालिग के लिए निर्धारित अभिभावक आधार और सक्रिय मोबाइल",
+        "छात्रवृत्ति के लिए NSP पर उसी योजना की वर्तमान दस्तावेज सूची देखें; सार्वभौमिक सूची नहीं"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Register once using the official OTR process and complete required verification.",
+        "Log in with OTR to select the specific scheme and submit fresh or renewal application only during its open window.",
+        "Track institute verification and application status on NSP."
+      ],
+      "ta": [
+        "அரசு OTR வழியில் ஒருமுறை பதிவு செய்து சரிபார்ப்பை முடிக்கவும்.",
+        "OTR மூலம் உள்நுழைந்து குறிப்பிட்ட திட்டத்தைத் தேர்வு செய்து காலக்கெடுவுக்குள் புதிய/புதுப்பிப்பு மனு அளிக்கவும்.",
+        "கல்வி நிறுவன சரிபார்ப்பு, விண்ணப்ப நிலையை NSP-ல் பாருங்கள்."
+      ],
+      "hi": [
+        "आधिकारिक OTR प्रक्रिया से एक बार पंजीकरण व सत्यापन करें।",
+        "OTR से लॉगिन कर सही योजना चुनें और खुली अवधि में नया/नवीनीकरण आवेदन दें।",
+        "NSP पर संस्थान सत्यापन और आवेदन स्थिति देखें।"
+      ]
+    }
+  },
+  "stand-up-india": {
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+    "documentsSourceUrl": "https://financialservices.gov.in/stand-india-scheme-supi",
+    "documentsSourceSection": "DFS lender-specific guidance",
+    "documentsChecked": "2026-12-29",
+    "documentEvidence": "partial",
+    "documents": {
+      "en": [
+        "Ask the lender to confirm category and ownership proof for the new enterprise",
+        "Proposed project and loan records; current lender KYC/checklist",
+        "Do not assume older loan requirements still apply after continuation"
+      ],
+      "ta": [
+        "புதிய தொழிலுக்குப் பிரிவு மற்றும் உரிமைச் சான்றை வங்கியிடம் உறுதிசெய்யுங்கள்",
+        "புதிய தொழில் திட்டம், கடன் ஆவணங்கள், நடப்பு வங்கி KYC பட்டியல்",
+        "திட்டம் தொடரப்பட்ட பிறகு பழைய விதி அப்படியே பொருந்தும் என கருதாதீர்கள்"
+      ],
+      "hi": [
+        "नए उद्यम का श्रेणी व स्वामित्व प्रमाण बैंक से पुष्टि करें",
+        "परियोजना और ऋण रिकॉर्ड, वर्तमान KYC सूची",
+        "योजना जारी होने के बाद पुरानी शर्तें समान न मानें"
+      ]
+    },
+    "apply": {
+      "en": [
+        "Ask a participating bank or StandUpMitra about the new greenfield project and intake.",
+        "Confirm the current bank checklist and loan terms before lodging an application.",
+        "The lender appraises and decides; JanMitra cannot sanction loans."
+      ],
+      "ta": [
+        "புதிய தொழிலுக்கும் விண்ணப்ப நிலைக்கும் வங்கி அல்லது StandUpMitra-வை அணுகவும்.",
+        "மனு முன் நடப்பு ஆவணங்கள், கடன் விதிகளை உறுதிசெய்யுங்கள்.",
+        "வங்கியே மதிப்பிட்டு முடிவெடுக்கும்; JanMitra கடன் அனுமதிக்காது."
+      ],
+      "hi": [
+        "नए उद्यम और आवेदन स्थिति के लिए बैंक या StandUpMitra से पूछें।",
+        "आवेदन से पूर्व वर्तमान दस्तावेज व ऋण शर्तें जाँचें।",
+        "ऋणदाता मूल्यांकन व निर्णय करता है; JanMitra ऋण मंजूर नहीं करता।"
+      ]
+    }
+  }
+});

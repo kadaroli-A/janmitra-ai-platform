@@ -125,6 +125,15 @@ function parseFollowUpAnswer(key,text,control) {
     if (key==='income') return parseAnnualFamilyIncome(text,{bare:true});
     if (key==='residence') return parseResidence(text,{bare:true});
     const input=text.trim().toLocaleLowerCase().replace(/[.!?।]+$/u,'');
+    if(typeof SCOPED_RULE_FIELDS!=='undefined' && SCOPED_RULE_FIELDS[key]){
+        if(SCOPED_RULE_FIELDS[key].options){
+            const match=[...control.options].find(o=>o.value&&[o.textContent.trim().toLowerCase(),o.value.toLowerCase()].includes(input));
+            return match?.value||null;
+        }
+        if(['yes','ஆம்','ஆமாம்','ஆமா','हाँ','हां','aama','ama'].includes(input))return 'yes';
+        if(['no','இல்லை','இல்ல','नहीं','नही','illa','illai'].includes(input))return 'no';
+        return null;
+    }
     if(key==='govtSchoolHistory'){
         // A yes/no response to a three-way school type question is ambiguous.
         // Do not fall through to the select's internal yes/no values; those

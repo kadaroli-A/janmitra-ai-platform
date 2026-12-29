@@ -7,6 +7,7 @@ const SCHEME_CHECK_COPY = {
 };
 const schemeCheckCopy = lang => SCHEME_CHECK_COPY[lang] || SCHEME_CHECK_COPY.en;
 function schemeCheckConfig(field) {
+    if (typeof SCOPED_RULE_FIELDS !== "undefined" && SCOPED_RULE_FIELDS[field]) return {...SCOPED_RULE_FIELDS[field],id:field,key:field};
     if (FOLLOW_FIELDS[field]) return FOLLOW_FIELDS[field];
     const base = {age:{id:'age',key:'age'},gender:{id:'gender',key:'gender'},
         occupation:{id:'occupation',key:'occupation'},state:{id:'state',key:'state'}};
@@ -102,7 +103,18 @@ function openSchemeEligibilityCheck(scheme,lang,trigger) {
     const speechDisclosure=document.createElement('p');speechDisclosure.className='guide-helper scheme-check-speech-privacy';
     speechDisclosure.textContent=({en:'Voice input or device read-aloud may use your browser’s speech service. You can tap or type instead.',ta:'குரல் பதிவு அல்லது சாதன குரல் வாசிப்பு உலாவியின் குரல் சேவையைப் பயன்படுத்தலாம். விரும்பினால் தேர்வு செய்யலாம் அல்லது டைப் செய்யலாம்.',hi:'आवाज़ या डिवाइस वाचन आपके ब्राउज़र की वाणी सेवा का उपयोग कर सकता है। चाहें तो टैप करें या लिखें।'})[lang]||'Voice input or device read-aloud may use your browser’s speech service. You can tap or type instead.';
     dialog.append(header,info,reuse,playback,body);document.body.appendChild(dialog);
-    const src=field=>{const cfg=schemeCheckConfig(field);return cfg&&document.getElementById('input-'+cfg.id);};
+    const src=field=>{
+        const cfg=schemeCheckConfig(field);
+        if(cfg?.scoped){
+            const control=document.createElement('select');
+            const words=({en:['Choose / not sure','Yes','No'],ta:['தேர்வு செய் / தெரியவில்லை','ஆம்','இல்லை'],hi:['चुनें / निश्चित नहीं','हाँ','नहीं']})[lang]||['Choose / not sure','Yes','No'];
+            if(cfg.options){control.add(new Option(words[0],''));
+                for(const [value,label] of Object.entries(cfg.options))control.add(new Option(label[lang]||label.en,value));
+            }else for(const [i,v] of ['','yes','no'].entries())control.add(new Option(words[i],v));
+            return control;
+        }
+        return cfg&&document.getElementById('input-'+cfg.id);
+    };
     const current=()=>activeSchemeCheck===state&&dialog.isConnected;
     const speak = (text, fallback='')=>{
         if(!current())return;

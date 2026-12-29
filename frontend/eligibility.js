@@ -314,7 +314,7 @@ function missingEligibilityMessage(fields, lang) {
     for(const [field,local] of Object.entries({"bcCommunity": {"en": "BC/MBC/DNC category", "ta": "BC/MBC/DNC சமூகப் பிரிவு", "hi": "BC/MBC/DNC वर्ग"}, "bcCourseTrack": {"en": "Scholarship course track", "ta": "உதவித்தொகைப் படிப்பு வகை", "hi": "छात्रवृत्ति पाठ्यक्रम वर्ग"}, "parentIncomeAtMost250k": {"en": "Parent/guardian annual income up to ₹2.5 lakh", "ta": "பெற்றோர்/பாதுகாவலர் ஆண்டு வருமானம் ₹2.5 லட்சம் வரை", "hi": "अभिभावक वार्षिक आय ₹2.5 लाख तक"}, "firstDiplomaGraduate": {"en": "First diploma holder or graduate in family", "ta": "குடும்பத்தின் முதல் பட்டயதாரி அல்லது பட்டதாரி", "hi": "परिवार में प्रथम डिप्लोमा धारक या स्नातक"}, "governmentQuota": {"en": "Government quota seat", "ta": "அரசு ஒதுக்கீட்டு இடம்", "hi": "सरकारी कोटा सीट"}}))for(const l of ['en','ta','hi'])labels[l][field]=local[l];
     Object.assign(more,{"handloomCoopMember": {"en": "Are you an enrolled member of a Tamil Nadu handloom weavers cooperative society? (optional)", "ta": "தமிழ்நாடு கைத்தறி நெசவாளர் கூட்டுறவு சங்கத்தின் பதிவு பெற்ற உறுப்பினரா? (விருப்பம்)", "hi": "क्या आप तमिलनाडु हथकरघा बुनकर सहकारी समिति के पंजीकृत सदस्य हैं? (वैकल्पिक)"}, "handloomSavingsMember": {"en": "Are you enrolled in the Tamil Nadu Co-operative Handloom Weavers Savings and Security Scheme? (optional)", "ta": "தமிழ்நாடு கூட்டுறவு கைத்தறி நெசவாளர் சேமிப்பு பாதுகாப்புத் திட்டத்தில் பதிவு பெற்ற உறுப்பினரா? (விருப்பம்)", "hi": "क्या आप तमिलनाडु सहकारी हथकरघा बुनकर बचत एवं सुरक्षा योजना में पंजीकृत हैं? (वैकल्पिक)"}});
     Object.assign(more,{"streetVendor": {"en": "Do you currently sell goods or services as a street vendor or hawker in a covered town? (optional)", "ta": "பொருந்தும் நகரத்தில் தெருவோர வியாபாரியாக பொருட்கள் அல்லது சேவைகளை விற்கிறீர்களா? (விருப்பம்)", "hi": "क्या आप किसी पात्र नगर में पथ विक्रेता या फेरीवाले के रूप में सामान या सेवाएँ बेचते हैं? (वैकल्पिक)"}, "pmvTrade": {"en": "Do you currently work independently with hands/tools in one of the 18 PM Vishwakarma traditional trades listed in the scheme guide? (optional)", "ta": "திட்ட வழிகாட்டியில் உள்ள PM விஸ்வகர்மாவின் 18 பாரம்பரிய தொழில்களில் ஒன்றில் கைகள்/கருவிகளுடன் சுயதொழில் செய்கிறீர்களா? (விருப்பம்)", "hi": "क्या आप योजना मार्गदर्शिका के 18 पीएम विश्वकर्मा पारंपरिक ट्रेडों में हाथ/औजार से स्वतंत्र काम करते हैं? (वैकल्पिक)"}, "pmvFamilyClear": {"en": "Is no member of your family (self, spouse, unmarried children) already registered under PM Vishwakarma or in government service? (optional)", "ta": "குடும்பத்தில் (நீங்கள், துணை, திருமணமாகாத குழந்தைகள்) யாரும் PM விஸ்வகர்மா பதிவு செய்யாதவராகவும் அரசுப் பணியில் இல்லாதவராகவும் இருக்கிறார்களா? (விருப்பம்)", "hi": "क्या परिवार (स्वयं, जीवनसाथी, अविवाहित बच्चे) में कोई पीएम विश्वकर्मा में पहले से पंजीकृत या सरकारी सेवा में नहीं है? (वैकल्पिक)"}, "pmvLoanClear": {"en": "Have you avoided similar government self-employment loans in the last 5 years, or fully repaid an earlier MUDRA/PM SVANidhi loan as permitted? (optional)", "ta": "கடந்த 5 ஆண்டில் இதே போன்ற அரசு சுயதொழில் கடன் பெறவில்லையா அல்லது விதிப்படி MUDRA/PM SVANidhi கடனை முழுமையாகத் திருப்பிச் செலுத்திவிட்டீர்களா? (விருப்பம்)", "hi": "क्या पिछले 5 वर्षों में समान सरकारी स्वरोजगार ऋण नहीं लिया, या अनुमत पिछले MUDRA/PM SVANidhi ऋण को पूरा चुका दिया? (वैकल्पिक)"}, "pmegpBasic": {"en": "Is your planned new PMEGP project non-farm, with capital expenditure, no previous subsidy for the unit and no other family member claiming this new-unit benefit? (optional)", "ta": "புதிய PMEGP திட்டம் விவசாயமல்லாதது, மூலதனச் செலவுடன், அலகுக்கு முந்தைய மானியமின்றி, குடும்பத்தில் வேறு யாரும் இதே உதவியைக் கோராததா? (விருப்பம்)", "hi": "क्या नया PMEGP गैर-कृषि उद्यम पूंजीगत खर्च वाला है, इकाई को पूर्व सब्सिडी नहीं और परिवार का कोई दूसरा सदस्य यह लाभ नहीं ले रहा? (वैकल्पिक)"}});
-    const list = fields.map(field => (labels[lang] || labels.en)[field] || more[field]?.[lang] || more[field]?.en || field).join(', ');
+    const list = fields.map(field => (labels[lang] || labels.en)[field] || (typeof SCOPED_RULE_FIELDS!=='undefined'?SCOPED_RULE_FIELDS[field]?.label?.[lang]:null) || more[field]?.[lang] || more[field]?.en || field).join(', ');
     return lang === 'hi' ? 'कुछ योजनाओं के लिए और जानकारी चाहिए: ' + list :
         lang === 'ta' ? 'சில திட்டங்களுக்கு மேலும் தகவல் தேவை: ' + list :
         'Some schemes need more information: ' + list + '.';
@@ -377,7 +377,7 @@ function checkEligibility(profile, scheme, lang) {
         check('gender', known, matches, !known ? getGenderMissingMessage(lang, criteria.gender) :
             matches ? getGenderPassMessage(lang, criteria.gender) : getGenderFailMessage(lang, criteria.gender));
     }
-    if (criteria.state) {
+    if (criteria.state && !scheme.scopedServiceArea) {
         const state = normalizeEligibilityState(profile.state);
         const required = normalizeEligibilityState(criteria.state);
         const matches = state === required;
@@ -481,6 +481,16 @@ function checkEligibility(profile, scheme, lang) {
         if(scheme.id==='pm-employment-generation'&&field==='pmegpBasic'&&profile.newEnterprise!=='yes')continue;
         const value=profile[field], known=['yes','no'].includes(value);
         check(field,known,value===expected,known&&value!==expected?detailMismatch[lang]||detailMismatch.en:null);
+    }
+
+    if(scheme.id==='tn-disability-pension' && scheme.scopedScreening && profile.scopeDisability40==='yes'){
+        const employment=profile.scopeDapsEmployment;
+        const known=['unemployed','private','self','other'].includes(employment);
+        check('scopeDapsEmployment',known,employment!=='other',known&&employment==='other'?detailMismatch[lang]||detailMismatch.en:null);
+        if(['private','self'].includes(employment)){
+            const value=profile.scopeOwnIncome300k, knownIncome=['yes','no'].includes(value);
+            check('scopeOwnIncome300k',knownIncome,value==='yes',knownIncome&&value==='no'?detailMismatch[lang]||detailMismatch.en:null);
+        }
     }
 
     // The form cannot verify these rules. Keep the scheme discoverable without

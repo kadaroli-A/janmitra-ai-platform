@@ -166,7 +166,7 @@ test('new state programs have official links and localized application/document 
         'od-cm-kisan', 'od-krishi-vidya', 'kl-kasp']) {
         const [scheme, guide] = read(`[VERIFIED_SCHEMES['${id}'], SCHEME_GUIDES['${id}']]`);
         assert.ok(scheme.criteria.state && scheme.category, id);
-        assert.equal(scheme.verifiedOn, id === 'tn-uyegp' ? '2026-12-23' : ['od-subhadra','wb-kanyashree'].includes(id) ? '2026-12-29' : '2026-12-20');
+        assert.equal(scheme.verifiedOn, id === 'tn-uyegp' ? '2026-12-23' : ['od-subhadra','wb-kanyashree','tg-mahalaxmi-bus'].includes(id) ? '2026-12-29' : '2026-12-20');
         assert.match(scheme.officialUrl, /^https:\/\/[^/]+\.gov\.in\//, id);
         assert.match(guide.sourceUrl, /^https:\/\/[^/]+\.gov\.in\//, id);
         for (const lang of ['en', 'ta', 'hi']) {
@@ -338,7 +338,7 @@ test('new housing, fisheries and board claims stay discoverable without inferrin
     const p={state:'Tamil Nadu',age:21,occupation:'student',gender:'female',annualFamilyIncome:50000};
     for(const id of ids) {
         const result=read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
-        assert.equal(result.status,'catalog_only',id);
+        assert.equal(result.status,['tn-samathuva-vettu-manai','tn-iniya-illam'].includes(id)?'need_more_info':'catalog_only',id);
         assert.equal(result.profile_match,false,id);
         assert.equal(result.eligible,false,id);
         const guide=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
@@ -402,7 +402,7 @@ test('new TABCEDCO loans and hostel assistance remain browse-only and substantiv
 test('tribal education guides preserve distinct criteria and no automatic match', () => {
     for (const id of ['tn-st-prematric','tn-st-girls-incentive','tn-adw-overseas-scholarship']) {
         const r=read(`checkEligibility({state:"Tamil Nadu",age:21,gender:"female",occupation:"student",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-        assert.equal(r.status,'catalog_only',id);
+        assert.equal(r.status,id==='tn-adw-overseas-scholarship'?'catalog_only':'need_more_info',id);
         assert.equal(r.profile_match,false,id);
     }
     assert.equal(read('findSchemeByName("tribal overseas scholarship").id'),'tn-adw-overseas-scholarship');

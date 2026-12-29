@@ -39,7 +39,7 @@ const SCHEME_CHECK_PLAIN = {
 };
 const schemeCheckPlain = lang => SCHEME_CHECK_PLAIN[lang]||SCHEME_CHECK_PLAIN.en;
 const tradeColumn=lang=>({en:1,ta:2,hi:3})[lang]||1;
-const shortSchemeCriterion=(field,lang)=>SCHEME_CHECK_SHORT[field]?.[tradeColumn(lang)-1]||field;
+const shortSchemeCriterion=(field,lang)=>SCHEME_CHECK_SHORT[field]?.[tradeColumn(lang)-1]||(typeof SCOPED_RULE_FIELDS!=="undefined"?SCOPED_RULE_FIELDS[field]?.label?.[lang]:null)||field;
 const schemeCheckNormalize=text=>String(text||'').trim().toLocaleLowerCase().replace(/[.!?।]+$/u,'').replace(/\s+/g,' ');
 // Brief, affirmative questions for facts that can be asked independently.
 // The longer verified prompt remains visible below when it adds conditions.

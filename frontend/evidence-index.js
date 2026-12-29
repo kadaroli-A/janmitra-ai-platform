@@ -3219,8 +3219,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "சேமிப்புக் கணக்கு உள்ள வங்கி/அஞ்சலகம் அல்லது அரசு e-APY வழியில் பதிவு; ஓய்வூதியம், பங்களிப்பு இடைவெளி, நியமனதாரர், தொடர் பிடித்தம் உறுதி; செலுத்த இயன்றால் மட்டும்.",
       "hi": "बचत खाता वाली बैंक/डाकघर या अधिकृत ई-APY पर आवेदन, पेंशन व अंशदान अंतराल, नामित व्यक्ति व नियमित डेबिट पुष्टि; वहन योग्य हो तभी।"
     }
-  }
-,
+  },
   {
     "scheme": "pmay",
     "id": "pmay-u2-income",
@@ -3434,24 +3433,22 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "Skill India Digital பதிவு முதல் சான்றிதழ் வரை. நடப்பு தொகுதி, தொழில் தகுதி, மையம் சரிபார்த்து மதிப்பீடு முடிக்கவும்; பயிற்சி இடம்/வேலை உறுதி இல்லை.",
       "hi": "Skill India Digital नामांकन से प्रमाणन तक। सक्रिय बैच, भूमिका पात्रता व केंद्र जाँचकर मूल्यांकन पूरा करें; प्रशिक्षण स्थान/नौकरी सुनिश्चित नहीं।"
     }
-  }
-,
-{
-  "scheme": "pmay",
-  "id": "pmay-u2-current-manual",
-  "topics": [
-    "apply"
-  ],
-  "url": "https://www.mohua.gov.in/static/uploads/2026/12/0dd61888920ec43958e9eb0ebee8c5fc.pdf#page=10",
-  "section": "December 2026 ministry handbook, seven-step application guide",
-  "checked": "2026-12-29",
-  "summary": {
-    "en": "Current ministry guide: submit through unified portal or mobile app, read requirements, choose BLC/AHP/ISS, authenticate only with consent on the official portal, fill relevant details, review, submit and retain acknowledgement. CSC and ULB assistance is available.",
-    "ta": "அமைச்சக நடப்பு வழிகாட்டி: ஒருங்கிணைந்த தளம்/செயலியில் விதிகள் படித்து BLC/AHP/ISS பிரிவு தேர்வு, அரசு தளத்தில் ஒப்புதலுடன் அடையாள சரிபார்ப்பு, விவரங்கள், மீள்பார்வு, சமர்ப்பிப்பு மற்றும் ரசீது. CSC/உள்ளாட்சி உதவி உண்டு.",
-    "hi": "मंत्रालय का वर्तमान मार्गदर्शन: एकीकृत पोर्टल/ऐप, शर्तें पढ़ें, BLC/AHP/ISS चुनें, आधिकारिक पोर्टल पर सहमति सहित प्रमाणीकरण, विवरण भरें, जाँचें, जमा करें व रसीद रखें। CSC/नगर निकाय सहायता उपलब्ध।"
-  }
-}
-,
+  },
+  {
+    "scheme": "pmay",
+    "id": "pmay-u2-current-manual",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.mohua.gov.in/static/uploads/2026/12/0dd61888920ec43958e9eb0ebee8c5fc.pdf#page=10",
+    "section": "December 2026 ministry handbook, seven-step application guide",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Current ministry guide: submit through unified portal or mobile app, read requirements, choose BLC/AHP/ISS, authenticate only with consent on the official portal, fill relevant details, review, submit and retain acknowledgement. CSC and ULB assistance is available.",
+      "ta": "அமைச்சக நடப்பு வழிகாட்டி: ஒருங்கிணைந்த தளம்/செயலியில் விதிகள் படித்து BLC/AHP/ISS பிரிவு தேர்வு, அரசு தளத்தில் ஒப்புதலுடன் அடையாள சரிபார்ப்பு, விவரங்கள், மீள்பார்வு, சமர்ப்பிப்பு மற்றும் ரசீது. CSC/உள்ளாட்சி உதவி உண்டு.",
+      "hi": "मंत्रालय का वर्तमान मार्गदर्शन: एकीकृत पोर्टल/ऐप, शर्तें पढ़ें, BLC/AHP/ISS चुनें, आधिकारिक पोर्टल पर सहमति सहित प्रमाणीकरण, विवरण भरें, जाँचें, जमा करें व रसीद रखें। CSC/नगर निकाय सहायता उपलब्ध।"
+    }
+  },
   {
     "scheme": "vetri-magalir-goats",
     "id": "vetri-goat-benefit",
@@ -3731,8 +3728,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "நியமிக்கப்பட்ட காலத்தில் தனிப்பட்ட வங்கி/அஞ்சலக கணக்கில் ஊதியம்; மாநில அரசு விகிதம் பொருந்தும். உச்ச விவசாய காலத்திற்கு வேலை நிறுத்த காலம் அறிவிக்கலாம்; உள்ளாட்சியில் பதிவு சரிபார்க்கவும்.",
       "hi": "निर्धारित समय में बैंक/डाकघर खाते में मजदूरी; राज्य की अधिसूचित दर लागू। कृषि व्यस्त अवधि में राज्य काम रोक सकता है; स्थानीय रिकॉर्ड जाँचें।"
     }
-  }
-,
+  },
   {
     "scheme": "vetri-magalir-goats",
     "id": "vetri-goat-district-window",
@@ -3764,8 +3760,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "செங்கல்பட்டு லத்தூர் முதல் கட்டம்: ₹50,000 மதிப்பு மாடு, இரண்டாண்டு காப்பீடு, ₹3,000 போக்குவரத்து/தீவனம். 27 நவம்பர்–17 டிசம்பர் 2026 காலம் முடிந்தது; அடுத்த மாவட்ட அறிவிப்பு பார்க்கவும்.",
       "hi": "चेंगलपट्टू लाथूर प्रथम चरण: ₹50,000 मूल्य गाय, दो वर्ष बीमा, ₹3,000 परिवहन/चारा। 27 नवंबर–17 दिसंबर 2026 आवेदन समाप्त; अगली जिला सूचना देखें।"
     }
-  }
-,
+  },
   {
     "scheme": "pm-surya-ghar",
     "id": "surya-intake-dec18",
@@ -3948,9 +3943,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "சாசனத்தில் pmkusum.tn.gov.in, வட்டார/வருவாய் கோட்ட/மாவட்ட வேளாண் பொறியியல் அலுவலகம். அரசு சரிபார்ப்புக்குப் பிறகு நிர்ணயித்த பங்கு; தளம் 503. நடப்பு விண்ணப்பத்தை அலுவலகத்தில் கேளுங்கள்; அங்கீகரிக்காதவருக்கு பணம் வேண்டாம்.",
       "hi": "चार्टर में pmkusum.tn.gov.in व ब्लॉक/राजस्व मंडल/जिला कृषि इंजीनियरिंग कार्यालय। आधिकारिक जाँच के बाद तय योगदान; पोर्टल 503। वर्तमान आवेदन कार्यालय से पूछें, अनधिकृत एजेंट को भुगतान न करें।"
     }
-  }
-,
-
+  },
   {
     "scheme": "od-subhadra",
     "id": "subhadra-benefit",
@@ -4233,9 +4226,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ஊராட்சி/VCDC/VDC/நகர வார்டில் நடப்பு தேர்வு கேட்கவும். சபை ஒதுக்கீடு படிவங்களை DLMCக்கு அனுப்பும்; மாவட்ட சரிபார்ப்பு பின் DBT. புதிய விண்ணப்பம் உறுதி இல்லை.",
       "hi": "GP/VCDC/VDC/नगर वार्ड में वर्तमान चयन पूछें। सभा लक्ष्य के अनुसार फॉर्म DLMC भेजती है; जिला जाँच व डिजिटलीकरण बाद DBT। नया आवेदन अपुष्ट।"
     }
-  }
-,
-
+  },
   {
     "scheme": "vetri-laptop",
     "id": "vetri-laptop-rollout",
@@ -4703,9 +4694,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "e-Sevai: CMUPT அட்டை, படம், ஆதார்/ஒப்புதல், முகவரி/அட்டை, உறுதிமொழி, வங்கி புத்தகம், பிற ID; வயது, நிலமற்ற/ஆதரவற்ற, சொத்து சான்று வருவாய் அலுவலகம் உறுதி.",
       "hi": "ई-सेवा CMUPT कार्ड, फोटो, आधार/सहमति, पता/राशन, घोषणा, पासबुक, अन्य पहचान; आयु, भूमिहीन/निराश्रित, संपत्ति प्रमाण राजस्व कार्यालय जाँचे।"
     }
-  }
-,
-
+  },
   {
     "scheme": "tn-needs",
     "id": "needs-new-unit",
@@ -6424,21 +6413,21 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "hi": "पंजीकृत दावे: बोर्ड कार्ड सभी पृष्ठ, राशन, पासबुक पहला/अंतिम लेनदेन पृष्ठ (6 माह, MICR), आधार। पंजीकरण, नवीनीकरण व दावा निःशुल्क।"
     }
   },
-{
-  "scheme": "tn-uzhavar-dependent-education",
-  "id": "uzh-edu-other-scholarship",
-  "topics": [
-    "eligibility"
-  ],
-  "url": "https://landreforms.tn.gov.in/UPT.html",
-  "section": "Land Reforms scheme novel features",
-  "checked": "2026-12-29",
-  "summary": {
-    "en": "Land Reforms scheme summary permits education assistance even if another scholarship is received and continues dependent support after main member death; confirm current dependent status with taluk.",
-    "ta": "பிற உதவித்தொகை பெற்றாலும் கல்வி உதவி, முதன்மை உறுப்பினர் இறந்தபின்பும் சார்பாளர் உதவி தொடரும் என நிலச் சீர்திருத்தத் துறை குறிப்பிடுகிறது; பதிவு நிலை வட்டத்தில் உறுதி.",
-    "hi": "भूमि सुधार योजना में अन्य छात्रवृत्ति के साथ शिक्षा सहायता तथा मुख्य सदस्य की मृत्यु के बाद आश्रित सहायता जारी रखने का उल्लेख; तालुक से पंजीकरण स्थिति जाँचें।"
-  }
-},
+  {
+    "scheme": "tn-uzhavar-dependent-education",
+    "id": "uzh-edu-other-scholarship",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://landreforms.tn.gov.in/UPT.html",
+    "section": "Land Reforms scheme novel features",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Land Reforms scheme summary permits education assistance even if another scholarship is received and continues dependent support after main member death; confirm current dependent status with taluk.",
+      "ta": "பிற உதவித்தொகை பெற்றாலும் கல்வி உதவி, முதன்மை உறுப்பினர் இறந்தபின்பும் சார்பாளர் உதவி தொடரும் என நிலச் சீர்திருத்தத் துறை குறிப்பிடுகிறது; பதிவு நிலை வட்டத்தில் உறுதி.",
+      "hi": "भूमि सुधार योजना में अन्य छात्रवृत्ति के साथ शिक्षा सहायता तथा मुख्य सदस्य की मृत्यु के बाद आश्रित सहायता जारी रखने का उल्लेख; तालुक से पंजीकरण स्थिति जाँचें।"
+    }
+  },
   {
     "scheme": "tn-janani-suraksha",
     "id": "jsy-tn-membership",
@@ -8653,6 +8642,464 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "No current separate application or document checklist for the historical programme is confirmed. Ask your institution about current Vetri beneficiary list and official requirements; never pay an unofficial registration fee.",
       "ta": "பழைய திட்டத்திற்கு தனி நடப்பு மனு அல்லது ஆவணப் பட்டியல் உறுதி இல்லை. வெற்றி பயனாளர் பட்டியல், அரசு தேவைகளை கல்வி நிறுவனத்திடம் கேளுங்கள்; அதிகாரப்பூர்வமற்ற பதிவுக் கட்டணம் செலுத்த வேண்டாம்.",
       "hi": "पुराने कार्यक्रम की अलग वर्तमान आवेदन या दस्तावेज़ सूची पुष्टि नहीं। वर्तमान वेट्री लाभार्थी सूची व सरकारी आवश्यकताएँ संस्था से पूछें; अनधिकृत पंजीकरण शुल्क न दें।"
+    }
+  },
+  {
+    "scheme": "tg-mahalaxmi-bus",
+    "id": "tg-bus-scope",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
+    "section": "Free travel and beneficiary",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Telangana-resident women, girls and transgender people can ride covered TGRTC Palle Velugu and Express buses within the state without fare. This is not the LPG subsidy.",
+      "ta": "தெலங்கானாவைச் சேர்ந்த பெண்கள், சிறுமிகள், திருநங்கைகள் மாநிலத்துக்குள் பல்லெ வெலுகு மற்றும் எக்ஸ்பிரஸ் பேருந்துகளில் இலவசமாகப் பயணிக்கலாம். இது எரிவாயு மானியம் அல்ல.",
+      "hi": "तेलंगाना निवासी महिलाएँ, बालिकाएँ और ट्रांसजेंडर व्यक्ति राज्य के भीतर शामिल पल्ले वेलुगु और एक्सप्रेस बसों में निःशुल्क यात्रा कर सकते हैं। यह LPG सहायता नहीं है।"
+    }
+  },
+  {
+    "scheme": "tg-mahalaxmi-bus",
+    "id": "tg-bus-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
+    "section": "How to apply",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "No separate application is required for bus travel; show Aadhaar to the conductor for a zero-fare ticket. Confirm accepted alternatives with TGRTC.",
+      "ta": "பேருந்துப் பயணத்துக்கு தனி மனு இல்லை; நடத்துநரிடம் ஆதாரைக் காட்டி இலவசச் சீட்டு பெறுங்கள். மாற்று அடையாளச் சான்றை TGRTC-யிடம் உறுதிசெய்யுங்கள்.",
+      "hi": "बस यात्रा के लिए अलग आवेदन नहीं; कंडक्टर को आधार दिखाकर शून्य किराया टिकट लें। वैकल्पिक प्रमाण TGRTC से पूछें।"
+    }
+  },
+  {
+    "scheme": "py-disability-scholarship",
+    "id": "py-sch-eligible",
+    "topics": [
+      "age",
+      "eligibility",
+      "income"
+    ],
+    "url": "https://socwelfare.py.gov.in/award-scholarship-differently-abled-person-students",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The state scholarship covers students with disability of at least 40%, age five or older, and five years of residence. The published annual income limit is ₹75,000.",
+      "ta": "மாநில உதவித்தொகைக்கு குறைந்தது 40% மாற்றுத்திறன், 5 வயது, 5 ஆண்டு இருப்பிடம் வேண்டும். வெளியிடப்பட்ட ஆண்டு வருமான வரம்பு ₹75,000.",
+      "hi": "राज्य छात्रवृत्ति के लिए कम से कम 40% दिव्यांगता, पाँच वर्ष आयु व पाँच वर्ष निवास; प्रकाशित वार्षिक आय सीमा ₹75,000 है।"
+    }
+  },
+  {
+    "scheme": "py-disability-scholarship",
+    "id": "py-sch-rates",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://socwelfare.py.gov.in/award-scholarship-differently-abled-person-students",
+    "section": "Benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The December 2025-updated page lists monthly day scholar rates from ₹400 to ₹980 and hostel rates ₹800 to ₹1,540 by class/course. The 2024–25 report gives older annual rates; confirm the applicable award with the department.",
+      "ta": "டிசம்பர் 2025 புதுப்பித்த பக்கத்தில் வகுப்பு/படிப்புக்கு ஏற்ப மாதாந்திர நாள் மாணவர் ₹400–₹980, விடுதி மாணவர் ₹800–₹1,540. 2024–25 அறிக்கையில் பழைய ஆண்டு விகிதம் உள்ளது; நடப்பு தொகையைத் துறையிடம் உறுதிசெய்யுங்கள்.",
+      "hi": "दिसंबर 2025 के पृष्ठ पर कक्षा/पाठ्यक्रम के अनुसार मासिक डे-स्कॉलर ₹400–₹980, छात्रावासी ₹800–₹1,540; 2024–25 रिपोर्ट में पुराने वार्षिक दर हैं। लागू राशि विभाग से पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "py-disability-scholarship",
+    "id": "py-sch-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=15",
+    "section": "Charter §1.9",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The scholarship checklist includes student photo, medical, income and community certificates, Aadhaar, ration card, passbook, institutional bonafide and previous-year marks.",
+      "ta": "மாணவர் புகைப்படம், மருத்துவம், வருமானம், சமூகச் சான்று, ஆதார், குடும்ப அட்டை, வங்கிப் புத்தகம், கல்வி நிறுவன பயிலும் சான்று மற்றும் முந்தைய ஆண்டு மதிப்பெண் தேவை.",
+      "hi": "छात्र फोटो, चिकित्सा, आय व जाति प्रमाण, आधार, राशन कार्ड, पासबुक, संस्थान बोनाफाइड और पिछले वर्ष की अंकसूची सूचीबद्ध हैं।"
+    }
+  },
+  {
+    "scheme": "py-disability-scholarship",
+    "id": "py-sch-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://socwelfare.py.gov.in/differently-abled-persons-download-forms",
+    "section": "Fresh and renewal application forms",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Confirm the current academic cycle and fresh or renewal form with the institution or regional Social Welfare office; the scholarship is distinct from central NSP awards.",
+      "ta": "நடப்பு கல்வியாண்டு, புதிய/புதுப்பிப்பு படிவத்தை கல்வி நிறுவனம் அல்லது பிராந்திய சமூக நல அலுவலகத்திடம் உறுதிசெய்யுங்கள்; இது மத்திய NSP உதவித்தொகை அல்ல.",
+      "hi": "वर्तमान शैक्षणिक चक्र और नया या नवीनीकरण फॉर्म संस्था/क्षेत्रीय समाज कल्याण कार्यालय से पूछें; यह केंद्रीय NSP से अलग है।"
+    }
+  },
+  {
+    "scheme": "py-disability-aid",
+    "id": "py-aid-eligible",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://socwelfare.py.gov.in/grant-financial-assistance-differently-abled-person",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "No age minimum is specified; five years of Puducherry residence and annual income up to ₹75,000 are listed. Orthopaedic, hearing and visual disabilities at 40% or more are listed; intellectual disability has a separately stated IQ criterion. Confirm any exemptions or revised rules with the office.",
+      "ta": "குறைந்தபட்ச வயது இல்லை; புதுச்சேரியில் 5 ஆண்டு இருப்பிடம், ஆண்டு வருமானம் ₹75,000 வரை. உடல், செவித்திறன், பார்வை மாற்றுத்திறன் 40% முதல்; அறிவுசார் மாற்றுத்திறனுக்கு தனி IQ நிபந்தனை. விதிவிலக்கை அலுவலகத்தில் உறுதிசெய்யுங்கள்.",
+      "hi": "न्यूनतम आयु नहीं; पुडुचेरी में पाँच वर्ष निवास, वार्षिक आय ₹75,000 तक। अस्थि, श्रवण व दृष्टि दिव्यांगता 40% से; बौद्धिक दिव्यांगता का अलग IQ मानदंड है। छूट विभाग से जाँचें।"
+    }
+  },
+  {
+    "scheme": "py-disability-aid",
+    "id": "py-aid-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://socwelfare.py.gov.in/grant-financial-assistance-differently-abled-person",
+    "section": "Benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Monthly disability bands 40–65%, 66–85%, and 86–100% have ₹3,000, ₹3,500 and ₹4,500 respectively. Age bands 60–79 and 80+ have separate ₹3,700 and ₹4,800 rates; do not add the two scales.",
+      "ta": "மாதம் 40–65%, 66–85%, 86–100% மாற்றுத்திறனுக்கு முறையே ₹3,000, ₹3,500, ₹4,500. வயது 60–79, 80+ பிரிவுக்கு ₹3,700, ₹4,800; இரு தொகைகளையும் கூட்ட வேண்டாம்.",
+      "hi": "40–65%, 66–85%, 86–100% दिव्यांगता पर मासिक ₹3,000, ₹3,500, ₹4,500। 60–79 व 80+ आयु पर अलग ₹3,700, ₹4,800; दोनों दरें न जोड़ें।"
+    }
+  },
+  {
+    "scheme": "py-disability-aid",
+    "id": "py-aid-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=7",
+    "section": "Citizen Charter §1.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Published documents: medical, residence, income, community certificates; Aadhaar, ration card, bank passbook and applicant photo.",
+      "ta": "மருத்துவம், இருப்பிடம், வருமானம், சமூகச் சான்றுகள்; ஆதார், குடும்ப அட்டை, வங்கிப் புத்தகம், விண்ணப்பதாரர் புகைப்படம்.",
+      "hi": "चिकित्सा, निवास, आय व जाति प्रमाण; आधार, राशन कार्ड, बैंक पासबुक और फोटो।"
+    }
+  },
+  {
+    "scheme": "py-disability-aid",
+    "id": "py-aid-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=7",
+    "section": "Citizen Charter §1.1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Apply to the disability section of Social Welfare or regional office. Selection takes place periodically subject to funds; no approval is guaranteed.",
+      "ta": "சமூக நல மாற்றுத்திறனாளர் பிரிவு அல்லது பிராந்திய அலுவலகத்தில் விண்ணப்பிக்கவும். நிதி இருப்புக்கு ஏற்ப காலமுறைத் தேர்வு; அனுமதி உறுதி இல்லை.",
+      "hi": "समाज कल्याण के दिव्यांग अनुभाग या क्षेत्रीय कार्यालय में आवेदन करें। चयन समय-समय पर निधि उपलब्धता पर होता है; मंजूरी निश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "py-old-age-pension",
+    "id": "py-oap-routes",
+    "topics": [
+      "eligibility",
+      "age"
+    ],
+    "url": "https://wcd.py.gov.in/old-age-persons-and-destitutes-pension",
+    "section": "Eligibility categories",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The department lists older persons above 55, widows above 18, women deserted for seven consecutive years, unmarried women above 40 and transgender people above 21. Confirm exact age boundary and route with WCD.",
+      "ta": "55 வயதுக்கு மேற்பட்ட முதியோர், 18 மேற்பட்ட விதவைகள், தொடர்ந்து 7 ஆண்டு கைவிடப்பட்ட பெண்கள், 40 மேற்பட்ட திருமணமாகாத பெண்கள், 21 மேற்பட்ட திருநங்கைகள். சரியான வயது எல்லையைத் துறையிடம் கேளுங்கள்.",
+      "hi": "55 से अधिक वृद्ध, 18 से अधिक विधवा, लगातार सात वर्ष परित्यक्ता, 40 से अधिक अविवाहित महिला व 21 से अधिक ट्रांसजेंडर श्रेणियाँ हैं। सही आयु सीमा विभाग से जाँचें।"
+    }
+  },
+  {
+    "scheme": "py-old-age-pension",
+    "id": "py-oap-benefit",
+    "topics": [
+      "benefit",
+      "status"
+    ],
+    "url": "https://styandptg.py.gov.in/2026/JANUARY/EXTRAORDINARYPART-II/1/03-PART-II%20dated%2012-01-2026.pdf#page=2",
+    "section": "Amendment Rule 7(1), 12 January 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The January 2026 Gazette revises the three monthly rates from ₹2,000/2,500/3,500 to ₹2,500/3,000/4,000. Read with the department age bands: 55–59 and other categories, 60–79, and 80+ respectively; confirm the current sanction.",
+      "ta": "ஜனவரி 2026 அரசிதழ் மாத விகிதங்களை ₹2,000/2,500/3,500 இலிருந்து ₹2,500/3,000/4,000 ஆக உயர்த்தியது. துறை வயதுப் பிரிவுகள் 55–59 மற்றும் பிற பிரிவுகள், 60–79, 80+ உடன் படிக்கவும்; நடப்பு அனுமதியை உறுதிசெய்யுங்கள்.",
+      "hi": "जनवरी 2026 राजपत्र ने मासिक दर ₹2,000/2,500/3,500 से ₹2,500/3,000/4,000 की। विभाग की 55–59 व अन्य श्रेणियाँ, 60–79 और 80+ आयु के साथ पढ़ें; वर्तमान मंजूरी जाँचें।"
+    }
+  },
+  {
+    "scheme": "py-old-age-pension",
+    "id": "py-oap-docs",
+    "topics": [
+      "documents",
+      "income"
+    ],
+    "url": "https://wcd.py.gov.in/old-age-persons-and-destitutes-pension",
+    "section": "Certificates to enclose",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The current department page lists ₹75,000 income certificate, residence and identification, certified age evidence and ration/ID card. Widow route needs spouse death certificate; deserted women have separate evidence and affidavit.",
+      "ta": "துறைப் பக்கத்தில் ₹75,000 வருமானச் சான்று, இருப்பிடம், அடையாளம், சான்றொப்ப வயதுச் சான்று மற்றும் குடும்ப/அடையாள அட்டை. விதவைக்கு கணவர் இறப்புச் சான்று; கைவிடப்பட்ட பெண்களுக்கு தனிச் சான்றும் உறுதிமொழியும்.",
+      "hi": "विभाग पृष्ठ ₹75,000 आय प्रमाण, निवास/पहचान, प्रमाणित आयु और राशन/पहचान कार्ड बताता है। विधवा के लिए पति मृत्यु प्रमाण; परित्यक्ता के अलग प्रमाण व शपथपत्र।"
+    }
+  },
+  {
+    "scheme": "py-old-age-pension",
+    "id": "py-oap-apply",
+    "topics": [
+      "apply",
+      "eligibility"
+    ],
+    "url": "https://wcd.py.gov.in/sites/default/files/oap-rules.pdf#page=4",
+    "section": "Rules 4–5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Form I is submitted to the relevant WCD office. Old rules also restrict overlapping government assistance; verify amendments and current requirements rather than treating age alone as eligibility.",
+      "ta": "படிவம் I உரிய மகளிர் குழந்தைகள் மேம்பாட்டு அலுவலகத்தில் அளிக்கவும். பழைய விதியில் பிற அரசு உதவி சேர்த்து பெறக் கட்டுப்பாடு உள்ளது; திருத்தங்களை உறுதிசெய்யுங்கள்; வயது மட்டும் தகுதி அல்ல.",
+      "hi": "फॉर्म I संबंधित महिला एवं बाल विकास कार्यालय को दें। पुराने नियम अन्य सरकारी सहायता पर रोक भी बताते हैं; संशोधन जाँचें, केवल आयु से पात्रता न मानें।"
+    }
+  },
+  {
+    "scheme": "sukanya-samriddhi",
+    "id": "ssa-eligibility",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf#page=2",
+    "section": "Rule 3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "A parent or guardian opens one account in the name of a girl younger than 10; normally at most two girls per family. The multiple-birth exception needs the prescribed affidavit and birth certificates.",
+      "ta": "10 வயது நிறைவடையாத பெண் குழந்தைக்கு பாதுகாவலர் ஒரு கணக்கு; குடும்பத்தில் பொதுவாக இரு பெண்களுக்கு மட்டும். பல குழந்தைப் பிறப்பு விதிவிலக்குக்கு உறுதிமொழி, பிறப்புச் சான்றுகள் வேண்டும்.",
+      "hi": "10 वर्ष से कम बालिका के नाम अभिभावक एक खाता खोलता है; सामान्यतः परिवार में दो बालिकाएँ। बहु-जन्म अपवाद के लिए शपथपत्र और जन्म प्रमाण आवश्यक हैं।"
+    }
+  },
+  {
+    "scheme": "sukanya-samriddhi",
+    "id": "ssa-balance",
+    "topics": [
+      "benefit",
+      "fee"
+    ],
+    "url": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf#page=2",
+    "section": "Rule 4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Minimum annual deposit ₹250; maximum ₹1.5 lakh per financial year. Deposits can be made for 15 years. It is a savings account, not a government cash grant.",
+      "ta": "ஆண்டு குறைந்தபட்ச வைப்பு ₹250, அதிகபட்சம் ₹1.5 லட்சம். 15 ஆண்டுகள் வரை வைக்கலாம். இது சேமிப்புக் கணக்கு; இலவச அரசு உதவித்தொகை அல்ல.",
+      "hi": "न्यूनतम वार्षिक जमा ₹250, अधिकतम ₹1.5 लाख। 15 वर्ष तक जमा। यह बचत खाता है, सरकारी नकद अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "sukanya-samriddhi",
+    "id": "ssa-maturity",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf#page=3",
+    "section": "Rules 8–9",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Maturity is 21 years from opening. Education withdrawal is capped at 50% of the preceding financial-year balance subject to age 18 or passing class 10 and admission/fee evidence. Interest changes; check the current rate.",
+      "ta": "கணக்கு தொடங்கி 21 ஆண்டில் முதிர்வு. 18 வயது அல்லது 10ஆம் வகுப்பு தேர்ச்சி, சேர்க்கை/கட்டணச் சான்றுடன் முந்தைய நிதியாண்டு இருப்பில் 50% வரை கல்விக்காக எடுக்கலாம். நடப்பு வட்டியைச் சரிபார்க்கவும்.",
+      "hi": "खाता खुलने से 21 वर्ष में परिपक्वता। शिक्षा के लिए 18 वर्ष या दसवीं पास और प्रवेश/फीस प्रमाण पर पिछले वित्तीय वर्ष की शेष राशि का 50% तक निकासी। वर्तमान ब्याज दर जाँचें।"
+    }
+  },
+  {
+    "scheme": "sukanya-samriddhi",
+    "id": "ssa-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf#page=5",
+    "section": "Form 1 and Rule 3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For a new account, use Form 1 with the girl’s birth certificate and guardian identification/address KYC. Check the applicable multiple-birth affidavit if relevant.",
+      "ta": "புதிய கணக்குக்கு படிவம் 1, பெண் குழந்தை பிறப்புச் சான்று, பாதுகாவலரின் அடையாள/முகவரி KYC; பல குழந்தைப் பிறப்பு விதிவிலக்குக்கு உறுதிமொழி தேவைப்படலாம்.",
+      "hi": "नए खाते के लिए फॉर्म 1, बालिका जन्म प्रमाण और अभिभावक पहचान/पता KYC; बहु-जन्म अपवाद में शपथपत्र जाँचें।"
+    }
+  },
+  {
+    "scheme": "scholarship-nsp",
+    "id": "nsp-scope",
+    "topics": [
+      "eligibility",
+      "status"
+    ],
+    "url": "https://scholarships.gov.in/Students",
+    "section": "Student portal",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "NSP is a portal, not one scholarship. Eligibility and deadlines differ by scheme and academic year. For AY 2026–27 the portal allows one merit-based and one or more welfare schemes subject to their criteria.",
+      "ta": "NSP ஒரு தளம்; தனி உதவித்தொகை அல்ல. திட்டம், கல்வியாண்டுக்கு தகுதி, காலக்கெடு வேறு. 2026–27ல் விதிகளுக்கு உட்பட்டு ஒரு திறமை சார்ந்த, ஒன்று அல்லது பல நலத்திட்ட உதவித்தொகைகளுக்கு விண்ணப்பிக்கலாம்.",
+      "hi": "NSP एक पोर्टल है, एक छात्रवृत्ति नहीं। योजना/वर्ष के अनुसार पात्रता और समय सीमा अलग। 2026–27 में नियम अनुसार एक मेरिट और एक या अधिक कल्याण छात्रवृत्तियाँ संभव हैं।"
+    }
+  },
+  {
+    "scheme": "scholarship-nsp",
+    "id": "nsp-otr",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://scholarships.gov.in/public/FAQ/OTR%20FAQ%20v1.4.pdf?v=1#page=3",
+    "section": "OTR FAQ",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "One-time registration uses Aadhaar or EID; guardian Aadhaar is possible for minors as prescribed. Use an active mobile number; follow the official face authentication requirements. An OTR alone is not a scholarship application.",
+      "ta": "ஒருமுறை பதிவுக்கு ஆதார் அல்லது EID; சிறார்களுக்கு வழிமுறைப்படி பாதுகாவலர் ஆதார். செயலில் உள்ள கைப்பேசி எண், அரசு முக அங்கீகார வழிமுறையைப் பின்பற்றுங்கள். OTR மட்டும் விண்ணப்பமல்ல.",
+      "hi": "एकबार पंजीकरण में आधार या EID; नाबालिग के लिए नियमानुसार अभिभावक आधार। सक्रिय मोबाइल नंबर और आधिकारिक फेस प्रमाणीकरण करें। OTR स्वयं छात्रवृत्ति आवेदन नहीं है।"
+    }
+  },
+  {
+    "scheme": "scholarship-nsp",
+    "id": "nsp-application",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://scholarships.gov.in/Students",
+    "section": "Fresh/Renewal login",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use the OTR number and password for the applicable fresh or renewal application. Check the exact scheme window, eligibility checklist and institution verification; do not reuse another scheme’s documents.",
+      "ta": "சரியான புதிய/புதுப்பிப்பு மனுவுக்கு OTR எண், கடவுச்சொல்லைப் பயன்படுத்துங்கள். அந்தத் திட்டத்தின் காலக்கெடு, ஆவணப் பட்டியல், கல்வி நிறுவன சரிபார்ப்பைப் பாருங்கள். மற்ற திட்ட ஆவணங்களைப் பொதுவாகப் பயன்படுத்தாதீர்கள்.",
+      "hi": "लागू नया/नवीनीकरण आवेदन OTR नंबर व पासवर्ड से करें। योजना की समय सीमा, पात्रता सूची और संस्थान सत्यापन जाँचें; दूसरी योजना के दस्तावेज न मानें।"
+    }
+  },
+  {
+    "scheme": "stand-up-india",
+    "id": "supi-status",
+    "topics": [
+      "status"
+    ],
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+    "section": "Cabinet decision 11 November 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Cabinet approved continuation until 31 March 2031. This supersedes the earlier scheme-period end; confirm present bank intake before applying.",
+      "ta": "31 மார்ச் 2031 வரை தொடர நவம்பர் 2026 அமைச்சரவை ஒப்புதல். முந்தைய காலக்கெடு மாற்றப்பட்டது; நடப்பு வங்கி விண்ணப்பத்தை உறுதிசெய்யவும்.",
+      "hi": "नवंबर 2026 मंत्रिमंडल ने 31 मार्च 2031 तक जारी रखने की स्वीकृति दी। पुरानी अवधि समाप्ति अब लागू नहीं; वर्तमान बैंक आवेदन जाँचें।"
+    }
+  },
+  {
+    "scheme": "stand-up-india",
+    "id": "supi-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+    "section": "Eligible borrowers/sectors",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "New or first-time greenfield enterprise by women, SC or ST entrepreneurs; manufacturing, services, trading and allied agricultural enterprises are covered. Not every business qualifies.",
+      "ta": "பெண்கள், SC/ST தொழில்முனைவோரின் புதிய தொழில்; உற்பத்தி, சேவை, வணிகம் மற்றும் வேளாண் சார்ந்த தொழில்கள். எல்லா வணிகமும் தகுதி பெறாது.",
+      "hi": "महिला, SC या ST उद्यमियों का नया ग्रीनफील्ड उद्यम; विनिर्माण, सेवा, व्यापार और कृषि-संबद्ध गतिविधियाँ शामिल। हर व्यवसाय पात्र नहीं।"
+    }
+  },
+  {
+    "scheme": "stand-up-india",
+    "id": "supi-loan",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+    "section": "Quantum of support",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "New Cabinet terms specify loans above ₹10 lakh and up to ₹1 crore, up to 85% of project cost. The 85% credit guarantee is for the loan, not a cash subsidy to the borrower.",
+      "ta": "புதிய அமைச்சரவை விதியில் ₹10 லட்சத்துக்கு மேல் ₹1 கோடி வரை, திட்டச் செலவில் 85% வரை கடன். 85% கடன் உத்தரவாதமே தவிர இலவச மானியம் அல்ல.",
+      "hi": "नई मंत्रिमंडल शर्तों में ₹10 लाख से अधिक से ₹1 करोड़, परियोजना लागत के 85% तक ऋण। 85% ऋण गारंटी है, नकद सब्सिडी नहीं।"
+    }
+  },
+  {
+    "scheme": "stand-up-india",
+    "id": "supi-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://financialservices.gov.in/stand-india-scheme-supi",
+    "section": "Bank and StandUpMitra guidance",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "A participating lender or StandUpMitra guides the proposed enterprise and loan application; confirm the current category, ownership, project and KYC records the lender requires. No fixed current universal checklist established.",
+      "ta": "புதிய தொழில், கடன் மனுவுக்கு பங்கேற்கும் வங்கி அல்லது StandUpMitra வழிகாட்டும். நடப்பு பிரிவு, உரிமை, தொழில் திட்டம், KYC சான்றுகளை வங்கியிடம் உறுதிசெய்யுங்கள். பொதுவான உறுதியான பட்டியல் இல்லை.",
+      "hi": "भागीदार बैंक या StandUpMitra नए उद्यम व ऋण आवेदन में मार्गदर्शन देता है। श्रेणी, स्वामित्व, परियोजना और KYC रिकॉर्ड की वर्तमान सूची बैंक से पूछें; एक तय सार्वभौमिक सूची पुष्टि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-disability-pension",
+    "id": "daps-current-gates",
+    "topics": [
+      "age",
+      "eligibility",
+      "income"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "State pension table, row 1",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Age 18+, disability at least 40%. Unemployed persons are listed, as well as privately employed or self-employed persons with own annual income at most ₹3 lakh. The office confirms the applicable route.",
+      "ta": "18 வயது முதல், 40% அல்லது மேல் மாற்றுத்திறன். வேலையில்லாதவர்கள் அல்லது தனியார்/சுயவேலை ஆண்டு தனிப்பட்ட வருமானம் ₹3 லட்சம் வரை. உரிய பிரிவை அலுவலகம் உறுதிசெய்யும்.",
+      "hi": "18 वर्ष से, 40% या अधिक दिव्यांगता। बेरोजगार या निजी/स्वरोजगार में व्यक्तिगत वार्षिक आय ₹3 लाख तक। कार्यालय लागू मार्ग जाँचता है।"
+    }
+  },
+  {
+    "scheme": "tn-destitute-widow-pension",
+    "id": "destitute-widow-gates",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://cra.tn.gov.in/about_schemes_t.php",
+    "section": "State pension table, row 2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The state route requires a destitute widow aged at least 18 and immovable asset value no greater than ₹1 lakh. Separate from the central widow pension. Confirm exemptions and official assessment.",
+      "ta": "மாநில வழியில் 18 வயது முதல் ஆதரவற்ற விதவை, அசையாச் சொத்து ₹1 லட்சம் வரை வேண்டும். மத்திய விதவை ஓய்வூதியத்திலிருந்து வேறு. விதிவிலக்கை அலுவலகத்தில் உறுதிசெய்யுங்கள்.",
+      "hi": "राज्य मार्ग में 18 वर्ष या अधिक निराश्रित विधवा और अचल संपत्ति ₹1 लाख तक। केंद्रीय विधवा पेंशन से अलग। छूट व आधिकारिक जाँच की पुष्टि करें।"
+    }
+  },
+  {
+    "scheme": "tn-samathuva-vettu-manai",
+    "id": "svm-one-family",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+    "section": "Eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The current directorate page also specifies annual family income at most ₹1 lakh, no own house or site and only one application per family.",
+      "ta": "நடப்பு இயக்குநரகப் பக்கத்தில் குடும்ப ஆண்டு வருமானம் ₹1 லட்சம் வரை, சொந்த வீடு/மனை இல்லாத நிலை, குடும்பத்திற்கு ஒரு விண்ணப்பம் மட்டும்.",
+      "hi": "मौजूदा निदेशालय पृष्ठ के अनुसार परिवार की वार्षिक आय ₹1 लाख तक, अपना मकान/भूखंड नहीं, परिवार में एक आवेदन।"
+    }
+  },
+  {
+    "scheme": "tn-adw-skill-voucher",
+    "id": "adw-skill-course-admission",
+    "topics": [
+      "eligibility",
+      "documents",
+      "apply"
+    ],
+    "url": "https://tnadw.tn.gov.in/schemes/skill-voucher-scheme",
+    "section": "Eligibility and documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The separate government scheme page requires recognized skill-course admission and lists admission proof, income certificate, community certificate, Aadhaar and passbook. The detailed scholarship page has additional post-matric and marks rules; confirm both with the institution.",
+      "ta": "தனி அரசு திட்டப் பக்கத்தில் அங்கீகரிக்கப்பட்ட திறன் பயிற்சிச் சேர்க்கை, சேர்க்கைச் சான்று, வருமானம், சமூகச் சான்று, ஆதார், வங்கிப் புத்தகம் உள்ளன. விரிவான உதவித்தொகைப் பக்கத்தின் முந்தைய உதவி மற்றும் மதிப்பெண் விதிகளையும் கல்வி நிறுவனத்திடம் உறுதிசெய்யுங்கள்.",
+      "hi": "अलग सरकारी योजना पृष्ठ मान्यता प्राप्त कौशल पाठ्यक्रम में प्रवेश व प्रवेश प्रमाण, आय, जाति प्रमाण, आधार, पासबुक बताता है। विस्तृत छात्रवृत्ति पृष्ठ के पोस्ट-मैट्रिक और अंक नियम भी संस्था से जाँचें।"
     }
   }
 ];

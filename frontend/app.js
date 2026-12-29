@@ -1115,7 +1115,7 @@ function evaluateDemoSchemes(profile, lang) {
         : RecommendationRetrieval.retrieve(profile, VERIFIED_SCHEMES,
             typeof JANMITRA_OFFICIAL_EVIDENCE === 'undefined' ? [] : JANMITRA_OFFICIAL_EVIDENCE);
     for (const {id,scheme,retrieval} of candidates) {
-        if (scheme.browseOnly) continue;
+        if (scheme.browseOnly || scheme.discoveryOnly) continue;
         const result = checkEligibility(profile, scheme, lang);
         const bucket = result.status === 'need_more_info' ? needsInfo :
             result.status === 'verify_official' ? verifyOfficial : result.eligible ? eligible : notEligible;
@@ -1176,7 +1176,7 @@ function makeEligibilityBreakdown(result, lang, scheme) {
         li.className = 'criterion-row';
         li.dataset.status = item.status;
         const heading = document.createElement('strong');
-        const field = copy.labels[item.field];
+        const field = copy.labels[item.field] || (typeof SCOPED_RULE_FIELDS!=="undefined"?SCOPED_RULE_FIELDS[item.field]?.label?.[lang]:null);
         heading.textContent = [item.status === 'official_check' ? '' : field, copy[item.status]].filter(Boolean).join(' · ');
         li.appendChild(heading);
         let reason = item.reason;
@@ -2096,6 +2096,20 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     container.appendChild(cards);
     const missingSection = makeMissingSchemeSection(lang, edit.onclick);
     if (missingSection) container.appendChild(missingSection);
+    // New scheme-specific questions are intentionally not global profile fields.
+    // Give a direct, optional way to check relevant candidates; never call them eligible.
+    const scopedCandidates=(analysisResults.needsInfo||[]).filter(({scheme,result})=>scheme.scopedScreening&&(result.match_fields.includes('state')||(scheme.scopedServiceArea&&normalizeEligibilityState(analysisResults.profile.state)===normalizeEligibilityState(scheme.criteria.state)))&&(!scheme.criteria.occupation||result.match_fields.includes('occupation')));
+    if(scopedCandidates.length&&typeof makeSchemeEligibilityButton==='function'){
+        const section=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
+        section.className='scheme-specific-pending';
+        summary.textContent=({en:'Additional schemes you can check',ta:'மேலும் தகுதி சரிபார்க்கக்கூடிய திட்டங்கள்',hi:'अतिरिक्त योजनाएँ जिनकी पात्रता जाँच सकते हैं'})[lang]+' ('+scopedCandidates.length+')';
+        section.append(summary);
+        for(const {scheme} of scopedCandidates){
+            const li=document.createElement('li'),title=document.createElement('p');title.textContent=scheme.name[lang]||scheme.name.en;
+            li.append(title,makeSchemeEligibilityButton(scheme,lang));list.appendChild(li);
+        }
+        section.appendChild(list);container.appendChild(section);
+    }
     container.append(edit, makeOfficialSchemeLink(lang));
     if (typeof makeSchemeCheckCatalog === 'function') container.appendChild(makeSchemeCheckCatalog(lang));
     const credits = makeImageCredits(lang, entries.map(entry => entry.scheme));
