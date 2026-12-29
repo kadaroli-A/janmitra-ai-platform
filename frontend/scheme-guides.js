@@ -4497,21 +4497,21 @@ SCHEME_GUIDES["tn-st-prematric"] = {
   "documentEvidence": "published",
   "documents": {
     "en": [
-      "Community certificate",
+      "Scheduled Tribe (ST) community certificate",
       "Income certificate",
       "Bank passbook copy",
       "Aadhaar card",
       "Aadhaar-seeded bank details (official channel only)"
     ],
     "ta": [
-      "சாதிச் சான்று",
+      "பழங்குடியினர் (ST) சாதிச் சான்று",
       "வருமானச் சான்று",
       "வங்கி புத்தக நகல்",
       "ஆதார் அட்டை",
       "ஆதார் இணைந்த வங்கி விவரம் (அரசு வழியில் மட்டும்)"
     ],
     "hi": [
-      "समुदाय प्रमाणपत्र",
+      "अनुसूचित जनजाति (ST) का प्रमाणपत्र",
       "आय प्रमाणपत्र",
       "बैंक पासबुक प्रति",
       "आधार कार्ड",
@@ -4545,17 +4545,17 @@ SCHEME_GUIDES["tn-st-girls-incentive"] = {
   "documentEvidence": "published",
   "documents": {
     "en": [
-      "Community certificate",
+      "Scheduled Tribe (ST) community certificate",
       "School bonafide certificate",
       "Aadhaar-seeded bank account or bank account details (official channel only)"
     ],
     "ta": [
-      "சாதிச் சான்று",
+      "பழங்குடியினர் (ST) சாதிச் சான்று",
       "பள்ளி பயிலும் சான்று",
       "ஆதார் இணைந்த வங்கி கணக்கு அல்லது வங்கி விவரம் (அரசு வழியில் மட்டும்)"
     ],
     "hi": [
-      "समुदाय प्रमाणपत्र",
+      "अनुसूचित जनजाति (ST) का प्रमाणपत्र",
       "स्कूल बोनाफाइड प्रमाणपत्र",
       "आधार जुड़ा बैंक खाता या बैंक विवरण (केवल सरकारी माध्यम)"
     ]
