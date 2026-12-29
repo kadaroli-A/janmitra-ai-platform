@@ -1075,6 +1075,14 @@ const ADDITIONAL_RULE_EVIDENCE={
 };
 for(const [id, evidence] of Object.entries(ADDITIONAL_RULE_EVIDENCE)) Object.assign(VERIFIED_SCHEMES[id],evidence);
 
+// The same scheme includes short-term training and the separate RPL age band.
+// Eligibility remains subject to the selected official course and active intake.
+Object.assign(VERIFIED_SCHEMES.pmkvy, {
+    criteria:{...VERIFIED_SCHEMES.pmkvy.criteria,maxAge:59},
+    verification:{en:'Short-term and special project ages 15–45; RPL ages 18–59 with prior experience. Confirm citizenship, Aadhaar, course eligibility and active batch.',ta:'குறுகிய/சிறப்பு பயிற்சி 15–45; RPL 18–59, முன் அனுபவம் தேவை. குடியுரிமை, ஆதார், பாடத் தகுதி, நடப்பு தொகுதி உறுதி.',hi:'लघु व विशेष प्रशिक्षण 15–45; RPL 18–59 और पूर्व अनुभव। नागरिकता, आधार, पाठ्यक्रम पात्रता और सक्रिय बैच की पुष्टि करें।'}
+});
+Object.assign(VERIFIED_SCHEMES.pmjdy,{officialUrl:'https://www.pmjdy.gov.in/scheme'});
+
 const SCHEME_ALIASES = {
     "pm kisan": "pm-kisan",
     "pmkisan": "pm-kisan",

@@ -197,3 +197,20 @@ test('Kerala pension documents preserve each category-specific requirement',()=>
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="kl-widow-residence-conflict").summary.en'),/three years.*two/);
  assert.match(read('SCHEME_GUIDES["atal-pension"].documents.en.join(" ")'),/nominee/);
 });
+
+test('housing, banking, skill training and PM-JAY retrieve distinct verified facts and documents in all languages',()=>{
+ const ids=['pmay','pmjdy','pmkvy','ayushman-bharat'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  assert.ok(rows.length>=3);
+  for(const lang of ['en','ta','hi']) assert.ok(rows.every(r=>r.summary[lang]&&r.checked==='2026-12-29'));
+ }
+ const housing=read('SCHEME_GUIDES.pmay');
+ assert.match(housing.documents.en[3],/only for BLC/);
+ assert.match(read('SCHEME_GUIDES.pmjdy.documents.en.join(" ")'),/PAN or Form 60/);
+ assert.match(read('SCHEME_GUIDES["ayushman-bharat"].documents.en.join(" ")'),/alternate/);
+ assert.match(read('SCHEME_GUIDES["ayushman-bharat"].variants.seniorPmjay.documents.en.join(" ")'),/only enrollment document/);
+ assert.equal(read('SCHEME_GUIDES["ayushman-bharat"].variants.seniorPmjay.documentEvidence'),'published');
+ assert.equal(read('checkEligibility({age:55},VERIFIED_SCHEMES.pmkvy,"en").status'),'verify_official');
+ assert.equal(read('checkEligibility({age:60},VERIFIED_SCHEMES.pmkvy,"en").status'),'not_eligible');
+});

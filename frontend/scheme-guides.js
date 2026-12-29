@@ -2213,3 +2213,106 @@ Object.assign(SCHEME_GUIDES["atal-pension"],{
     ]
   }
 });
+
+Object.assign(SCHEME_GUIDES["pmay"], {
+  "documentsSourceUrl": "https://pmay-urban.gov.in/uploads/guidelines/AHP-SOP.pdf#page=23",
+  "documentsSourceSection": "Official demand form: documents required",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Applicant and family Aadhaar details (official form only)",
+      "Active Aadhaar-linked bank account details",
+      "Income proof PDF up to 100 KB",
+      "Land document PDF up to 1 MB only for BLC construction"
+    ],
+    "ta": [
+      "விண்ணப்பதாரர்/குடும்ப ஆதார் (அரசு படிவத்தில் மட்டும்)",
+      "ஆதார் இணைத்த செயலில் உள்ள வங்கிக் கணக்கு விவரம்",
+      "வருமான PDF 100 KB வரை",
+      "BLC கட்டுமானத்திற்கு மட்டும் நில PDF 1 MB வரை"
+    ],
+    "hi": [
+      "आवेदक/परिवार आधार (केवल आधिकारिक फॉर्म)",
+      "सक्रिय आधार-लिंक बैंक खाता विवरण",
+      "आय प्रमाण PDF 100 KB तक",
+      "केवल BLC निर्माण के लिए भूमि PDF 1 MB तक"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["pmjdy"], {
+  "documentsSourceUrl": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/MD18KYCF6E92C82E1E1419D87323E3869BC9F13.pdf#page=24",
+  "documentsSourceSection": "RBI §16, individual bank account KYC",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Account opening form at bank or Bank Mitra",
+      "Accepted identity/address evidence or consent-based KYC record",
+      "PAN or Form 60; any additional evidence required by bank"
+    ],
+    "ta": [
+      "வங்கி/வங்கி மித்ரா கணக்கு தொடக்கப் படிவம்",
+      "ஏற்ற அடையாள/முகவரி சான்று அல்லது ஒப்புதலுடன் KYC பதிவு",
+      "PAN அல்லது Form 60; வங்கி கேட்கும் கூடுதல் சான்று"
+    ],
+    "hi": [
+      "बैंक/बैंक मित्र खाता खोलने का फॉर्म",
+      "स्वीकृत पहचान/पता प्रमाण या सहमति से KYC रिकॉर्ड",
+      "PAN या फॉर्म 60; बैंक के अतिरिक्त प्रमाण"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["ayushman-bharat"], {
+  "documentsSourceUrl": "https://nha.gov.in/img/pmjay-files/RFP_ISA_Vol_II.pdf#page=25",
+  "documentsSourceSection": "General PM-JAY provider identity verification §9(c)",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "General route only: Aadhaar or accepted alternate valid identification at an empanelled provider",
+      "Confirm state-specific household proof with official service centre; do not substitute this for 70+ Aadhaar e-KYC"
+    ],
+    "ta": [
+      "பொது வழி: அங்கீகரிக்கப்பட்ட மருத்துவமனையில் ஆதார் அல்லது ஏற்ற மாற்று அடையாளச் சான்று",
+      "மாநில குடும்பச் சான்று மையத்தில் உறுதி; 70+ ஆதார் e-KYCக்கு மாற்று அல்ல"
+    ],
+    "hi": [
+      "सामान्य मार्ग: सूचीबद्ध अस्पताल में आधार या स्वीकार्य वैध अन्य ID",
+      "राज्य परिवार प्रमाण अधिकृत केंद्र से पूछें; यह 70+ आधार ई-KYC का विकल्प नहीं"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["pmkvy"], {
+  "documentsSourceUrl": "https://www.msde.gov.in/static/uploads/2024/04/PMKVY-4.0-Guidelines.pdf#page=12",
+  "documentsSourceSection": "Section 2, job-role entry criteria",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Valid Aadhaar for government registration",
+      "Education/qualification evidence required by selected job role",
+      "Prior work-experience evidence for Recognition of Prior Learning only"
+    ],
+    "ta": [
+      "அரசு பதிவுக்கு செல்லுபடியாகும் ஆதார்",
+      "தேர்வு செய்த வேலையின் கல்வி/தகுதி சான்று",
+      "முன் அனுபவ அங்கீகாரத்திற்கு மட்டும் பணி அனுபவ சான்று"
+    ],
+    "hi": [
+      "सरकारी नामांकन हेतु वैध आधार",
+      "चुनी भूमिका के लिए शैक्षणिक/योग्यता प्रमाण",
+      "केवल पूर्व कौशल मान्यता हेतु कार्य-अनुभव प्रमाण"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["ayushman-bharat"].variants.seniorPmjay, {
+  "documentsSourceUrl": "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf#page=1",
+  "documentsSourceSection": "Senior FAQ 4–5",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published"
+});

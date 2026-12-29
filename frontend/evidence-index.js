@@ -3220,4 +3220,220 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "hi": "बचत खाता वाली बैंक/डाकघर या अधिकृत ई-APY पर आवेदन, पेंशन व अंशदान अंतराल, नामित व्यक्ति व नियमित डेबिट पुष्टि; वहन योग्य हो तभी।"
     }
   }
+,
+  {
+    "scheme": "pmay",
+    "id": "pmay-u2-income",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://pmay-urban.gov.in/uploads/guidelines/66ebafc0d7996-Operational-Guidelines-of-PMAY-U-2.pdf#page=17",
+    "section": "Section 3.1–3.3",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Urban households without a pucca home anywhere in India: EWS up to ₹3 lakh, LIG above ₹3 lakh to ₹6 lakh, MIG above ₹6 lakh to ₹9 lakh annually. State-approved EWS variation is possible.",
+      "ta": "இந்தியாவில் எங்கும் உறுதியான வீடு இல்லாத நகர்ப்புற குடும்பம்: EWS ₹3 லட்சம் வரை, LIG ₹3–6 லட்சம், MIG ₹6–9 லட்சம் ஆண்டு வருமானம்; மாநில EWS மாற்றம் இருக்கலாம்.",
+      "hi": "देश में कहीं पक्का मकान न रखने वाले शहरी परिवार: EWS ₹3 लाख तक, LIG ₹3–6 लाख, MIG ₹6–9 लाख वार्षिक; राज्य की स्वीकृत EWS भिन्नता संभव।"
+    }
+  },
+  {
+    "scheme": "pmay",
+    "id": "pmay-u2-exclusions",
+    "topics": [
+      "eligibility",
+      "exclusions"
+    ],
+    "url": "https://pmay-urban.gov.in/uploads/guidelines/66ebafc0d7996-Operational-Guidelines-of-PMAY-U-2.pdf#page=17",
+    "section": "Section 3.2, 3.5, 3.7",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Applicants allocated a home under government housing programmes during the last 20 years are excluded. PMAY-G and PMAY-U coverage is jurisdiction-specific, not duplicate assistance.",
+      "ta": "கடந்த 20 ஆண்டுகளில் அரசு வீட்டுத் திட்டத்தில் வீடு ஒதுக்கப்பட்டவர்களுக்கு விலக்கு. PMAY-G/PMAY-U வசிப்பிடத்திற்கேற்ப; இரட்டை உதவி இல்லை.",
+      "hi": "पिछले 20 वर्षों में सरकारी आवास योजना से मकान आवंटित होने पर अपात्रता। PMAY-G/PMAY-U क्षेत्राधिकार के अनुसार; दोहरा लाभ नहीं।"
+    }
+  },
+  {
+    "scheme": "pmay",
+    "id": "pmay-u2-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://pmay-urban.gov.in/uploads/guidelines/AHP-SOP.pdf#page=23",
+    "section": "Documents page",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Official demand form requests applicant and family Aadhaar details, active Aadhaar-linked bank account, income proof PDF up to 100 KB; land document PDF up to 1 MB specifically for BLC.",
+      "ta": "அரசு விண்ணப்பத்தில் விண்ணப்பதாரர்/குடும்ப ஆதார், ஆதார் இணைத்த செயலில் உள்ள வங்கிக் கணக்கு, வருமான PDF 100 KB வரை; BLCக்கு மட்டும் நில PDF 1 MB வரை.",
+      "hi": "आधिकारिक मांग फॉर्म में आवेदक/परिवार आधार, सक्रिय आधार-लिंक बैंक खाता, आय PDF 100 KB तक; केवल BLC में भूमि PDF 1 MB तक।"
+    }
+  },
+  {
+    "scheme": "pmay",
+    "id": "pmay-u2-howto",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://pmay-urban.gov.in/uploads/guidelines/AHP-SOP.pdf#page=21",
+    "section": "AHP application flow",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Choose the applicable vertical before authenticating on the unified PMAY-U 2.0 portal. Complete eligibility check, family/housing/income and project details; submit and keep acknowledgement. A CSC or municipality can assist; sanction is separate.",
+      "ta": "ஒருங்கிணைந்த தளத்தில் பிரிவைத் தேர்வு செய்து தகுதி/அங்கீகாரம், குடும்பம்/வீடு/வருமானம்/திட்ட விவரங்கள், சமர்ப்பிப்பு, ரசீது சேமிப்பு. CSC/நகராட்சி உதவலாம்; ஒப்புதல் தனி.",
+      "hi": "एकीकृत पोर्टल में घटक चुनें, पात्रता/प्रमाणीकरण, परिवार/आवास/आय/परियोजना विवरण भरें, जमा कर रसीद रखें। CSC/नगर निकाय मदद कर सकते हैं; मंजूरी अलग है।"
+    }
+  },
+  {
+    "scheme": "pmjdy",
+    "id": "jdy-account",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.pmjdy.gov.in/scheme",
+    "section": "Scheme details",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The basic account route is for people without an existing bank account. Apply at a bank or Bank Mitra; this is an account, not a government cash grant.",
+      "ta": "வங்கிக் கணக்கு இல்லாதவர்களுக்கு அடிப்படை கணக்கு; வங்கி/வங்கி மித்ரா மூலம். இது கணக்கு; இலவச பண உதவி அல்ல.",
+      "hi": "बिना बैंक खाते वाले व्यक्ति के लिए मूल खाता; बैंक/बैंक मित्र से आवेदन। यह खाता है, नकद अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "pmjdy",
+    "id": "jdy-facilities",
+    "topics": [
+      "benefits"
+    ],
+    "url": "https://www.pmjdy.gov.in/scheme",
+    "section": "Benefits",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "No minimum balance; deposit interest and RuPay card. Eligible overdraft is up to ₹10,000; accident insurance varies with account/card conditions, not automatic cash.",
+      "ta": "குறைந்தபட்ச இருப்பு தேவையில்லை; வட்டி மற்றும் RuPay அட்டை. தகுதியானவருக்கு ₹10,000 வரை ஓவர்டிராஃப்ட்; விபத்து காப்பீடு அட்டை விதிப்படி, இலவச பணம் அல்ல.",
+      "hi": "न्यूनतम शेष नहीं; जमा ब्याज व RuPay कार्ड। पात्र ओवरड्राफ्ट ₹10,000 तक; दुर्घटना बीमा खाता/कार्ड शर्तों पर, स्वतः नकद नहीं।"
+    }
+  },
+  {
+    "scheme": "pmjdy",
+    "id": "jdy-current-kyc",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/MD18KYCF6E92C82E1E1419D87323E3869BC9F13.pdf#page=24",
+    "section": "RBI customer due diligence §16",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For normal account KYC, use accepted identity/address evidence or authorized KYC record with consent; PAN or Form 60 and bank-required additional documents. Ask the bank about current alternatives if you lack documents.",
+      "ta": "வழக்கமான KYCக்கு ஏற்ற அடையாள/முகவரி சான்று அல்லது ஒப்புதலுடன் KYC பதிவு; PAN அல்லது Form 60, வங்கி கோரும் கூடுதல் சான்றுகள். இல்லாவிட்டால் மாற்று வழி வங்கியிடம் கேட்கவும்.",
+      "hi": "सामान्य KYC में स्वीकृत पहचान/पता प्रमाण या सहमति सहित KYC रिकॉर्ड; PAN या फॉर्म 60 व बैंक के अतिरिक्त प्रमाण। दस्तावेज न हों तो बैंक से विकल्प पूछें।"
+    }
+  },
+  {
+    "scheme": "ayushman-bharat",
+    "id": "pmjay-general-list",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://nha.gov.in/img/resources/1623-NHA-IEC-Guidelines-3-01-21.pdf#page=18",
+    "section": "General beneficiary criteria",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For ordinary PM-JAY (not the 70+ route), the SECC deprivation/occupation and approved state beneficiary lists determine access. Low income alone does not establish enrollment.",
+      "ta": "பொது PM-JAY (70+ அல்ல) SECC வறுமை/தொழில் மற்றும் அங்கீகரிக்கப்பட்ட மாநில பயனாளர் பட்டியல் அடிப்படை; குறைந்த வருமானம் மட்டும் பதிவு அல்ல.",
+      "hi": "सामान्य PM-JAY (70+ नहीं) में SECC वंचना/व्यवसाय व स्वीकृत राज्य लाभार्थी सूची आधार है; कम आय मात्र नामांकन नहीं।"
+    }
+  },
+  {
+    "scheme": "ayushman-bharat",
+    "id": "pmjay-general-id",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://nha.gov.in/img/pmjay-files/RFP_ISA_Vol_II.pdf#page=25",
+    "section": "Section 9(c), general route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For ordinary listed beneficiaries, the empanelled provider can verify identity using Aadhaar or accepted alternate valid ID; confirm state-specific household proof. This does not replace mandatory Aadhaar e-KYC for the separate 70+ route.",
+      "ta": "பொதுப் பட்டியல் பயனாளிக்கு அங்கீகரிக்கப்பட்ட மருத்துவமனை ஆதார் அல்லது ஏற்ற மாற்றுச் சான்று; மாநில குடும்பச் சான்று உறுதி. தனி 70+ வழிக்கு ஆதார் e-KYC கட்டாயம்.",
+      "hi": "सामान्य सूचीबद्ध लाभार्थी के लिए सूचीबद्ध अस्पताल आधार/स्वीकृत अन्य ID जाँच सकता है; राज्य का परिवार प्रमाण पूछें। अलग 70+ मार्ग में आधार ई-KYC अनिवार्य है।"
+    }
+  },
+  {
+    "scheme": "ayushman-bharat",
+    "id": "pmjay-senior-eligibility",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf#page=1",
+    "section": "Senior FAQ 1–4",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For the separate senior route, age 70+ as recorded in Aadhaar, regardless of income. Aadhaar-based e-KYC is required for a distinct senior card.",
+      "ta": "தனி முதியோர் வழி: ஆதாரில் 70+ வயது, வருமான வரம்பில்லை. தனி முதியோர் அட்டைக்கு ஆதார் e-KYC தேவை.",
+      "hi": "अलग वरिष्ठ मार्ग: आधार में 70+ आयु, आय सीमा नहीं। अलग वरिष्ठ कार्ड के लिए आधार ई-KYC आवश्यक।"
+    }
+  },
+  {
+    "scheme": "ayushman-bharat",
+    "id": "pmjay-senior-apply",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf#page=1",
+    "section": "Senior FAQ 5–10",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "For 70+ only, Aadhaar is the listed enrollment document. Apply at the NHA beneficiary portal or Ayushman app; other 70+ family members can be added. No waiting period after enrollment, subject to covered treatment.",
+      "ta": "70+ வழிக்கு ஆதார் மட்டும் பதிவு ஆவணம். NHA பயனாளர் தளம்/ஆயுஷ்மான் செயலியில் பதிவு; மற்ற 70+ குடும்ப உறுப்பினர் சேர்க்கலாம். பதிவுக்குப் பின் காத்திருப்பு இல்லை; பொருந்தும் சிகிச்சை மட்டும்.",
+      "hi": "केवल 70+ मार्ग में नामांकन दस्तावेज आधार। NHA पोर्टल/आयुष्मान ऐप से आवेदन; अन्य 70+ परिवार सदस्य जोड़ सकते हैं। नामांकन बाद प्रतीक्षा नहीं; कवर उपचार लागू।"
+    }
+  },
+  {
+    "scheme": "pmkvy",
+    "id": "pmkvy-stt-rpl",
+    "topics": [
+      "age",
+      "eligibility"
+    ],
+    "url": "https://www.msde.gov.in/static/uploads/2024/04/PMKVY-4.0-Guidelines.pdf#page=12",
+    "section": "Section 2, target group and age",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Short-term training/special projects target ages 15–45. Recognition of Prior Learning targets 18–59 with prior job-role experience. Confirm Indian nationality, valid Aadhaar and course-specific requirements.",
+      "ta": "குறுகிய பயிற்சி/சிறப்புத் திட்டம் 15–45; முன் அனுபவ அங்கீகாரம் 18–59, வேலை அனுபவம் தேவை. இந்திய குடியுரிமை, ஆதார், பாடத் தகுதி உறுதி.",
+      "hi": "लघु प्रशिक्षण/विशेष परियोजनाएँ 15–45; पूर्व कौशल मान्यता 18–59, कार्य अनुभव आवश्यक। भारतीय नागरिकता, आधार व पाठ्यक्रम शर्तें जाँचें।"
+    }
+  },
+  {
+    "scheme": "pmkvy",
+    "id": "pmkvy-role-proof",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.msde.gov.in/static/uploads/2024/04/PMKVY-4.0-Guidelines.pdf#page=12",
+    "section": "Section 2, eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Valid Aadhaar and education or work-experience evidence as required by the chosen job role. Prior experience is required for RPL; there is no universal qualification document list.",
+      "ta": "ஆதார் மற்றும் தேர்வு செய்த தொழில் பிரிவின் கல்வி/பணி அனுபவ சான்று. RPLக்கு முன் அனுபவம் தேவை; ஒரே பொதுப் பட்டியல் இல்லை.",
+      "hi": "वैध आधार व चुनी भूमिका की शिक्षा/कार्य अनुभव के प्रमाण। RPL में पूर्व अनुभव आवश्यक; एक सार्वभौमिक योग्यता सूची नहीं।"
+    }
+  },
+  {
+    "scheme": "pmkvy",
+    "id": "pmkvy-registration",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.msde.gov.in/static/uploads/2024/02/PMKVY-4.0-Guidelines_final-copy.pdf#page=33",
+    "section": "Skill Hubs §4.2",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Skill India Digital manages enrollment through certification. Check active batches, role eligibility and training centre; complete the applicable assessment. A training place or job is not guaranteed.",
+      "ta": "Skill India Digital பதிவு முதல் சான்றிதழ் வரை. நடப்பு தொகுதி, தொழில் தகுதி, மையம் சரிபார்த்து மதிப்பீடு முடிக்கவும்; பயிற்சி இடம்/வேலை உறுதி இல்லை.",
+      "hi": "Skill India Digital नामांकन से प्रमाणन तक। सक्रिय बैच, भूमिका पात्रता व केंद्र जाँचकर मूल्यांकन पूरा करें; प्रशिक्षण स्थान/नौकरी सुनिश्चित नहीं।"
+    }
+  }
 ];
