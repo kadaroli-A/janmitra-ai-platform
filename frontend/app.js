@@ -2262,6 +2262,24 @@ function setupGuideStages(lang) {
 // Only real, specifically sourced videos are shown. No generic animation or
 // invented walkthrough is substituted when an official tutorial is unavailable.
 const OFFICIAL_APPLICATION_VIDEOS = {
+    "tn-career-study-circle": [
+        {
+            "kind": "youtube",
+            "id": "OM-hMp2dzeA",
+            "source": "https://tamilnaducareerservices.tn.gov.in/",
+            "publisher": "TN Career Services Employment · Government of Tamil Nadu",
+            "title": {
+                "en": "Register in the Virtual Learning Portal — official tutorial",
+                "ta": "மெய்நிகர் கற்றல் தளத்தில் பதிவு — அரசு காணொளி",
+                "hi": "वर्चुअल लर्निंग पोर्टल पंजीकरण — सरकारी वीडियो"
+            },
+            "scope": {
+                "en": "Official department channel, 23 Apr 2025. Shows registration, not guaranteed admission to a district class. Metadata verified; playback not independently confirmed.",
+                "ta": "அரசுத் துறை சேனல், 23 ஏப்ரல் 2025. பதிவு வழிகாட்டி; மாவட்ட வகுப்பு சேர்க்கை உறுதி அல்ல. காணொளி விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
+                "hi": "सरकारी विभाग चैनल, 23 अप्रैल 2025। पंजीकरण मार्गदर्शिका, जिला कक्षा प्रवेश की गारंटी नहीं। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
+            }
+        }
+    ],
     "pm-surya-ghar": [
     {
         "kind": "youtube",

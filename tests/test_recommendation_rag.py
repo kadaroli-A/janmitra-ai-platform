@@ -50,7 +50,7 @@ class RecommendationRagTests(unittest.TestCase):
 
     def test_live_corpus_status(self):
         result=self.client.get("/knowledge-base-status").json()
-        self.assertEqual(result,{"passages": 470, "schemes": 130, "latest_review": "2026-12-29"})
+        self.assertEqual(result,{"passages": 511, "schemes": 139, "latest_review": "2026-12-29"})
 
     def test_local_provider_remains_opt_in_and_auth_guarded(self):
         env={"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"1","JANMITRA_RECOMMENDATION_GENERATION_TOKEN":"local-test-only",
@@ -147,5 +147,18 @@ class RecommendationRagTests(unittest.TestCase):
                     self.assertEqual(d["mode"],"retrieval")
                     self.assertGreaterEqual(len(d["sources"]),4)
                     self.assertTrue(any("docs" in row["id"] for row in d["sources"]))
+                    self.assertTrue(all(set(c["citations"]) <= {row["id"] for row in d["sources"]} for c in d["claims"]))
+            aws.assert_not_called()
+
+    def test_education_transport_passages_no_model(self):
+        ids=("tn-bc-premier-institution","tn-tholkudi-fellowship","tn-free-bicycle","tn-rural-girls-incentive","tn-yasasvi-prematric-girls","tn-mtc-free-student-pass","tn-mtc-college-concession","tn-govt-polytechnic-waiver")
+        with patch.dict(os.environ, {"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"0"}), patch.object(api,"aws_client") as aws:
+            for lang in ("en","ta","hi"):
+                for ident in ids:
+                    r=self.client.post("/recommendation-evidence",json={"scheme_id":ident,"language":lang})
+                    self.assertEqual(r.status_code,200)
+                    d=r.json()
+                    self.assertEqual(d["mode"],"retrieval")
+                    self.assertGreaterEqual(len(d["sources"]),4)
                     self.assertTrue(all(set(c["citations"]) <= {row["id"] for row in d["sources"]} for c in d["claims"]))
             aws.assert_not_called()

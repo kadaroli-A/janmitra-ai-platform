@@ -7,6 +7,7 @@ BASE=os.environ['JANMITRA_TEST_URL']
 NSP='https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4'
 YOUTUBE='https://www.youtube-nocookie.com/embed/gjPkUF23UTg'
 SOURCES={
+    'tn-career-study-circle':'https://www.youtube.com/watch?v=OM-hMp2dzeA',
     'scholarship-nsp':NSP,
     'national-apprenticeship-nats':'https://www.youtube.com/watch?v=JgLfMePA31Q',
     'pm-viksit-bharat-rozgar':'https://www.youtube.com/watch?v=0UAmEicjt9E',
@@ -142,5 +143,5 @@ with sync_playwright() as p:
         assert card.locator('.application-video-guide,video,iframe').count()==0
         assert len(requests)==before
         page.close()
-        print(f'PASS {lang}: NSP source MP4 + YouTube routing; eleven source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
+        print(f'PASS {lang}: NSP source MP4 + YouTube routing; twelve source mappings, no invented video, opt-in media, mobile order and navigation cleanup')
     browser.close()

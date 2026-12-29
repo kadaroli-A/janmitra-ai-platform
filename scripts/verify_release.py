@@ -44,6 +44,8 @@ def main():
     parser.add_argument("--chromium", help="Optional path to an installed Chromium binary.")
     parser.add_argument("--browser-workers", type=int, choices=range(1, 5), default=1,
                         help="Run independent browser suites in parallel; default 1.")
+    parser.add_argument("--browser-timeout", type=int, choices=range(240, 601, 60), default=240,
+                        help="Outer per-suite deadline in seconds; for slower CI machines, per-step assertions stay unchanged.")
     args = parser.parse_args()
     env = dict(os.environ)
     # Never opt into the optional metered providers during release verification.
@@ -77,7 +79,7 @@ def main():
             results["Browser preflight"] = command("Browser preflight", preflight, env, 45)
             if results["Browser preflight"]:
                 def run_browser_suite(filename):
-                    return command(filename, [sys.executable, "tests/"+filename], env, 240)
+                    return command(filename, [sys.executable, "tests/"+filename], env, args.browser_timeout)
 
                 with ThreadPoolExecutor(max_workers=args.browser_workers) as pool:
                     for filename, passed in zip(BROWSER_TESTS, pool.map(run_browser_suite, BROWSER_TESTS)):

@@ -7322,5 +7322,637 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "திட்டம் I: ஒரே பெண் குழந்தை பிறந்த மூன்று ஆண்டுக்குள் e-Sevai. II: இரண்டாம் பெண் குழந்தை பிறந்த மூன்று ஆண்டுக்குள். மாவட்ட சமூக நல அலுவலகத்தில் ஆவணம்/விதி உறுதி; பொதுவான நீட்டிப்பு இல்லை.",
       "hi": "योजना I: एकमात्र बेटी के जन्म से तीन साल में e-Sevai। II: दूसरी बेटी के जन्म से तीन साल में। जिला समाज कल्याण कार्यालय से रिकॉर्ड व शर्तें जाँचें; सामान्य विस्तार नहीं बताया।"
     }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://coimbatore.nic.in/educational-scholarship-for-bc-mbc-dnc-students-in-central-educational-institutions-2026-27/",
+    "section": "Coimbatore notice 18 Sep 2026",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Tamil Nadu BC/MBC/DNC students in UG or PG at IITs, IIMs, NITs, Central Universities and other central educational institutions inside or outside Tamil Nadu. Annual family income no more than ₹2.5 lakh. Students receiving other central or state educational scholarships are excluded.",
+      "ta": "தமிழக BC/MBC/DNC மாணவர்கள் IIT,IIM,NIT, மத்தியப் பல்கலைக்கழகம் உள்ளிட்ட மத்திய கல்வி நிறுவனங்களில் UG/PG, தமிழகத்திலும் வெளியிலும். ஆண்டு குடும்ப வருமானம் ₹2.5 லட்சத்துக்குள். வேறு மத்திய/மாநில கல்வி உதவித்தொகை பெறுபவர் விலக்கு.",
+      "hi": "तमिलनाडु BC/MBC/DNC विद्यार्थी IIT, IIM, NIT, केंद्रीय विश्वविद्यालय व अन्य केंद्रीय संस्थानों में UG/PG, राज्य के भीतर या बाहर। वार्षिक परिवार आय अधिकतम ₹2.5 लाख; अन्य केंद्रीय/राज्य छात्रवृत्ति लेने वाले अपात्र।"
+    }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://coimbatore.nic.in/educational-scholarship-for-bc-mbc-dnc-students-in-central-educational-institutions-2026-27/",
+    "section": "Coimbatore 2026–27 fee reimbursement",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Eligible tuition and compulsory fees reimbursed up to ₹2 lakh per year; the cap is not a flat cash award to every student.",
+      "ta": "தகுதியான கல்விக் கட்டணம் மற்றும் கட்டாயக் கட்டணங்களுக்கு ஆண்டுக்கு அதிகபட்சம் ₹2 லட்சம். எல்லோருக்கும் முழுத் தொகை நேரடிப் பணம் அல்ல.",
+      "hi": "पात्र शिक्षण और अनिवार्य शुल्क पर प्रति वर्ष अधिकतम ₹2 लाख; हर छात्र के लिए पूरी नकद राशि निश्चित नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-dates",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://coimbatore.nic.in/educational-scholarship-for-bc-mbc-dnc-students-in-central-educational-institutions-2026-27/",
+    "section": "Coimbatore 2026–27 filing dates",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Renewal application deadline 31 Oct 2026 and fresh 30 Nov 2026 have passed as of 29 Dec. Even semester fee receipts for this notice are due 15 Jan 2027. That is not a fresh application reopening; confirm extensions separately.",
+      "ta": "புதுப்பிப்பு 31 அக்டோபர் 2026, புதிய மனு 30 நவம்பர் 2026 முடிந்தன. இவ்வறிவிப்பின் இரட்டைப் பருவ கட்டண ரசீது 15 ஜனவரி 2027 வரை. புதிய மனு மறுதிறப்பு அல்ல; நீட்டிப்பு தனியாக உறுதி.",
+      "hi": "नवीनीकरण 31 अक्टूबर 2026, नए आवेदन 30 नवंबर 2026 समाप्त। इस सूचना के सम सेमेस्टर शुल्क रसीद 15 जनवरी 2027 तक। नया आवेदन फिर खुला नहीं; विस्तार अलग जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://coimbatore.nic.in/educational-scholarship-for-bc-mbc-dnc-students-in-central-educational-institutions-2026-27/",
+    "section": "Coimbatore application source",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Obtain the current fresh/renewal form from Directorate of BC Welfare, Directorate of MBC/DNC Welfare, district BC welfare office or official BCW site. Ask the local officer whether a late or future intake is allowed; no current new application promised.",
+      "ta": "நடப்பு புதிய/புதுப்பிப்பு படிவம் BC நல இயக்ககம், MBC/DNC இயக்ககம், மாவட்ட BC அலுவலகம் அல்லது அரசு BCW தளத்தில் பெறவும். தாமத/அடுத்த வாய்ப்பை உள்ளூர் அலுவலரிடம் கேளுங்கள்; புதிய மனு உறுதி இல்லை.",
+      "hi": "वर्तमान नया/नवीनीकरण फॉर्म BC, MBC/DNC निदेशालय, जिला BC कार्यालय या BCW सरकारी साइट से लें। देर या अगली अवधि स्थानीय अधिकारी से पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2021/08/2021083130.pdf#page=3",
+    "section": "Cuddalore linked Form-I section E (2021–22 specimen)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Older district Form-I specifies self-attested copies of birth, community, nativity and current-year income certificates; Aadhaar, institution ID, class XII marksheet, bank passbook first page and paid fee receipts. It is labelled 2021–22; request 2026–27 form and confirm the current list before submission.",
+      "ta": "பழைய மாவட்ட Form-I: சுயசான்றிட்ட பிறப்பு, சாதி, பூர்வீகம், நடப்பு ஆண்டிற்கான வருமானச் சான்று; ஆதார், கல்வி நிறுவன அடையாள அட்டை, 12ஆம் வகுப்பு மதிப்பெண், வங்கி முதல் பக்கம், கட்டண ரசீதுகள். 2021–22 படிவம்; 2026–27 படிவமும் நடப்பு பட்டியலும் உறுதி.",
+      "hi": "पुराने जिला Form-I में स्वप्रमाणित जन्म, समुदाय, मूल निवास, उस वर्ष का आय प्रमाण; आधार, संस्था ID, बारहवीं अंकपत्र, पासबुक प्रथम पृष्ठ, शुल्क रसीदें। फॉर्म 2021–22 का है; 2026–27 का फॉर्म व सूची लें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-premier-institution",
+    "id": "bc-premier-fees-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2021/08/2021083130.pdf#page=3",
+    "section": "Cuddalore Form-I sections B–D (historical)",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Older form requires institution confirmation of non-refundable fees; a paid hostel claimant lists monthly costs and attaches receipts with hostel authority certification. Verify whether the current form still requests hostel particulars; never send bank or identity numbers to JanMitra.",
+      "ta": "பழைய படிவத்தில் திருப்பித் தரப்படாத கட்டணங்களுக்கு கல்வி நிறுவனம் உறுதி; கட்டண விடுதி பயனாளி மாதச் செலவு, ரசீது மற்றும் விடுதி அதிகாரி உறுதி. நடப்பு படிவத்தில் விடுதி விவரம் வேண்டுமா உறுதி; JanMitraவில் ஆதார்/வங்கி எண் தர வேண்டாம்.",
+      "hi": "पुराने फॉर्म में गैर-वापसी शुल्क पर संस्था का सत्यापन; सशुल्क छात्रावास का मासिक खर्च, रसीदें और प्राधिकरण प्रमाण। वर्तमान फॉर्म में छात्रावास विवरण जाँचें; JanMitra को बैंक/पहचान नंबर न दें।"
+    }
+  },
+  {
+    "scheme": "tn-tholkudi-fellowship",
+    "id": "tholkudi-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+    "section": "Tribal Welfare fellowship conditions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "UG, PG, PhD and postdoctoral researchers studying tribal-related subjects. Annual family income of parent, guardian or student must not exceed ₹8 lakh. Not a general scholarship based solely on tribal identity.",
+      "ta": "பழங்குடியினர் சார்ந்த பாடங்களில் UG, PG, PhD, பிந்தைய முனைவர் ஆய்வாளர்கள்; பெற்றோர்/பாதுகாவலர்/மாணவர் குடும்ப ஆண்டு வருமானம் ₹8 லட்சத்துக்குள். பழங்குடி அடையாளம் மட்டும் அடிப்படை அல்ல.",
+      "hi": "जनजातीय विषयों में UG, PG, PhD और पोस्टडॉक शोधकर्ता; माता-पिता/अभिभावक/विद्यार्थी की वार्षिक परिवार आय अधिकतम ₹8 लाख। केवल जनजातीय पहचान पर सामान्य छात्रवृत्ति नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-tholkudi-fellowship",
+    "id": "tholkudi-rate",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+    "section": "Tribal Welfare fellowship rates",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "UG and PG fellowship ₹10,000 per month for six months. Doctoral and postdoctoral scholars ₹25,000 monthly for three years. Do not conflate duration or tiers.",
+      "ta": "UG/PG மாதம் ₹10,000 ஆறு மாதம்; முனைவர் மற்றும் பிந்தைய முனைவர் ஆய்வாளர்களுக்கு மாதம் ₹25,000 மூன்று ஆண்டுகள். கால/தொகுப்பு வேறு.",
+      "hi": "UG/PG ₹10,000 प्रति माह छह महीने; डॉक्टोरल और पोस्टडॉक ₹25,000 प्रति माह तीन साल। अवधि और स्तर अलग।"
+    }
+  },
+  {
+    "scheme": "tn-tholkudi-fellowship",
+    "id": "tholkudi-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+    "section": "Tribal Welfare required documents",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The department page says documents are to be prescribed in applicable government guidelines, not a complete published checklist. Ask for current course/research and income evidence requirements; do not guess mandatory documents.",
+      "ta": "பொருந்தும் அரசு வழிகாட்டுதலின்படி ஆவணங்கள் எனத் துறை குறிப்பிடுகிறது; முழுப் பட்டியல் இல்லை. நடப்பு பாடம்/ஆய்வு மற்றும் வருமான ஆதாரத் தேவையை கேட்கவும்; கட்டாய ஆவணத்தை ஊகிக்க வேண்டாம்.",
+      "hi": "विभाग लागू सरकारी दिशानिर्देशों के अनुसार दस्तावेज़ बताता है; पूर्ण सूची नहीं। पाठ्यक्रम/शोध व आय प्रमाण की वर्तमान आवश्यकताएँ पूछें, अनुमान न लगाएँ।"
+    }
+  },
+  {
+    "scheme": "tn-tholkudi-fellowship",
+    "id": "tholkudi-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+    "section": "Tribal Welfare contact",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Contact Director of Tribal Welfare, Chennai 600005 or concerned District Adi Dravidar and Tribal Welfare Officer for current call, form and guideline. No verified current application deadline on this page.",
+      "ta": "சென்னை 600005 பழங்குடியினர் நல இயக்குநர் அல்லது மாவட்ட ஆதிதிராவிடர்/பழங்குடி நல அலுவலரிடம் நடப்பு அழைப்பு, படிவம், வழிகாட்டுதல் கேளுங்கள். இப்பக்கத்தில் உறுதியான விண்ணப்ப முடிவு தேதி இல்லை.",
+      "hi": "जनजातीय कल्याण निदेशक, चेन्नई 600005 या संबंधित जिला आदि द्रविड़ एवं जनजातीय अधिकारी से वर्तमान कॉल, फॉर्म, निर्देश पूछें। पृष्ठ पर वर्तमान अंतिम तारीख नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-free-bicycle",
+    "id": "bicycle-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/9",
+    "section": "Directorate BC Welfare bicycle eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Boys and girls of all communities studying Class XI in Tamil Nadu government, government-aided or partially aided schools. No parental income ceiling; free bus-pass recipients may also receive bicycles.",
+      "ta": "அனைத்து சமூகங்களின் ஆண்/பெண் 11ஆம் வகுப்பு மாணவர்கள், தமிழக அரசு/அரசு உதவிபெறும்/பகுதி உதவிபெறும் பள்ளிகள். பெற்றோர் வருமான வரம்பில்லை; இலவச பேருந்து அட்டை பயனாளிக்கும் மிதிவண்டி பெறலாம்.",
+      "hi": "तमिलनाडु सरकारी/सहायता प्राप्त/आंशिक सहायता स्कूल में कक्षा XI के सभी समुदायों के छात्र-छात्राएँ; अभिभावक आय सीमा नहीं। निःशुल्क बस पासधारक भी पात्र।"
+    }
+  },
+  {
+    "scheme": "tn-free-bicycle",
+    "id": "bicycle-exclusion",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/9",
+    "section": "Directorate BC Welfare exclusions",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Students in hostels inside their school premises and students at residential schools are excluded. Verify the institution and hostel status with the school; do not infer from age.",
+      "ta": "பள்ளி வளாக விடுதியில் உள்ள மாணவர்கள் மற்றும் குடியிருப்புப் பள்ளி மாணவர்கள் விலக்கு. பள்ளி/விடுதி நிலையை பள்ளியில் உறுதி; வயது மட்டும் போதாது.",
+      "hi": "स्कूल परिसर के छात्रावास और आवासीय स्कूल के विद्यार्थी अपात्र। संस्था और छात्रावास स्थिति स्कूल से जाँचें; केवल उम्र पर्याप्त नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-free-bicycle",
+    "id": "bicycle-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/9",
+    "section": "Directorate BC Welfare distribution",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Annual distribution of a bicycle in kind for eligible Class XI students, not an unconditional cash grant.",
+      "ta": "தகுதியான 11ஆம் வகுப்பு மாணவர்களுக்கு ஆண்டுதோறும் மிதிவண்டி பொருளாக வழங்கல்; நிபந்தனையற்ற பணம் அல்ல.",
+      "hi": "पात्र कक्षा XI विद्यार्थियों को वार्षिक साइकिल वितरण; बिना शर्त नकद राशि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-free-bicycle",
+    "id": "bicycle-apply",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/9",
+    "section": "Directorate BC Welfare school route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ask the school office to confirm Class XI enrollment, school category and residential-hostel exclusion and how its distribution list is prepared. The department page does not list a citizen application or exact document checklist.",
+      "ta": "11ஆம் வகுப்பு பதிவு, பள்ளி வகை, விடுதி விலக்கு மற்றும் விநியோகப் பட்டியல் குறித்து பள்ளி அலுவலகத்தில் உறுதி செய்யுங்கள். தனி குடிமக்கள் மனு அல்லது முழு ஆவணப் பட்டியல் இல்லை.",
+      "hi": "कक्षा XI नामांकन, स्कूल श्रेणी, छात्रावास अपवर्जन व वितरण सूची स्कूल कार्यालय से जाँचें। विभाग पृष्ठ नागरिक आवेदन या पूरी दस्तावेज़ सूची नहीं देता।"
+    }
+  },
+  {
+    "scheme": "tn-rural-girls-incentive",
+    "id": "rural-girls-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.bcmbcmw.tn.gov.in/pdf/bcmbc_e_pn_2023_24.pdf#page=38",
+    "section": "2023–24 state policy note section 8",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "MBC/DNC girls studying Classes III–VI in rural areas; parental annual income limit raised from ₹72,000 to ₹1 lakh from 2021–22. Confirm current rural school status and any later revision; older district pages may still show ₹72,000.",
+      "ta": "கிராமப்புற III–VI வகுப்புகளில் படிக்கும் MBC/DNC மாணவிகள்; 2021–22 முதல் பெற்றோர் ஆண்டு வருமான வரம்பு ₹72,000லிருந்து ₹1 லட்சம் உயர்வு. நடப்பு பள்ளி/புதிய திருத்தம் உறுதி; பழைய மாவட்டப் பக்கங்களில் ₹72,000 இருக்கலாம்.",
+      "hi": "ग्रामीण कक्षा III–VI की MBC/DNC छात्राएँ; 2021–22 से अभिभावक आय सीमा ₹72,000 से ₹1 लाख। वर्तमान ग्रामीण स्कूल और बाद का संशोधन जाँचें; पुराने जिला पृष्ठ ₹72,000 बता सकते हैं।"
+    }
+  },
+  {
+    "scheme": "tn-rural-girls-incentive",
+    "id": "rural-girls-rate",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.bcmbcmw.tn.gov.in/pdf/bcmbc_e_pn_2023_24.pdf#page=38",
+    "section": "2023–24 state policy note",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "₹500 per year for eligible students in Standards III to V; ₹1,000 per year in Standard VI. This is distinct from PM-YASASVI for Classes IX–X.",
+      "ta": "III–V வகுப்பு ஆண்டுக்கு ₹500; VI வகுப்பு ஆண்டுக்கு ₹1,000. IX–X PM-YASASVI திட்டத்திலிருந்து வேறு.",
+      "hi": "कक्षा III–V प्रति वर्ष ₹500; VI में ₹1,000। IX–X PM-YASASVI से अलग।"
+    }
+  },
+  {
+    "scheme": "tn-rural-girls-incentive",
+    "id": "rural-girls-apply",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://tenkasi.nic.in/department-of-backward-classes-and-most-backward-classes-and-minorities-welfare/",
+    "section": "District scheme description",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ask the school and District Backward Classes/MBC Welfare Office to confirm rural enrollment, category and current income proof. No full application document checklist or current window is specified in the linked scheme descriptions.",
+      "ta": "கிராமப்புற பள்ளிப் பதிவு, சமூகம், நடப்பு வருமான ஆதாரம் பள்ளி மற்றும் மாவட்ட BC/MBC அலுவலகத்தில் உறுதி செய்யவும். இணைத்த திட்ட விவரங்களில் முழு மனு ஆவணம்/நடப்பு காலம் இல்லை.",
+      "hi": "ग्रामीण नामांकन, समुदाय, वर्तमान आय प्रमाण स्कूल और जिला BC/MBC कार्यालय से जाँचें। संदर्भित कार्यक्रम विवरण में पूरी दस्तावेज़ सूची या वर्तमान अवधि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-rural-girls-incentive",
+    "id": "rural-girls-purpose",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://www.bcmbcmw.tn.gov.in/pdf/bcmbc_e_pn_2023_24.pdf#page=38",
+    "section": "State purpose",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The incentive is for reducing primary-school dropout among eligible rural MBC/DNC girl students, not general financial assistance for all women or older students.",
+      "ta": "தகுதியான கிராம MBC/DNC மாணவிகளின் ஆரம்பப் பள்ளி இடைநிற்றலைக் குறைக்க உதவி; அனைத்து பெண்கள்/மூத்த மாணவருக்கான பொதுப் பண உதவி அல்ல.",
+      "hi": "पात्र ग्रामीण MBC/DNC बालिकाओं के प्राथमिक शिक्षा ड्रॉपआउट कम करने हेतु; सभी महिलाओं या बड़ी छात्राओं का सामान्य अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-yasasvi-prematric-girls",
+    "id": "yasasvi-girls-eligibility",
+    "topics": [
+      "eligibility",
+      "income"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "BCW current PM-YASASVI pre-matric",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "BC/MBC/DNC girls in Classes IX and X in government schools; parental annual income at most ₹2.5 lakh. The state page specifically describes this route for girls, not college students.",
+      "ta": "அரசுப் பள்ளி IX–X BC/MBC/DNC மாணவிகள்; பெற்றோர் ஆண்டு வருமானம் ₹2.5 லட்சத்துக்குள். இது மாணவிகளுக்கான குறிப்பிட்ட வழி; கல்லூரி மாணவர் அல்ல.",
+      "hi": "सरकारी स्कूल कक्षा IX–X की BC/MBC/DNC छात्राएँ; अभिभावक वार्षिक आय अधिकतम ₹2.5 लाख। यह बालिकाओं हेतु विशिष्ट मार्ग, कॉलेज छात्रों हेतु नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-yasasvi-prematric-girls",
+    "id": "yasasvi-girls-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "BCW current scheme amount",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Annual ₹4,000 scholarship deposited into eligible student bank account. Union and state funding ratio 60:40; not a monthly amount.",
+      "ta": "தகுதியான மாணவியின் வங்கி கணக்கில் ஆண்டுக்கு ₹4,000 உதவித்தொகை. மத்திய/மாநில நிதி 60:40; மாதத் தொகை அல்ல.",
+      "hi": "पात्र छात्रा के बैंक खाते में वार्षिक ₹4,000। केंद्र/राज्य निधि 60:40; मासिक राशि नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-yasasvi-prematric-girls",
+    "id": "yasasvi-girls-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "BCW pre-matric eligibility and DBT",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Current page lists school class, community, parental income and bank deposit route but no full pre-matric document checklist; confirm current records through school/BC welfare office. Do not reuse a college UMIS checklist automatically.",
+      "ta": "பள்ளி வகுப்பு, சமூகம், பெற்றோர் வருமானம், வங்கிப் பதிவு வழி குறிப்பிடுகிறது; முழு பள்ளி ஆவணப் பட்டியல் இல்லை. பள்ளி/BC அலுவலகத்தில் உறுதி; கல்லூரி UMIS பட்டியலை இங்கு தானாகப் பயன்படுத்த வேண்டாம்.",
+      "hi": "वर्तमान पृष्ठ कक्षा, समुदाय, अभिभावक आय और बैंक जमा बताता है, पूरी पूर्व-मैट्रिक सूची नहीं। स्कूल/BC कार्यालय से जाँचें; कॉलेज UMIS सूची स्वतः न लगाएँ।"
+    }
+  },
+  {
+    "scheme": "tn-yasasvi-prematric-girls",
+    "id": "yasasvi-girls-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://www.bcw.tn.gov.in/sub_page/8",
+    "section": "BCW program access",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Ask the head of the government school or District BC Welfare Office for student registration and the current school application cycle. No dated current pre-matric deadline is stated on this page.",
+      "ta": "பள்ளி தலைமையாசிரியர் அல்லது மாவட்ட BC அலுவலகத்தில் மாணவர் பதிவு, நடப்பு பள்ளி விண்ணப்ப காலம் கேளுங்கள். இப்பக்கத்தில் நடப்பு முன்மெட்ரிக் முடிவு தேதி இல்லை.",
+      "hi": "सरकारी स्कूल प्रधान या जिला BC कार्यालय से विद्यार्थी पंजीकरण व वर्तमान स्कूल अवधि पूछें। इस पृष्ठ पर वर्तमान पूर्व-मैट्रिक अंतिम तारीख नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-mtc-free-student-pass",
+    "id": "mtc-free-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/students/14",
+    "section": "MTC student free pass eligibility",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Classes I–XII in government-recognised schools, along with government ITIs, government Arts and Science colleges, and government polytechnics, in MTC service area. Confirm recognised institution and route; not every private college.",
+      "ta": "அரசு அங்கீகாரம் பெற்ற பள்ளி I–XII, அரசு ITI, அரசு கலை/அறிவியல் கல்லூரி, அரசு பாலிடெக்னிக் MTC சேவைப் பகுதி. நிறுவனம் மற்றும் பாதை உறுதி; எல்லா தனியார் கல்லூரியும் அல்ல.",
+      "hi": "सरकारी मान्यता स्कूल I–XII, सरकारी ITI, सरकारी कला-विज्ञान कॉलेज, सरकारी पॉलिटेक्निक MTC सेवा क्षेत्र में। संस्था व मार्ग जाँचें; हर निजी कॉलेज नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-mtc-free-student-pass",
+    "id": "mtc-free-route",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/students/14",
+    "section": "MTC covered travel",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Home to school/college and return all days during validity, ordinary/express/deluxe buses; not night service or air-conditioned buses. Not open-ended statewide free travel.",
+      "ta": "செல்லுபடி நாள்களில் வீடு–பள்ளி/கல்லூரி சென்று வர சாதாரண/எக்ஸ்பிரஸ்/டீலக்ஸ் பேருந்து; இரவுச் சேவை/AC இல்லை. மாநிலம் முழுவதும் கட்டற்ற இலவசப் பயணம் அல்ல.",
+      "hi": "वैधता में घर से स्कूल/कॉलेज व वापसी, साधारण/एक्सप्रेस/डीलक्स; रात या AC नहीं। पूरे राज्य में असीमित मुफ्त यात्रा नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-mtc-free-student-pass",
+    "id": "mtc-free-dates",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/students/14",
+    "section": "MTC annual pass period",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Published issue period 15 June–30 November; validity 15 June–30 April. Ask school or MTC about a late issue or next cycle; do not claim late issue is assured.",
+      "ta": "அட்டை வழங்கும் காலம் ஜூன்15–நவம்பர்30; செல்லுபடி ஜூன்15–ஏப்ரல்30. தாமதம்/அடுத்த காலம் பள்ளி அல்லது MTCயில் உறுதி; தாமத அட்டை உறுதி அல்ல.",
+      "hi": "जारी अवधि 15 जून–30 नवंबर; वैधता 15 जून–30 अप्रैल। देर या अगले चक्र के लिए स्कूल/MTC से पूछें, देर से जारी होने की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-mtc-free-student-pass",
+    "id": "mtc-free-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://mtcbus.tn.gov.in/asset/docs/schoolfreebuspass_instruction.pdf#page=1",
+    "section": "MTC instructions to schools items 1–13",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "School-issued application, student photo, full address and nearest home/school bus stops; school head certifies, submits electronic list and collects with delivery challan. Confirm current photo method with school; the website describes school-based online photography.",
+      "ta": "பள்ளி வழங்கும் மனு, மாணவர் படம், முழு முகவரி, வீடு/பள்ளி அருகிலுள்ள பேருந்து நிறுத்தம்; தலைமையாசிரியர் உறுதி, மின்பட்டியல் சமர்ப்பிப்பு, டெலிவரி சலான் மூலம் அட்டை பெறுதல். நடப்பு புகைப்பட முறை பள்ளியில் உறுதி.",
+      "hi": "स्कूल का आवेदन, विद्यार्थी फोटो, पूरा पता, घर/स्कूल के निकट बस स्टॉप; प्रधान प्रमाणित कर इलेक्ट्रॉनिक सूची जमा, डिलीवरी चालान से पास लेते हैं। वर्तमान फोटो प्रक्रिया स्कूल से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-mtc-college-concession",
+    "id": "mtc-college-benefit",
+    "topics": [
+      "benefit",
+      "eligibility"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/students/14",
+    "section": "MTC student concession ticket",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "50% point-to-point student concession ticket for eligible college students on MTC route. Verify enrollment and route with college concession-pass officer; it is not a free or statewide pass.",
+      "ta": "MTC பாதையில் தகுதியான கல்லூரி மாணவருக்கு 50% குறிப்பிட்ட இடப் பயணச் சலுகை. கல்லூரி பொறுப்பாளரிடம் பதிவு/பாதை உறுதி; இலவசம் அல்லது மாநிலம் முழு அட்டை அல்ல.",
+      "hi": "MTC मार्ग पर पात्र कॉलेज छात्र को 50% पॉइंट-टू-पॉइंट रियायत। कॉलेज अधिकारी से नामांकन/मार्ग जाँचें; मुफ्त या राज्यव्यापी पास नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-mtc-college-concession",
+    "id": "mtc-college-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/students/14",
+    "section": "MTC first month and renewals",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Institution handles application, registration and first monthly Point-to-Point card; later monthly cards are issued directly at MTC sales counters. Follow renewal date printed on student ID card.",
+      "ta": "முதல் மாத விண்ணப்பம், பதிவு, Point-to-Point அட்டை கல்வி நிறுவனம் வழியாக; பிற மாத அட்டைகள் MTC விற்பனை நிலையத்தில். மாணவர் அட்டையில் உள்ள புதுப்பிப்பு தேதி பின்பற்றவும்.",
+      "hi": "प्रथम माह आवेदन, पंजीकरण व पॉइंट-टू-पॉइंट कार्ड संस्था से; बाद के महीने कार्ड MTC बिक्री काउंटर से। छात्र ID पर मुद्रित नवीनीकरण तारीख देखें।"
+    }
+  },
+  {
+    "scheme": "tn-mtc-college-concession",
+    "id": "mtc-college-dates",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/students/14",
+    "section": "MTC monthly issue period",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Concession tickets issued 1st–13th each month; validity 11th of month to 10th of the next. Confirm counter availability and route fare with MTC.",
+      "ta": "மாதம் 1–13 அட்டை வழங்கல்; செல்லுபடி 11 முதல் அடுத்த மாதம்10 வரை. நிலைய நேரம், பாதைக் கட்டணம் MTCயில் உறுதி.",
+      "hi": "हर महीने 1–13 रियायती टिकट जारी; वैधता 11 से अगले माह 10 तक। काउंटर उपलब्धता और मार्ग किराया MTC से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-mtc-college-concession",
+    "id": "mtc-college-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://mtcbus.tn.gov.in/Home/students/14",
+    "section": "MTC registration and ID",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Use the institution’s concession application and student ID for renewals. If ID is lost or address changes, contact the college concession officer. No complete extra certificate checklist on the public page.",
+      "ta": "கல்லூரி சலுகை மனு, புதுப்பிப்புக்கு மாணவர் அடையாள அட்டை. அட்டை தொலைந்தால்/முகவரி மாறினால் பொறுப்பாளரிடம். கூடுதல் சான்றுகளின் முழுப் பட்டியல் இல்லை.",
+      "hi": "संस्था रियायत आवेदन और नवीनीकरण हेतु छात्र ID। ID खोने या पता बदलने पर कॉलेज अधिकारी से संपर्क। अतिरिक्त प्रमाणों की पूर्ण सूची नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-govt-polytechnic-waiver",
+    "id": "poly-waiver-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+    "section": "DoTE government polytechnic tuition scheme",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "All students studying in Tamil Nadu government polytechnic colleges. It is institution-specific; do not assume government-aided or self-financing polytechnics are automatically included.",
+      "ta": "தமிழக அரசு பாலிடெக்னிக் கல்லூரியில் படிக்கும் அனைத்து மாணவர்களுக்கும். அரசு உதவிபெறும்/சுயநிதி பாலிடெக்னிக்கில் தானாக கிடைக்கும் என ஊகிக்க வேண்டாம்.",
+      "hi": "तमिलनाडु सरकारी पॉलिटेक्निक के सभी विद्यार्थी। संस्था-विशिष्ट; सरकारी सहायता प्राप्त या निजी स्वयं-वित्त संस्थान स्वतः शामिल न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-govt-polytechnic-waiver",
+    "id": "poly-waiver-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+    "section": "DoTE tuition waiver and bus pass",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Tuition fee waiver of ₹2,500 per year plus a free bus pass for government polytechnic students. Not a general stipend or waiver of all fees.",
+      "ta": "அரசு பாலிடெக்னிக் மாணவருக்கு ஆண்டுக்கு ₹2,500 கல்விக் கட்டண விலக்கு மற்றும் இலவச பேருந்து அட்டை. பொதுவான ஊக்கத்தொகை அல்லது எல்லாக் கட்டண விலக்கு அல்ல.",
+      "hi": "सरकारी पॉलिटेक्निक विद्यार्थियों को प्रति वर्ष ₹2,500 शिक्षण शुल्क छूट और मुफ्त बस पास। सामान्य वजीफा या सभी फीस माफी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-govt-polytechnic-waiver",
+    "id": "poly-waiver-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+    "section": "DoTE source scope",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "DoTE welfare page does not publish a complete separate waiver application checklist. Ask college about course enrollment/ID, fee record and bus-pass requirements. Do not reuse income/community proof from unrelated post-matric scholarship.",
+      "ta": "DoTE பக்கம் தனி கட்டண விலக்கு முழு ஆவணப் பட்டியல் தரவில்லை. கல்லூரியில் படிப்பு பதிவு/ID, கட்டணப் பதிவு, பேருந்து அட்டைத் தேவை குறித்து கேளுங்கள். வேறு உதவித்தொகை வருமான/சமூகச் சான்றை இங்கு ஊகிக்க வேண்டாம்.",
+      "hi": "DoTE पृष्ठ अलग शुल्क छूट की पूरी आवेदन सूची नहीं देता। कॉलेज से नामांकन/ID, शुल्क रिकॉर्ड और बस पास आवश्यकताएँ पूछें। असंबंधित छात्रवृत्ति के आय/समुदाय प्रमाण न मानें।"
+    }
+  },
+  {
+    "scheme": "tn-govt-polytechnic-waiver",
+    "id": "poly-waiver-apply",
+    "topics": [
+      "apply",
+      "status"
+    ],
+    "url": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+    "section": "DoTE institution route",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Confirm government college enrollment using the official DoTE college directory, then ask the college office to apply the tuition waiver and arrange bus pass. No universal citizen portal deadline specified for this support.",
+      "ta": "DoTE அரசு கல்லூரிப் பட்டியலில் பதிவை உறுதி செய்து கட்டண விலக்கு, பேருந்து அட்டை ஏற்பாடு கல்லூரி அலுவலகத்தில் கேளுங்கள். பொதுவான குடிமக்கள் தள விண்ணப்ப முடிவு தேதி இல்லை.",
+      "hi": "आधिकारिक DoTE कॉलेज सूची में सरकारी संस्थान की पुष्टि कर शुल्क छूट और बस पास कॉलेज कार्यालय से लें। इसके लिए सार्वभौमिक नागरिक पोर्टल की अंतिम तारीख नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-career-study-circle",
+    "id": "study-circle-eligibility",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tamilnaducareerservices.tn.gov.in/vle/faq",
+    "section": "Career Services FAQ — intended users",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Government competitive exam aspirants can use the state Virtual Learning Portal for preparation; district in-person coaching depends on announced schedules. No guaranteed job or exam eligibility.",
+      "ta": "அரசுப் போட்டித்தேர்வுக்குத் தயாராகும் மாணவர்கள்/இளைஞர்கள் மாநில மெய்நிகர் கற்றல் தளத்தைப் பயன்படுத்தலாம்; மாவட்ட நேரடி பயிற்சி அட்டவணைக்கு உட்பட்டது. வேலை அல்லது தேர்வு தகுதி உறுதி இல்லை.",
+      "hi": "सरकारी प्रतियोगी परीक्षा अभ्यर्थी राज्य वर्चुअल पोर्टल उपयोग कर सकते हैं; जिला प्रत्यक्ष कक्षा घोषित कार्यक्रम पर निर्भर। नौकरी या परीक्षा पात्रता की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-career-study-circle",
+    "id": "study-circle-benefit",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tamilnaducareerservices.tn.gov.in/vle/faq",
+    "section": "Career Services FAQ — learning resources",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Free virtual study resources in Tamil and English, mock tests and updates from Tamil Nadu Employment and Training Department. District study circle availability is confirmed separately.",
+      "ta": "தமிழ்/ஆங்கிலத்தில் இலவச மெய்நிகர் பாடக்குறிப்பு, மாதிரித் தேர்வு, தமிழ்நாடு வேலைவாய்ப்பு மற்றும் பயிற்சித் துறை புதுப்பிப்புகள்; மாவட்ட பயிற்சி கிடைப்பது தனியாக உறுதி.",
+      "hi": "तमिल/अंग्रेजी में मुफ्त वर्चुअल अध्ययन, मॉक टेस्ट व तमिलनाडु रोजगार प्रशिक्षण विभाग अपडेट। जिला स्टडी सर्किल उपलब्धता अलग जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-career-study-circle",
+    "id": "study-circle-required",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+    "section": "Current candidate registration required fields",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Online registration asks for name, gender, date of birth, community/disability fields, mobile/email, district/address/PIN, education and username/password. Aadhaar number, ration-card number and employment-registration number are expressly optional; only enter official portal details there, not JanMitra.",
+      "ta": "இணையப் பதிவு: பெயர், பாலினம், பிறந்த தேதி, சமூக/மாற்றுத்திறன் விவரம், கைபேசி/மின்னஞ்சல், மாவட்டம்/முகவரி/PIN, கல்வி, பயனர் பெயர்/கடவுச்சொல். ஆதார், குடும்ப அட்டை, வேலைவாய்ப்புப் பதிவு எண் விருப்பமானவை. JanMitraவில் தர வேண்டாம்.",
+      "hi": "ऑनलाइन पंजीकरण: नाम, लिंग, जन्मतिथि, समुदाय/दिव्यांगता, मोबाइल/ईमेल, जिला/पता/PIN, शिक्षा, यूज़रनाम/पासवर्ड। आधार नंबर, राशन नंबर, रोजगार पंजीकरण नंबर स्पष्टतः वैकल्पिक। JanMitra में न दें।"
+    }
+  },
+  {
+    "scheme": "tn-career-study-circle",
+    "id": "study-circle-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+    "section": "Current candidate portal training preference",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Open Register as Candidate, complete the official form and choose one training category including competitive-exam coaching. Training preference can be changed after login. Existing registrants sign in; district in-person classes may require separate enrollment.",
+      "ta": "Register as Candidate திறந்து அரசு படிவத்தைப் பூர்த்தி செய்து போட்டித்தேர்வு பயிற்சி உள்ளிட்ட ஒரு வகையைத் தேர்வு. உள்நுழைந்தபின் விருப்பத்தை மாற்றலாம். ஏற்கெனவே பதிவாளர் உள்நுழையவும்; மாவட்ட நேரடி வகுப்புக்கு தனிப்பதிவு இருக்கலாம்.",
+      "hi": "Register as Candidate खोलें, सरकारी फॉर्म भरें, प्रतियोगी परीक्षा समेत एक प्रशिक्षण श्रेणी चुनें। लॉगिन बाद पसंद बदल सकते हैं। मौजूदा पंजीकृत लॉगिन करें; जिला प्रत्यक्ष कक्षा अलग नामांकन माँग सकती है।"
+    }
+  },
+  {
+    "scheme": "tn-career-study-circle",
+    "id": "study-circle-video",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.youtube.com/watch?v=OM-hMp2dzeA",
+    "section": "Tamil Nadu Career Services Employment official registration tutorial 23 Apr 2025",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Original department channel demonstrates Virtual Learning Portal registration. The link is an official video source, not a fabricated animation or proof of current class availability. Follow current portal form if details differ.",
+      "ta": "தமிழகத் துறை அசல் காணொளி மெய்நிகர் கற்றல் பதிவு முறையை விளக்குகிறது. அதிகாரப்பூர்வ காணொளி இணைப்பு; உருவாக்கப்பட்ட போலி வீடியோ அல்லது நடப்பு வகுப்பு உறுதி அல்ல. விவரங்கள் மாறினால் நடப்பு தளத்தைப் பின்பற்றவும்.",
+      "hi": "विभाग का मूल चैनल वर्चुअल लर्निंग पोर्टल पंजीकरण दिखाता है। आधिकारिक वीडियो लिंक है, बनाया हुआ नकली वीडियो या वर्तमान कक्षा की गारंटी नहीं। बदलाव पर वर्तमान फॉर्म मानें।"
+    }
+  },
+  {
+    "scheme": "tn-iniya-illam",
+    "id": "iniya-prior-benefit",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://www.tnadw.tn.gov.in/schemes/iniya-illam",
+    "section": "Directorate alternate official detailed scheme page",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The detailed Directorate page additionally says the family must not have already benefited from another house-construction scheme. It lists priority for women-headed households, widows, persons with disabilities, seniors and extremely poor families. Verify current rules; priority not approval.",
+      "ta": "விரிவான இயக்ககப் பக்கம் வேறு வீடு கட்டும் திட்டப் பயன் ஏற்கெனவே பெறக்கூடாது என்கிறது. பெண் தலைமைக் குடும்பம், விதவை, மாற்றுத்திறனாளி, முதியோர், மிகவும் வறிய குடும்பங்களுக்கு முன்னுரிமை. நடப்பு விதி உறுதி; முன்னுரிமை ஒப்புதல் அல்ல.",
+      "hi": "विस्तृत निदेशालय पृष्ठ अन्य आवास निर्माण योजना का पूर्व लाभ नहीं कहता है। महिला-प्रधान, विधवा, दिव्यांग, वरिष्ठ व अत्यंत गरीब परिवार प्राथमिकता। नियम जाँचें; प्राथमिकता मंजूरी नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-iniya-illam",
+    "id": "iniya-details",
+    "topics": [
+      "benefit",
+      "apply"
+    ],
+    "url": "https://www.tnadw.tn.gov.in/schemes/iniya-illam",
+    "section": "Directorate detailed programme and application",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "The detailed directorate page plans 5,000 concrete houses in 2026–27; one family registration obtains a family identification number, then community/income certificates and e-Patta details are uploaded. Do this only on the official government service; do not assume an individual grant amount.",
+      "ta": "விரிவான பக்கத்தில் 2026–27ல் 5,000 கான்கிரீட் வீடுகள் திட்டமிடல்; ஒருமுறை குடும்பப் பதிவு மூலம் குடும்ப அடையாள எண், பின் சாதி/வருமானச் சான்று, மின் பட்டா விவரம் பதிவேற்றம். அரசு தளத்தில் மட்டும்; தனிநபர் மானியத் தொகையை ஊகிக்க வேண்டாம்.",
+      "hi": "विस्तृत पृष्ठ 2026–27 में 5,000 पक्के घर की योजना बताता है; एक बार परिवार पंजीकरण से परिवार ID, फिर समुदाय/आय प्रमाण व ई-पट्टा विवरण अपलोड। केवल सरकारी सेवा पर; व्यक्तिगत अनुदान राशि न मानें।"
+    }
   }
 ];

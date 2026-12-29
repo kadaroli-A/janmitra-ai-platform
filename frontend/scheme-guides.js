@@ -3990,3 +3990,354 @@ SCHEME_GUIDES["tn-girl-child-protection"] = {
     ]
   }
 };
+
+SCHEME_GUIDES["tn-bc-premier-institution"] = {
+  "sourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceUrl": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2021/08/2021083130.pdf#page=3",
+  "documentsSourceSection": "Cuddalore linked Form-I section E (2021–22 specimen)",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Older district Form-I specifies self-attested copies of birth, community, nativity and current-year income certificates; Aadhaar, institution ID, class XII marksheet, bank passbook first page and paid fee receipts. It is labelled 2021–22; request 2026–27 form and confirm the current list before submission.",
+      "Older form requires institution confirmation of non-refundable fees; a paid hostel claimant lists monthly costs and attaches receipts with hostel authority certification. Verify whether the current form still requests hostel particulars; never send bank or identity numbers to JanMitra."
+    ],
+    "ta": [
+      "பழைய மாவட்ட Form-I: சுயசான்றிட்ட பிறப்பு, சாதி, பூர்வீகம், நடப்பு ஆண்டிற்கான வருமானச் சான்று; ஆதார், கல்வி நிறுவன அடையாள அட்டை, 12ஆம் வகுப்பு மதிப்பெண், வங்கி முதல் பக்கம், கட்டண ரசீதுகள். 2021–22 படிவம்; 2026–27 படிவமும் நடப்பு பட்டியலும் உறுதி.",
+      "பழைய படிவத்தில் திருப்பித் தரப்படாத கட்டணங்களுக்கு கல்வி நிறுவனம் உறுதி; கட்டண விடுதி பயனாளி மாதச் செலவு, ரசீது மற்றும் விடுதி அதிகாரி உறுதி. நடப்பு படிவத்தில் விடுதி விவரம் வேண்டுமா உறுதி; JanMitraவில் ஆதார்/வங்கி எண் தர வேண்டாம்."
+    ],
+    "hi": [
+      "पुराने जिला Form-I में स्वप्रमाणित जन्म, समुदाय, मूल निवास, उस वर्ष का आय प्रमाण; आधार, संस्था ID, बारहवीं अंकपत्र, पासबुक प्रथम पृष्ठ, शुल्क रसीदें। फॉर्म 2021–22 का है; 2026–27 का फॉर्म व सूची लें।",
+      "पुराने फॉर्म में गैर-वापसी शुल्क पर संस्था का सत्यापन; सशुल्क छात्रावास का मासिक खर्च, रसीदें और प्राधिकरण प्रमाण। वर्तमान फॉर्म में छात्रावास विवरण जाँचें; JanMitra को बैंक/पहचान नंबर न दें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Obtain the current fresh/renewal form from Directorate of BC Welfare, Directorate of MBC/DNC Welfare, district BC welfare office or official BCW site. Ask the local officer whether a late or future intake is allowed; no current new application promised.",
+      "Download the prescribed form from the BC Welfare department, complete it through the institution with principal concurrence and submit enclosures to the Commissioner of BC Welfare, Chennai; confirm this cycle.",
+      "Renewal application deadline 31 Oct 2026 and fresh 30 Nov 2026 have passed as of 29 Dec. Even semester fee receipts for this notice are due 15 Jan 2027. That is not a fresh application reopening; confirm extensions separately."
+    ],
+    "ta": [
+      "நடப்பு புதிய/புதுப்பிப்பு படிவம் BC நல இயக்ககம், MBC/DNC இயக்ககம், மாவட்ட BC அலுவலகம் அல்லது அரசு BCW தளத்தில் பெறவும். தாமத/அடுத்த வாய்ப்பை உள்ளூர் அலுவலரிடம் கேளுங்கள்; புதிய மனு உறுதி இல்லை.",
+      "பிற்படுத்தப்பட்டோர் நலத்துறை படிவத்தைப் பெற்று நிறுவனத் தலைவர் ஒப்புதலுடன் நிரப்பி இணைப்புகளுடன் சென்னை ஆணையரிடம் சமர்ப்பியுங்கள். நடப்பு ஆண்டை உறுதிசெய்யுங்கள்.",
+      "புதுப்பிப்பு 31 அக்டோபர் 2026, புதிய மனு 30 நவம்பர் 2026 முடிந்தன. இவ்வறிவிப்பின் இரட்டைப் பருவ கட்டண ரசீது 15 ஜனவரி 2027 வரை. புதிய மனு மறுதிறப்பு அல்ல; நீட்டிப்பு தனியாக உறுதி."
+    ],
+    "hi": [
+      "वर्तमान नया/नवीनीकरण फॉर्म BC, MBC/DNC निदेशालय, जिला BC कार्यालय या BCW सरकारी साइट से लें। देर या अगली अवधि स्थानीय अधिकारी से पूछें।",
+      "BC कल्याण विभाग का निर्धारित फॉर्म लें, संस्थान प्रमुख की सहमति से भरें और संलग्नक चेन्नई के आयुक्त को भेजें; वर्तमान अवधि जाँचें.",
+      "नवीनीकरण 31 अक्टूबर 2026, नए आवेदन 30 नवंबर 2026 समाप्त। इस सूचना के सम सेमेस्टर शुल्क रसीद 15 जनवरी 2027 तक। नया आवेदन फिर खुला नहीं; विस्तार अलग जाँचें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-tholkudi-fellowship"] = {
+  "sourceUrl": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+  "documentsSourceUrl": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+  "documentsSourceSection": "Tribal Welfare required documents",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "The department page says documents are to be prescribed in applicable government guidelines, not a complete published checklist. Ask for current course/research and income evidence requirements; do not guess mandatory documents."
+    ],
+    "ta": [
+      "பொருந்தும் அரசு வழிகாட்டுதலின்படி ஆவணங்கள் எனத் துறை குறிப்பிடுகிறது; முழுப் பட்டியல் இல்லை. நடப்பு பாடம்/ஆய்வு மற்றும் வருமான ஆதாரத் தேவையை கேட்கவும்; கட்டாய ஆவணத்தை ஊகிக்க வேண்டாம்."
+    ],
+    "hi": [
+      "विभाग लागू सरकारी दिशानिर्देशों के अनुसार दस्तावेज़ बताता है; पूर्ण सूची नहीं। पाठ्यक्रम/शोध व आय प्रमाण की वर्तमान आवश्यकताएँ पूछें, अनुमान न लगाएँ।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Contact Director of Tribal Welfare, Chennai 600005 or concerned District Adi Dravidar and Tribal Welfare Officer for current call, form and guideline. No verified current application deadline on this page.",
+      "Check the currently announced fellowship intake with the Tribal Welfare Directorate or district ADTW office, confirm the eligible research topic and ask for the official form and submission procedure."
+    ],
+    "ta": [
+      "சென்னை 600005 பழங்குடியினர் நல இயக்குநர் அல்லது மாவட்ட ஆதிதிராவிடர்/பழங்குடி நல அலுவலரிடம் நடப்பு அழைப்பு, படிவம், வழிகாட்டுதல் கேளுங்கள். இப்பக்கத்தில் உறுதியான விண்ணப்ப முடிவு தேதி இல்லை.",
+      "பழங்குடியினர் நல இயக்குநரகம் அல்லது மாவட்ட அலுவலரிடம் நடப்பு விண்ணப்ப காலம், தகுதியான ஆய்வுத் தலைப்பு மற்றும் படிவம்/சமர்ப்பிக்கும் முறையை உறுதிசெய்யுங்கள்."
+    ],
+    "hi": [
+      "जनजातीय कल्याण निदेशक, चेन्नई 600005 या संबंधित जिला आदि द्रविड़ एवं जनजातीय अधिकारी से वर्तमान कॉल, फॉर्म, निर्देश पूछें। पृष्ठ पर वर्तमान अंतिम तारीख नहीं।",
+      "जनजातीय कल्याण निदेशालय या जिला अधिकारी से वर्तमान आवेदन अवधि, पात्र शोध विषय, आधिकारिक फॉर्म और जमा करने की प्रक्रिया जाँचें."
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-free-bicycle"] = {
+  "sourceUrl": "https://bcw.tn.gov.in/sub_page/9",
+  "documentsSourceUrl": "https://bcw.tn.gov.in/sub_page/9",
+  "documentsSourceSection": "Directorate BC Welfare school route",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Ask the school office to confirm Class XI enrollment, school category and residential-hostel exclusion and how its distribution list is prepared. The department page does not list a citizen application or exact document checklist."
+    ],
+    "ta": [
+      "11ஆம் வகுப்பு பதிவு, பள்ளி வகை, விடுதி விலக்கு மற்றும் விநியோகப் பட்டியல் குறித்து பள்ளி அலுவலகத்தில் உறுதி செய்யுங்கள். தனி குடிமக்கள் மனு அல்லது முழு ஆவணப் பட்டியல் இல்லை."
+    ],
+    "hi": [
+      "कक्षा XI नामांकन, स्कूल श्रेणी, छात्रावास अपवर्जन व वितरण सूची स्कूल कार्यालय से जाँचें। विभाग पृष्ठ नागरिक आवेदन या पूरी दस्तावेज़ सूची नहीं देता।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask the school office to confirm Class XI enrollment, school category and residential-hostel exclusion and how its distribution list is prepared. The department page does not list a citizen application or exact document checklist.",
+      "Ask your school headmaster about the current class XI beneficiary list and distribution. The school verifies enrolment and eligible category; no universal direct online application is established."
+    ],
+    "ta": [
+      "11ஆம் வகுப்பு பதிவு, பள்ளி வகை, விடுதி விலக்கு மற்றும் விநியோகப் பட்டியல் குறித்து பள்ளி அலுவலகத்தில் உறுதி செய்யுங்கள். தனி குடிமக்கள் மனு அல்லது முழு ஆவணப் பட்டியல் இல்லை.",
+      "பள்ளித் தலைமையாசிரியரிடம் நடப்பு 11ஆம் வகுப்பு பயனாளிப் பட்டியல் மற்றும் விநியோகத்தை விசாரிக்கவும். பள்ளி சேர்க்கை/தகுதி சரிபார்க்கப்படும். நேரடி இணைய விண்ணப்பம் உறுதியாக இல்லை."
+    ],
+    "hi": [
+      "कक्षा XI नामांकन, स्कूल श्रेणी, छात्रावास अपवर्जन व वितरण सूची स्कूल कार्यालय से जाँचें। विभाग पृष्ठ नागरिक आवेदन या पूरी दस्तावेज़ सूची नहीं देता।",
+      "प्रधानाध्यापक से वर्तमान कक्षा XI लाभार्थी सूची और वितरण पूछें। स्कूल नामांकन/श्रेणी जाँचता है; सार्वभौमिक सीधा ऑनलाइन आवेदन स्थापित नहीं."
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-rural-girls-incentive"] = {
+  "sourceUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+  "documentsSourceUrl": "https://tenkasi.nic.in/department-of-backward-classes-and-most-backward-classes-and-minorities-welfare/",
+  "documentsSourceSection": "District scheme description",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Ask the school and District Backward Classes/MBC Welfare Office to confirm rural enrollment, category and current income proof. No full application document checklist or current window is specified in the linked scheme descriptions."
+    ],
+    "ta": [
+      "கிராமப்புற பள்ளிப் பதிவு, சமூகம், நடப்பு வருமான ஆதாரம் பள்ளி மற்றும் மாவட்ட BC/MBC அலுவலகத்தில் உறுதி செய்யவும். இணைத்த திட்ட விவரங்களில் முழு மனு ஆவணம்/நடப்பு காலம் இல்லை."
+    ],
+    "hi": [
+      "ग्रामीण नामांकन, समुदाय, वर्तमान आय प्रमाण स्कूल और जिला BC/MBC कार्यालय से जाँचें। संदर्भित कार्यक्रम विवरण में पूरी दस्तावेज़ सूची या वर्तमान अवधि नहीं।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask the school and District Backward Classes/MBC Welfare Office to confirm rural enrollment, category and current income proof. No full application document checklist or current window is specified in the linked scheme descriptions.",
+      "A parent/guardian should ask the school headmaster about the current incentive cycle, verify school location and class, and complete the school’s submission process."
+    ],
+    "ta": [
+      "கிராமப்புற பள்ளிப் பதிவு, சமூகம், நடப்பு வருமான ஆதாரம் பள்ளி மற்றும் மாவட்ட BC/MBC அலுவலகத்தில் உறுதி செய்யவும். இணைத்த திட்ட விவரங்களில் முழு மனு ஆவணம்/நடப்பு காலம் இல்லை.",
+      "பெற்றோர்/பாதுகாவலர் தலைமையாசிரியரிடம் நடப்பு ஆண்டு ஊக்கத்தொகை, பள்ளி இடம்/வகுப்பு சரிபார்த்து பள்ளி வழி சமர்ப்பிக்கவும்."
+    ],
+    "hi": [
+      "ग्रामीण नामांकन, समुदाय, वर्तमान आय प्रमाण स्कूल और जिला BC/MBC कार्यालय से जाँचें। संदर्भित कार्यक्रम विवरण में पूरी दस्तावेज़ सूची या वर्तमान अवधि नहीं।",
+      "अभिभावक प्रधानाध्यापक से वर्तमान प्रोत्साहन अवधि पूछें, स्कूल स्थान/कक्षा जाँचें और स्कूल की जमा प्रक्रिया पूरी करें."
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-yasasvi-prematric-girls"] = {
+  "sourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceUrl": "https://www.bcw.tn.gov.in/sub_page/8",
+  "documentsSourceSection": "BCW pre-matric eligibility and DBT",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Current page lists school class, community, parental income and bank deposit route but no full pre-matric document checklist; confirm current records through school/BC welfare office. Do not reuse a college UMIS checklist automatically."
+    ],
+    "ta": [
+      "பள்ளி வகுப்பு, சமூகம், பெற்றோர் வருமானம், வங்கிப் பதிவு வழி குறிப்பிடுகிறது; முழு பள்ளி ஆவணப் பட்டியல் இல்லை. பள்ளி/BC அலுவலகத்தில் உறுதி; கல்லூரி UMIS பட்டியலை இங்கு தானாகப் பயன்படுத்த வேண்டாம்."
+    ],
+    "hi": [
+      "वर्तमान पृष्ठ कक्षा, समुदाय, अभिभावक आय और बैंक जमा बताता है, पूरी पूर्व-मैट्रिक सूची नहीं। स्कूल/BC कार्यालय से जाँचें; कॉलेज UMIS सूची स्वतः न लगाएँ।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Ask the head of the government school or District BC Welfare Office for student registration and the current school application cycle. No dated current pre-matric deadline is stated on this page.",
+      "Ask school headteacher or district Backward Classes Welfare office about the current PM-YASASVI pre-matric application.",
+      "Confirm school and class eligibility, income, community and application deadline; follow the school’s official submission process."
+    ],
+    "ta": [
+      "பள்ளி தலைமையாசிரியர் அல்லது மாவட்ட BC அலுவலகத்தில் மாணவர் பதிவு, நடப்பு பள்ளி விண்ணப்ப காலம் கேளுங்கள். இப்பக்கத்தில் நடப்பு முன்மெட்ரிக் முடிவு தேதி இல்லை.",
+      "பள்ளித் தலைமையாசிரியர் அல்லது மாவட்ட பிற்படுத்தப்பட்டோர் நல அலுவலகத்தில் நடப்பு முன் மெட்ரிக் PM-YASASVI விண்ணப்பத்தை கேளுங்கள்.",
+      "பள்ளி, வகுப்பு, வருமானம், இனம் மற்றும் காலவரம்பை உறுதிசெய்து பள்ளியின் அரசு முறையில் விண்ணப்பிக்கவும்."
+    ],
+    "hi": [
+      "सरकारी स्कूल प्रधान या जिला BC कार्यालय से विद्यार्थी पंजीकरण व वर्तमान स्कूल अवधि पूछें। इस पृष्ठ पर वर्तमान पूर्व-मैट्रिक अंतिम तारीख नहीं।",
+      "विद्यालय प्रधानाचार्य या जिला पिछड़ा वर्ग कार्यालय से वर्तमान PM-YASASVI प्री-मैट्रिक आवेदन पूछें।",
+      "विद्यालय, कक्षा, आय, समुदाय व समय सीमा की पुष्टि करके आधिकारिक स्कूल प्रक्रिया अपनाएँ।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-mtc-free-student-pass"] = {
+  "sourceUrl": "https://mtcbus.tn.gov.in/Home/students/14",
+  "documentsSourceUrl": "https://mtcbus.tn.gov.in/asset/docs/schoolfreebuspass_instruction.pdf#page=1",
+  "documentsSourceSection": "MTC instructions to schools items 1–13",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "School-issued application form",
+      "Student photo as directed by the school",
+      "Residential address, PIN and nearest home/school bus stops",
+      "School head certification; institution submits electronic list and collects using delivery challan"
+    ],
+    "ta": [
+      "பள்ளி வழங்கும் விண்ணப்பப் படிவம்",
+      "பள்ளி அறிவுறுத்தும் மாணவர் படம்",
+      "முகவரி, PIN, வீடு/பள்ளிக்கு அருகிலுள்ள பேருந்து நிறுத்தம்",
+      "தலைமையாசிரியர் சான்று; பள்ளி மின்பட்டியல் சமர்ப்பித்து டெலிவரி சலான் வழி பெறும்"
+    ],
+    "hi": [
+      "स्कूल जारी आवेदन फॉर्म",
+      "स्कूल के निर्देश अनुसार फोटो",
+      "घर का पता, PIN, घर/स्कूल के निकट बस स्टॉप",
+      "स्कूल प्रधान सत्यापन; संस्था इलेक्ट्रॉनिक सूची और डिलीवरी चालान उपयोग करे"
+    ]
+  },
+  "apply": {
+    "en": [
+      "School-issued application, student photo, full address and nearest home/school bus stops; school head certifies, submits electronic list and collects with delivery challan. Confirm current photo method with school; the website describes school-based online photography.",
+      "Ask the institution pass-in-charge when the next issue cycle opens. School obtains MTC forms and the designated agency takes photographs and issues passes on campus. December 22 is outside the annual issue period listed by MTC.",
+      "Published issue period 15 June–30 November; validity 15 June–30 April. Ask school or MTC about a late issue or next cycle; do not claim late issue is assured."
+    ],
+    "ta": [
+      "பள்ளி வழங்கும் மனு, மாணவர் படம், முழு முகவரி, வீடு/பள்ளி அருகிலுள்ள பேருந்து நிறுத்தம்; தலைமையாசிரியர் உறுதி, மின்பட்டியல் சமர்ப்பிப்பு, டெலிவரி சலான் மூலம் அட்டை பெறுதல். நடப்பு புகைப்பட முறை பள்ளியில் உறுதி.",
+      "அடுத்த வழங்கல் காலத்தை நிறுவன பேருந்து அட்டை பொறுப்பாளரிடம் கேளுங்கள். பள்ளி MTC படிவம் பெற்று முகமை பள்ளியிலேயே புகைப்படம் எடுத்து அட்டை வழங்கும். டிசம்பர் 22 அறிவிக்கப்பட்ட வழங்கல் காலத்துக்கு வெளியே உள்ளது.",
+      "அட்டை வழங்கும் காலம் ஜூன்15–நவம்பர்30; செல்லுபடி ஜூன்15–ஏப்ரல்30. தாமதம்/அடுத்த காலம் பள்ளி அல்லது MTCயில் உறுதி; தாமத அட்டை உறுதி அல்ல."
+    ],
+    "hi": [
+      "स्कूल का आवेदन, विद्यार्थी फोटो, पूरा पता, घर/स्कूल के निकट बस स्टॉप; प्रधान प्रमाणित कर इलेक्ट्रॉनिक सूची जमा, डिलीवरी चालान से पास लेते हैं। वर्तमान फोटो प्रक्रिया स्कूल से जाँचें।",
+      "अगली जारी अवधि संस्थान के पास प्रभारी से पूछें। स्कूल MTC फॉर्म लेता है और एजेंसी कैंपस में फोटो लेकर पास देती है। 22 दिसंबर सूचीबद्ध वार्षिक जारी अवधि के बाहर है.",
+      "जारी अवधि 15 जून–30 नवंबर; वैधता 15 जून–30 अप्रैल। देर या अगले चक्र के लिए स्कूल/MTC से पूछें, देर से जारी होने की गारंटी नहीं।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-mtc-college-concession"] = {
+  "sourceUrl": "https://mtcbus.tn.gov.in/Home/students/14",
+  "documentsSourceUrl": "https://mtcbus.tn.gov.in/Home/students/14",
+  "documentsSourceSection": "MTC registration and ID",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Use the institution’s concession application and student ID for renewals. If ID is lost or address changes, contact the college concession officer. No complete extra certificate checklist on the public page."
+    ],
+    "ta": [
+      "கல்லூரி சலுகை மனு, புதுப்பிப்புக்கு மாணவர் அடையாள அட்டை. அட்டை தொலைந்தால்/முகவரி மாறினால் பொறுப்பாளரிடம். கூடுதல் சான்றுகளின் முழுப் பட்டியல் இல்லை."
+    ],
+    "hi": [
+      "संस्था रियायत आवेदन और नवीनीकरण हेतु छात्र ID। ID खोने या पता बदलने पर कॉलेज अधिकारी से संपर्क। अतिरिक्त प्रमाणों की पूर्ण सूची नहीं।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Institution handles application, registration and first monthly Point-to-Point card; later monthly cards are issued directly at MTC sales counters. Follow renewal date printed on student ID card.",
+      "Obtain the first-month application and registration through the educational institution. Renew subsequent point-to-point cards directly at MTC sales counters on the dates shown on your student ID card."
+    ],
+    "ta": [
+      "முதல் மாத விண்ணப்பம், பதிவு, Point-to-Point அட்டை கல்வி நிறுவனம் வழியாக; பிற மாத அட்டைகள் MTC விற்பனை நிலையத்தில். மாணவர் அட்டையில் உள்ள புதுப்பிப்பு தேதி பின்பற்றவும்.",
+      "முதல் மாத விண்ணப்பம்/பதிவை கல்வி நிறுவனம் மூலம் பெறுங்கள். மாணவர் அடையாள அட்டையில் உள்ள தேதிப்படி அடுத்தடுத்த மாத MTC விற்பனை மையத்தில் புதுப்பிக்கவும்."
+    ],
+    "hi": [
+      "प्रथम माह आवेदन, पंजीकरण व पॉइंट-टू-पॉइंट कार्ड संस्था से; बाद के महीने कार्ड MTC बिक्री काउंटर से। छात्र ID पर मुद्रित नवीनीकरण तारीख देखें।",
+      "पहले माह का आवेदन/पंजीकरण संस्थान से लें। बाद के कार्ड MTC बिक्री काउंटर पर छात्र आईडी में दी गई तारीखों पर नवीनीकृत करें."
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-govt-polytechnic-waiver"] = {
+  "sourceUrl": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+  "documentsSourceUrl": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+  "documentsSourceSection": "DoTE source scope",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "DoTE welfare page does not publish a complete separate waiver application checklist. Ask college about course enrollment/ID, fee record and bus-pass requirements. Do not reuse income/community proof from unrelated post-matric scholarship."
+    ],
+    "ta": [
+      "DoTE பக்கம் தனி கட்டண விலக்கு முழு ஆவணப் பட்டியல் தரவில்லை. கல்லூரியில் படிப்பு பதிவு/ID, கட்டணப் பதிவு, பேருந்து அட்டைத் தேவை குறித்து கேளுங்கள். வேறு உதவித்தொகை வருமான/சமூகச் சான்றை இங்கு ஊகிக்க வேண்டாம்."
+    ],
+    "hi": [
+      "DoTE पृष्ठ अलग शुल्क छूट की पूरी आवेदन सूची नहीं देता। कॉलेज से नामांकन/ID, शुल्क रिकॉर्ड और बस पास आवश्यकताएँ पूछें। असंबंधित छात्रवृत्ति के आय/समुदाय प्रमाण न मानें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Confirm government college enrollment using the official DoTE college directory, then ask the college office to apply the tuition waiver and arrange bus pass. No universal citizen portal deadline specified for this support.",
+      "Contact your government polytechnic accounts/student welfare office to confirm the waiver on your fee assessment and register for the institution’s bus pass procedure."
+    ],
+    "ta": [
+      "DoTE அரசு கல்லூரிப் பட்டியலில் பதிவை உறுதி செய்து கட்டண விலக்கு, பேருந்து அட்டை ஏற்பாடு கல்லூரி அலுவலகத்தில் கேளுங்கள். பொதுவான குடிமக்கள் தள விண்ணப்ப முடிவு தேதி இல்லை.",
+      "அரசு பாலிடெக்னிக் கணக்கு/மாணவர் நல அலுவலகத்தில் கட்டண விலக்கை உறுதி செய்து கல்லூரி வழி பேருந்து அட்டைக்குப் பதிவு செய்யவும்."
+    ],
+    "hi": [
+      "आधिकारिक DoTE कॉलेज सूची में सरकारी संस्थान की पुष्टि कर शुल्क छूट और बस पास कॉलेज कार्यालय से लें। इसके लिए सार्वभौमिक नागरिक पोर्टल की अंतिम तारीख नहीं।",
+      "सरकारी पॉलिटेक्निक के लेखा/छात्र कल्याण कार्यालय से शुल्क माफी पुष्टि करें और संस्थान बस पास प्रक्रिया में पंजीकरण कराएँ."
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-career-study-circle"] = {
+  "sourceUrl": "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+  "documentsSourceUrl": "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+  "documentsSourceSection": "Current official candidate registration form; district coaching checklist partial",
+  "documentsChecked": "2026-12-29",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Official candidate registration: personal details and educational qualification",
+      "Mobile, email, district/address/PIN and username/password (government portal only)",
+      "Optional: Aadhaar, ration card and employment registration number; no universal document uploads shown",
+      "Confirm district-specific coaching documents with that office"
+    ],
+    "ta": [
+      "அரசு விண்ணப்பதாரர் பதிவு: தனிப்பட்ட விவரம், கல்வித் தகுதி",
+      "கைபேசி, மின்னஞ்சல், மாவட்டம்/முகவரி/PIN, பயனர் பெயர்/கடவுச்சொல் (அரசு தளத்தில் மட்டும்)",
+      "விருப்பம்: ஆதார், குடும்ப அட்டை, வேலைவாய்ப்புப் பதிவு எண்; பொதுவான ஆவணப் பதிவேற்றம் காட்டவில்லை",
+      "மாவட்ட பயிற்சி ஆவணங்களை அலுவலகத்தில் உறுதி"
+    ],
+    "hi": [
+      "सरकारी उम्मीदवार पंजीकरण: व्यक्तिगत विवरण, शैक्षिक योग्यता",
+      "मोबाइल, ईमेल, जिला/पता/PIN, यूज़रनाम/पासवर्ड (केवल सरकारी पोर्टल)",
+      "वैकल्पिक: आधार, राशन, रोजगार पंजीकरण नंबर; सार्वभौमिक अपलोड नहीं दिखा",
+      "जिला कोचिंग दस्तावेज कार्यालय से जाँचें"
+    ]
+  },
+  "apply": {
+    "en": [
+      "Open Register as Candidate, complete the official form and choose one training category including competitive-exam coaching. Training preference can be changed after login. Existing registrants sign in; district in-person classes may require separate enrollment.",
+      "Register on the official virtual-learning portal and choose a competitive exam coaching category.",
+      "Use available Tamil/English study materials and mock tests; ask your district employment centre about current in-person classes."
+    ],
+    "ta": [
+      "Register as Candidate திறந்து அரசு படிவத்தைப் பூர்த்தி செய்து போட்டித்தேர்வு பயிற்சி உள்ளிட்ட ஒரு வகையைத் தேர்வு. உள்நுழைந்தபின் விருப்பத்தை மாற்றலாம். ஏற்கெனவே பதிவாளர் உள்நுழையவும்; மாவட்ட நேரடி வகுப்புக்கு தனிப்பதிவு இருக்கலாம்.",
+      "அரசு மெய்நிகர் கற்றல் தளத்தில் பதிவு செய்து போட்டித்தேர்வு பயிற்சிப் பிரிவைத் தேர்வு செய்யவும்.",
+      "தமிழ்/ஆங்கிலப் பாடக்குறிப்புகள், மாதிரித் தேர்வுகளைப் பயன்படுத்துங்கள்; நேரடி பயிற்சியை மாவட்ட வேலைவாய்ப்பு மையத்தில் கேளுங்கள்."
+    ],
+    "hi": [
+      "Register as Candidate खोलें, सरकारी फॉर्म भरें, प्रतियोगी परीक्षा समेत एक प्रशिक्षण श्रेणी चुनें। लॉगिन बाद पसंद बदल सकते हैं। मौजूदा पंजीकृत लॉगिन करें; जिला प्रत्यक्ष कक्षा अलग नामांकन माँग सकती है।",
+      "सरकारी वर्चुअल लर्निंग पोर्टल पर पंजीकरण कर प्रतियोगी परीक्षा श्रेणी चुनें।",
+      "तमिल/अंग्रेजी अध्ययन सामग्री व मॉक टेस्ट लें; जिला रोजगार केंद्र से वर्तमान कक्षाएँ पूछें।"
+    ]
+  }
+};
+
+SCHEME_GUIDES["tn-iniya-illam"].apply = {
+  "en": [
+    "Follow the scheme’s official application route, complete KYC and requested fields, then submit on the government portal. Application number arrives by SMS and can be used for status. The reviewed page describes a link but no direct application control was visible; confirm the link with district office.",
+    "Confirm district intake on the department page.",
+    "Register family on the official scheme portal; submit community certificate, income certificate and e-patta details for housing consideration.",
+    "The detailed directorate page plans 5,000 concrete houses in 2026–27; one family registration obtains a family identification number, then community/income certificates and e-Patta details are uploaded. Do this only on the official government service; do not assume an individual grant amount."
+  ],
+  "ta": [
+    "அரசு விண்ணப்ப வழியில் KYC மற்றும் தேவையான விவரங்களைப் பூர்த்தி செய்து சமர்ப்பிக்கவும். SMS மூலம் விண்ணப்ப எண்; நிலை அறிய பயன்படுத்தலாம். ஆய்வு பக்கம் இணைப்பைச் சொல்கிறது ஆனால் நேரடி உரிய இணைப்பு தெரியவில்லை; மாவட்ட அலுவலகத்தில் உறுதி செய்யுங்கள்.",
+    "துறைத் தளத்தில் மாவட்ட விண்ணப்ப நிலை கேளுங்கள்.",
+    "அரசுத் திட்டத் தளத்தில் குடும்பத்தைப் பதிவு செய்து சமூக, வருமானச் சான்று மற்றும் மின் பட்டா விவரங்களைச் சமர்ப்பிக்கவும்.",
+    "விரிவான பக்கத்தில் 2026–27ல் 5,000 கான்கிரீட் வீடுகள் திட்டமிடல்; ஒருமுறை குடும்பப் பதிவு மூலம் குடும்ப அடையாள எண், பின் சாதி/வருமானச் சான்று, மின் பட்டா விவரம் பதிவேற்றம். அரசு தளத்தில் மட்டும்; தனிநபர் மானியத் தொகையை ஊகிக்க வேண்டாம்."
+  ],
+  "hi": [
+    "सरकारी आवेदन मार्ग पर KYC व माँगे गए विवरण भरकर जमा करें। SMS में आवेदन नंबर, उससे स्थिति देखें। समीक्षा पृष्ठ लिंक बताता है पर सीधा नियंत्रण नहीं दिखा; जिला कार्यालय से पुष्टि करें।",
+    "विभाग पृष्ठ पर जिले का आवेदन समय जाँचें।",
+    "आधिकारिक पोर्टल पर परिवार पंजीकरण करें, समुदाय, आय प्रमाण और ई-पट्टा विवरण जमा करें।",
+    "विस्तृत पृष्ठ 2026–27 में 5,000 पक्के घर की योजना बताता है; एक बार परिवार पंजीकरण से परिवार ID, फिर समुदाय/आय प्रमाण व ई-पट्टा विवरण अपलोड। केवल सरकारी सेवा पर; व्यक्तिगत अनुदान राशि न मानें।"
+  ]
+};

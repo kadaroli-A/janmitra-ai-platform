@@ -401,3 +401,28 @@ test('housing and marriage pathways distinguish titles, contacts, documents, dea
  assert.match(read('SCHEME_GUIDES["tn-intercaste-marriage"].apply.en.join(" ")'),/two years from marriage/);
  assert.match(read('SCHEME_GUIDES["tn-girl-child-protection"].documents.en.join(" ")'),/Sterilisation/);
 });
+
+test('education and transport retrieval distinguishes closed intake, fee receipts and exact pass requirements',()=>{
+ const ids=['tn-bc-premier-institution','tn-tholkudi-fellowship','tn-free-bicycle','tn-rural-girls-incentive','tn-yasasvi-prematric-girls','tn-mtc-free-student-pass','tn-mtc-college-concession','tn-govt-polytechnic-waiver'];
+ for(const id of ids){
+  const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.ok(rows.length>=4,id);assert.ok(rows.some(x=>x.url===g.documentsSourceUrl&&x.topics.includes('documents')),id);
+  assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),true);
+ }
+ assert.match(read('VERIFIED_SCHEMES["tn-bc-premier-institution"].description.en'),/30 Nov 2026 have passed.*15 Jan 2027/);
+ assert.match(read('SCHEME_GUIDES["tn-bc-premier-institution"].documents.en.join(" ")'),/2021–22.*2026–27/);
+ assert.match(read('VERIFIED_SCHEMES["tn-rural-girls-incentive"].description.en'),/₹72,000 to ₹1 lakh/);
+ assert.match(read('SCHEME_GUIDES["tn-mtc-free-student-pass"].documents.en.join(" ")'),/bus stops/);
+ assert.match(read('VERIFIED_SCHEMES["tn-mtc-college-concession"].description.en'),/1st–13th/);
+ assert.equal(read('SCHEME_GUIDES["tn-tholkudi-fellowship"].documentEvidence'),'partial');
+});
+
+test('career study circle has an authentic tutorial and optional identity fields remain optional',()=>{
+ const id='tn-career-study-circle';
+ const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
+ assert.equal(rows.length,5);
+ assert.match(read('SCHEME_GUIDES["tn-career-study-circle"].documents.en.join(" ")'),/Optional: Aadhaar, ration card and employment registration/);
+ assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["tn-career-study-circle"][0].id'),'OM-hMp2dzeA');
+ assert.match(read('VERIFIED_SCHEMES["tn-iniya-illam"].description.en'),/must not have already benefited from another house-construction scheme/);
+});
