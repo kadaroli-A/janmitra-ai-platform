@@ -305,3 +305,14 @@ test('eight business, artisan, SHG and agricultural programmes have separate off
  assert.equal(read('VERIFIED_SCHEMES["tn-mannin-magal"].browseOnly'),true);
  assert.equal(read('VERIFIED_SCHEMES["tn-mannin-magal"].criteria.gender'),undefined);
 });
+
+test('all evidence topics are canonical and benefit-only facts are retrievable',()=>{
+ const canonical=['age','eligibility','income','fee','status','benefit','documents','apply'];
+ const topics=read('JANMITRA_OFFICIAL_EVIDENCE.flatMap(r=>r.topics)');
+ assert.ok(topics.every(t=>canonical.includes(t)));
+ for(const id of ['needs-project','aabcs-caps','kkt-loan','tab-ils-loan','mannin-subsidy']){
+  const row=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==='+JSON.stringify(id)+')');
+  assert.ok(row.topics.includes('benefit'),id);
+  assert.equal(read('RecommendationRetrieval.evidenceFor({passages:[JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==='+JSON.stringify(id)+')]},{},"en").length'),1,id);
+ }
+});

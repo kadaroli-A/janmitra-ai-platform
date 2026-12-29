@@ -68,3 +68,15 @@ class RecommendationRagTests(unittest.TestCase):
                 local.return_value=bad
                 fallback=self.client.post("/recommendation-evidence",json=self.q,headers={"Authorization":"Bearer local-test-only"}).json()
                 self.assertEqual(fallback["mode"],"retrieval")
+
+    def test_canonical_benefit_and_deadline_evidence(self):
+        from backend.evidence import EvidenceQuery, retrieve, index
+        allowed = {"age","eligibility","income","fee","status","benefit","documents","apply"}
+        self.assertTrue(all(set(row["topics"]) <= allowed for row in index()))
+        for lang in ("en","ta","hi"):
+            for ident in ("tn-needs","tn-aabcs","tn-kalaignar-kaivinai","tn-tabcedco-individual","tn-mannin-magal"):
+                rows=retrieve(EvidenceQuery(scheme_id=ident,topic="benefit",language=lang))
+                self.assertTrue(rows, (ident,lang))
+                self.assertTrue(all(row["text"] and row["source_url"] for row in rows))
+            rows=retrieve(EvidenceQuery(scheme_id="pm-matru-vandana",topic="status",language=lang))
+            self.assertTrue(any(row["id"]=="pmmvy-deadline" for row in rows))

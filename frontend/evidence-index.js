@@ -3241,8 +3241,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "pmay",
     "id": "pmay-u2-exclusions",
     "topics": [
-      "eligibility",
-      "exclusions"
+      "eligibility"
     ],
     "url": "https://pmay-urban.gov.in/uploads/guidelines/66ebafc0d7996-Operational-Guidelines-of-PMAY-U-2.pdf#page=17",
     "section": "Section 3.2, 3.5, 3.7",
@@ -3302,7 +3301,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "pmjdy",
     "id": "jdy-facilities",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://www.pmjdy.gov.in/scheme",
     "section": "Benefits",
@@ -3457,7 +3456,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "vetri-magalir-goats",
     "id": "vetri-goat-benefit",
     "topics": [
-      "benefits",
+      "benefit",
       "age"
     ],
     "url": "https://tnahschemes.tn.gov.in/",
@@ -3489,7 +3488,6 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "id": "vetri-goat-assets",
     "topics": [
       "eligibility",
-      "exclusions",
       "income"
     ],
     "url": "https://tnahschemes.tn.gov.in/",
@@ -3535,7 +3533,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-free-milch-cow",
     "id": "milch-cow-benefit",
     "topics": [
-      "benefits",
+      "benefit",
       "age",
       "eligibility"
     ],
@@ -3568,8 +3566,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "id": "milch-cow-assets",
     "topics": [
       "eligibility",
-      "income",
-      "exclusions"
+      "income"
     ],
     "url": "https://tnahschemes.tn.gov.in/",
     "section": "Cow Eligibility Criteria modal",
@@ -3678,7 +3675,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "vb-g-ram-g",
     "id": "vbgramg-benefit",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511&lang=1&reg=6",
     "section": "FAQs employment guarantee",
@@ -3723,7 +3720,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "vb-g-ram-g",
     "id": "vbgramg-wages",
     "topics": [
-      "benefits",
+      "benefit",
       "apply"
     ],
     "url": "https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511&lang=1&reg=6",
@@ -3740,7 +3737,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "vetri-magalir-goats",
     "id": "vetri-goat-district-window",
     "topics": [
-      "benefits",
+      "benefit",
       "apply"
     ],
     "url": "https://chengalpattu.nic.in/animal-husbandry-and-veterinary-services/",
@@ -3756,7 +3753,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-free-milch-cow",
     "id": "milch-cow-district-window",
     "topics": [
-      "benefits",
+      "benefit",
       "apply"
     ],
     "url": "https://chengalpattu.nic.in/animal-husbandry-and-veterinary-services/",
@@ -3790,7 +3787,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "id": "surya-archiving",
     "topics": [
       "apply",
-      "exclusions"
+      "eligibility"
     ],
     "url": "https://mnre.gov.in/static/uploads/2026/12/489e528f9cdb91c1248287fe7312fee4.pdf#page=5",
     "section": "23 November 2026 OM summarized in MNRE updates",
@@ -3835,7 +3832,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "pm-surya-ghar",
     "id": "surya-standard-cfa",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf#page=9",
     "section": "Standard household central assistance",
@@ -3880,7 +3877,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-solar-pumpset",
     "id": "tn-solar-pump-budget",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=56",
     "section": "2026–27 agriculture budget §49",
@@ -3895,7 +3892,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-solar-pumpset",
     "id": "tn-solar-pump-rates",
     "topics": [
-      "benefits",
+      "benefit",
       "eligibility"
     ],
     "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=184",
@@ -3911,8 +3908,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-solar-pumpset",
     "id": "tn-solar-pump-water",
     "topics": [
-      "eligibility",
-      "exclusions"
+      "eligibility"
     ],
     "url": "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=184",
     "section": "Scheme 21 eligibility and project area",
@@ -3959,7 +3955,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "od-subhadra",
     "id": "subhadra-benefit",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://wcd.odisha.gov.in/sites/default/files/2024-08/SUBHADRA%20Guideline-Eng_1.pdf#page=3",
     "section": "Guideline §3",
@@ -3991,8 +3987,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "od-subhadra",
     "id": "subhadra-exclusion",
     "topics": [
-      "eligibility",
-      "exclusions"
+      "eligibility"
     ],
     "url": "https://wcd.odisha.gov.in/sites/default/files/2024-08/SUBHADRA%20Guideline-Eng_1.pdf#page=4",
     "section": "Guideline §5.2",
@@ -4054,7 +4049,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "wb-kanyashree",
     "id": "kanyashree-k1",
     "topics": [
-      "benefits",
+      "benefit",
       "age",
       "eligibility"
     ],
@@ -4071,7 +4066,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "wb-kanyashree",
     "id": "kanyashree-k2",
     "topics": [
-      "benefits",
+      "benefit",
       "age",
       "eligibility"
     ],
@@ -4150,7 +4145,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "assam-orunodoi",
     "id": "orunodoi-entitlement",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=4",
     "section": "2024 notification §4.1",
@@ -4197,7 +4192,6 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "assam-orunodoi",
     "id": "orunodoi-exclusions",
     "topics": [
-      "exclusions",
       "eligibility"
     ],
     "url": "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=3",
@@ -4246,7 +4240,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "vetri-laptop",
     "id": "vetri-laptop-rollout",
     "topics": [
-      "benefits",
+      "benefit",
       "status"
     ],
     "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=1",
@@ -4262,8 +4256,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "vetri-laptop",
     "id": "vetri-laptop-first-second",
     "topics": [
-      "eligibility",
-      "education"
+      "eligibility"
     ],
     "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=1",
     "section": "Release 1008 first/second year",
@@ -4278,8 +4271,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "vetri-laptop",
     "id": "vetri-laptop-third-fourth",
     "topics": [
-      "eligibility",
-      "exclusions"
+      "eligibility"
     ],
     "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=1",
     "section": "Release 1008 professional courses",
@@ -4294,7 +4286,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "vetri-laptop",
     "id": "vetri-laptop-device",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf#page=2",
     "section": "Release 1008 engineering specification",
@@ -4356,7 +4348,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "pm-viksit-bharat-rozgar",
     "id": "pmvbry-instalments",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=11",
     "section": "Guidelines §6.1.1",
@@ -4403,8 +4395,8 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "pm-viksit-bharat-rozgar",
     "id": "pmvbry-employer",
     "topics": [
-      "benefits",
-      "exclusions"
+      "benefit",
+      "eligibility"
     ],
     "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf#page=12",
     "section": "Guidelines §6.2",
@@ -4481,7 +4473,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "pm-matru-vandana",
     "id": "pmmvy-benefit",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://wcd.gov.in/documents/uploaded/231220261136_Rkguye.pdf#page=27",
     "section": "2025–26 annual report §2.51–2.52",
@@ -4513,8 +4505,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "id": "pmmvy-exclusions",
     "topics": [
       "age",
-      "eligibility",
-      "exclusions"
+      "eligibility"
     ],
     "url": "https://wcd.gov.in/documents/uploaded/231220261136_Rkguye.pdf#page=27",
     "section": "Annual report §2.54",
@@ -4560,9 +4551,8 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "pm-matru-vandana",
     "id": "pmmvy-deadline",
     "topics": [
-      "deadline",
-      "apply",
-      "status"
+      "status",
+      "apply"
     ],
     "url": "https://wcd.gov.in/documents/uploaded/231220261136_Rkguye.pdf#page=27",
     "section": "Annual report §§2.55–2.58",
@@ -4593,7 +4583,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-ignwps",
     "id": "tn-ignwps-benefit",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://cra.tn.gov.in/about_schemes_t.php",
     "section": "Central/state contribution row 3",
@@ -4640,7 +4630,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-igndaps",
     "id": "tn-igndaps-benefit",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://cra.tn.gov.in/about_schemes_t.php",
     "section": "Central/state contribution row 2",
@@ -4687,7 +4677,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-uzhavar-old-age-pension",
     "id": "uzhavar-oap-benefit",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://cra.tn.gov.in/about_schemes_t.php",
     "section": "State contribution row 6",
@@ -4752,7 +4742,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-needs",
     "id": "needs-project",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://erode.nic.in/district-industries-centre/",
     "section": "DIC NEEDS finance",
@@ -4829,7 +4819,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-aabcs",
     "id": "aabcs-caps",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://erode.nic.in/district-industries-centre/",
     "section": "Erode DIC AABCS sector caps",
@@ -4844,7 +4834,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-aabcs",
     "id": "aabcs-interest",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://chengalpattu.nic.in/annal-ambedkar-business-champions-scheme/",
     "section": "Chengalpattu financing conditions",
@@ -4906,7 +4896,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-kalaignar-kaivinai",
     "id": "kkt-loan",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://erode.nic.in/district-industries-centre/",
     "section": "Erode KKT financial assistance",
@@ -4968,7 +4958,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-tabcedco-individual",
     "id": "tab-ils-loan",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/ILS",
     "section": "ILS finance",
@@ -5061,7 +5051,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-tabcedco-group",
     "id": "tab-gls-caps",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/GLS",
     "section": "GLS loan terms; compare FAQ 18",
@@ -5082,7 +5072,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "section": "Loan documents and GLS grading",
     "checked": "2026-12-29",
     "summary": {
-      "en": "Member Aadhaar/PAN/community/income/nativity/family card/photo, group project and GST quotations; group membership and grading verification required. Exact group form and bank security documents confirm with district.",
+      "en": "Member Aadhaar/PAN/community/income/nativity/family card/photo, group project and vendor quotations; group membership and grading verification required. Exact group form and bank security documents confirm with district.",
       "ta": "உறுப்பினர் ஆதார்/PAN/சமூக/வருமான/பூர்வீகம்/குடும்ப அட்டை/படம், குழு திட்டம்/விலைப்புள்ளி; உறுப்பினர்/தரமதிப்பீடு உறுதி. குழு படிவம், வங்கி பிணை மாவட்டத்தில் உறுதி.",
       "hi": "सदस्य आधार/PAN/समुदाय/आय/निवास/परिवार कार्ड/फोटो, समूह परियोजना/कोटेशन; सदस्यता व ग्रेडिंग जाँच। समूह फॉर्म व बैंक सुरक्षा जिला से पूछें।"
     }
@@ -5123,7 +5113,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-tabcedco-milch",
     "id": "tab-milk-loan",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH",
     "section": "Milch loan finance",
@@ -5185,7 +5175,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "scheme": "tn-vetri-thozhil-munaivor",
     "id": "vetri-enterprise-benefit",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://tiruvallur.nic.in/departments/tahdco/",
     "section": "TAHDCO Vetri subsidy",
@@ -5249,7 +5239,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "checked": "2026-12-29",
     "id": "mannin-subsidy",
     "topics": [
-      "benefits"
+      "benefit"
     ],
     "url": "https://tahdco.com/assets/documents/goforms/mannin-magal.pdf#page=3",
     "section": "GO Ms 80 Annex conditions",
@@ -5264,8 +5254,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "checked": "2026-12-29",
     "id": "mannin-land",
     "topics": [
-      "eligibility",
-      "exclusions"
+      "eligibility"
     ],
     "url": "https://tahdco.com/assets/documents/goforms/mannin-magal.pdf#page=3",
     "section": "GO Ms 80 Annex land conditions",
@@ -5298,7 +5287,7 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "id": "mannin-budget",
     "topics": [
       "status",
-      "benefits"
+      "benefit"
     ],
     "url": "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=106",
     "section": "Social Justice 2026–27 policy note p101",
