@@ -192,4 +192,28 @@ with sync_playwright() as p:
     assert seen==set(answers)
     assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
     assert page.evaluate("analysisResults") is None
-    b.close();print("PASS handloom family pension: deceased member facts and nominee; no nominee age gate or approval claim")
+    page.close();print("PASS handloom family pension: deceased member facts and nominee; no nominee age gate or approval claim")
+    page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+    page.goto(BASE,wait_until="domcontentloaded")
+    page.locator("#home-official-scheme > details > summary").click()
+    cat=page.locator("#local-scheme-catalog")
+    cat.locator("input[type=search]").fill("Construction Workers Board Family Pension")
+    assert cat.locator(".catalog-card").count()==1
+    cat.locator(".catalog-application-guide > summary").click()
+    cat.locator(".scheme-specific-check-button").click()
+    dlg=page.locator("#scheme-specific-check[open]")
+    answers={"state":"Tamil Nadu","scopeBoardConstructionSpouse":"yes","scopeBoardOtherGovtPension":"yes"}
+    for _ in range(len(answers)):
+        field=dlg.locator(".scheme-check-question").get_attribute("data-field")
+        assert field in answers,field
+        dlg.locator("#scheme-check-answer").select_option(answers[field]);dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+    dlg.locator(".scheme-check-reset").click();answers["scopeBoardOtherGovtPension"]="no"
+    for _ in range(len(answers)):
+        field=dlg.locator(".scheme-check-question").get_attribute("data-field")
+        assert field in answers,field
+        dlg.locator("#scheme-check-answer").select_option(answers[field]);dlg.locator(".scheme-check-confirm").click()
+    assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="official"
+    assert page.evaluate("analysisResults") is None
+    b.close();print("PASS construction board family pension: spouse only and other pension excluded; no official approval")

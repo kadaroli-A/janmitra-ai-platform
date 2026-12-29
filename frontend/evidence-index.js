@@ -10441,5 +10441,50 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "BC/MBC/DNC, UMIS ID, ஆதார் வங்கி, பொருந்தும் நிறுவனம்/படிப்பு; பெற்றோர் வருமானம், முதல் பட்டதாரி அல்லாத/பிற படிப்புப் பிரிவு உறுதி. முழுப் பட்டியல் இங்கு இல்லை.",
       "hi": "BC/MBC/DNC, UMIS ID और आधार बैंक, पात्र संस्था व पाठ्यक्रम; अभिभावक आय तथा लागू गैर-प्रथम स्नातक/अन्य पाठ्यक्रम वर्ग जाँचें। पूरी सूची यहाँ नहीं।"
     }
+  },
+  {
+    "scheme": "tn-uwwb-maternity",
+    "id": "board-maternity-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 5",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Registered female worker only, first or second child condition; first instalment months 7–9, second 2–5 months after birth, pregnancy loss uses prescribed medical certificate. Confirm applicable period with board.",
+      "ta": "பதிவு பெற்ற பெண் தொழிலாளர் மட்டும், முதல் அல்லது இரண்டாம் குழந்தை; கர்ப்பம் 7–9 மாதம் முதல் தவணை, பிறப்புக்குப் பின் 2–5 மாதம் இரண்டாம்; கர்ப்ப இழப்புக்கு உரிய மருத்துவச் சான்று. காலம் வாரியம் உறுதி.",
+      "hi": "केवल पंजीकृत महिला श्रमिक, पहला/दूसरा बच्चा; पहली किस्त गर्भ 7–9 माह, दूसरी जन्म के 2–5 माह बाद, गर्भ हानि में निर्धारित चिकित्सा प्रमाण। समय बोर्ड से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-family-pension",
+    "id": "board-family-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 8",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Only surviving spouse of a deceased Construction Workers Welfare Board pensioner, not already receiving any government pension, may submit Form CCC. Verify pensioner order and relationship.",
+      "ta": "இறந்த கட்டுமான வாரிய ஓய்வூதியதாரரின் உயிருடன் உள்ள துணைவர் மட்டும், வேறு அரசு ஓய்வூதியம் பெறாமல் CCC படிவம். ஓய்வூதிய ஆணை, உறவு உறுதி.",
+      "hi": "मृत निर्माण बोर्ड पेंशनर का जीवित जीवनसाथी ही, अन्य सरकारी पेंशन नहीं, फॉर्म CCC दे सकता है। पेंशन आदेश व संबंध जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-uwwb-funeral",
+    "id": "board-funeral-screen",
+    "topics": [
+      "eligibility"
+    ],
+    "url": "https://tnuwwb.tn.gov.in/claims/login",
+    "section": "SOP 9",
+    "checked": "2026-12-29",
+    "summary": {
+      "en": "Registered deceased worker, nominee/legal heir or guardian for minor, natural-death/funeral claim; official board and cause/date verification required. Do not request private death details on JanMitra.",
+      "ta": "பதிவு பெற்ற இறந்த தொழிலாளர், நியமனதாரர் அல்லது வாரிசு அல்லது சிறுவர் பாதுகாவலர், இயற்கை மரணம் அல்லது ஈமச்சடங்கு; வாரியமும் தேதி/காரணமும் அரசு உறுதி. JanMitraவில் தனிப்பட்ட இறப்பு விவரம் கேட்க வேண்டாம்.",
+      "hi": "पंजीकृत मृत श्रमिक, नामित व्यक्ति या उत्तराधिकारी या नाबालिग संरक्षक, प्राकृतिक मृत्यु या अंत्येष्टि दावा; बोर्ड व कारण/तारीख सरकारी जाँच। JanMitra में निजी मृत्यु विवरण न दें।"
+    }
   }
 ];

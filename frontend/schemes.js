@@ -2617,3 +2617,115 @@ Object.assign(SCOPED_RULE_SCHEMES,{
   }
 });
 for(const [id,criteria] of Object.entries({"tn-uzhavar-incapacity": {"state": "tamil_nadu", "minAge": 18, "maxAge": 65}, "tn-uzhavar-dependent-education": {"state": "tamil_nadu"}, "tn-adw-funeral": {"state": "tamil_nadu", "maxAnnualIncome": 72000}, "tn-handloom-family-pension": {"state": "tamil_nadu"}, "tn-mgr-handloom-scholarship": {"state": "tamil_nadu"}, "tn-yasasvi-prematric-girls": {"state": "tamil_nadu", "gender": "female"}})){const s=VERIFIED_SCHEMES[id];Object.assign(s,{criteria,browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}
+
+// Board claim screening; no automatic approval.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeBoardMaternityChild": {
+    "label": {
+      "en": "First or second child condition",
+      "ta": "முதல் அல்லது இரண்டாம் குழந்தை நிபந்தனை",
+      "hi": "पहले या दूसरे बच्चे की शर्त"
+    },
+    "q": {
+      "en": "Is this a claim for your first or second child, or a pregnancy-loss claim before having two children?",
+      "ta": "இது முதல் அல்லது இரண்டாம் குழந்தைக்கான கோரிக்கையா, அல்லது இரண்டு குழந்தைகள் பெறுவதற்கு முன் ஏற்பட்ட கர்ப்ப இழப்புக்கான கோரிக்கையா?",
+      "hi": "क्या यह पहले या दूसरे बच्चे का दावा है, या दो बच्चे होने से पहले गर्भ हानि का दावा है?"
+    },
+    "scoped": true
+  },
+  "scopeBoardMaternityWindow": {
+    "label": {
+      "en": "Correct claim stage",
+      "ta": "சரியான கோரிக்கை நிலை",
+      "hi": "सही दावा चरण"
+    },
+    "q": {
+      "en": "Are you applying for the first instalment in pregnancy months 7 to 9, the second 2 to 5 months after birth, or a pregnancy-loss route confirmed by the board?",
+      "ta": "கர்ப்பத்தின் 7 முதல் 9 மாதத்தில் முதல் தவணை, பிறப்புக்குப் பின் 2 முதல் 5 மாதத்தில் இரண்டாம் தவணை அல்லது வாரியம் உறுதிசெய்த கர்ப்ப இழப்பு வழியில் விண்ணப்பிக்கிறீர்களா?",
+      "hi": "क्या आप गर्भ के 7 से 9 महीने में पहली किस्त, जन्म के 2 से 5 महीने बाद दूसरी किस्त या बोर्ड द्वारा पुष्टि किए गर्भ हानि मार्ग में आवेदन कर रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBoardConstructionSpouse": {
+    "label": {
+      "en": "Spouse of deceased construction-board pensioner",
+      "ta": "இறந்த கட்டுமான வாரிய ஓய்வூதியதாரரின் துணைவர்",
+      "hi": "मृत निर्माण बोर्ड पेंशनर का जीवनसाथी"
+    },
+    "q": {
+      "en": "Are you the surviving spouse of a deceased Tamil Nadu Construction Workers Welfare Board pensioner?",
+      "ta": "இறந்த தமிழ்நாடு கட்டுமானத் தொழிலாளர் வாரிய ஓய்வூதியதாரரின் உயிருடன் உள்ள துணைவர் நீங்களா?",
+      "hi": "क्या आप मृत तमिलनाडु निर्माण श्रमिक कल्याण बोर्ड पेंशनर के जीवित जीवनसाथी हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBoardOtherGovtPension": {
+    "label": {
+      "en": "No other government pension",
+      "ta": "பிற அரசு ஓய்வூதியம் இல்லை",
+      "hi": "अन्य सरकारी पेंशन नहीं"
+    },
+    "q": {
+      "en": "Are you already receiving a pension from any government scheme?",
+      "ta": "நீங்கள் ஏற்கெனவே அரசு திட்டத்தில் ஓய்வூதியம் பெறுகிறீர்களா?",
+      "hi": "क्या आप पहले से किसी सरकारी योजना से पेंशन ले रहे हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBoardDeceasedRegistered": {
+    "label": {
+      "en": "Deceased worker registered with board",
+      "ta": "இறந்த தொழிலாளர் வாரிய உறுப்பினர்",
+      "hi": "मृत श्रमिक बोर्ड में पंजीकृत"
+    },
+    "q": {
+      "en": "Was the deceased worker registered with an applicable Tamil Nadu Unorganised Workers Welfare Board?",
+      "ta": "இறந்த தொழிலாளர் பொருந்தும் தமிழ்நாடு அமைப்புசாரா தொழிலாளர் வாரியத்தில் பதிவு பெற்றிருந்தாரா?",
+      "hi": "क्या मृत श्रमिक लागू तमिलनाडु असंगठित श्रमिक कल्याण बोर्ड में पंजीकृत थे?"
+    },
+    "scoped": true
+  },
+  "scopeBoardHeirNominee": {
+    "label": {
+      "en": "Nominee, legal heir or minor’s guardian",
+      "ta": "நியமனதாரர், வாரிசு அல்லது சிறுவர் பாதுகாவலர்",
+      "hi": "नामित व्यक्ति, उत्तराधिकारी या नाबालिग का संरक्षक"
+    },
+    "q": {
+      "en": "Are you the deceased worker’s nominee, legal heir, or the guardian applying for a minor nominee or heir?",
+      "ta": "இறந்த தொழிலாளரின் நியமனதாரர், வாரிசு அல்லது சிறுவர் நியமனதாரர் அல்லது வாரிசுக்காக விண்ணப்பிக்கும் பாதுகாவலரா?",
+      "hi": "क्या आप मृत श्रमिक के नामित व्यक्ति, उत्तराधिकारी या नाबालिग नामित व्यक्ति या उत्तराधिकारी के संरक्षक हैं?"
+    },
+    "scoped": true
+  },
+  "scopeBoardNaturalDeath": {
+    "label": {
+      "en": "Natural death and funeral claim route",
+      "ta": "இயற்கை மரணம் மற்றும் ஈமச்சடங்கு கோரிக்கை",
+      "hi": "प्राकृतिक मृत्यु और अंत्येष्टि दावा"
+    },
+    "q": {
+      "en": "Are you seeking natural-death or funeral assistance for this deceased registered worker?",
+      "ta": "இறந்த பதிவு பெற்ற தொழிலாளருக்கான இயற்கை மரணம் அல்லது ஈமச்சடங்கு உதவி கோருகிறீர்களா?",
+      "hi": "क्या आप इस मृत पंजीकृत श्रमिक के लिए प्राकृतिक मृत्यु या अंत्येष्टि सहायता चाहते हैं?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{
+  "tn-uwwb-maternity": {
+    "boardMembership": "yes",
+    "scopeBoardMaternityChild": "yes",
+    "scopeBoardMaternityWindow": "yes"
+  },
+  "tn-uwwb-family-pension": {
+    "scopeBoardConstructionSpouse": "yes",
+    "scopeBoardOtherGovtPension": "no"
+  },
+  "tn-uwwb-funeral": {
+    "scopeBoardDeceasedRegistered": "yes",
+    "scopeBoardHeirNominee": "yes",
+    "scopeBoardNaturalDeath": "yes"
+  }
+});
+for(const id of ["tn-uwwb-maternity", "tn-uwwb-family-pension", "tn-uwwb-funeral"]){const s=VERIFIED_SCHEMES[id];Object.assign(s,{browseOnly:false,scopedScreening:true,profileChecks:{...s.profileChecks,...SCOPED_RULE_SCHEMES[id]},verifiedOn:"2026-12-29"});}

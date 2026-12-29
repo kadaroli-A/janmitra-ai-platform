@@ -161,5 +161,12 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "நெசவாளர் இறந்து பத்து ஆண்டுகளுக்கு குறைவாக உள்ளதா, அல்லது உயிருடன் இருந்தால் இன்னும் 60 வயதுக்கு குறைவாக இருப்பாரா?": "assets/audio/ta/scope-scopeweaverperiod.mp3?v=20261229scoped",
   "கைத்தறி நெசவாளரின் மகன், மகள் அல்லது சார்ந்த மாணவரா?": "assets/audio/ta/scope-scopeweaverward.mp3?v=20261229scoped",
   "உயர்கல்வி பயின்று 10, 12ஆம் வகுப்பு அல்லது பொருந்தும் இளநிலை மதிப்பெண் அடிப்படையில் விண்ணப்பிக்கிறீர்களா?": "assets/audio/ta/scope-scopeweaverhigherstudy.mp3?v=20261229scoped",
-  "தனியார் அல்லது அரசு உதவி பெறும் பள்ளி அல்லாமல் தற்போது அரசு பள்ளியில் படிக்கிறீர்களா?": "assets/audio/ta/scope-scopecurrentgovtschool.mp3?v=20261229scoped"
+  "தனியார் அல்லது அரசு உதவி பெறும் பள்ளி அல்லாமல் தற்போது அரசு பள்ளியில் படிக்கிறீர்களா?": "assets/audio/ta/scope-scopecurrentgovtschool.mp3?v=20261229scoped",
+  "இது முதல் அல்லது இரண்டாம் குழந்தைக்கான கோரிக்கையா, அல்லது இரண்டு குழந்தைகள் பெறுவதற்கு முன் ஏற்பட்ட கர்ப்ப இழப்புக்கான கோரிக்கையா?": "assets/audio/ta/scope-scopeboardmaternitychild.mp3?v=20261229scoped",
+  "கர்ப்பத்தின் 7 முதல் 9 மாதத்தில் முதல் தவணை, பிறப்புக்குப் பின் 2 முதல் 5 மாதத்தில் இரண்டாம் தவணை அல்லது வாரியம் உறுதிசெய்த கர்ப்ப இழப்பு வழியில் விண்ணப்பிக்கிறீர்களா?": "assets/audio/ta/scope-scopeboardmaternitywindow.mp3?v=20261229scoped",
+  "இறந்த தமிழ்நாடு கட்டுமானத் தொழிலாளர் வாரிய ஓய்வூதியதாரரின் உயிருடன் உள்ள துணைவர் நீங்களா?": "assets/audio/ta/scope-scopeboardconstructionspouse.mp3?v=20261229scoped",
+  "நீங்கள் ஏற்கெனவே அரசு திட்டத்தில் ஓய்வூதியம் பெறுகிறீர்களா?": "assets/audio/ta/scope-scopeboardothergovtpension.mp3?v=20261229scoped",
+  "இறந்த தொழிலாளர் பொருந்தும் தமிழ்நாடு அமைப்புசாரா தொழிலாளர் வாரியத்தில் பதிவு பெற்றிருந்தாரா?": "assets/audio/ta/scope-scopeboarddeceasedregistered.mp3?v=20261229scoped",
+  "இறந்த தொழிலாளரின் நியமனதாரர், வாரிசு அல்லது சிறுவர் நியமனதாரர் அல்லது வாரிசுக்காக விண்ணப்பிக்கும் பாதுகாவலரா?": "assets/audio/ta/scope-scopeboardheirnominee.mp3?v=20261229scoped",
+  "இறந்த பதிவு பெற்ற தொழிலாளருக்கான இயற்கை மரணம் அல்லது ஈமச்சடங்கு உதவி கோருகிறீர்களா?": "assets/audio/ta/scope-scopeboardnaturaldeath.mp3?v=20261229scoped"
 });

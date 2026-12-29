@@ -44,3 +44,8 @@ Fourth screening batch: 13 Tamil prompts for agricultural workers and
 dependents, bereaved families, handloom nominee/wards, and school scholarships.
 Same pinned local Piper model, attribution and two speaker variants.
 All 26 clips decoded and non-silent with no metered services or applicant data.
+
+Fifth screening batch: seven Tamil prompts for registered worker maternity,
+construction family pension and natural-death/funeral claims. Generated with
+the same pinned Piper model and two speakers under the attribution above;
+all 14 unique clips decoded and non-silent. No paid calls or applicant data.

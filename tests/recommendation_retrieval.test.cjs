@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('thirty-one newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('thirty-four newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,31);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),100);
+ assert.equal(Object.keys(rules).length,34);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),103);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -523,7 +523,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,74);
+ assert.equal(Object.keys(fields).length,81);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -676,4 +676,20 @@ test('every catalogue guide has explicit document source status; uncertain lists
  assert.match(g('tn-disability-bus-concession').documents.en.join(' '),/UDID/);
  assert.match(g('tn-uwwb-pension').documents.en.join(' '),/separate construction disability pension/);
  assert.match(g('nps-traders-maandhan').documents.en.join(' '),/turnover self-declaration/);
+});
+
+test('board maternity and death claims distinguish member from spouse/heir and preserve official check',()=>{
+ const base={state:'Tamil Nadu',age:32,gender:'female',occupation:'other'};
+ for(const lang of ['en','ta','hi']){
+  const a=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+  const m={...base,boardMembership:'yes',scopeBoardMaternityChild:'yes',scopeBoardMaternityWindow:'yes'};
+  assert.equal(a('tn-uwwb-maternity',m).status,'verify_official');
+  assert.equal(a('tn-uwwb-maternity',{...m,scopeBoardMaternityChild:'no'}).status,'not_eligible');
+  assert.equal(a('tn-uwwb-maternity',{...m,scopeBoardMaternityWindow:'unsure'}).status,'need_more_info');
+  assert.equal(a('tn-uwwb-family-pension',{...base,boardMembership:'yes',scopeBoardOtherGovtPension:'no'}).status,'need_more_info');
+  assert.equal(a('tn-uwwb-family-pension',{...base,age:72,scopeBoardConstructionSpouse:'yes',scopeBoardOtherGovtPension:'no'}).status,'verify_official');
+  assert.equal(a('tn-uwwb-family-pension',{...base,scopeBoardConstructionSpouse:'yes',scopeBoardOtherGovtPension:'yes'}).status,'not_eligible');
+  assert.equal(a('tn-uwwb-funeral',{...base,boardMembership:'yes',scopeBoardHeirNominee:'yes',scopeBoardNaturalDeath:'yes'}).status,'need_more_info');
+  assert.equal(a('tn-uwwb-funeral',{...base,scopeBoardDeceasedRegistered:'yes',scopeBoardHeirNominee:'yes',scopeBoardNaturalDeath:'yes'}).status,'verify_official');
+ }
 });

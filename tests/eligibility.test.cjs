@@ -338,7 +338,7 @@ test('new housing, fisheries and board claims stay discoverable without inferrin
     const p={state:'Tamil Nadu',age:21,occupation:'student',gender:'female',annualFamilyIncome:50000};
     for(const id of ids) {
         const result=read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],"en")');
-        assert.equal(result.status,['tn-samathuva-vettu-manai','tn-iniya-illam'].includes(id)?'need_more_info':'catalog_only',id);
+        assert.equal(result.status,['tn-samathuva-vettu-manai','tn-iniya-illam','tn-uwwb-maternity'].includes(id)?'need_more_info':'catalog_only',id);
         assert.equal(result.profile_match,false,id);
         assert.equal(result.eligible,false,id);
         const guide=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
@@ -373,7 +373,7 @@ test('Dec 24 worker, ADW and irrigation guides cannot infer eligibility', () => 
     for (const occupation of ['farmer','worker','student','retired']) {
         for (const id of ids) {
             const r=read(`checkEligibility({state:"Tamil Nadu",age:40,gender:"female",occupation:"${occupation}",annualFamilyIncome:40000},VERIFIED_SCHEMES["${id}"],"en")`);
-            assert.equal(r.status,id==='tn-adw-funeral'?'need_more_info':'catalog_only',id);
+            assert.equal(r.status,['tn-adw-funeral','tn-uwwb-family-pension','tn-uwwb-funeral'].includes(id)?'need_more_info':'catalog_only',id);
             assert.equal(r.eligible,false,id);
             assert.equal(r.profile_match,false,id);
         }
