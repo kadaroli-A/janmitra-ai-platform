@@ -472,10 +472,10 @@ test('remaining regional and central evidence uses distinct documents and update
  assert.equal(read('SCHEME_GUIDES["scholarship-nsp"].documentEvidence'),'partial');
 });
 
-test('eighty-seven newly screenable records require all stated facts, never treat unknown as matched',()=>{
+test('eighty-eight newly screenable records require all stated facts, never treat unknown as matched',()=>{
  const rules=read('SCOPED_RULE_SCHEMES'),fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(rules).length,87);
- assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),156);
+ assert.equal(Object.keys(rules).length,88);
+ assert.equal(read('Object.values(VERIFIED_SCHEMES).filter(s=>!s.browseOnly&&!s.discoveryOnly).length'),157);
  for(const [id,expected] of Object.entries(rules)){
   const scheme=read('VERIFIED_SCHEMES['+JSON.stringify(id)+']');
   const sourceRows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
@@ -493,7 +493,7 @@ test('eighty-seven newly screenable records require all stated facts, never trea
     const unknown=assess({...base,...expected,[field]:'unsure'});
     assert.equal(unknown.status,'need_more_info',id+':'+field);
    }
-   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:id==='tn-disability-student-scholarship'?{scopeStudentDisabilityCourse:'class1to9'}:id==='tn-mannin-magal'?{scopeManninApplicant:'woman'}:id==='tn-solar-pumpset'?{scopeSolarRoute:'safe'}:id==='gj-ganga-swarupa'?{scopeGangaIncome:'ruralYes'}:id==='kl-saranya'?{scopeSaranyaCategory:'widow'}:id==='vetri-magalir-goats'?{scopeGoatCategory:'widow',scopeGoatLand:'none',scopeLivestockPoultry:'under'}:id==='tn-free-milch-cow'?{scopeCowCategory:'woman',scopeLivestockPoultry:'under'}:id==='tn-uwwb-accident'?{scopeAccidentRoute:'ordinaryDeath',scopeAccidentOrdinaryLive:'yes',scopeBoardHeirNominee:'yes'}:['tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage'].includes(id)?{scopeMarriagePreWindow:'early'}:id==='tn-intercaste-marriage'?{scopeIntercasteCategories:'scst'}:id==='tn-muthulakshmi-maternity'?{scopeMRMBSGroup:'bpl',scopeMRMBSBirthOrder:'first'}:id==='ga-laadli-laxmi'?{scopeGoaLaxmiRoute:'bornGoa',scopeGoa15Years:'yes',scopeGoaParentRoute:'yes',scopeGoaParentIncome:'yes'}:id==='rj-palanhar'?{scopePalanharAge:'two5',scopePalanharIncome:'below',scopePalanharAttendance:'yes'}:id==='tn-dharmambal-remarriage'?{scopeRemarriageBrideAge:'twentyPlus',scopeRemarriageGroomAge:'twentyone39',scopeRemarriageWindow:'within'}:id==='tn-disability-maintenance'?{scopeMaintGroup:'intellectual',scopeMaint40:'above',scopeMaintRevenue:'no'}:id==='national-apprenticeship-nats'?{scopeNATSQualification:'passed',scopeNATSWithin5:'yes',scopeNATSPrevious:'no',scopeNATSExperience:'no'}:{};
+   const extra=id==='tn-disability-pension'?{scopeDapsEmployment:'unemployed'}:id==='tn-adw-occupational-tools'?{scopeADWToolChoice:'ironing',scopeADWToolOther:'no',scopeADWToolRepeat:'yes'}:id==='tn-bc-welfare-hostels'?{scopeBCHostelRescued:'yes'}:id==='tn-aabcs'?{scopeAABCSRoute:'new',scopeAABCSActivity:'service'}:id==='tn-kalaignar-kaivinai'?{scopeKKTTrade:'tailoring'}:id==='national-apprenticeship-naps2'?{scopeNAPSRegAge:'18to35'}:id==='pm-matru-vandana'?{scopePMMVYAge:'ok',scopePMMVYCategory:'income',scopePMMVYRoute:'first'}:id==='tn-janani-suraksha'?{scopeJSYFacility:'govt'}:id==='tn-jssk'?{scopeJSSKRoute:'maternal'}:id==='tn-disability-student-scholarship'?{scopeStudentDisabilityCourse:'class1to9'}:id==='tn-mannin-magal'?{scopeManninApplicant:'woman'}:id==='tn-solar-pumpset'?{scopeSolarRoute:'safe'}:id==='gj-ganga-swarupa'?{scopeGangaIncome:'ruralYes'}:id==='kl-saranya'?{scopeSaranyaCategory:'widow'}:id==='vetri-magalir-goats'?{scopeGoatCategory:'widow',scopeGoatLand:'none',scopeLivestockPoultry:'under'}:id==='tn-free-milch-cow'?{scopeCowCategory:'woman',scopeLivestockPoultry:'under'}:id==='tn-uwwb-accident'?{scopeAccidentRoute:'ordinaryDeath',scopeAccidentOrdinaryLive:'yes',scopeBoardHeirNominee:'yes'}:['tn-maniammaiyar-widow-daughter','tn-therasa-orphan-marriage'].includes(id)?{scopeMarriagePreWindow:'early'}:id==='tn-intercaste-marriage'?{scopeIntercasteCategories:'scst'}:id==='tn-muthulakshmi-maternity'?{scopeMRMBSGroup:'bpl',scopeMRMBSBirthOrder:'first'}:id==='ga-laadli-laxmi'?{scopeGoaLaxmiRoute:'bornGoa',scopeGoa15Years:'yes',scopeGoaParentRoute:'yes',scopeGoaParentIncome:'yes'}:id==='rj-palanhar'?{scopePalanharAge:'two5',scopePalanharIncome:'below',scopePalanharAttendance:'yes'}:id==='tn-dharmambal-remarriage'?{scopeRemarriageBrideAge:'twentyPlus',scopeRemarriageGroomAge:'twentyone39',scopeRemarriageWindow:'within'}:id==='tn-disability-maintenance'?{scopeMaintGroup:'intellectual',scopeMaint40:'above',scopeMaintRevenue:'no'}:id==='national-apprenticeship-nats'?{scopeNATSQualification:'passed',scopeNATSWithin5:'yes',scopeNATSPrevious:'no',scopeNATSExperience:'no'}:id==='ch-old-age-pension'?{scopeChOldAgeResidence:'more',scopeChIncome150:'yes'}:{};
    const yes=assess({...base,...expected,...extra});assert.equal(yes.status,'verify_official',id);assert.equal(yes.eligible,false,id);
    assert.equal(assess({...base,...expected,...extra,state:base.state==='Kerala'?'Tamil Nadu':'Kerala'}).status,(scheme.scopedServiceArea||!scheme.criteria.state)?'verify_official':'not_eligible',id);
   }
@@ -524,7 +524,7 @@ test('DAPS asks income only for private or self employment; Tamil bus travel doe
 
 test('every new scoped Tamil question has original and both playable variant assets',()=>{
  const fields=read('SCOPED_RULE_FIELDS');
- assert.equal(Object.keys(fields).length,271);
+ assert.equal(Object.keys(fields).length,274);
  for(const [id,field] of Object.entries(fields)){
   const url=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(field.q.ta)+']');
   assert.ok(url?.includes('scope-'),id);
@@ -605,7 +605,7 @@ test('all 172 catalogue schemes now have localized official evidence; last seven
   for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=2&&g.apply[lang].length>=2,id+lang);
  }
  const g=id=>read('SCHEME_GUIDES['+JSON.stringify(id)+']');
- assert.equal(g('ch-old-age-pension').documentEvidence,'partial');
+ assert.equal(g('ch-old-age-pension').documentEvidence,'published');
  assert.match(g('jharkhand-maiyan-samman').documents.en.join(),/PAN optional/);
  assert.match(g('mp-ladli-behna').documents.en.join(),/Samagra/);
  assert.match(g('mh-majhi-ladki-bahin').documents.en.join(),/Yellow\/orange/);
@@ -771,8 +771,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),98);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),74);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),99);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),73);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1119,5 +1119,20 @@ test('NATS distinguishes ordinary graduate registration from sandwich and indivi
   assert.equal(check({...p,scopeNATSExperience:'yes'},l).status,'not_eligible');
   assert.equal(check({...p,scopeNATSExperience:'unsure'},l).status,'need_more_info');
   assert.ok(!check(p,l).criterion_results.some(r=>['occupation','age','income'].includes(r.field)));
+ }
+});
+
+test('Chandigarh pension uses administering department and form rather than another state thresholds',()=>{
+ const g=read('SCHEME_GUIDES["ch-old-age-pension"]');
+ assert.equal(g.documentEvidence,'published');assert.match(g.documentsSourceUrl,/chdsw.gov.in.*Pension_Old/);
+ assert.match(g.documents.en.join(' '),/signed self-undertaking/);assert.match(g.documents.en.join(' '),/Tehsildar verification/);assert.match(g.documents.en.join(' '),/PMO age assessment/);
+ for(const l of ['en','ta','hi']){
+  const p={age:19,state:'Tamil Nadu',gender:'male',scopeChOldAge60:'yes',scopeChOldAgeResidence:'more',scopeChIncome150:'yes'};
+  const check=q=>read('checkEligibility('+JSON.stringify(q)+',VERIFIED_SCHEMES["ch-old-age-pension"],'+JSON.stringify(l)+')');
+  assert.equal(check(p).status,'verify_official');assert.equal(check(p).eligible,false);
+  assert.equal(check({...p,scopeChOldAgeResidence:'exact'}).status,'need_more_info');
+  assert.equal(check({...p,scopeChOldAgeResidence:'less'}).status,'not_eligible');
+  assert.equal(check({...p,scopeChIncome150:'no'}).status,'need_more_info');
+  assert.equal(check({...p,scopeChOldAge60:'no'}).status,'not_eligible');
  }
 });

@@ -358,5 +358,8 @@ const TAMIL_PROMPT_AUDIO = Object.freeze({
   "தகுதியான பட்டம் அல்லது பட்டயம் முடித்தீர்களா, அல்லது சாண்ட்விச் படிப்பில் உள்ளீர்களா?": "assets/audio/ta/scope-scopenatsqualification.mp3?v=20261229scoped",
   "தகுதிப் படிப்பை கடந்த ஐந்து ஆண்டுகளுக்குள் முடித்தீர்களா?": "assets/audio/ta/scope-scopenatswithin5.mp3?v=20261229scoped",
   "சாண்ட்விச் படிப்பு பயிற்சியைத் தவிர ஏற்கனவே முறையான தொழிற்பயிற்சி முடித்தீர்களா அல்லது தொடங்கியுள்ளீர்களா?": "assets/audio/ta/scope-scopenatsprevious.mp3?v=20261229scoped",
-  "அந்தப் படிப்பு முடிந்த பிறகு ஓராண்டு அல்லது அதற்கு மேல் பயிற்சி அல்லது வேலை அனுபவம் உள்ளதா?": "assets/audio/ta/scope-scopenatsexperience.mp3?v=20261229scoped"
+  "அந்தப் படிப்பு முடிந்த பிறகு ஓராண்டு அல்லது அதற்கு மேல் பயிற்சி அல்லது வேலை அனுபவம் உள்ளதா?": "assets/audio/ta/scope-scopenatsexperience.mp3?v=20261229scoped",
+  "ஓய்வூதியம் தேவைப்படும் நபருக்கு 60 வயது அல்லது அதற்கு மேலா?": "assets/audio/ta/scope-scopecholdage60.mp3?v=20261229scoped",
+  "ஓய்வூதியம் பெற விரும்பும் நபர் சண்டிகரில் எவ்வளவு காலம் வசித்துள்ளார்?": "assets/audio/ta/scope-scopecholdageresidence.mp3?v=20261229scoped",
+  "இந்த விண்ணப்பதாரரின் குடும்ப ஆண்டு வருமானம் ₹1.5 லட்சம் அல்லது குறைவா?": "assets/audio/ta/scope-scopechincome150.mp3?v=20261229scoped"
 });

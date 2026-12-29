@@ -722,6 +722,13 @@ function checkEligibility(profile, scheme, lang) {
         if(route==='passed')for(const [field,expected] of [['scopeNATSWithin5','yes'],['scopeNATSPrevious','no'],['scopeNATSExperience','no']])check(field,['yes','no'].includes(profile[field]),profile[field]===expected,null);
     }
 
+    if(scheme.id==='ch-old-age-pension'&&scheme.scopedScreening){
+        const res=profile.scopeChOldAgeResidence, income=profile.scopeChIncome150;
+        check('scopeChOldAgeResidence',['less','more'].includes(res),res==='more',null);
+        // Official page uses inconsistent monthly/annual wording. Above the published annual figure is unresolved.
+        check('scopeChIncome150',income==='yes',income==='yes',null);
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];

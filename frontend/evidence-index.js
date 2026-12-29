@@ -9761,11 +9761,11 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     ],
     "url": "https://chandigarhdistrict.nic.in/social-welfare/",
     "section": "Social welfare services",
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Chandigarh district lists an old-age pension service separately from the senior citizen identity card. Current full age, income and pension rules are not verified; check with Social Welfare rather than use another state’s rules.",
-      "ta": "சண்டிகரில் முதியோர் ஓய்வூதியம், முதியோர் அடையாள அட்டை தனித் தனிச் சேவைகள். நடப்பு முழு வயது, வருமானம், ஓய்வூதிய விதி உறுதி இல்லை; சமூக நலத்துறையில் கேளுங்கள்.",
-      "hi": "चंडीगढ़ की वृद्धावस्था पेंशन और वरिष्ठ नागरिक पहचान पत्र अलग सेवाएँ हैं। पूर्ण वर्तमान आयु, आय और पेंशन नियम सत्यापित नहीं हैं; समाज कल्याण से पूछें।"
+      "en": "Chandigarh district lists old-age pension separately from the senior citizen identity card. The administering department’s newer reviewed page provides age, residence and income guidance; use the distinct programme rather than another state’s rules.",
+      "ta": "சண்டிகர் முதியோர் ஓய்வூதியம் மற்றும் முதியோர் அடையாள அட்டை தனி சேவைகள். நிர்வாகத் துறையின் புதிதாக ஆய்வு செய்த பக்கம் வயது, வசிப்பு, வருமான வழிகாட்டி தருகிறது; மற்ற மாநில விதி பயன்படுத்த வேண்டாம்.",
+      "hi": "चंडीगढ़ वृद्धावस्था पेंशन और वरिष्ठ नागरिक पहचान अलग सेवाएँ हैं। विभाग के नए जाँचे पृष्ठ में आयु, निवास व आय निर्देश हैं; अन्य राज्य नियम न लगाएँ।"
     }
   },
   {
@@ -11426,6 +11426,56 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "The student register is for completed graduate/diploma general, technical or vocational streams; sandwich students contact their institution. It asks previous apprenticeship outside sandwich training and one year or more work experience. Relevant apprenticeship rules distinguish experience after qualifying; check current vacancy conditions.",
       "ta": "மாணவர் பதிவு பொதுப் பாடம், தொழில்நுட்பம் அல்லது தொழிற்கல்வி பட்டம்/பட்டயம் முடித்தவருக்கு; சாண்ட்விச் மாணவர் கல்வி நிறுவனத்தை அணுகவும். முந்தைய சாண்ட்விச் அல்லாத தொழிற்பயிற்சி, ஓராண்டு அனுபவம் கேட்கப்படும். படிப்பு முடிந்தபின் அனுபவம் முக்கியம்; அறிவிப்பின் நடப்பு விதி உறுதி.",
       "hi": "छात्र पंजीकरण सामान्य, तकनीकी या व्यावसायिक स्नातक/डिप्लोमा उत्तीर्ण के लिए; सैंडविच छात्र संस्थान से संपर्क करें। सैंडविच छोड़कर पूर्व अप्रेंटिसशिप और एक वर्ष अनुभव पूछे जाते हैं। योग्यता बाद अनुभव प्रासंगिक; वर्तमान रिक्ति नियम जाँचें।"
+    }
+  },
+  {
+    "scheme": "ch-old-age-pension",
+    "id": "ch-oap-department-rules",
+    "topics": [
+      "eligibility",
+      "income",
+      "age",
+      "benefit"
+    ],
+    "url": "https://chdsw.gov.in/index.php/scheme/old-age-pension",
+    "section": "Administering department Old Age Pension eligibility and incentive",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The Chandigarh department lists age 60+, residence more than three years, and ₹1.5 lakh annually (same sentence says monthly family income; form records monthly income). Exactly three years is uncertain because the form says minimum three years. Tehsildar verifies residence, income including earning family members and other pension/property disclosures; no blanket property exclusion inferred. The UT department lists ₹1,000 monthly; national NSAP pension and top-up are separate routes. Confirm current official rule and sanction.",
+      "ta": "சண்டிகர் துறை 60+, மூன்று ஆண்டுகளுக்கு மேல் வசிப்பு, ஆண்டு ₹1.5 லட்சம் என்கிறது (அதே வாக்கியத்தில் மாத வருமானம்; படிவத்தில் மாத வருமானம்). படிவம் குறைந்தது 3 ஆண்டு என்பதால் சரியாக 3 ஆண்டு அலுவலர் உறுதி. வட்டாட்சியர் இருப்பு, சம்பாதிக்கும் குடும்பத்தினர் வருமானம், பிற ஓய்வூதியம்/சொத்து விவரங்கள் ஆய்வு; சொத்து இருப்பதால் தானாக மறுப்பு இல்லை. UT துறை மாதம் ₹1,000; NSAP, கூடுதல் தொகை தனி வழி. நடப்பு விதி, ஒப்புதல் உறுதி.",
+      "hi": "चंडीगढ़ विभाग आयु 60+, तीन वर्ष से अधिक निवास और ₹1.5 लाख वार्षिक बताता है (उसी वाक्य में मासिक आय; फॉर्म मासिक आय दर्ज करता है)। ठीक तीन वर्ष पर फॉर्म न्यूनतम तीन बताता है, अधिकारी पुष्टि। तहसीलदार निवास, कमाने वाले परिवार की आय, अन्य पेंशन/संपत्ति विवरण जाँचे; संपत्ति से स्वतः अस्वीकृति नहीं। UT विभाग ₹1,000 मासिक बताता है; NSAP व टॉप-अप अलग। वर्तमान नियम और स्वीकृति जाँचें।"
+    }
+  },
+  {
+    "scheme": "ch-old-age-pension",
+    "id": "ch-oap-form-checklist",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://chdsw.gov.in/uploads/media/1602674701-Pension_Old.pdf#page=2",
+    "section": "Official form p2, Sampark checklist and Tehsildar verification",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Completed application and signed self-undertaking; Two passport-size photographs; sign as specified on undertaking photograph, leave scanning photo unsigned; Official Aadhaar evidence and mobile number (only official office/portal); Residence proof covering three years: accepted passport, voter ID, ration card, electricity/telephone bill or residence certificate; Age proof: birth/school certificate, passport, PAN, senior citizen card or official PMO age assessment; Tehsildar verification of residence and family income; official form asks other pension/property disclosures; Bank passbook (ServicePlus listing); originals for Sampark verification/scanning.",
+      "ta": "பூர்த்தி செய்த விண்ணப்பம், கையொப்ப சுய உறுதிமொழி; இரண்டு பாஸ்போர்ட் புகைப்படம்; உறுதிமொழி படத்தில் விதிப்படி கையொப்பம், ஸ்கேன் படத்தில் கையொப்பம் வேண்டாம்; அரசு ஆதார் சான்று, கைபேசி எண் (அரசு தளம்/அலுவலகத்தில் மட்டும்); மூன்று ஆண்டு வசிப்புச் சான்று: ஏற்கும் பாஸ்போர்ட், வாக்காளர் அட்டை, குடும்ப அட்டை, மின்/தொலைபேசி ரசீது அல்லது இருப்புச் சான்று; வயதுச் சான்று: பிறப்பு/பள்ளி, பாஸ்போர்ட், PAN, முதியோர் அட்டை அல்லது அரசு PMO வயது மதிப்பீடு; வட்டாட்சியர் இருப்பு மற்றும் குடும்ப வருமான உறுதி; அரசு படிவத்தில் பிற ஓய்வூதியம்/சொத்து விவரம்; வங்கி புத்தகம் (ServicePlus பட்டியல்); Samparkல் அசல் ஆவண சரிபார்ப்பு/ஸ்கேன்.",
+      "hi": "भरा आवेदन व हस्ताक्षरित स्वघोषणा; दो पासपोर्ट फोटो; घोषणा फोटो पर निर्देश अनुसार हस्ताक्षर, स्कैन फोटो बिना हस्ताक्षर; सरकारी आधार प्रमाण और मोबाइल (केवल सरकारी कार्यालय/पोर्टल); तीन वर्ष निवास प्रमाण: मान्य पासपोर्ट, मतदाता कार्ड, राशन कार्ड, बिजली/फोन बिल या निवास प्रमाण; आयु प्रमाण: जन्म/स्कूल प्रमाण, पासपोर्ट, PAN, वरिष्ठ कार्ड या सरकारी PMO आयु निर्धारण; तहसीलदार से निवास व परिवार आय सत्यापन; सरकारी फॉर्म में अन्य पेंशन/संपत्ति विवरण; बैंक पासबुक (ServicePlus सूची); संपर्क केंद्र में मूल दस्तावेज जाँच/स्कैन।"
+    }
+  },
+  {
+    "scheme": "ch-old-age-pension",
+    "id": "ch-oap-nsap-distinct",
+    "topics": [
+      "status",
+      "benefit"
+    ],
+    "url": "https://sansad.in/getFile/debatestextmk/18/IV/11.03.2025.pdf?source=loksabhadocs#page=441",
+    "section": "Lok Sabha reply 11 March 2025, Chandigarh UT and NSAP table",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "UT Social Welfare pension listed ₹1,000 monthly. National NSAP beneficiaries have different central amounts/top-up; do not add both automatically or promise this as the current paid amount.",
+      "ta": "UT சமூக நல ஓய்வூதியம் மாதம் ₹1,000. தேசிய NSAP பயனாளிகளுக்கு வேறு மத்திய தொகை/கூடுதல் உதவி; இரண்டையும் தானாகச் சேர்க்க அல்லது இன்றைய பணம் உறுதி சொல்ல வேண்டாம்.",
+      "hi": "UT समाज कल्याण पेंशन ₹1,000 मासिक। राष्ट्रीय NSAP में अलग केंद्रीय राशि/टॉप-अप; दोनों स्वतः न जोड़ें या वर्तमान भुगतान का वादा न करें।"
     }
   }
 ];

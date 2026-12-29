@@ -6430,3 +6430,67 @@ Object.assign(SCOPED_RULE_FIELDS,{
 });
 Object.assign(SCOPED_RULE_SCHEMES,{"national-apprenticeship-nats":{}});
 Object.assign(VERIFIED_SCHEMES["national-apprenticeship-nats"],{browseOnly:false,scopedScreening:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["national-apprenticeship-nats"],verify:["sourceRules"],verification:{"en": "NATS 2.0 ordinary pass-out registration: Ministry of Education relaxation letter 12 June 2023 permits degree/diploma pass-outs within five years of qualifying and joining; an individual vacancy may require a shorter date window or specific stream/mode/age/marks. Student registration asks previous formal apprenticeship (except sandwich training) and one year or more experience; the rule addresses post-qualification training/job experience. Sandwich students contact institution, do not infer passage from current occupation. NATS portal registration is not a vacancy selection, offer, stipend guarantee or permanent job.", "ta": "NATS 2.0 சாதாரண முடித்தவர் பதிவு: 12 ஜூன் 2023 கல்வி அமைச்சகக் கடிதம் படிப்பு முடித்ததிலிருந்து பயிற்சி சேர்வது ஐந்தாண்டுக்குள். தனி அறிவிப்பு குறுகிய காலம், பாடப்பிரிவு/முறை/வயது/மதிப்பெண் கோரலாம். முந்தைய முறையான பயிற்சி (சாண்ட்விச் தவிர), படிப்பு முடிந்தபின் ஓராண்டு அனுபவம் சரிபார்க்கப்படும். சாண்ட்விச் மாணவர் கல்வி நிறுவனத்தை அணுகவும். பதிவு மட்டும் பணிவாய்ப்பு தேர்வு, உதவித்தொகை உறுதி அல்லது நிரந்தர வேலை அல்ல.", "hi": "NATS 2.0 सामान्य उत्तीर्ण पंजीकरण: शिक्षा मंत्रालय 12 जून 2023 पत्र में योग्यता और प्रशिक्षण में शामिल होने तक पाँच वर्ष। अलग रिक्ति में कम समय, विषय/मोड/आयु/अंक हो सकते हैं। पूर्व औपचारिक अप्रेंटिसशिप (सैंडविच छोड़कर), योग्यता के बाद एक वर्ष अनुभव की जाँच। सैंडविच छात्र संस्थान से संपर्क करें। पंजीकरण रिक्ति चयन, ऑफर, वजीफे या स्थायी नौकरी की गारंटी नहीं।"},verifiedOn:"2026-12-30"});
+
+// Chandigarh department primary source and exact form; boundary and income wording kept conservative.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeChOldAge60": {
+    "label": {
+      "en": "Pension applicant age 60 or older",
+      "ta": "ஓய்வூதிய பயனாளி 60 வயது அல்லது மேல்",
+      "hi": "पेंशन आवेदक 60 वर्ष या अधिक"
+    },
+    "q": {
+      "en": "Is the person who needs the pension aged 60 years or older?",
+      "ta": "ஓய்வூதியம் தேவைப்படும் நபருக்கு 60 வயது அல்லது அதற்கு மேலா?",
+      "hi": "क्या पेंशन चाहने वाले व्यक्ति की उम्र 60 वर्ष या अधिक है?"
+    },
+    "scoped": true
+  },
+  "scopeChOldAgeResidence": {
+    "label": {
+      "en": "Chandigarh residence duration",
+      "ta": "சண்டிகர் வசிப்புக் காலம்",
+      "hi": "चंडीगढ़ निवास अवधि"
+    },
+    "q": {
+      "en": "How long has the pension applicant lived in Chandigarh?",
+      "ta": "ஓய்வூதியம் பெற விரும்பும் நபர் சண்டிகரில் எவ்வளவு காலம் வசித்துள்ளார்?",
+      "hi": "पेंशन आवेदक चंडीगढ़ में कितने समय से रह रहा है?"
+    },
+    "scoped": true,
+    "options": {
+      "less": {
+        "en": "Less than three years",
+        "ta": "மூன்று ஆண்டுகளுக்குக் கீழ்",
+        "hi": "तीन वर्ष से कम"
+      },
+      "exact": {
+        "en": "Exactly three years; verify with officer",
+        "ta": "சரியாக மூன்று ஆண்டுகள்; அலுவலர் உறுதி",
+        "hi": "ठीक तीन वर्ष; अधिकारी से पुष्टि"
+      },
+      "more": {
+        "en": "More than three years",
+        "ta": "மூன்று ஆண்டுகளுக்கு மேல்",
+        "hi": "तीन वर्ष से अधिक"
+      }
+    }
+  },
+  "scopeChIncome150": {
+    "label": {
+      "en": "Published family annual income limit ₹1.5 lakh",
+      "ta": "வெளியிட்ட குடும்ப ஆண்டு வருமான வரம்பு ₹1.5 லட்சம்",
+      "hi": "प्रकाशित परिवार वार्षिक आय सीमा ₹1.5 लाख"
+    },
+    "q": {
+      "en": "Is this applicant’s family income ₹1.5 lakh per year or less?",
+      "ta": "இந்த விண்ணப்பதாரரின் குடும்ப ஆண்டு வருமானம் ₹1.5 லட்சம் அல்லது குறைவா?",
+      "hi": "क्या आवेदक के परिवार की वार्षिक आय ₹1.5 लाख या कम है?"
+    },
+    "scoped": true
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"ch-old-age-pension":{"scopeChOldAge60":"yes"}});
+Object.assign(VERIFIED_SCHEMES["ch-old-age-pension"],{browseOnly:false,scopedScreening:true,scopedServiceArea:true,criteria:{"state":"chandigarh"},profileChecks:SCOPED_RULE_SCHEMES["ch-old-age-pension"],verify:["sourceRules"],officialUrl:"https://chdservices.gov.in/",statusSourceUrl:"https://chdsw.gov.in/index.php/scheme/old-age-pension",verification:{"en": "The Chandigarh department lists age 60+, residence more than three years, and ₹1.5 lakh annually (same sentence says monthly family income; form records monthly income). Exactly three years is uncertain because the form says minimum three years. Tehsildar verifies residence, income including earning family members and other pension/property disclosures; no blanket property exclusion inferred. The UT department lists ₹1,000 monthly; national NSAP pension and top-up are separate routes. Confirm current official rule and sanction.", "ta": "சண்டிகர் துறை 60+, மூன்று ஆண்டுகளுக்கு மேல் வசிப்பு, ஆண்டு ₹1.5 லட்சம் என்கிறது (அதே வாக்கியத்தில் மாத வருமானம்; படிவத்தில் மாத வருமானம்). படிவம் குறைந்தது 3 ஆண்டு என்பதால் சரியாக 3 ஆண்டு அலுவலர் உறுதி. வட்டாட்சியர் இருப்பு, சம்பாதிக்கும் குடும்பத்தினர் வருமானம், பிற ஓய்வூதியம்/சொத்து விவரங்கள் ஆய்வு; சொத்து இருப்பதால் தானாக மறுப்பு இல்லை. UT துறை மாதம் ₹1,000; NSAP, கூடுதல் தொகை தனி வழி. நடப்பு விதி, ஒப்புதல் உறுதி.", "hi": "चंडीगढ़ विभाग आयु 60+, तीन वर्ष से अधिक निवास और ₹1.5 लाख वार्षिक बताता है (उसी वाक्य में मासिक आय; फॉर्म मासिक आय दर्ज करता है)। ठीक तीन वर्ष पर फॉर्म न्यूनतम तीन बताता है, अधिकारी पुष्टि। तहसीलदार निवास, कमाने वाले परिवार की आय, अन्य पेंशन/संपत्ति विवरण जाँचे; संपत्ति से स्वतः अस्वीकृति नहीं। UT विभाग ₹1,000 मासिक बताता है; NSAP व टॉप-अप अलग। वर्तमान नियम और स्वीकृति जाँचें।"},verifiedOn:"2026-12-30"});
+
+Object.assign(VERIFIED_SCHEMES["ch-old-age-pension"],{"description": {"en": "Chandigarh department old-age pension: published assistance ₹1,000 per month for verified applicants aged 60 or older. Residence and family income are checked; current rules and official sanction remain necessary.", "ta": "சண்டிகர் முதியோர் ஓய்வூதியம்: 60 வயதுக்கு மேல் உறுதிசெய்யப்பட்ட தகுதியானவர்களுக்கு வெளியிடப்பட்ட மாத உதவி ₹1,000. வசிப்பு, குடும்ப வருமானம் உறுதி; நடப்பு விதி மற்றும் அரசு ஒப்புதல் அவசியம்.", "hi": "चंडीगढ़ वृद्धावस्था पेंशन: 60 वर्ष या अधिक के सत्यापित पात्र आवेदकों के लिए प्रकाशित ₹1,000 मासिक। निवास व परिवार आय जाँच; वर्तमान नियम और सरकारी स्वीकृति जरूरी।"}});

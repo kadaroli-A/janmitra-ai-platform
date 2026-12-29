@@ -438,4 +438,12 @@ with sync_playwright() as p:
     dlg.locator(".scheme-check-reset").click();ans.update(scopeNATSQualification="passed",scopeNATSWithin5="yes",scopeNATSPrevious="no",scopeNATSExperience="no")
     asked,out=answer_until_result(dlg,ans)
     assert out=="official" and set(asked)==set(ans),(asked,out)
-    b.close();print("PASS NATS: ordinary passed-out registration, no vacancy or job approval")
+    page.close();print("PASS NATS: ordinary passed-out registration, no vacancy or job approval")
+    page,dlg=catalogue_check("Chandigarh Old Age Pension")
+    ans={"scopeChOldAge60":"yes","scopeChOldAgeResidence":"exact","scopeChIncome150":"yes"}
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="pending" and set(asked)==set(ans),(asked,out)
+    dlg.locator(".scheme-check-reset").click();ans["scopeChOldAgeResidence"]="more"
+    asked,out=answer_until_result(dlg,ans)
+    assert out=="official" and set(asked)==set(ans),(asked,out)
+    b.close();print("PASS Chandigarh pension: three-year boundary and applicant-specific age without approval")
