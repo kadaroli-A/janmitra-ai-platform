@@ -42,6 +42,8 @@ with sync_playwright() as p:
         assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="pmvTrade"
         assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="pending"
         assert dlg.locator("#scheme-check-answer").is_enabled()
+        assert dlg.locator(".eligibility-breakdown").get_attribute("open") is None
+        assert dlg.locator(".scheme-check-question").evaluate("(el)=>el.getBoundingClientRect().top < el.closest('dialog').getBoundingClientRect().bottom")
         assert dlg.locator(".criterion-row[data-status=matched]").count()>=1
         assert not dlg.locator(".scheme-check-question[data-field=age]").count()
         assert dlg.locator(".recommendation-evidence[data-evidence-kind=indexed]").count()==1

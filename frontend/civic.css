@@ -346,14 +346,15 @@ html { scroll-behavior: auto; }
 
 /* Scheme-first screening stays in one private, keyboard-accessible dialog. */
 .scheme-specific-dialog {
-  width: min(92vw, 48rem); max-height: 90dvh; padding: 1.1rem;
+  width: min(94vw, 48rem); max-height: 91dvh; margin: auto; padding: .9rem;
   border: 1px solid #7e9c85; border-radius: 1rem; background: #f7fbf7;
   color: #19382d; overflow: auto; text-align: start;
 }
 .scheme-specific-dialog::backdrop { background: rgb(16 38 27 / .62); }
-.scheme-check-header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .6rem; }
-.scheme-check-header h2 { font-size: 1.25rem; flex: 1 1 16rem; margin: 0; }
-.scheme-check-body h3 { font-size: 1.06rem; margin-top: .9rem; }
+.scheme-check-header { position: sticky; top: 0; z-index: 2; background: #f7fbf7; display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .35rem; padding-bottom: .5rem; }
+.scheme-check-header h2 { font-size: 1.1rem; flex: 1 1 100%; margin: 0; }
+.scheme-check-body h3 { font-size: 1.06rem; margin-top: .75rem; }
+.scheme-check-body > ul,.scheme-check-body > ol { padding-inline-start: 1.3rem; }
 .scheme-check-question { border: 1px solid #aac0ad; border-radius: .7rem; padding: .85rem; margin: .7rem 0; }
 .scheme-check-question label { display: block; font-weight: 600; margin-bottom: .5rem; }
 .scheme-check-question input,.scheme-check-question select { min-height: 2.75rem; width: 100%; padding: .5rem; border: 1px solid #9bac9f; border-radius: .4rem; background: white; color: #19382d; }
