@@ -69,6 +69,12 @@ class EvidenceTests(unittest.TestCase):
                     ("pmjdy", "documents", "jdy-bob-ovd"),
                     ("kl-kasp", "apply", "kl-kasp-add-members"),
                     ("tn-janani-suraksha", "documents", "jsy-tn-chennai-payment"),
+                    ("ddu-gky", "age", "ddu-gky-requirements"),
+                    ("ddu-gky", "documents", "ddu-gky-documents"),
+                    ("ddu-gky", "apply", "ddu-gky-apply"),
+                    ("ddu-gky", "fee", "ddu-gky-2-deposit"),
+                    ("ddu-gky", "status", "ddu-gky-2-guideline-scope"),
+                    ("rseti", "documents", "rseti-kaushal-panjee-enrolment"),
                 ):
                     result=self.client.post("/evidence-answer",json={"scheme_id":scheme,"topic":topic,"language":lang}).json()
                     self.assertEqual(result["mode"],"retrieval")

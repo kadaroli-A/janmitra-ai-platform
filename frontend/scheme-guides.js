@@ -2468,21 +2468,21 @@ Object.assign(SCHEME_GUIDES["pm-surya-ghar"], {
   },
   "apply": {
     "en": [
-      "Fresh registrations were paused on 18 December 2026; check only the national portal for current availability. No fresh slot confirmed.",
+      "Direct household (non-ULA) intake paused at 72 lakh active applications. States/UTs may submit sanctioned utility-led aggregation (ULA) allocations for weaker households (around 28 lakh sanctioned). No fresh direct slot confirmed; only the national portal can confirm availability. Installation milestones do not prove reopening.",
       "If a slot is available or you already have an active application, review portal category and DISCOM conditions; choose a registered vendor.",
       "Specified non-ULA/no JanSamarth loan applicants: vendor selection within 15 days, installation within 45 days after selection to avoid archiving. Confirm own case on portal.",
       "Upload system details and geo-tagged photographs; complete DISCOM inspection, metering and commissioning. Installation submission cutoff 31 March 2027.",
       "Submit the consumer bank proof on the official portal to redeem the verified CFA; financing is optional and sanction is not guaranteed."
     ],
     "ta": [
-      "18 டிசம்பர் 2026 புதிய பதிவு நிறுத்தம்; நடப்பு இடம் தேசிய தளத்தில் மட்டும் உறுதி. புதிய இடம் உறுதி இல்லை.",
+      "72 லட்ச நேரடி (non-ULA) விண்ணப்ப வரம்பில் புதிய பதிவு நிறுத்தப்பட்டது. பொருளாதாரத்தில் பின்தங்கிய குடும்பங்களுக்கான ஒப்புதல் பெற்ற ULA ஒதுக்கீடுகளை (சுமார் 28 லட்சம்) மாநிலங்கள்/யூனியன் பிரதேசங்கள் சமர்ப்பிக்கலாம். புதிய நேரடி இடம் உறுதி இல்லை; தேசிய தளம் மட்டும் கிடைப்பதை உறுதி செய்யும். நிறுவல் எண்ணிக்கை பதிவு திறந்ததற்குச் சான்றல்ல.",
       "இடம் திறந்தால் அல்லது நடப்பு விண்ணப்பம் இருந்தால் பிரிவு/DISCOM விதிகள் பார்த்து பதிவு நிறுவனத்தைத் தேர்வு செய்யவும்.",
       "குறிப்பிட்ட non-ULA/JanSamarth கடன் இல்லாத விண்ணப்பத்திற்கு 15 நாளில் நிறுவனம், தேர்விலிருந்து 45 நாளில் நிறுவல்; உங்கள் நிலையை தளத்தில் உறுதிசெய்யவும்.",
       "அமைப்பு விவரம், நிலஅடையாள புகைப்படம் பதிவேற்றம்; DISCOM ஆய்வு, மீட்டர், செயல்படுத்தல். நிறுவல் 31 மார்ச் 2027க்குள் சமர்ப்பிக்கவும்.",
       "அரசு தளத்தில் வங்கி சான்று அளித்து சரிபார்த்த மானியத்தை கோரவும்; கடன் விருப்பம், ஒப்புதல் உறுதி இல்லை."
     ],
     "hi": [
-      "18 दिसंबर 2026 नया पंजीकरण रुका; वर्तमान उपलब्धता केवल राष्ट्रीय पोर्टल से पुष्टि। नया स्लॉट अपुष्ट।",
+      "72 लाख सक्रिय सीधे (गैर-ULA) आवेदन की सीमा पर नया पंजीकरण रुका। कमजोर परिवारों हेतु स्वीकृत ULA आवंटन (लगभग 28 लाख) राज्य/केंद्रशासित प्रदेश जमा कर सकते हैं। नया सीधा स्लॉट अपुष्ट है; उपलब्धता केवल राष्ट्रीय पोर्टल से जाँचें। स्थापना उपलब्धि से आवेदन खुलना सिद्ध नहीं।",
       "स्लॉट खुले या सक्रिय आवेदन हो तो श्रेणी/DISCOM शर्त देखकर पंजीकृत विक्रेता चुनें।",
       "निर्दिष्ट गैर-ULA/बिना JanSamarth ऋण में 15 दिन में विक्रेता चयन, चयन के 45 दिन में स्थापना; अपने मामले की पोर्टल से पुष्टि।",
       "सिस्टम विवरण व जियो-टैग फोटो अपलोड; DISCOM निरीक्षण, मीटर, कमीशनिंग। स्थापना विवरण 31 मार्च 2027 तक जमा।",
@@ -6672,3 +6672,7 @@ SCHEME_GUIDES["tn-janani-suraksha"].documents.hi.push(...["चेन्नई �
 SCHEME_GUIDES["tn-muthulakshmi-maternity"].documents.en.push(...["Erode lists a special within-state migrant-worker route for eligible women at brick kilns, quarries, road or construction/infrastructure sites: register with VHN/UHN before 12 weeks; pregnancy certification from Hospital on Wheels or area PHC medical officer; local residence, recorded LMP and nationalised-bank savings account with RTGS facility. Confirm current conditions and instalment records with the nurse; district instalment descriptions differ."]);
 SCHEME_GUIDES["tn-muthulakshmi-maternity"].documents.ta.push(...["ஈரோடு மாவட்டப் பட்டியலில் தமிழகத்திற்குள் இடம்பெயர்ந்த செங்கல் சூளை, குவாரி, சாலை அல்லது கட்டுமானப் பணிப் பெண்களுக்கு சிறப்பு வழி: 12 வாரத்துக்குள் VHN/UHN பதிவு; நடமாடும் மருத்துவமனை அல்லது பகுதி PHC மருத்துவ அலுவலர் கர்ப்பச் சான்று; உள்ளூர் வசிப்பு, கடைசி மாதவிடாய் நாள் பதிவு, RTGS வசதியுள்ள தேசியமயமாக்கப்பட்ட வங்கி சேமிப்புக் கணக்கு. நடப்பு தவணை ஆவணங்களை செவிலியரிடம் உறுதி செய்யவும்; மாவட்ட விளக்கங்கள் மாறுபடுகின்றன."]);
 SCHEME_GUIDES["tn-muthulakshmi-maternity"].documents.hi.push(...["ईरोड जिले में राज्य के भीतर प्रवासी ईंट भट्ठा, खदान, सड़क/निर्माण कार्यस्थल की पात्र महिलाओं का विशेष मार्ग: 12 सप्ताह से पहले VHN/UHN पंजीकरण; मोबाइल अस्पताल या क्षेत्र PHC अधिकारी से गर्भावस्था प्रमाण; स्थानीय निवास, दर्ज LMP और RTGS वाला राष्ट्रीयकृत बैंक बचत खाता। वर्तमान किस्त रिकॉर्ड नर्स से जाँचें; जिला विवरण अलग हैं।"]);
+
+SCHEME_GUIDES["kl-kasp"].apply.en.push("The 11 September 2022 order directed health institutions and local government to register officially identified extremely poor families in e-health and KASP. If on that official roster, confirm current enrolment with the local body or health institution; income alone does not establish coverage.");
+SCHEME_GUIDES["kl-kasp"].apply.ta.push("11 செப்டம்பர் 2022 அரசாணை, அரசு அடையாளம் கண்ட மிகுந்த வறுமை ஒழிப்புத் திட்டக் குடும்பங்களை e-health மற்றும் KASPல் பதிவு செய்ய உள்ளாட்சி மற்றும் சுகாதார நிறுவனங்களுக்கு அறிவுறுத்தியது. அந்த அதிகாரப்பூர்வ பட்டியலில் இருந்தால் நடப்பு பதிவை உள்ளாட்சி அல்லது சுகாதார நிறுவனத்தில் உறுதி செய்யவும்; வருமானம் மட்டும் தகுதியல்ல.");
+SCHEME_GUIDES["kl-kasp"].apply.hi.push("11 सितंबर 2022 के आदेश ने स्थानीय निकाय व स्वास्थ्य संस्थानों को आधिकारिक रूप से चिह्नित अत्यंत गरीब परिवारों को ई-हेल्थ और KASP में दर्ज करने का निर्देश दिया। उस सूची में हों तो वर्तमान नामांकन स्थानीय निकाय या स्वास्थ्य संस्था से जाँचें; सिर्फ आय से कवरेज तय नहीं।");

@@ -113,10 +113,10 @@ test('three new rural schemes have separate official documents and complete loca
  for(const id of ['ddu-gky','rseti','day-nrlm-shg']){
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.equal(g.documentEvidence,'partial');
-  assert.equal(g.documentsChecked,'2026-12-29');
+  assert.equal(g.documentsChecked,id==='day-nrlm-shg'?'2026-12-29':'2026-12-30');
   for(const lang of ['en','ta','hi']) assert.ok(g.documents[lang].length>=5);
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+')');
-  assert.equal(rows.length,4);assert.ok(rows.every(r=>r.summary.en&&r.summary.ta&&r.summary.hi));
+  assert.equal(rows.length,id==='ddu-gky'?7:id==='rseti'?5:4);assert.ok(rows.every(r=>r.summary.en&&r.summary.ta&&r.summary.hi));
  }
  assert.match(read('SCHEME_GUIDES["day-nrlm-shg"].documents.en.join(" ")'),/group resolution/);
  assert.match(read('SCHEME_GUIDES["ddu-gky"].documents.en.join(" ")'),/guardian consent/);
@@ -1361,4 +1361,34 @@ test('every catalogue document source binds to its own indexed scheme; insurance
  assert.match(j.summary.en,/₹436/);assert.match(p.summary.en,/₹20 annual premium/);assert.match(p.summary.en,/₹1 lakh/);assert.match(j.summary.en,/age 55/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="pmjjby-rule-apply").summary.en'),/first 30 days/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="tn-tfw-admission-route").summary.en'),/Tuition only/);
+});
+
+
+test('official KASP roster and tribal medical fee evidence does not enable automatic screening',()=>{
+ for(const id of ['kl-kasp','tn-tribal-scholarship','pm-surya-ghar']){
+  assert.equal(read('Boolean(VERIFIED_SCHEMES['+JSON.stringify(id)+'].discoveryOnly||VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly)'),true);
+ }
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="kl-kasp-epep-route").summary.en'),/income alone does not establish coverage/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="tribal-special-medical-current").summary.en'),/₹6 lakh.*no automatic grant/);
+ assert.match(read('SCHEME_GUIDES["pm-surya-ghar"].apply.en[0]'),/72 lakh.*28 lakh.*No fresh direct slot confirmed.*only the national portal/);
+});
+
+test('DDU-GKY 2.0 distinguishes entry age, completion age, household and actual registration proof',()=>{
+ const guide=read('SCHEME_GUIDES["ddu-gky"]');
+ assert.equal(guide.documentEvidence,'partial');
+ assert.match(guide.documentsSourceUrl,/Kaushal%20Yojana\.pdf#page=25/);
+ for(const lang of ['en','ta','hi']){
+  assert.match(guide.documents[lang].join(' '),/15/);
+  assert.match(guide.documents[lang].join(' '),/18/);
+  assert.match(guide.documents[lang].join(' '),/OTP/);
+  assert.match(guide.apply[lang].join(' '),/250/);
+  const result=read('checkEligibility({age:17,occupation:"unemployed",gender:"female",residence:"rural"},VERIFIED_SCHEMES["ddu-gky"],'+JSON.stringify(lang)+')');
+  assert.equal(result.status,'verify_official');
+  assert.ok(result.criterion_results.some(r=>r.status==='official_check'&&r.reason.includes('18')));
+ }
+ assert.match(guide.documents.en.join(' '),/at least 15 days/);
+ const rseti=read('SCHEME_GUIDES.rseti');
+ assert.match(rseti.documents.en.join(' '),/registration ID/);
+ assert.equal(rseti.documentEvidence,'partial');
+ assert.doesNotMatch(rseti.documents.en.join(' '),/250/);
 });

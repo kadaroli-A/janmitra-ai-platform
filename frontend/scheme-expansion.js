@@ -7506,11 +7506,11 @@ const SCHEME_EXPANSION = [
   },
   "browseOnly": false,
   "officialUrl": "https://ncs.gov.in/deenDayalGrameenScheme",
-  "statusSourceUrl": "https://ncs.gov.in/deenDayalGrameenScheme",
-  "documentsSourceUrl": "https://ncs.gov.in/deenDayalGrameenScheme",
+  "statusSourceUrl": "https://www.kaushal.rural.gov.in/assets/files/Deen%20Dayal%20Upadhyaya%20Grameen%20Kaushal%20Yojana.pdf#page=25",
+  "documentsSourceUrl": "https://www.kaushal.rural.gov.in/assets/files/Deen%20Dayal%20Upadhyaya%20Grameen%20Kaushal%20Yojana.pdf#page=25",
   "documentEvidence": "partial",
-  "documentsSourceSection": "Official NCS application guidance; confirm training provider or bank requirements",
-  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "DDU-GKY 2.0 §3.1 household evidence examples; MoRD/NIC workshop candidate registration; confirm actual training-centre checklist",
+  "documentsChecked": "2026-12-30",
   "aliases": [
     "ddu gky",
     "rural placement training",
@@ -7522,56 +7522,56 @@ const SCHEME_EXPANSION = [
     "hi": "DDU-GKY ग्रामीण युवा कौशल प्रशिक्षण"
   },
   "description": {
-    "en": "Funded, placement-linked skill training for eligible poor rural youth; normal entry age 15–35, with up to 45 for specified groups. Admission depends on household proof, course rules and seat availability; no individual job or cash guarantee.",
-    "ta": "தகுதியான ஏழைக் கிராமப்புற இளைஞர்களுக்கு வேலைவாய்ப்பு சார்ந்த இலவசத் திறன் பயிற்சி. வழக்கமான வயது 15–35; குறிப்பிடப்பட்ட பிரிவுகளுக்கு 45 வரை சலுகை. குடும்ப ஆதாரம், பாட விதி, இடம் பொருந்த வேண்டும்; வேலை/பணம் உத்தரவாதமில்லை.",
-    "hi": "पात्र गरीब ग्रामीण युवाओं के लिए नि:शुल्क प्लेसमेंट-सम्बद्ध कौशल प्रशिक्षण; सामान्य आयु 15–35, निर्दिष्ट समूहों के लिए 45 तक। परिवार प्रमाण, कोर्स नियम व सीट पर प्रवेश निर्भर; नौकरी या नकद की गारंटी नहीं।"
+    "en": "The DDU-GKY 2.0 guidelines target poor rural youth aged 15–35; women and specified groups (PVTGs, persons with disabilities, transgender people and other notified special groups) may qualify up to age 45. For 2.0 projects, the applicant must be at least 18 when training ends. Check household eligibility, the course and seat availability; no job or cash is guaranteed.",
+    "ta": "DDU-GKY 2.0 விதிப்படி ஏழைக் கிராமப்புற இளைஞர்களுக்கு 15–35 வயது; பெண்கள், குறிப்பிட்ட பாதிக்கப்படக்கூடிய பழங்குடியினர் (PVTG), மாற்றுத்திறனாளிகள், திருநர்கள் மற்றும் அறிவிக்கப்பட்ட பிற சிறப்புப் பிரிவுகளுக்கு 45 வரை வாய்ப்பு. 2.0 திட்டப் பயிற்சி முடியும்போது 18 வயது நிறைந்திருக்க வேண்டும். குடும்பத் தகுதி, பாடம், இடம் உறுதி; வேலை அல்லது பணம் உத்தரவாதமில்லை.",
+    "hi": "DDU-GKY 2.0 में ग्रामीण गरीब युवाओं की सामान्य आयु 15–35 है; महिलाओं, PVTG, दिव्यांग, ट्रांसजेंडर और अन्य अधिसूचित विशेष समूहों को 45 तक छूट मिल सकती है। 2.0 परियोजना में प्रशिक्षण पूरा होने तक 18 वर्ष होना जरूरी है। परिवार की पात्रता, कोर्स और सीट जाँचें; नौकरी या नकद की गारंटी नहीं।"
   },
   "documents": {
     "en": [
-      "Photo identity and age proof",
-      "Rural residence proof and one accepted poor-household proof such as BPL/AAY ration card, eligible MGNREGS work record or DAY-NRLM SHG membership",
-      "Photo, mobile phone and bank/passbook details",
-      "Education documents for the job role; applicable category/disability proof",
-      "Parent or guardian consent if under 18; current training-centre form"
+      "Age and rural residence evidence; the training centre must verify date of birth against the training completion date (18 by completion for 2.0).",
+      "Confirm household status through Participatory Identification of Poor (PIP) or BPL list, or an applicable AAY/BPL PDS card, RSBY card naming the youth, NRLM family SHG membership or SECC 2011 automatic inclusion.",
+      "If using MGNREGA household eligibility, confirm evidence of at least 15 days of work by any family member in the previous financial year.",
+      "For the Kaushal Panjee app, keep Aadhaar authentication, mobile and email verification ready, plus your registration ID after registering. Never give Aadhaar/OTP to JanMitra.",
+      "Ask the training centre for its current checklist (education and role proof, applicable special category/disability proof, photo, bank details, and whether parent or guardian consent is required if under 18). This is not a universal attachment list."
     ],
     "ta": [
-      "புகைப்பட அடையாளம், வயதுச் சான்று",
-      "கிராமப்புற வசிப்பிடச் சான்று மற்றும் BPL/AAY குடும்ப அட்டை, தகுதியான MGNREGS வேலைப் பதிவு அல்லது DAY-NRLM குழு உறுப்பினர் போன்ற ஓர் ஏழைக் குடும்ப ஆதாரம்",
-      "புகைப்படம், கைபேசி, வங்கிப் புத்தகம்/கணக்கு விவரம்",
-      "தொழில் பிரிவுக்கான கல்விச் சான்று மற்றும் பொருந்தும் பிரிவு/மாற்றுத்திறன் சான்று",
-      "18 வயதுக்குக் கீழ் பெற்றோர்/பாதுகாவலர் ஒப்புதல்; பயிற்சி மையத்தின் தற்போதைய படிவம்"
+      "வயது, கிராமப்புற வசிப்பிடச் சான்று; பயிற்சி முடியும் தேதியுடன் பிறந்த தேதியைப் பயிற்சி மையம் உறுதி செய்யும் (2.0 இல் முடிவில் 18 வயது).",
+      "PIP ஏழைக் குடும்ப அடையாளம் அல்லது BPL பட்டியல், பொருந்தும் AAY/BPL குடும்ப அட்டை, இளைஞர் பெயருள்ள RSBY அட்டை, NRLM குடும்பக் குழு உறுப்பினர் அல்லது SECC 2011 தானியக்க சேர்க்கை மூலம் குடும்பத் தகுதி உறுதி.",
+      "MGNREGA குடும்பத் தகுதிக்கு முந்தைய நிதியாண்டில் குடும்ப உறுப்பினர் ஒருவர் குறைந்தது 15 நாட்கள் பணிபுரிந்த ஆதாரத்தை உறுதி.",
+      "Kaushal Panjee செயலிக்கு ஆதார் உறுதி, கைபேசி மற்றும் மின்னஞ்சல் உறுதிக்கு தயார்; பதிவுக்குப் பின் பதிவு எண். JanMitraவில் ஆதார் எண்/OTP அளிக்க வேண்டாம்.",
+      "பயிற்சி மையத்தில் நடப்பு பட்டியல் கேளுங்கள் (கல்வி/தொழில் சான்று, பொருந்தும் சிறப்புப் பிரிவு/மாற்றுத்திறன் சான்று, படம், வங்கி விவரம், 18க்கு கீழ் பெற்றோர்/பாதுகாவலர் ஒப்புதல் தேவையா). இது பொதுவான முழு இணைப்புப் பட்டியல் அல்ல."
     ],
     "hi": [
-      "फोटो पहचान और आयु प्रमाण",
-      "ग्रामीण निवास प्रमाण व एक स्वीकार्य गरीबी प्रमाण, जैसे BPL/AAY राशन कार्ड, पात्र MGNREGS कार्य रिकॉर्ड या DAY-NRLM SHG सदस्यता",
-      "फोटो, मोबाइल और बैंक/पासबुक विवरण",
-      "जॉब रोल की शिक्षा तथा लागू श्रेणी/दिव्यांगता प्रमाण",
-      "18 वर्ष से कम आयु पर अभिभावक सहमति; प्रशिक्षण केंद्र का वर्तमान फॉर्म"
+      "आयु व ग्रामीण निवास प्रमाण; प्रशिक्षण केंद्र जन्मतिथि और प्रशिक्षण समाप्ति की तारीख जाँचेगा (2.0 में समाप्ति तक 18 वर्ष)।",
+      "परिवार की पात्रता PIP पहचान या BPL सूची, लागू AAY/BPL PDS कार्ड, युवा का नाम वाला RSBY कार्ड, NRLM परिवार SHG सदस्यता या SECC 2011 स्वतः समावेशन से जाँचें।",
+      "MGNREGA परिवार मार्ग में पिछले वित्त वर्ष में परिवार के किसी सदस्य के कम से कम 15 दिन के काम का प्रमाण जाँचें।",
+      "Kaushal Panjee ऐप हेतु आधार प्रमाणीकरण, मोबाइल व ईमेल सत्यापन तैयार रखें और पंजीकरण ID सुरक्षित रखें। JanMitra में आधार नंबर/OTP न दें।",
+      "प्रशिक्षण केंद्र से वर्तमान सूची पूछें (शिक्षा/जॉब रोल, लागू विशेष वर्ग/दिव्यांगता प्रमाण, फोटो, बैंक विवरण और 18 से कम पर अभिभावक सहमति जरूरी है या नहीं)। यह सार्वभौमिक संलग्नक सूची नहीं।"
     ]
   },
   "apply": {
     "en": [
-      "Register interest on Kaushal Bharat or contact the rural livelihood mission/block office.",
-      "Find an authorised course and active training centre, attend counselling.",
-      "Provide relevant proofs; training centre verifies eligibility and available seats."
+      "Register in the official Kaushal Panjee app using Aadhaar Face RD, mobile and email authentication as shown in the MoRD/NIC workshop; ask the rural livelihood mission or block office for help if needed. Keep your registration ID.",
+      "Select DDU-GKY and complete the profile. Ask the authorised centre whether the batch uses the 2.0 guidelines or the older 2016 project rules, and confirm that you will be 18 by the end of training under 2.0.",
+      "Confirm approved district, course, household proof and seats; the centre performs final checks. Under 2.0, a selected trainee may be asked for a refundable ₹250 deposit at batch commencement, returned upon successful completion and certification. Ask for official instructions and receipt."
     ],
     "ta": [
-      "Kaushal Bharat தளத்தில் ஆர்வத்தைப் பதிவு செய்யவும் அல்லது ஊரக வாழ்வாதார இயக்கம்/வட்டத்தை அணுகவும்.",
-      "அங்கீகரிக்கப்பட்ட பாடமும் செயல்படும் மையமும் தேடி ஆலோசனையில் கலந்து கொள்ளவும்.",
-      "பொருந்தும் சான்றுகளை அளிக்கவும்; மையம் தகுதியையும் இடங்களையும் சரிபார்க்கும்."
+      "MoRD/NIC பயிற்சி வழிகாட்டியில் உள்ள அதிகாரப்பூர்வ Kaushal Panjee செயலியில் Aadhaar Face RD, கைபேசி, மின்னஞ்சல் உறுதி வழியாக பதிவு. உதவிக்கு ஊரக வாழ்வாதார இயக்கம்/வட்ட அலுவலகம். பதிவு எண் பாதுகாக்கவும்.",
+      "DDU-GKY தேர்ந்து சுயவிவரம் பூர்த்தி செய்யவும். 2.0 அல்லது பழைய 2016 திட்ட விதி எந்தப் பயிற்சிக்குப் பொருந்தும் என அங்கீகரித்த மையத்திடம் கேளுங்கள்; 2.0 பயிற்சி முடிவில் 18 வயது நிறைவடையுமா உறுதி.",
+      "அனுமதித்த மாவட்டம், பாடம், குடும்ப ஆதாரம், இடம் உறுதி; மையம் இறுதி சரிபார்ப்பு செய்யும். 2.0 இல் தேர்வான பயிற்சியாளரிடம் தொடக்கத்தில் ₹250 திரும்பப்பெறும் வைப்புத்தொகை கேட்கலாம்; வெற்றிகரமாக முடித்து சான்றிதழ் பெற்றால் திருப்பப்படும். அதிகாரப்பூர்வ அறிவுரை, ரசீது கேளுங்கள்."
     ],
     "hi": [
-      "Kaushal Bharat पर रुचि दर्ज करें या ग्रामीण आजीविका मिशन/ब्लॉक कार्यालय से संपर्क करें।",
-      "अधिकृत कोर्स और सक्रिय प्रशिक्षण केंद्र खोजकर काउंसलिंग में जाएँ।",
-      "प्रमाण दें; केंद्र पात्रता और उपलब्ध सीटों की जाँच करेगा।"
+      "MoRD/NIC कार्यशाला के अनुसार आधिकारिक Kaushal Panjee ऐप में Aadhaar Face RD, मोबाइल और ईमेल से प्रमाणीकरण कर पंजीकरण करें। सहायता के लिए ग्रामीण आजीविका मिशन/ब्लॉक कार्यालय जाएँ। ID सुरक्षित रखें।",
+      "DDU-GKY चुनकर प्रोफाइल पूरी करें। अधिकृत केंद्र से पूछें कि बैच में 2.0 या पुरानी 2016 परियोजना के नियम लागू हैं; 2.0 में प्रशिक्षण समाप्ति तक 18 वर्ष की पुष्टि करें।",
+      "स्वीकृत जिला, कोर्स, परिवार प्रमाण और सीट जाँचें; अंतिम जाँच केंद्र करेगा। 2.0 में चयनित प्रशिक्षु से बैच आरंभ पर ₹250 वापसी योग्य जमा लिया जा सकता है, सफल प्रशिक्षण और प्रमाणन पर वापस मिलता है। आधिकारिक निर्देश व रसीद लें।"
     ]
   },
   "verification": {
-    "en": "Rural poor-household proof, normal age 15–35 or qualifying relaxation, job-role education and active batch",
-    "ta": "ஏழைக் கிராமப்புற குடும்பச் சான்று, வயது 15–35 அல்லது பொருந்தும் சலுகை, தொழில் கல்வி மற்றும் நடப்பு பயிற்சி",
-    "hi": "ग्रामीण गरीब परिवार प्रमाण, सामान्य आयु 15–35 या पात्र छूट, जॉब रोल शिक्षा और सक्रिय बैच"
+    "en": "Centre verifies poor rural household status, normal age 15–35 or qualifying 45-year maximum, age 18 at training completion for 2.0, course education and active batch. Confirm the project guideline version; JanMitra cannot determine completion-date age or official admission.",
+    "ta": "ஏழைக் கிராமப்புற குடும்ப நிலை, வழக்கமான 15–35 அல்லது தகுதியான 45 வயது உச்சம், 2.0 பயிற்சி முடிவில் 18 வயது, பாடக் கல்வி, நடப்பு பயிற்சி ஆகியவற்றை மையம் உறுதி. திட்டத்தின் விதிப் பதிப்பு உறுதி செய்யுங்கள்; முடிவுத் தேதி வயது அல்லது அரசு சேர்க்கையை JanMitra தீர்மானிக்காது.",
+    "hi": "केंद्र ग्रामीण गरीब परिवार की स्थिति, सामान्य आयु 15–35 या पात्र 45 वर्ष सीमा, 2.0 में प्रशिक्षण समाप्ति पर 18 वर्ष, कोर्स शिक्षा व सक्रिय बैच जाँचेगा। परियोजना में लागू नियम संस्करण की पुष्टि करें; JanMitra समाप्ति-तिथि आयु या आधिकारिक प्रवेश तय नहीं कर सकता।"
   },
-  "verifiedOn": "2026-12-29"
+  "verifiedOn": "2026-12-30"
 },
 {
   "id": "rseti",
@@ -7590,8 +7590,8 @@ const SCHEME_EXPANSION = [
   "statusSourceUrl": "https://ncs.gov.in/ruralSelfEmploymentScheme",
   "documentsSourceUrl": "https://ncs.gov.in/ruralSelfEmploymentScheme",
   "documentEvidence": "partial",
-  "documentsSourceSection": "Official NCS application guidance; confirm training provider or bank requirements",
-  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "NCS preparation guidance plus MoRD/NIC Unified Application 2.0 candidate enrolment; confirm institute-specific proof",
+  "documentsChecked": "2026-12-30",
   "aliases": [
     "rseti",
     "rural self employment training"
@@ -7612,38 +7612,44 @@ const SCHEME_EXPANSION = [
       "Mobile number and bank passbook",
       "Rural residence proof such as ration card, domicile or MGNREGS card",
       "Applicable rural-poor/SHG proof or category/disability certificate",
-      "Course-specific education proof and planned livelihood details when asked"
+      "Course-specific education proof and planned livelihood details when asked",
+      "MoRD/NIC Unified Application 2.0 uses the Kaushal Panjee Android app for RSETI candidate enrolment. Keep the registration ID after enrolment; ask the district institute about eKYC assistance and current course-specific proof."
     ],
     "ta": [
       "ஆதார், புகைப்படம், வயதுச் சான்று",
       "கைபேசி எண் மற்றும் வங்கிப் புத்தகம்",
       "ரேஷன் அட்டை, வசிப்பிடச் சான்று அல்லது MGNREGS அட்டை போன்ற கிராமப்புற ஆதாரம்",
       "பொருந்தும் ஏழைக் குடும்ப/SHG அல்லது பிரிவு/மாற்றுத்திறன் சான்று",
-      "கேட்கப்பட்ட பாடக் கல்விச் சான்று மற்றும் திட்டமிட்ட வாழ்வாதார விவரம்"
+      "கேட்கப்பட்ட பாடக் கல்விச் சான்று மற்றும் திட்டமிட்ட வாழ்வாதார விவரம்",
+      "MoRD/NIC ஒருங்கிணைந்த செயலி 2.0 இல் RSETI விண்ணப்பதாரர் சேர்க்கைக்கு Kaushal Panjee Android செயலி பயன்படுகிறது. சேர்ந்த பின் பதிவு எண் பாதுகாக்கவும்; eKYC உதவி மற்றும் நடப்பு பாடச் சான்றுகளை மாவட்டப் பயிற்சி மையத்தில் கேளுங்கள்."
     ],
     "hi": [
       "आधार, फोटो और आयु प्रमाण",
       "मोबाइल नंबर और बैंक पासबुक",
       "राशन कार्ड, निवास या MGNREGS कार्ड जैसा ग्रामीण निवास प्रमाण",
       "लागू ग्रामीण गरीबी/SHG या श्रेणी/दिव्यांगता प्रमाण",
-      "कोर्स की शिक्षा और माँगी गई प्रस्तावित आजीविका जानकारी"
+      "कोर्स की शिक्षा और माँगी गई प्रस्तावित आजीविका जानकारी",
+      "MoRD/NIC एकीकृत ऐप 2.0 में RSETI उम्मीदवार का नामांकन Kaushal Panjee Android ऐप से होता है। नामांकन ID सुरक्षित रखें; eKYC सहायता और वर्तमान कोर्स प्रमाण जिला संस्थान से पूछें।"
     ]
   },
   "apply": {
     "en": [
       "Register interest via Kaushal Panjee/UMANG or contact your district RSETI or lead bank.",
       "Select a livelihood trade and attend counselling.",
-      "Submit relevant proofs and complete the institute's course-specific assessment."
+      "Submit relevant proofs and complete the institute's course-specific assessment.",
+      "MoRD/NIC Unified Application 2.0 uses the Kaushal Panjee Android app for RSETI candidate enrolment. Keep the registration ID after enrolment; ask the district institute about eKYC assistance and current course-specific proof."
     ],
     "ta": [
       "Kaushal Panjee/UMANG வழியாக பதிவு செய்யவும் அல்லது மாவட்ட RSETI/முன்னோடி வங்கியை அணுகவும்.",
       "வாழ்வாதாரத் தொழிலைத் தேர்ந்தெடுத்து ஆலோசனையில் கலந்து கொள்ளவும்.",
-      "பொருந்தும் சான்றுகளை அளித்து பாடத்திற்கான மதிப்பீட்டை முடிக்கவும்."
+      "பொருந்தும் சான்றுகளை அளித்து பாடத்திற்கான மதிப்பீட்டை முடிக்கவும்.",
+      "MoRD/NIC ஒருங்கிணைந்த செயலி 2.0 இல் RSETI விண்ணப்பதாரர் சேர்க்கைக்கு Kaushal Panjee Android செயலி பயன்படுகிறது. சேர்ந்த பின் பதிவு எண் பாதுகாக்கவும்; eKYC உதவி மற்றும் நடப்பு பாடச் சான்றுகளை மாவட்டப் பயிற்சி மையத்தில் கேளுங்கள்."
     ],
     "hi": [
       "Kaushal Panjee/UMANG से रुचि दर्ज करें या जिला RSETI/लीड बैंक से संपर्क करें।",
       "आजीविका ट्रेड चुनें और काउंसलिंग में जाएँ।",
-      "प्रमाण देकर संस्थान का कोर्स-विशिष्ट चयन पूरा करें।"
+      "प्रमाण देकर संस्थान का कोर्स-विशिष्ट चयन पूरा करें।",
+      "MoRD/NIC एकीकृत ऐप 2.0 में RSETI उम्मीदवार का नामांकन Kaushal Panjee Android ऐप से होता है। नामांकन ID सुरक्षित रखें; eKYC सहायता और वर्तमान कोर्स प्रमाण जिला संस्थान से पूछें।"
     ]
   },
   "verification": {

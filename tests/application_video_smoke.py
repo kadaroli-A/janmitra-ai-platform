@@ -64,6 +64,22 @@ with sync_playwright() as p:
         assert player.locator('video').get_attribute('src')==NSP
         assert player.locator('video').get_attribute('controls') is not None
         page.wait_for_function("!!document.querySelector('#guide-how-to-apply-content video')")
+        # External network is intentionally blocked. The actual media error must
+        # be explained, while a later media recovery event clears the stale warning.
+        state=player.locator('.application-video-state').first
+        page.wait_for_function("document.querySelector('#guide-how-to-apply-content video')?.error !== null",timeout=15000)
+        state.wait_for(state='visible',timeout=15000)
+        assert state.inner_text().strip()
+        player.locator('video').evaluate("(video)=>video.dispatchEvent(new Event('loadedmetadata'))")
+        assert state.inner_text()==""
+        # Closing clears feedback; events from a discarded player cannot affect a new one.
+        page.evaluate("window.oldJanmitraVideo=document.querySelector('#guide-how-to-apply-content video')")
+        player.locator('.application-video-play').first.click()
+        assert state.inner_text()==""
+        player.locator('.application-video-play').first.click()
+        unchanged=state.evaluate("(state)=>{const before=state.textContent;window.oldJanmitraVideo.dispatchEvent(new Event('error'));return before===state.textContent;}")
+        assert unchanged
+
         player.locator('.application-video-play').nth(1).click()
         assert player.locator('video').count()==0
         assert player.locator('iframe').get_attribute('src')==YOUTUBE

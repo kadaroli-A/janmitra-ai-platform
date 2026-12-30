@@ -86,8 +86,8 @@ test('The actual Q&A path never claims a provisional student match is government
 test('The official solar registration pause is preserved in the grounded application answer',()=>{
     const h=harness();
     const answer=h.ask('How to apply for PM Surya Ghar?');
-    assert.match(answer,/Fresh registrations were paused/);
-    assert.match(answer,/No fresh slot confirmed/);
+    assert.match(answer,/Direct household \(non-ULA\) intake paused at 72 lakh/);
+    assert.match(answer,/No fresh direct slot confirmed/);
     assert.match(h.data().website,/pmsuryaghar\.gov\.in/);
     assert.match(h.ask('documents?'),/Residential consumer account number/);
 });

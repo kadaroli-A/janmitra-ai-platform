@@ -2681,13 +2681,19 @@ function makeApplicationVideo(scheme, guide, lang) {
                 } else {
                     const video = document.createElement('video'); video.controls = true;
                     video.preload = 'metadata'; video.playsInline = true;
-                    video.addEventListener('error',() => { if(activeApplicationVideo===controller) state.textContent=copy.fail; });
-                    video.src = url; media.replaceChildren(video);
+                    // Media may recover after a slow/transient fetch error. Only the
+                    // currently attached player can change its own status message.
+                    const isCurrent = () => activeApplicationVideo===controller && media.contains(video);
+                    video.addEventListener('error',() => { if(isCurrent() && video.error) state.textContent=copy.fail; });
+                    for (const event of ['loadedmetadata','loadeddata','canplay','playing']) {
+                        video.addEventListener(event,() => { if(isCurrent()) state.textContent=''; });
+                    }
+                    media.replaceChildren(video); video.src = url;
                 }
             });
             const controller = {pause() {
                 media.querySelector('video')?.pause();
-                media.replaceChildren(); play.textContent=copy.play; play.setAttribute('aria-label',copy.play);
+                media.replaceChildren(); state.textContent=''; play.textContent=copy.play; play.setAttribute('aria-label',copy.play);
             }};
             entry.append(play,media,state);
         }

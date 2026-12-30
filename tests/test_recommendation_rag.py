@@ -50,7 +50,7 @@ class RecommendationRagTests(unittest.TestCase):
 
     def test_live_corpus_status(self):
         result=self.client.get("/knowledge-base-status").json()
-        self.assertEqual(result,{"passages": 800, "schemes": 174, "latest_review": "2026-12-30"})
+        self.assertEqual(result,{"passages": 806, "schemes": 174, "latest_review": "2026-12-30"})
 
     def test_local_provider_remains_opt_in_and_auth_guarded(self):
         env={"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"1","JANMITRA_RECOMMENDATION_GENERATION_TOKEN":"local-test-only",
@@ -175,6 +175,19 @@ class RecommendationRagTests(unittest.TestCase):
                     self.assertGreaterEqual(len(d["sources"]),5)
                     self.assertTrue(all(set(c["citations"]) <= {row["id"] for row in d["sources"]} for c in d["claims"]))
             aws.assert_not_called()
+
+    def test_new_official_roster_and_medical_fee_sources(self):
+        from backend.evidence import EvidenceQuery, retrieve, recommendation_passages, RecommendationQuery
+        for lang in ("en","ta","hi"):
+            for ident,topic,expected in (
+                ("kl-kasp","eligibility","kl-kasp-epep-route"),
+                ("tn-tribal-scholarship","fee","tribal-special-medical-current"),
+                ("pm-surya-ghar","eligibility","surya-intake-dec18"),
+            ):
+                rows=retrieve(EvidenceQuery(scheme_id=ident,topic=topic,language=lang))
+                self.assertTrue(any(row["id"]==expected for row in rows),(ident,lang))
+                self.assertTrue(any(row["id"]==expected for row in recommendation_passages(RecommendationQuery(scheme_id=ident,language=lang))),(ident,lang))
+        self.assertIn("72 lakh",retrieve(EvidenceQuery(scheme_id="pm-surya-ghar",topic="eligibility",language="en"))[0]["text"])
 
     def test_tribal_legacy_and_bus_evidence_no_model(self):
         ids=("tn-st-prematric","tn-st-girls-incentive","tn-tribal-scholarship","tn-free-laptop","vidiyal-payanam")

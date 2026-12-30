@@ -1681,14 +1681,18 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "eligibility",
       "age"
     ],
-    "url": "https://ncs.gov.in/deenDayalGrameenScheme",
-    "section": "Who can join / requirements",
-    "checked": "2026-12-29",
+    "url": "https://www.kaushal.rural.gov.in/assets/files/Deen%20Dayal%20Upadhyaya%20Grameen%20Kaushal%20Yojana.pdf#page=25",
+    "section": "DDU-GKY 2.0 §3.1, printed p20",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Funded, placement-linked skill training for eligible poor rural youth; normal entry age 15–35, with up to 45 for specified groups. Admission depends on household proof, course rules and seat availability; no individual job or cash guarantee.",
-      "ta": "தகுதியான ஏழைக் கிராமப்புற இளைஞர்களுக்கு வேலைவாய்ப்பு சார்ந்த இலவசத் திறன் பயிற்சி. வழக்கமான வயது 15–35; குறிப்பிடப்பட்ட பிரிவுகளுக்கு 45 வரை சலுகை. குடும்ப ஆதாரம், பாட விதி, இடம் பொருந்த வேண்டும்; வேலை/பணம் உத்தரவாதமில்லை.",
-      "hi": "पात्र गरीब ग्रामीण युवाओं के लिए नि:शुल्क प्लेसमेंट-सम्बद्ध कौशल प्रशिक्षण; सामान्य आयु 15–35, निर्दिष्ट समूहों के लिए 45 तक। परिवार प्रमाण, कोर्स नियम व सीट पर प्रवेश निर्भर; नौकरी या नकद की गारंटी नहीं।"
-    }
+      "en": "The DDU-GKY 2.0 guidelines target poor rural youth aged 15–35; women and specified groups (PVTGs, persons with disabilities, transgender people and other notified special groups) may qualify up to age 45. For 2.0 projects, the applicant must be at least 18 when training ends. Check household eligibility, the course and seat availability; no job or cash is guaranteed.",
+      "ta": "DDU-GKY 2.0 விதிப்படி ஏழைக் கிராமப்புற இளைஞர்களுக்கு 15–35 வயது; பெண்கள், குறிப்பிட்ட பாதிக்கப்படக்கூடிய பழங்குடியினர் (PVTG), மாற்றுத்திறனாளிகள், திருநர்கள் மற்றும் அறிவிக்கப்பட்ட பிற சிறப்புப் பிரிவுகளுக்கு 45 வரை வாய்ப்பு. 2.0 திட்டப் பயிற்சி முடியும்போது 18 வயது நிறைந்திருக்க வேண்டும். குடும்பத் தகுதி, பாடம், இடம் உறுதி; வேலை அல்லது பணம் உத்தரவாதமில்லை.",
+      "hi": "DDU-GKY 2.0 में ग्रामीण गरीब युवाओं की सामान्य आयु 15–35 है; महिलाओं, PVTG, दिव्यांग, ट्रांसजेंडर और अन्य अधिसूचित विशेष समूहों को 45 तक छूट मिल सकती है। 2.0 परियोजना में प्रशिक्षण पूरा होने तक 18 वर्ष होना जरूरी है। परिवार की पात्रता, कोर्स और सीट जाँचें; नौकरी या नकद की गारंटी नहीं।"
+    },
+    "preferredTopics": [
+      "eligibility",
+      "age"
+    ]
   },
   {
     "scheme": "ddu-gky",
@@ -1696,14 +1700,17 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "topics": [
       "documents"
     ],
-    "url": "https://ncs.gov.in/deenDayalGrameenScheme",
-    "section": "Documents to keep ready",
-    "checked": "2026-12-29",
+    "url": "https://www.kaushal.rural.gov.in/assets/files/Deen%20Dayal%20Upadhyaya%20Grameen%20Kaushal%20Yojana.pdf#page=25",
+    "section": "DDU-GKY 2.0 §3.1 household criteria, not universal attachment list",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Photo identity and age proof; Rural residence proof and one accepted poor-household proof such as BPL/AAY ration card, eligible MGNREGS work record or DAY-NRLM SHG membership; Photo, mobile phone and bank/passbook details; Education documents for the job role; applicable category/disability proof; Parent or guardian consent if under 18; current training-centre form",
-      "ta": "புகைப்பட அடையாளம், வயதுச் சான்று; கிராமப்புற வசிப்பிடச் சான்று மற்றும் BPL/AAY குடும்ப அட்டை, தகுதியான MGNREGS வேலைப் பதிவு அல்லது DAY-NRLM குழு உறுப்பினர் போன்ற ஓர் ஏழைக் குடும்ப ஆதாரம்; புகைப்படம், கைபேசி, வங்கிப் புத்தகம்/கணக்கு விவரம்; தொழில் பிரிவுக்கான கல்விச் சான்று மற்றும் பொருந்தும் பிரிவு/மாற்றுத்திறன் சான்று; 18 வயதுக்குக் கீழ் பெற்றோர்/பாதுகாவலர் ஒப்புதல்; பயிற்சி மையத்தின் தற்போதைய படிவம்",
-      "hi": "फोटो पहचान और आयु प्रमाण; ग्रामीण निवास प्रमाण व एक स्वीकार्य गरीबी प्रमाण, जैसे BPL/AAY राशन कार्ड, पात्र MGNREGS कार्य रिकॉर्ड या DAY-NRLM SHG सदस्यता; फोटो, मोबाइल और बैंक/पासबुक विवरण; जॉब रोल की शिक्षा तथा लागू श्रेणी/दिव्यांगता प्रमाण; 18 वर्ष से कम आयु पर अभिभावक सहमति; प्रशिक्षण केंद्र का वर्तमान फॉर्म"
-    }
+      "en": "Age and rural residence evidence; the training centre must verify date of birth against the training completion date (18 by completion for 2.0). Confirm household status through Participatory Identification of Poor (PIP) or BPL list, or an applicable AAY/BPL PDS card, RSBY card naming the youth, NRLM family SHG membership or SECC 2011 automatic inclusion. If using MGNREGA household eligibility, confirm evidence of at least 15 days of work by any family member in the previous financial year.",
+      "ta": "வயது, கிராமப்புற வசிப்பிடச் சான்று; பயிற்சி முடியும் தேதியுடன் பிறந்த தேதியைப் பயிற்சி மையம் உறுதி செய்யும் (2.0 இல் முடிவில் 18 வயது). PIP ஏழைக் குடும்ப அடையாளம் அல்லது BPL பட்டியல், பொருந்தும் AAY/BPL குடும்ப அட்டை, இளைஞர் பெயருள்ள RSBY அட்டை, NRLM குடும்பக் குழு உறுப்பினர் அல்லது SECC 2011 தானியக்க சேர்க்கை மூலம் குடும்பத் தகுதி உறுதி. MGNREGA குடும்பத் தகுதிக்கு முந்தைய நிதியாண்டில் குடும்ப உறுப்பினர் ஒருவர் குறைந்தது 15 நாட்கள் பணிபுரிந்த ஆதாரத்தை உறுதி.",
+      "hi": "आयु व ग्रामीण निवास प्रमाण; प्रशिक्षण केंद्र जन्मतिथि और प्रशिक्षण समाप्ति की तारीख जाँचेगा (2.0 में समाप्ति तक 18 वर्ष)। परिवार की पात्रता PIP पहचान या BPL सूची, लागू AAY/BPL PDS कार्ड, युवा का नाम वाला RSBY कार्ड, NRLM परिवार SHG सदस्यता या SECC 2011 स्वतः समावेशन से जाँचें। MGNREGA परिवार मार्ग में पिछले वित्त वर्ष में परिवार के किसी सदस्य के कम से कम 15 दिन के काम का प्रमाण जाँचें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   },
   {
     "scheme": "ddu-gky",
@@ -1711,14 +1718,17 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "topics": [
       "apply"
     ],
-    "url": "https://ncs.gov.in/deenDayalGrameenScheme",
-    "section": "Official application steps",
-    "checked": "2026-12-29",
+    "url": "https://www.kaushal.rural.gov.in/assets/files/DDUGKYWorkshop_v1.pdf#page=8",
+    "section": "MoRD/NIC workshop: candidate registration prerequisites, p8; batch mapping p32",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Register interest on Kaushal Bharat or contact the rural livelihood mission/block office. Find an authorised course and active training centre, attend counselling. Provide relevant proofs; training centre verifies eligibility and available seats.",
-      "ta": "Kaushal Bharat தளத்தில் ஆர்வத்தைப் பதிவு செய்யவும் அல்லது ஊரக வாழ்வாதார இயக்கம்/வட்டத்தை அணுகவும். அங்கீகரிக்கப்பட்ட பாடமும் செயல்படும் மையமும் தேடி ஆலோசனையில் கலந்து கொள்ளவும். பொருந்தும் சான்றுகளை அளிக்கவும்; மையம் தகுதியையும் இடங்களையும் சரிபார்க்கும்.",
-      "hi": "Kaushal Bharat पर रुचि दर्ज करें या ग्रामीण आजीविका मिशन/ब्लॉक कार्यालय से संपर्क करें। अधिकृत कोर्स और सक्रिय प्रशिक्षण केंद्र खोजकर काउंसलिंग में जाएँ। प्रमाण दें; केंद्र पात्रता और उपलब्ध सीटों की जाँच करेगा।"
-    }
+      "en": "Official workshop shows Kaushal Panjee and Aadhaar Face RD apps, mobile and email OTP verification and Aadhaar authentication. Complete the Kaushal Panjee profile and select DDU-GKY; the centre maps candidates into approved district batches, checks age at completion and verifies other conditions. Never disclose OTP or Aadhaar to JanMitra.",
+      "ta": "அரசு பயிற்சி வழிகாட்டியில் Kaushal Panjee, Aadhaar Face RD செயலிகள், கைபேசி/மின்னஞ்சல் OTP மற்றும் ஆதார் உறுதி. சுயவிவரம் பூர்த்தி செய்து DDU-GKY தேர்வு; மையம் அனுமதித்த மாவட்டப் பயிற்சியில் சேர்க்கை, முடிவுத் தேதி வயது, பிற விதிகளை உறுதி செய்யும். JanMitraவில் ஆதார்/OTP தர வேண்டாம்.",
+      "hi": "आधिकारिक कार्यशाला में Kaushal Panjee और Aadhaar Face RD ऐप, मोबाइल/ईमेल OTP और आधार प्रमाणीकरण बताए हैं। प्रोफाइल पूरी कर DDU-GKY चुनें; केंद्र स्वीकृत जिला बैच में जोड़ता है और समाप्ति की आयु व अन्य शर्तें जाँचता है। JanMitra में आधार/OTP न दें।"
+    },
+    "preferredTopics": [
+      "apply"
+    ]
   },
   {
     "scheme": "rseti",
@@ -2593,6 +2603,23 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "The FAQ describes RSBY/CHIS eligible households or approved SECC cases. A new card cannot be assumed available just from income; verify current household listing and any new announced enrolment route.",
       "ta": "FAQ RSBY/CHIS தகுதி குடும்பம் அல்லது ஒப்புதல் பெற்ற SECC வழியைக் குறிப்பிடுகிறது. வருமானத்தால் மட்டும் புதிய அட்டை கிடைக்கும் என ஊகிக்க முடியாது; நடப்பு குடும்பப் பதிவு/புதிய சேர்க்கை அறிவிப்பை உறுதி செய்யவும்.",
       "hi": "FAQ RSBY/CHIS पात्र परिवार या स्वीकृत SECC मामले बताता है। केवल आय से नया कार्ड उपलब्ध न मानें; वर्तमान सूची व नई नामांकन घोषणा जाँचें।"
+    }
+  },
+  {
+    "scheme": "kl-kasp",
+    "id": "kl-kasp-epep-route",
+    "topics": [
+      "eligibility",
+      "status",
+      "apply"
+    ],
+    "url": "https://sha.kerala.gov.in/wp-content/uploads/2024/05/2205-EPEPKASP-guidelines.pdf#page=4",
+    "section": "G.O.(Rt)2205/2022/H&FWD, 11 Sep 2022, annexure Steps 1 and 3",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The 11 September 2022 order directed health institutions and local government to register officially identified extremely poor families in e-health and KASP. If on that official roster, confirm current enrolment with the local body or health institution; income alone does not establish coverage.",
+      "ta": "11 செப்டம்பர் 2022 அரசாணை, அரசு அடையாளம் கண்ட மிகுந்த வறுமை ஒழிப்புத் திட்டக் குடும்பங்களை e-health மற்றும் KASPல் பதிவு செய்ய உள்ளாட்சி மற்றும் சுகாதார நிறுவனங்களுக்கு அறிவுறுத்தியது. அந்த அதிகாரப்பூர்வ பட்டியலில் இருந்தால் நடப்பு பதிவை உள்ளாட்சி அல்லது சுகாதார நிறுவனத்தில் உறுதி செய்யவும்; வருமானம் மட்டும் தகுதியல்ல.",
+      "hi": "11 सितंबर 2022 के आदेश ने स्थानीय निकाय व स्वास्थ्य संस्थानों को आधिकारिक रूप से चिह्नित अत्यंत गरीब परिवारों को ई-हेल्थ और KASP में दर्ज करने का निर्देश दिया। उस सूची में हों तो वर्तमान नामांकन स्थानीय निकाय या स्वास्थ्य संस्था से जाँचें; सिर्फ आय से कवरेज तय नहीं।"
     }
   },
   {
@@ -3845,11 +3872,11 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     ],
     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419&lang=1&reg=3",
     "section": "18 December 2026 Ministry update",
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Fresh intake was paused after active applications reached the one-crore cap; the national portal alone confirms a new slot. Subsequent installation milestones do not prove intake reopened.",
-      "ta": "ஒரு கோடி நடப்பு விண்ணப்ப வரம்பை அடைந்ததால் புதிய பதிவு நிறுத்தப்பட்டது; புதிய இடம் தேசிய தளத்தில் மட்டும் உறுதி. நிறுவல் எண்ணிக்கை உயர்வு பதிவு திறந்ததற்குச் சான்றல்ல.",
-      "hi": "एक करोड़ सक्रिय आवेदन सीमा पर नया पंजीकरण रुका; नया स्लॉट केवल राष्ट्रीय पोर्टल से पुष्ट करें। बाद की स्थापना उपलब्धि से आवेदन खुलना सिद्ध नहीं।"
+      "en": "Direct household (non-ULA) intake paused at 72 lakh active applications. States/UTs may submit sanctioned utility-led aggregation (ULA) allocations for weaker households (around 28 lakh sanctioned). No fresh direct slot confirmed; only the national portal can confirm availability. Installation milestones do not prove reopening.",
+      "ta": "72 லட்ச நேரடி (non-ULA) விண்ணப்ப வரம்பில் புதிய பதிவு நிறுத்தப்பட்டது. பொருளாதாரத்தில் பின்தங்கிய குடும்பங்களுக்கான ஒப்புதல் பெற்ற ULA ஒதுக்கீடுகளை (சுமார் 28 லட்சம்) மாநிலங்கள்/யூனியன் பிரதேசங்கள் சமர்ப்பிக்கலாம். புதிய நேரடி இடம் உறுதி இல்லை; தேசிய தளம் மட்டும் கிடைப்பதை உறுதி செய்யும். நிறுவல் எண்ணிக்கை பதிவு திறந்ததற்குச் சான்றல்ல.",
+      "hi": "72 लाख सक्रिय सीधे (गैर-ULA) आवेदन की सीमा पर नया पंजीकरण रुका। कमजोर परिवारों हेतु स्वीकृत ULA आवंटन (लगभग 28 लाख) राज्य/केंद्रशासित प्रदेश जमा कर सकते हैं। नया सीधा स्लॉट अपुष्ट है; उपलब्धता केवल राष्ट्रीय पोर्टल से जाँचें। स्थापना उपलब्धि से आवेदन खुलना सिद्ध नहीं।"
     }
   },
   {
@@ -8596,6 +8623,22 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
   },
   {
     "scheme": "tn-tribal-scholarship",
+    "id": "tribal-special-medical-current",
+    "topics": [
+      "benefit",
+      "fee"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/SpecialScholarship.php",
+    "section": "Directorate, Tuition Fee (Medical) table",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For MBBS/MS/MD under the ST Post-Matric Scholarship, the Directorate describes an annual central tuition ceiling of ₹6 lakh and state funding of the gap to the management-quota fee prescribed by the Tamil Nadu Fee Fixation Committee. Confirm individual course and fee sanction; no automatic grant.",
+      "ta": "பழங்குடியினர் போஸ்ட் மெட்ரிக் உதவித்தொகையின் MBBS/MS/MD படிப்புகளுக்கு ஆண்டுதோறும் மத்திய கல்விக் கட்டண வரம்பு ₹6 லட்சம்; தமிழகக் கட்டண நிர்ணயக் குழு நிர்ணயித்த நிர்வாக ஒதுக்கீட்டுக் கட்டணத்திற்கும் இதற்கும் உள்ள வித்தியாசத்தை மாநிலம் வழங்குவதாக இயக்ககம் தெரிவிக்கிறது. தனிப்பட்ட படிப்பு மற்றும் கட்டண ஒப்புதலை உறுதி செய்யவும்; தானாக உதவி கிடைக்காது.",
+      "hi": "ST उत्तर-मैट्रिक छात्रवृत्ति के MBBS/MS/MD पाठ्यक्रमों में निदेशालय के अनुसार केंद्रीय वार्षिक शिक्षण शुल्क सीमा ₹6 लाख है; तमिलनाडु शुल्क निर्धारण समिति द्वारा निर्धारित प्रबंधन कोटा शुल्क और इस सीमा का अंतर राज्य देता है। व्यक्तिगत पाठ्यक्रम और शुल्क मंजूरी की पुष्टि करें; स्वतः अनुदान नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-tribal-scholarship",
     "id": "tribal-special-docs",
     "topics": [
       "apply",
@@ -12605,5 +12648,80 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "ஈரோடு மாவட்டப் பட்டியலில் தமிழகத்திற்குள் இடம்பெயர்ந்த செங்கல் சூளை, குவாரி, சாலை அல்லது கட்டுமானப் பணிப் பெண்களுக்கு சிறப்பு வழி: 12 வாரத்துக்குள் VHN/UHN பதிவு; நடமாடும் மருத்துவமனை அல்லது பகுதி PHC மருத்துவ அலுவலர் கர்ப்பச் சான்று; உள்ளூர் வசிப்பு, கடைசி மாதவிடாய் நாள் பதிவு, RTGS வசதியுள்ள தேசியமயமாக்கப்பட்ட வங்கி சேமிப்புக் கணக்கு. நடப்பு தவணை ஆவணங்களை செவிலியரிடம் உறுதி செய்யவும்; மாவட்ட விளக்கங்கள் மாறுபடுகின்றன.",
       "hi": "ईरोड जिले में राज्य के भीतर प्रवासी ईंट भट्ठा, खदान, सड़क/निर्माण कार्यस्थल की पात्र महिलाओं का विशेष मार्ग: 12 सप्ताह से पहले VHN/UHN पंजीकरण; मोबाइल अस्पताल या क्षेत्र PHC अधिकारी से गर्भावस्था प्रमाण; स्थानीय निवास, दर्ज LMP और RTGS वाला राष्ट्रीयकृत बैंक बचत खाता। वर्तमान किस्त रिकॉर्ड नर्स से जाँचें; जिला विवरण अलग हैं।"
     }
+  },
+  {
+    "scheme": "ddu-gky",
+    "id": "ddu-gky-2-guideline-scope",
+    "topics": [
+      "status"
+    ],
+    "url": "https://www.kaushal.rural.gov.in/assets/files/Deen%20Dayal%20Upadhyaya%20Grameen%20Kaushal%20Yojana.pdf#page=1",
+    "section": "MoRD notification 02/2025, 5 May 2025",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "DDU-GKY 2.0 guidelines apply from 1 April 2025. Projects approved and begun by 31 March 2025 remain under the 2016 guidance and applicable instructions. Confirm which project rules and current batch dates apply with the centre; registration is not a confirmed seat.",
+      "ta": "DDU-GKY 2.0 விதிகள் 1 ஏப்ரல் 2025 முதல். 31 மார்ச் 2025க்குள் அனுமதித்து தொடங்கிய திட்டங்களுக்கு 2016 வழிகாட்டி மற்றும் பொருந்தும் அறிவுறுத்தல் தொடரும். எந்தத் திட்ட விதி, நடப்பு பயிற்சி தேதி என மையத்தில் உறுதி; பதிவு இட உறுதி அல்ல.",
+      "hi": "DDU-GKY 2.0 नियम 1 अप्रैल 2025 से लागू हैं। 31 मार्च 2025 तक स्वीकृत और शुरू हुई परियोजनाएँ 2016 दिशानिर्देश व लागू निर्देशों में रहती हैं। केंद्र से परियोजना के नियम व वर्तमान बैच तारीख पूछें; पंजीकरण सीट की पुष्टि नहीं।"
+    },
+    "preferredTopics": [
+      "status"
+    ]
+  },
+  {
+    "scheme": "ddu-gky",
+    "id": "ddu-gky-2-deposit",
+    "topics": [
+      "fee",
+      "benefit"
+    ],
+    "url": "https://www.kaushal.rural.gov.in/assets/files/Deen%20Dayal%20Upadhyaya%20Grameen%20Kaushal%20Yojana.pdf#page=42",
+    "section": "DDU-GKY 2.0 §5.2.10, printed p37",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Training is publicly funded. Under 2.0, the implementing agency may collect a ₹250 security deposit from a selected trainee at batch commencement, to be refunded on completion and successful certification. Placement support after training requires placement evidence such as offer letter, salary slip, bank statement, PF or ESIC as applicable.",
+      "ta": "அரசு நிதிப் பயிற்சி. 2.0 இல் தேர்வான பயிற்சியாளரிடம் தொடக்கத்தில் ₹250 வைப்புத்தொகை கேட்கலாம்; பயிற்சி முடித்து வெற்றிகரமாக சான்றிதழ் பெற்றால் திருப்பப்படும். பயிற்சிக்குப் பிந்தைய வேலைவாய்ப்பு உதவிக்கு பொருந்தும் பணி நியமனக் கடிதம், சம்பளச் சீட்டு, வங்கி அறிக்கை, PF அல்லது ESIC போன்ற சான்று தேவை.",
+      "hi": "प्रशिक्षण सरकारी वित्तपोषित है। 2.0 में चुने गए प्रशिक्षु से बैच शुरू होने पर ₹250 सुरक्षा जमा लिया जा सकता है, प्रशिक्षण पूरा और प्रमाणन सफल होने पर वापसी होगी। प्रशिक्षण के बाद प्लेसमेंट सहायता के लिए लागू नियुक्ति पत्र, वेतन पर्ची, बैंक विवरण, PF या ESIC जैसे प्रमाण चाहिए।"
+    },
+    "preferredTopics": [
+      "fee"
+    ]
+  },
+  {
+    "scheme": "ddu-gky",
+    "id": "ddu-gky-app-registration",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.kaushal.rural.gov.in/assets/files/DDUGKYWorkshop_v1.pdf#page=8",
+    "section": "MoRD/NIC workshop: candidate registration prerequisites",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For the Kaushal Panjee app, keep Aadhaar authentication, mobile and email verification ready, plus your registration ID after registering. Never give Aadhaar/OTP to JanMitra. Ask the training centre for its current checklist (education and role proof, applicable special category/disability proof, photo, bank details, and whether parent or guardian consent is required if under 18). This is not a universal attachment list.",
+      "ta": "Kaushal Panjee செயலிக்கு ஆதார் உறுதி, கைபேசி மற்றும் மின்னஞ்சல் உறுதிக்கு தயார்; பதிவுக்குப் பின் பதிவு எண். JanMitraவில் ஆதார் எண்/OTP அளிக்க வேண்டாம். பயிற்சி மையத்தில் நடப்பு பட்டியல் கேளுங்கள் (கல்வி/தொழில் சான்று, பொருந்தும் சிறப்புப் பிரிவு/மாற்றுத்திறன் சான்று, படம், வங்கி விவரம், 18க்கு கீழ் பெற்றோர்/பாதுகாவலர் ஒப்புதல் தேவையா). இது பொதுவான முழு இணைப்புப் பட்டியல் அல்ல.",
+      "hi": "Kaushal Panjee ऐप हेतु आधार प्रमाणीकरण, मोबाइल व ईमेल सत्यापन तैयार रखें और पंजीकरण ID सुरक्षित रखें। JanMitra में आधार नंबर/OTP न दें। प्रशिक्षण केंद्र से वर्तमान सूची पूछें (शिक्षा/जॉब रोल, लागू विशेष वर्ग/दिव्यांगता प्रमाण, फोटो, बैंक विवरण और 18 से कम पर अभिभावक सहमति जरूरी है या नहीं)। यह सार्वभौमिक संलग्नक सूची नहीं।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "rseti",
+    "id": "rseti-kaushal-panjee-enrolment",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.kaushal.rural.gov.in/assets/files/RSETI%20Workshop%20Technical%20Director%20Presentation.pdf#page=10",
+    "section": "MoRD/NIC RSETI Unified Application 2.0, candidate registration p10",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "MoRD/NIC Unified Application 2.0 uses the Kaushal Panjee Android app for RSETI candidate enrolment. Keep the registration ID after enrolment; ask the district institute about eKYC assistance and current course-specific proof.",
+      "ta": "MoRD/NIC ஒருங்கிணைந்த செயலி 2.0 இல் RSETI விண்ணப்பதாரர் சேர்க்கைக்கு Kaushal Panjee Android செயலி பயன்படுகிறது. சேர்ந்த பின் பதிவு எண் பாதுகாக்கவும்; eKYC உதவி மற்றும் நடப்பு பாடச் சான்றுகளை மாவட்டப் பயிற்சி மையத்தில் கேளுங்கள்.",
+      "hi": "MoRD/NIC एकीकृत ऐप 2.0 में RSETI उम्मीदवार का नामांकन Kaushal Panjee Android ऐप से होता है। नामांकन ID सुरक्षित रखें; eKYC सहायता और वर्तमान कोर्स प्रमाण जिला संस्थान से पूछें।"
+    },
+    "preferredTopics": [
+      "documents",
+      "apply"
+    ]
   }
 ];
