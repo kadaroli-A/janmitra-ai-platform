@@ -1,5 +1,6 @@
 """Verify the exact five official-source images, not generic JanMitra artwork, on mobile."""
 import os
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 from playwright.sync_api import sync_playwright
 
 BASE = os.getenv('JANMITRA_TEST_URL', 'http://127.0.0.1:5500/')
@@ -43,6 +44,8 @@ with sync_playwright() as p:
     page.locator('#input-age').fill('21')
     page.locator('#input-gender').select_option('female')
     page.locator('#input-occupation').select_option('student')
+    page.locator('#input-state').select_option('Tamil Nadu')
+    optional_step(page)
     assert page.locator('#student-extra-fields').is_visible()
     assert page.locator('#label-income').evaluate("el => getComputedStyle(el,'::after').content") == 'none'
     assert not page.locator('#input-name').evaluate('(el) => el.required')
@@ -54,7 +57,6 @@ with sync_playwright() as p:
     page.locator('#input-year').select_option('2')
     page.locator('#input-firstgraduate').select_option('yes')
     page.locator('#input-govtschool').select_option('yes')
-    page.locator('#input-state').select_option('Tamil Nadu')
     assert page.locator('#input-counselling').is_visible()
     page.locator('#input-counselling').select_option('yes')
     page.locator('#input-siblingconcession').select_option('no')
@@ -65,7 +67,7 @@ with sync_playwright() as p:
     page.locator('#input-income').fill('150000')
     page.locator('#input-district').fill('Villupuram')
     page.locator('#input-residence').select_option('rural')
-    page.locator('#applicant-form button[type=submit]').tap()
+    submit_wizard(page)
     cards=page.locator('#eligible-cards-page4')
     cards.locator('article').first.wait_for(timeout=15000)
     assert cards.locator('.scheme-janmitra-figure').count() == 0
@@ -76,7 +78,7 @@ with sync_playwright() as p:
         card=img.locator('xpath=ancestor::article')
         link=card.locator('a.scheme-website-link')
         assert link.get_attribute('href') == website
-        assert img.bounding_box()['y'] < link.bounding_box()['y'] < card.locator('h3').bounding_box()['y']
+        assert card.locator('h3').bounding_box()['y'] < img.bounding_box()['y'] < link.bounding_box()['y']
         assert card.locator('figure a').count() == 0
         page.screenshot(path='/tmp/jan-five-'+file+'.png')
     assert page.evaluate('analysisResults.profile.annualFamilyIncome') == 150000

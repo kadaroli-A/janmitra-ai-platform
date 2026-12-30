@@ -1,5 +1,6 @@
-"""Verify actual Tamil Nadu official pictures decode and appear above scheme names."""
+"""Verify actual Tamil Nadu official pictures decode and preserve credited visuals."""
 import os
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 from playwright.sync_api import sync_playwright
 BASE=os.getenv('JANMITRA_TEST_URL','http://127.0.0.1:5500/')
 CHROMIUM=os.getenv('JANMITRA_TEST_CHROMIUM')
@@ -32,17 +33,18 @@ with sync_playwright() as p:
     page.locator('#input-gender').select_option('female')
     page.locator('#input-occupation').select_option('student')
     page.locator('#input-state').select_option('Tamil Nadu')
+    optional_step(page)
     page.locator('#input-govtschool').select_option('yes')
-    page.locator('#applicant-form button[type=submit]').tap()
+    submit_wizard(page)
     img=page.locator('#eligible-cards-page4 img[src$="pudhumai-penn.jpg"]')
     img.scroll_into_view_if_needed()
     page.wait_for_function("Array.from(document.images).some(i=>i.src.endsWith('pudhumai-penn.jpg')&&i.naturalWidth>0)")
     card=img.locator('xpath=ancestor::article')
-    assert img.bounding_box()['y'] < card.locator("h3").bounding_box()['y']
+    assert card.locator("h3").bounding_box()['y'] < img.bounding_box()['y']
     nsp=page.locator('#eligible-cards-page4 img[src$="scholarship-nsp.jpg"]')
     nsp.scroll_into_view_if_needed()
     page.wait_for_function("Array.from(document.images).some(i=>i.src.endsWith('scholarship-nsp.jpg')&&i.naturalWidth>0)")
-    assert nsp.bounding_box()['y'] < nsp.locator('xpath=ancestor::article').locator('h3').bounding_box()['y']
+    assert nsp.locator('xpath=ancestor::article').locator('h3').bounding_box()['y'] < nsp.bounding_box()['y']
     page.screenshot(path='/tmp/jan-nsp-result.png')
     browser.close()
-    print('PASS: 3 official image files decode; image above titles in mobile catalog and personalized results')
+    print('PASS: 3 official image files decode; image above catalog titles and below compact personalized result summaries')

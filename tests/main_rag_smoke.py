@@ -1,6 +1,7 @@
 """Browser verifies main-result RAG request, privacy, citation guard and offline fallback."""
 import json, os
 from playwright.sync_api import sync_playwright
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 BASE = os.getenv("JANMITRA_TEST_URL","http://127.0.0.1:5500/")
 CHROMIUM=os.getenv("JANMITRA_TEST_CHROMIUM")
 LOCAL_LABELS={
@@ -23,7 +24,7 @@ def open_results(page, lang, url=BASE):
     page.locator("#input-gender").select_option("female")
     page.locator("#input-occupation").select_option("student")
     page.locator("#input-state").select_option("Tamil Nadu")
-    page.locator("#applicant-form button[type=submit]").click()
+    submit_wizard(page)
     page.locator("#main-recommendation-rag").wait_for(timeout=15000)
 
 def evidence(page, lang):
@@ -121,20 +122,8 @@ with sync_playwright() as p:
                 window.__requestRag=args;
             });
         }""")
-        if lang=="en":
-            # A key-bearing model demo retains its loading path (all calls mocked).
-            page.evaluate("history.replaceState(null,'','?localRag=1')")
-            page.locator("#main-rag-demo-key").fill("fake-test-token")
-            page.locator("#main-rag-button").click()
-            assert page.locator("#main-rag-output").inner_text()=="Retrieving the reviewed evidence…"
-            assert page.locator("#main-rag-demo-key").input_value()==""
-            assert page.evaluate("window.__requestRag[1].headers.Authorization")=="Bearer fake-test-token"
-            assert page.evaluate("window.__requestRag[0]")=="http://127.0.0.1:8000/main-recommendations"
-            selected={**valid,"mode":"model_selected"}
-            page.evaluate("data=>window.__resolveRag({ok:true,json:async()=>data})",selected)
-            page.locator("#main-rag-output").get_by_text("AI-organized official evidence",exact=False).wait_for(timeout=10000)
-            page.wait_for_function("!document.getElementById('main-rag-button').disabled")
-            page.evaluate("history.replaceState(null,'',location.pathname)")
+        # The public interface must not contain authentication controls.
+        assert page.locator("#main-rag-demo-key").count()==0
         # Profile editing removes the old panel; a late valid response may not
         # modify its detached output or resurrect it.
         page.locator("#main-rag-button").click()
@@ -166,6 +155,8 @@ with sync_playwright() as p:
     }""")
     page.locator("#main-rag-demo-key").fill("fake-test-local")
     page.locator("#main-rag-button").click()
+    assert page.locator("#main-rag-output").inner_text()=="Retrieving the reviewed evidence…"
+    assert page.locator("#main-rag-demo-key").input_value()==""
     assert page.evaluate("window.__localRequest.url")=="http://127.0.0.1:8000/main-recommendations"
     assert page.evaluate("JSON.parse(window.__localRequest.opts.body)")=={"scheme_ids":[expected[0]["scheme_id"]],"language":"en"}
     assert page.evaluate("window.__localRequest.opts.headers.Authorization")=="Bearer fake-test-local"

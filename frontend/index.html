@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="styles.css?v=20261229ta-voices">
     <link rel="stylesheet" href="civic.css?v=20261230print">
     <link rel="stylesheet" href="citizen-dashboard.css?v=20261228centres">
+    <link rel="stylesheet" href="citizen-ui.css?v=20261231citizenui">
 </head>
 
 <body>
@@ -30,7 +31,7 @@
         <div class="header-inner">
             <div class="brand">
                 <div class="header-logo">
-                    <img src="/static/assets/ai/eilik.png" alt="JanMitra AI" class="ai-logo">
+                    <span class="jm-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15L16 6l11 9M8 14v12h16V14M13 26v-8h6v8"/><path d="M3 27h26"/></svg></span>
                     <span class="brand-name-inline">JanMitra <span class="brand-ai">AI</span></span>
                 </div>
                 <div class="brand-text">
@@ -38,6 +39,7 @@
                 </div>
             </div>
             <div class="header-controls">
+                <div class="ui-font-controls" aria-label="Text size"><button type="button" id="font-smaller" aria-label="Decrease text size">A−</button><button type="button" id="font-larger" aria-label="Increase text size">A+</button></div>
                 <button type="button" id="jm-plans-open" class="jm-plan-btn">My schemes</button>
             </div>
         </div>
@@ -150,6 +152,10 @@
                         <polyline points="12 5 19 12 12 19" />
                     </svg>
                 </button>
+                <div class="home-secondary-actions">
+                    <button type="button" class="cta-btn secondary" id="home-manual-btn" onclick="startAnalysis();selectInputMode('manual',false)">Enter details</button>
+                    <button type="button" class="cta-btn secondary" id="home-explore-btn">Explore schemes</button>
+                </div>
                 <div id="home-official-scheme"></div>
             </div>
         </section>
@@ -232,8 +238,10 @@
                 <!-- MANUAL FORM MODE (EXISTING FORM) -->
                 <div class="manual-mode-container hidden" id="manual-mode-container">
                     <!-- Google Forms-Style Form -->
-                    <form class="applicant-form" id="applicant-form" onsubmit="event.preventDefault(); submitApplicantForm();">
+                    <form class="applicant-form" id="applicant-form" onsubmit="event.preventDefault(); wizardSubmit();">
                         
+                        <nav class="wizard-progress" aria-label="Progress" id="wizard-progress"></nav>
+                        <section id="wizard-basic" class="wizard-panel">
                         <!-- Name Field -->
                         <div class="form-row">
                             <label class="form-label" id="label-name" for="input-name">Name (optional)</label>
@@ -364,6 +372,11 @@
                             </div>
                         </div>
 
+                        </section>
+                        <section id="wizard-optional" class="wizard-panel" hidden>
+                        <p class="wizard-note" id="wizard-optional-note"></p>
+                        <button type="button" id="wizard-skip-top" class="scheme-listen-btn">Skip optional details</button>
+                        <details id="wizard-optional-details" open><summary id="wizard-optional-summary">Optional questions</summary>
                         <div class="form-row">
                             <label class="form-label" for="input-income" id="label-income">Annual family income (₹, optional)</label>
                             <div class="form-input-wrapper"><input type="number" class="form-input" id="input-income" min="0" max="1000000000" step="1" inputmode="numeric"><button type="button" class="voice-input-btn" onclick="startVoiceInput('income')" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></button></div>
@@ -458,10 +471,22 @@
                         </div>
                         <p id="optional-profile-note" class="form-label">Optional details help narrow schemes. Leave unknown fields blank. Do not enter Aadhaar, bank details or identity numbers.</p>
 
+                        </details>
+                        </section>
+                        <section id="wizard-review" class="wizard-panel" hidden>
+                            <h3 id="wizard-review-heading">Review your details</h3>
+                            <dl id="wizard-review-list"></dl>
+                            <p id="wizard-review-note" class="wizard-note"></p>
+                        </section>
+                        <div class="wizard-actions">
+                            <button type="button" id="wizard-back" class="scheme-listen-btn" hidden>Back</button>
+                            <button type="button" id="wizard-skip" class="scheme-listen-btn" hidden>Skip optional details</button>
+                            <button type="button" id="wizard-next" class="form-submit-btn">Next</button>
                         <!-- Submit Button -->
-                        <button type="submit" class="form-submit-btn" id="form-submit-btn">
+                        <button type="submit" class="form-submit-btn" id="form-submit-btn" hidden>
                             <span id="form-submit-text">Analyze Eligibility</span>
                         </button>
+                        </div>
                     </form>
                 </div>
 
@@ -683,7 +708,7 @@
     <button type="button" class="chatbot-fab" id="chatbot-fab" aria-label="Open JanMitra assistant"
         aria-expanded="false" aria-controls="chatbot-panel" onclick="toggleChatbot()">
         <span class="chatbot-fab-pulse" aria-hidden="true"></span>
-        <img src="/static/assets/ai/eilik.png" alt="" class="chatbot-fab-icon">
+        <img src="/static/assets/ai/eilik.png" alt="" class="chatbot-fab-icon"><span id="chatbot-fab-label">Ask JanMitra</span>
     </button>
 
     <!-- Chatbot Panel -->
@@ -737,18 +762,19 @@
     <script src="scheme-expansion.js?v=20261230studentpensiondocs"></script>
     <script src="schemes.js?v=20261230batch"></script>
     <script src="eligibility.js?v=20261230statelabels"></script>
-    <script src="scheme-guides.js?v=20261231farmproof"></script>
+    <script src="scheme-guides.js?v=20261231citizenui"></script>
     <script src="i18n.js?v=20261225e"></script>
     <script src="scheme-images.js?v=20261227photos"></script>
     <script src="tamil-prompts.js?v=20261229scope90"></script>
-    <script src="evidence-index.js?v=20261231farmproof"></script>
+    <script src="evidence-index.js?v=20261231citizenui"></script>
     <script src="recommendation-retrieval.js?v=20261228recommendation"></script>
     <script src="citizen-tools.js?v=20261230quality"></script>
     <script src="esevai-directory.js?v=20261228"></script>
     <script src="citizen-dashboard.js?v=20261228evidence"></script>
     <script src="scheme-check-plain.js?v=20261229scope"></script>
     <script src="scheme-check.js?v=20261229scope"></script>
-    <script src="app.js?v=20261230videorecovery"></script>
+    <script src="app.js?v=20261231citizenui"></script>
+    <script src="citizen-ui.js?v=20261231citizenui"></script>
 </body>
 
 </html>

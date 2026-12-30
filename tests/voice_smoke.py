@@ -1,6 +1,7 @@
 """Exercise the app's voice UI with synthetic browser events, not a real microphone."""
 
 import os
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 from playwright.sync_api import sync_playwright
 
 BASE = os.getenv("JANMITRA_TEST_URL", "http://127.0.0.1:5500/")
@@ -263,7 +264,7 @@ def main():
         }""")
         page.wait_for_timeout(1100)
         assert page.locator("#page-2").is_visible()
-        page.locator("#form-submit-btn").click()
+        submit_wizard(page)
         page.locator("#eligible-title-page4").wait_for()
         assert page.evaluate("analysisResults.profile.age") == 23
         page.locator("#chatbot-fab").click()
@@ -282,6 +283,7 @@ def main():
         page.locator("#voice-mic-big").press("Enter")
         page.locator("#confirm-detected-btn").wait_for()
         assert page.locator("#input-income").input_value() == ""
+        optional_step(page)
         result(page,text="2 lakh 50 thousand")
         page.locator('button[onclick="startVoiceInput(\'income\')"]').click()
         page.wait_for_function("activeVoiceCapture === null")
@@ -339,12 +341,18 @@ def main():
         page.wait_for_function("n => testSpoken.filter(x => /name/i.test(x.text)).length > n", arg=count)
         page.locator("#input-age").click()
         assert "age" in page.evaluate("testSpoken.at(-1).text").lower()
+        page.locator("#input-age").fill("21")
+        page.locator("#input-gender").select_option("female")
+        page.locator("#input-occupation").select_option("student")
+        page.locator("#input-state").select_option("Tamil Nadu")
+        optional_step(page)
         result(page, text="2.5 lakh")
         page.locator('button[onclick="startVoiceInput(\'income\')"]').click()
         page.wait_for_function("document.querySelector('#input-income').value === '250000'")
         result(page, text="rural")
         page.locator('button[onclick="startVoiceInput(\'residence\')"]').click()
         page.wait_for_function("document.querySelector('#input-residence').value === 'rural'")
+        page.locator('#wizard-back').click()
         page.locator("#input-name").click()
         assert "name" in page.evaluate("testSpoken.at(-1).text").lower()
         page.close()

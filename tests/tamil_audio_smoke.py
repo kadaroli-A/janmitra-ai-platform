@@ -1,5 +1,6 @@
 """Mobile-layout real media playback with an empty device-voice inventory."""
 import os
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 from playwright.sync_api import sync_playwright
 
 BASE = os.getenv('JANMITRA_TEST_URL','http://127.0.0.1:5500/')
@@ -45,7 +46,7 @@ with sync_playwright() as p:
         assert page.evaluate('currentAudio.duration') > 1
         page.locator('#speech-stop').tap()
     print('PASS: 16 role-specific Tamil questions play without native voices')
-    page.locator("#applicant-form button[type=submit]").tap()
+    submit_wizard(page)
     page.locator("#eligible-title-page4").wait_for(timeout=15000)
     page.locator("#eligible-cards-page4").get_by_role("button", name="விண்ணப்ப வழிகாட்டியைப் பாருங்கள்: வெற்றி மடிக்கணினித் திட்டம் (2026–27)").tap()
     page.locator("#guide-eligibility .eligibility-listen").tap()

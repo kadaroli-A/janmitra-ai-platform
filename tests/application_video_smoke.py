@@ -1,12 +1,15 @@
 """Real source mappings and mobile guide routing; no external media fetched by tests."""
 import os
 from playwright.sync_api import sync_playwright
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 from voice_smoke import setup, enter_intake
 
 BASE=os.environ['JANMITRA_TEST_URL']
 NSP='https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4'
 YOUTUBE='https://www.youtube-nocookie.com/embed/gjPkUF23UTg'
 SOURCES={
+    'kl-sthree-suraksha':'https://www.youtube.com/watch?v=PeaHBjklQGg',
+    'od-cm-kisan':'https://www.youtube.com/watch?v=23OLHZ7yFtg',
     'employees-state-insurance':'https://www.youtube.com/watch?v=wMd-6DyUIaM',
     'tn-career-study-circle':'https://www.youtube.com/watch?v=OM-hMp2dzeA',
     'scholarship-nsp':NSP,
@@ -38,7 +41,7 @@ with sync_playwright() as p:
         page.locator('#input-age').fill('21')
         for key,value in [('gender','female'),('occupation','student'),('state','Tamil Nadu')]:
             page.locator('#input-'+key).select_option(value)
-        page.locator('#form-submit-btn').click()
+        submit_wizard(page)
         page.locator('#eligible-title-page4').wait_for(timeout=20000)
         card=page.locator('#eligible-cards-page4 .personalized-scheme-card').filter(has=page.locator('img[src$="scholarship-nsp.jpg"]'))
         card.locator('.scheme-guide-button').click()
@@ -89,6 +92,7 @@ with sync_playwright() as p:
         assert page.evaluate('activeApplicationVideo===null')
         page.locator('#guide-stage-nav button').nth(2).click()
         player.locator('.application-video-play').first.click()
+        page.locator('.guide-tab-disclosure summary').click()
         page.locator('#guide-scheme-selector button[aria-pressed=false]').first.click()
         assert page.evaluate('activeApplicationVideo===null')
         page.locator('#guide-stage-nav button').nth(2).click()

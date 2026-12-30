@@ -13,7 +13,7 @@ DEFAULT_BACK = "https://janmitra-backend.onrender.com/"
 LANGS = ("en", "ta", "hi")
 ASSETS = ("index.html", "app.js", "scheme-expansion.js", "schemes.js",
           "eligibility.js", "scheme-guides.js", "evidence-index.js",
-          "citizen-tools.js", "recommendation-retrieval.js", "tamil-prompts.js", "civic.css")
+          "citizen-tools.js", "recommendation-retrieval.js", "tamil-prompts.js", "civic.css", "citizen-ui.js", "citizen-ui.css")
 
 
 def read_bytes(url, payload=None):

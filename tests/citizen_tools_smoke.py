@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 
 BASE = os.getenv("JANMITRA_TEST_URL", "http://127.0.0.1:5500/")
 with sync_playwright() as p:
@@ -18,7 +19,7 @@ with sync_playwright() as p:
     page.locator("#input-gender").select_option("female")
     page.locator("#input-occupation").select_option("student")
     page.locator("#input-state").select_option("Tamil Nadu")
-    page.locator("#applicant-form button[type=submit]").click()
+    submit_wizard(page)
     page.locator("#smart-followup").wait_for(timeout=14000)
     # School history now helps multiple schemes and is asked before the general income field.
     assert "school" in page.locator("#smart-followup label").inner_text().lower()

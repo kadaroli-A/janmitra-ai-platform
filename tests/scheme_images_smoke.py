@@ -1,6 +1,7 @@
 """Test image registration and fallback using same-origin synthetic fixture assets."""
 
 import os
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 import struct
 import zlib
 from urllib.parse import urlsplit
@@ -89,7 +90,7 @@ with sync_playwright() as playwright:
     page.locator("#input-gender").select_option("female")
     page.locator("#input-occupation").select_option("student")
     page.locator("#input-state").select_option("Tamil Nadu")
-    page.locator("#applicant-form button[type=submit]").tap()
+    submit_wizard(page)
     results = page.locator("#eligible-cards-page4")
     results.locator(".scheme-website-link").first.wait_for(state="visible")
     results.locator("img.scheme-official-image[src$='test-banner.png']").scroll_into_view_if_needed()

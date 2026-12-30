@@ -1,5 +1,6 @@
 """Actual scheme-first UI; synthetic speech events, no microphone/network/model."""
 import os
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 from playwright.sync_api import sync_playwright
 from voice_smoke import BOOT
 BASE=os.getenv("JANMITRA_TEST_URL","http://127.0.0.1:5500/")
@@ -25,7 +26,7 @@ with sync_playwright() as p:
         page.locator("#input-gender").select_option("male")
         page.locator("#input-occupation").select_option("student")
         page.locator("#input-state").select_option("Tamil Nadu")
-        page.locator("#applicant-form button[type=submit]").click()
+        submit_wizard(page)
         page.locator("#eligible-title-page4").wait_for(timeout=16000)
         before=page.evaluate("JSON.stringify(analysisResults)")
         assert page.locator("#input-pmvtrade").is_disabled()

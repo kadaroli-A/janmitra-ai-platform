@@ -116,7 +116,7 @@ test('three new rural schemes have separate official documents and complete loca
   assert.equal(g.documentsChecked,id==='day-nrlm-shg'?'2026-12-29':'2026-12-30');
   for(const lang of ['en','ta','hi']) assert.ok(g.documents[lang].length>=5);
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+')');
-  assert.equal(rows.length,id==='ddu-gky'?7:id==='rseti'?5:4);assert.ok(rows.every(r=>r.summary.en&&r.summary.ta&&r.summary.hi));
+  assert.equal(rows.length,id==='ddu-gky'?7:5);assert.ok(rows.every(r=>r.summary.en&&r.summary.ta&&r.summary.hi));
  }
  assert.match(read('SCHEME_GUIDES["day-nrlm-shg"].documents.en.join(" ")'),/group resolution/);
  assert.match(read('SCHEME_GUIDES["ddu-gky"].documents.en.join(" ")'),/guardian consent/);
@@ -791,8 +791,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),113);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),61);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),114);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),60);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -805,7 +805,7 @@ test('2026–27 premier scholarship uses distinct fresh and renewal official lis
  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.id==="bc-premier-current-renewal-docs"&&x.url.includes("RenewalApplication.pdf"))'));
  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==="tn-bc-premier-institution"&&x.topics.includes("documents")).every(x=>x.url.includes("2026-2027"))'));
  assert.match(read('SCOPED_RULE_FIELDS.scopePremierOtherScholarship.q.en'),/any institution or agency/);
- assert.equal(read('SCHEME_GUIDES["tn-bc-welfare-hostels"].documentEvidence'),'partial');
+ assert.equal(read('SCHEME_GUIDES["tn-bc-welfare-hostels"].documentEvidence'),'published');
 });
 
 test('Kerala employment forms preserve distinct current document evidence and partial status',()=>{
@@ -1327,12 +1327,12 @@ test('Dec 30 current KSWDC closed cycle, Krishi scholarship docs, hostel excepti
  const u=read('VERIFIED_SCHEMES["ka-udyogini"]');assert.equal(u.browseOnly,true);
  assert.match(u.statusSourceUrl,/30-11-2026/);assert.match(read('applicationStatusText(VERIFIED_SCHEMES["ka-udyogini"],"en")'),/ended 30 November 2026/);
  const k=read('SCHEME_GUIDES["od-krishi-vidya"]');assert.equal(k.documentEvidence,'published');assert.match(k.documents.en.join(' '),/CM-KISAN beneficiary ID/);assert.match(k.documents.en.join(' '),/last passed examination/);
- const h=read('SCHEME_GUIDES["tn-bc-welfare-hostels"]');assert.equal(h.documentEvidence,'partial');assert.match(h.documents.en.join(' '),/original enrolment slip/);assert.match(h.documents.en.join(' '),/OTP\/TOTP/);
+ const h=read('SCHEME_GUIDES["tn-bc-welfare-hostels"]');assert.equal(h.documentEvidence,'published');assert.match(h.documents.en.join(' '),/original enrolment slip/);assert.match(h.documents.en.join(' '),/OTP\/TOTP/);
  const f=read('SCHEME_GUIDES["tn-farm-mechanisation"]');assert.equal(f.documentEvidence,'partial');assert.match(f.documents.en.join(' '),/Patta, Chitta and Adangal/);
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["ujjwala"][0].id'),'k0pJ3Nf-Pl8');
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["national-apprenticeship-naps2"].length'),2);
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["od-krishi-vidya"][0].kind'),'page');
- assert.equal(read('Object.keys(OFFICIAL_APPLICATION_VIDEOS).length'),18);
+ assert.equal(read('Object.keys(OFFICIAL_APPLICATION_VIDEOS).length'),20);
 });
 
 test('offline main overview preserves exact scheme-scoped source text and citations in all three locales',()=>{
@@ -1453,4 +1453,14 @@ test('Farm identity exception is cited for each named scheme, distinct from offi
    assert.match(row.summary[lang],/OTP\/TOTP/);
   }
  }
+});
+
+test('Dec 31 official hostel route checklist, local exceptions and fresh campus scholarship docs remain source scoped',()=>{
+ const h=read('SCHEME_GUIDES["tn-bc-welfare-hostels"]'),p=read('SCHEME_GUIDES["tn-bc-postmatric"]');
+ assert.equal(h.documentEvidence,'published');assert.equal(p.documentEvidence,'partial');assert.match(h.documentsSourceUrl,/cuddalore/);
+ for(const lang of ['en','ta','hi']){assert.ok(h.documents[lang].length>=5);assert.match(p.documents[lang].join(' '),/2026/);assert.match(p.documents[lang].join(' '),/UMIS/);}
+ assert.match(h.documents.en.join(' '),/after hostel admission/);assert.match(h.documents.en.join(' '),/parents’ declaration/);assert.match(h.documents.en.join(' '),/school transfer certificate/);
+ assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["od-cm-kisan"][0].id'),'23OLHZ7yFtg');
+ assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["kl-sthree-suraksha"][0].id'),'PeaHBjklQGg');
+ assert.match(read('SCHEME_GUIDES["tn-tribal-scholarship"].documents.en.join(" ")'),/not a verified separate/);
 });

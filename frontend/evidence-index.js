@@ -12976,5 +12976,119 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "preferredTopics": [
       "documents"
     ]
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "tn-bc-hostels-cuddalore-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "BC/MBC & Minorities Welfare, school and college hostel row (Cuddalore district-published checklist)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Cuddalore district lists student and parent Aadhaar, family ration card, income, community and nativity certificates, school transfer certificate and a photograph for free school/college hostels. This is an offline district checklist, not a universal statewide requirement. Contact the district welfare office or warden; ask about the Gazette identity alternatives and local timing.",
+      "ta": "கடலூர் மாவட்ட இலவசப் பள்ளி/கல்லூரி விடுதிப் பட்டியல்: மாணவர் மற்றும் பெற்றோர் ஆதார், குடும்ப அட்டை, வருமானம், சமூக மற்றும் பிறப்பிடச் சான்றுகள், பள்ளி மாற்றுச் சான்று, புகைப்படம். இது மாவட்ட நேரடி விண்ணப்பப் பட்டியல்; மாநிலம் முழுவதற்கான கட்டாயப் பட்டியல் அல்ல. மாவட்ட அலுவலர் அல்லது விடுதி காப்பாளரிடம் அரசிதழ் அடையாள மாற்று வழி மற்றும் ஆவண நேரத்தை உறுதி செய்யுங்கள்.",
+      "hi": "कुड्डालोर जिले की मुफ्त स्कूल/कॉलेज छात्रावास सूची में छात्र तथा अभिभावक का आधार, राशन कार्ड, आय, समुदाय व मूल निवास प्रमाण, स्कूल स्थानांतरण प्रमाणपत्र और फोटो हैं। यह जिले की ऑफलाइन सूची है, पूरे राज्य की अनिवार्य सूची नहीं। जिला कल्याण अधिकारी या वार्डन से राजपत्र के पहचान विकल्प और समय पूछें."
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "tn-bc-hostels-ariyalur-timing",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://ariyalur.nic.in/departments/bc-mbc-dnc-and-minorities-welfare/",
+    "section": "Students Hostels, certificate submission after admission",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Ariyalur district guidance allows parental annual income and community certificates to be provided after hostel admission instead of with the initial form. Confirm your hostel’s application timing with its warden; a missing certificate at filing is not itself a reason to assume rejection.",
+      "ta": "அரியலூர் மாவட்ட வழிகாட்டுதலின்படி பெற்றோரின் ஆண்டு வருமானம் மற்றும் சமூகச் சான்றுகளை ஆரம்ப விண்ணப்பத்துடன் இல்லாமல் விடுதியில் சேர்ந்த பிறகு அளிக்கலாம். உங்கள் விடுதி காப்பாளரிடம் தற்போதைய காலத்தை உறுதி செய்யுங்கள்; விண்ணப்பத்தில் சான்று இல்லாததால் மட்டும் நிராகரிப்பு என ஊகிக்க வேண்டாம்.",
+      "hi": "अरियालुर जिले के मार्गदर्शन में अभिभावक की वार्षिक आय और समुदाय प्रमाणपत्र प्रारंभिक फॉर्म के साथ नहीं, प्रवेश के बाद दिए जा सकते हैं। अपने छात्रावास के वार्डन से वर्तमान समय की पुष्टि करें; फॉर्म के समय प्रमाण न होने को अपने आप अस्वीकृति न मानें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "tn-bc-hostels-theni-plantation-exception",
+    "topics": [
+      "documents",
+      "eligibility"
+    ],
+    "url": "https://bcw.tn.gov.in/sub_page/7",
+    "section": "Hostels: children of plantation workers near Theni / Kerala border",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The Tamil Nadu BC Welfare Directorate exempts poor Tamil Nadu-born children of workers in plantations near the Kerala border adjoining Theni from income and community certificates for admission to Theni BC/MBC/DNC hostels. Their parents’ declaration is used. This specific exception is not a general exemption for all hostels.",
+      "ta": "தேனி மாவட்டத்தை ஒட்டிய கேரள எல்லைத் தோட்டங்களில் பணிபுரியும் தொழிலாளர்களின் தமிழ்நாட்டில் பிறந்த ஏழைக் குழந்தைகளுக்கு தேனி BC/MBC/DNC விடுதி சேர்க்கையில் வருமானம், சமூகச் சான்றுகள் தேவையில்லை என மாநில பிற்படுத்தப்பட்டோர் நல இயக்குநரகம் கூறுகிறது. பெற்றோர் உறுதிமொழி பயன்படுத்தப்படும். இது எல்லா விடுதிகளுக்குமான பொது விதிவிலக்கல்ல.",
+      "hi": "तमिलनाडु पिछड़ा वर्ग कल्याण निदेशालय के अनुसार थेनी के पास केरल सीमा के बागानों में काम करने वाले श्रमिकों के तमिलनाडु में जन्मे गरीब बच्चों के लिए थेनी BC/MBC/DNC छात्रावास प्रवेश में आय और समुदाय प्रमाणपत्र से छूट है। अभिभावक की घोषणा उपयोग होती है; यह सभी छात्रावासों के लिए सामान्य छूट नहीं है।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-bc-postmatric",
+    "id": "tn-bc-postmatric-soel-2026-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tndalu.ac.in/public/storage/cms/6af6a449ce914.pdf#page=1",
+    "section": "TNDALU School of Excellence in Law circular 3218/SOEL/UG/S8/2026, 12 Nov 2026, fresh 2026–27",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "TNDALU School of Excellence in Law’s fresh scholarship circular for its listed law programmes asks for updated income and community e-certificates, Aadhaar-linked bank account, Class 10 and 12 marksheets, UMIS and Aadhaar card. Its campus filing deadline of 30 November 2026 has passed. Confirm your institution’s current route; do not treat this one campus checklist as statewide or upload personal identifiers to JanMitra.",
+      "ta": "TNDALU சட்ட சிறப்புப் பள்ளியின் பட்டியலிடப்பட்ட சட்டப் படிப்புகளுக்கான 2026–27 புதிய உதவித்தொகை சுற்றறிக்கை: புதுப்பித்த மின்னணு வருமானம் மற்றும் சமூகச் சான்றுகள், ஆதார் இணைந்த வங்கிக் கணக்கு, 10/12ஆம் வகுப்பு மதிப்பெண் சான்றுகள், UMIS, ஆதார் அட்டை. அந்த வளாகத்தின் 30 நவம்பர் 2026 கடைசித் தேதி கடந்தது. உங்கள் நிறுவனத்தின் தற்போதைய வழியை உறுதி செய்யுங்கள்; இந்த வளாகப் பட்டியல் மாநிலம் முழுவதற்கும் அல்ல; JanMitraவில் அடையாளங்களைப் பதிவேற்ற வேண்டாம்.",
+      "hi": "TNDALU स्कूल ऑफ एक्सीलेंस इन लॉ के सूचीबद्ध विधि पाठ्यक्रमों की नई 2026–27 छात्रवृत्ति सूचना में अद्यतन आय और समुदाय ई-प्रमाणपत्र, आधार-युक्त बैंक खाता, कक्षा 10 व 12 अंकपत्र, UMIS और आधार कार्ड बताए गए हैं। उस परिसर की 30 नवंबर 2026 की समयसीमा बीत चुकी है। अपने संस्थान की वर्तमान प्रक्रिया जाँचें; यह पूरे राज्य की सूची नहीं है और JanMitra में पहचान विवरण न डालें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-tribal-scholarship",
+    "id": "tn-tribal-base-postmatric-checklist",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tntribalwelfare.tn.gov.in/Pages/PostMatric.php",
+    "section": "Directorate Tribal Welfare: Required Documents for base ST Post-Matric Scholarship, not separate special top-up",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "For the underlying ST Post-Matric Scholarship only, the Directorate lists community and income certificates, last-year marksheet, institution bonafide certificate, bank passbook copy and Aadhaar. The official route is the Postmatric Scholarship Portal. These documents are for the base award, not a verified separate special medical-fee top-up checklist; ask your institution about the individual top-up sanction.",
+      "ta": "அடிப்படை ST பள்ளிக்குப் பிந்தைய உதவித்தொகைக்கு மட்டும் இயக்குநரகப் பட்டியல்: சமூக/வருமானச் சான்றுகள், முந்தைய ஆண்டு மதிப்பெண் சான்று, நிறுவன bonafide சான்று, வங்கிப் புத்தக நகல், ஆதார். அரசு Postmatric Scholarship Portal வழி. இவை அடிப்படை உதவிக்கானவை; சிறப்பு மருத்துவக் கட்டண கூடுதல் உதவிக்கான தனிச் சரிபார்க்கப்பட்ட பட்டியல் அல்ல; உங்கள் நிறுவனத்தில் தனி ஒப்புதலை உறுதி செய்யுங்கள்.",
+      "hi": "केवल मूल ST पोस्ट-मैट्रिक छात्रवृत्ति के लिए निदेशालय ने समुदाय और आय प्रमाणपत्र, पिछले वर्ष का अंकपत्र, संस्थान का बोनाफाइड प्रमाण, बैंक पासबुक प्रति और आधार बताए हैं। आधिकारिक पोस्ट-मैट्रिक छात्रवृत्ति पोर्टल उपयोग करें। यह मूल पुरस्कार की सूची है, विशेष चिकित्सा शुल्क टॉप-अप की अलग सत्यापित सूची नहीं; संस्था से व्यक्तिगत मंजूरी पूछें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "day-nrlm-shg",
+    "id": "day-nrlm-rbi-revised-credit-dec2026",
+    "topics": [
+      "apply",
+      "documents"
+    ],
+    "url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13811&Mode=0",
+    "section": "RBI/2026-27/352, 29 Dec 2026, paragraph 2(i), Appendix I and repealed circular list",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "RBI issued a consolidated government-sponsored credit instruction on 29 December 2026, referring banks to revised ministry guidelines for DAY-NRLM in Appendix I and repealing its earlier 2025 master circular. The revised appendix could not be independently read during review. Confirm current SHG credit terms and bank-specific documents with the bank or livelihood mission; the previous circular is not proof of current rates or guaranteed credit.",
+      "ta": "29 டிசம்பர் 2026 RBI புதிய அரசு ஆதரவு கடன் அறிவுறுத்தலில் DAY-NRLMக்கு இணைப்பு I இல் திருத்தப்பட்ட அமைச்சக விதிகளின்படி வங்கிகள் செயல்பட வேண்டும்; முந்தைய 2025 முக்கிய சுற்றறிக்கை ரத்து செய்யப்பட்டது. திருத்தப்பட்ட இணைப்பை ஆய்வில் தனியாகப் படிக்க இயலவில்லை. நடப்பு SHG கடன் விதிகள் மற்றும் வங்கி ஆவணங்களை வங்கி அல்லது வாழ்வாதார இயக்கத்திடம் உறுதிசெய்யுங்கள்; பழைய சுற்றறிக்கை நடப்பு வட்டி அல்லது உறுதியான கடனுக்குச் சான்றல்ல.",
+      "hi": "29 दिसंबर 2026 के RBI सरकारी ऋण निर्देश में बैंकों को DAY-NRLM के संशोधित मंत्रालय दिशानिर्देश, परिशिष्ट I, अपनाने को कहा गया और 2025 का पुराना मास्टर सर्कुलर निरस्त हुआ। संशोधित परिशिष्ट स्वतंत्र रूप से पढ़ा नहीं जा सका। वर्तमान SHG ऋण शर्तें और बैंक-विशिष्ट दस्तावेज बैंक या आजीविका मिशन से जाँचें; पूर्व सर्कुलर वर्तमान ब्याज या निश्चित ऋण का प्रमाण नहीं है।"
+    },
+    "preferredTopics": [
+      "apply",
+      "documents"
+    ]
   }
 ];

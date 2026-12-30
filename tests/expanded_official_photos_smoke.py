@@ -1,6 +1,7 @@
 """Each new official visual decodes in a mobile catalog, with real scheme links."""
 import os
 from playwright.sync_api import sync_playwright
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 
 BASE=os.getenv('JANMITRA_TEST_URL','http://127.0.0.1:5500/')
 CHROMIUM=os.getenv('JANMITRA_TEST_CHROMIUM')
@@ -52,14 +53,15 @@ with sync_playwright() as p:
     page.locator('#input-gender').select_option('male')
     page.locator('#input-occupation').select_option('student')
     page.locator('#input-state').select_option('Tamil Nadu')
+    optional_step(page)
     page.locator('#input-govtschool').select_option('yes')
-    page.locator('#form-submit-btn').click()
+    submit_wizard(page)
     page.locator('#eligible-title-page4').wait_for(timeout=20000)
     image=page.locator('#eligible-cards-page4 img[src$="/tamil-pudhalvan.webp"]')
     image.scroll_into_view_if_needed()
     page.wait_for_function("Array.from(document.images).some(i=>i.src.endsWith('/tamil-pudhalvan.webp')&&i.naturalWidth>0)")
     c=image.locator('xpath=ancestor::article')
-    assert image.bounding_box()['y']<c.locator('.scheme-card-name').bounding_box()['y']
+    assert c.locator('.scheme-card-name').bounding_box()['y']<image.bounding_box()['y']
     assert c.locator('.scheme-photo-credit').inner_text().endswith('Nagapattinam District Administration, Government of Tamil Nadu')
     assert c.locator('a.scheme-website-link').count()==1
     print('PASS Tamil Pudhalvan personalized official image')

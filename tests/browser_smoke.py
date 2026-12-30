@@ -2,6 +2,7 @@
 
 import os
 from playwright.sync_api import sync_playwright
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 
 BASE = os.getenv('JANMITRA_TEST_URL', 'http://127.0.0.1:5500/')
 CHROMIUM = os.getenv('JANMITRA_TEST_CHROMIUM')
@@ -25,7 +26,7 @@ with sync_playwright() as p:
     page.locator("#input-gender").select_option("other")
     page.locator("#input-occupation").select_option("student")
     page.locator("#input-state").select_option("Kerala")
-    page.locator("#applicant-form button[type=submit]").click()
+    submit_wizard(page)
     page.locator("#eligible-title-page4").wait_for(timeout=12000)
     assert page.locator("#official-scheme-search").get_attribute("href") == "https://www.myscheme.gov.in/search"
     assert page.locator("#local-scheme-catalog").count() == 1
@@ -57,7 +58,7 @@ with sync_playwright() as p:
     page.locator("#input-gender").select_option("female")
     page.locator("#input-occupation").select_option("student")
     page.locator("#input-state").select_option("Tamil Nadu")
-    page.locator("#applicant-form button[type=submit]").click()
+    submit_wizard(page)
     page.locator("#eligible-title-page4").wait_for(timeout=12000)
     cards = page.locator("#eligible-cards-page4")
     names = cards.locator(".scheme-card-name").all_text_contents()
@@ -103,6 +104,7 @@ with sync_playwright() as p:
     assert page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href") != laptop_url
     page.locator('#guide-stage-nav button').nth(1).click()
     assert page.locator("#guide-doc-list input[type=checkbox]").first.is_checked() is False
+    page.locator(".guide-tab-disclosure summary").click()
     page.locator("#guide-scheme-selector button",has_text="வெற்றி மடிக்கணினி").click()
     page.locator("#guide-stage-nav button").nth(1).click()
     assert page.locator("#guide-doc-list input[type=checkbox]").first.is_checked()
@@ -127,7 +129,7 @@ with sync_playwright() as p:
     page.locator("#input-gender").select_option("female")
     page.locator("#input-occupation").select_option("student")
     page.locator("#input-state").select_option("Tamil Nadu")
-    page.locator("#applicant-form button[type=submit]").click()
+    submit_wizard(page)
     page.locator("#cancel-analysis-btn").click(timeout=5000)
     page.wait_for_function("currentPage === 2 && analysisTimers.size === 0")
     assert page.locator("#input-age").input_value() == "21"
@@ -136,7 +138,7 @@ with sync_playwright() as p:
     assert page.evaluate("currentPage === 2 && analysisResults === null")
     page.locator("#input-age").fill("22")
     page.locator("#input-state").select_option("Kerala")
-    page.locator("#applicant-form button[type=submit]").click()
+    submit_wizard(page)
     page.locator("#eligible-title-page4").wait_for(timeout=12000)
     assert page.evaluate("analysisResults.profile.age === 22 && analysisResults.profile.state === 'Kerala'")
     assert "Vetri" not in page.locator("#eligible-cards-page4").inner_text()
@@ -148,7 +150,7 @@ with sync_playwright() as p:
     assert page.locator("#scam-result").text_content() == ""
     assert page.locator("#explanation-cards").text_content() == ""
     page.locator("#input-age").fill("23")
-    page.locator("#applicant-form button[type=submit]").click()
+    submit_wizard(page)
     page.locator("#eligible-title-page4").wait_for(timeout=12000)
     assert page.evaluate("analysisResults.profile.age === 23")
     assert page.locator("#scam-input").input_value() == ""

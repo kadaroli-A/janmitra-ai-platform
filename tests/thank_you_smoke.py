@@ -1,5 +1,6 @@
 """Regression: analysis UI cannot interrupt its own confirmation narration."""
 import os
+from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 from playwright.sync_api import sync_playwright
 from voice_smoke import setup, enter_intake
 
@@ -17,7 +18,7 @@ with sync_playwright() as p:
         for key,value in [("gender","female"),("occupation","student"),("state","Tamil Nadu")]:
             page.locator("#input-"+key).select_option(value)
         page.evaluate("window.testSpoken=[];window.testUtterances=[]")
-        page.locator("#form-submit-btn").click()
+        submit_wizard(page)
         page.wait_for_function("testSpoken.length === 1")
         assert first in page.evaluate("testSpoken[0].text")
         page.evaluate("window.confirmationSession=activeSpeech")
@@ -46,7 +47,7 @@ with sync_playwright() as p:
     for key,value in [("gender","female"),("occupation","student"),("state","Tamil Nadu")]:
         page.locator("#input-"+key).select_option(value)
     page.evaluate("window.testSpoken=[];window.testUtterances=[]")
-    page.locator("#form-submit-btn").click()
+    submit_wizard(page)
     page.wait_for_function("testSpoken.length===1")
     page.locator("#page-3").wait_for()
     page.locator("#speech-stop").click()

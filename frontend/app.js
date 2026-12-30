@@ -169,6 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.visualViewport?.addEventListener('scroll', fitChatbotViewport);
     window.addEventListener('resize', fitChatbotViewport);
     updateOfficialSchemeLink(currentLang);
+    if(typeof updateCitizenUI==='function')updateCitizenUI(currentLang);
     document.getElementById('speech-stop').addEventListener('click', stopSpeech);
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) { cancelVoiceCapture(); stopSpeech(); }
@@ -580,6 +581,7 @@ function selectLanguage(lang) {
     })[lang]);
     document.querySelectorAll('.language-card').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.lang === lang)));
     updateOfficialSchemeLink(lang);
+    if(typeof updateCitizenUI==='function')updateCitizenUI(lang);
     if (typeof CitizenDashboard !== "undefined") CitizenDashboard.setLanguage(lang);
     
     // Update example text on Page 2 if it's visible
@@ -702,6 +704,7 @@ function selectInputMode(mode, announce = true) {
     } else {
         voiceContainer.classList.add('hidden');
         manualContainer.classList.remove('hidden');
+        if(typeof setWizardStep==='function')setWizardStep(1,false);
         if (announce) speakText(t('voicePage2Manual', currentLang), currentLang);
     }
 }
@@ -1422,7 +1425,8 @@ function updateOfficialSchemeLink(lang) {
     const label = document.createElement('summary');
     label.textContent = (SCHEME_DIRECTORY_COPY[lang] || SCHEME_DIRECTORY_COPY.en).local;
     details.append(label, makeSchemeCatalog(lang));
-    destination.replaceChildren(makeOfficialDirectory(lang), details);
+    details.id="home-catalog-disclosure";
+    destination.replaceChildren(details,makeOfficialDirectory(lang));
 }
 
 function makeOfficialSchemeLink(lang, id = 'official-scheme-search') {
@@ -1902,10 +1906,10 @@ function makeRagExplanation(scheme,lang,expanded) {
     const button=document.createElement('button');button.type='button';button.className='scheme-listen-btn rag-explanation-button';button.textContent=copy.button;
     let key=null;
     // A demo access key is never persisted or embedded in the public bundle.
-    if(expanded){const label=document.createElement('label');label.textContent=copy.key;key=document.createElement('input');key.type='password';key.autocomplete='off';key.maxLength=200;label.appendChild(key);box.appendChild(label);}
+    if(expanded&&isLocalDeveloperDemo()){const label=document.createElement('label');label.textContent=copy.key;key=document.createElement('input');key.type='password';key.autocomplete='off';key.maxLength=200;label.appendChild(key);box.appendChild(label);}
     const result=document.createElement('div');result.setAttribute('aria-live','polite');
     button.onclick=async()=>{
-        const secret=key?.value.trim()||'';if(key)key.value='';
+        const secret=isLocalDeveloperDemo()?(key?.value.trim()||''):'';if(key)key.value='';
         button.disabled=true;result.textContent=copy.loading;
         const localDemo=['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('localRag')==='1';
         const control=new AbortController();const timer=setTimeout(()=>control.abort(),localDemo?120000:15000);
@@ -1956,7 +1960,7 @@ function makeMainRagPanel(entries,lang) {
     // A laptop CPU demo processes the first recommended scheme per request;
     // all deterministic recommendation cards remain available. Public
     // retrieval keeps the existing three-scheme overview.
-    const localMainDemo=['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('localRag')==='1';
+    const localMainDemo=isLocalDeveloperDemo();
     const indexed=entries.filter(e=>mainRagRows(e,lang).length).slice(0,localMainDemo?1:3);
     if(!indexed.length)return null;
     const copy=MAIN_RAG_COPY[lang]||MAIN_RAG_COPY.en, box=document.createElement('section');
@@ -2002,7 +2006,8 @@ function makeMainRagPanel(entries,lang) {
         output.replaceChildren(fragment);
     };
     button.onclick=async()=>{
-        const token=key.value.trim();key.value='';
+        const token=isLocalDeveloperDemo()&&key.isConnected?key.value.trim():'';key.value='';
+        box.querySelector('.network-status')?.remove();
         const snapshot=analysisResults;
         const stillCurrent=()=>box.isConnected&&currentPage===4&&currentLang===lang&&analysisResults===snapshot;
         button.disabled=true;output.textContent=copy.loading;
@@ -2014,6 +2019,7 @@ function makeMainRagPanel(entries,lang) {
             try{render(localMainRagResult(chosen,lang),copy.local);localShown=true;}
             catch{/* Continue to the API; its response must pass the same validation. */}
         }
+        const networkStatus=document.createElement('p');networkStatus.className='network-status';networkStatus.setAttribute('role','status');networkStatus.textContent=UI_COPY[lang].connecting;box.insertBefore(networkStatus,output);
         const control=new AbortController();const timer=setTimeout(()=>control.abort(),localDemo?240000:35000);
         try{
             if(!localDemo&&navigator.onLine===false)throw Error('offline');
@@ -2024,7 +2030,9 @@ function makeMainRagPanel(entries,lang) {
             const data=await response.json();
             if(!stillCurrent())return;
             render(data,data.mode==='model_selected'?copy.selected:copy.retrieved);
+            networkStatus.textContent=UI_COPY[lang].connected;
         }catch(e){
+            if(stillCurrent())networkStatus.textContent=UI_COPY[lang].fallback;
             if(stillCurrent()&&!localShown){
                 // Reject altered API claims. Keep the existing checked local result,
                 // or supply it now for an authenticated demo request.
@@ -2034,7 +2042,9 @@ function makeMainRagPanel(entries,lang) {
         }
         finally{clearTimeout(timer);if(stillCurrent())button.disabled=false;}
     };
-    box.append(heading,note,names,key,button,output,warning);return box;
+    box.append(heading,note,names);
+    if(localMainDemo)box.append(key);
+    box.append(button,output,warning);return box;
 }
 function makeRecommendationEvidence(scheme,result,retrieval,lang,expanded=false) {
     const copy=RECOMMENDATION_COPY[lang]||RECOMMENDATION_COPY.en;
@@ -2090,6 +2100,7 @@ function fillPersonalizedCards(el, entries, lang) {
         category.className = 'scheme-category-tag';
         const categoryKey = scheme.category || LEGACY_SCHEME_CATEGORIES[scheme.id] || 'other';
         category.textContent = directoryLabel(SCHEME_DIRECTORY_CATEGORIES[categoryKey] || SCHEME_DIRECTORY_CATEGORIES.other, lang);
+        category.textContent += ' · ' + (scheme.criteria?.state ? (DIRECTORY_STATE_NAMES[scheme.criteria.state] ? directoryLabel(DIRECTORY_STATE_NAMES[scheme.criteria.state],lang) : getProfileStateLabel(scheme.criteria.state,lang)) : (SCHEME_DIRECTORY_COPY[lang]||SCHEME_DIRECTORY_COPY.en).central);
         const description = document.createElement('p');
         description.className = 'scheme-card-description';
         description.textContent = scheme.description[lang] || scheme.description.en;
@@ -2108,7 +2119,7 @@ function fillPersonalizedCards(el, entries, lang) {
         listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
         actions.append(guide, listen);
         if (typeof CitizenDashboard !== "undefined") actions.appendChild(CitizenDashboard.makeSave(scheme,lang));
-        body.append(category, title, badge, description, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), makeRecommendationEvidence(scheme,result,retrieval,lang), actions);
+        body.append(category, title, badge, description, actions, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), makeRecommendationEvidence(scheme,result,retrieval,lang));
         const image = makeSchemeImage(scheme, lang);
         if (image) card.appendChild(image);
         const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
@@ -2184,11 +2195,10 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     const sourceFlow=document.createElement('p');sourceFlow.className='recommendation-flow';
     const counts=({en:(a,b)=>a+' rule-checked · '+b+' catalogue-only',ta:(a,b)=>a+' தகுதி சரிபார்ப்பு · '+b+' பட்டியல் மட்டும்',hi:(a,b)=>a+' नियम-जाँच · '+b+' केवल सूची'})[lang]||((a,b)=>a+' rule-checked · '+b+' catalogue-only');
     sourceFlow.textContent=(RECOMMENDATION_COPY[lang]||RECOMMENDATION_COPY.en).flow+' '+counts(analysisResults.evaluatedCount,analysisResults.catalogCount-analysisResults.evaluatedCount)+'.';
-    container.appendChild(sourceFlow);
-    const mainRag=makeMainRagPanel(entries,lang);if(mainRag)container.appendChild(mainRag);
+    container.appendChild(cards);
+    const mainRag=makeMainRagPanel(entries,lang);
     const followUp = makeSmartFollowUp(lang);
     if (followUp) container.appendChild(followUp);
-    container.appendChild(cards);
     const missingSection = makeMissingSchemeSection(lang, edit.onclick);
     if (missingSection) container.appendChild(missingSection);
     // New scheme-specific questions are intentionally not global profile fields.
@@ -2205,7 +2215,9 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
         }
         section.appendChild(list);container.appendChild(section);
     }
-    container.append(edit, makeOfficialSchemeLink(lang));
+    container.append(edit);
+    if(mainRag)container.appendChild(mainRag);
+    container.append(sourceFlow,makeOfficialSchemeLink(lang));
     if (typeof makeSchemeCheckCatalog === 'function') container.appendChild(makeSchemeCheckCatalog(lang));
     const credits = makeImageCredits(lang, entries.map(entry => entry.scheme));
     if (credits) container.appendChild(credits);
@@ -2303,13 +2315,17 @@ function goToGuide() {
     navigateToPage(5);
     const tabContainer = document.getElementById('guide-scheme-selector');
     tabContainer.replaceChildren();
+    const chooser=document.createElement('select');chooser.className='guide-choose';chooser.id='guide-choose';chooser.setAttribute('aria-label',({en:'Choose scheme',ta:'திட்டத்தைத் தேர்ந்தெடு',hi:'योजना चुनें'})[currentLang]);chooser.onchange=()=>switchGuideScheme(Number(chooser.value));
+    const disclosure=document.createElement('details');disclosure.className='guide-tab-disclosure';
+    const summary=document.createElement('summary');summary.textContent=({en:'See all suggested schemes',ta:'பரிந்துரைத்த திட்டங்கள் அனைத்தும்',hi:'सभी सुझाई गई योजनाएँ'})[currentLang];disclosure.appendChild(summary);
+    tabContainer.append(chooser,disclosure);
     entries.forEach(({ scheme }, index) => {
         const tab = document.createElement('button');
         tab.type = 'button';
         tab.className = 'guide-scheme-tab';
         tab.textContent = scheme.name[currentLang] || scheme.name.en;
         tab.onclick = () => switchGuideScheme(index);
-        tabContainer.appendChild(tab);
+        disclosure.appendChild(tab);chooser.add(new Option(tab.textContent,String(index)));
     });
     const lang = currentLang;
     document.getElementById('restart-btn-text').textContent = t('restartBtn', lang);
@@ -2328,6 +2344,7 @@ function switchGuideScheme(index) {
     if (!entry) return;
     stopSpeech();
     activeGuideSchemeIndex = index;
+    const chooser=document.getElementById('guide-choose');if(chooser)chooser.value=String(index);
     document.querySelectorAll('.guide-scheme-tab').forEach((tab, i) => {
         tab.classList.toggle('active', i === index);
         tab.setAttribute('aria-pressed', String(i === index));
@@ -2382,6 +2399,8 @@ function setupGuideStages(lang) {
 // Only real, specifically sourced videos are shown. No generic animation or
 // invented walkthrough is substituted when an official tutorial is unavailable.
 const OFFICIAL_APPLICATION_VIDEOS = {
+    "kl-sthree-suraksha": [{"kind": "youtube", "id": "PeaHBjklQGg", "source": "https://melukavupanchayat.lsgkerala.gov.in/en/page/how-do-citizen-login", "publisher": "Information Kerala Mission / Kerala LSGD", "title": {"en": "K-SMART citizen account registration (first step)", "ta": "K-SMART குடிமக்கள் கணக்குப் பதிவு (முதல் படி)", "hi": "K-SMART नागरिक खाता पंजीकरण (पहला चरण)"}, "scope": {"en": "Official K-SMART account creation only, not the full Sthree Suraksha application. Then follow the scheme’s official written guide. Original video listing verified; actual playback not independently tested.", "ta": "அரசு K-SMART கணக்கு தொடங்குவது மட்டும்; முழு Sthree Suraksha விண்ணப்பம் அல்ல. பிறகு திட்டத்தின் அரசு எழுத்து வழிகாட்டியைப் பின்பற்றவும். அசல் வீடியோ பட்டியல் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.", "hi": "केवल आधिकारिक K-SMART खाता बनाना, पूरी Sthree Suraksha अर्जी नहीं। फिर योजना की आधिकारिक लिखित मार्गदर्शिका देखें। मूल वीडियो सूची सत्यापित है; प्लेबैक स्वतंत्र रूप से नहीं जाँचा गया।"}}],
+    "od-cm-kisan": [{"kind": "youtube", "id": "23OLHZ7yFtg", "source": "https://agri.odisha.gov.in/en/media-gallery/video-gallery?page=1", "publisher": "Odisha Department of Agriculture & Farmers’ Empowerment", "title": {"en": "CM Kisan Portal registration tutorial", "ta": "CM Kisan இணையதளப் பதிவு வழிகாட்டி", "hi": "CM Kisan पोर्टल पंजीकरण मार्गदर्शन"}, "scope": {"en": "Official department registration walkthrough from September 2024. Check the current CM-KISAN portal for later changes and Farmer ID requirements. Video playback/language not independently verified; registration is not approval.", "ta": "செப்டம்பர் 2024 அரசு பதிவுச் செயல்முறை வழிகாட்டி. தற்போதைய மாற்றங்கள், Farmer ID தேவைகளை CM-KISAN தளத்தில் உறுதி செய்யுங்கள். வீடியோ இயக்கம்/மொழி தனியாக உறுதி இல்லை; பதிவு ஒப்புதல் அல்ல.", "hi": "सितंबर 2024 का आधिकारिक विभागीय पंजीकरण मार्गदर्शन। नए नियम और Farmer ID की जरूरत वर्तमान CM-KISAN पोर्टल से जाँचें। वीडियो की भाषा/प्लेबैक की स्वतंत्र पुष्टि नहीं हुई; पंजीकरण मंजूरी नहीं है।"}}],
     "employees-state-insurance": [{"kind": "page", "url": "https://www.youtube.com/watch?v=wMd-6DyUIaM", "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3", "publisher": "Employees’ State Insurance Corporation (official channel)", "title": {"en": "Submit cash benefit claim online (insured person)", "ta": "பணப் பலன் கோரிக்கையை ஆன்லைனில் சமர்ப்பிக்கவும்", "hi": "ऑनलाइन नकद लाभ दावा जमा करें"}, "scope": {"en": "For already-insured ESIC members, not first-time employee enrolment. Official original video; language and device playback not independently verified.", "ta": "ஏற்கெனவே ESIC காப்பீடு உள்ளவர்களுக்கு; முதல் பணியாளர் பதிவு அல்ல. அரசு அசல் வீடியோ; மொழி/சாதன இயக்கம் தனியாக உறுதி இல்லை.", "hi": "पहले से ESIC बीमित सदस्य के लिए, पहला कर्मचारी नामांकन नहीं। मूल आधिकारिक वीडियो; भाषा/डिवाइस प्लेबैक की स्वतंत्र पुष्टि नहीं।"}}, {"kind": "page", "url": "https://www.youtube.com/watch?v=_uIllMaOqhA", "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3", "publisher": "Employees’ State Insurance Corporation (official channel)", "title": {"en": "Check claim and service request status", "ta": "கோரிக்கை மற்றும் சேவை நிலையைப் பார்க்கவும்", "hi": "दावा और सेवा अनुरोध की स्थिति देखें"}, "scope": {"en": "For already-insured ESIC members, not first-time employee enrolment. Official original video; language and device playback not independently verified.", "ta": "ஏற்கெனவே ESIC காப்பீடு உள்ளவர்களுக்கு; முதல் பணியாளர் பதிவு அல்ல. அரசு அசல் வீடியோ; மொழி/சாதன இயக்கம் தனியாக உறுதி இல்லை.", "hi": "पहले से ESIC बीमित सदस्य के लिए, पहला कर्मचारी नामांकन नहीं। मूल आधिकारिक वीडियो; भाषा/डिवाइस प्लेबैक की स्वतंत्र पुष्टि नहीं।"}}],
     "national-apprenticeship-naps2": [{"kind": "youtube", "id": "0dt82kfvbQ4", "source": "https://nsdcindia.org/youtube/index.php", "publisher": "NSDC India official channel", "title": {"en": "Candidate profile, uploads and application (18 Jan 2026)", "ta": "விண்ணப்பதாரர் பதிவு விவரம், ஆவணம், விண்ணப்பம் (18 ஜன 2026)", "hi": "उम्मीदवार प्रोफाइल, अपलोड और आवेदन (18 जनवरी 2026)"}, "scope": {"en": "Official NSDC candidate tutorial. Follow current Apprenticeship India portal requirements; registration is not selection or stipend approval. Actual playback/language not independently tested.", "ta": "அரசு NSDC விண்ணப்பதாரர் வழிகாட்டி. Apprenticeship India நடப்பு விதிகளைப் பின்பற்றவும்; பதிவு தேர்வு/ஊக்கத்தொகை ஒப்புதல் அல்ல. வீடியோ இயக்கம்/மொழி தனியாகச் சோதிக்கவில்லை.", "hi": "आधिकारिक NSDC उम्मीदवार मार्गदर्शिका। वर्तमान Apprenticeship India नियम जाँचें; पंजीकरण चयन या स्टाइपेंड स्वीकृति नहीं। वास्तविक प्लेबैक/भाषा स्वतंत्र रूप से जाँची नहीं।"}}, {"kind": "youtube", "id": "M-deiGe09RI", "source": "https://nsdcindia.org/youtube/index.php", "publisher": "NSDC India official channel", "title": {"en": "Candidate registration walkthrough (22 Feb 2026)", "ta": "விண்ணப்பதாரர் பதிவு வழிகாட்டி (22 பிப் 2026)", "hi": "उम्मीदवार पंजीकरण मार्गदर्शिका (22 फरवरी 2026)"}, "scope": {"en": "Official NSDC candidate tutorial. Follow current Apprenticeship India portal requirements; registration is not selection or stipend approval. Actual playback/language not independently tested.", "ta": "அரசு NSDC விண்ணப்பதாரர் வழிகாட்டி. Apprenticeship India நடப்பு விதிகளைப் பின்பற்றவும்; பதிவு தேர்வு/ஊக்கத்தொகை ஒப்புதல் அல்ல. வீடியோ இயக்கம்/மொழி தனியாகச் சோதிக்கவில்லை.", "hi": "आधिकारिक NSDC उम्मीदवार मार्गदर्शिका। वर्तमान Apprenticeship India नियम जाँचें; पंजीकरण चयन या स्टाइपेंड स्वीकृति नहीं। वास्तविक प्लेबैक/भाषा स्वतंत्र रूप से जाँची नहीं।"}}],
     "ujjwala": [{"kind": "youtube", "id": "k0pJ3Nf-Pl8", "source": "https://pmuy.gov.in/index.aspx", "publisher": "Official PMUY portal – Ministry of Petroleum and Natural Gas", "title": {"en": "Apply for PMUY connection (official portal video)", "ta": "PMUY இணைப்பு விண்ணப்பம் (அரசு தள வீடியோ)", "hi": "PMUY कनेक्शन के लिए आवेदन (आधिकारिक पोर्टल वीडियो)"}, "scope": {"en": "The scheme portal embeds this under its application heading. Confirm current distributor guidance. Actual video language and playback not independently verified.", "ta": "திட்டத்தின் அரசு தளம் விண்ணப்பப் பகுதியில் இதைக் காட்டுகிறது. நடப்பு விநியோகஸ்தர் வழிகாட்டி உறுதி. வீடியோ மொழி/இயக்கம் தனியாக உறுதி இல்லை.", "hi": "योजना का आधिकारिक पोर्टल इसे आवेदन शीर्षक में दिखाता है। वर्तमान वितरक निर्देश जाँचें। वीडियो भाषा/प्लेबैक स्वतंत्र रूप से पुष्ट नहीं।"}}],
