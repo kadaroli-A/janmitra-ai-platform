@@ -79,6 +79,67 @@ def main():
         page.close()
         print("PASS: compatible female voices preferred in all three languages")
 
+        # Real-device report reproduced as separate final chunks. Keep the
+        # UI English deliberately: language indicator reflects recognizer
+        # locale, while the parser also understands Tamil if transcribed.
+        page = setup(browser, """
+            window.SpeechRecognition=class {
+                start(){window.fragmentRecognizer=this;window.testCapture.push(this.lang);}
+                stop(){this.onend?.();}
+                abort(){this.onerror?.({error:'aborted'});this.onend?.();}
+            };
+        """)
+        enter_intake(page,"en")
+        assert "English (India)" in page.locator("#voice-input-language").inner_text()
+        page.locator("#voice-mic-big").click()
+        # Complete the synthetic event sequence and invoke the same visible
+        # button's click handler in one browser task. Playwright's normal
+        # click waits for stability on the animated listening pulse and may
+        # race the app's silence auto-stop on a loaded CI runner.
+        assert page.evaluate("""() => {
+            const mic=window.fragmentRecognizer;
+            const age=[{transcript:'எனக்கு வயது இருபத்தி ஒண்ணு'}];
+            const role=[{transcript:'நான் மாணவன்'}];
+            mic.onresult({resultIndex:0,results:[age]});
+            mic.onresult({resultIndex:1,results:[age,role]});
+            mic.onresult({resultIndex:2,results:[[{transcript:'தமிழ்நாடு'}]]});
+            const stillListening=document.getElementById('ai-detected-card').classList.contains('hidden') && mic.continuous===true;
+            document.getElementById('voice-mic-big').click();
+            return stillListening;
+        }""")
+        page.locator("#confirm-detected-btn").wait_for()
+        assert page.locator("#input-age").input_value()=="21"
+        assert page.locator("#input-occupation").input_value()=="student"
+        assert page.locator("#input-gender").input_value()==""
+        assert page.locator("#input-state").input_value()=="Tamil Nadu"
+        assert page.locator("#voice-heard-text").text_content()=="எனக்கு வயது இருபத்தி ஒண்ணு நான் மாணவன் தமிழ்நாடு"
+        assert page.locator("#voice-heard-review").is_visible()
+        page.locator("#input-age").fill("22")
+        page.locator("#input-gender").select_option("male")
+        assert page.locator("#voice-heard-text").text_content()=="எனக்கு வயது இருபத்தி ஒண்ணு நான் மாணவன் தமிழ்நாடு"
+        page.locator("#confirm-detected-btn").click()
+        page.locator("#eligible-title-page4").wait_for()
+        assert page.locator("#voice-heard-text").text_content()==""
+        assert page.evaluate("analysisResults.profile.age===22 && !JSON.stringify(analysisResults).includes('எனக்கு வயது')")
+        page.close()
+        print("PASS: full segmented Tamil transcript under English recognizer locale, manual correction, and ephemeral review cleared")
+
+        page = setup(browser)
+        enter_intake(page,"ta")
+        assert "தமிழ்" in page.locator("#voice-input-language").inner_text()
+        result(page,text="தமிழ்நாடு")
+        page.locator("#voice-mic-big").click()
+        page.locator("#confirm-detected-btn").wait_for()
+        assert page.locator("#input-state").input_value()=="Tamil Nadu"
+        for key in ("age","occupation","gender"):
+            assert page.locator("#input-"+key).input_value()==""
+        assert page.locator("#voice-heard-text").text_content()=="தமிழ்நாடு"
+        assert page.locator("#voice-followup-btn").is_visible()
+        page.evaluate("selectLanguage('en')")
+        assert page.locator("#voice-heard-text").text_content()==""
+        page.close()
+        print("PASS: partial speech stays explicitly missing; language change clears microphone text")
+
         page = setup(browser)
         page_errors = []
         page.on("pageerror", lambda err: page_errors.append(str(err)))

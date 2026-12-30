@@ -770,3 +770,26 @@ test('localized rejection reasons isolate actual failed conditions, preserve unk
         assert.ok(matched.every(r=>!typed.explanation.includes(r.reason)));
     }
 });
+
+test('voice parses explicit Tamil/Tanglish and English/Hindi word ages and gendered student self-description without guessing',()=>{
+    const parse=(speech,lang='en')=>read('parseUserInput('+JSON.stringify(speech)+','+JSON.stringify(lang)+')');
+    for(const lang of ['en','ta','hi']){
+        for(const speech of ['எனக்கு வயது 21, நான் மாணவன், தமிழ்நாடு','எனக்கு இருபத்தொன்று வயது, நான் மாணவன், தமிழ்நாடு','எனக்கு வயசு இருபத்தி ஒண்ணு, நான் மாணவனாக இருக்கிறேன், தமிழ்நாடு','enakku vayasu irupathi onnu, naan maanavan Tamil Nadu','I am twenty-one years old, male student from Tamil Nadu','मेरी उम्र इक्कीस साल है, मैं छात्र हूं, तमिलनाडु']){
+            const p=parse(speech,lang);
+            assert.equal(p.age,21,speech);assert.equal(p.occupation,'student',speech);assert.equal(p.gender,speech.includes(' male ')?'male':null,speech);
+            assert.equal(read('normalizeEligibilityState('+JSON.stringify(p.state)+')'),'tamilnadu');
+        }
+        assert.equal(parse('வயது முப்பத்தி ரெண்டு',lang).age,32);
+        assert.equal(parse('வயது நாற்பத்தைந்து',lang).age,45);
+        assert.equal(parse('I am thirty five and a student',lang).age,35);
+        assert.equal(parse('मेरा नाम रवि, उम्र पैंतीस साल',lang).age,35);
+        const female=parse('எனக்கு வயசு இருபத்தி இரண்டு, நான் மாணவி',lang);
+        assert.equal(female.age,22);assert.equal(female.occupation,'student');assert.equal(female.gender,null);
+        for(const [speech,gender] of [['நான் மாணவன், நான் ஆண்','male'],['நான் மாணவி, நான் பெண்','female'],['मैं छात्र हूं, पुरुष','male'],['मैं छात्रा हूं, महिला','female'],['student, gender male','male']])assert.equal(parse(speech,lang).gender,gender,speech);
+        const neutral=parse('naan student from Tamil Nadu',lang);assert.equal(neutral.gender,null);assert.equal(neutral.occupation,'student');
+        const only=parse('தமிழ்நாடு',lang);assert.equal(only.age,null);assert.equal(only.occupation,null);assert.equal(only.gender,null);
+        for(const speech of ['age twenty one or twenty five','age twenty one to twenty five','age twenty one, twenty five','age twenty one lakh','age twenty one thirty','age twenty one point five','age twenty something','around twenty one years old','எனக்கு வயது இருபத்தொன்று அல்லது இருபத்தைந்து','उम्र इक्कीस या पच्चीस','age twenty-one and age 25','I am not twenty one years old','My father is twenty one years old and is a student','என் அப்பா இருபத்தொன்று வயது மாணவன்','en appa vayasu irupathi onnu, maanavan','annual income twenty one lakh']){
+            assert.equal(parse(speech,lang).age,null,speech);
+        }
+    }
+});

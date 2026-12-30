@@ -102,3 +102,27 @@ test('recognition timeout ignores a subsequent stale transcript',()=>{
     assert.deepEqual(Array.from(h.read('failures')),['retry']);
     assert.equal(h.read('finishes'),1);
 });
+
+test('full intake accumulates cumulative and offset final voice fragments then delivers exactly once',()=>{
+    const h=harness({stubVoice:false});
+    h.read(`
+        var captures=[],heard=[],failures=[],finishes=0;
+        window.SpeechRecognition=class {
+            start(){captures.push(this);}
+            stop(){this.onend?.();}
+            abort(){this.onerror?.({error:'aborted'});this.onend?.();}
+        };
+        var opts={accumulate:true,onTranscript:t=>heard.push(t),onFailure:r=>failures.push(r),onFinish:()=>finishes++};
+        captureVoice(opts);
+        var c=captures[0], age=[{transcript:'எனக்கு வயது 21'}], role=[{transcript:'நான் மாணவன்'}], state=[{transcript:'தமிழ்நாடு'}];
+        c.onresult({resultIndex:0,results:[age]});
+        c.onresult({resultIndex:1,results:[age,role]}); // cumulative snapshot
+        c.onresult({resultIndex:2,results:[state]}); // changed fragment
+    `);
+    assert.equal(h.read('heard.length'),0);assert.equal(h.read('captures[0].continuous'),true);
+    h.read('activeVoiceCapture.stop(); captures[0].onend(); captures[0].onresult({results:[[{transcript:"stale"}]]});');
+    assert.deepEqual(Array.from(h.read('heard')),['எனக்கு வயது 21 நான் மாணவன் தமிழ்நாடு']);
+    assert.equal(h.read('finishes'),1);assert.equal(h.read('failures.length'),0);assert.equal(h.timers.size,0);
+    h.read(`captureVoice(opts);captures[1].onresult({results:[age]});cancelVoiceCapture();captures[1].onend();`);
+    assert.equal(h.read('heard.length'),1);assert.equal(h.read('finishes'),2);assert.equal(h.read('failures.length'),0);
+});

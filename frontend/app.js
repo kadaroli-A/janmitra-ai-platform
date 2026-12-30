@@ -400,7 +400,7 @@ function cancelVoiceCapture() {
     try { capture.recognizer.abort(); } catch (_) {}
 }
 
-function captureVoice({ onTranscript, onFailure, onFinish = () => {} }) {
+function captureVoice({ onTranscript, onFailure, onFinish = () => {}, accumulate = false }) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR || window.isSecureContext === false) {
         onFinish();
@@ -417,36 +417,76 @@ function captureVoice({ onTranscript, onFailure, onFinish = () => {} }) {
         return;
     }
     recognizer.lang = VOICE_LOCALES[currentLang] || VOICE_LOCALES.en;
-    recognizer.continuous = false;
+    // The full introduction may arrive as multiple final segments on mobile.
+    // Single-field questions still finish immediately on the first final answer.
+    recognizer.continuous = accumulate;
     recognizer.interimResults = false;
-    let deadline;
+    let deadline, quietTimer, stopTimer, stopping=false;
+    const finalSegments=new Map();
+    const transcript=()=>[...finalSegments].sort((a,b)=>a[0]-b[0]).map(([,text])=>text).join(' ');
     const capture = {
-        recognizer,
+        recognizer, accumulate,
         finish() {
             if (activeVoiceCapture !== capture) return false;
             activeVoiceCapture = null;
-            clearTimeout(deadline);
+            clearTimeout(deadline);clearTimeout(quietTimer);clearTimeout(stopTimer);
             onFinish();
             return true;
+        },
+        stop() {
+            if(!accumulate||activeVoiceCapture!==capture||stopping)return;
+            stopping=true;clearTimeout(quietTimer);
+            // stop() asks the browser to finalize audio already spoken; abort()
+            // would discard it. A bounded fallback handles browsers without it.
+            try { recognizer.stop(); }
+            catch (_) { complete();try{recognizer.abort();}catch(_){}return; }
+            if(activeVoiceCapture===capture)stopTimer=setTimeout(()=>{complete();try{recognizer.abort();}catch(_){}},1800);
         }
     };
     activeVoiceCapture = capture;
     const fail = reason => { if (capture.finish()) onFailure(reason); };
-    recognizer.onresult = event => {
-        const transcript = Array.from(event.results || []).filter(result => result.isFinal !== false).map(result => result[0]?.transcript?.trim()).filter(Boolean).join(' ');
-        if (!transcript) { fail('retry'); return; }
-        if (capture.finish()) onTranscript(transcript);
+    const complete=()=>{
+        const text=transcript();
+        if(!text){fail('retry');return;}
+        if(capture.finish())onTranscript(text);
     };
+    recognizer.onresult = event => {
+        if(activeVoiceCapture!==capture)return;
+        const results=Array.from(event.results||[]);
+        if(!accumulate){
+            const text=results.filter(result=>result.isFinal!==false).map(result=>result[0]?.transcript?.trim()).filter(Boolean).join(' ');
+            if(!text){fail('retry');return;}
+            if(capture.finish())onTranscript(text);
+            return;
+        }
+        // Standard Web Speech events expose cumulative results with an index
+        // of the first changed entry. Some implementations expose only the
+        // changed fragment; an explicit offset retains those earlier finals.
+        const changed=Number.isInteger(event.resultIndex)&&event.resultIndex>=0?event.resultIndex:0;
+        const offset=changed>=results.length?changed:0;
+        let gotFinal=false;
+        results.forEach((result,index)=>{
+            if(result.isFinal===false)return;
+            const text=result[0]?.transcript?.trim();
+            if(text){finalSegments.set(offset+index,text);gotFinal=true;}
+        });
+        if(gotFinal&&!stopping){
+            clearTimeout(quietTimer);
+            quietTimer=setTimeout(()=>capture.stop(),2400);
+        }
+    };
+    recognizer.onspeechstart=()=>{if(activeVoiceCapture===capture&&!stopping)clearTimeout(quietTimer);};
     recognizer.onerror = ({ error }) => {
         if (error === 'aborted') { capture.finish(); return; }
+        if(accumulate&&error==='no-speech'&&transcript()){complete();return;}
         fail(['not-allowed', 'service-not-allowed'].includes(error) ? 'blocked' :
             ['network', 'language-not-supported', 'audio-capture'].includes(error) ? 'unavailable' : 'retry');
     };
-    recognizer.onend = () => fail('retry');
+    recognizer.onend = () => accumulate?complete():fail('retry');
     deadline = setTimeout(() => {
-        fail('retry');
+        if(accumulate)complete();else fail('retry');
         try { recognizer.abort(); } catch (_) {}
-    }, 15000);
+    }, accumulate?30000:15000);
     try { recognizer.start(); }
     catch (_) { fail('unavailable'); }
 }
@@ -524,7 +564,7 @@ function initKeyboardHandlers() {
 function selectLanguage(lang) {
     cancelVoiceCapture();
     setVoiceNotice(null);
-    if (currentLang !== lang) { cancelPendingAnalysis(); clearCitizenSession(); }
+    if (currentLang !== lang) { cancelPendingAnalysis(); clearCitizenSession(); clearHeardTranscript(); }
     currentLang = lang;
     updateTamilVoiceChoice(lang);
     document.querySelectorAll('.language-card').forEach(card => {
@@ -554,6 +594,7 @@ function selectLanguage(lang) {
 // Update example text dynamically
 function updateExampleText(lang) {
     setText('voice-example-label', t('voiceExampleLabel', lang));
+    setText('voice-input-language',({en:'Microphone language: English (India). For Tamil speech, choose Tamil first.',ta:'மைக்கின் மொழி: தமிழ் (இந்தியா). தமிழில் பேசுங்கள்.',hi:'माइक्रोफ़ोन की भाषा: हिन्दी (भारत)। हिन्दी में बोलें।'})[lang]);
     setText('voice-example-text', t('voiceExampleText', lang));
 }
 
@@ -653,6 +694,7 @@ function selectInputMode(mode, announce = true) {
     const manualContainer = document.getElementById('manual-mode-container');
     
     if (mode === 'voice') {
+        clearHeardTranscript();
         document.getElementById('ai-detected-card')?.classList.add('hidden');
         voiceContainer.classList.remove('hidden');
         manualContainer.classList.add('hidden');
@@ -692,7 +734,8 @@ function speakVoiceInstructions() {
 //  FULL VOICE INPUT MODE
 // ============================================
 function startFullVoiceInput() {
-    if (activeVoiceCapture) { cancelVoiceCapture(); return; }
+    if (activeVoiceCapture) { if(activeVoiceCapture.accumulate)activeVoiceCapture.stop();else cancelVoiceCapture();return; }
+    clearHeardTranscript();
     const mic = document.getElementById('voice-mic-big');
     const indicator = document.getElementById('voice-listening-indicator');
     if (!mic || !indicator) return;
@@ -701,7 +744,9 @@ function startFullVoiceInput() {
     mic.setAttribute('aria-pressed','true');
     indicator.classList.remove('hidden');
     setFloatingAssistantState('robotListening');
+    setText('listening-text',({en:'Listening… tap the microphone to finish.',ta:'கேட்கிறேன்… முடிக்க மைக்கைத் தட்டுங்கள்.',hi:'सुन रहा हूँ… समाप्त करने के लिए माइक्रोफ़ोन दबाएँ।'})[currentLang]);
     captureVoice({
+        accumulate:true,
         onTranscript: processVoiceTranscript,
         onFailure: reason => {
             selectInputMode('manual', false);
@@ -716,6 +761,21 @@ function startFullVoiceInput() {
             resetAssistantState();
         }
     });
+}
+
+function clearHeardTranscript() {
+    const panel=document.getElementById('voice-heard-review');
+    const text=document.getElementById('voice-heard-text');
+    if(text)text.textContent='';
+    if(panel)panel.hidden=true;
+}
+function showHeardTranscript(transcript) {
+    const panel=document.getElementById('voice-heard-review'),text=document.getElementById('voice-heard-text'),label=document.getElementById('voice-heard-label');
+    if(!panel||!text||!label)return;
+    label.textContent=({en:'What the microphone heard (review only)',ta:'மைக்கில் பதிவான சொற்கள் (சரிபார்க்க மட்டும்)',hi:'माइक्रोफ़ोन ने क्या सुना (केवल समीक्षा)'})[currentLang];
+    const raw=String(transcript||'').trim();
+    text.textContent=raw.length>1200?raw.slice(0,1200)+'…':raw;
+    panel.hidden=!raw;
 }
 
 function processVoiceTranscript(transcript) {
@@ -741,6 +801,7 @@ function processVoiceTranscript(transcript) {
     selectInputMode('manual', false);
     autoFillForm(detectedData);
     refreshVoiceReview();
+    showHeardTranscript(transcript);
     
     // Voice confirmation
     const confirmMsg = lang === 'hi' 
@@ -2877,6 +2938,7 @@ function restartFlow() {
     clearCitizenSession();
     collectedRawText = '';
     detectedData = {};
+    clearHeardTranscript();
     analysisResults = null;
     document.getElementById('detected-grid')?.replaceChildren();
     clearPersonalizedView();
@@ -2971,6 +3033,7 @@ function submitApplicantForm() {
     // The reviewed form is authoritative; a late microphone callback must
     // not change it after submission.
     cancelVoiceCapture();
+    clearHeardTranscript();
     stopSpeech();
     // Do not let the previous confirmed profile answer questions while
     // the new profile is being evaluated.
@@ -3404,6 +3467,7 @@ const originalNavigateToPage = navigateToPage;
 navigateToPage = function(pageNum) {
     if (currentPage === 2 && pageNum !== 2) {
         resetVoiceGuidanceState();
+        clearHeardTranscript();
     }
     return originalNavigateToPage.apply(this, arguments);
 };

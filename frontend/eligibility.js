@@ -35,11 +35,11 @@ function extractProfileName(text, { bare = false } = {}) {
     if (!explicit && bare) rest = clean;
     if (!rest) return '';
     // Speech transcripts often omit commas; explicit field markers delimit the name.
-    const marker = /\s+(?:my age|age\b|aged\b|annual family income|annual income|family income|district\b|residence\b|i am\b|i'm\b|and i\b|i live\b|i study\b|i work\b|from\b|gender\b|occupation\b|state\b|வயது|எனக்கு|நான்|ஆண்|பெண்|மாணவர்|மாணவி|தமிழ்நாடு|தமிழ் நாடு|उम्र|आयु|मैं|लिंग|राज्य|साल|vayasu\b|vayathu\b|naan\b|state\b)/iu;
+    const marker = /\s+(?:my age|age\b|aged\b|annual family income|annual income|family income|district\b|residence\b|i am\b|i'm\b|and i\b|i live\b|i study\b|i work\b|from\b|gender\b|occupation\b|state\b|வயது|வயசு|எனக்கு|நான்|ஆண்|பெண்|மாணவர்|மாணவன்|மாணவி|தமிழ்நாடு|தமிழ் நாடு|उम्र|आयु|मैं|लिंग|राज्य|साल|vayasu\b|vayathu\b|naan\b|state\b)/iu;
     rest = rest.split(/[,;!?।\n]/u)[0].split(marker)[0].replace(/\s+(?:is|है)$/iu, '').trim().replace(/\.+$/u,'').trim();
     if (!/^[\p{L}\p{M}][\p{L}\p{M} .'-]{0,79}$/u.test(rest)) return '';
     // A bare mic answer must not swallow a second profile assertion.
-    if (/^(?:i am|i'm|a |an |from |student\b|farmer\b|worker\b|male\b|female\b|unemployed\b|நான்|மாணவர்|மாணவி|விவசாயி|मैं|छात्र|किसान)/iu.test(rest)) return '';
+    if (/^(?:i am|i'm|a |an |from |student\b|farmer\b|worker\b|male\b|female\b|unemployed\b|நான்|மாணவர்|மாணவன்|மாணவி|விவசாயி|मैं|छात्र|किसान)/iu.test(rest)) return '';
     return rest;
 }
 
@@ -98,7 +98,7 @@ function parseAnnualFamilyIncome(text, {bare = false} = {}) {
 }
 
 function ambiguousApplicantReference(input) {
-    const thirdParty = /\b(?:my|our)\s+(?:father|mother|son|daughter|wife|husband|sister|brother|friend|parent|cousin|grandfather|grandmother)\b|(?:என்|எனது|என்னுடைய)\s*(?:அப்பா|அம்மா|தந்தை|தாய்|மகன்|மகள்|கணவர்|மனைவி|அண்ணன்|தங்கை|நண்பர்)|(?:मेरे|मेरी|मेरा)\s*(?:पिता|माता|माँ|बेटा|बेटी|पति|पत्नी|भाई|बहन|दोस्त)/iu.test(input);
+    const thirdParty = /\b(?:en|ennoda|enoda)\s+(?:appa|amma|thambi|akka|annan|thangachi|magan|magal|nanban|friend)\b|\b(?:my|our)\s+(?:father|mother|son|daughter|wife|husband|sister|brother|friend|parent|cousin|grandfather|grandmother)\b|(?:என்|எனது|என்னுடைய)\s*(?:அப்பா|அம்மா|தந்தை|தாய்|மகன்|மகள்|கணவர்|மனைவி|அண்ணன்|தங்கை|நண்பர்)|(?:मेरे|मेरी|मेरा)\s*(?:पिता|माता|माँ|बेटा|बेटी|पति|पत्नी|भाई|बहन|दोस्त)/iu.test(input);
     const negated = /\b(?:not|never|isn't|aren't|wasn't)\b|(?:இல்லை|அல்ல|नहीं|नही)/iu.test(input);
     return thirdParty || negated;
 }
@@ -118,6 +118,59 @@ function parseResidence(text, {bare=false}={}) {
 /**
  * Parse user input to extract profile information
  */
+// Normalize only the age parser's view of the transcript. Number words never
+// alter the original transcript, income parser, name, or other profile fields.
+const SPOKEN_AGE_NUMBERS=(()=> {
+    const values=new Map(), add=(number,...words)=>words.filter(Boolean).forEach(word=>values.set(word,number));
+    const en=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+    const enTens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+    for(let n=1;n<100;n++)add(n,n<20?en[n]:enTens[Math.floor(n/10)]+(n%10?' '+en[n%10]:''));
+    add(100,'one hundred','a hundred');
+    for(let n=1;n<=20;n++)add(100+n,'one hundred '+(n===20?'twenty':en[n]),'one hundred and '+(n===20?'twenty':en[n]));
+    const hi=['शून्य','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस','इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस','इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस','इकतालीस','बयालीस','तैंतालीस','चवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास','इक्यावन','बावन','तिरपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ','इकसठ','बासठ','तिरसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर','इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उन्नासी','अस्सी','इक्यासी','बयासी','तिरासी','चौरासी','पचासी','छियासी','सत्तासी','अट्ठासी','नवासी','नब्बे','इक्यानवे','बानवे','तिरानवे','चौरानवे','पंचानवे','छियानवे','सत्तानवे','अट्ठानवे','निन्यानवे'];
+    hi.forEach((word,n)=>{if(n)add(n,word);});
+    add(5,'पांच');add(15,'पन्द्रह');add(21,'इक्‍कीस');add(22,'बाइस');add(23,'तेइस');add(27,'सत्ताइस');add(28,'अट्ठाइस');add(100,'सौ','एक सौ');
+    for(let n=1;n<=20;n++)add(100+n,'एक सौ '+hi[n]);
+    const ta=[[],['ஒன்று','ஒண்ணு','ஒரு','onnu','ondru','oru'],['இரண்டு','ரெண்டு','irandu','rendu'],['மூன்று','மூணு','moonu','moondru'],['நான்கு','நாலு','naalu','nangu'],['ஐந்து','அஞ்சு','anju','aindhu'],['ஆறு','aaru'],['ஏழு','ezhu'],['எட்டு','ettu'],['ஒன்பது','ombathu','onbathu']];
+    ta.forEach((words,n)=>{if(n)add(n,...words)});
+    const teens=[['பத்து','pathu','patthu'],['பதினொன்று','பதினோரு','பதினொண்ணு','pathinonnu','pathinoru'],['பன்னிரண்டு','பனிரெண்டு','pannirandu','pannirendu'],['பதின்மூன்று','பதிமூன்று','பதிமூணு','pathimoonu'],['பதினான்கு','பதினாலு','pathinaalu'],['பதினைந்து','பதினஞ்சு','pathinanju'],['பதினாறு','pathinaaru'],['பதினேழு','pathinezhu'],['பதினெட்டு','pathinettu'],['பத்தொன்பது','pathonbathu']];
+    teens.forEach((words,n)=>add(n+10,...words));
+    const tens=[
+      [20,['இருபது','இருவது','irupathu','irubathu','iruvathu'],['இருபத்து','இருபத்தி','இருவத்து','இருவத்தி','irupathi','irubathi','iruvathi','irupaththi','irupaththu','irupatti'],'இருபத்'],
+      [30,['முப்பது','muppathu','mupathu'],['முப்பத்து','முப்பத்தி','muppathi','mupathi','muppaththu'],'முப்பத்'],
+      [40,['நாற்பது','நாப்பது','narpathu','naapathu','nalpathu'],['நாற்பத்து','நாற்பத்தி','நாப்பத்தி','narpathi','naapathi','nalpathi'],'நாற்பத்'],
+      [50,['ஐம்பது','அம்பது','aimbathu','ambathu'],['ஐம்பத்து','ஐம்பத்தி','அம்பத்தி','aimbathi','ambathi'],'ஐம்பத்'],
+      [60,['அறுபது','arubathu','arupathu'],['அறுபத்து','அறுபத்தி','arubathi','arupathi'],'அறுபத்'],
+      [70,['எழுபது','ezhubathu','ezhupathu'],['எழுபத்து','எழுபத்தி','ezhubathi','ezhupathi'],'எழுபத்'],
+      [80,['எண்பது','enbathu','enpathu'],['எண்பத்து','எண்பத்தி','enbathi','enpathi'],'எண்பத்'],
+      [90,['தொண்ணூறு','thonnuru','thonnnooru'],['தொண்ணூற்று','தொண்ணூற்றி','thonnutri','thonnootri'],'தொண்ணூற்']
+    ];
+    const merged=['','தொன்று','திரண்டு','துமூன்று','துநான்கு','தைந்து','தாறு','தேழு','தெட்டு','தொன்பது'];
+    const merged90=['','றொன்று','றிரண்டு','றுமூன்று','றுநான்கு','றைந்து','றாறு','றேழு','றெட்டு','றொன்பது'];
+    for(const [n,whole,stems,prefix] of tens){
+        add(n,...whole);
+        for(let k=1;k<=9;k++){
+            for(const stem of stems)for(const unit of ta[k]){
+                add(n+k,stem+' '+unit);
+                if(/[஀-௿]/u.test(stem)&&/[஀-௿]/u.test(unit))add(n+k,stem+unit);
+            }
+            add(n+k,prefix+(n===90?merged90:merged)[k]);
+        }
+    }
+    add(21,'இருபத்தியொன்று','இருபத்தியொரு','இருபத்தி ஒண்ணு','இருபத்தோரு','இருவத்தி ஒண்ணு','iruvathi onnu','irupathiyoru');
+    add(100,'நூறு','nooru','nuru');
+    for(let n=1;n<=9;n++)for(const w of ta[n])add(100+n,'நூற்று '+w,'நூற்றி '+w,'nootri '+w);
+    for(let n=10;n<=19;n++)for(const w of teens[n-10])add(100+n,'நூற்று '+w,'nootri '+w);
+    add(120,'நூற்று இருபது','nootri irupathu');
+    return values;
+})();
+const SPOKEN_AGE_PATTERN=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])(?:'+
+    [...SPOKEN_AGE_NUMBERS.keys()].sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'[-\\s]+')).join('|')+
+    ')(?![\\p{L}\\p{M}\\p{N}])','gu');
+function normalizeSpokenAgeNumbers(text){
+    return text.replace(SPOKEN_AGE_PATTERN,word=>String(SPOKEN_AGE_NUMBERS.get(word.replace(/[-\s]+/g,' '))));
+}
+
 function parseUserInput(text, lang) {
     const profile = {
         age: null,
@@ -134,22 +187,25 @@ function parseUserInput(text, lang) {
         String(digit.codePointAt(0) - (digit >= '௦' ? '௦' : '०').codePointAt(0)));
 
     // --- Age Extraction ---
+    const ageText=normalizeSpokenAgeNumbers(lower.trim());
     const agePatterns = [
         /\b(?:my age is|age|aged)\s*[:=]?\s*(\d{1,3})(?!\d|[.,]\d)/i,
-        /(?:^|[^\d.,])(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|வயது|साल|वर्ष)/i,
-        /(?:வயது|உமர்|vayasu|vayathu|உம்ர்|उम्र|आयु)\s*:?\s*(\d{1,3})(?!\d|[.,]\d)/i,
+        /(?:^|[^\d.,])(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|வயது|வயசு|vayasu\b|vayathu\b|साल|वर्ष)/i,
+        /(?:வயது|வயசு|உமர்|vayasu|vayathu|உம்ர்|उम्र|आयु)\s*:?\s*(\d{1,3})(?!\d|[.,]\d)/i,
         /^(?:i am|i'm|am)\s+(\d{1,3})(?!\d|[.,]\d)(?=$|\s*[.,;]|\s+(?:and|from|a|an)\b)/i,
         /^(\d{1,3})$/
     ];
     const ages = new Set();
-    let ambiguousAge = /(?:^|[^\d])\d{1,3}\s*(?:[-–—/&]|to\b|or\b|and\b|முதல்|அல்லது|से|या)\s*\d{1,3}\s*(?:years?\s*old|yrs?\s*old|வயது|साल|वर्ष)/u.test(lower);
+    let ambiguousAge = /(?:^|[^\d])\d{1,3}\s*(?:[-–—/&]|to\b|or\b|and\b|முதல்|அல்லது|से|या)\s*\d{1,3}\s*(?:years?\s*old|yrs?\s*old|வயது|வயசு|vayasu\b|vayathu\b|साल|वर्ष)/u.test(ageText);
     for (const pattern of agePatterns) {
-        for (const match of lower.trim().matchAll(new RegExp(pattern.source,pattern.flags+'g'))) {
+        for (const match of ageText.matchAll(new RegExp(pattern.source,pattern.flags+'g'))) {
             const age=Number(match[1]);
             if (age < 1 || age > 120 || /^-\s*\d/.test(match[0])) { ambiguousAge=true; continue; }
             ages.add(age);
-            const tail=lower.trim().slice(match.index+match[0].length);
-            if (/^\s*(?:[-–—/&,;]|to\b|or\b|and\b|முதல்|அல்லது|से|या)\s*\d/u.test(tail)) ambiguousAge=true;
+            const tail=ageText.slice(match.index+match[0].length);
+            if (/^\s*(?:[-–—/&,;]|to\b|or\b|and\b|முதல்|அல்லது|से|या)\s*\d/u.test(tail)||/^\s+(?:\d|lakh|lac|crore|thousand|hundred|லட்சம்|ஆயிரம்|लाख|हजार|करोड़|rupees?|point\b|something\b|odd\b)/iu.test(tail)) ambiguousAge=true;
+            const before=ageText.slice(0,match.index);
+            if(/(?:\b(?:about|around|roughly|approximately|maybe|almost|more than|less than)\b|சுமார்|கிட்டத்தட்ட|ஏறக்குறைய|लगभग|करीब|शायद)\s*$/iu.test(before))ambiguousAge=true;
         }
     }
     if (!ambiguousAge && ages.size===1) profile.age=[...ages][0];
@@ -165,7 +221,7 @@ function parseUserInput(text, lang) {
         ],
         student: [
             "student", "studying", "college", "school", "university", "padikiran", "padikkiren",
-            "மாணவர்", "மாணவி", "படிக்கிறேன்", "छात्र", "छात्रा", "विद्यार्थी", "पढ़", "स्कूल", "कॉलेज"
+            "மாணவர்", "மாணவன்", "மாணவனாக", "மாணவி", "மாணவியாக", "maanavan", "manavan", "maanavi", "manavi", "படிக்கிறேன்", "படிக்கிறன்", "padikiren", "padikkiran", "छात्र", "छात्रा", "विद्यार्थी", "पढ़", "स्कूल", "कॉलेज"
         ],
         worker: [
             "worker", "labour", "labor", "daily wage", "construction",
@@ -202,10 +258,11 @@ function parseUserInput(text, lang) {
     if (occupationMatches.includes('government-employee') || occupationMatches.includes('private-employee')) occupationMatches = occupationMatches.filter(x=>x!=='worker');
     if (occupationMatches.length === 1) profile.occupation = occupationMatches[0];
 
-    // Explicit gender/identity terms only, not references to a spouse or child.
+    // Explicit gender/identity terms only. Gender-coded occupation words
+    // (மாணவன், மாணவி, छात्र, छात्रा) establish a role, never gender.
     const genders = {
-        female: ["female", "woman", "girl", "மாணவி", "பெண்", "pen", "महिला", "लड़की", "औरत", "छात्रा"],
-        male: ["male", "man", "boy", "ஆண்", "மாணவன்", "aan", "पुरुष", "लड़का", "आदमी", "छात्र"],
+        female: ["female", "woman", "girl", "பெண்", "pen", "महिला", "लड़की", "औरत"],
+        male: ["male", "man", "boy", "ஆண்", "aan", "पुरुष", "लड़का", "आदमी"],
         other: ["nonbinary", "non-binary", "transgender", "other gender", "மூன்றாம் பாலினம்", "अन्य लिंग"]
     };
     if (/^\s*(other|மற்றவை|अन्य)\s*[.!?।]?\s*$/iu.test(lower)) profile.gender = 'other';
@@ -213,8 +270,6 @@ function parseUserInput(text, lang) {
         const matches = Object.entries(genders).filter(([key, words]) =>
             words.some(word => hasProfileKeyword(lower, word))).map(([key]) => key);
         if (matches.length === 1) profile.gender = matches[0];
-        // Hindi छात्रा contains छात्र: use the complete explicitly stated feminine term.
-        if (matches.length === 2 && /छात्रा/u.test(lower) && !/छात्र(?!ा)/u.test(lower)) profile.gender = 'female';
     }
 
     // --- State Extraction ---
@@ -227,7 +282,7 @@ function parseUserInput(text, lang) {
         "nagaland", "mizoram", "arunachal pradesh", "sikkim", "delhi",
         "jammu", "kashmir", "ladakh",
         "தமிழ்நாடு", "தமிழ் நாடு", "தமிழ்நாட்டை", "தமிழ்நாட்டில்", "கேரளா", "கர்நாடகா", "கர்நாடகம்", "தெலங்கானா", "தெலுங்கானா", "ஒடிசா", "மேற்கு வங்கம்", "மேற்கு வங்காளம்", "மகாராஷ்டிரா", "केरल", "तेलंगाना", "ओडिशा", "पश्चिम बंगाल", "कर्नाटक", "उत्तर प्रदेश", "बिहार",
-        "महाराष्ट्र", "राजस्थान", "दिल्ली", "गुजरात"
+        "महाराष्ट्र", "राजस्थान", "दिल्ली", "गुजरात", "तमिलनाडु", "तमिल नाडु"
     ];
 
     const expandedStateNames = Object.values(SCHEME_STATE_LABELS).flat().map(name => name.toLowerCase());
