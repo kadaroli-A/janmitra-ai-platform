@@ -356,12 +356,18 @@ test('farmer, funeral, livelihood-tool and accident evidence keeps forms, docume
  for(const id of ids){
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=5,id);
-  assert.ok(rows.every(x=>(x.checked==='2026-12-29'||((x.id==='uwwb-accident-route-distinction'||x.id==='tn-uzhavar-dependent-education-district-checklist-2026-review'||['adw-tools-eligibility','adw-tools-docs','adw-tools-screen','adw-tools-tenkasi-2020-variation'].includes(x.id))&&x.checked==='2026-12-30'))&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.ok(rows.every(x=>(x.checked==='2026-12-29'||((x.id==='uwwb-accident-route-distinction'||x.id==='tn-uzhavar-dependent-education-district-checklist-2026-review'||['adw-tools-eligibility','adw-tools-docs','adw-tools-screen','adw-tools-tenkasi-2020-variation','adw-funeral-docs','adw-funeral-go105-2020'].includes(x.id))&&x.checked==='2026-12-30'))&&x.summary.en&&x.summary.ta&&x.summary.hi));
   assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-uzhavar-incapacity','tn-uzhavar-dependent-education','tn-adw-funeral','tn-adw-occupational-tools','tn-uwwb-accident'].includes(id));
  }
  assert.match(read('SCHEME_GUIDES["tn-uzhavar-incapacity"].documents.en.join(" ")'),/Government Medical Officer/);
  assert.match(read('SCHEME_GUIDES["tn-uzhavar-dependent-education"].apply.en.join(" ")'),/six months/);
  assert.equal(read('SCHEME_GUIDES["tn-adw-funeral"].documentEvidence'),'partial');
+ const funeralGuide=read('SCHEME_GUIDES["tn-adw-funeral"]');
+ assert.match(funeralGuide.sourceUrl,/doc_1794837864_6afb0d681d6ab\.pdf#page=2$/);
+ assert.match(funeralGuide.documents.en.join(' '),/Death certificate.*Community certificate.*Annual family income certificate.*Aadhaar and bank passbook/i);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-funeral-go105-2020").summary.en'),/₹2,500 to ₹5,000.*₹40,000 rural\/₹60,000 urban to ₹72,000/);
+ assert.equal(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-funeral-docs").preferredTopics[0]'),'documents');
+
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-tools-ironing").summary.en'),/25–60/);
  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="adw-tools-sewing").summary.en'),/25–45/);
  const toolGuide=read('SCHEME_GUIDES["tn-adw-occupational-tools"]');

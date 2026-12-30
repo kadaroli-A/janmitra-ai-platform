@@ -3347,37 +3347,46 @@ SCHEME_GUIDES["tn-uzhavar-dependent-education"] = {
 };
 
 SCHEME_GUIDES["tn-adw-funeral"] = {
-  "sourceUrl": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
-  "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
-  "documentsSourceSection": "Directorate criteria; exact document checklist not published",
-  "documentsChecked": "2026-12-29",
+  "sourceUrl": "https://tnadw.tn.gov.in/uploads/downloads/doc_1794837864_6afb0d681d6ab.pdf#page=2",
+  "documentsSourceUrl": "https://www.tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+  "documentsSourceSection": "Directorate expanded document list; confirm current local requirements because shorter official page omits checklist",
+  "documentsChecked": "2026-12-30",
   "documentEvidence": "partial",
   "documents": {
     "en": [
-      "Ask the administering office which proof of death/bereavement is required",
-      "Ask for prescribed community and annual family income proof; full checklist not published"
+      "Death certificate of the deceased",
+      "Community certificate for the qualifying family",
+      "Annual family income certificate",
+      "Applicant’s Aadhaar and bank passbook (show only to the official office)",
+      "Confirm the current local form, proof requirements and deadline; the shorter state page omits a full checklist."
     ],
     "ta": [
-      "இறப்பு/துக்க நிகழ்வு ஆதாரம் எது தேவை அலுவலகத்தில் கேளுங்கள்",
-      "சமூகப் பிரிவு, குடும்ப ஆண்டு வருமான ஆதாரம் எது தேவை உறுதி; முழுப் பட்டியல் இல்லை"
+      "இறந்தவரின் இறப்புச் சான்றிதழ்",
+      "தகுதியான குடும்பத்தின் சமூகச் சான்றிதழ்",
+      "குடும்ப ஆண்டு வருமானச் சான்றிதழ்",
+      "விண்ணப்பதாரரின் ஆதார் மற்றும் வங்கிக் கணக்குப் புத்தகம் (அரசு அலுவலகத்தில் மட்டும் அளிக்கவும்)",
+      "தற்போதைய படிவம், ஆவணங்கள் மற்றும் காலக்கெடுவை அலுவலகத்தில் உறுதி செய்யவும்; மாநிலத்தின் சுருக்கப் பக்கத்தில் முழுப் பட்டியல் இல்லை."
     ],
     "hi": [
-      "मृत्यु के लिए कौन सा प्रमाण चाहिए, कार्यालय से पूछें",
-      "समुदाय और वार्षिक आय का निर्धारित प्रमाण पूछें; पूर्ण सूची प्रकाशित नहीं"
+      "मृतक का मृत्यु प्रमाणपत्र",
+      "पात्र परिवार का समुदाय प्रमाणपत्र",
+      "वार्षिक पारिवारिक आय प्रमाणपत्र",
+      "आवेदक का आधार और बैंक पासबुक (केवल सरकारी कार्यालय में दिखाएँ)",
+      "वर्तमान स्थानीय फॉर्म, दस्तावेज और समयसीमा की पुष्टि करें; राज्य के संक्षिप्त पृष्ठ पर पूरी सूची नहीं है।"
     ]
   },
   "apply": {
     "en": [
       "Contact local BDO or town/municipal/corporation office or DADWO for form and current process.",
-      "Confirm applicable deadline and documents, then submit through instructed official route."
+      "Apply promptly after the death with the listed documents through the instructed official route; confirm the local deadline. G.O. 105 (19 Oct 2020) increased the grant to ₹5,000 and both rural and urban annual family income ceiling to ₹72,000; no automatic sanction."
     ],
     "ta": [
       "உள்ளூர் BDO அல்லது பேரூராட்சி/நகராட்சி/மாநகராட்சி அலுவலகம்/DADWOவில் படிவம் கேளுங்கள்.",
-      "பொருந்தும் கடைசி தேதி/ஆவணம் உறுதி செய்து அரசு வழியில் சமர்ப்பிக்கவும்."
+      "இறப்புக்குப் பின் விரைவாக ஆவணங்களுடன் அரசு வழியில் விண்ணப்பிக்கவும்; உள்ளூர் காலக்கெடுவை உறுதி செய்யவும். 19.10.2020 அரசாணை 105 உதவியை ₹5,000 ஆகவும் கிராம/நகர குடும்ப ஆண்டு வருமான உச்சவரம்பை ₹72,000 ஆகவும் உயர்த்தியது; தானியங்கி ஒப்புதல் இல்லை."
     ],
     "hi": [
       "स्थानीय BDO या नगर निकाय/DADWO से फॉर्म और वर्तमान प्रक्रिया पूछें।",
-      "लागू अंतिम तिथि व दस्तावेज जाँचकर सरकारी मार्ग पर जमा करें।"
+      "मृत्यु के बाद जल्द ही सूचीबद्ध दस्तावेजों के साथ सरकारी मार्ग पर आवेदन करें; स्थानीय समयसीमा जाँचें। 19 अक्टूबर 2020 के शासनादेश 105 ने सहायता ₹5,000 और ग्रामीण/शहरी वार्षिक पारिवारिक आय सीमा ₹72,000 की; स्वतः स्वीकृति नहीं।"
     ]
   }
 };

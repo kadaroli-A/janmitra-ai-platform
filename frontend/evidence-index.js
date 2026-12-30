@@ -6240,6 +6240,27 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
   },
   {
     "scheme": "tn-adw-funeral",
+    "id": "adw-funeral-go105-2020",
+    "topics": [
+      "benefit",
+      "income",
+      "eligibility",
+      "status"
+    ],
+    "preferredTopics": [
+      "income"
+    ],
+    "url": "https://tnadw.tn.gov.in/uploads/downloads/doc_1794837864_6afb0d681d6ab.pdf#page=2",
+    "section": "G.O. (Ms.) No.105, 19 October 2020, paragraphs 3–7, page 2",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The 2020 Government Order increased funeral aid from ₹2,500 to ₹5,000, and the deceased family’s annual income ceiling from ₹40,000 rural/₹60,000 urban to ₹72,000 for both. The current Directorate and 2026–27 policy note corroborate the newer amounts. Older district amounts are historical; local official verification remains necessary.",
+      "ta": "19.10.2020 அரசாணை 105 ஈமச்சடங்கு உதவியை ₹2,500 இலிருந்து ₹5,000 ஆகவும் இறந்தவரின் குடும்ப ஆண்டு வருமான வரம்பை கிராமம் ₹40,000/நகரம் ₹60,000 இலிருந்து இரண்டுக்கும் ₹72,000 ஆகவும் உயர்த்தியது. தற்போதைய இயக்குநரகம் மற்றும் 2026–27 கொள்கைக் குறிப்பு இதை உறுதிப்படுத்துகின்றன. பழைய மாவட்டத் தொகை வரலாற்றுத் தகவல்; உள்ளூர் சரிபார்ப்பு தேவை.",
+      "hi": "2020 के शासनादेश ने अंतिम संस्कार सहायता ₹2,500 से ₹5,000 और मृतक के परिवार की वार्षिक आय सीमा ग्रामीण ₹40,000/शहरी ₹60,000 से दोनों के लिए ₹72,000 की। वर्तमान निदेशालय व 2026–27 नीति नई राशि की पुष्टि करते हैं। पुरानी जिला राशि ऐतिहासिक है; स्थानीय आधिकारिक जाँच जरूरी है।"
+    }
+  },
+  {
+    "scheme": "tn-adw-funeral",
     "id": "adw-funeral-conflict",
     "topics": [
       "status"
@@ -6259,14 +6280,17 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "topics": [
       "documents"
     ],
-    "url": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
-    "section": "Directorate eligibility and application",
-    "checked": "2026-12-29",
+    "url": "https://www.tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+    "section": "Directorate expanded Documents needed; shorter official page omits list",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Scheme page does not publish exact documents. Ask administering office what proof of bereavement, community and family income is prescribed; do not rely on generic document list.",
-      "ta": "திட்டப் பக்கத்தில் துல்லிய ஆவணப் பட்டியல் இல்லை. இறப்பு, சமூகப் பிரிவு, குடும்ப வருமான ஆதாரம் எது தேவை என்று அலுவலகத்தில் கேளுங்கள்.",
-      "hi": "योजना पृष्ठ सही दस्तावेज सूची नहीं देता। मृत्यु, समुदाय और परिवार आय के लिए निर्धारित प्रमाण कार्यालय से पूछें; सामान्य सूची पर निर्भर न हों।"
-    }
+      "en": "The expanded official Directorate listing names death, community and family income certificates, plus the applicant’s Aadhaar and bank passbook. The shorter state page omits the list; confirm current originals/copies, form and deadline with the local office rather than assuming a universal checklist.",
+      "ta": "விரிவான இயக்குநரகப் பக்கத்தில் இறப்புச் சான்று, சமூகச் சான்று, குடும்ப வருமானச் சான்று மற்றும் விண்ணப்பதாரரின் ஆதார், வங்கிப் புத்தகம் குறிப்பிடப்பட்டுள்ளன. சுருக்கப் பக்கத்தில் பட்டியல் இல்லை; அசல்/நகல், படிவம் மற்றும் காலக்கெடுவை உள்ளூர் அலுவலகத்தில் உறுதி செய்யவும்.",
+      "hi": "निदेशालय की विस्तृत सूची में मृत्यु, समुदाय और पारिवारिक आय प्रमाणपत्र तथा आवेदक का आधार और बैंक पासबुक हैं। संक्षिप्त राज्य पृष्ठ पर सूची नहीं है; मूल/प्रतियों, फॉर्म और समयसीमा की स्थानीय कार्यालय से पुष्टि करें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   },
   {
     "scheme": "tn-adw-funeral",
