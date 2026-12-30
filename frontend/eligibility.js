@@ -377,6 +377,14 @@ function normalizeEligibilityState(state) {
     return ['other', 'unknown', 'n/a', ''].includes(key) ? '' : key;
 }
 
+// Localize the display only. Eligibility and persisted values stay canonical.
+function getProfileStateLabel(state, lang) {
+    if (!state) return '';
+    const key=normalizeEligibilityState(state);
+    const row=Object.entries(SCHEME_STATE_LABELS).find(([id])=>normalizeEligibilityState(id)===key)?.[1];
+    return row?.[lang==='ta'?1:lang==='hi'?2:0] || state;
+}
+
 function missingEligibilityMessage(fields, lang) {
     const labels = {
         en: { residence: 'rural or urban residence', age: 'age', occupation: 'occupation', gender: 'gender', state: 'state', income: 'annual family income', govtSchoolHistory:'government-school history',parentIncomeBelow8L:'whether parental annual income is below ₹8 lakh' },
@@ -1229,7 +1237,7 @@ function getAskStateMessage(lang) {
 
 function getProfileSummaryMessage(profile, lang) {
     const occLabel = profile.occupation ? getOccupationLabel(profile.occupation, lang) : '—';
-    const stateLabel = profile.state || '—';
+    const stateLabel = getProfileStateLabel(profile.state, lang) || '—';
 
     if (lang === "hi") {
         return `धन्यवाद! आपकी जानकारी:\n• उम्र: ${profile.age || '—'}\n• व्यवसाय: ${occLabel}\n• राज्य: ${stateLabel}\n\nमैं अब आपके लिए उपयुक्त योजनाएं खोज रहा हूँ...`;

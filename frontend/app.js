@@ -839,7 +839,7 @@ function displayDetectedDetails(data, scroll = true) {
         { key: 'age', label: lang === 'hi' ? 'उम्र' : lang === 'ta' ? 'வயது' : 'Age', value: data.age || '—' },
         { key: 'gender', label: lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender', value: data.gender ? (lang === 'hi' ? (data.gender === 'female' ? 'महिला' : data.gender === 'male' ? 'पुरुष' : 'अन्य') : lang === 'ta' ? (data.gender === 'female' ? 'பெண்' : data.gender === 'male' ? 'ஆண்' : 'மற்றவை') : data.gender) : '—' },
         { key: 'occupation', label: lang === 'hi' ? 'व्यवसाय' : lang === 'ta' ? 'தொழில்' : 'Occupation', value: data.occupation ? getOccupationLabel(data.occupation, lang) : '—' },
-        { key: 'state', label: lang === 'hi' ? 'राज्य' : lang === 'ta' ? 'மாநிலம்' : 'State', value: data.state || '—' },
+        { key: 'state', label: lang === 'hi' ? 'राज्य' : lang === 'ta' ? 'மாநிலம்' : 'State', value: getProfileStateLabel(data.state, lang) || '—' },
     ];
     if (data.annualFamilyIncome != null && data.annualFamilyIncome !== '') fields.push({
         key:'income',label:({en:'Annual family income',ta:'குடும்ப ஆண்டு வருமானம்',hi:'वार्षिक पारिवारिक आय'})[lang],
@@ -1036,7 +1036,7 @@ function showProfilePreview(profile) {
     const genEl = document.getElementById('pv-gen-val'); const genItem = document.getElementById('pv-gen');
     if (profile.gender) { genEl.textContent = lang === 'hi' ? (profile.gender === 'female' ? 'महिला' : profile.gender === 'male' ? 'पुरुष' : 'अन्य / नहीं बताया') : lang === 'ta' ? (profile.gender === 'female' ? 'பெண்' : profile.gender === 'male' ? 'ஆண்' : 'மற்றவை / கூறவில்லை') : profile.gender === 'female' ? 'Female' : profile.gender === 'male' ? 'Male' : 'Other / not specified'; genItem.classList.add('detected'); } else { genEl.textContent = '—'; genItem.classList.remove('detected'); }
     const stateEl = document.getElementById('pv-state-val'); const stateItem = document.getElementById('pv-state');
-    if (profile.state) { stateEl.textContent = profile.state.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); stateItem.classList.add('detected'); } else { stateEl.textContent = '—'; stateItem.classList.remove('detected'); }
+    if (profile.state) { stateEl.textContent = getProfileStateLabel(profile.state, lang); stateItem.classList.add('detected'); } else { stateEl.textContent = '—'; stateItem.classList.remove('detected'); }
     document.querySelector('#pv-age .pv-label').textContent = lang === 'hi' ? 'उम्र' : lang === 'ta' ? 'வயது' : 'Age';
     document.querySelector('#pv-occ .pv-label').textContent = lang === 'hi' ? 'व्यवसाय' : lang === 'ta' ? 'தொழில்' : 'Occupation';
     document.querySelector('#pv-gen .pv-label').textContent = lang === 'hi' ? 'लिंग' : lang === 'ta' ? 'பாலினம்' : 'Gender';
@@ -3184,6 +3184,14 @@ function updateFormLabels(lang) {
     });
     for (const option of document.getElementById('input-occupation')?.options || []) {
         if (option.value) option.textContent = getOccupationLabel(normalizeOccupation(option.value), lang);
+    }
+    for (const option of document.getElementById('input-state')?.options || []) {
+        if (option.value) option.textContent = getProfileStateLabel(option.value, lang);
+    }
+    const choose=({en:'Choose...',ta:'தேர்வு செய்யுங்கள்',hi:'चुनें'})[lang]||'Choose...';
+    for (const field of ['gender','occupation','state','residence']) {
+        const blank=document.getElementById('input-'+field)?.querySelector('option[value=""]');
+        if(blank)blank.textContent=choose;
     }
     for (const field of ['name', 'age', 'gender', 'occupation', 'state', 'income', 'residence']) {
         const label = document.getElementById('label-' + field)?.textContent;

@@ -95,6 +95,91 @@ const SCHEME_STATE_LABELS = {
     "Himachal Pradesh",
     "இமாச்சலப் பிரதேசம்",
     "हिमाचल प्रदेश"
+  ],
+  "arunachal_pradesh": [
+    "Arunachal Pradesh",
+    "அருணாச்சலப் பிரதேசம்",
+    "अरुणाचल प्रदेश"
+  ],
+  "chhattisgarh": [
+    "Chhattisgarh",
+    "சத்தீஸ்கர்",
+    "छत्तीसगढ़"
+  ],
+  "karnataka": [
+    "Karnataka",
+    "கர்நாடகா",
+    "कर्नाटक"
+  ],
+  "kerala": [
+    "Kerala",
+    "கேரளா",
+    "केरल"
+  ],
+  "manipur": [
+    "Manipur",
+    "மணிப்பூர்",
+    "मणिपुर"
+  ],
+  "mizoram": [
+    "Mizoram",
+    "மிசோரம்",
+    "मिज़ोरम"
+  ],
+  "nagaland": [
+    "Nagaland",
+    "நாகாலாந்து",
+    "नागालैंड"
+  ],
+  "odisha": [
+    "Odisha",
+    "ஒடிசா",
+    "ओडिशा"
+  ],
+  "tamil_nadu": [
+    "Tamil Nadu",
+    "தமிழ்நாடு",
+    "तमिलनाडु"
+  ],
+  "telangana": [
+    "Telangana",
+    "தெலங்கானா",
+    "तेलंगाना"
+  ],
+  "west_bengal": [
+    "West Bengal",
+    "மேற்கு வங்காளம்",
+    "पश्चिम बंगाल"
+  ],
+  "delhi": [
+    "Delhi",
+    "டெல்லி",
+    "दिल्ली"
+  ],
+  "jammu_and_kashmir": [
+    "Jammu and Kashmir",
+    "ஜம்மு மற்றும் காஷ்மீர்",
+    "जम्मू और कश्मीर"
+  ],
+  "ladakh": [
+    "Ladakh",
+    "லடாக்",
+    "लद्दाख"
+  ],
+  "dadra_and_nagar_haveli_and_daman_and_diu": [
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "தாத்ரா மற்றும் நகர் ஹவேலி மற்றும் டாமன் மற்றும் டையூ",
+    "दादरा और नगर हवेली और दमन और दीव"
+  ],
+  "lakshadweep": [
+    "Lakshadweep",
+    "லட்சத்தீவு",
+    "लक्षद्वीप"
+  ],
+  "andaman_and_nicobar_islands": [
+    "Andaman and Nicobar Islands",
+    "அந்தமான் மற்றும் நிக்கோபார் தீவுகள்",
+    "अंडमान और निकोबार द्वीप समूह"
   ]
 };
 

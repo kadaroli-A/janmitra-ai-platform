@@ -843,3 +843,22 @@ test('all eleven named primary occupation choices parse in each display language
         assert.equal(parsed.gender,null,lang+': '+label);
     }
 });
+
+test('all 28 states and 8 union territories display and parse in all supported languages',()=>{
+    const rows=read('Object.entries(SCHEME_STATE_LABELS)');
+    assert.equal(rows.length,36);
+    for(const [key,names] of rows)for(const [index,lang] of ['en','ta','hi'].entries()){
+        const name=names[index];
+        const canonical=read('normalizeEligibilityState('+JSON.stringify(name)+')');
+        assert.equal(canonical,key.replaceAll('_',''),lang+': '+name);
+        assert.equal(read('getProfileStateLabel('+JSON.stringify(names[0])+','+JSON.stringify(lang)+')'),name);
+        const parsed=read('parseUserInput('+JSON.stringify(name)+','+JSON.stringify(lang)+')');
+        assert.equal(read('normalizeEligibilityState('+JSON.stringify(parsed.state)+')'),canonical,lang+': '+name);
+        assert.equal(parsed.gender,null,lang+': '+name);
+    }
+    const multiple=read('parseUserInput("கேரளா மற்றும் தமிழ்நாடு","ta")');assert.equal(multiple.state,null);
+    const profile={age:21,occupation:'student',gender:'male',state:'Tamil Nadu'};
+    const rule=state=>read('checkEligibility('+JSON.stringify({...profile,state})+',VERIFIED_SCHEMES["vetri-laptop"],"en").status');
+    assert.equal(rule('Tamil Nadu'),rule('தமிழ்நாடு'));assert.equal(rule('Tamil Nadu'),rule('तमिलनाडु'));
+    assert.equal(rule('Kerala'),rule('கேரளா'));assert.notEqual(rule('Tamil Nadu'),rule('Kerala'));
+});

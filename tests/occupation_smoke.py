@@ -9,6 +9,21 @@ with sync_playwright() as p:
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
     page.goto(BASE,wait_until="domcontentloaded")
+    # State options must be readable in the chosen language, while the
+    # canonical values (including all places with no curated scheme) stay stable.
+    values=page.locator("#input-state option").evaluate_all("options=>options.map(o=>o.value)")
+    assert len(values)==37 and len(set(values))==37
+    for lang,choose,tn,ladakh in [("ta","தேர்வு செய்யுங்கள்","தமிழ்நாடு","லடாக்"),("hi","चुनें","तमिलनाडु","लद्दाख"),("en","Choose...","Tamil Nadu","Ladakh")]:
+        page.evaluate("lang=>selectLanguage(lang)",lang)
+        state=page.locator("#input-state")
+        assert state.locator("option").evaluate_all("options=>options.map(o=>o.value)")==values
+        assert state.locator('option[value="Tamil Nadu"]').text_content()==tn
+        assert state.locator('option[value="Ladakh"]').text_content()==ladakh
+        for field in ("gender","occupation","state","residence"):
+            assert page.locator('#input-'+field+' option[value=""]').text_content()==choose
+        actual=state.locator("option").evaluate_all("options=>options.filter(o=>o.value).map(o=>[o.value,o.textContent])")
+        assert page.evaluate("([rows,lang])=>rows.every(([value,label])=>label===getProfileStateLabel(value,lang))",[actual,lang])
+    print("PASS: 36 state and union territory option labels localized across all languages; canonical option values unchanged")
     page.locator("#start-btn").click();page.locator("#manual-mode-btn").click()
     page.locator("#input-age").fill("32");page.locator("#input-gender").select_option("male")
     page.locator("#input-state").select_option("Tamil Nadu")
