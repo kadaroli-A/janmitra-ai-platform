@@ -13,7 +13,7 @@ class LocalMainOrderTests(unittest.TestCase):
         model=Mock()
         indexes={str(i):list(reversed(range(len(rows)))) for i,rows in enumerate(items.values())}
         model.create_chat_completion.return_value={"choices":[{"message":{"content":json.dumps(indexes)}}]}
-        with patch.dict(os.environ,{"JANMITRA_LOCAL_MODEL_PATH":"test.gguf"}), patch.dict("sys.modules",{"llama_cpp":fake_grammar}), patch.object(local_rag,"_model",return_value=model):
+        with patch.dict(os.environ,{"JANMITRA_LOCAL_MODEL_PATH":"test.gguf"}), patch.dict("sys.modules",{"llama_cpp":fake_grammar}), patch.object(local_rag,"_model",return_value=model), patch.object(local_rag,"_use_portable",return_value=False):
             ids=local_rag.order_main_local(items)
             self.assertEqual(ids,{sid:[r["id"] for r in reversed(rows)] for sid,rows in items.items()})
             localized=main_rag.render_items(main_rag.validate_order(ids,items))
@@ -23,6 +23,16 @@ class LocalMainOrderTests(unittest.TestCase):
             self.assertIsNone(local_rag.order_main_local(items))
             model.create_chat_completion.return_value={"choices":[{"message":{"content":json.dumps({**indexes,"0":[True]+indexes["0"][1:]})}}]}
             self.assertIsNone(local_rag.order_main_local(items))
+
+    def test_portable_adapter_preserves_exact_passages(self):
+        items,_=main_rag.collect(main_rag.MainRecommendationQuery(scheme_ids=["pm-vishwakarma"],language="hi"))
+        fake=Mock()
+        fake.complete.return_value=json.dumps({"0":list(range(len(items["pm-vishwakarma"])))})
+        with patch.dict(os.environ,{"JANMITRA_LOCAL_MODEL_PATH":"test.gguf"}), patch.object(local_rag,"_use_portable",return_value=True), patch.object(local_rag,"_windows_model",return_value=fake), patch.object(local_rag,"_model") as binding:
+            result=local_rag.order_main_local(items)
+            self.assertEqual(result,{"pm-vishwakarma":[r["id"] for r in items["pm-vishwakarma"]]})
+            binding.assert_not_called()
+            self.assertEqual(fake.complete.call_args.args[1],local_rag.main_order_grammar([len(items["pm-vishwakarma"])]))
 
     def test_unique_grammar_accepts_each_index_exactly_once(self):
         import itertools

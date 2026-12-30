@@ -1,18 +1,15 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-where py >nul 2>nul
-if errorlevel 1 goto python
-py -3 scripts\run_demo.py
+if exist ".venv\Scripts\python.exe" goto prepared
+python -c "import sys; assert sys.version_info >= (3, 8)" >nul 2>nul
+if errorlevel 1 goto try_py
+python -X utf8 scripts\run_demo.py
 goto finish
-:python
-where python >nul 2>nul
-if errorlevel 1 (
-  echo Python 3 is required to run the local demo.
-  echo Install Python 3 from https://www.python.org/downloads/ and reopen this file.
-  pause
-  exit /b 1
-)
-python scripts\run_demo.py
+:try_py
+py -3 -X utf8 scripts\run_demo.py
+goto finish
+:prepared
+".venv\Scripts\python.exe" -X utf8 scripts\run_demo.py
 :finish
 if errorlevel 1 pause

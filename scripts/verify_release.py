@@ -6,7 +6,7 @@ partial verification. This is not a physical-device or zero-defect guarantee.
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from run_demo import DemoHandler, DemoServer
 from pathlib import Path
 from threading import Thread
 import os
@@ -24,7 +24,7 @@ BROWSER_TESTS = [
 ]
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
+class QuietHandler(DemoHandler):
     def log_message(self, *_):
         pass
 
@@ -52,18 +52,18 @@ def main():
     # Never opt into the optional metered providers during release verification.
     env.update(JANMITRA_BEDROCK_ENABLED="0", JANMITRA_POLLY_ENABLED="0",
                JANMITRA_EVIDENCE_GENERATION_ENABLED="0", JANMITRA_MAIN_RAG_ENABLED="0",
-               AWS_EC2_METADATA_DISABLED="true", PYTHONUNBUFFERED="1")
+               AWS_EC2_METADATA_DISABLED="true", PYTHONUNBUFFERED="1", PYTHONUTF8="1")
     if args.chromium:
         env["JANMITRA_TEST_CHROMIUM"] = args.chromium
     results = {
         "JavaScript": command("JavaScript tests",
-                              ["node", "--test", *[str(x.relative_to(ROOT)) for x in sorted((ROOT/"tests").glob("*.test.cjs"))]], env),
+                              ["node", "--test", *[str(x.relative_to(ROOT)) for x in sorted((ROOT/"tests").glob("*.test.cjs"))]], env, 300),
         "Python": command("Python tests",
                           [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], env),
     }
     if not args.logic_only and all(results.values()):
         # Serve the exact checkout from a temporary loopback port.
-        server = ThreadingHTTPServer(("127.0.0.1", 0),
+        server = DemoServer(("127.0.0.1", 0),
                                      partial(QuietHandler, directory=str(ROOT/"frontend")))
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()

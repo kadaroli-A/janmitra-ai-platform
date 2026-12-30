@@ -16,6 +16,29 @@ def _model(path: str):
     return Llama(model_path=path, n_ctx=4096, n_threads=2, n_gpu_layers=0, verbose=False)
 
 
+def _use_portable():
+    return os.name == "nt"
+
+
+@lru_cache(maxsize=1)
+def _windows_model(path):
+    if __package__:
+        from .windows_local_runtime import WindowsLocalRuntime
+    else:
+        from windows_local_runtime import WindowsLocalRuntime
+    return WindowsLocalRuntime(path)
+
+
+def _complete(path, messages, grammar, max_tokens):
+    if _use_portable():
+        return _windows_model(path).complete(messages, grammar, max_tokens)
+    from llama_cpp import LlamaGrammar
+    response = _model(path).create_chat_completion(
+        messages=messages, grammar=LlamaGrammar.from_string(grammar, verbose=False),
+        max_tokens=max_tokens, temperature=0.0)
+    return response["choices"][0]["message"]["content"]
+
+
 def synthesize_local(candidates, language):
     """Generate an evidence ordering; render every reviewed passage unchanged.
 
@@ -23,24 +46,24 @@ def synthesize_local(candidates, language):
     during real-model evaluations. Constraining the choice to passage IDs
     avoids paraphrasing exclusions, amounts, and document requirements.
     """
-    from llama_cpp import LlamaGrammar
     path = os.getenv("JANMITRA_LOCAL_MODEL_PATH", "")
     if not path:
         raise RuntimeError("Local model path not configured")
     ids = [r["id"] for r in candidates]
-    schema = {"type": "array", "minItems": len(ids), "maxItems": len(ids),
-              "items": {"type": "string", "enum": ids}}
+    if not 1 <= len(ids) <= 6:
+        raise ValueError("Expected one to six evidence passages")
+    options = ' | '.join(json.dumps(json.dumps(i)) for i in ids)
+    grammar = ('root ::= "[" ws ' + ' ws "," ws '.join(['item'] * len(ids))
+               + ' ws "]"\nws ::= [ ]?\nitem ::= ' + options)
     system = ("Order all provided official evidence passage IDs for a citizen reviewing a welfare scheme. "
               "Put eligibility and exclusions first, then benefits, documents, application and other details. "
               "Return every ID exactly once as a JSON array. Do not paraphrase. /no_think")
     data = {"language": language, "passages": [{"id": r["id"], "text": r["text"]} for r in candidates]}
     with _LOCK:
-        response = _model(path).create_chat_completion(
-            messages=[{"role": "system", "content": system},
-                      {"role": "user", "content": json.dumps(data, ensure_ascii=False)}],
-            grammar=LlamaGrammar.from_json_schema(json.dumps(schema), verbose=False),
-            max_tokens=160, temperature=0.0)
-    return json.loads(response["choices"][0]["message"]["content"])
+        response = _complete(path, [{"role": "system", "content": system},
+                                   {"role": "user", "content": json.dumps(data, ensure_ascii=False)}],
+                             grammar, 160)
+    return json.loads(response)
 
 
 def main_order_grammar(counts):
@@ -81,7 +104,6 @@ def order_main_local(items):
     the caller renders the requested language's reviewed text unchanged.
     A compact numeric grammar prevents invented scheme or passage references.
     """
-    from llama_cpp import LlamaGrammar
     if __package__:
         from .evidence import index
     else:
@@ -105,12 +127,10 @@ def order_main_local(items):
               "arrays of all passage numbers in your chosen order, each number exactly once. "
               "Do not invent or repeat numbers or omit a passage. /no_think")
     with _LOCK:
-        response = _model(path).create_chat_completion(
-            messages=[{"role": "system", "content": system},
-                      {"role": "user", "content": json.dumps(data, ensure_ascii=False)}],
-            grammar=LlamaGrammar.from_string(grammar, verbose=False),
-            max_tokens=96, temperature=0.0)
-    answer = json.loads(response["choices"][0]["message"]["content"])
+        response = _complete(path, [{"role": "system", "content": system},
+                                    {"role": "user", "content": json.dumps(data, ensure_ascii=False)}],
+                             grammar, 96)
+    answer = json.loads(response)
     if not isinstance(answer, dict) or set(answer) != set(group_keys):
         return None
     result = {}

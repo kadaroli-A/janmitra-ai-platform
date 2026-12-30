@@ -3385,38 +3385,50 @@ SCHEME_GUIDES["tn-adw-funeral"] = {
 SCHEME_GUIDES["tn-adw-occupational-tools"] = {
   "sourceUrl": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
   "documentsSourceUrl": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
-  "documentsSourceSection": "Directorate component-specific certificates; remaining checklist partial",
-  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "Directorate documents, component-specific training, and district confirmation; partial checklist",
+  "documentsChecked": "2026-12-30",
   "documentEvidence": "partial",
   "documents": {
     "en": [
       "Sewing machine only: sewing training certificate",
-      "For requested tool, certificate of not receiving same free tool under another scheme",
-      "If previous receipt: confirm seven-year interval and current age/community/income documentation with district"
+      "Community certificate",
+      "Annual family income certificate",
+      "Aadhaar (present to the official office, not JanMitra)",
+      "Confirm how to demonstrate no duplicate tool benefit; reapplication after seven years from previous receipt.",
+      "Tenkasi iron-box route: older district page lists Puthirai Vannan community certificate; confirm the current Government Order locally."
     ],
     "ta": [
-      "தையல் இயந்திரத்திற்கு மட்டும் தையல் பயிற்சிச் சான்று",
-      "கோரிய கருவியை வேறு திட்டத்தில் இலவசமாக பெறாத சான்று",
-      "முன்பு பெற்றிருந்தால் ஏழு ஆண்டு இடைவெளி; வயது/சமூகம்/வருமான ஆவணம் உறுதி"
+      "தையல் இயந்திரத்திற்கு மட்டும்: தையல் பயிற்சிச் சான்றிதழ்",
+      "சமூகச் சான்றிதழ்",
+      "குடும்ப ஆண்டு வருமானச் சான்றிதழ்",
+      "ஆதார் (அரசு அலுவலகத்தில் மட்டும் அளிக்கவும்; JanMitra-வில் அல்ல)",
+      "இதே கருவியை வேறு திட்டத்தில் பெறவில்லை என்பதை எவ்வாறு நிரூபிப்பது என்று அலுவலகத்தில் கேட்கவும்; முன்பு பெற்றிருந்தால் ஏழு ஆண்டுகளுக்குப் பின் மீண்டும் விண்ணப்பிக்கலாம்.",
+      "தென்காசியில் தேய்ப்புப் பெட்டிக்கு பழைய மாவட்டப் பக்கத்தில் புதிரை வண்ணார் சமூகச் சான்று குறிப்பிடப்பட்டுள்ளது; தற்போதைய அரசாணையை மாவட்ட அலுவலகத்தில் உறுதி செய்யவும்."
     ],
     "hi": [
-      "केवल सिलाई मशीन हेतु प्रशिक्षण प्रमाण",
-      "माँगे औजार का अन्य योजना से मुफ्त लाभ न लेने का प्रमाण",
-      "पहले मिला हो तो सात वर्ष अंतर; आयु/समुदाय/आय प्रमाण जिला पुष्टि"
+      "सिलाई मशीन के लिए ही सिलाई प्रशिक्षण प्रमाणपत्र",
+      "समुदाय प्रमाणपत्र",
+      "वार्षिक पारिवारिक आय प्रमाणपत्र",
+      "आधार (केवल सरकारी कार्यालय में दें, JanMitra में नहीं)",
+      "दूसरी योजना से वही मुफ्त उपकरण नहीं मिला, इसका प्रमाण कैसे दें पूछें; पिछली प्राप्ति के सात वर्ष बाद ही पुनः आवेदन करें।",
+      "तेनकासी में इस्त्री के लिए पुरानी जिला सूची में पुथिरै वन्नान समुदाय प्रमाणपत्र है; वर्तमान सरकारी आदेश जिला कार्यालय से पुष्टि करें।"
     ]
   },
   "apply": {
     "en": [
       "Contact DADWO or District Collector and choose sewing (25–45) or ironing (25–60) component.",
-      "Submit the correct certificate for the selected tool and verify current distribution."
+      "Submit the correct certificate for the selected tool and verify current distribution.",
+      "The state Directorate lists family income up to ₹1 lakh per year; Tenkasi’s 2020 district page lists different age/income and iron-box conditions. Confirm the latest Government Order and current allocation with DADWO before applying."
     ],
     "ta": [
       "DADWO/மாவட்ட ஆட்சியரிடம் தையல் 25–45 அல்லது தேய்ப்பு 25–60 பிரிவை உறுதி.",
-      "தேர்ந்தெடுத்த கருவிக்கான உரிய சான்று சமர்ப்பித்து நடப்பு விநியோகம் உறுதி."
+      "தேர்ந்தெடுத்த கருவிக்கான உரிய சான்று சமர்ப்பித்து நடப்பு விநியோகம் உறுதி.",
+      "மாநில இயக்குநரகம் குடும்ப ஆண்டு வருமானம் ₹1 லட்சம் வரை எனக் குறிப்பிடுகிறது; தென்காசியின் 2020 மாவட்டப் பக்கத்தில் வயது, வருமானம், தேய்ப்புப் பெட்டி நிபந்தனைகள் வேறுபடுகின்றன. தற்போதைய அரசாணையையும் வழங்கல் நிலையையும் மாவட்ட அலுவலகத்தில் உறுதி செய்யவும்."
     ],
     "hi": [
       "DADWO/कलेक्टर से सिलाई 25–45 या इस्त्री 25–60 श्रेणी जाँचें।",
-      "चुने औजार का सही प्रमाण जमा करें और वितरण जाँचें।"
+      "चुने औजार का सही प्रमाण जमा करें और वितरण जाँचें।",
+      "राज्य निदेशालय वार्षिक पारिवारिक आय ₹1 लाख तक बताता है; तेनकासी के 2020 जिला पृष्ठ में आय, आयु और इस्त्री की अलग शर्तें हैं। वर्तमान सरकारी आदेश और वितरण की जिला कार्यालय से पुष्टि करें।"
     ]
   }
 };

@@ -25,7 +25,7 @@ class Markup(HTMLParser):
 class AccessibilityMarkupTests(unittest.TestCase):
     def setUp(self):
         self.html = Markup()
-        self.html.feed((ROOT/'index.html').read_text())
+        self.html.feed((ROOT/'index.html').read_text(encoding="utf-8"))
     def test_identifiers_and_label_relationships(self):
         self.assertFalse([key for key,n in Counter(self.html.ids).items() if n>1])
         for label in self.html.labels:

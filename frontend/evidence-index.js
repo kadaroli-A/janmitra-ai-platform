@@ -6292,12 +6292,12 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "income"
     ],
     "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
-    "section": "Directorate eligibility",
-    "checked": "2026-12-29",
+    "section": "Directorate eligibility and annual family income",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "AD/ST/converted Christian AD below poverty line, interested in livelihood/self employment. Directorate lists ₹1 lakh income criterion; confirm income period and proof locally rather than assuming monthly or annual.",
-      "ta": "வறுமைக் கோட்டுக்குக் கீழ் AD/ST/மதம் மாறிய கிறித்துவ AD சுயதொழில் ஆர்வம். வருமான நிபந்தனை ₹1 லட்சம்; வருமானக் காலம்/ஆதாரம் மாவட்டத்தில் உறுதி.",
-      "hi": "गरीबी रेखा से नीचे AD/ST/धर्मांतरित ईसाई AD, स्वरोजगार रुचि। ₹1 लाख आय शर्त; अवधि व प्रमाण जिले से पुष्टि करें।"
+      "en": "The Directorate describes livelihood tools for eligible Adi Dravidar, ST and converted Christian AD households below the poverty line. Tamil text specifies annual family income up to ₹1 lakh; verify the applicable current Government Order with the district.",
+      "ta": "வறுமைக் கோட்டிற்குக் கீழ் வாழும் ஆதிதிராவிடர், பழங்குடியினர், கிறித்துவ ஆதிதிராவிடர் குடும்பங்களுக்கான வாழ்வாதாரக் கருவிகள். குடும்ப ஆண்டு வருமானம் ₹1 லட்சம் வரை என இயக்குநரகம் குறிப்பிடுகிறது; தற்போதைய அரசாணையை மாவட்ட அலுவலகத்தில் உறுதி செய்யவும்.",
+      "hi": "गरीबी रेखा के नीचे आदि द्रविड़, अनुसूचित जनजाति और ईसाई धर्म अपनाने वाले आदि द्रविड़ परिवारों के लिए आजीविका उपकरण। राज्य निदेशालय वार्षिक पारिवारिक आय ₹1 लाख तक बताता है; वर्तमान सरकारी आदेश की जिला कार्यालय से पुष्टि करें।"
     }
   },
   {
@@ -6341,12 +6341,28 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "eligibility"
     ],
     "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
-    "section": "Both components: duplicate and repeat conditions",
-    "checked": "2026-12-29",
+    "section": "Directorate documents and repeat-benefit conditions",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Sewing: training certificate. Each tool requires certificate of no duplicate free tool from another scheme; reapplication after seven years from receipt. Remaining document checklist must be confirmed with district.",
-      "ta": "தையல்: பயிற்சிச் சான்று. ஒவ்வொரு கருவிக்கும் வேறு திட்டத்தில் அதே இலவச கருவி பெறாத சான்று; பெற்ற 7 ஆண்டுக்குப் பின் மீண்டும் விண்ணப்பம். மீதி பட்டியல் மாவட்டத்தில் உறுதி.",
-      "hi": "सिलाई: प्रशिक्षण प्रमाण। दोनों में अन्य योजना से समान मुफ्त औजार न लेने का प्रमाण; प्राप्ति के सात वर्ष बाद पुनः आवेदन। शेष सूची जिला पुष्टि।"
+      "en": "Directorate lists community certificate, income certificate and Aadhaar, plus training proof for the sewing-machine route. No duplicate free tool under another scheme; wait seven years after previous receipt. The page does not name a separate no-duplicate certificate; ask the district what proof it accepts.",
+      "ta": "இயக்குநரகம் சமூகச் சான்றிதழ், வருமானச் சான்றிதழ், ஆதார் மற்றும் தையல் இயந்திரத்திற்கு பயிற்சிச் சான்றிதழ் குறிப்பிடுகிறது. வேறு திட்டத்தில் அதே இலவசக் கருவி பெற்றிருக்கக் கூடாது; முன்பு பெற்றிருந்தால் ஏழு ஆண்டுகள் காத்திருக்க வேண்டும். தனி மறுபயன் பெறாமை சான்றை பக்கம் குறிப்பிடவில்லை; ஏற்றுக்கொள்ளும் ஆதாரத்தை மாவட்டத்தில் கேட்கவும்.",
+      "hi": "निदेशालय समुदाय प्रमाणपत्र, आय प्रमाणपत्र और आधार तथा सिलाई मशीन के लिए प्रशिक्षण प्रमाणपत्र बताता है। दूसरी योजना से वही मुफ्त उपकरण न लिया हो; पहले लाभ मिलने पर सात वर्ष प्रतीक्षा करें। अलग गैर-दोहराव प्रमाणपत्र का उल्लेख नहीं है; जिले से स्वीकार्य प्रमाण पूछें।"
+    }
+  },
+  {
+    "scheme": "tn-adw-occupational-tools",
+    "id": "adw-tools-tenkasi-2020-variation",
+    "topics": [
+      "documents",
+      "eligibility"
+    ],
+    "url": "https://tenkasi.nic.in/adw-welfare-programmes/",
+    "section": "Free sewing and Iron box scheme; district page last updated December 2020",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Tenkasi’s older district guidance says income below ₹72,000 per year, age over 18 and a Puthirai Vannan community certificate for the iron box. These differ from the state Directorate’s limits. The current controlling order is not established; confirm with DADWO rather than applying the district conditions statewide.",
+      "ta": "தென்காசியின் பழைய மாவட்ட வழிகாட்டுதலில் ஆண்டு வருமானம் ₹72,000-க்குக் கீழ், வயது 18-க்கு மேல், தேய்ப்புப் பெட்டிக்கு புதிரை வண்ணார் சமூகச் சான்றிதழ் குறிப்பிடப்பட்டுள்ளது. மாநில இயக்குநரக வரம்புகளுடன் வேறுபாடு உள்ளது; தற்போதைய அரசாணையை மாவட்ட அலுவலகத்தில் உறுதி செய்யவும். மாநிலம் முழுவதும் இதைப் பயன்படுத்த வேண்டாம்.",
+      "hi": "तेनकासी की पुरानी जिला सूची वार्षिक आय ₹72,000 से कम, आयु 18 से अधिक और इस्त्री के लिए पुथिरै वन्नान समुदाय प्रमाणपत्र बताती है। राज्य निदेशालय की सीमाएँ अलग हैं; वर्तमान आदेश जिला कार्यालय से सत्यापित करें, जिला शर्तें पूरे राज्य पर लागू न करें।"
     }
   },
   {
@@ -10772,11 +10788,11 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     ],
     "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
     "section": "Sewing and ironing eligibility",
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Common AD/ST/Christian AD, poverty and stated ₹1 lakh income condition. Sewing ages 25–45 and training certificate; ironing ages 25–60 and no training requirement stated. For same requested tool no other-scheme receipt certificate; repeat after seven years, confirm local intake.",
-      "ta": "ஆதிதிராவிடர்/பழங்குடி/கிறித்தவ ஆதிதிராவிடர், வறுமை மற்றும் ₹1 லட்சம் வருமானம். தையல் 25–45, பயிற்சி சான்று; தேய்ப்பு பெட்டி 25–60, பயிற்சி குறிப்பிடவில்லை. வேறு திட்டத்தில் அதே கருவி பெறவில்லை, ஏழு ஆண்டுக்குப் பின்னர் மீண்டும்.",
-      "hi": "AD/ST/ईसाई AD, गरीबी और ₹1 लाख आय शर्त। सिलाई 25–45 और प्रशिक्षण प्रमाणपत्र; इस्त्री 25–60, प्रशिक्षण उल्लेख नहीं। अन्य योजना से वही उपकरण नहीं, सात वर्ष बाद पुनः दावा।"
+      "en": "Common community and poverty criteria; Directorate specifies annual family income up to ₹1 lakh. Sewing ages 25–45 and training proof; ironing ages 25–60, no training requirement stated for ironing. No duplicate free tool from another scheme; repeat after seven years; confirm current order and proof with the district.",
+      "ta": "பொதுச் சமூக மற்றும் வறுமைத் தகுதிகள்; இயக்குநரகம் குடும்ப ஆண்டு வருமானம் ₹1 லட்சம் வரை என்கிறது. தையல் வயது 25–45, பயிற்சிச் சான்று; தேய்ப்புப் பெட்டி வயது 25–60, பயிற்சிச் சான்று குறிப்பிடவில்லை. வேறு திட்டத்தில் அதே இலவசக் கருவி பெறாமல் இருக்க வேண்டும்; ஏழு ஆண்டுகளுக்குப் பிறகே மீண்டும் விண்ணப்பம். தற்போதைய அரசாணை மற்றும் ஆதாரத்தை மாவட்டத்தில் உறுதி செய்யவும்.",
+      "hi": "सामुदायिक और गरीबी की शर्तें; निदेशालय वार्षिक पारिवारिक आय ₹1 लाख तक बताता है। सिलाई उम्र 25–45 और प्रशिक्षण प्रमाणपत्र; इस्त्री उम्र 25–60, प्रशिक्षण का उल्लेख नहीं। दूसरी योजना से वही मुफ्त उपकरण नहीं; सात वर्ष बाद पुनः आवेदन। वर्तमान आदेश व प्रमाण की जिले से पुष्टि करें।"
     }
   },
   {

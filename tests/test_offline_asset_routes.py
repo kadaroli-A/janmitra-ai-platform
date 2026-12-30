@@ -27,12 +27,12 @@ class AssetParser(HTMLParser):
 
 def references():
     parser = AssetParser()
-    parser.feed((FRONTEND/'index.html').read_text())
+    parser.feed((FRONTEND/'index.html').read_text(encoding="utf-8"))
     refs = parser.refs
     for name in ('fonts.css', 'civic.css', 'styles.css'):
-        refs.update(re.findall(r"""url\(\s*['"]?([^'")]+)""", (FRONTEND/name).read_text()))
+        refs.update(re.findall(r"""url\(\s*['"]?([^'")]+)""", (FRONTEND/name).read_text(encoding="utf-8")))
     for name in ('tamil-prompts.js', 'scheme-images.js', 'app.js'):
-        refs.update(re.findall(r'"(assets/(?:audio|scheme-images|video)/[^"]+)"', (FRONTEND/name).read_text()))
+        refs.update(re.findall(r'"(assets/(?:audio|scheme-images|video)/[^"]+)"', (FRONTEND/name).read_text(encoding="utf-8")))
     # Both optional Tamil variants must cover every existing bundled clip,
     # and must be served by the same local origin.
     for ref in list(refs):

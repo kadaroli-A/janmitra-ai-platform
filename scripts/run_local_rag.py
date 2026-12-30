@@ -24,7 +24,8 @@ def main():
         return 1
     try:
         import uvicorn
-        import llama_cpp  # noqa: F401
+        if os.name != "nt":
+            import llama_cpp  # noqa: F401
         frontend = create_demo_server(5500)
     except (ImportError, OSError) as exc:
         print("Could not start local RAG:", type(exc).__name__)

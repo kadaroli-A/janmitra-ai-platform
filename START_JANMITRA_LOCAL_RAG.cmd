@@ -2,14 +2,9 @@
 setlocal
 cd /d "%~dp0"
 if exist ".venv\Scripts\python.exe" goto prepared
-where py >nul 2>nul
-if errorlevel 1 goto python
-py -3 scripts\run_local_rag.py
-goto finish
-:python
-python scripts\run_local_rag.py
-goto finish
+echo Run PREPARE_JANMITRA_LOCAL_RAG.cmd once before the local AI demo.
+pause
+exit /b 1
 :prepared
-".venv\Scripts\python.exe" scripts\run_local_rag.py
-:finish
+".venv\Scripts\python.exe" -X utf8 scripts\run_local_rag.py
 if errorlevel 1 pause
