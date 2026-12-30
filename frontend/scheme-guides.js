@@ -6507,3 +6507,69 @@ SCHEME_GUIDES["tn-bc-welfare-hostels"].documents.ta.push("அரசு விட
 SCHEME_GUIDES["tn-farm-mechanisation"].documents.ta.unshift("வேளாண் இயந்திரமயமாக்கல் துணைத் திட்டத்திற்கு பட்டா, சிட்டா, அடங்கல். நடப்பு உழவர் பதிவேற்றம் மற்றும் சிறப்பு பிரிவுச் சான்றுகளை வட்டார வேளாண் பொறியியல் அலுவலகத்தில் உறுதி செய்யவும்.");
 SCHEME_GUIDES["tn-bc-welfare-hostels"].documents.hi.push("सरकारी छात्रावास पहचान: आधार प्रमाण अथवा सत्यापन। आधार लंबित हो तो नामांकन कर मूल पर्ची और एक मान्य मूल पहचान (फोटो पासबुक, PAN, पासपोर्ट, मतदाता कार्ड, ड्राइविंग लाइसेंस, अधिकारी फोटो प्रमाण या राज्य-स्वीकृत प्रमाण) दें।","चेहरा/फिंगरप्रिंट सत्यापन विफल हो तो अधिकारी से संभव हो पर OTP/TOTP, अन्यथा मूल आधार QR या आधिकारिक अपवाद प्रक्रिया पूछें। JanMitra में पहचान नंबर न दें।");
 SCHEME_GUIDES["tn-farm-mechanisation"].documents.hi.unshift("SMAM कृषि घटक हेतु पट्टा, चिट्टा और अडंगल; मौजूदा उझवर अपलोड और विशेष श्रेणी प्रमाण स्थानीय कृषि अभियांत्रिकी कार्यालय से जाँचें।");
+
+// Published official checklists, scoped to the particular pension and admission routes.
+Object.assign(SCHEME_GUIDES["kl-widow-pension"],{
+  "documentsSourceUrl": "https://thirumaradypanchayat.lsgkerala.gov.in/en/page/how-apply",
+  "documentEvidence": "published",
+  "documentsSourceSection": "Thirumarady widow pension checklist section 05, corroborated by Keezhallur and state Sevana form",
+  "documentsChecked": "2026-12-30"
+});
+Object.assign(SCHEME_GUIDES["tn-govt-school-75-fee-waiver"],{
+  "documentsSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
+  "documentEvidence": "published",
+  "documentsSourceSection": "TNEA 2026 engineering admission route §§7.1,8–9",
+  "documentsChecked": "2026-12-30",
+  "documents": {
+    "en": [
+      "Proof of study in eligible government schools for classes 6–12, for the 7.5% reservation option.",
+      "Class 10, HSC +1 and +2/equivalent mark sheets and transfer certificate.",
+      "Community certificate, digitally certified nativity, income certificate and special-category certificates only where applicable.",
+      "First Graduate e-certificate and family declaration only when separately claiming that concession; government-school quota does not itself require first-graduate status.",
+      "TNEA 2026 engineering route: enter the required contact/parental details only in the official portal and verify application year and institutional requirements."
+    ],
+    "ta": [
+      "7.5% இடஒதுக்கீட்டிற்கு தகுதியான அரசு பள்ளிகளில் 6–12 வகுப்பு படித்ததற்கான விவரச் சான்று.",
+      "10, +1, +2 அல்லது இணையான மதிப்பெண் பட்டியல்கள், மாற்றுச் சான்றிதழ்.",
+      "பொருந்தும் போது மட்டும் சமூக, மின்னணு பிறப்பிடம், வருமானம், சிறப்புப் பிரிவு சான்றுகள்.",
+      "முதல் பட்டதாரி மின் சான்று மற்றும் குடும்ப உறுதிமொழி அந்த தனிச் சலுகை கோரினால் மட்டும்; 7.5%க்கு முதல் பட்டதாரி கட்டாயம் அல்ல.",
+      "TNEA 2026 பொறியியல் வழி: தொடர்பு/பெற்றோர் விவரம் அரசு தளத்தில் மட்டும்; நடப்பு சேர்க்கை ஆண்டு, கல்லூரி தேவைகளை உறுதி."
+    ],
+    "hi": [
+      "7.5% आरक्षण विकल्प के लिए कक्षा 6–12 पात्र सरकारी विद्यालय अध्ययन प्रमाण।",
+      "10वीं, HSC +1 और +2/समकक्ष अंकपत्र और स्थानांतरण प्रमाणपत्र।",
+      "जाति, डिजिटल मूल निवास, आय व विशेष श्रेणी प्रमाण केवल लागू होने पर।",
+      "पहली पीढ़ी स्नातक ई-प्रमाण व परिवार घोषणा अलग रियायत लेने पर ही; 7.5% आरक्षण हेतु यह अनिवार्य नहीं।",
+      "TNEA 2026 इंजीनियरिंग मार्ग: संपर्क/अभिभावक विवरण केवल आधिकारिक पोर्टल में; वर्तमान प्रवेश वर्ष व संस्थान आवश्यकताएँ जाँचें।"
+    ]
+  }
+});
+Object.assign(SCHEME_GUIDES["tn-aicte-tfw"],{
+  "documentsSourceUrl": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
+  "documentEvidence": "published",
+  "documentsSourceSection": "TNEA 2026 engineering admission route §§7.3,8–9",
+  "documentsChecked": "2026-12-30",
+  "documents": {
+    "en": [
+      "Certificate documenting parents' total annual income below ₹8 lakh from all sources for the TFW route.",
+      "Class 10, HSC +1 and +2/equivalent marksheets and transfer certificate for TNEA admission.",
+      "Applicable community and electronically issued nativity documents; special reservation and first-graduate certificates/declaration only if separately claiming those concessions. Government school history only for separate 7.5% reservation.",
+      "Verify TFW seat allotment during counselling; new-cycle portal and college may require further proof. Tuition only waived, not other charges."
+    ],
+    "ta": [
+      "TFWக்கு அனைத்து மூலங்களிலிருந்தும் பெற்றோரின் ஆண்டு வருமானம் ₹8 லட்சத்திற்குக் கீழ் என்பதற்கான சான்று.",
+      "TNEA சேர்க்கைக்கு 10, +1, +2 அல்லது இணையான மதிப்பெண் பட்டியல்கள், மாற்றுச் சான்று.",
+      "பொருந்தும் சமூக/மின் பிறப்பிடச் சான்று; சிறப்பு இடஒதுக்கீடு மற்றும் முதல் பட்டதாரி சான்று/உறுதிமொழி தனிச் சலுகை கோரினால் மட்டும். 7.5% தனி இடஒதுக்கீட்டுக்கு மட்டும் அரசுப் பள்ளி விவரம்.",
+      "கலந்தாய்வில் TFW இருக்கை ஒதுக்கீடு உறுதி; புதிய ஆண்டு மற்றும் கல்லூரி கூடுதல் சான்று கேட்கலாம். கல்விக் கட்டணம் மட்டும் விலக்கு."
+    ],
+    "hi": [
+      "TFW के लिए सभी स्रोतों से माता-पिता की वार्षिक आय ₹8 लाख से कम का प्रमाण।",
+      "TNEA प्रवेश के लिए 10वीं, HSC +1 व +2/समकक्ष अंकपत्र और स्थानांतरण प्रमाण।",
+      "लागू जाति व डिजिटल मूल निवास; अलग विशेष आरक्षण/प्रथम स्नातक रियायत पर ही प्रमाण/घोषणा। 7.5% अलग आरक्षण हेतु ही सरकारी विद्यालय विवरण।",
+      "काउंसलिंग में TFW सीट आवंटन जाँचें; नए वर्ष/कॉलेज में अतिरिक्त प्रमाण हो सकते हैं। केवल ट्यूशन शुल्क माफ।"
+    ]
+  }
+});
+SCHEME_GUIDES["kl-widow-pension"].documents.en.push(...["Proof of permanent residence in Kerala for at least two years when filing, as listed by Thirumarady and Keezhallur Panchayats.", "For the applicable 50+ missing or deserted spouse route, obtain official proof of seven years missing or abandonment; widow route uses husband's death certificate.", "EPF passbook or related proof only for an applicant drawing EPF pension below ₹4,000 per month; confirm current local-body requirements."]);
+SCHEME_GUIDES["kl-widow-pension"].documents.ta.push(...["விண்ணப்பிக்கும் போது கேரளத்தில் குறைந்தது இரண்டு ஆண்டுகள் நிரந்தரமாக வசித்த சான்று (திருமாறாடி, கீழல்லூர் ஊராட்சி பட்டியல்).", "பொருந்தும் 50 வயது முடிந்த காணாமல் போன/கைவிடப்பட்ட துணைவர் வழிக்கு ஏழு ஆண்டு காணாமை அல்லது கைவிட்டதற்கான அரசு சான்று; விதவை வழிக்கு கணவர் இறப்புச் சான்று.", "மாத EPF ஓய்வூதியம் ₹4,000க்கு கீழ் பெறுபவர்களுக்கு மட்டும் EPF புத்தகம்/ஆதாரம்; நடப்பு உள்ளாட்சி தேவைகளை உறுதி."]);
+SCHEME_GUIDES["kl-widow-pension"].documents.hi.push(...["आवेदन के समय केरल में कम से कम दो साल स्थायी निवास का प्रमाण (तिरुमाराडी और कीझल्लूर पंचायत सूची)।", "लागू 50 वर्ष पूरे वाले लापता/परित्यक्त पति मार्ग में सात वर्ष लापता या परित्याग का प्रमाण; विधवा मार्ग में पति का मृत्यु प्रमाणपत्र।", "₹4,000 से कम मासिक EPF पेंशन पाने वाले आवेदक को ही EPF पासबुक/संबंधित प्रमाण; मौजूदा स्थानीय निकाय आवश्यकताएँ जाँचें।"]);

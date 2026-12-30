@@ -12236,5 +12236,74 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "preferredTopics": [
       "documents"
     ]
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-local-checklist",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://thirumaradypanchayat.lsgkerala.gov.in/en/page/how-apply",
+    "section": "Thirumarady Panchayat 05 IGNWPS document list",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Widow route death proof; for applicable 50+ missing/deserted route ask for seven-year disappearance/abandonment evidence. Kerala residence certificate at least two years on application; income, Aadhaar, voter ID, ration card, age and non-remarriage; passbook only bank-payment route, EPF proof only pension below ₹4,000/month.",
+      "ta": "விதவை வழிக்கு இறப்புச் சான்று; பொருந்தும் 50+ காணாமை/கைவிடல் வழிக்கு ஏழு ஆண்டு ஆதாரம். விண்ணப்பத்தில் கேரள இருப்பு இரண்டு ஆண்டு; வருமானம், ஆதார், வாக்காளர்/குடும்ப அட்டை, வயது, மறுமணம் இல்லை. வங்கி வழிக்கு மட்டும் புத்தகம்; ₹4,000க்கு கீழ் EPF ஓய்வூதியத்திற்கு மட்டும் EPF ஆதாரம்.",
+      "hi": "विधवा मार्ग मृत्यु प्रमाण; लागू 50+ लापता/परित्यक्त मार्ग में सात वर्ष का प्रमाण। आवेदन में दो वर्ष केरल निवास, आय, आधार, मतदाता व राशन कार्ड, उम्र, पुनर्विवाह नहीं। बैंक भुगतान पर ही पासबुक, ₹4,000 से कम EPF पेंशन पर ही EPF प्रमाण।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "kl-widow-pension",
+    "id": "kl-widow-keezz-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://keezhallurpanchayat.lsgkerala.gov.in/en/page/social-security-pension",
+    "section": "Keezhallur Panchayat IGNWPS document list (not eligibility section)",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Corroborates two-year residence and conditional bank and EPF proof. Documents guide only; confirm eligibility against current state rules.",
+      "ta": "இரண்டு ஆண்டு இருப்பு, நிபந்தனை வங்கி மற்றும் EPF சான்று உறுதிப்படுத்துகிறது. ஆவண வழிகாட்டி மட்டும்; நடப்பு மாநில தகுதி உறுதி.",
+      "hi": "दो वर्ष निवास तथा सशर्त बैंक और EPF प्रमाण की पुष्टि। केवल दस्तावेज मार्गदर्शन; पात्रता राज्य नियम से जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-govt-school-75-fee-waiver",
+    "id": "tn-tnea-75-upload-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
+    "section": "TNEA 2026 §§7.1,8–9",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Proof of government school years 6–12 is specific to 7.5% reservation. TNEA admission uploads include marksheets and transfer certificate; category, nativity, income and additional reservation certificates only when applicable. Current-year counselling/seat verification required.",
+      "ta": "7.5% இடஒதுக்கீட்டுக்கு 6–12 அரசு பள்ளி விவரம் தனி ஆதாரம். TNEAக்கு மதிப்பெண்/மாற்றுச் சான்று; பொருந்தும் சமூக, பிறப்பிடம், வருமானம், தனிப் பிரிவு ஆவணங்கள் மட்டும். நடப்பு கலந்தாய்வு/இருக்கை உறுதி.",
+      "hi": "7.5% आरक्षण हेतु कक्षा 6–12 सरकारी विद्यालय प्रमाण विशेष है। TNEA में अंकपत्र और स्थानांतरण प्रमाण; जाति, निवास, आय व अतिरिक्त आरक्षण प्रमाण केवल लागू होने पर। मौजूदा काउंसलिंग/सीट जाँचें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-aicte-tfw",
+    "id": "tn-tnea-tfw-upload-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
+    "section": "TNEA 2026 §§7.3,8–9",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "TFW-specific parental income below ₹8 lakh from all sources and TNEA admission documents including marksheets and transfer certificate. School history and first-generation graduate documents apply only to separate concessions. Counselling selects available TFW seat; verify new cycle.",
+      "ta": "TFWக்கு அனைத்து மூல பெற்றோர் வருமானம் ₹8 லட்சத்திற்குக் கீழ், TNEA மதிப்பெண்/மாற்றுச் சான்றுகள். பள்ளி வரலாறு/முதல் பட்டதாரி ஆவணம் தனிச் சலுகைக்கு மட்டும். கலந்தாய்வில் TFW இருக்கை; புதிய காலம் உறுதி.",
+      "hi": "TFW हेतु सभी स्रोतों से अभिभावक आय ₹8 लाख से कम और TNEA अंकपत्र/स्थानांतरण प्रमाण। स्कूल इतिहास व प्रथम स्नातक प्रमाण अलग रियायत हेतु। काउंसलिंग TFW सीट; नए दौर की पुष्टि।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   }
 ];

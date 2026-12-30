@@ -185,7 +185,7 @@ test('Kerala pension documents preserve each category-specific requirement',()=>
  const ids=['kl-old-age-pension','kl-widow-pension','kl-disability-pension','kl-unmarried-women-pension','kl-agricultural-labour-pension'];
  for(const id of ids){
    const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
-   assert.equal(g.documentsChecked,'2026-12-29');
+   assert.equal(g.documentsChecked,id==='kl-widow-pension'?'2026-12-30':'2026-12-29');
    for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=5);
    assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+').length')>=4);
  }
@@ -766,13 +766,13 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
  const names={'kl-old-age-pension':'IGNOAPS','kl-widow-pension':'IGNWPS','kl-disability-pension':'IGNDPS','kl-unmarried-women-pension':'UNWP','kl-agricultural-labour-pension':'ALP'};
  for(const [id,file] of Object.entries(names)){
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
-  assert.ok(g.documentsSourceUrl.endsWith('/'+file+'.pdf'));
-  assert.equal(g.documentEvidence,id==='kl-widow-pension'?'partial':'published');
+  assert.ok(id==='kl-widow-pension'?g.documentsSourceUrl.includes('thirumaradypanchayat'):g.documentsSourceUrl.endsWith('/'+file+'.pdf'));
+  assert.equal(g.documentEvidence,'published');
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),110);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),64);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),113);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),61);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1330,4 +1330,11 @@ test('offline main overview preserves exact scheme-scoped source text and citati
   }
   assert.ok(read('MAIN_RAG_COPY['+JSON.stringify(lang)+'].local'));
  }
+});
+
+test('TNEA waiver routes have distinct required evidence and widow checklist retains conditional proofs',()=>{
+ const w=read('SCHEME_GUIDES["kl-widow-pension"]');assert.equal(w.documentEvidence,'published');assert.match(w.documents.en.join(' '),/at least two years/);assert.match(w.documents.en.join(' '),/EPF pension below/);
+ const a=read('SCHEME_GUIDES["tn-aicte-tfw"]'),b=read('SCHEME_GUIDES["tn-govt-school-75-fee-waiver"]');
+ assert.equal(a.documentEvidence,'published');assert.equal(b.documentEvidence,'published');assert.match(a.documents.en[0],/income below ₹8 lakh/);assert.match(b.documents.en[0],/classes 6–12/);
+ assert.match(b.documents.en.join(' '),/does not itself require first-graduate status/);assert.match(a.documents.en.join(' '),/Government school history only for separate 7.5% reservation/);
 });
