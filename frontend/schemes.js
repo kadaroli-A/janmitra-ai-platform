@@ -7008,3 +7008,21 @@ Object.assign(SCOPED_RULE_FIELDS,{
 });
 Object.assign(SCOPED_RULE_SCHEMES,{"kl-sthree-suraksha":{"scopeSSResidence":"yes","scopeSSCard":"yes","scopeSSPension":"no"}});
 Object.assign(VERIFIED_SCHEMES["kl-sthree-suraksha"],{scopedScreening:true,scopedServiceArea:true,criteria:{},profileChecks:SCOPED_RULE_SCHEMES["kl-sthree-suraksha"],verify:["sourceRules"]});
+
+// KSWDC current official cycle supersedes older thresholds for that specific closed call.
+Object.assign(VERIFIED_SCHEMES["ka-udyogini"],{
+  "officialUrl": "https://kswdc.karnataka.gov.in/21/udyogini/en",
+  "statusSourceUrl": "https://kswdc.karnataka.gov.in/uploads/30-11-2026_1793340751.pdf",
+  "verifiedOn": "2026-12-30",
+  "browseOnly": true,
+  "description": {
+    "en": "Bank-linked enterprise support for women; the verified 2026–27 intake ended 30 November 2026. The next intake and rules are not confirmed.",
+    "ta": "பெண்களுக்கான வங்கிக் கடன் தொழில் உதவி; 2026–27 உறுதியான காலம் 30 நவம்பர் 2026 முடிந்தது. அடுத்த விண்ணப்ப காலம், விதிகள் உறுதி இல்லை.",
+    "hi": "महिलाओं की बैंक-सम्बद्ध उद्यम सहायता; सत्यापित 2026–27 अवधि 30 नवंबर 2026 को समाप्त। अगली अवधि और नियम पुष्ट नहीं।"
+  },
+  "verification": {
+    "en": "The FY 2026–27 advertised application window ended 30 November 2026 at 5:30 pm. No later reopening verified. Check the corporation for a new call.",
+    "ta": "2026–27 அறிவிக்கப்பட்ட விண்ணப்ப காலம் 30 நவம்பர் 2026 மாலை 5.30 மணிக்கு முடிந்தது. புதிய காலம் உறுதி இல்லை; கழகத்தில் கேளுங்கள்.",
+    "hi": "2026–27 घोषित आवेदन अवधि 30 नवंबर 2026 शाम 5:30 बजे समाप्त हुई। बाद में खुलने की पुष्टि नहीं; निगम से पूछें।"
+  }
+});

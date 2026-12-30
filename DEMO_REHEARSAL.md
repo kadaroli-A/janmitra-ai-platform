@@ -94,7 +94,7 @@ Show both routes instead of demonstrating only the chatbot:
    Confirm the result is **official verification required**, not loan approval.
 3. Repeat with age 34 or None of these trades; verify an unmatched criterion
    appears. Skip a required answer; the result must remain pending.
-4. Open a catalogue-only scheme (e.g. disability maintenance); check that it
+4. Open a catalogue-only scheme (e.g. KASP or the historical Tamil Nadu Free Laptop Scheme (not Vetri Laptop)); check that it
    explains why automated eligibility assessment is unavailable.
 5. On PMAY-U 2.0, show the source-specific conditional caste and land documents
    and official written steps. On NSP, load the real official OTR video only

@@ -21,6 +21,9 @@ SOURCES={
     'pm-employment-generation':'https://www.youtube.com/watch?v=7ngtHGNQvcM',
     'pm-vishwakarma':'https://www.youtube.com/watch?v=eDbqRJLA7yA',
     'pm-fasal-bima':'https://pmfby.gov.in/lms/',
+    'national-apprenticeship-naps2':'https://www.youtube.com/watch?v=0dt82kfvbQ4',
+    'ujjwala':'https://www.youtube.com/watch?v=k0pJ3Nf-Pl8',
+    'od-krishi-vidya':'https://scholarship.odisha.gov.in/website/how-to-apply',
 }
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('JANMITRA_TEST_CHROMIUM'),args=['--no-sandbox','--disable-gpu'])

@@ -170,7 +170,7 @@ test('Karnataka guidance distinguishes unemployment, ration and enterprise route
  const ids=['ka-yuva-nidhi','ka-anna-bhagya','ka-udyogini','ka-shakti'];
  for(const id of ids){
    const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
-   assert.equal(g.documentsChecked,'2026-12-29');
+   assert.equal(g.documentsChecked,id==="ka-udyogini"?"2026-12-30":"2026-12-29");
    assert.ok(g.documentsSourceUrl.startsWith('https://'));
    for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length);
    assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+').length')>=2);
@@ -771,8 +771,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),109);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),65);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),110);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),64);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1301,4 +1301,33 @@ test('Palanhar source separates caregiver, child and conditional category certif
  const g=read('SCHEME_GUIDES["rj-palanhar"]');assert.equal(g.documentEvidence,'published');assert.match(g.documentsSourceUrl,/202402061159256361/);
  const s=g.documents.en.join(' ');assert.match(s,/Shala Darpan/);assert.match(s,/PDS beneficiaries/);assert.match(s,/court sentence order/);assert.match(s,/40% or more/);assert.match(s,/Only the applicable child category/);
  const h=read('SCHEME_GUIDES["haryana-old-age-samman"]');assert.equal(h.documentEvidence,'partial');assert.match(h.apply.en.join(' '),/CRID.*SEWA automatically/);
+});
+
+test('Dec 30 current KSWDC closed cycle, Krishi scholarship docs, hostel exception and farm land records are source-specific',()=>{
+ const u=read('VERIFIED_SCHEMES["ka-udyogini"]');assert.equal(u.browseOnly,true);
+ assert.match(u.statusSourceUrl,/30-11-2026/);assert.match(read('applicationStatusText(VERIFIED_SCHEMES["ka-udyogini"],"en")'),/ended 30 November 2026/);
+ const k=read('SCHEME_GUIDES["od-krishi-vidya"]');assert.equal(k.documentEvidence,'published');assert.match(k.documents.en.join(' '),/CM-KISAN beneficiary ID/);assert.match(k.documents.en.join(' '),/last passed examination/);
+ const h=read('SCHEME_GUIDES["tn-bc-welfare-hostels"]');assert.equal(h.documentEvidence,'partial');assert.match(h.documents.en.join(' '),/original enrolment slip/);assert.match(h.documents.en.join(' '),/OTP\/TOTP/);
+ const f=read('SCHEME_GUIDES["tn-farm-mechanisation"]');assert.equal(f.documentEvidence,'partial');assert.match(f.documents.en.join(' '),/Patta, Chitta and Adangal/);
+ assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["ujjwala"][0].id'),'k0pJ3Nf-Pl8');
+ assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["national-apprenticeship-naps2"].length'),2);
+ assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["od-krishi-vidya"][0].kind'),'page');
+ assert.equal(read('Object.keys(OFFICIAL_APPLICATION_VIDEOS).length'),17);
+});
+
+test('offline main overview preserves exact scheme-scoped source text and citations in all three locales',()=>{
+ for(const lang of ['en','ta','hi']){
+  const result=read('(()=>{const ids=["pm-kisan","tn-twees","pm-vishwakarma"];return localMainRagResult(new Map(ids.map(id=>[id,{retrieval:{passages:JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme===id)}}])),'+JSON.stringify(lang)+')})()');
+  assert.equal(result.mode,'retrieval');assert.equal(result.unindexed.length,0);assert.equal(result.items.length,3);
+  for(const item of result.items){
+   const rows=read('mainRagRows({retrieval:{passages:JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(item.scheme_id)+')}},'+JSON.stringify(lang)+')');
+   assert.ok(rows.length>0);assert.equal(item.sources.length,rows.length);assert.equal(item.claims.length,rows.length);
+   for(let i=0;i<rows.length;i++){
+    const row=rows[i],source=item.sources[i],claim=item.claims[i];
+    assert.equal(source.id,row.id);assert.equal(source.text,row.summary[lang]);assert.equal(source.source_url,row.url);assert.equal(source.checked,row.checked);assert.equal(source.source_section,row.section);
+    assert.equal(claim.citations.length,1);assert.equal(claim.citations[0],row.id);assert.equal(claim.text,row.summary[lang]);
+   }
+  }
+  assert.ok(read('MAIN_RAG_COPY['+JSON.stringify(lang)+'].local'));
+ }
 });

@@ -6414,3 +6414,96 @@ Object.assign(SCHEME_GUIDES["rj-palanhar"],{
 SCHEME_GUIDES["haryana-old-age-samman"].apply["en"].push("Haryana’s official proactive service sends eligible senior-citizen records from CRID to SEWA automatically; staff collect photo and Aadhaar via mobile app at doorstep and issue pension ID. If missed, contact district SEWA/Family ID grievance route to correct records. Do not treat an old paper form or a CSC visit as mandatory for every person.");
 SCHEME_GUIDES["haryana-old-age-samman"].apply["ta"].push("ஹரியானா அதிகாரப்பூர்வ முன்முயற்சி சேவையில் CRID தகுதியான மூத்த குடிமக்கள் பதிவுகளை SEWAக்கு தானாக அனுப்புகிறது; பணியாளர் வீட்டிற்கு வந்து செயலியில் புகைப்படம், ஆதார் எடுத்து ஓய்வூதிய ID வழங்குகிறார். விடுபட்டால் மாவட்ட SEWA/Family ID குறைதீர்ப்பு வழியில் பதிவு திருத்தவும். பழைய காகிதப் படிவம் அல்லது CSC பயணம் எல்லோருக்கும் கட்டாயம் அல்ல.");
 SCHEME_GUIDES["haryana-old-age-samman"].apply["hi"].push("हरियाणा की आधिकारिक सक्रिय सेवा में CRID पात्र वरिष्ठ नागरिक का रिकॉर्ड स्वतः SEWA को भेजता है; कर्मचारी घर जाकर मोबाइल ऐप में फोटो और आधार लेकर पेंशन आईडी जारी करते हैं। छूटने पर जिला SEWA/परिवार पहचान पत्र शिकायत मार्ग से रिकॉर्ड सुधारें। पुराना कागजी फॉर्म या CSC जाना हर व्यक्ति के लिए आवश्यक नहीं।");
+
+// Dec 30 verified official scheme-specific source refinements.
+Object.assign(SCHEME_GUIDES["ka-udyogini"],{
+  "sourceUrl": "https://kswdc.karnataka.gov.in/21/udyogini/en",
+  "documentsSourceUrl": "https://kswdc.karnataka.gov.in/21/udyogini/en",
+  "documentsSourceSection": "KSWDC standing documents; 2026–27 call closed; next cycle list partial",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Aadhaar and any one Karnataka residence certificate, voter identity card or ration card.",
+      "Tahsildar-issued income and caste certificates as applicable; business activity/project report.",
+      "Aadhaar-seeded bank account; the 2026–27 call also required Aadhaar-linked mobile. Provide details only to official service.",
+      "This is the standing published list plus the closed 2026–27 notice; confirm any additional or changed requirements on the next call."
+    ],
+    "ta": [
+      "ஆதார், கர்நாடக இருப்புச் சான்று அல்லது வாக்காளர் அட்டை அல்லது குடும்ப அட்டையில் ஒன்று.",
+      "பொருந்தும் வட்டாட்சியர் வருமான/சாதிச் சான்றுகள்; தொழில் திட்ட அறிக்கை.",
+      "ஆதார் இணைத்த வங்கிக் கணக்கு; 2026–27 அறிவிப்பில் ஆதார் இணைத்த கைபேசியும் தேவை. அரசு சேவையில் மட்டும் விவரம் அளிக்கவும்.",
+      "இது நிலையான பட்டியல் மற்றும் முடிந்த 2026–27 அறிவிப்பு; அடுத்த அறிவிப்பின் கூடுதல்/மாற்றப்பட்ட தேவைகளை உறுதி செய்யவும்."
+    ],
+    "hi": [
+      "आधार तथा कर्नाटक निवास प्रमाण, मतदाता कार्ड या राशन कार्ड में कोई एक।",
+      "लागू तहसीलदार आय व जाति प्रमाणपत्र; गतिविधि की परियोजना रिपोर्ट।",
+      "आधार से जुड़ा बैंक खाता; 2026–27 सूचना में आधार-लिंक मोबाइल भी जरूरी। केवल आधिकारिक सेवा में विवरण दें।",
+      "स्थायी सूची और समाप्त 2026–27 सूचना; अगली अधिसूचना में अतिरिक्त या बदली आवश्यकता जाँचें।"
+    ]
+  },
+  "apply": {
+    "en": [
+      "The FY 2026–27 advertised application window ended 30 November 2026 at 5:30 pm. No later reopening verified. Check the corporation for a new call.",
+      "The notice directed applicants to Bapuji Seva Kendra, Grama One, Bengaluru One or Karnataka One. Do not submit a new application against the expired notice.",
+      "Earlier unsuccessful applicants were told not to reapply in that call; prior corporation scheme beneficiaries were excluded. Confirm future-cycle requirements with KSWDC."
+    ],
+    "ta": [
+      "2026–27 அறிவிக்கப்பட்ட விண்ணப்ப காலம் 30 நவம்பர் 2026 மாலை 5.30 மணிக்கு முடிந்தது. புதிய காலம் உறுதி இல்லை; கழகத்தில் கேளுங்கள்.",
+      "அறிவிப்பில் பாபுஜி சேவா கேந்திரா, கிராம ஒன், பெங்களூரு ஒன் அல்லது கர்நாடகா ஒன் வழி. முடிந்த அறிவிப்பில் புதிதாக விண்ணப்பிக்க வேண்டாம்.",
+      "முன்பு தேர்வாகாத விண்ணப்பதாரர் அந்த அறிவிப்பில் மீண்டும் விண்ணப்பிக்க வேண்டாம்; கழகத் திட்ட பயன் பெற்றவர்கள் விலக்கு. அடுத்த காலத்தை KSWDCல் உறுதி."
+    ],
+    "hi": [
+      "2026–27 घोषित आवेदन अवधि 30 नवंबर 2026 शाम 5:30 बजे समाप्त हुई। बाद में खुलने की पुष्टि नहीं; निगम से पूछें।",
+      "सूचना में बापूजी सेवा केंद्र, ग्राम वन, बेंगलुरु वन या कर्नाटक वन का मार्ग था। समाप्त सूचना पर नया आवेदन न करें।",
+      "पहले असफल आवेदकों को उस दौर में दोबारा आवेदन नहीं करना था; निगम योजना का लाभ पा चुके व्यक्ति बाहर थे। आगामी दौर KSWDC से जाँचें।"
+    ]
+  }
+});
+Object.assign(SCHEME_GUIDES["od-krishi-vidya"],{
+  "documentsSourceUrl": "https://www.myscheme.gov.in/hi/schemes/kvny",
+  "documentsSourceSection": "Government myScheme KVNY checklist and application step 6; institution confirms current enclosures",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Student Aadhaar, proof of Odisha residence, caste certificate only where required, and a passport-size photo.",
+      "Parent/guardian ration card and CM-KISAN beneficiary ID (not a new farmer application).",
+      "Student's own Aadhaar-linked bank details/IFSC; submit only on the official portal.",
+      "Institute declaration, admission/roll record, Class 10 certificate and last passed examination mark sheet.",
+      "Check the institute's current verification requirements; declare other scholarship/switching and any applicable PhD fellowship."
+    ],
+    "ta": [
+      "மாணவர் ஆதார், ஒடிசா இருப்புச் சான்று, தேவைப்பட்டால் சாதிச் சான்று, பாஸ்போர்ட் அளவு புகைப்படம்.",
+      "பெற்றோர்/பாதுகாவலர் குடும்ப அட்டை, CM-KISAN பயனாளர் எண் (புதிய விவசாயி விண்ணப்பம் அல்ல).",
+      "மாணவரின் சொந்த ஆதார் இணைத்த வங்கிக் கணக்கு விவரம்/IFSC; அரசு தளத்தில் மட்டும்.",
+      "நிறுவன உறுதிமொழிச் சான்று, சேர்க்கை/ரோல் பதிவு, 10ஆம் வகுப்புச் சான்று, கடைசியாகத் தேர்ச்சி பெற்ற தேர்வு மதிப்பெண் பட்டியல்.",
+      "நிறுவனத்தின் நடப்பு சரிபார்ப்பு தேவைகளை உறுதி; மற்ற உதவித்தொகை/மாற்றம், பொருந்தும் PhD உதவித்தொகை தெரிவிக்கவும்."
+    ],
+    "hi": [
+      "छात्र का आधार, ओडिशा निवास प्रमाण, जरूरत पर जाति प्रमाणपत्र, पासपोर्ट आकार फोटो।",
+      "अभिभावक का राशन कार्ड और CM-KISAN लाभार्थी ID (नया किसान आवेदन नहीं)।",
+      "छात्र का अपना आधार-लिंक बैंक विवरण/IFSC; केवल आधिकारिक पोर्टल में दें।",
+      "संस्था का घोषणा प्रमाण, प्रवेश/रोल रिकॉर्ड, दसवीं प्रमाण और अंतिम उत्तीर्ण परीक्षा की अंकतालिका।",
+      "संस्था की मौजूदा जाँच आवश्यकताएँ पूछें; अन्य छात्रवृत्ति/बदलाव और लागू PhD फेलोशिप घोषित करें।"
+    ]
+  }
+});
+Object.assign(SCHEME_GUIDES["tn-bc-welfare-hostels"],{
+  "documentsSourceUrl": "https://stationeryprinting.tn.gov.in/extraordinary/2026/278_Ex_II_1_2026.pdf#page=2",
+  "documentsSourceSection": "G.O.Ms.No.31, 10 June 2026, identity and exception provisions; full hostel attachment list partial",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "partial"
+});
+Object.assign(SCHEME_GUIDES["tn-farm-mechanisation"],{
+  "documentsSourceUrl": "https://www.tnagrisnet.tn.gov.in/people_app/goScheme/pending_ajax_list",
+  "documentsSourceSection": "Agrisnet SMAM agriculture row 1; district and equipment-specific checklist partial",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "partial"
+});
+SCHEME_GUIDES["tn-bc-welfare-hostels"].documents.en.push("Official hostel identity verification: Aadhaar proof or authentication. If awaiting Aadhaar, enroll and present original enrolment slip together with one approved original ID (photo passbook, PAN, passport, voter ID, driving licence, official photo certificate or other state-approved proof).","If facial/fingerprint verification fails, ask the official officer for OTP/TOTP when feasible, original Aadhaar letter QR verification otherwise, or the official exception mechanism. Do not share any ID numbers with JanMitra.");
+SCHEME_GUIDES["tn-farm-mechanisation"].documents.en.unshift("For the SMAM agriculture component, Tamil Nadu Agrisnet lists Patta, Chitta and Adangal. Confirm current Uzhavar upload and any category-specific evidence with local Agricultural Engineering Department.");
+SCHEME_GUIDES["tn-bc-welfare-hostels"].documents.ta.push("அரசு விடுதி அடையாள உறுதி: ஆதார் சான்று அல்லது அங்கீகாரம். ஆதார் வராதவருக்கு பதிவு செய்து அசல் பதிவு ரசீது மற்றும் ஏற்கப்படும் ஒரு அசல் அடையாளம் (புகைப்பட வங்கிப் புத்தகம், PAN, பாஸ்போர்ட், வாக்காளர் அட்டை, ஓட்டுநர் உரிமம், அதிகாரி புகைப்படச் சான்று அல்லது அரசு ஏற்கும் ஆதாரம்).","முகம்/கைரேகை உறுதி தோல்வியடைந்தால் அரசு அலுவலரிடம் இயன்றால் OTP/TOTP, இல்லையெனில் அசல் ஆதார் QR அல்லது அதிகாரப்பூர்வ விதிவிலக்கு முறையைக் கேளுங்கள். JanMitraவில் அடையாள எண்களை அளிக்க வேண்டாம்.");
+SCHEME_GUIDES["tn-farm-mechanisation"].documents.ta.unshift("வேளாண் இயந்திரமயமாக்கல் துணைத் திட்டத்திற்கு பட்டா, சிட்டா, அடங்கல். நடப்பு உழவர் பதிவேற்றம் மற்றும் சிறப்பு பிரிவுச் சான்றுகளை வட்டார வேளாண் பொறியியல் அலுவலகத்தில் உறுதி செய்யவும்.");
+SCHEME_GUIDES["tn-bc-welfare-hostels"].documents.hi.push("सरकारी छात्रावास पहचान: आधार प्रमाण अथवा सत्यापन। आधार लंबित हो तो नामांकन कर मूल पर्ची और एक मान्य मूल पहचान (फोटो पासबुक, PAN, पासपोर्ट, मतदाता कार्ड, ड्राइविंग लाइसेंस, अधिकारी फोटो प्रमाण या राज्य-स्वीकृत प्रमाण) दें।","चेहरा/फिंगरप्रिंट सत्यापन विफल हो तो अधिकारी से संभव हो पर OTP/TOTP, अन्यथा मूल आधार QR या आधिकारिक अपवाद प्रक्रिया पूछें। JanMitra में पहचान नंबर न दें।");
+SCHEME_GUIDES["tn-farm-mechanisation"].documents.hi.unshift("SMAM कृषि घटक हेतु पट्टा, चिट्टा और अडंगल; मौजूदा उझवर अपलोड और विशेष श्रेणी प्रमाण स्थानीय कृषि अभियांत्रिकी कार्यालय से जाँचें।");

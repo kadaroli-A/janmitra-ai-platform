@@ -12119,5 +12119,122 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "preferredTopics": [
       "apply"
     ]
+  },
+  {
+    "scheme": "ka-udyogini",
+    "id": "ka-udyogini-2026-call",
+    "topics": [
+      "eligibility",
+      "age",
+      "income",
+      "benefit"
+    ],
+    "url": "https://kswdc.karnataka.gov.in/uploads/30-11-2026_1793340751.pdf",
+    "section": "FY 2026–27 corporation notice, Udyogini row (closed cycle)",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For the 2026–27 call only: ages 21–55; bank loan ₹50,000–₹3 lakh; annual income ceiling ₹2 lakh for SC/ST and ₹1.5 lakh for others. SC/ST subsidy 75% capped at ₹2 lakh; others 30% capped at ₹90,000. Bank and corporation approval required.",
+      "ta": "2026–27 அறிவிப்பிற்கு மட்டும்: 21–55 வயது; வங்கிக் கடன் ₹50,000–₹3 லட்சம்; SC/ST வருமான உச்சவரம்பு ₹2 லட்சம், மற்றவர்களுக்கு ₹1.5 லட்சம். SC/ST மானியம் 75% அதிகபட்சம் ₹2 லட்சம்; மற்றவர்களுக்கு 30% அதிகபட்சம் ₹90,000. வங்கி, கழக ஒப்புதல் தேவை.",
+      "hi": "केवल 2026–27 सूचना: आयु 21–55; बैंक ऋण ₹50,000–₹3 लाख; SC/ST आय सीमा ₹2 लाख, अन्य ₹1.5 लाख। SC/ST अनुदान 75%, अधिकतम ₹2 लाख; अन्य 30%, अधिकतम ₹90,000। बैंक और निगम की मंजूरी जरूरी।"
+    },
+    "preferredTopics": [
+      "eligibility",
+      "age",
+      "income",
+      "benefit"
+    ]
+  },
+  {
+    "scheme": "ka-udyogini",
+    "id": "ka-udyogini-2026-status",
+    "topics": [
+      "status",
+      "apply"
+    ],
+    "url": "https://kswdc.karnataka.gov.in/uploads/30-11-2026_1793340751.pdf",
+    "section": "FY 2026–27 notice, deadline and official service centres",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The FY 2026–27 advertised application window ended 30 November 2026 at 5:30 pm. No later reopening verified. Check the corporation for a new call. Use approved service centres only for an active application window. Prior beneficiaries excluded from that call.",
+      "ta": "2026–27 அறிவிக்கப்பட்ட விண்ணப்ப காலம் 30 நவம்பர் 2026 மாலை 5.30 மணிக்கு முடிந்தது. புதிய காலம் உறுதி இல்லை; கழகத்தில் கேளுங்கள். செயலில் இருக்கும் காலத்தில் மட்டும் அரசு சேவை மையம் வழி. அந்த காலத்தில் முன்பு பயன் பெற்றோருக்கு விலக்கு.",
+      "hi": "2026–27 घोषित आवेदन अवधि 30 नवंबर 2026 शाम 5:30 बजे समाप्त हुई। बाद में खुलने की पुष्टि नहीं; निगम से पूछें। सक्रिय अवधि में ही अधिकृत सेवा केंद्र जाएँ। उस दौर में पूर्व लाभार्थी बाहर थे।"
+    },
+    "preferredTopics": [
+      "status",
+      "apply"
+    ]
+  },
+  {
+    "scheme": "ka-udyogini",
+    "id": "ka-udyogini-standing-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://kswdc.karnataka.gov.in/21/udyogini/en",
+    "section": "Standing KSWDC eligibility/documents, current-cycle additions separately",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Aadhaar, Karnataka residence evidence (one accepted alternative), Tahsildar income/caste evidence, activity project report and Aadhaar-seeded bank account. Confirm next-cycle enclosures.",
+      "ta": "ஆதார், கர்நாடக இருப்புச் சான்று (ஏற்கும் ஒன்று), வட்டாட்சியர் வருமான/சாதிச் சான்று, தொழில் அறிக்கை, ஆதார் இணைத்த வங்கி. அடுத்த கால ஆவணங்கள் உறுதி.",
+      "hi": "आधार, कर्नाटक निवास प्रमाण (एक विकल्प), तहसीलदार आय/जाति प्रमाण, परियोजना रिपोर्ट व आधार-लिंक बैंक खाता। अगले दौर के संलग्नक जाँचें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "od-krishi-vidya",
+    "id": "od-kvny-myscheme-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://www.myscheme.gov.in/hi/schemes/kvny",
+    "section": "Government myScheme KVNY checklist, application steps 3–8",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Student ID/Aadhaar, residence, applicable caste proof and photo; parent ration card and CM-KISAN beneficiary ID; student bank details, institute declaration, Class 10 certificate and last examination marksheet. Submit online at Odisha State Scholarship Portal; confirm institute verification.",
+      "ta": "மாணவர் ஆதார், இருப்பிடம், பொருந்தும் சாதிச் சான்று, புகைப்படம்; பெற்றோர் குடும்ப அட்டை, CM-KISAN பயனாளர் ID; மாணவர் வங்கி, நிறுவன உறுதிமொழி, 10ஆம் வகுப்பு சான்று, கடைசி தேர்வு மதிப்பெண். ஒடிசா அரசு உதவித்தொகை தளத்தில் அளித்து நிறுவன உறுதி.",
+      "hi": "छात्र आधार, निवास, लागू जाति प्रमाण और फोटो; अभिभावक राशन कार्ड व CM-KISAN ID; छात्र बैंक, संस्था घोषणा, दसवीं प्रमाण और अंतिम परीक्षा अंकपत्र। ओडिशा छात्रवृत्ति पोर्टल में आवेदन व संस्था की जाँच।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-bc-welfare-hostels",
+    "id": "tn-hostel-gazette-id",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://stationeryprinting.tn.gov.in/extraordinary/2026/278_Ex_II_1_2026.pdf#page=2",
+    "section": "G.O.Ms.No.31, 10 June 2026, sections 1–4",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Official hostel identity verification: Aadhaar proof or authentication. If awaiting Aadhaar, enroll and present original enrolment slip together with one approved original ID (photo passbook, PAN, passport, voter ID, driving licence, official photo certificate or other state-approved proof). If facial/fingerprint verification fails, ask the official officer for OTP/TOTP when feasible, original Aadhaar letter QR verification otherwise, or the official exception mechanism. Do not share any ID numbers with JanMitra.",
+      "ta": "அரசு விடுதி அடையாள உறுதி: ஆதார் சான்று அல்லது அங்கீகாரம். ஆதார் வராதவருக்கு பதிவு செய்து அசல் பதிவு ரசீது மற்றும் ஏற்கப்படும் ஒரு அசல் அடையாளம் (புகைப்பட வங்கிப் புத்தகம், PAN, பாஸ்போர்ட், வாக்காளர் அட்டை, ஓட்டுநர் உரிமம், அதிகாரி புகைப்படச் சான்று அல்லது அரசு ஏற்கும் ஆதாரம்). முகம்/கைரேகை உறுதி தோல்வியடைந்தால் அரசு அலுவலரிடம் இயன்றால் OTP/TOTP, இல்லையெனில் அசல் ஆதார் QR அல்லது அதிகாரப்பூர்வ விதிவிலக்கு முறையைக் கேளுங்கள். JanMitraவில் அடையாள எண்களை அளிக்க வேண்டாம்.",
+      "hi": "सरकारी छात्रावास पहचान: आधार प्रमाण अथवा सत्यापन। आधार लंबित हो तो नामांकन कर मूल पर्ची और एक मान्य मूल पहचान (फोटो पासबुक, PAN, पासपोर्ट, मतदाता कार्ड, ड्राइविंग लाइसेंस, अधिकारी फोटो प्रमाण या राज्य-स्वीकृत प्रमाण) दें। चेहरा/फिंगरप्रिंट सत्यापन विफल हो तो अधिकारी से संभव हो पर OTP/TOTP, अन्यथा मूल आधार QR या आधिकारिक अपवाद प्रक्रिया पूछें। JanMitra में पहचान नंबर न दें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-farm-mechanisation",
+    "id": "tn-smam-agrisnet-land-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnagrisnet.tn.gov.in/people_app/goScheme/pending_ajax_list",
+    "section": "Agrisnet SMAM agriculture component row 1",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For the SMAM agriculture component, Tamil Nadu Agrisnet lists Patta, Chitta and Adangal. Confirm current Uzhavar upload and any category-specific evidence with local Agricultural Engineering Department.",
+      "ta": "வேளாண் இயந்திரமயமாக்கல் துணைத் திட்டத்திற்கு பட்டா, சிட்டா, அடங்கல். நடப்பு உழவர் பதிவேற்றம் மற்றும் சிறப்பு பிரிவுச் சான்றுகளை வட்டார வேளாண் பொறியியல் அலுவலகத்தில் உறுதி செய்யவும்.",
+      "hi": "SMAM कृषि घटक हेतु पट्टा, चिट्टा और अडंगल; मौजूदा उझवर अपलोड और विशेष श्रेणी प्रमाण स्थानीय कृषि अभियांत्रिकी कार्यालय से जाँचें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   }
 ];

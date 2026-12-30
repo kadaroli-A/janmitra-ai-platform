@@ -1566,11 +1566,12 @@ function applicationStatusText(scheme, lang) {
         gardenQuota: {en:'Official portal: registration stops when a block reaches its kit target. Check the current block and kit before paying; payment does not guarantee allotment.',ta:'அரசு தளம்: வட்டார தொகுப்பு இலக்கு எட்டினால் பதிவு நிற்கும். பணம் செலுத்துமுன் நடப்பு வட்டாரம்/தொகுப்பு உறுதி; பணம் ஒதுக்கீட்டை உறுதி செய்யாது.',hi:'सरकारी पोर्टल: ब्लॉक किट लक्ष्य पूरा होने पर पंजीकरण रुकता है। भुगतान से पहले वर्तमान ब्लॉक/किट जाँचें; भुगतान आवंटन की गारंटी नहीं।'},
         vishwakarmaTarget: {en:'PIB 16 Sep 2026: the 30 lakh registration target was achieved. Existing benefits continue; fresh intake is not confirmed. Ask the official CSC before applying.',ta:'16 செப்டம்பர் 2026 PIB: 30 லட்சம் பதிவு இலக்கு எட்டியது. ஏற்கெனவே உள்ள பயன்கள் தொடர்கின்றன; புதிய பதிவு உறுதியாகவில்லை. விண்ணப்பிக்கும் முன் அரசு CSC-ல் கேளுங்கள்.',hi:'PIB 16 सितंबर 2026: 30 लाख पंजीकरण लक्ष्य पूरा हुआ। मौजूदा लाभ जारी हैं; नया पंजीकरण पुष्ट नहीं। आवेदन से पहले सरकारी CSC से पूछें।'},
         epfJoining: {en:'Part A qualifying joining period: 1 Aug 2025–31 Jul 2027. Employer contribution records and official verification determine payment.',ta:'பிரிவு A சேர்க்கை காலம்: 1 ஆகஸ்ட் 2025–31 ஜூலை 2027. நிறுவனம் பங்களிப்பு மற்றும் அரசு சரிபார்ப்பின் அடிப்படையில் பணம் வழங்கப்படும்.',hi:'भाग A पात्र नियुक्ति अवधि: 1 अगस्त 2025–31 जुलाई 2027। नियोक्ता अंशदान और सरकारी सत्यापन के आधार पर भुगतान।'},
+        udyoginiClosed: {"en": "The FY 2026–27 advertised application window ended 30 November 2026 at 5:30 pm. No later reopening verified. Check the corporation for a new call.", "ta": "2026–27 அறிவிக்கப்பட்ட விண்ணப்ப காலம் 30 நவம்பர் 2026 மாலை 5.30 மணிக்கு முடிந்தது. புதிய காலம் உறுதி இல்லை; கழகத்தில் கேளுங்கள்.", "hi": "2026–27 घोषित आवेदन अवधि 30 नवंबर 2026 शाम 5:30 बजे समाप्त हुई। बाद में खुलने की पुष्टि नहीं; निगम से पूछें।"},
         unknown: {en:'Current application window not independently confirmed; check the official source.',ta:'நடப்பு விண்ணப்ப காலம் தனியாக உறுதிசெய்யப்படவில்லை; அதிகாரப்பூர்வ ஆதாரத்தைப் பாருங்கள்.',hi:'वर्तमान आवेदन अवधि स्वतंत्र रूप से पुष्ट नहीं; आधिकारिक स्रोत देखें।'}
     };
     const key = ({
         'vetri-laptop':'vetri','vetri-magalir-goats':'closed','tn-free-milch-cow':'closed',
-        'pm-surya-ghar':'solarPaused','pm-viksit-bharat-rozgar':'epfJoining','pm-vishwakarma':'vishwakarmaTarget','tn-vetri-illatharasi-home-garden':'gardenQuota','pm-fasal-bima':'cropInsurance',
+        'ka-udyogini':'udyoginiClosed','pm-surya-ghar':'solarPaused','pm-viksit-bharat-rozgar':'epfJoining','pm-vishwakarma':'vishwakarmaTarget','tn-vetri-illatharasi-home-garden':'gardenQuota','pm-fasal-bima':'cropInsurance',
         'tn-mtc-free-student-pass':'studentPass','tn-fishing-ban-relief':'fish',
         'tn-disability-student-scholarship':'cuddalore','tn-visual-reader-allowance':'cuddalore',
         'tn-makkalai-thedi-maruthuvam':'service','tn-padham-paadhukappom':'service','tn-innuyir-kaappom-48':'service','tn-jssk':'service'
@@ -1867,9 +1868,9 @@ function makeRagExplanation(scheme,lang,expanded) {
 }
 // Main results RAG: send only explicitly requested public scheme IDs.
 const MAIN_RAG_COPY = {
- en:{title:'Source-backed recommendation overview',intro:'Review the official evidence for these suggested schemes together. Only the shown public scheme IDs and language are sent; your profile stays on this device.',button:'Get recommendation overview',key:'Optional AI demo key',loading:'Retrieving the reviewed evidence…',selected:'AI-organized official evidence · unchanged text',retrieved:'Retrieved official evidence · no model generation',unavailable:'Overview unavailable. The local scheme cards and official links remain available.',note:'This overview does not change eligibility, verify application status, or promise approval.'},
- ta:{title:'அரசு ஆதாரத்துடன் பரிந்துரைகளின் சுருக்கம்',intro:'பரிந்துரைக்கப்பட்ட இந்தத் திட்டங்களின் அரசு ஆதாரங்களை ஒன்றாகப் பாருங்கள். காட்டப்பட்ட திட்ட ID மற்றும் மொழி மட்டும் அனுப்பப்படும்; உங்கள் சுயவிவரம் இந்தச் சாதனத்திலேயே இருக்கும்.',button:'பரிந்துரைகளின் சுருக்கம் பெறுங்கள்',key:'விருப்பமான AI டெமோ சாவி',loading:'அரசு ஆதாரம் பெறப்படுகிறது…',selected:'AI வரிசைப்படுத்திய அரசு ஆதாரம் · மாற்றப்படாத உரை',retrieved:'அரசு ஆதாரம் பெறப்பட்டது · AI உருவாக்கம் இல்லை',unavailable:'சுருக்கம் கிடைக்கவில்லை. உள்ளூர் திட்ட விவரங்களும் அரசு இணைப்புகளும் உள்ளன.',note:'இது தகுதியை மாற்றாது; விண்ணப்ப நிலையை உறுதிப்படுத்தாது; ஒப்புதலுக்கு உத்தரவாதமில்லை.'},
- hi:{title:'आधिकारिक प्रमाण सहित सुझावों का अवलोकन',intro:'इन सुझाई गई योजनाओं के आधिकारिक प्रमाण एक साथ देखें। केवल दिखाई गई सार्वजनिक योजना ID और भाषा भेजी जाती है; आपकी प्रोफ़ाइल इस डिवाइस पर रहती है।',button:'सुझावों का अवलोकन पाएँ',key:'वैकल्पिक AI डेमो कुंजी',loading:'समीक्षित प्रमाण प्राप्त हो रहे हैं…',selected:'AI द्वारा क्रमबद्ध आधिकारिक प्रमाण · अपरिवर्तित पाठ',retrieved:'आधिकारिक प्रमाण प्राप्त · मॉडल निर्माण नहीं',unavailable:'अवलोकन उपलब्ध नहीं। स्थानीय योजना कार्ड और आधिकारिक लिंक उपलब्ध हैं।',note:'यह पात्रता नहीं बदलता, आवेदन की स्थिति सत्यापित नहीं करता और स्वीकृति की गारंटी नहीं देता।'}
+ en:{title:'Source-backed recommendation overview',intro:'Review the official evidence for these suggested schemes together. Only the shown public scheme IDs and language are sent; your profile stays on this device.',button:'Get recommendation overview',key:'Optional AI demo key',loading:'Retrieving the reviewed evidence…',selected:'AI-organized official evidence · unchanged text',retrieved:'Retrieved official evidence · no model generation',local:'Local retrieved official evidence · no model generation',unavailable:'Overview unavailable. The local scheme cards and official links remain available.',note:'This overview does not change eligibility, verify application status, or promise approval.'},
+ ta:{title:'அரசு ஆதாரத்துடன் பரிந்துரைகளின் சுருக்கம்',intro:'பரிந்துரைக்கப்பட்ட இந்தத் திட்டங்களின் அரசு ஆதாரங்களை ஒன்றாகப் பாருங்கள். காட்டப்பட்ட திட்ட ID மற்றும் மொழி மட்டும் அனுப்பப்படும்; உங்கள் சுயவிவரம் இந்தச் சாதனத்திலேயே இருக்கும்.',button:'பரிந்துரைகளின் சுருக்கம் பெறுங்கள்',key:'விருப்பமான AI டெமோ சாவி',loading:'அரசு ஆதாரம் பெறப்படுகிறது…',selected:'AI வரிசைப்படுத்திய அரசு ஆதாரம் · மாற்றப்படாத உரை',retrieved:'அரசு ஆதாரம் பெறப்பட்டது · AI உருவாக்கம் இல்லை',local:'சாதனத்திலிருந்து பெற்ற அரசு ஆதாரம் · AI உருவாக்கம் இல்லை',unavailable:'சுருக்கம் கிடைக்கவில்லை. உள்ளூர் திட்ட விவரங்களும் அரசு இணைப்புகளும் உள்ளன.',note:'இது தகுதியை மாற்றாது; விண்ணப்ப நிலையை உறுதிப்படுத்தாது; ஒப்புதலுக்கு உத்தரவாதமில்லை.'},
+ hi:{title:'आधिकारिक प्रमाण सहित सुझावों का अवलोकन',intro:'इन सुझाई गई योजनाओं के आधिकारिक प्रमाण एक साथ देखें। केवल दिखाई गई सार्वजनिक योजना ID और भाषा भेजी जाती है; आपकी प्रोफ़ाइल इस डिवाइस पर रहती है।',button:'सुझावों का अवलोकन पाएँ',key:'वैकल्पिक AI डेमो कुंजी',loading:'समीक्षित प्रमाण प्राप्त हो रहे हैं…',selected:'AI द्वारा क्रमबद्ध आधिकारिक प्रमाण · अपरिवर्तित पाठ',retrieved:'आधिकारिक प्रमाण प्राप्त · मॉडल निर्माण नहीं',local:'डिवाइस से प्राप्त आधिकारिक प्रमाण · मॉडल निर्माण नहीं',unavailable:'अवलोकन उपलब्ध नहीं। स्थानीय योजना कार्ड और आधिकारिक लिंक उपलब्ध हैं।',note:'यह पात्रता नहीं बदलता, आवेदन की स्थिति सत्यापित नहीं करता और स्वीकृति की गारंटी नहीं देता।'}
 };
 function mainRagRows(entry,lang) {
     const pool=(entry.retrieval?.passages||[]).filter(r=>r.summary?.[lang]);
@@ -1882,6 +1883,13 @@ function mainRagRows(entry,lang) {
     }
     for(const row of pool){if(rows.length===6)break;if(!rows.includes(row))rows.push(row);}
     return rows;
+}
+// Build an identical, source-bound overview from bundled reviewed evidence.
+function localMainRagResult(chosen,lang) {
+    return {mode:'retrieval',unindexed:[],items:[...chosen].map(([scheme_id,entry])=>{
+        const sources=mainRagRows(entry,lang).map(r=>({id:r.id,text:r.summary[lang],source_url:r.url,source_section:r.section,checked:r.checked}));
+        return {scheme_id,sources,claims:sources.map(r=>({text:r.text,citations:[r.id]}))};
+    })};
 }
 function makeMainRagPanel(entries,lang) {
     const indexed=entries.filter(e=>mainRagRows(e,lang).length).slice(0,3);
@@ -1899,6 +1907,35 @@ function makeMainRagPanel(entries,lang) {
     const output=document.createElement('div');output.id='main-rag-output';output.setAttribute('aria-live','polite');
     const warning=document.createElement('p');warning.textContent=copy.note;
     const chosen=new Map(indexed.map(e=>[e.scheme.id,e]));
+    const render=(data,label)=>{
+        if(!['retrieval','model_selected'].includes(data.mode)||!Array.isArray(data.items)||!Array.isArray(data.unindexed)||data.unindexed.length||data.items.length!==chosen.size)throw Error('incomplete evidence');
+        const seen=new Set(),fragment=document.createDocumentFragment();
+        const status=document.createElement('strong');status.textContent=label;fragment.appendChild(status);
+        for(const item of data.items){
+            const entry=chosen.get(item?.scheme_id);
+            if(!entry||seen.has(item.scheme_id)||!Array.isArray(item.sources)||!item.sources.length||!Array.isArray(item.claims)||item.claims.length!==item.sources.length)throw Error('invalid group');
+            seen.add(item.scheme_id);
+            const reviewed=new Map(mainRagRows(entry,lang).map(r=>[r.id,r]));
+            if(item.sources.length!==reviewed.size)throw Error('incomplete sources');
+            const sources=new Map();
+            for(const source of item.sources){
+                const row=reviewed.get(source?.id);
+                if(!row||sources.has(source.id)||source.text!==row.summary[lang]||source.source_url!==row.url||source.source_section!==row.section||source.checked!==row.checked||!safePublicUrl(row.url))throw Error('unreviewed source');
+                sources.set(source.id,source);
+            }
+            const title=document.createElement('h4');title.textContent=entry.scheme.name[lang]||entry.scheme.name.en;fragment.appendChild(title);
+            const cited=new Set();
+            for(const claim of item.claims){
+                if(!claim||!Array.isArray(claim.citations)||claim.citations.length!==1)throw Error('unsupported claim');
+                const id=claim.citations[0],source=sources.get(id);
+                if(!source||cited.has(id)||claim.text!==source.text)throw Error('unsupported claim');
+                cited.add(id);
+                const p=document.createElement('p');p.textContent=claim.text+' ';
+                const a=document.createElement('a');a.href=safePublicUrl(source.source_url);a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+(RAG_COPY[lang]||RAG_COPY.en).source+' '+source.source_section+']';p.appendChild(a);fragment.appendChild(p);
+            }
+        }
+        output.replaceChildren(fragment);
+    };
     button.onclick=async()=>{
         const token=key.value.trim();key.value='';
         const snapshot=analysisResults;
@@ -1907,40 +1944,22 @@ function makeMainRagPanel(entries,lang) {
         const localDemo=['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('localRag')==='1';
         const control=new AbortController();const timer=setTimeout(()=>control.abort(),localDemo?120000:35000);
         try{
+            if(!localDemo&&navigator.onLine===false)throw Error('offline');
             const headers={'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;
             const endpoint=(localDemo?'http://127.0.0.1:8000':'https://janmitra-backend.onrender.com')+'/main-recommendations';
             const response=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({scheme_ids:[...chosen.keys()],language:lang}),signal:control.signal,credentials:'omit'});
             if(!response.ok)throw Error('unavailable');
             const data=await response.json();
             if(!stillCurrent())return;
-            if(!['retrieval','model_selected'].includes(data.mode)||!Array.isArray(data.items)||!Array.isArray(data.unindexed)||data.unindexed.length||data.items.length!==chosen.size)throw Error('incomplete evidence');
-            const seen=new Set(),fragment=document.createDocumentFragment();
-            const status=document.createElement('strong');status.textContent=data.mode==='model_selected'?copy.selected:copy.retrieved;fragment.appendChild(status);
-            for(const item of data.items){
-                const entry=chosen.get(item?.scheme_id);
-                if(!entry||seen.has(item.scheme_id)||!Array.isArray(item.sources)||!item.sources.length||!Array.isArray(item.claims)||item.claims.length!==item.sources.length)throw Error('invalid group');
-                seen.add(item.scheme_id);
-                const reviewed=new Map(mainRagRows(entry,lang).map(r=>[r.id,r]));
-                if(item.sources.length!==reviewed.size)throw Error('incomplete sources');
-                const sources=new Map();
-                for(const source of item.sources){
-                    const row=reviewed.get(source?.id);
-                    if(!row||sources.has(source.id)||source.text!==row.summary[lang]||source.source_url!==row.url||source.source_section!==row.section||source.checked!==row.checked||!safePublicUrl(row.url))throw Error('unreviewed source');
-                    sources.set(source.id,source);
-                }
-                const title=document.createElement('h4');title.textContent=entry.scheme.name[lang]||entry.scheme.name.en;fragment.appendChild(title);
-                const cited=new Set();
-                for(const claim of item.claims){
-                    if(!claim||!Array.isArray(claim.citations)||claim.citations.length!==1)throw Error('unsupported claim');
-                    const id=claim.citations[0],source=sources.get(id);
-                    if(!source||cited.has(id)||claim.text!==source.text)throw Error('unsupported claim');
-                    cited.add(id);
-                    const p=document.createElement('p');p.textContent=claim.text+' ';
-                    const a=document.createElement('a');a.href=safePublicUrl(source.source_url);a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+(RAG_COPY[lang]||RAG_COPY.en).source+' '+source.source_section+']';p.appendChild(a);fragment.appendChild(p);
-                }
+            render(data,data.mode==='model_selected'?copy.selected:copy.retrieved);
+        }catch(e){
+            if(stillCurrent()){
+                // Reject altered API claims rather than displaying them. The local
+                // result goes through the same citation and completeness checks.
+                try{render(localMainRagResult(chosen,lang),copy.local);}
+                catch{output.textContent=copy.unavailable;}
             }
-            output.replaceChildren(fragment);
-        }catch(e){if(stillCurrent())output.textContent=copy.unavailable;}
+        }
         finally{clearTimeout(timer);if(stillCurrent())button.disabled=false;}
     };
     box.append(heading,note,names,key,button,output,warning);return box;
@@ -2291,6 +2310,9 @@ function setupGuideStages(lang) {
 // Only real, specifically sourced videos are shown. No generic animation or
 // invented walkthrough is substituted when an official tutorial is unavailable.
 const OFFICIAL_APPLICATION_VIDEOS = {
+    "national-apprenticeship-naps2": [{"kind": "youtube", "id": "0dt82kfvbQ4", "source": "https://nsdcindia.org/youtube/index.php", "publisher": "NSDC India official channel", "title": {"en": "Candidate profile, uploads and application (18 Jan 2026)", "ta": "விண்ணப்பதாரர் பதிவு விவரம், ஆவணம், விண்ணப்பம் (18 ஜன 2026)", "hi": "उम्मीदवार प्रोफाइल, अपलोड और आवेदन (18 जनवरी 2026)"}, "scope": {"en": "Official NSDC candidate tutorial. Follow current Apprenticeship India portal requirements; registration is not selection or stipend approval. Actual playback/language not independently tested.", "ta": "அரசு NSDC விண்ணப்பதாரர் வழிகாட்டி. Apprenticeship India நடப்பு விதிகளைப் பின்பற்றவும்; பதிவு தேர்வு/ஊக்கத்தொகை ஒப்புதல் அல்ல. வீடியோ இயக்கம்/மொழி தனியாகச் சோதிக்கவில்லை.", "hi": "आधिकारिक NSDC उम्मीदवार मार्गदर्शिका। वर्तमान Apprenticeship India नियम जाँचें; पंजीकरण चयन या स्टाइपेंड स्वीकृति नहीं। वास्तविक प्लेबैक/भाषा स्वतंत्र रूप से जाँची नहीं।"}}, {"kind": "youtube", "id": "M-deiGe09RI", "source": "https://nsdcindia.org/youtube/index.php", "publisher": "NSDC India official channel", "title": {"en": "Candidate registration walkthrough (22 Feb 2026)", "ta": "விண்ணப்பதாரர் பதிவு வழிகாட்டி (22 பிப் 2026)", "hi": "उम्मीदवार पंजीकरण मार्गदर्शिका (22 फरवरी 2026)"}, "scope": {"en": "Official NSDC candidate tutorial. Follow current Apprenticeship India portal requirements; registration is not selection or stipend approval. Actual playback/language not independently tested.", "ta": "அரசு NSDC விண்ணப்பதாரர் வழிகாட்டி. Apprenticeship India நடப்பு விதிகளைப் பின்பற்றவும்; பதிவு தேர்வு/ஊக்கத்தொகை ஒப்புதல் அல்ல. வீடியோ இயக்கம்/மொழி தனியாகச் சோதிக்கவில்லை.", "hi": "आधिकारिक NSDC उम्मीदवार मार्गदर्शिका। वर्तमान Apprenticeship India नियम जाँचें; पंजीकरण चयन या स्टाइपेंड स्वीकृति नहीं। वास्तविक प्लेबैक/भाषा स्वतंत्र रूप से जाँची नहीं।"}}],
+    "ujjwala": [{"kind": "youtube", "id": "k0pJ3Nf-Pl8", "source": "https://pmuy.gov.in/index.aspx", "publisher": "Official PMUY portal – Ministry of Petroleum and Natural Gas", "title": {"en": "Apply for PMUY connection (official portal video)", "ta": "PMUY இணைப்பு விண்ணப்பம் (அரசு தள வீடியோ)", "hi": "PMUY कनेक्शन के लिए आवेदन (आधिकारिक पोर्टल वीडियो)"}, "scope": {"en": "The scheme portal embeds this under its application heading. Confirm current distributor guidance. Actual video language and playback not independently verified.", "ta": "திட்டத்தின் அரசு தளம் விண்ணப்பப் பகுதியில் இதைக் காட்டுகிறது. நடப்பு விநியோகஸ்தர் வழிகாட்டி உறுதி. வீடியோ மொழி/இயக்கம் தனியாக உறுதி இல்லை.", "hi": "योजना का आधिकारिक पोर्टल इसे आवेदन शीर्षक में दिखाता है। वर्तमान वितरक निर्देश जाँचें। वीडियो भाषा/प्लेबैक स्वतंत्र रूप से पुष्ट नहीं।"}}],
+    "od-krishi-vidya": [{"kind": "page", "url": "https://scholarship.odisha.gov.in/website/how-to-apply", "source": "https://agri.odisha.gov.in/en/node/193535", "publisher": "Odisha State Scholarship Portal – Government of Odisha", "title": {"en": "Official shared scholarship portal tutorial page", "ta": "அரசு பொதுவான உதவித்தொகை தள வழிகாட்டிப் பக்கம்", "hi": "आधिकारिक साझा छात्रवृत्ति पोर्टल ट्यूटोरियल पृष्ठ"}, "scope": {"en": "Use the shared portal tutorial for registration and choose Krishi Vidya Nidhi Yojana under Agriculture & FE. This is a portal-level tutorial, not a verified scheme-specific video; actual playback/language not tested.", "ta": "பதிவுக்கு பொதுவான தள வழிகாட்டி; வேளாண்மை & FE கீழ் கிருஷி வித்யா நிதி தேர்வு. இது தள வழிகாட்டி; திட்டத்துக்கான தனி வீடியோ அல்ல. இயக்கம்/மொழி சோதிக்கவில்லை.", "hi": "पंजीकरण हेतु साझा पोर्टल ट्यूटोरियल; कृषि व FE में कृषि विद्या निधि योजना चुनें। यह पोर्टल मार्गदर्शिका है, अलग योजना वीडियो नहीं; प्लेबैक/भाषा जाँची नहीं।"}}],
     "pm-fasal-bima": [{"kind": "page", "url": "https://pmfby.gov.in/lms/", "source": "https://pmfby.gov.in/lms/", "publisher": "Ministry of Agriculture & Farmers Welfare – official PMFBY LMS", "title": {"en": "Official farmer self-enrolment / mobile app tutorial courses", "ta": "அரசு விவசாயி சுய பதிவு / கைபேசி செயலி வழிகாட்டிப் பாடங்கள்", "hi": "सरकारी किसान स्वयं-नामांकन / मोबाइल ऐप ट्यूटोरियल पाठ्यक्रम"}, "scope": {"en": "Find the listed NCIP farmer self-enrolment (Hindi) or PMFBY Crop Insurance Mobile App course; the portal may require registration. Course listing confirmed, direct media playback not verified. This is guidance, not an application submission.", "ta": "NCIP விவசாயி சுய பதிவு (இந்தி) அல்லது PMFBY கைபேசி செயலி பாடத்தைத் தேர்வு செய்யவும்; தள பதிவு தேவைப்படலாம். பாடப் பட்டியல் உறுதி; நேரடி வீடியோ இயக்கம் உறுதி இல்லை. வழிகாட்டி மட்டுமே, விண்ணப்பம் அல்ல.", "hi": "NCIP किसान स्वयं-नामांकन हिन्दी या PMFBY मोबाइल ऐप पाठ चुनें; पोर्टल पंजीकरण माँग सकता है। पाठ सूची पुष्ट, प्रत्यक्ष वीडियो प्लेबैक अपुष्ट। केवल मार्गदर्शन, आवेदन नहीं।"}}],
     "pm-vishwakarma": [
     {
