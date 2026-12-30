@@ -23,3 +23,28 @@ class LocalMainOrderTests(unittest.TestCase):
             self.assertIsNone(local_rag.order_main_local(items))
             model.create_chat_completion.return_value={"choices":[{"message":{"content":json.dumps({**indexes,"0":[True]+indexes["0"][1:]})}}]}
             self.assertIsNone(local_rag.order_main_local(items))
+
+    def test_unique_grammar_accepts_each_index_exactly_once(self):
+        import itertools
+        import re
+        counts=[1,3,6]
+        grammar=local_rag.main_order_grammar(counts)
+        self.assertIn('root ::= "{" ws',grammar)
+        rules=dict(line.split(" ::= ",1) for line in grammar.splitlines())
+        def expand(name):
+            output=[]
+            for choice in rules[name].split(" | "):
+                match=re.fullmatch(r'"(\d+)"(?: ws "," ws (g\d+-\d+))?',choice)
+                self.assertIsNotNone(match,choice)
+                token=int(match.group(1))
+                if match.group(2):
+                    output.extend((token,)+tail for tail in expand(match.group(2)))
+                else:
+                    output.append((token,))
+            return output
+        for group,count in enumerate(counts):
+            values=expand(f'g{group}-{(1<<count)-1}')
+            self.assertEqual(len(values),len(set(values)))
+            self.assertEqual(set(values),set(itertools.permutations(range(count))))
+        for bad in ([],[0],[7],[1,1,1,1],[True]):
+            with self.assertRaises(ValueError):local_rag.main_order_grammar(bad)

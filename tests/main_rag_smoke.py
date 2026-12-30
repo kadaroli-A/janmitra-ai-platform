@@ -13,8 +13,8 @@ REMOTE_LABELS={
     "ta":"அரசு ஆதாரம் பெறப்பட்டது · AI உருவாக்கம் இல்லை",
     "hi":"आधिकारिक प्रमाण प्राप्त · मॉडल निर्माण नहीं",
 }
-def open_results(page, lang):
-    page.goto(BASE,wait_until="domcontentloaded")
+def open_results(page, lang, url=BASE):
+    page.goto(url,wait_until="domcontentloaded")
     page.locator("#lang-card-"+lang).click()
     page.locator("#start-btn").click()
     page.locator("#manual-mode-btn").click()
@@ -150,5 +150,27 @@ with sync_playwright() as p:
         assert page.locator("#main-recommendation-rag").count()==0
         assert page.evaluate("!window.__oldRagOutput.isConnected && window.__oldRagOutput.innerHTML===window.__oldRagHTML")
         page.close()
+    # A fresh genuine loopback-demo URL bounds local CPU inference to one
+    # scheme without reducing the other deterministic recommendation cards.
+    page=browser.new_page()
+    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+    open_results(page,"en",BASE+"?localRag=1")
+    expected=evidence(page,"en")[:1]
+    assert page.evaluate("personalizedSchemes().length")>1
+    assert page.locator("#main-recommendation-rag > ul > li").count()==1
+    assert "one recommended scheme at a time" in page.locator("#main-recommendation-rag").inner_text()
+    page.evaluate("""() => {
+        window.fetch=(url,opts)=>new Promise(resolve=>{
+            window.__localRequest={url,opts};window.__resolveLocal=resolve;
+        });
+    }""")
+    page.locator("#main-rag-demo-key").fill("fake-test-local")
+    page.locator("#main-rag-button").click()
+    assert page.evaluate("window.__localRequest.url")=="http://127.0.0.1:8000/main-recommendations"
+    assert page.evaluate("JSON.parse(window.__localRequest.opts.body)")=={"scheme_ids":[expected[0]["scheme_id"]],"language":"en"}
+    assert page.evaluate("window.__localRequest.opts.headers.Authorization")=="Bearer fake-test-local"
+    page.evaluate("items=>window.__resolveLocal({ok:true,json:async()=>({mode:'model_selected',items,unindexed:[]})})",expected)
+    check_reviewed_output(page,expected,"en","AI-organized official evidence · unchanged text")
+    page.close()
     browser.close()
-print("PASS: explicit private request, validated online evidence, rejected malformed claims, localized exact offline fallback and stale profile protection")
+print("PASS: explicit private request, validated online evidence, rejected malformed claims, localized exact offline fallback, stale profile protection, and bounded one-scheme laptop AI")

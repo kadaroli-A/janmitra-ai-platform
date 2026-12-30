@@ -1953,13 +1953,17 @@ function localMainRagResult(chosen,lang) {
     })};
 }
 function makeMainRagPanel(entries,lang) {
-    const indexed=entries.filter(e=>mainRagRows(e,lang).length).slice(0,3);
+    // A laptop CPU demo processes the first recommended scheme per request;
+    // all deterministic recommendation cards remain available. Public
+    // retrieval keeps the existing three-scheme overview.
+    const localMainDemo=['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('localRag')==='1';
+    const indexed=entries.filter(e=>mainRagRows(e,lang).length).slice(0,localMainDemo?1:3);
     if(!indexed.length)return null;
     const copy=MAIN_RAG_COPY[lang]||MAIN_RAG_COPY.en, box=document.createElement('section');
     box.className='rag-explanation main-rag-panel';
     box.id='main-recommendation-rag';
     const heading=document.createElement('h3');heading.textContent=copy.title;
-    const note=document.createElement('p');note.textContent=copy.intro;
+    const note=document.createElement('p');note.textContent=localMainDemo?({en:'Local AI demonstration: one recommended scheme at a time to keep CPU inference bounded. All the other matching scheme cards remain available. Only the shown scheme ID and language are sent to your laptop server.',ta:'உள்ளூர் AI செயல்விளக்கம்: CPU நேரத்தைக் கட்டுப்படுத்த ஒரே நேரத்தில் ஒரு பரிந்துரைக்கப்பட்ட திட்டம். மற்ற பொருத்தமான திட்ட அட்டைகள் அனைத்தும் உள்ளன. காட்டப்பட்ட திட்ட ID மற்றும் மொழி மட்டும் உங்கள் மடிக்கணினிச் சேவையகத்துக்கு அனுப்பப்படும்.',hi:'स्थानीय AI डेमो: CPU समय सीमित रखने के लिए एक बार में एक सुझाई गई योजना। बाकी मेल खाने वाले योजना कार्ड उपलब्ध हैं। केवल दिखाई गई योजना ID और भाषा आपके लैपटॉप सर्वर को भेजी जाती है।'})[lang]||copy.intro:copy.intro;
     const names=document.createElement('ul');
     for(const e of indexed){const li=document.createElement('li');li.textContent=e.scheme.name[lang]||e.scheme.name.en;names.appendChild(li);}
     const key=document.createElement('input');key.type='password';key.autocomplete='off';key.maxLength=256;
@@ -2010,7 +2014,7 @@ function makeMainRagPanel(entries,lang) {
             try{render(localMainRagResult(chosen,lang),copy.local);localShown=true;}
             catch{/* Continue to the API; its response must pass the same validation. */}
         }
-        const control=new AbortController();const timer=setTimeout(()=>control.abort(),localDemo?120000:35000);
+        const control=new AbortController();const timer=setTimeout(()=>control.abort(),localDemo?240000:35000);
         try{
             if(!localDemo&&navigator.onLine===false)throw Error('offline');
             const headers={'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;

@@ -12,9 +12,31 @@ from setup_local_model import MODEL, verify
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def exact_model_result(result, expected):
+    """Require real model-selected output and every reviewed source byte unchanged."""
+    if result.get("mode")!="model_selected" or result.get("unindexed"):
+        return False
+    groups=result.get("items",[])
+    if [g["scheme_id"] for g in groups]!=list(expected):
+        return False
+    for group in groups:
+        sources=group["sources"]
+        claims=group["claims"]
+        reviewed={r["id"]:r for r in expected[group["scheme_id"]]}
+        if len(claims)!=len(sources) or len(sources)!=len(reviewed):
+            return False
+        if {r["id"]:r for r in sources}!=reviewed:
+            return False
+        if claims!=[{"text":r["text"],"citations":[r["id"]]} for r in sources]:
+            return False
+    return True
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model",type=Path,default=Path.home()/".janmitra-models"/MODEL)
+    parser.add_argument("--scheme-ids",nargs="+",default=["pm-vishwakarma"],
+                        help="One to three public scheme IDs from the actual demo results.")
     args=parser.parse_args()
     if not verify(args.model):
         print("Pinned model missing or invalid; run setup_local_model.py --download first.")
@@ -26,23 +48,22 @@ def main():
                       JANMITRA_POLLY_ENABLED="0",JANMITRA_EVIDENCE_GENERATION_ENABLED="0",AWS_EC2_METADATA_DISABLED="true")
     sys.path.insert(0,str(ROOT))
     from fastapi.testclient import TestClient
-    from backend import app
+    from backend import app, main_rag
     client=TestClient(app.app)
     with patch.object(app,"aws_client",side_effect=AssertionError("Unexpected AWS invocation")), \
          patch.object(app,"main_rag_client",side_effect=AssertionError("Unexpected AWS invocation")):
         for lang in ("en","ta","hi"):
             start=time.monotonic()
-            response=client.post("/main-recommendations",json={
-                "scheme_ids":["ujjwala","mudra","pm-kisan-maandhan"],"language":lang},
+            query=main_rag.MainRecommendationQuery(scheme_ids=args.scheme_ids,language=lang)
+            expected,missing=main_rag.collect(query)
+            if missing or len(expected)!=len(args.scheme_ids):
+                print("Unindexed demo scheme IDs:",missing)
+                return 1
+            response=client.post("/main-recommendations",json=query.model_dump(),
                 headers={"Authorization":"Bearer "+token})
             result=response.json()
-            checks=response.status_code==200 and result.get("mode")=="model_selected" and not result.get("unindexed")
             groups=result.get("items",[])
-            checks=checks and len(groups)==3 and all(
-                len(g["claims"])==len(g["sources"])==4 and
-                {c["citations"][0]:c["text"] for c in g["claims"]}==
-                {s["id"]:s["text"] for s in g["sources"]} for g in groups
-            )
+            checks=response.status_code==200 and exact_model_result(result,expected)
             print(json.dumps({"language":lang,"mode":result.get("mode"),"groups":len(groups),
                 "citations":sum(len(g["claims"]) for g in groups),"seconds":round(time.monotonic()-start,2),
                 "verified":checks}),flush=True)

@@ -43,6 +43,37 @@ def synthesize_local(candidates, language):
     return json.loads(response["choices"][0]["message"]["content"])
 
 
+def main_order_grammar(counts):
+    """Generate a bounded GBNF grammar accepting each passage index exactly once.
+
+    The previous JSON schema allowed duplicate array indexes; the validator
+    rejected them, but a small model could unnecessarily fall back to plain
+    retrieval. Remaining-index bit masks make every completed model array a
+    unique permutation, while the independent validator stays authoritative.
+    """
+    if not 1 <= len(counts) <= 3 or any(type(n) is not int or not 1 <= n <= 6 for n in counts):
+        raise ValueError("Main ordering requires one to three groups with one to six passages each")
+    literal = json.dumps
+    groups = [f'{literal(literal(str(i)))} ws ":" ws group{i}' for i in range(len(counts))]
+    rules = ['root ::= "{" ws ' + ' ws "," ws '.join(groups) + ' ws "}"',
+             'ws ::= [ ]?']
+    for group, count in enumerate(counts):
+        def rule(mask):
+            return f'g{group}-{mask}'
+        rules.append(f'group{group} ::= "[" ws {rule((1 << count) - 1)} ws "]"')
+        for mask in range(1, 1 << count):
+            choices = []
+            for index in range(count):
+                bit = 1 << index
+                if not mask & bit:
+                    continue
+                remaining = mask ^ bit
+                token = literal(str(index))
+                choices.append(token + (f' ws "," ws {rule(remaining)}' if remaining else ''))
+            rules.append(f'{rule(mask)} ::= ' + ' | '.join(choices))
+    return "\n".join(rules)
+
+
 def order_main_local(items):
     """Generate a complete per-scheme order on a local CPU, with no API use.
 
@@ -63,11 +94,7 @@ def order_main_local(items):
     # are keyed independently; their local numbering cannot be cross-applied.
     group_keys = [str(i) for i in range(len(items))]
     groups = list(items.items())
-    schema = {"type": "object", "properties": {
-        g: {"type": "array", "minItems": len(rows), "maxItems": len(rows),
-            "items": {"type": "integer", "minimum": 0, "maximum": len(rows)-1}}
-        for g, (_, rows) in zip(group_keys, groups)
-    }, "required": group_keys, "additionalProperties": False}
+    grammar = main_order_grammar([len(rows) for _, rows in groups])
     data = {g: {"scheme": sid, "passages": [
         {"number": i, "topics": english[row["id"]]["topics"], "text": english[row["id"]]["summary"]["en"]}
         for i, row in enumerate(rows)
@@ -81,8 +108,8 @@ def order_main_local(items):
         response = _model(path).create_chat_completion(
             messages=[{"role": "system", "content": system},
                       {"role": "user", "content": json.dumps(data, ensure_ascii=False)}],
-            grammar=LlamaGrammar.from_json_schema(json.dumps(schema), verbose=False),
-            max_tokens=200, temperature=0.0)
+            grammar=LlamaGrammar.from_string(grammar, verbose=False),
+            max_tokens=96, temperature=0.0)
     answer = json.loads(response["choices"][0]["message"]["content"])
     if not isinstance(answer, dict) or set(answer) != set(group_keys):
         return None

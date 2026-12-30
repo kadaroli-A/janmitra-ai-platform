@@ -38,6 +38,20 @@ def main():
                       JANMITRA_RECOMMENDATION_GENERATION_ENABLED="1", JANMITRA_BEDROCK_ENABLED="0",
                       JANMITRA_POLLY_ENABLED="0", JANMITRA_EVIDENCE_GENERATION_ENABLED="0",
                       AWS_EC2_METADATA_DISABLED="true", JANMITRA_ALLOWED_ORIGINS="http://127.0.0.1:5500,http://localhost:5500")
+    # Preflight a single public scheme locally before opening the review screen.
+    # The same cached model remains available for the main result request.
+    print("Loading and checking the local Qwen model; this may take a few minutes.", flush=True)
+    try:
+        from backend import main_rag, local_rag
+        items, missing = main_rag.collect(main_rag.MainRecommendationQuery(scheme_ids=["pm-kisan"],language="en"))
+        if missing or not items or main_rag.validate_order(local_rag.order_main_local(items),items) is None:
+            raise RuntimeError("Invalid model ordering")
+    except Exception as exc:
+        print("Local model preflight failed:", type(exc).__name__)
+        print("Use START_JANMITRA.cmd for the static retrieval-only demo; no paid fallback is enabled.")
+        frontend.server_close()
+        return 1
+    print("Local model preflight passed. Ready for the main recommendation request.", flush=True)
     from backend.app import app
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=8000, log_level="warning"))
     worker = Thread(target=server.run, daemon=True)
@@ -53,7 +67,7 @@ def main():
         url = "http://127.0.0.1:5500/?localRag=1"
         print("JanMitra local RAG:", url, flush=True)
         print("Local-only demo access key (paste into the results page):", token, flush=True)
-        print("No AWS inference is enabled. First CPU inference may take up to two minutes.")
+        print("No AWS inference is enabled. The model has been preflighted; each CPU inference may still take time.")
         print("Ctrl+C stops both local services.")
         if not args.no_browser:
             webbrowser.open(url)
