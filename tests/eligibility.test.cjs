@@ -793,3 +793,53 @@ test('voice parses explicit Tamil/Tanglish and English/Hindi word ages and gende
         }
     }
 });
+
+test('natural voice occupations across the supported languages preserve explicit profile facts',()=>{
+    const parse=(speech,lang)=>read('parseUserInput('+JSON.stringify(speech)+','+JSON.stringify(lang)+')');
+    for(const [lang,speech,occupation] of [
+        ['ta','எனக்கு வயது 40 நான் வேலை இல்லை தமிழ்நாடு','unemployed'],
+        ['ta','நான் இப்போது வேலை செய்யவில்லை','unemployed'],
+        ['ta','வேலை இல்லாதவர்','unemployed'],
+        ['ta','நான் தனியார் நிறுவனத்தில் வேலை செய்கிறேன்','private-employee'],
+        ['ta','நான் அரசு வேலையில் இருக்கிறேன்','government-employee'],
+        ['ta','நான் தினக்கூலி வேலை செய்கிறேன்','worker'],
+        ['ta','நான் சுயதொழில் செய்கிறேன்','self_employed'],
+        ['ta','நான் கடை வைத்திருக்கிறேன்','business'],
+        ['ta','நான் தொழில் முனைவோர்','entrepreneur'],
+        ['ta','நான் ஓய்வுபெற்றவர்','senior_citizen'],
+        ['ta','நான் இல்லத்தரசி','homemaker'],
+        ['ta','நான் விவசாயி','farmer'],
+        ['ta','மாணவன்','student'],
+        ['ta','பிற தொழில்','other'],
+        ['en','I am not employed','unemployed'],
+        ['en','I am 40 years old, currently unemployed, Tamil Nadu','unemployed'],
+        ['en','I am a small business owner','business'],
+        ['ta','naan suya thozhil seiren','self_employed'],
+        ['ta','naan arasu velai seiren','government-employee'],
+        ['ta','enaku job illa','unemployed'],
+        ['hi','मैं नौकरी नहीं करता','unemployed'],
+        ['hi','मैं बेरोज़गार हूं','unemployed'],
+        ['hi','मैं प्राइवेट कंपनी में काम करता हूं','private-employee'],
+        ['hi','मैं सरकारी नौकरी करता हूं','government-employee'],
+        ['hi','स्वरोज़गार','self_employed']
+    ])assert.equal(parse(speech,lang).occupation,occupation,speech);
+    const tamil=parse('எனக்கு வயது 40 நான் வேலை இல்லை தமிழ்நாடு','ta');
+    assert.equal(tamil.age,40);assert.equal(tamil.state,'தமிழ்நாடு');assert.equal(tamil.gender,null);
+    for(const speech of ['I am not a farmer','My father is not employed','என் அப்பா வேலை இல்லை','நான் விவசாயி இல்லை','मेरे पिता नौकरी नहीं करते','I am not employed and not from Tamil Nadu','I am a student and not employed'])assert.equal(parse(speech,'ta').occupation,null,speech);
+});
+
+test('scheme beneficiary mentions and gender-coded roles never imply a gender declaration',()=>{
+    const parse=(speech,lang)=>read('parseUserInput('+JSON.stringify(speech)+','+JSON.stringify(lang)+')');
+    for(const [lang,speech] of [['ta','எனக்கு வயது 21 தமிழ்நாடு பெண்கள் திட்டம் என்ன'],['ta','பெண் குழந்தை திட்டம்'],['ta','நான் மாணவன் ஆண்கள் திட்டம்'],['hi','महिला योजना'],['en','What schemes for a woman'],['en','female child scheme'],['en','schemes for male student']])assert.equal(parse(speech,lang).gender,null,speech);
+    for(const [lang,speech,gender] of [['ta','நான் மாணவன், நான் ஆண்','male'],['ta','நான் பெண், பெண்கள் திட்டம்','female'],['en','I am a female student','female'],['hi','मैं महिला हूं','female']])assert.equal(parse(speech,lang).gender,gender,speech);
+});
+
+test('all eleven named primary occupation choices parse in each display language without gender inference',()=>{
+    const roles=['farmer','student','unemployed','self_employed','business','entrepreneur','private-employee','government-employee','worker','homemaker','senior_citizen'];
+    for(const lang of ['en','ta','hi'])for(const role of roles){
+        const label=read('getOccupationLabel('+JSON.stringify(role)+','+JSON.stringify(lang)+')');
+        const parsed=read('parseUserInput('+JSON.stringify(label)+','+JSON.stringify(lang)+')');
+        assert.equal(parsed.occupation,role,lang+': '+label);
+        assert.equal(parsed.gender,null,lang+': '+label);
+    }
+});

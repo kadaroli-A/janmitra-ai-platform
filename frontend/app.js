@@ -3240,7 +3240,8 @@ function startVoiceInput(fieldType, followUp = false) {
                 const key = normalizeEligibilityState(parsed.state || (/^(?:up|mp)$/i.test(transcript.trim()) ? extractStateFromSpeech(transcript) : transcript));
                 value = [...field.options].find(option => key && normalizeEligibilityState(option.value) === key)?.value;
             } else if (fieldType === 'occupation') {
-                const key = normalizeOccupation(parsed.occupation || transcript.toLowerCase());
+                const spoken = transcript.trim().replace(/[.!?।]$/u,'').toLowerCase();
+                const key = normalizeOccupation(parsed.occupation || (/^(?:other|மற்றவை|பிற தொழில்|अन्य)$/u.test(spoken) ? 'other' : spoken));
                 value = [...field.options].find(option => key && normalizeOccupation(option.value) === key)?.value;
             }
             if (value !== null && value !== undefined && value !== '') {

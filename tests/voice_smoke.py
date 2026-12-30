@@ -140,6 +140,25 @@ def main():
         page.close()
         print("PASS: partial speech stays explicitly missing; language change clears microphone text")
 
+        # Actual voice intake, followed by a field-specific correction.
+        # Tests synthetic recognition events, not device microphone quality.
+        page = setup(browser)
+        enter_intake(page,"ta")
+        result(page,text="எனக்கு வயது 40 நான் வேலை இல்லை தமிழ்நாடு பெண்கள் திட்டம் என்ன")
+        page.locator("#voice-mic-big").click()
+        page.locator("#confirm-detected-btn").wait_for()
+        assert page.locator("#input-age").input_value()=="40"
+        assert page.locator("#input-occupation").input_value()=="unemployed"
+        assert page.locator("#input-gender").input_value()==""
+        assert page.locator("#input-state").input_value()=="Tamil Nadu"
+        for speech, expected in [("நான் சுயதொழில் செய்கிறேன்","self-employed"),("நான் தனியார் நிறுவனத்தில் வேலை செய்கிறேன்","private-employee"),("மற்றவை","other")]:
+            result(page,text=speech)
+            page.locator("[onclick=\"startVoiceInput('occupation')\"]").click()
+            page.wait_for_function("expected => document.getElementById('input-occupation').value===expected",arg=expected)
+            assert page.locator("#input-gender").input_value()==""
+        page.close()
+        print("PASS: natural Tamil role recognition, gender remains unconfirmed, localized Other field voice correction")
+
         page = setup(browser)
         page_errors = []
         page.on("pageerror", lambda err: page_errors.append(str(err)))

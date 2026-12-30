@@ -97,9 +97,17 @@ function parseAnnualFamilyIncome(text, {bare = false} = {}) {
     return Number.isSafeInteger(rupees) && rupees >= 0 && rupees <= 1000000000 ? rupees : null;
 }
 
+// Explicit current unemployment can contain grammatical negation. Mask only
+// these self-descriptions, not unrelated negatives or family-member facts.
+const NEGATIVE_EMPLOYMENT_SPEECH = /\b(?:i am|i'm)\s+(?:currently\s+)?not employed\b|(?:நான்|எனக்கு)\s*(?:இப்போது\s*)?(?:வேலை\s*இல்லை|வேலை\s*செய்யவில்லை)|मैं\s*(?:अभी\s*)?(?:नौकरी|काम)\s*नहीं\s*(?:करता|करती)\s*(?:हूं|हूँ)?/giu;
+function normalizeEmploymentSpeech(input) {
+    return input.replace(NEGATIVE_EMPLOYMENT_SPEECH, ' unemployed ')
+        .replace(/^\s*(?:வேலை\s*இல்லை|வேலை\s*செய்யவில்லை|வேலை\s*இல்லாதவர்|काम\s*नहीं|नौकरी\s*नहीं)[.!?।]?\s*$/u,'unemployed');
+}
+
 function ambiguousApplicantReference(input) {
     const thirdParty = /\b(?:en|ennoda|enoda)\s+(?:appa|amma|thambi|akka|annan|thangachi|magan|magal|nanban|friend)\b|\b(?:my|our)\s+(?:father|mother|son|daughter|wife|husband|sister|brother|friend|parent|cousin|grandfather|grandmother)\b|(?:என்|எனது|என்னுடைய)\s*(?:அப்பா|அம்மா|தந்தை|தாய்|மகன்|மகள்|கணவர்|மனைவி|அண்ணன்|தங்கை|நண்பர்)|(?:मेरे|मेरी|मेरा)\s*(?:पिता|माता|माँ|बेटा|बेटी|पति|पत्नी|भाई|बहन|दोस्त)/iu.test(input);
-    const negated = /\b(?:not|never|isn't|aren't|wasn't)\b|(?:இல்லை|அல்ல|नहीं|नही)/iu.test(input);
+    const negated = /\b(?:not|never|isn't|aren't|wasn't)\b|(?:இல்லை|அல்ல|नहीं|नही)/iu.test(normalizeEmploymentSpeech(input));
     return thirdParty || negated;
 }
 
@@ -212,9 +220,9 @@ function parseUserInput(text, lang) {
 
     // --- Occupation Extraction ---
     const occupationMap = {
-        "government-employee": ["government employee", "government job", "government officer", "அரசு ஊழியர்", "सरकारी कर्मचारी"],
-        "private-employee": ["private employee", "private company", "private job", "company employee", "தனியார் ஊழியர்", "निजी कर्मचारी"],
-        self_employed: ["self employed", "self-employed", "own business", "freelance", "சுய தொழில்", "स्वरोजगार"],
+        "government-employee": ["government employee", "government job", "government officer", "அரசு ஊழியர்", "அரசு பணி", "அரசு வேலை", "அரசுப் பணி", "அரசு வேலையில்", "arasu velai", "government la work", "सरकारी कर्मचारी", "सरकारी नौकरी"],
+        "private-employee": ["private employee", "private company", "private job", "company employee", "தனியார் ஊழியர்", "தனியார் நிறுவனம்", "தனியார் நிறுவனத்தில்", "தனியார் வேலை", "தனியார் பணி", "private la work", "निजी कर्मचारी", "प्राइवेट नौकरी", "प्राइवेट कंपनी", "निजी कंपनी"],
+        self_employed: ["self employed", "self-employed", "own business", "freelance", "சுய தொழில்", "சுயதொழில்", "சொந்த தொழில்", "சொந்தத் தொழில்", "suyathozhil", "suya thozhil", "स्वरोजगार", "स्वरोज़गार"],
         farmer: [
             "farmer", "farming", "agriculture", "kisan", "kisaan", "vivasayi",
             "விவசாயி", "விவசாயம்", "किसान", "खेती", "कृषक", "कृषि"
@@ -225,7 +233,7 @@ function parseUserInput(text, lang) {
         ],
         worker: [
             "worker", "labour", "labor", "daily wage", "construction",
-            "தொழிலாளி", "கூலி", "मजदूर", "श्रमिक", "कामगार", "दिहाड़ी"
+            "தொழிலாளி", "கூலி", "தினக்கூலி", "தினசரி கூலி", "daily coolie", "கட்டிட வேலை", "मजदूर", "मज़दूर", "श्रमिक", "कामगार", "दिहाड़ी"
         ],
         business: [
             "business", "shop", "store", "trader", "merchant",
@@ -233,24 +241,26 @@ function parseUserInput(text, lang) {
         ],
         entrepreneur: [
             "entrepreneur", "startup", "self-employed", "freelance",
-            "தொழில்முனைவோர்", "उद्यमी", "स्वरोजगार"
+            "தொழில்முனைவோர்", "தொழில் முனைவோர்", "उद्यमी", "स्वरोजगार"
         ],
         unemployed: [
             "unemployed", "jobless", "no job", "no work",
-            "வேலையில்லா", "बेरोजगार"
+            "வேலையில்லா", "வேலை இல்லாதவர்", "வேலை இல்லாதவன்", "வேலை இல்லாதவள்", "velai illai", "velai illa", "job illa", "बेरोजगार", "बेरोज़गार"
         ],
         homemaker: [
             "homemaker", "housewife", "home maker",
             "இல்லத்தரசி", "गृहिणी"
         ],
+        other: ["other occupation", "different occupation", "பிற தொழில்", "வேறு தொழில்", "अन्य व्यवसाय"],
         senior_citizen: [
             "senior citizen", "senior", "retired", "pensioner", "old age",
-            "மூத்த குடிமகன்", "ஓய்வு", "वरिष्ठ नागरिक", "सीनियर", "रिटायर", "पेंशनर"
+            "மூத்த குடிமகன்", "மூத்த குடிமகள்", "ஓய்வு", "वरिष्ठ नागरिक", "सीनियर", "रिटायर", "पेंशनर"
         ]
     };
 
+    const occupationSpeech = normalizeEmploymentSpeech(lower);
     let occupationMatches = Object.entries(occupationMap)
-        .filter(([, keywords]) => keywords.some(k => hasProfileKeyword(lower, k))).map(([occ])=>occ);
+        .filter(([, keywords]) => keywords.some(k => hasProfileKeyword(occupationSpeech, k))).map(([occ])=>occ);
     // Specific employment terms outrank broad overlapping descriptions. If a
     // transcript mentions unrelated roles, ask for the user's role rather than
     // assuming the first word describes the speaker.
@@ -267,8 +277,17 @@ function parseUserInput(text, lang) {
     };
     if (/^\s*(other|மற்றவை|अन्य)\s*[.!?।]?\s*$/iu.test(lower)) profile.gender = 'other';
     else {
-        const matches = Object.entries(genders).filter(([key, words]) =>
-            words.some(word => hasProfileKeyword(lower, word))).map(([key]) => key);
+        const matches = Object.entries(genders).filter(([, words]) => words.some(word => {
+            const token=word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+            const pattern=new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+token+'(?![\\p{L}\\p{M}\\p{N}])','giu');
+            return [...lower.matchAll(pattern)].some(match=>{
+                const before=lower.slice(0,match.index),after=lower.slice(match.index+match[0].length);
+                // A beneficiary description or scheme question is not a declaration.
+                if (/(?:\b(?:for|about|benefits for)\s+(?:(?:a|an|the)\s+)?)$/iu.test(before)) return false;
+                if (/^\s+(?:schemes?\b|children?\b|child\b|beneficiar(?:y|ies)\b|குழந்தை|திட்டம்|योजना|बच्चा|बच्ची)/iu.test(after)) return false;
+                return true;
+            });
+        })).map(([key]) => key);
         if (matches.length === 1) profile.gender = matches[0];
     }
 
