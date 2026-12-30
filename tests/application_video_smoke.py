@@ -7,6 +7,7 @@ BASE=os.environ['JANMITRA_TEST_URL']
 NSP='https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4'
 YOUTUBE='https://www.youtube-nocookie.com/embed/gjPkUF23UTg'
 SOURCES={
+    'employees-state-insurance':'https://www.youtube.com/watch?v=wMd-6DyUIaM',
     'tn-career-study-circle':'https://www.youtube.com/watch?v=OM-hMp2dzeA',
     'scholarship-nsp':NSP,
     'national-apprenticeship-nats':'https://www.youtube.com/watch?v=JgLfMePA31Q',
@@ -91,6 +92,11 @@ with sync_playwright() as p:
             const n=makeApplicationVideo(VERIFIED_SCHEMES['national-apprenticeship-nats'],SCHEME_GUIDES['national-apprenticeship-nats'],currentLang);
             const urls=[...n.querySelectorAll('a.application-official-video')].map(a=>a.href);
             return urls.length===3 && urls[0].endsWith('JgLfMePA31Q') && urls[1].endsWith('5z8BXutpsSI') && urls[2].endsWith('rPSltNCGT1c') && n.querySelectorAll('iframe,video').length===0;
+        }""")
+        assert page.evaluate("""()=> {
+            const panel=makeApplicationVideo(VERIFIED_SCHEMES['employees-state-insurance'],SCHEME_GUIDES['employees-state-insurance'],currentLang);
+            const links=[...panel.querySelectorAll('a.application-official-video')].map(a=>a.href);
+            return links.length===2 && links[0].endsWith('wMd-6DyUIaM') && links[1].endsWith('_uIllMaOqhA') && !panel.querySelector('iframe,video,.application-video-play');
         }""")
         assert page.evaluate("makeApplicationVideo(VERIFIED_SCHEMES['vetri-laptop'],SCHEME_GUIDES['vetri-laptop'],currentLang).className==='application-video-missing'")
         page.goto(BASE,wait_until='domcontentloaded')

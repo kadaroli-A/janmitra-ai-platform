@@ -9,3 +9,16 @@ test('offline coverage audit counts unique scheme records and distinguishes actu
   for(const id of ['tn-free-laptop','tn-innuyir-kaappom-48'])assert.equal(a.rows.find(r=>r.id===id).screenable,false);
   const pmv=a.rows.find(r=>r.id==='pm-vishwakarma');assert.deepEqual(new Set(pmv.officialVideoLinks.map(v=>v.language)),new Set(['en','ta','hi']));
 });
+
+test('source audit keeps sensitive scheme browse-only and corrects conflicting state rule',()=>{
+  const girl=a.rows.find(r=>r.id==='tn-girl-child-protection');
+  assert.equal(girl.screenable,false);
+  assert.match(girl.officialReview,/age limit of 40/);
+  assert.match(girl.officialReview,/conflicting limit/);
+  assert.match(girl.documentSource,/SW_CITIZENS_CHARTER_2025_26_TAMIL/);
+  const esic=a.rows.find(r=>r.id==='employees-state-insurance');
+  assert.deepEqual(Array.from(esic.officialVideoLinks,v=>v.url),['https://www.youtube.com/watch?v=wMd-6DyUIaM','https://www.youtube.com/watch?v=_uIllMaOqhA']);
+  assert.ok(esic.officialVideoLinks.every(v=>v.kind==='page'&&v.source.startsWith('https://roap.esic.gov.in/')));
+  assert.equal(a.rows.find(r=>r.id==='kl-kasp').screenable,false);
+  for(const id of ['pmjdy','tn-janani-suraksha','tn-muthulakshmi-maternity'])assert.equal(a.rows.find(r=>r.id===id).documentEvidence,'partial');
+});

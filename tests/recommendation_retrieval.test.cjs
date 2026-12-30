@@ -203,7 +203,7 @@ test('housing, banking, skill training and PM-JAY retrieve distinct verified fac
  for(const id of ids){
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=3);
-  for(const lang of ['en','ta','hi']) assert.ok(rows.every(r=>r.summary[lang]&&r.checked==='2026-12-29'));
+  for(const lang of ['en','ta','hi']) assert.ok(rows.every(r=>r.summary[lang]&&r.checked=== (['jdy-bob-ovd','jdy-small-account'].includes(r.id)?'2026-12-30':'2026-12-29')));
  }
  const housing=read('SCHEME_GUIDES.pmay');
  assert.match(housing.documents.en.join(' '),/only for BLC/);
@@ -373,7 +373,7 @@ test('health service evidence distinguishes maternity cash, free care and clinic
  for(const id of ids){
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=4,id);
-  assert.ok(rows.every(x=>(x.checked==='2026-12-29'||(x.id==='tn-muthulakshmi-maternity-district-checklist-2026-review'&&x.checked==='2026-12-30'))&&x.summary.en&&x.summary.ta&&x.summary.hi));
+  assert.ok(rows.every(x=>(x.checked==='2026-12-29'||(['tn-muthulakshmi-maternity-district-checklist-2026-review','mrm-bs-erode-migrant-route','jsy-tn-chennai-payment','jsy-tn-thanjavur-rch'].includes(x.id)&&x.checked==='2026-12-30'))&&x.summary.en&&x.summary.ta&&x.summary.hi));
   assert.ok(rows.some(x=>x.topics.includes('documents')));
   assert.equal(read('VERIFIED_SCHEMES['+JSON.stringify(id)+'].browseOnly'),!['tn-janani-suraksha','tn-jssk','tn-muthulakshmi-maternity'].includes(id));
  }
@@ -1312,7 +1312,7 @@ test('Dec 30 current KSWDC closed cycle, Krishi scholarship docs, hostel excepti
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["ujjwala"][0].id'),'k0pJ3Nf-Pl8');
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["national-apprenticeship-naps2"].length'),2);
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["od-krishi-vidya"][0].kind'),'page');
- assert.equal(read('Object.keys(OFFICIAL_APPLICATION_VIDEOS).length'),17);
+ assert.equal(read('Object.keys(OFFICIAL_APPLICATION_VIDEOS).length'),18);
 });
 
 test('offline main overview preserves exact scheme-scoped source text and citations in all three locales',()=>{

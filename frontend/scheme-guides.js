@@ -6573,3 +6573,81 @@ Object.assign(SCHEME_GUIDES["tn-aicte-tfw"],{
 SCHEME_GUIDES["kl-widow-pension"].documents.en.push(...["Proof of permanent residence in Kerala for at least two years when filing, as listed by Thirumarady and Keezhallur Panchayats.", "For the applicable 50+ missing or deserted spouse route, obtain official proof of seven years missing or abandonment; widow route uses husband's death certificate.", "EPF passbook or related proof only for an applicant drawing EPF pension below ₹4,000 per month; confirm current local-body requirements."]);
 SCHEME_GUIDES["kl-widow-pension"].documents.ta.push(...["விண்ணப்பிக்கும் போது கேரளத்தில் குறைந்தது இரண்டு ஆண்டுகள் நிரந்தரமாக வசித்த சான்று (திருமாறாடி, கீழல்லூர் ஊராட்சி பட்டியல்).", "பொருந்தும் 50 வயது முடிந்த காணாமல் போன/கைவிடப்பட்ட துணைவர் வழிக்கு ஏழு ஆண்டு காணாமை அல்லது கைவிட்டதற்கான அரசு சான்று; விதவை வழிக்கு கணவர் இறப்புச் சான்று.", "மாத EPF ஓய்வூதியம் ₹4,000க்கு கீழ் பெறுபவர்களுக்கு மட்டும் EPF புத்தகம்/ஆதாரம்; நடப்பு உள்ளாட்சி தேவைகளை உறுதி."]);
 SCHEME_GUIDES["kl-widow-pension"].documents.hi.push(...["आवेदन के समय केरल में कम से कम दो साल स्थायी निवास का प्रमाण (तिरुमाराडी और कीझल्लूर पंचायत सूची)।", "लागू 50 वर्ष पूरे वाले लापता/परित्यक्त पति मार्ग में सात वर्ष लापता या परित्याग का प्रमाण; विधवा मार्ग में पति का मृत्यु प्रमाणपत्र।", "₹4,000 से कम मासिक EPF पेंशन पाने वाले आवेदक को ही EPF पासबुक/संबंधित प्रमाण; मौजूदा स्थानीय निकाय आवश्यकताएँ जाँचें।"]);
+
+Object.assign(SCHEME_GUIDES["tn-girl-child-protection"], {
+  "documentsSourceUrl": "https://tnsocialwelfare.tn.gov.in/sites/default/files/2025-05/SW_CITIZENS_CHARTER_2025_26_TAMIL.pdf#page=39",
+  "documentsSourceSection": "2025–26 State citizen charter printed pp37–38",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "published",
+  "documents": {
+    "en": [
+      "Each girl's birth certificate from local authority",
+      "Parents' age proof (birth, school or government medical officer certificate)",
+      "Sterilisation certificate for an already completed procedure from the relevant government or private hospital",
+      "Tahsildar family income certificate",
+      "No-male-child certificate from Social Welfare Extension Officer, village welfare officer or supervisor; Tahsildar office alternative in Chennai district only",
+      "Tahsildar residence certificate (parents/grandparents' 10-year Tamil Nadu residence)",
+      "Tahsildar caste certificate",
+      "Parent or guardian Aadhaar proof; submit only through official service"
+    ],
+    "ta": [
+      "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்று",
+      "பெற்றோரின் வயதுச் சான்று (பிறப்பு, பள்ளி அல்லது அரசு மருத்துவர் சான்று)",
+      "சம்பந்தப்பட்ட அரசு அல்லது தனியார் மருத்துவமனையின் ஏற்கெனவே செய்த குடும்ப நல அறுவைச் சிகிச்சைச் சான்று",
+      "வட்டாட்சியர் குடும்ப வருமானச் சான்று",
+      "ஆண் குழந்தை இல்லை என்பதற்கான சமூக நல விரிவாக்க அலுவலர், ஊர் நல அலுவலர் அல்லது மேற்பார்வையாளர் சான்று; சென்னை மாவட்டத்தில் மட்டும் வட்டாட்சியர் அலுவலக மாற்று வழி",
+      "வட்டாட்சியர் இருப்பிடச் சான்று (பெற்றோர்/அவர்களின் பெற்றோர் தமிழகத்தில் 10 ஆண்டுகள் வசிப்பு)",
+      "வட்டாட்சியர் சாதிச் சான்று",
+      "பெற்றோர் அல்லது காப்பாளர் ஆதார் சான்று; அரசு சேவையில் மட்டும் அளிக்கவும்"
+    ],
+    "hi": [
+      "प्रत्येक बालिका का स्थानीय प्राधिकरण जन्म प्रमाणपत्र",
+      "माता-पिता का आयु प्रमाण (जन्म, स्कूल या सरकारी चिकित्सक प्रमाण)",
+      "संबंधित सरकारी या निजी अस्पताल से पहले हुई परिवार कल्याण प्रक्रिया का प्रमाण",
+      "तहसीलदार परिवार आय प्रमाणपत्र",
+      "कोई पुत्र न होने का प्रमाण समाज कल्याण विस्तार अधिकारी, ग्राम कल्याण अधिकारी या पर्यवेक्षक से; केवल चेन्नई जिले में तहसीलदार कार्यालय विकल्प",
+      "तहसीलदार निवास प्रमाण (माता-पिता/उनके माता-पिता का तमिलनाडु में 10 वर्ष निवास)",
+      "तहसीलदार जाति प्रमाणपत्र",
+      "अभिभावक या संरक्षक आधार प्रमाण; केवल आधिकारिक सेवा में दें"
+    ]
+  }
+});
+
+Object.assign(SCHEME_GUIDES["pmjdy"], {
+  "documentsSourceUrl": "https://bankofbaroda.bank.in/accounts/pradhan-mantri-jan-dhan-yojana",
+  "documentsSourceSection": "Bank of Baroda PMJDY list; normal RBI KYC and SBI restricted Small Account guidance",
+  "documentsChecked": "2026-12-30",
+  "documentEvidence": "partial",
+  "documents": {
+    "en": [
+      "Bank or Bank Mitra account opening form",
+      "Bank of Baroda: Aadhaar if available; if the address differs, ask about permitted self-certification",
+      "If no Aadhaar, one accepted OVD: passport, driving licence, voter ID, state-official signed NREGA job card or NPR name/address letter",
+      "Normal KYC: PAN or Form 60 and any current bank-specific requirement",
+      "If no OVD, ask about a restricted Small Account: self-attested photo and signature/thumb impression before bank official (SBI policy); confirm restrictions at branch"
+    ],
+    "ta": [
+      "வங்கி அல்லது வங்கி மித்ரா கணக்குத் தொடக்கப் படிவம்",
+      "Bank of Baroda: ஆதார் இருந்தால் அளிக்கலாம்; முகவரி மாறியிருந்தால் சுய உறுதிமொழி ஏற்கப்படுமா கேட்கவும்",
+      "ஆதார் இல்லையெனில் ஏற்கப்படும் ஓர் ஆவணம்: கடவுச்சீட்டு, ஓட்டுநர் உரிமம், வாக்காளர் அட்டை, மாநில அலுவலர் கையொப்பமிட்ட NREGA வேலை அட்டை அல்லது NPR பெயர்/முகவரிக் கடிதம்",
+      "வழக்கமான KYC: PAN அல்லது Form 60; வங்கி கேட்கும் நடப்பு சான்றுகள்",
+      "எந்த செல்லுபடி ஆவணமும் இல்லையெனில் கட்டுப்பாடுள்ள Small Account பற்றி கேளுங்கள்: சுய சான்றிட்ட புகைப்படம், வங்கி அலுவலர் முன் கையொப்பம்/கைரேகை (SBI கொள்கை); கிளையில் விதிகளை உறுதி செய்யுங்கள்"
+    ],
+    "hi": [
+      "बैंक या बैंक मित्र खाता खोलने का फॉर्म",
+      "बैंक ऑफ बड़ौदा: आधार उपलब्ध हो तो दें; पता अलग हो तो स्व-प्रमाणन की स्वीकृति पूछें",
+      "आधार न हो तो एक स्वीकृत OVD: पासपोर्ट, ड्राइविंग लाइसेंस, वोटर ID, राज्य अधिकारी हस्ताक्षरित NREGA जॉब कार्ड या NPR नाम-पता पत्र",
+      "सामान्य KYC: PAN या फॉर्म 60 और वर्तमान बैंक-विशिष्ट आवश्यकता",
+      "OVD न हो तो सीमित Small Account पूछें: स्व-प्रमाणित फोटो, बैंक अधिकारी के सामने हस्ताक्षर/अंगूठा (SBI नीति); शाखा में सीमाएँ जाँचें"
+    ]
+  }
+});
+SCHEME_GUIDES["kl-kasp"].apply.en.push(...["For an already registered KASP household, an existing cardholder can ask a designated hospital counter to add family members. Bring Aadhaar cards or ration card for new ID cards. The SHA FAQ says valid existing cards need not be renewed. This is not automatic enrolment of a new household."]);
+SCHEME_GUIDES["kl-kasp"].apply.ta.push(...["ஏற்கெனவே KASPல் பதிவான குடும்பத்தில் உள்ள அட்டைதாரர் நியமிக்கப்பட்ட மருத்துவமனை மையத்தில் குடும்ப உறுப்பினர்களைச் சேர்க்கக் கேட்கலாம். புதிய அட்டைக்கு ஆதார் அட்டைகள் அல்லது குடும்ப அட்டை எடுத்துச் செல்லவும். செல்லுபடி அட்டையை புதுப்பிக்க தேவையில்லை என SHA FAQ கூறுகிறது. புதிய குடும்பத்தின் தானியங்கி சேர்க்கை அல்ல."]);
+SCHEME_GUIDES["kl-kasp"].apply.hi.push(...["पहले से दर्ज KASP परिवार का मौजूदा कार्डधारक निर्दिष्ट अस्पताल में सदस्यों को जोड़ने की जानकारी ले सकता है। नए ID के लिए आधार कार्ड या राशन कार्ड लें। SHA FAQ में वैध कार्ड का नवीनीकरण जरूरी नहीं। यह नए परिवार का स्वतः नामांकन नहीं है।"]);
+SCHEME_GUIDES["tn-janani-suraksha"].documents.en.push(...["Chennai district's public-hospital JSY payment row lists Aadhaar and a copy of the bank passbook. It is a district payment checklist, not a universal statewide eligibility condition. Confirm current requirements at the facility.", "Thanjavur Corporation's antenatal service list states that an RCH ID is required for JSY. Obtain the ID and confirm any alternatives with the local health worker; this local service listing is not a complete state checklist."]);
+SCHEME_GUIDES["tn-janani-suraksha"].documents.ta.push(...["சென்னை மாவட்ட அரசு மருத்துவமனை JSY பணம் வழங்கும் பட்டியலில் ஆதார் மற்றும் வங்கிப் புத்தக நகல் உள்ளது. இது மாவட்டப் பணம் வழங்கும் பட்டியல்; மாநிலம் முழுவதற்குமான தகுதி விதி அல்ல. மருத்துவமனையில் தற்போதைய தேவையை உறுதி செய்யவும்.", "தஞ்சாவூர் மாநகராட்சியின் கர்ப்பகால சேவைப் பட்டியலில் JSYக்கு RCH எண் தேவை என உள்ளது. உள்ளூர் சுகாதார ஊழியரிடம் எண்ணையும் மாற்று வழியையும் உறுதி செய்யவும்; இது முழு மாநில ஆவணப் பட்டியல் அல்ல."]);
+SCHEME_GUIDES["tn-janani-suraksha"].documents.hi.push(...["चेन्नई जिला सार्वजनिक अस्पताल JSY भुगतान सूची में आधार और बैंक पासबुक प्रति है। यह जिला भुगतान सूची है, राज्यव्यापी पात्रता नियम नहीं। संस्थान से वर्तमान आवश्यकता पूछें।", "तंजावुर नगर निगम की प्रसवपूर्व सेवा सूची JSY के लिए RCH ID बताती है। स्थानीय स्वास्थ्यकर्मी से ID व विकल्प जाँचें; यह पूरी राज्य सूची नहीं।"]);
+SCHEME_GUIDES["tn-muthulakshmi-maternity"].documents.en.push(...["Erode lists a special within-state migrant-worker route for eligible women at brick kilns, quarries, road or construction/infrastructure sites: register with VHN/UHN before 12 weeks; pregnancy certification from Hospital on Wheels or area PHC medical officer; local residence, recorded LMP and nationalised-bank savings account with RTGS facility. Confirm current conditions and instalment records with the nurse; district instalment descriptions differ."]);
+SCHEME_GUIDES["tn-muthulakshmi-maternity"].documents.ta.push(...["ஈரோடு மாவட்டப் பட்டியலில் தமிழகத்திற்குள் இடம்பெயர்ந்த செங்கல் சூளை, குவாரி, சாலை அல்லது கட்டுமானப் பணிப் பெண்களுக்கு சிறப்பு வழி: 12 வாரத்துக்குள் VHN/UHN பதிவு; நடமாடும் மருத்துவமனை அல்லது பகுதி PHC மருத்துவ அலுவலர் கர்ப்பச் சான்று; உள்ளூர் வசிப்பு, கடைசி மாதவிடாய் நாள் பதிவு, RTGS வசதியுள்ள தேசியமயமாக்கப்பட்ட வங்கி சேமிப்புக் கணக்கு. நடப்பு தவணை ஆவணங்களை செவிலியரிடம் உறுதி செய்யவும்; மாவட்ட விளக்கங்கள் மாறுபடுகின்றன."]);
+SCHEME_GUIDES["tn-muthulakshmi-maternity"].documents.hi.push(...["ईरोड जिले में राज्य के भीतर प्रवासी ईंट भट्ठा, खदान, सड़क/निर्माण कार्यस्थल की पात्र महिलाओं का विशेष मार्ग: 12 सप्ताह से पहले VHN/UHN पंजीकरण; मोबाइल अस्पताल या क्षेत्र PHC अधिकारी से गर्भावस्था प्रमाण; स्थानीय निवास, दर्ज LMP और RTGS वाला राष्ट्रीयकृत बैंक बचत खाता। वर्तमान किस्त रिकॉर्ड नर्स से जाँचें; जिला विवरण अलग हैं।"]);

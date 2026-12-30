@@ -7347,14 +7347,18 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "eligibility",
       "age"
     ],
-    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
-    "section": "Chengalpattu eligibility additional conditions",
-    "checked": "2026-12-29",
+    "url": "https://tnsocialwelfare.tn.gov.in/sites/default/files/2025-05/SW_CITIZENS_CHARTER_2025_26_TAMIL.pdf#page=39",
+    "section": "2025–26 State citizen charter p37 and department threshold; district conflict",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "One parent must have undergone sterilisation before age 49, and parents or grandparents must have resided in Tamil Nadu at least ten years at application. These are official programme conditions, not a JanMitra recommendation for a medical procedure.",
-      "ta": "ஒரு பெற்றோர் 49 வயதை அடைவதற்கு முன் குடும்பக் கட்டுப்பாட்டு அறுவைச் சிகிச்சை செய்திருக்க வேண்டும்; விண்ணப்ப நேரத்தில் பெற்றோர் அல்லது தாத்தா/பாட்டி தமிழகத்தில் குறைந்தது 10 ஆண்டுகள் வசித்திருக்க வேண்டும். இவை திட்ட விதிகள்; மருத்துவச் செயல் பரிந்துரை அல்ல.",
-      "hi": "एक अभिभावक की 49 वर्ष से पहले नसबंदी तथा आवेदन के समय माता-पिता या दादा-दादी/नाना-नानी का तमिलनाडु में कम से कम दस वर्ष निवास। ये योजना शर्तें हैं, चिकित्सा प्रक्रिया की सलाह नहीं।"
-    }
+      "en": "The state department and 2025–26 charter specify a parental family-planning certificate with an age limit of 40; a district page gives a conflicting limit. The district officer must resolve this. The charter lists 10 years of Tamil Nadu residence for parents or grandparents and extends the scheme to girls in Sri Lankan Tamil refugee camps. This is information about existing official conditions, not advice to undergo a medical procedure.",
+      "ta": "மாநிலத் துறை மற்றும் 2025–26 மக்கள் சாசனத்தில் பெற்றோரின் குடும்ப நலச் சான்றுக்கு வயது வரம்பு 40; மாவட்டப் பக்கத்தில் முரண்பட்ட வரம்பு உள்ளது. மாவட்ட அலுவலரிடம் உறுதி தேவை. பெற்றோர் அல்லது அவர்களின் பெற்றோர் தமிழகத்தில் 10 ஆண்டுகள் வசித்திருக்க வேண்டும்; இலங்கைத் தமிழ் அகதிகள் முகாம் பெண் குழந்தைகளுக்கும் திட்டம் விரிவுபடுத்தப்பட்டுள்ளது. இது அரசு விதி விளக்கம்; மருத்துவச் செயல் பரிந்துரை அல்ல.",
+      "hi": "राज्य विभाग और 2025–26 नागरिक चार्टर में अभिभावक के परिवार नियोजन प्रमाण हेतु 40 वर्ष की आयु सीमा है; जिला पृष्ठ अलग सीमा बताता है। जिला अधिकारी से पुष्टि करें। माता-पिता अथवा उनके माता-पिता का तमिलनाडु में 10 वर्ष निवास और श्रीलंकाई तमिल शरणार्थी शिविरों की बेटियों तक विस्तार बताया गया है। यह सरकारी शर्तों की जानकारी है, चिकित्सा प्रक्रिया की सलाह नहीं।"
+    },
+    "preferredTopics": [
+      "eligibility",
+      "age"
+    ]
   },
   {
     "scheme": "tn-girl-child-protection",
@@ -7362,14 +7366,17 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "topics": [
       "documents"
     ],
-    "url": "https://chengalpattu.nic.in/departments/social-welfare/",
-    "section": "Chengalpattu official document checklist",
-    "checked": "2026-12-29",
+    "url": "https://tnsocialwelfare.tn.gov.in/sites/default/files/2025-05/SW_CITIZENS_CHARTER_2025_26_TAMIL.pdf#page=39",
+    "section": "2025–26 State citizen charter pp37–38, eight records",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Each girl’s birth certificate; parents’ age proof (birth/school certificate or government medical officer certificate); hospital sterilisation certificate; Tahsildar income, no male child and nativity certificates.",
-      "ta": "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்று; பெற்றோரின் வயது (பிறப்பு/பள்ளி/அரசு மருத்துவர் சான்று); மருத்துவமனை குடும்பக் கட்டுப்பாட்டுச் சான்று; வட்டாட்சியர் வருமானம், ஆண் குழந்தை இல்லை மற்றும் பூர்வீகச் சான்றுகள்.",
-      "hi": "हर बेटी का जन्म प्रमाण; माता-पिता की उम्र (जन्म/स्कूल/सरकारी चिकित्सा अधिकारी प्रमाण); अस्पताल नसबंदी प्रमाण; तहसीलदार आय, पुरुष संतान नहीं और मूल निवास प्रमाण।"
-    }
+      "en": "Each girl's birth certificate from local authority; Parents' age proof (birth, school or government medical officer certificate); Sterilisation certificate for an already completed procedure from the relevant government or private hospital; Tahsildar family income certificate; No-male-child certificate from Social Welfare Extension Officer, village welfare officer or supervisor; Tahsildar office alternative in Chennai district only; Tahsildar residence certificate (parents/grandparents' 10-year Tamil Nadu residence); Tahsildar caste certificate; Parent or guardian Aadhaar proof; submit only through official service",
+      "ta": "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்று; பெற்றோரின் வயதுச் சான்று (பிறப்பு, பள்ளி அல்லது அரசு மருத்துவர் சான்று); சம்பந்தப்பட்ட அரசு அல்லது தனியார் மருத்துவமனையின் ஏற்கெனவே செய்த குடும்ப நல அறுவைச் சிகிச்சைச் சான்று; வட்டாட்சியர் குடும்ப வருமானச் சான்று; ஆண் குழந்தை இல்லை என்பதற்கான சமூக நல விரிவாக்க அலுவலர், ஊர் நல அலுவலர் அல்லது மேற்பார்வையாளர் சான்று; சென்னை மாவட்டத்தில் மட்டும் வட்டாட்சியர் அலுவலக மாற்று வழி; வட்டாட்சியர் இருப்பிடச் சான்று (பெற்றோர்/அவர்களின் பெற்றோர் தமிழகத்தில் 10 ஆண்டுகள் வசிப்பு); வட்டாட்சியர் சாதிச் சான்று; பெற்றோர் அல்லது காப்பாளர் ஆதார் சான்று; அரசு சேவையில் மட்டும் அளிக்கவும்",
+      "hi": "प्रत्येक बालिका का स्थानीय प्राधिकरण जन्म प्रमाणपत्र; माता-पिता का आयु प्रमाण (जन्म, स्कूल या सरकारी चिकित्सक प्रमाण); संबंधित सरकारी या निजी अस्पताल से पहले हुई परिवार कल्याण प्रक्रिया का प्रमाण; तहसीलदार परिवार आय प्रमाणपत्र; कोई पुत्र न होने का प्रमाण समाज कल्याण विस्तार अधिकारी, ग्राम कल्याण अधिकारी या पर्यवेक्षक से; केवल चेन्नई जिले में तहसीलदार कार्यालय विकल्प; तहसीलदार निवास प्रमाण (माता-पिता/उनके माता-पिता का तमिलनाडु में 10 वर्ष निवास); तहसीलदार जाति प्रमाणपत्र; अभिभावक या संरक्षक आधार प्रमाण; केवल आधिकारिक सेवा में दें"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   },
   {
     "scheme": "tn-girl-child-protection",
@@ -12433,6 +12440,130 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Choose the 7.5% government-school reservation during TNEA registration. Provide eligible school-study proof for classes 6–12, complete official document verification, rank-based counselling and report to the allotted college. A reserved-seat admission is required for the engineering fee support.",
       "ta": "TNEA பதிவில் அரசு பள்ளி 7.5% இடஒதுக்கீடு தேர்வு. 6–12 தகுதியான பள்ளிப் படிப்பு ஆதாரம், அரசு ஆவண உறுதி, தரவரிசை கலந்தாய்வு, ஒதுக்கிய கல்லூரி சேர்க்கை. பொறியியல் கட்டண உதவிக்கு இடஒதுக்கீட்டு சேர்க்கை தேவை.",
       "hi": "TNEA पंजीकरण में 7.5% सरकारी स्कूल आरक्षण चुनें। पात्र कक्षा 6–12 विद्यालय प्रमाण, आधिकारिक प्रमाणपत्र सत्यापन, रैंक काउंसलिंग और आवंटित कॉलेज में प्रवेश। इंजीनियरिंग शुल्क सहायता के लिए आरक्षित सीट प्रवेश चाहिए।"
+    }
+  },
+  {
+    "scheme": "tn-girl-child-protection",
+    "id": "girl-protect-maturity",
+    "topics": [
+      "benefit"
+    ],
+    "url": "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationschild-welfare/chief-ministers-girl-child-protection-scheme",
+    "section": "Department: deposit renewal, education incentive and maturity",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Deposits renew every five years; at age 18 the amount with interest is payable subject to appearing for the Class X public examination. The education incentive is ₹1,800 annually from the sixth year of deposit.",
+      "ta": "ஐந்து ஆண்டுக்கு ஒருமுறை வைப்பு புதுப்பிக்கப்படும்; 18 வயதில் வட்டியுடன் வழங்க 10ஆம் வகுப்பு பொதுத் தேர்வு எழுதியிருக்க வேண்டும். வைப்பு ஆறாம் ஆண்டிலிருந்து கல்விக்கு ஆண்டுக்கு ₹1,800.",
+      "hi": "जमा हर पाँच वर्ष में नवीनीकृत; 18 वर्ष पर ब्याज सहित भुगतान दसवीं की बोर्ड परीक्षा में बैठने पर। जमा के छठे वर्ष से शिक्षा हेतु सालाना ₹1,800।"
+    },
+    "preferredTopics": [
+      "benefit"
+    ]
+  },
+  {
+    "scheme": "pmjdy",
+    "id": "jdy-bob-ovd",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://bankofbaroda.bank.in/accounts/pradhan-mantri-jan-dhan-yojana",
+    "section": "Bank of Baroda PMJDY Documents Required",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For Bank of Baroda PMJDY, Aadhaar may be provided; where its address differs, ask about current address self-certification. Without Aadhaar, use one applicable OVD: passport, driving licence, voter card, state-signed NREGA job card or NPR name/address letter. Verify bank-specific requirements.",
+      "ta": "Bank of Baroda PMJDY: ஆதார் அளிக்கலாம்; முகவரி மாறினால் சுய உறுதிமொழி பற்றி கேட்கவும். ஆதார் இல்லையெனில் கடவுச்சீட்டு, ஓட்டுநர் உரிமம், வாக்காளர் அட்டை, மாநில கையொப்ப NREGA வேலை அட்டை அல்லது NPR பெயர்/முகவரிக் கடிதம் ஆகியவற்றில் ஒன்று. வங்கியில் உறுதி.",
+      "hi": "बैंक ऑफ बड़ौदा PMJDY: आधार दे सकते हैं; अलग पता हो तो स्व-प्रमाणन पूछें। आधार बिना एक OVD: पासपोर्ट, लाइसेंस, वोटर कार्ड, राज्य हस्ताक्षरित NREGA जॉब कार्ड या NPR नाम-पता पत्र। बैंक से पुष्टि करें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "pmjdy",
+    "id": "jdy-small-account",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://sbi.co.in/documents/53471/263971/Policy%2Bon%2BDepositors%2BRights18082025.pdf/d171eb0e-5674-0a8b-98b5-f86e4491373a?t=1755494798543#page=14",
+    "section": "SBI Depositors Rights policy, small account p14",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "If accepted OVD is unavailable, ask the bank about a restricted Small Account. SBI specifies self-attested photo and signature/thumb impression in front of an officer; initial 12-month validity, with a further 12 months on proof of applying for an OVD. Confirm bank requirements; do not upload ID to JanMitra.",
+      "ta": "செல்லுபடி அடையாள ஆவணம் இல்லாவிட்டால் கட்டுப்பாடுள்ள Small Account பற்றி வங்கியில் கேட்கவும். SBI: சுய சான்றிட்ட படம், அலுவலர் முன் கையொப்பம்/கைரேகை; முதலில் 12 மாதம், ஆவணத்திற்கு விண்ணப்பித்த சான்றுடன் மேலும் 12 மாதம். வங்கியில் உறுதி; JanMitraவில் அடையாளம் பதிவேற்ற வேண்டாம்.",
+      "hi": "OVD न हो तो सीमित Small Account पूछें। SBI: स्व-प्रमाणित फोटो और अधिकारी के सामने हस्ताक्षर/अंगूठा; पहले 12 महीने, OVD आवेदन प्रमाण पर और 12 महीने। बैंक से पुष्टि; JanMitra पर पहचान अपलोड न करें।"
+    }
+  },
+  {
+    "scheme": "kl-kasp",
+    "id": "kl-kasp-add-members",
+    "topics": [
+      "apply",
+      "documents",
+      "status"
+    ],
+    "url": "https://sha.kerala.gov.in/?page_id=1129",
+    "section": "SHA FAQ: adding family members and renewal",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For an already registered KASP household, an existing cardholder can ask a designated hospital counter to add family members. Bring Aadhaar cards or ration card for new ID cards. The SHA FAQ says valid existing cards need not be renewed. This is not automatic enrolment of a new household.",
+      "ta": "ஏற்கெனவே KASPல் பதிவான குடும்பத்தில் உள்ள அட்டைதாரர் நியமிக்கப்பட்ட மருத்துவமனை மையத்தில் குடும்ப உறுப்பினர்களைச் சேர்க்கக் கேட்கலாம். புதிய அட்டைக்கு ஆதார் அட்டைகள் அல்லது குடும்ப அட்டை எடுத்துச் செல்லவும். செல்லுபடி அட்டையை புதுப்பிக்க தேவையில்லை என SHA FAQ கூறுகிறது. புதிய குடும்பத்தின் தானியங்கி சேர்க்கை அல்ல.",
+      "hi": "पहले से दर्ज KASP परिवार का मौजूदा कार्डधारक निर्दिष्ट अस्पताल में सदस्यों को जोड़ने की जानकारी ले सकता है। नए ID के लिए आधार कार्ड या राशन कार्ड लें। SHA FAQ में वैध कार्ड का नवीनीकरण जरूरी नहीं। यह नए परिवार का स्वतः नामांकन नहीं है।"
+    },
+    "preferredTopics": [
+      "apply"
+    ]
+  },
+  {
+    "scheme": "tn-janani-suraksha",
+    "id": "jsy-tn-chennai-payment",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://chennai.nic.in/departments/social-welfare-sw/",
+    "section": "Chennai district Health and Family Welfare JSY row A",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Chennai district's public-hospital JSY payment row lists Aadhaar and a copy of the bank passbook. It is a district payment checklist, not a universal statewide eligibility condition. Confirm current requirements at the facility.",
+      "ta": "சென்னை மாவட்ட அரசு மருத்துவமனை JSY பணம் வழங்கும் பட்டியலில் ஆதார் மற்றும் வங்கிப் புத்தக நகல் உள்ளது. இது மாவட்டப் பணம் வழங்கும் பட்டியல்; மாநிலம் முழுவதற்குமான தகுதி விதி அல்ல. மருத்துவமனையில் தற்போதைய தேவையை உறுதி செய்யவும்.",
+      "hi": "चेन्नई जिला सार्वजनिक अस्पताल JSY भुगतान सूची में आधार और बैंक पासबुक प्रति है। यह जिला भुगतान सूची है, राज्यव्यापी पात्रता नियम नहीं। संस्थान से वर्तमान आवश्यकता पूछें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-janani-suraksha",
+    "id": "jsy-tn-thanjavur-rch",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://thanjavur.nic.in/municipal-corporation/",
+    "section": "Thanjavur Corporation antenatal and JSY services",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Thanjavur Corporation's antenatal service list states that an RCH ID is required for JSY. Obtain the ID and confirm any alternatives with the local health worker; this local service listing is not a complete state checklist.",
+      "ta": "தஞ்சாவூர் மாநகராட்சியின் கர்ப்பகால சேவைப் பட்டியலில் JSYக்கு RCH எண் தேவை என உள்ளது. உள்ளூர் சுகாதார ஊழியரிடம் எண்ணையும் மாற்று வழியையும் உறுதி செய்யவும்; இது முழு மாநில ஆவணப் பட்டியல் அல்ல.",
+      "hi": "तंजावुर नगर निगम की प्रसवपूर्व सेवा सूची JSY के लिए RCH ID बताती है। स्थानीय स्वास्थ्यकर्मी से ID व विकल्प जाँचें; यह पूरी राज्य सूची नहीं।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "mrm-bs-erode-migrant-route",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://erode.nic.in/public-health-and-preventive-medicine/",
+    "section": "Erode §3.1.1 migrant worker route",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Erode lists a special within-state migrant-worker route for eligible women at brick kilns, quarries, road or construction/infrastructure sites: register with VHN/UHN before 12 weeks; pregnancy certification from Hospital on Wheels or area PHC medical officer; local residence, recorded LMP and nationalised-bank savings account with RTGS facility. Confirm current conditions and instalment records with the nurse; district instalment descriptions differ.",
+      "ta": "ஈரோடு மாவட்டப் பட்டியலில் தமிழகத்திற்குள் இடம்பெயர்ந்த செங்கல் சூளை, குவாரி, சாலை அல்லது கட்டுமானப் பணிப் பெண்களுக்கு சிறப்பு வழி: 12 வாரத்துக்குள் VHN/UHN பதிவு; நடமாடும் மருத்துவமனை அல்லது பகுதி PHC மருத்துவ அலுவலர் கர்ப்பச் சான்று; உள்ளூர் வசிப்பு, கடைசி மாதவிடாய் நாள் பதிவு, RTGS வசதியுள்ள தேசியமயமாக்கப்பட்ட வங்கி சேமிப்புக் கணக்கு. நடப்பு தவணை ஆவணங்களை செவிலியரிடம் உறுதி செய்யவும்; மாவட்ட விளக்கங்கள் மாறுபடுகின்றன.",
+      "hi": "ईरोड जिले में राज्य के भीतर प्रवासी ईंट भट्ठा, खदान, सड़क/निर्माण कार्यस्थल की पात्र महिलाओं का विशेष मार्ग: 12 सप्ताह से पहले VHN/UHN पंजीकरण; मोबाइल अस्पताल या क्षेत्र PHC अधिकारी से गर्भावस्था प्रमाण; स्थानीय निवास, दर्ज LMP और RTGS वाला राष्ट्रीयकृत बैंक बचत खाता। वर्तमान किस्त रिकॉर्ड नर्स से जाँचें; जिला विवरण अलग हैं।"
     }
   }
 ];

@@ -57,3 +57,23 @@ class EvidenceTests(unittest.TestCase):
                     self.assertEqual(response["sources"][0]["id"],expected)
                     self.assertIn(response["sources"][0]["text"],response["answer"])
             aws.assert_not_called()
+
+    def test_corrected_state_charter_and_scoped_document_routes(self):
+        with patch.dict(os.environ, {"JANMITRA_EVIDENCE_GENERATION_ENABLED": "0"}), patch.object(api, "aws_client") as aws:
+            for lang in ("en", "ta", "hi"):
+                for scheme, topic, expected in (
+                    ("tn-girl-child-protection", "eligibility", "girl-protect-additional"),
+                    ("tn-girl-child-protection", "age", "girl-protect-additional"),
+                    ("tn-girl-child-protection", "documents", "girl-protect-docs"),
+                    ("tn-girl-child-protection", "benefit", "girl-protect-maturity"),
+                    ("pmjdy", "documents", "jdy-bob-ovd"),
+                    ("kl-kasp", "apply", "kl-kasp-add-members"),
+                    ("tn-janani-suraksha", "documents", "jsy-tn-chennai-payment"),
+                ):
+                    result=self.client.post("/evidence-answer",json={"scheme_id":scheme,"topic":topic,"language":lang}).json()
+                    self.assertEqual(result["mode"],"retrieval")
+                    self.assertEqual(result["sources"][0]["id"],expected)
+                    if scheme == "tn-girl-child-protection" and topic in ("eligibility","age"):
+                        self.assertIn("40",result["sources"][0]["text"])
+                        self.assertNotIn("49",result["answer"])
+            aws.assert_not_called()

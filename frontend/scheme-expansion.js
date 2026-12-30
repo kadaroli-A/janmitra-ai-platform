@@ -2280,8 +2280,8 @@ const SCHEME_EXPANSION = [
   "criteria": {},
   "browseOnly": true,
   "officialUrl": "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationschild-welfare/chief-ministers-girl-child-protection-scheme",
-  "statusSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
-  "documentsSourceUrl": "https://chengalpattu.nic.in/departments/social-welfare/",
+  "statusSourceUrl": "https://tnsocialwelfare.tn.gov.in/sites/default/files/2025-05/SW_CITIZENS_CHARTER_2025_26_TAMIL.pdf#page=39",
+  "documentsSourceUrl": "https://tnsocialwelfare.tn.gov.in/sites/default/files/2025-05/SW_CITIZENS_CHARTER_2025_26_TAMIL.pdf#page=39",
   "aliases": [],
   "name": {
     "en": "Chief Minister’s Girl Child Protection Scheme",
@@ -2309,36 +2309,42 @@ const SCHEME_EXPANSION = [
   },
   "documents": {
     "en": [
-      "Birth certificate of each girl child",
-      "Parents’ age proof (birth, school or government medical officer certificate)",
-      "Sterilisation certificate issued by hospital",
-      "Family income certificate from Tahsildar",
-      "No male child certificate from Tahsildar",
-      "Nativity certificate from Tahsildar"
+      "Each girl's birth certificate from local authority",
+      "Parents' age proof (birth, school or government medical officer certificate)",
+      "Sterilisation certificate for an already completed procedure from the relevant government or private hospital",
+      "Tahsildar family income certificate",
+      "No-male-child certificate from Social Welfare Extension Officer, village welfare officer or supervisor; Tahsildar office alternative in Chennai district only",
+      "Tahsildar residence certificate (parents/grandparents' 10-year Tamil Nadu residence)",
+      "Tahsildar caste certificate",
+      "Parent or guardian Aadhaar proof; submit only through official service"
     ],
     "ta": [
-      "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்றிதழ்",
+      "ஒவ்வொரு பெண் குழந்தையின் பிறப்புச் சான்று",
       "பெற்றோரின் வயதுச் சான்று (பிறப்பு, பள்ளி அல்லது அரசு மருத்துவர் சான்று)",
-      "மருத்துவமனை வழங்கும் குடும்பக் கட்டுப்பாட்டு அறுவைச் சிகிச்சைச் சான்று",
-      "வட்டாட்சியர் வழங்கும் குடும்ப வருமானச் சான்று",
-      "வட்டாட்சியர் வழங்கும் ஆண் குழந்தை இல்லை என்ற சான்று",
-      "வட்டாட்சியர் வழங்கும் பூர்வீகச் சான்றிதழ்"
+      "சம்பந்தப்பட்ட அரசு அல்லது தனியார் மருத்துவமனையின் ஏற்கெனவே செய்த குடும்ப நல அறுவைச் சிகிச்சைச் சான்று",
+      "வட்டாட்சியர் குடும்ப வருமானச் சான்று",
+      "ஆண் குழந்தை இல்லை என்பதற்கான சமூக நல விரிவாக்க அலுவலர், ஊர் நல அலுவலர் அல்லது மேற்பார்வையாளர் சான்று; சென்னை மாவட்டத்தில் மட்டும் வட்டாட்சியர் அலுவலக மாற்று வழி",
+      "வட்டாட்சியர் இருப்பிடச் சான்று (பெற்றோர்/அவர்களின் பெற்றோர் தமிழகத்தில் 10 ஆண்டுகள் வசிப்பு)",
+      "வட்டாட்சியர் சாதிச் சான்று",
+      "பெற்றோர் அல்லது காப்பாளர் ஆதார் சான்று; அரசு சேவையில் மட்டும் அளிக்கவும்"
     ],
     "hi": [
-      "प्रत्येक बालिका का जन्म प्रमाणपत्र",
-      "माता-पिता की आयु का प्रमाण (जन्म, स्कूल या सरकारी चिकित्सक प्रमाणपत्र)",
-      "अस्पताल द्वारा जारी नसबंदी प्रमाणपत्र",
-      "तहसीलदार का परिवार आय प्रमाणपत्र",
-      "तहसीलदार का कोई पुत्र नहीं होने का प्रमाणपत्र",
-      "तहसीलदार का मूल निवास प्रमाणपत्र"
+      "प्रत्येक बालिका का स्थानीय प्राधिकरण जन्म प्रमाणपत्र",
+      "माता-पिता का आयु प्रमाण (जन्म, स्कूल या सरकारी चिकित्सक प्रमाण)",
+      "संबंधित सरकारी या निजी अस्पताल से पहले हुई परिवार कल्याण प्रक्रिया का प्रमाण",
+      "तहसीलदार परिवार आय प्रमाणपत्र",
+      "कोई पुत्र न होने का प्रमाण समाज कल्याण विस्तार अधिकारी, ग्राम कल्याण अधिकारी या पर्यवेक्षक से; केवल चेन्नई जिले में तहसीलदार कार्यालय विकल्प",
+      "तहसीलदार निवास प्रमाण (माता-पिता/उनके माता-पिता का तमिलनाडु में 10 वर्ष निवास)",
+      "तहसीलदार जाति प्रमाणपत्र",
+      "अभिभावक या संरक्षक आधार प्रमाण; केवल आधिकारिक सेवा में दें"
     ]
   },
   "verification": {
-    "en": "One parent must have undergone sterilisation before age 49, and parents or grandparents must have resided in Tamil Nadu at least ten years at application. These are official programme conditions, not a JanMitra recommendation for a medical procedure.",
-    "ta": "ஒரு பெற்றோர் 49 வயதை அடைவதற்கு முன் குடும்பக் கட்டுப்பாட்டு அறுவைச் சிகிச்சை செய்திருக்க வேண்டும்; விண்ணப்ப நேரத்தில் பெற்றோர் அல்லது தாத்தா/பாட்டி தமிழகத்தில் குறைந்தது 10 ஆண்டுகள் வசித்திருக்க வேண்டும். இவை திட்ட விதிகள்; மருத்துவச் செயல் பரிந்துரை அல்ல.",
-    "hi": "एक अभिभावक की 49 वर्ष से पहले नसबंदी तथा आवेदन के समय माता-पिता या दादा-दादी/नाना-नानी का तमिलनाडु में कम से कम दस वर्ष निवास। ये योजना शर्तें हैं, चिकित्सा प्रक्रिया की सलाह नहीं।"
+    "en": "The state department and 2025–26 charter specify a parental family-planning certificate with an age limit of 40; a district page gives a conflicting limit. The district officer must resolve this. The charter lists 10 years of Tamil Nadu residence for parents or grandparents and extends the scheme to girls in Sri Lankan Tamil refugee camps. This is information about existing official conditions, not advice to undergo a medical procedure.",
+    "ta": "மாநிலத் துறை மற்றும் 2025–26 மக்கள் சாசனத்தில் பெற்றோரின் குடும்ப நலச் சான்றுக்கு வயது வரம்பு 40; மாவட்டப் பக்கத்தில் முரண்பட்ட வரம்பு உள்ளது. மாவட்ட அலுவலரிடம் உறுதி தேவை. பெற்றோர் அல்லது அவர்களின் பெற்றோர் தமிழகத்தில் 10 ஆண்டுகள் வசித்திருக்க வேண்டும்; இலங்கைத் தமிழ் அகதிகள் முகாம் பெண் குழந்தைகளுக்கும் திட்டம் விரிவுபடுத்தப்பட்டுள்ளது. இது அரசு விதி விளக்கம்; மருத்துவச் செயல் பரிந்துரை அல்ல.",
+    "hi": "राज्य विभाग और 2025–26 नागरिक चार्टर में अभिभावक के परिवार नियोजन प्रमाण हेतु 40 वर्ष की आयु सीमा है; जिला पृष्ठ अलग सीमा बताता है। जिला अधिकारी से पुष्टि करें। माता-पिता अथवा उनके माता-पिता का तमिलनाडु में 10 वर्ष निवास और श्रीलंकाई तमिल शरणार्थी शिविरों की बेटियों तक विस्तार बताया गया है। यह सरकारी शर्तों की जानकारी है, चिकित्सा प्रक्रिया की सलाह नहीं।"
   },
-  "verifiedOn": "2026-12-29"
+  "verifiedOn": "2026-12-30"
 },
 {
   "id": "tn-bc-sewing-machine",
