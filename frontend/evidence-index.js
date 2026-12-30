@@ -1977,6 +1977,80 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     }
   },
   {
+    "scheme": "tamil-pudhalvan",
+    "id": "tp-aadhaar-order",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://stationeryprinting.tn.gov.in/extraordinary/2024/230_Ex_II_1_2024.pdf#page=2",
+    "section": "G.O. Ms. 42, 2024, pp1–2, Aadhaar proof and interim identification",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "G.O. 42 dated 18 July 2024 requires Aadhaar proof or authentication and enrolment if not assigned. Its interim identification list includes enrolment slip/request copy or an accepted identification document (e.g. photo bank/post office passbook, PAN, passport, ration card or voter ID). Ask the college to verify the interim route; never upload ID to JanMitra.",
+      "ta": "18 ஜூலை 2024 அரசாணை 42 ஆதார் சான்று அல்லது அங்கீகாரம், வழங்கப்படாவிட்டால் பதிவு கோருகிறது. இடைக்கால அடையாளப் பட்டியலில் பதிவு ரசீது/கோரிக்கை நகல் அல்லது ஏற்ற அடையாள ஆவணம் (புகைப்பட வங்கி/அஞ்சல் புத்தகம், PAN, கடவுச்சீட்டு, குடும்ப அட்டை அல்லது வாக்காளர் அட்டை போன்றவை). இடைக்கால வழியை கல்லூரியில் உறுதிசெய்யுங்கள்; JanMitraவில் அடையாள ஆவணத்தைப் பதிவேற்ற வேண்டாம்.",
+      "hi": "18 जुलाई 2024 के शासनादेश 42 में आधार प्रमाण/प्रमाणीकरण और आधार न मिलने पर नामांकन आवश्यक है। अंतरिम सूची में नामांकन पर्ची/अनुरोध प्रति या स्वीकृत पहचान दस्तावेज (फोटो बैंक/डाकघर पासबुक, PAN, पासपोर्ट, राशन कार्ड या मतदाता ID जैसे) दें। कॉलेज से अंतरिम मार्ग जाँचें; JanMitra में ID अपलोड न करें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tamil-pudhalvan",
+    "id": "tp-tndalu-2026-documents",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tndalu.ac.in/public/storage/cms/6ac742af81073.pdf#page=1",
+    "section": "TNDALU SOEL, circular 3559/SOEL/UG/S8/2026, 8 Oct 2026",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For its five-year honours law courses, TNDALU School of Excellence in Law listed student name and college register number, EMIS number, copies of Class 10/12 marksheets, transfer certificate, Aadhaar and active Aadhaar-seeded bank passbook showing name, bank, branch, account, IFSC and MICR. Its 23 October 2026 closing date was campus-specific and has passed. Confirm your own college’s checklist and intake.",
+      "ta": "ஐந்தாண்டு சட்டப் படிப்புகளுக்கு TNDALU SOEL மாணவர் பெயர், கல்லூரி பதிவு எண், EMIS எண், 10/12ஆம் வகுப்பு மதிப்பெண் சான்றுகள், மாற்றுச் சான்று, ஆதார் நகல்கள் மற்றும் பெயர், வங்கி, கிளை, கணக்கு, IFSC, MICR கொண்ட செயலிலுள்ள ஆதார் இணைத்த வங்கிப் புத்தக நகல் கேட்டது. 23 அக்டோபர் 2026 முடிவுத் தேதி அந்தக் கல்லூரிக்கு மட்டும்; முடிந்தது. உங்கள் கல்லூரிப் பட்டியல்/விண்ணப்ப காலத்தை உறுதி.",
+      "hi": "पाँच वर्षीय ऑनर्स कानून कोर्स हेतु TNDALU SOEL ने छात्र नाम, कॉलेज पंजीकरण संख्या, EMIS, कक्षा 10/12 अंकपत्र, TC, आधार की प्रतियाँ और नाम, बैंक, शाखा, खाता, IFSC व MICR वाली सक्रिय आधार-संबद्ध पासबुक की प्रति माँगी। 23 अक्टूबर 2026 की अंतिम तिथि उसी परिसर की थी और बीत चुकी है। अपने कॉलेज की सूची व प्रवेश अवधि जाँचें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "pudhumai-penn",
+    "id": "pp-aadhaar-order",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://stationeryprinting.tn.gov.in/extraordinary/2022/405_Ex_II_1.pdf#page=2",
+    "section": "G.O. Ms. 41, 2022, pp1–2, Aadhaar proof and interim identification",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "G.O. 41 dated 25 July 2022 requires Aadhaar proof or authentication and enrolment if not assigned. Its interim identification list includes enrolment slip/request copy or an accepted identity record (e.g. photo bank/post office passbook, PAN, passport, ration or voter card). Confirm the applicable interim process with the college; never upload ID to JanMitra.",
+      "ta": "25 ஜூலை 2022 அரசாணை 41 ஆதார் சான்று அல்லது அங்கீகாரம், வழங்கப்படாவிட்டால் பதிவு கோருகிறது. இடைக்கால அடையாளப் பட்டியலில் பதிவு ரசீது/கோரிக்கை நகல் அல்லது ஏற்ற அடையாள ஆவணம் (புகைப்பட வங்கி/அஞ்சல் புத்தகம், PAN, கடவுச்சீட்டு, குடும்ப அல்லது வாக்காளர் அட்டை போன்றவை) உள்ளது. பொருந்தும் முறையை கல்லூரியில் உறுதிசெய்யுங்கள்; JanMitraவில் அடையாள ஆவணத்தைப் பதிவேற்ற வேண்டாம்.",
+      "hi": "25 जुलाई 2022 के शासनादेश 41 में आधार प्रमाण/प्रमाणीकरण और आधार न मिलने पर नामांकन आवश्यक है। अंतरिम सूची में नामांकन पर्ची/अनुरोध प्रति या स्वीकृत पहचान (फोटो बैंक/डाकघर पासबुक, PAN, पासपोर्ट, राशन या मतदाता कार्ड) है। लागू अंतरिम प्रक्रिया कॉलेज से जाँचें; JanMitra में ID अपलोड न करें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "pudhumai-penn",
+    "id": "pp-tndalu-2026-documents",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://tndalu.ac.in/public/storage/cms/6ac742af81073.pdf#page=1",
+    "section": "TNDALU SOEL, circular 3559/SOEL/UG/S8/2026, 8 Oct 2026",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For its five-year honours law courses, TNDALU School of Excellence in Law listed student name and college register number, EMIS number, copies of Class 10/12 marksheets, transfer certificate, Aadhaar and active Aadhaar-seeded bank passbook showing name, bank, branch, account, IFSC and MICR. Its 23 October 2026 closing date was campus-specific and has passed. Confirm your own college’s checklist and intake.",
+      "ta": "ஐந்தாண்டு சட்டப் படிப்புகளுக்கு TNDALU SOEL மாணவர் பெயர், கல்லூரி பதிவு எண், EMIS எண், 10/12ஆம் வகுப்பு மதிப்பெண் சான்றுகள், மாற்றுச் சான்று, ஆதார் நகல்கள் மற்றும் பெயர், வங்கி, கிளை, கணக்கு, IFSC, MICR கொண்ட செயலிலுள்ள ஆதார் இணைத்த வங்கிப் புத்தக நகல் கேட்டது. 23 அக்டோபர் 2026 முடிவுத் தேதி அந்தக் கல்லூரிக்கு மட்டும்; முடிந்தது. உங்கள் கல்லூரிப் பட்டியல்/விண்ணப்ப காலத்தை உறுதி.",
+      "hi": "पाँच वर्षीय ऑनर्स कानून कोर्स हेतु TNDALU SOEL ने छात्र नाम, कॉलेज पंजीकरण संख्या, EMIS, कक्षा 10/12 अंकपत्र, TC, आधार की प्रतियाँ और नाम, बैंक, शाखा, खाता, IFSC व MICR वाली सक्रिय आधार-संबद्ध पासबुक की प्रति माँगी। 23 अक्टूबर 2026 की अंतिम तिथि उसी परिसर की थी और बीत चुकी है। अपने कॉलेज की सूची व प्रवेश अवधि जाँचें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
     "scheme": "thozhi-hostel",
     "id": "thozhi-book",
     "topics": [
@@ -9755,11 +9829,11 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     ],
     "url": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
     "section": "Eligibility and exclusions",
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "summary": {
-      "en": "Haryana domicile and residence, age at least 60, applicant plus spouse annual income at most ₹3 lakh. Government or qualifying statutory body pension excludes; guidelines include provident fund and annuities in pension definition.",
-      "ta": "ஹரியானா குடியிருப்புத் தகுதி, 60 வயது முதல், விண்ணப்பதாரர் மற்றும் துணை ஆண்டு மொத்த வருமானம் ₹3 லட்சம் வரை. அரசு/பொருந்தும் சட்ட அமைப்பு ஓய்வூதியம் விலக்கு; PF, வருடாந்திரத் தொகையும் வரையறையில்.",
-      "hi": "हरियाणा अधिवास व निवास, आयु कम से कम 60, आवेदक और जीवनसाथी की संयुक्त वार्षिक आय ₹3 लाख तक। सरकारी/लागू वैधानिक संस्था की पेंशन अपात्र; परिभाषा में PF व वार्षिकी भी हैं।"
+      "en": "Haryana domicile and residence, age at least 60, applicant plus spouse annual income at most ₹3 lakh. The department page retains older government-pension exclusion language; read the 8 July 2024 gazette exception for low pension/annuity and confirm actual pension status with SEWA.",
+      "ta": "ஹரியானா குடியிருப்புத் தகுதி/வசிப்பு, 60 வயது முதல், விண்ணப்பதாரர் மற்றும் துணையின் ஆண்டு மொத்த வருமானம் ₹3 லட்சம் வரை. துறைப் பக்கத்தில் பழைய அரசு ஓய்வூதிய விலக்கு வாசகம் உள்ளது; குறைந்த ஓய்வூதியம்/வருடாந்திரத் தொகைக்கான 8 ஜூலை 2024 அரசிதழ் விதிவிலக்கைப் பார்த்து SEWAவில் உறுதிசெய்யவும்.",
+      "hi": "हरियाणा अधिवास व निवास, आयु कम से कम 60, आवेदक व जीवनसाथी की संयुक्त वार्षिक आय ₹3 लाख तक। विभागीय पृष्ठ में पुराना सरकारी पेंशन अपवर्जन है; कम पेंशन/वार्षिकी का 8 जुलाई 2024 राजपत्र अपवाद देखें और SEWA से पुष्टि करें।"
     }
   },
   {
@@ -12722,6 +12796,131 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "preferredTopics": [
       "documents",
       "apply"
+    ]
+  },
+  {
+    "scheme": "haryana-old-age-samman",
+    "id": "hr-oas-pension-difference",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://cdnbbsr.s3waas.gov.in/s392bbd31f8e0e43a7da8a6295b251725f/uploads/2024/07/202407091260933721.pdf#page=1",
+    "section": "Gazette No. 40/10/2024-4SW, 8 July 2024, amended exclusion",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The 8 July 2024 gazette substituted the exclusion: qualifying Government, local/statutory-body or Government-owned/controlled organization retirees whose monthly pension or annuity is below the prevailing Old Age Samman Allowance may receive only the difference, subject to all other eligibility conditions. Verify pension type, amount and current rate; never presume full allowance.",
+      "ta": "8 ஜூலை 2024 அரசிதழ் விலக்கை மாற்றியது: அரசு, உள்ளாட்சி/சட்டப்பூர்வ அமைப்பு அல்லது அரசு சொந்த/கட்டுப்பாட்டு நிறுவன ஓய்வுபெற்றோரின் மாத ஓய்வூதியம்/வருடாந்திரத் தொகை நடைமுறை முதியோர் உதவிக்குக் குறைவாக இருந்தால், மற்ற தகுதிகளுக்கு உட்பட்டு வித்தியாசம் மட்டுமே கிடைக்கலாம். ஓய்வூதிய வகை, தொகை, நடப்பு விகிதத்தை உறுதிசெய்யவும்; முழு உதவியை ஊகிக்க வேண்டாம்.",
+      "hi": "8 जुलाई 2024 राजपत्र ने अपवर्जन बदला: पात्र सरकारी, स्थानीय/वैधानिक निकाय या सरकार के स्वामित्व/नियंत्रण वाले संगठन के सेवानिवृत्त व्यक्ति की मासिक पेंशन/वार्षिकी प्रचलित वृद्धावस्था सम्मान भत्ते से कम हो तो अन्य पात्रता शर्तों के अधीन केवल अंतर मिल सकता है। पेंशन प्रकार, रकम व वर्तमान दर जाँचें; पूरा भत्ता न मानें।"
+    },
+    "preferredTopics": [
+      "eligibility"
+    ]
+  },
+  {
+    "scheme": "haryana-old-age-samman",
+    "id": "hr-oas-ppp-age-proof",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://haryanaassembly.gov.in/wp-content/uploads/2023/04/q-71.pdf#page=2",
+    "section": "2023 Haryana Assembly question 71, reply (c), CRID electronic proof",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For unresolved age in the Family ID (PPP), the 2023 Assembly reply lists electronic CRID proofs: birth certificate, school leaving certificate with school records naming the citizen, matric certificate, or voter ID issued by 2017. This is a PPP correction route; the proactive process does not require universal paper submissions.",
+      "ta": "Family ID (PPP)ல் வயது உறுதியாகவில்லை என்றால் 2023 சட்டமன்ற பதிலில் CRID மின்னணுச் சான்றுகள்: பிறப்புச் சான்று, பெயருடன் பள்ளிப் பதிவும் பள்ளி விலகல் சான்றும், மெட்ரிக் சான்று அல்லது 2017க்குள் வழங்கப்பட்ட வாக்காளர் அட்டை. இது குடும்ப அடையாளத் திருத்த வழி; எல்லோருக்கும் காகிதச் சான்று கட்டாயமல்ல.",
+      "hi": "Family ID (PPP) में आयु अपुष्ट हो तो 2023 विधानसभा उत्तर में CRID के इलेक्ट्रॉनिक प्रमाण हैं: जन्म प्रमाण, नाम वाले स्कूली रिकॉर्ड के साथ स्कूल छोड़ने का प्रमाण, मैट्रिक प्रमाण या 2017 तक जारी मतदाता पहचान पत्र। यह PPP सुधार का मार्ग है; सक्रिय सेवा में सभी को कागजी दस्तावेज नहीं देने पड़ते।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "haryana-old-age-samman",
+    "id": "hr-oas-saral-correction",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cdnbbsr.s3waas.gov.in/s392bbd31f8e0e43a7da8a6295b251725f/uploads/2021/11/20250423543069203.pdf#page=2",
+    "section": "SARAL Old Age Samman Allowance service sheet, p2; confirm proactive correction route",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The SARAL service sheet lists residence evidence issued at least 15 years earlier (ration card, voter ID or photo voter list), or self-declaration plus alternative proof verified by DSWO; Family ID and savings-bank/passbook details. It lists Aadhaar as optional, but SEWA's proactive doorstep process may collect Aadhaar/photo. Confirm which correction route applies; not a universal new application list.",
+      "ta": "SARAL சேவைத் தாளில் குறைந்தது 15 ஆண்டுகளுக்கு முன் வழங்கிய இருப்பிடச் சான்று (குடும்ப அட்டை, வாக்காளர் அட்டை அல்லது படமுள்ள வாக்காளர் பட்டியல்), இல்லாவிட்டால் சுய உறுதிமொழி மற்றும் DSWO சரிபார்க்கும் மாற்றுச் சான்று; Family ID, சேமிப்பு வங்கி/புத்தக விவரம். அதில் ஆதார் விருப்பம் என்றாலும் SEWA வீட்டிற்கு வரும் சேவையில் ஆதார்/படம் பெறலாம். பொருந்தும் திருத்த வழியை உறுதிசெய்யவும்; எல்லோருக்கும் புதிய மனுப் பட்டியல் அல்ல.",
+      "hi": "SARAL सेवा पत्र में कम से कम 15 साल पहले जारी निवास प्रमाण (राशन कार्ड, मतदाता पत्र या फोटो वाली मतदाता सूची), या स्वघोषणा व वैकल्पिक प्रमाण की DSWO जाँच; Family ID और बचत खाता/पासबुक विवरण हैं। इसमें आधार वैकल्पिक है, पर SEWA की सक्रिय घर-पर सेवा आधार/फोटो ले सकती है। लागू सुधार प्रक्रिया पूछें; सभी के लिए नई आवेदन सूची नहीं।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "haryana-old-age-samman",
+    "id": "hr-oas-saral-age-proof",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://cdnbbsr.s3waas.gov.in/s392bbd31f8e0e43a7da8a6295b251725f/uploads/2021/11/20250423543069203.pdf#page=1",
+    "section": "SARAL Old Age Samman Allowance service sheet p1, alternative age proofs and DSWO referral",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "For the SARAL service-sheet route, age can be shown with a listed birth record, Class 5/8/10 school certificate, Haryana voter card or photo voter-list entry. If none is available, the sheet describes applying to the District Social Welfare Officer for referral to a two-doctor civil-hospital age assessment. Ask whether this route applies to your current PPP correction.",
+      "ta": "SARAL சேவைப் பட்டியல் வழியில் வயதுச் சான்றாகப் பட்டியலிட்ட பிறப்புச் சான்று, 5/8/10ஆம் வகுப்புப் பள்ளிச் சான்று, ஹரியானா வாக்காளர் அட்டை அல்லது புகைப்பட வாக்காளர் பட்டியல் பதிவு ஆகியவற்றில் ஒன்றைப் பயன்படுத்தலாம். எதுவுமில்லையெனில் மாவட்ட சமூக நல அலுவலர் மூலம் மாவட்ட அரசு மருத்துவமனையின் இரண்டு மருத்துவர் குழு வயது மதிப்பீட்டுக்கு பரிந்துரை கேட்கலாம். நடப்பு PPP திருத்தத்திற்கு இந்த வழி பொருந்துமா உறுதி செய்யவும்.",
+      "hi": "SARAL सेवा सूची के मार्ग में आयु हेतु सूचीबद्ध जन्म प्रमाण, कक्षा 5/8/10 स्कूल प्रमाणपत्र, हरियाणा मतदाता कार्ड या फोटो मतदाता सूची में प्रविष्टि में से एक इस्तेमाल करें। कोई न हो तो जिला समाज कल्याण अधिकारी से जिला सिविल अस्पताल के दो डॉक्टरों द्वारा आयु आकलन हेतु रेफरल माँगने की प्रक्रिया बताई गई है। वर्तमान PPP सुधार में यह मार्ग लागू है या नहीं जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-tabcedco-group",
+    "id": "tab-gls-cuddalore-checklist",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cuddalore.nic.in/new-page/",
+    "section": "Cuddalore District, TABCEDCO Group Loan Scheme row",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "The Cuddalore District GLS row lists income, community and nativity certificates, Aadhaar, family ration card, two passport-size photos, bank passbook copy and project quotation. Also retain SHG membership/grading evidence and check state portal/lender requirements (including PAN and any applicable security); district list is not a universal group upload specification.",
+      "ta": "கடலூர் மாவட்ட GLS பட்டியலில் வருமானம், சமூக, பூர்வீகச் சான்றுகள், ஆதார், குடும்ப அட்டை, இரண்டு பாஸ்போர்ட் அளவு படங்கள், வங்கிப் புத்தக நகல் மற்றும் திட்ட விலைப்புள்ளி. குழு உறுப்பினர்/தரமதிப்பீட்டுச் சான்றும் வைத்துக் கொண்டு மாநில தளம்/வங்கி தேவைகளை (PAN, பொருந்தும் பிணை உட்பட) உறுதிசெய்யவும்; மாவட்டப் பட்டியல் எல்லாக் குழுக்களுக்கும் ஒரே பதிவேற்றப் பட்டியல் அல்ல.",
+      "hi": "कडलूर जिला GLS सूची में आय, समुदाय व मूल निवास प्रमाणपत्र, आधार, पारिवारिक राशन कार्ड, दो पासपोर्ट आकार फोटो, बैंक पासबुक प्रति और परियोजना कोटेशन हैं। SHG सदस्यता/ग्रेडिंग प्रमाण भी रखें और राज्य पोर्टल/ऋणदाता की शर्तें (PAN व लागू सुरक्षा) जाँचें; जिला सूची सभी समूह की सार्वभौमिक अपलोड सूची नहीं।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "pmkvy",
+    "id": "pmkvy-sidh-batch-workflow",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://support.nsdcindia.org/portal/en/kb/articles/candidate-registration-enrollment-process-on-skill-india-digital-portal-sid",
+    "section": "NSDC SIDH candidate registration/enrollment, steps 1–20",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "On Skill India Digital Hub, sign in/register as Learner; complete mobile OTP/PIN and Aadhaar e-KYC. Select PMKVY 4.0, job role and up to five available batch IDs; submit interest and profile. Check My Dashboard > Applications; accept the training centre's approved invite, then the centre enrols you. Showing interest is not admission.",
+      "ta": "Skill India Digital Hubல் Learner ஆக பதிவு/உள்நுழைவு செய்து கைபேசி OTP/PIN, ஆதார் e-KYC முடிக்கவும். PMKVY 4.0, தொழில் பிரிவு, அதிகபட்சம் ஐந்து நடப்பு பயிற்சித் தொகுதி ID தேர்ந்து ஆர்வப் பதிவு/சுயவிவரம் அளிக்கவும். My Dashboard > Applications பார்த்து மையம் அங்கீகரித்த அழைப்பை ஏற்கவும்; மையம் சேர்க்கும். ஆர்வப் பதிவு மட்டும் சேர்க்கை அல்ல.",
+      "hi": "Skill India Digital Hub पर Learner बनकर पंजीकरण/लॉगिन, मोबाइल OTP/PIN और आधार e-KYC पूरा करें। PMKVY 4.0, जॉब रोल और अधिकतम पाँच उपलब्ध बैच ID चुनकर रुचि व प्रोफाइल जमा करें। My Dashboard > Applications में केंद्र का स्वीकृत आमंत्रण स्वीकारें; फिर केंद्र नामांकन करता है। केवल रुचि देना प्रवेश नहीं।"
+    },
+    "preferredTopics": [
+      "apply"
+    ]
+  },
+  {
+    "scheme": "pmkvy",
+    "id": "pmkvy-sidh-ekyc",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://support.nsdcindia.org/portal/en/kb/articles/sid-ekyc-biometric-authentication",
+    "section": "NSDC SIDH biometric e-KYC user manual, official alternative to OTP workflow",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "NSDC's SIDH support guide describes mobile OTP and Aadhaar-linked OTP for e-KYC; a separate official biometric e-KYC option requires a compatible configured reader. Use trained centre assistance if needed, and enter Aadhaar/OTP only on the official authorized process. Education and prior-experience evidence remain job-role specific, so no single complete attachment list applies.",
+      "ta": "NSDC SIDH உதவி வழிகாட்டியில் கைபேசி OTP, ஆதாருடன் இணைந்த கைபேசி OTP மூலம் e-KYC; தனி அதிகாரப்பூர்வ உயிர்முறை e-KYC வழிக்கு பொருந்தும் அமைக்கப்பட்ட கருவி தேவை. தேவைப்பட்டால் அங்கீகரிக்கப்பட்ட பயிற்சி மைய உதவி பெறவும்; ஆதார்/OTP அரசு அங்கீகரித்த நடைமுறையில் மட்டும். கல்வி, முன் அனுபவச் சான்றுகள் தொழில் பிரிவைப் பொறுத்தது; ஒரே முழுப் பட்டியல் இல்லை.",
+      "hi": "NSDC SIDH सहायता मार्ग में मोबाइल OTP और आधार से जुड़े मोबाइल OTP द्वारा e-KYC बताया गया है; अलग आधिकारिक बायोमीट्रिक e-KYC के लिए संगत कॉन्फ़िगर रीडर चाहिए। जरूरत पर अधिकृत प्रशिक्षण केंद्र से सहायता लें; आधार/OTP केवल आधिकारिक प्रक्रिया में दें। शिक्षा व अनुभव प्रमाण जॉब रोल पर निर्भर हैं; एक पूर्ण सूची सभी पर लागू नहीं।"
+    },
+    "preferredTopics": [
+      "documents"
     ]
   }
 ];

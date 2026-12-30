@@ -2119,17 +2119,17 @@ const STUDENT_WELFARE_DOCS_DEC29={
   },
   "tamil-pudhalvan": {
     "sourceUrl": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan",
-    "documentsSourceUrl": "https://tils.tn.gov.in/schemes",
+    "documentsSourceUrl": "https://tndalu.ac.in/public/storage/cms/6ac742af81073.pdf#page=1",
     "documentEvidence": "partial",
-    "documentsChecked": "2026-12-29",
-    "documentsSourceSection": "Government institute checklist; confirm at own college"
+    "documentsChecked": "2026-12-30",
+    "documentsSourceSection": "TNDALU SOEL 8 Oct 2026 campus checklist; TILS institute list and G.O. 42 (2024) Aadhaar alternatives in official evidence. Confirm own college"
   },
   "pudhumai-penn": {
     "sourceUrl": "https://it.tn.gov.in/sites/default/files/2025-08/it_e_pn_2025_26.pdf#page=85",
-    "documentsSourceUrl": "https://tils.tn.gov.in/schemes",
+    "documentsSourceUrl": "https://tndalu.ac.in/public/storage/cms/6ac742af81073.pdf#page=1",
     "documentEvidence": "partial",
-    "documentsChecked": "2026-12-29",
-    "documentsSourceSection": "Government institute checklist; confirm at own college"
+    "documentsChecked": "2026-12-30",
+    "documentsSourceSection": "TNDALU SOEL 8 Oct 2026 campus checklist; TILS institute list and G.O. 41 (2022) Aadhaar alternatives in official evidence. Confirm own college"
   },
   "tn-bc-sewing-machine": {
     "documentsSourceUrl": "https://bcw.tn.gov.in/sub_page/51",
@@ -2145,6 +2145,14 @@ const STUDENT_WELFARE_DOCS_DEC29={
   }
 };
 for(const [id,detail] of Object.entries(STUDENT_WELFARE_DOCS_DEC29)) Object.assign(SCHEME_GUIDES[id],detail);
+
+// Scheme-specific Aadhaar orders and 2026 campus requirements; campus lists remain partial.
+SCHEME_GUIDES["tamil-pudhalvan"].documents.en.push(...["G.O. 42 dated 18 July 2024 requires Aadhaar proof or authentication and enrolment if not assigned. Its interim identification list includes enrolment slip/request copy or an accepted identification document (e.g. photo bank/post office passbook, PAN, passport, ration card or voter ID). Ask the college to verify the interim route; never upload ID to JanMitra.", "TNDALU School of Excellence in Law 2026–27 circular (specific campus): copies of Class 10 and 12 marksheets, transfer certificate and Aadhaar; student name, college register number and EMIS number.", "That campus requires an active Aadhaar-seeded bank passbook copy showing student name, bank, branch, account, IFSC and MICR. Its 23 October 2026 deadline is over; confirm your own college’s current checklist and timing."]);
+SCHEME_GUIDES["tamil-pudhalvan"].documents.ta.push(...["18 ஜூலை 2024 அரசாணை 42 ஆதார் சான்று அல்லது அங்கீகாரம், வழங்கப்படாவிட்டால் பதிவு கோருகிறது. இடைக்கால அடையாளப் பட்டியலில் பதிவு ரசீது/கோரிக்கை நகல் அல்லது ஏற்ற அடையாள ஆவணம் (புகைப்பட வங்கி/அஞ்சல் புத்தகம், PAN, கடவுச்சீட்டு, குடும்ப அட்டை அல்லது வாக்காளர் அட்டை போன்றவை). இடைக்கால வழியை கல்லூரியில் உறுதிசெய்யுங்கள்; JanMitraவில் அடையாள ஆவணத்தைப் பதிவேற்ற வேண்டாம்.", "TNDALU SOEL 2026–27 சுற்றறிக்கை (அந்தக் கல்லூரிக்கு மட்டும்): 10/12ஆம் வகுப்பு மதிப்பெண் சான்று, மாற்றுச் சான்று, ஆதார் நகல்கள்; மாணவர் பெயர், கல்லூரி பதிவு எண், EMIS எண்.", "அந்தக் கல்லூரியில் மாணவர் பெயர், வங்கி, கிளை, கணக்கு, IFSC, MICR விவரங்களுடன் செயலிலுள்ள ஆதார் இணைத்த வங்கிப் புத்தக நகல். 23 அக்டோபர் 2026 முடிவுத் தேதி கடந்துவிட்டது; உங்கள் கல்லூரியின் நடப்பு பட்டியல்/காலத்தை உறுதி."]);
+SCHEME_GUIDES["tamil-pudhalvan"].documents.hi.push(...["18 जुलाई 2024 के शासनादेश 42 में आधार प्रमाण/प्रमाणीकरण और आधार न मिलने पर नामांकन आवश्यक है। अंतरिम सूची में नामांकन पर्ची/अनुरोध प्रति या स्वीकृत पहचान दस्तावेज (फोटो बैंक/डाकघर पासबुक, PAN, पासपोर्ट, राशन कार्ड या मतदाता ID जैसे) दें। कॉलेज से अंतरिम मार्ग जाँचें; JanMitra में ID अपलोड न करें।", "TNDALU SOEL के 2026–27 परिसर-विशिष्ट निर्देश: कक्षा 10/12 अंकपत्र, TC और आधार की प्रतियाँ; छात्र नाम, कॉलेज पंजीकरण संख्या और EMIS।", "उस परिसर में छात्र नाम, बैंक, शाखा, खाता, IFSC और MICR वाली सक्रिय आधार-संबद्ध पासबुक की प्रति। 23 अक्टूबर 2026 की तिथि बीत चुकी है; अपने कॉलेज की वर्तमान सूची/समय जाँचें।"]);
+SCHEME_GUIDES["pudhumai-penn"].documents.en.push(...["G.O. 41 dated 25 July 2022 requires Aadhaar proof or authentication and enrolment if not assigned. Its interim identification list includes enrolment slip/request copy or an accepted identity record (e.g. photo bank/post office passbook, PAN, passport, ration or voter card). Confirm the applicable interim process with the college; never upload ID to JanMitra.", "TNDALU School of Excellence in Law 2026–27 circular (specific campus): copies of Class 10 and 12 marksheets, transfer certificate and Aadhaar; student name, college register number and EMIS number.", "That campus requires an active Aadhaar-seeded bank passbook copy showing student name, bank, branch, account, IFSC and MICR. Its 23 October 2026 deadline is over; confirm your own college’s current checklist and timing."]);
+SCHEME_GUIDES["pudhumai-penn"].documents.ta.push(...["25 ஜூலை 2022 அரசாணை 41 ஆதார் சான்று அல்லது அங்கீகாரம், வழங்கப்படாவிட்டால் பதிவு கோருகிறது. இடைக்கால அடையாளப் பட்டியலில் பதிவு ரசீது/கோரிக்கை நகல் அல்லது ஏற்ற அடையாள ஆவணம் (புகைப்பட வங்கி/அஞ்சல் புத்தகம், PAN, கடவுச்சீட்டு, குடும்ப அல்லது வாக்காளர் அட்டை போன்றவை) உள்ளது. பொருந்தும் முறையை கல்லூரியில் உறுதிசெய்யுங்கள்; JanMitraவில் அடையாள ஆவணத்தைப் பதிவேற்ற வேண்டாம்.", "TNDALU SOEL 2026–27 சுற்றறிக்கை (அந்தக் கல்லூரிக்கு மட்டும்): 10/12ஆம் வகுப்பு மதிப்பெண் சான்று, மாற்றுச் சான்று, ஆதார் நகல்கள்; மாணவர் பெயர், கல்லூரி பதிவு எண், EMIS எண்.", "அந்தக் கல்லூரியில் மாணவர் பெயர், வங்கி, கிளை, கணக்கு, IFSC, MICR விவரங்களுடன் செயலிலுள்ள ஆதார் இணைத்த வங்கிப் புத்தக நகல். 23 அக்டோபர் 2026 முடிவுத் தேதி கடந்துவிட்டது; உங்கள் கல்லூரியின் நடப்பு பட்டியல்/காலத்தை உறுதி."]);
+SCHEME_GUIDES["pudhumai-penn"].documents.hi.push(...["25 जुलाई 2022 के शासनादेश 41 में आधार प्रमाण/प्रमाणीकरण और आधार न मिलने पर नामांकन आवश्यक है। अंतरिम सूची में नामांकन पर्ची/अनुरोध प्रति या स्वीकृत पहचान (फोटो बैंक/डाकघर पासबुक, PAN, पासपोर्ट, राशन या मतदाता कार्ड) है। लागू अंतरिम प्रक्रिया कॉलेज से जाँचें; JanMitra में ID अपलोड न करें।", "TNDALU SOEL के 2026–27 परिसर-विशिष्ट निर्देश: कक्षा 10/12 अंकपत्र, TC और आधार की प्रतियाँ; छात्र नाम, कॉलेज पंजीकरण संख्या और EMIS।", "उस परिसर में छात्र नाम, बैंक, शाखा, खाता, IFSC और MICR वाली सक्रिय आधार-संबद्ध पासबुक की प्रति। 23 अक्टूबर 2026 की तिथि बीत चुकी है; अपने कॉलेज की वर्तमान सूची/समय जाँचें।"]);
 
 Object.assign(SCHEME_GUIDES["kl-kasp"],{
   "sourceUrl": "https://sha.kerala.gov.in/?page_id=1129",
@@ -2288,24 +2296,27 @@ Object.assign(SCHEME_GUIDES["ayushman-bharat"], {
 
 Object.assign(SCHEME_GUIDES["pmkvy"], {
   "documentsSourceUrl": "https://www.msde.gov.in/static/uploads/2024/04/PMKVY-4.0-Guidelines.pdf#page=12",
-  "documentsSourceSection": "Section 2, job-role entry criteria",
-  "documentsChecked": "2026-12-29",
+  "documentsSourceSection": "MSDE §2 role-specific requirements; NSDC SIDH registration and e-KYC support",
+  "documentsChecked": "2026-12-30",
   "documentEvidence": "partial",
   "documents": {
     "en": [
       "Valid Aadhaar for government registration",
       "Education/qualification evidence required by selected job role",
-      "Prior work-experience evidence for Recognition of Prior Learning only"
+      "Prior work-experience evidence for Recognition of Prior Learning only",
+      "NSDC's SIDH support guide describes mobile OTP and Aadhaar-linked OTP for e-KYC; a separate official biometric e-KYC option requires a compatible configured reader. Use trained centre assistance if needed, and enter Aadhaar/OTP only on the official authorized process. Education and prior-experience evidence remain job-role specific, so no single complete attachment list applies."
     ],
     "ta": [
       "அரசு பதிவுக்கு செல்லுபடியாகும் ஆதார்",
       "தேர்வு செய்த வேலையின் கல்வி/தகுதி சான்று",
-      "முன் அனுபவ அங்கீகாரத்திற்கு மட்டும் பணி அனுபவ சான்று"
+      "முன் அனுபவ அங்கீகாரத்திற்கு மட்டும் பணி அனுபவ சான்று",
+      "NSDC SIDH உதவி வழிகாட்டியில் கைபேசி OTP, ஆதாருடன் இணைந்த கைபேசி OTP மூலம் e-KYC; தனி அதிகாரப்பூர்வ உயிர்முறை e-KYC வழிக்கு பொருந்தும் அமைக்கப்பட்ட கருவி தேவை. தேவைப்பட்டால் அங்கீகரிக்கப்பட்ட பயிற்சி மைய உதவி பெறவும்; ஆதார்/OTP அரசு அங்கீகரித்த நடைமுறையில் மட்டும். கல்வி, முன் அனுபவச் சான்றுகள் தொழில் பிரிவைப் பொறுத்தது; ஒரே முழுப் பட்டியல் இல்லை."
     ],
     "hi": [
       "सरकारी नामांकन हेतु वैध आधार",
       "चुनी भूमिका के लिए शैक्षणिक/योग्यता प्रमाण",
-      "केवल पूर्व कौशल मान्यता हेतु कार्य-अनुभव प्रमाण"
+      "केवल पूर्व कौशल मान्यता हेतु कार्य-अनुभव प्रमाण",
+      "NSDC SIDH सहायता मार्ग में मोबाइल OTP और आधार से जुड़े मोबाइल OTP द्वारा e-KYC बताया गया है; अलग आधिकारिक बायोमीट्रिक e-KYC के लिए संगत कॉन्फ़िगर रीडर चाहिए। जरूरत पर अधिकृत प्रशिक्षण केंद्र से सहायता लें; आधार/OTP केवल आधिकारिक प्रक्रिया में दें। शिक्षा व अनुभव प्रमाण जॉब रोल पर निर्भर हैं; एक पूर्ण सूची सभी पर लागू नहीं।"
     ]
   }
 });
@@ -2785,25 +2796,28 @@ Object.assign(SCHEME_GUIDES["tn-tabcedco-individual"], {
 });
 
 Object.assign(SCHEME_GUIDES["tn-tabcedco-group"], {
-  "documentsSourceUrl": "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
-  "documentsSourceSection": "Loan checklist plus GLS scheme membership/grading",
-  "documentsChecked": "2026-12-29",
+  "documentsSourceUrl": "https://cuddalore.nic.in/new-page/",
+  "documentsSourceSection": "Cuddalore District GLS row plus state loan and lender checklist; district-specific",
+  "documentsChecked": "2026-12-30",
   "documentEvidence": "partial",
   "documents": {
     "en": [
       "SHG membership and Mahalir Thittam grading; confirm required group form",
       "Member Aadhaar/PAN, community, income, nativity, family card, photo as applicable",
-      "Group project proposal and vendor quotation; lender security and group checklist confirm"
+      "Group project proposal and vendor quotation; lender security and group checklist confirm",
+      "The Cuddalore District GLS row lists income, community and nativity certificates, Aadhaar, family ration card, two passport-size photos, bank passbook copy and project quotation. Also retain SHG membership/grading evidence and check state portal/lender requirements (including PAN and any applicable security); district list is not a universal group upload specification."
     ],
     "ta": [
       "குழு உறுப்பினர் மற்றும் மகளிர் திட்ட தரமதிப்பீடு; குழு படிவம் உறுதி",
       "பொருந்தும் உறுப்பினர் ஆதார்/PAN, சமூக, வருமானம், பூர்வீகம், குடும்ப அட்டை, படம்",
-      "குழு திட்டம், விலைப்புள்ளி; வங்கி பிணை, குழு பட்டியல் உறுதி"
+      "குழு திட்டம், விலைப்புள்ளி; வங்கி பிணை, குழு பட்டியல் உறுதி",
+      "கடலூர் மாவட்ட GLS பட்டியலில் வருமானம், சமூக, பூர்வீகச் சான்றுகள், ஆதார், குடும்ப அட்டை, இரண்டு பாஸ்போர்ட் அளவு படங்கள், வங்கிப் புத்தக நகல் மற்றும் திட்ட விலைப்புள்ளி. குழு உறுப்பினர்/தரமதிப்பீட்டுச் சான்றும் வைத்துக் கொண்டு மாநில தளம்/வங்கி தேவைகளை (PAN, பொருந்தும் பிணை உட்பட) உறுதிசெய்யவும்; மாவட்டப் பட்டியல் எல்லாக் குழுக்களுக்கும் ஒரே பதிவேற்றப் பட்டியல் அல்ல."
     ],
     "hi": [
       "SHG सदस्यता व महलिर थिट्टम ग्रेडिंग; समूह फॉर्म पुष्टि",
       "लागू सदस्य आधार/PAN, समुदाय, आय, निवास, परिवार कार्ड, फोटो",
-      "समूह परियोजना व कोटेशन; बैंक सुरक्षा और समूह सूची पुष्टि"
+      "समूह परियोजना व कोटेशन; बैंक सुरक्षा और समूह सूची पुष्टि",
+      "कडलूर जिला GLS सूची में आय, समुदाय व मूल निवास प्रमाणपत्र, आधार, पारिवारिक राशन कार्ड, दो पासपोर्ट आकार फोटो, बैंक पासबुक प्रति और परियोजना कोटेशन हैं। SHG सदस्यता/ग्रेडिंग प्रमाण भी रखें और राज्य पोर्टल/ऋणदाता की शर्तें (PAN व लागू सुरक्षा) जाँचें; जिला सूची सभी समूह की सार्वभौमिक अपलोड सूची नहीं।"
     ]
   }
 });
@@ -5321,22 +5335,28 @@ Object.assign(SCHEME_GUIDES, {
   },
   "haryana-old-age-samman": {
     "sourceUrl": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
-    "documentsSourceUrl": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
-    "documentsSourceSection": "Eligibility and pension notifications",
-    "documentsChecked": "2026-12-29",
+    "documentsSourceUrl": "https://cdnbbsr.s3waas.gov.in/s392bbd31f8e0e43a7da8a6295b251725f/uploads/2021/11/20250423543069203.pdf#page=2",
+    "documentsSourceSection": "2025 SARAL service sheet and 2023 CRID proof, conditional PPP correction",
+    "documentsChecked": "2026-12-30",
     "documentEvidence": "partial",
     "documents": {
       "en": [
-        "Ask district office which Family ID, age/domicile and combined income records require supporting evidence",
-        "Confirm pension/annuity exclusions and bank record; complete checklist not published here"
+        "Family ID (PPP), verify age, domicile, combined applicant/spouse income and savings-bank/passbook records; no universal paper file for proactive delivery.",
+        "For unresolved age in the Family ID (PPP), the 2023 Assembly reply lists electronic CRID proofs: birth certificate, school leaving certificate with school records naming the citizen, matric certificate, or voter ID issued by 2017. This is a PPP correction route; the proactive process does not require universal paper submissions.",
+        "The SARAL service sheet lists residence evidence issued at least 15 years earlier (ration card, voter ID or photo voter list), or self-declaration plus alternative proof verified by DSWO; Family ID and savings-bank/passbook details. It lists Aadhaar as optional, but SEWA's proactive doorstep process may collect Aadhaar/photo. Confirm which correction route applies; not a universal new application list.",
+        "Where the 8 July 2024 pension differential exception may apply, ask SEWA which pension or annuity type and monthly amount evidence are required."
       ],
       "ta": [
-        "மாவட்டத்தில் குடும்ப ID, வயது/குடியிருப்பு, மொத்த வருமானச் சான்று தேவையா கேளுங்கள்",
-        "ஓய்வூதிய விலக்கு, வங்கிப் பதிவு உறுதி; முழுப் பட்டியல் இங்கு இல்லை"
+        "Family ID (PPP), வயது, இருப்பிடம், விண்ணப்பதாரர்/துணை மொத்த வருமானம், சேமிப்பு வங்கி/புத்தகப் பதிவை உறுதிசெய்யவும்; முன்முயற்சி சேவைக்கு எல்லோருக்கும் காகிதக் கோப்பு இல்லை.",
+        "Family ID (PPP)ல் வயது உறுதியாகவில்லை என்றால் 2023 சட்டமன்ற பதிலில் CRID மின்னணுச் சான்றுகள்: பிறப்புச் சான்று, பெயருடன் பள்ளிப் பதிவும் பள்ளி விலகல் சான்றும், மெட்ரிக் சான்று அல்லது 2017க்குள் வழங்கப்பட்ட வாக்காளர் அட்டை. இது குடும்ப அடையாளத் திருத்த வழி; எல்லோருக்கும் காகிதச் சான்று கட்டாயமல்ல.",
+        "SARAL சேவைத் தாளில் குறைந்தது 15 ஆண்டுகளுக்கு முன் வழங்கிய இருப்பிடச் சான்று (குடும்ப அட்டை, வாக்காளர் அட்டை அல்லது படமுள்ள வாக்காளர் பட்டியல்), இல்லாவிட்டால் சுய உறுதிமொழி மற்றும் DSWO சரிபார்க்கும் மாற்றுச் சான்று; Family ID, சேமிப்பு வங்கி/புத்தக விவரம். அதில் ஆதார் விருப்பம் என்றாலும் SEWA வீட்டிற்கு வரும் சேவையில் ஆதார்/படம் பெறலாம். பொருந்தும் திருத்த வழியை உறுதிசெய்யவும்; எல்லோருக்கும் புதிய மனுப் பட்டியல் அல்ல.",
+        "8 ஜூலை 2024 ஓய்வூதிய வித்தியாச விதிவிலக்குக்குப் பொருந்தினால் வகை, மாதத்தொகைக்கு என்ன சான்று தேவை என்று SEWAவிடம் கேளுங்கள்."
       ],
       "hi": [
-        "जिले में पूछें Family ID, आयु/अधिवास, संयुक्त आय के कौन से प्रमाण चाहिए",
-        "पेंशन/वार्षिकी अपात्रता व बैंक रिकॉर्ड जाँचें; पूरी सूची यहाँ नहीं"
+        "Family ID (PPP), आयु, निवास, आवेदक व जीवनसाथी की संयुक्त आय और बचत खाता/पासबुक रिकॉर्ड सत्यापित करें; सक्रिय सेवा में सभी के लिए कागजी फाइल नहीं।",
+        "Family ID (PPP) में आयु अपुष्ट हो तो 2023 विधानसभा उत्तर में CRID के इलेक्ट्रॉनिक प्रमाण हैं: जन्म प्रमाण, नाम वाले स्कूली रिकॉर्ड के साथ स्कूल छोड़ने का प्रमाण, मैट्रिक प्रमाण या 2017 तक जारी मतदाता पहचान पत्र। यह PPP सुधार का मार्ग है; सक्रिय सेवा में सभी को कागजी दस्तावेज नहीं देने पड़ते।",
+        "SARAL सेवा पत्र में कम से कम 15 साल पहले जारी निवास प्रमाण (राशन कार्ड, मतदाता पत्र या फोटो वाली मतदाता सूची), या स्वघोषणा व वैकल्पिक प्रमाण की DSWO जाँच; Family ID और बचत खाता/पासबुक विवरण हैं। इसमें आधार वैकल्पिक है, पर SEWA की सक्रिय घर-पर सेवा आधार/फोटो ले सकती है। लागू सुधार प्रक्रिया पूछें; सभी के लिए नई आवेदन सूची नहीं।",
+        "8 जुलाई 2024 पेंशन अंतर अपवाद लागू हो तो पेंशन/वार्षिकी का प्रकार और मासिक रकम का कौन सा प्रमाण चाहिए, SEWA से पूछें।"
       ]
     },
     "apply": {
@@ -6676,3 +6696,13 @@ SCHEME_GUIDES["tn-muthulakshmi-maternity"].documents.hi.push(...["ईरोड �
 SCHEME_GUIDES["kl-kasp"].apply.en.push("The 11 September 2022 order directed health institutions and local government to register officially identified extremely poor families in e-health and KASP. If on that official roster, confirm current enrolment with the local body or health institution; income alone does not establish coverage.");
 SCHEME_GUIDES["kl-kasp"].apply.ta.push("11 செப்டம்பர் 2022 அரசாணை, அரசு அடையாளம் கண்ட மிகுந்த வறுமை ஒழிப்புத் திட்டக் குடும்பங்களை e-health மற்றும் KASPல் பதிவு செய்ய உள்ளாட்சி மற்றும் சுகாதார நிறுவனங்களுக்கு அறிவுறுத்தியது. அந்த அதிகாரப்பூர்வ பட்டியலில் இருந்தால் நடப்பு பதிவை உள்ளாட்சி அல்லது சுகாதார நிறுவனத்தில் உறுதி செய்யவும்; வருமானம் மட்டும் தகுதியல்ல.");
 SCHEME_GUIDES["kl-kasp"].apply.hi.push("11 सितंबर 2022 के आदेश ने स्थानीय निकाय व स्वास्थ्य संस्थानों को आधिकारिक रूप से चिह्नित अत्यंत गरीब परिवारों को ई-हेल्थ और KASP में दर्ज करने का निर्देश दिया। उस सूची में हों तो वर्तमान नामांकन स्थानीय निकाय या स्वास्थ्य संस्था से जाँचें; सिर्फ आय से कवरेज तय नहीं।");
+
+// 30 Dec: official SIDH candidate workflow; no universal attachment list.
+SCHEME_GUIDES["pmkvy"].apply["en"].push("On Skill India Digital Hub, sign in/register as Learner; complete mobile OTP/PIN and Aadhaar e-KYC. Select PMKVY 4.0, job role and up to five available batch IDs; submit interest and profile. Check My Dashboard > Applications; accept the training centre's approved invite, then the centre enrols you. Showing interest is not admission.");
+SCHEME_GUIDES["pmkvy"].apply["ta"].push("Skill India Digital Hubல் Learner ஆக பதிவு/உள்நுழைவு செய்து கைபேசி OTP/PIN, ஆதார் e-KYC முடிக்கவும். PMKVY 4.0, தொழில் பிரிவு, அதிகபட்சம் ஐந்து நடப்பு பயிற்சித் தொகுதி ID தேர்ந்து ஆர்வப் பதிவு/சுயவிவரம் அளிக்கவும். My Dashboard > Applications பார்த்து மையம் அங்கீகரித்த அழைப்பை ஏற்கவும்; மையம் சேர்க்கும். ஆர்வப் பதிவு மட்டும் சேர்க்கை அல்ல.");
+SCHEME_GUIDES["pmkvy"].apply["hi"].push("Skill India Digital Hub पर Learner बनकर पंजीकरण/लॉगिन, मोबाइल OTP/PIN और आधार e-KYC पूरा करें। PMKVY 4.0, जॉब रोल और अधिकतम पाँच उपलब्ध बैच ID चुनकर रुचि व प्रोफाइल जमा करें। My Dashboard > Applications में केंद्र का स्वीकृत आमंत्रण स्वीकारें; फिर केंद्र नामांकन करता है। केवल रुचि देना प्रवेश नहीं।");
+
+// SARAL age-proof alternative applies only to the stated route.
+SCHEME_GUIDES["haryana-old-age-samman"].documents.en.push("For the SARAL service-sheet route, age can be shown with a listed birth record, Class 5/8/10 school certificate, Haryana voter card or photo voter-list entry. If none is available, the sheet describes applying to the District Social Welfare Officer for referral to a two-doctor civil-hospital age assessment. Ask whether this route applies to your current PPP correction.");
+SCHEME_GUIDES["haryana-old-age-samman"].documents.ta.push("SARAL சேவைப் பட்டியல் வழியில் வயதுச் சான்றாகப் பட்டியலிட்ட பிறப்புச் சான்று, 5/8/10ஆம் வகுப்புப் பள்ளிச் சான்று, ஹரியானா வாக்காளர் அட்டை அல்லது புகைப்பட வாக்காளர் பட்டியல் பதிவு ஆகியவற்றில் ஒன்றைப் பயன்படுத்தலாம். எதுவுமில்லையெனில் மாவட்ட சமூக நல அலுவலர் மூலம் மாவட்ட அரசு மருத்துவமனையின் இரண்டு மருத்துவர் குழு வயது மதிப்பீட்டுக்கு பரிந்துரை கேட்கலாம். நடப்பு PPP திருத்தத்திற்கு இந்த வழி பொருந்துமா உறுதி செய்யவும்.");
+SCHEME_GUIDES["haryana-old-age-samman"].documents.hi.push("SARAL सेवा सूची के मार्ग में आयु हेतु सूचीबद्ध जन्म प्रमाण, कक्षा 5/8/10 स्कूल प्रमाणपत्र, हरियाणा मतदाता कार्ड या फोटो मतदाता सूची में प्रविष्टि में से एक इस्तेमाल करें। कोई न हो तो जिला समाज कल्याण अधिकारी से जिला सिविल अस्पताल के दो डॉक्टरों द्वारा आयु आकलन हेतु रेफरल माँगने की प्रक्रिया बताई गई है। वर्तमान PPP सुधार में यह मार्ग लागू है या नहीं जाँचें।");

@@ -849,9 +849,9 @@ const SCHEME_EXPANSION = [
       ]
     },
     "verification": {
-      "en": "Verify Haryana domicile, combined applicant/spouse income and pension exclusions.",
-      "ta": "ஹரியானா குடியிருப்புத் தகுதி, விண்ணப்பதாரர் மற்றும் துணையின் மொத்த வருமானம், பிற ஓய்வூதிய விலக்குகளைச் சரிபார்க்கவும்.",
-      "hi": "हरियाणा अधिवास, आवेदक व जीवनसाथी की संयुक्त आय और अन्य पेंशन से जुड़ी अपात्रता जाँचें।"
+      "en": "Verify Haryana domicile, applicant/spouse combined annual income up to ₹3 lakh, and pension or annuity type and monthly amount with SEWA. Under the 8 July 2024 gazette, qualifying retirees with pension below the prevailing allowance may receive only the difference, not the full allowance; at or above the rate the exception gives no balance. No amount provided means official verification only.",
+      "ta": "ஹரியானா குடியிருப்பு, விண்ணப்பதாரர்/துணை ஆண்டு மொத்த வருமானம் ₹3 லட்சம் வரை, ஓய்வூதியம்/வருடாந்திரத் தொகை வகை மற்றும் மாதத்தொகையை SEWAவில் உறுதி செய்யவும். 8 ஜூலை 2024 அரசிதழின்படி நடைமுறை உதவியைவிட குறைந்த ஓய்வூதியம் பெறும் தகுதியான ஓய்வுபெற்றோருக்கு வித்தியாசம் மட்டுமே; சமமாகவோ அதிகமாகவோ இருந்தால் இந்த விதிவிலக்கில் மீதித்தொகை இல்லை. தொகை தெரியாவிட்டால் அரசு சரிபார்ப்பு மட்டும்.",
+      "hi": "हरियाणा अधिवास, आवेदक व जीवनसाथी की संयुक्त वार्षिक आय ₹3 लाख तक, पेंशन/वार्षिकी का प्रकार व मासिक राशि SEWA से जाँचें। 8 जुलाई 2024 राजपत्र के अनुसार प्रचलित भत्ते से कम पेंशन वाले पात्र सेवानिवृत्त व्यक्ति को केवल अंतर मिल सकता है; बराबर या अधिक पर इस अपवाद में शेष राशि नहीं। रकम नहीं बताई हो तो केवल आधिकारिक सत्यापन।"
     },
     "criteria": {
       "minAge": 60

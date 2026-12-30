@@ -128,8 +128,14 @@ test('student assistance evidence distinguishes source-specific proof and verifi
   for(const id of ['tamil-pudhalvan','pudhumai-penn']){
     const guide=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
     assert.equal(guide.documentEvidence,'partial');
-    assert.equal(guide.documentsChecked,'2026-12-29');
+    assert.equal(guide.documentsChecked,'2026-12-30');
+    assert.match(guide.documentsSourceUrl,/tndalu\.ac\.in/);
+    assert.match(guide.documents.en.join(' '),/EMIS number/);
+    assert.match(guide.documents.en.join(' '),/deadline is over/);
+    for(const lang of ['en','ta','hi']) assert.ok(guide.documents[lang].some(v=>v.includes('MICR')));
   }
+  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="tp-aadhaar-order").summary.en'),/slip\/request copy or/);
+  assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="pp-aadhaar-order").summary.en'),/slip\/request copy or/);
   assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="pp-rule").summary.en'),/irrespective of economic status/);
   assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="tp-apply").summary.en'),/not application deadlines/);
   assert.match(read('SCHEME_GUIDES["thozhi-hostel"].documents.en.join(" ")'),/Original ID/);
@@ -203,7 +209,7 @@ test('housing, banking, skill training and PM-JAY retrieve distinct verified fac
  for(const id of ids){
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
   assert.ok(rows.length>=3);
-  for(const lang of ['en','ta','hi']) assert.ok(rows.every(r=>r.summary[lang]&&r.checked=== (['jdy-bob-ovd','jdy-small-account'].includes(r.id)?'2026-12-30':'2026-12-29')));
+  for(const lang of ['en','ta','hi']) assert.ok(rows.every(r=>r.summary[lang]&&r.checked=== (['jdy-bob-ovd','jdy-small-account','pmkvy-sidh-batch-workflow','pmkvy-sidh-ekyc'].includes(r.id)?'2026-12-30':'2026-12-29')));
  }
  const housing=read('SCHEME_GUIDES.pmay');
  assert.match(housing.documents.en.join(' '),/only for BLC/);
@@ -1391,4 +1397,42 @@ test('DDU-GKY 2.0 distinguishes entry age, completion age, household and actual 
  assert.match(rseti.documents.en.join(' '),/registration ID/);
  assert.equal(rseti.documentEvidence,'partial');
  assert.doesNotMatch(rseti.documents.en.join(' '),/250/);
+});
+
+test('Haryana updated pension exception, route-specific documents and training-centre enrolment stay cautious',()=>{
+ const h=read('VERIFIED_SCHEMES["haryana-old-age-samman"]');
+ const g=read('SCHEME_GUIDES["haryana-old-age-samman"]');
+ assert.equal(g.documentEvidence,'partial');
+ assert.match(g.documents.en.join(' '),/voter ID issued by 2017/);
+ assert.match(g.documents.en.join(' '),/self-declaration/);
+ for(const lang of ['en','ta','hi']){
+   const check=p=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES["haryana-old-age-samman"],'+JSON.stringify(lang)+')');
+   const base={age:60,state:'Haryana',occupation:'retired'};
+   for(const pension of [undefined,0,3000,3200,5000]){
+     // Pension amount is not an input supported by this screening. None of these values can automatically approve/reject the exception.
+     const result=check({...base,pensionAmount:pension});
+     assert.equal(result.status,'verify_official');
+     assert.equal(result.eligible,false);
+     assert.ok(result.unchecked_fields.includes('sourceRules'));
+     assert.match(result.explanation,/2024/);
+   }
+   assert.equal(check({...base,age:59}).status,'not_eligible');
+   assert.equal(check({...base,state:'Tamil Nadu'}).status,'not_eligible');
+   assert.equal(check({state:'Haryana'}).status,'need_more_info');
+   assert.ok(h.verification[lang]);
+   assert.ok(g.documents[lang].length>=4);
+ }
+ const exception=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==="hr-oas-pension-difference")');
+ assert.match(exception.summary.en,/only the difference/);
+ assert.match(exception.url,/202407091260933721/);
+ assert.match(read('SCHEME_GUIDES["tn-tabcedco-group"].documents.en.join(" ")'),/two passport-size photos.*bank passbook copy/);
+ assert.equal(read('SCHEME_GUIDES["tn-tabcedco-group"].documentEvidence'),'partial');
+ assert.match(read('SCHEME_GUIDES["pmkvy"].apply.en.join(" ")'),/up to five.*accept the training centre/);
+ assert.equal(read('SCHEME_GUIDES["pmkvy"].documentEvidence'),'partial');
+});
+
+test('Haryana SARAL alternate age proof is stated without a mandatory universal paper checklist',()=>{
+ const source=read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="hr-oas-saral-age-proof")');
+ assert.match(source.url,/#page=1$/);assert.match(source.summary.en,/two-doctor civil-hospital age assessment/);
+ assert.match(read('SCHEME_GUIDES["haryana-old-age-samman"].documents.en.join(" ")'),/Class 5\/8\/10/);
 });
