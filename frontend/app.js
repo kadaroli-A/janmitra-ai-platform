@@ -1939,9 +1939,16 @@ function makeMainRagPanel(entries,lang) {
     button.onclick=async()=>{
         const token=key.value.trim();key.value='';
         const snapshot=analysisResults;
-        const stillCurrent=()=>box.isConnected&&currentPage===4&&analysisResults===snapshot;
+        const stillCurrent=()=>box.isConnected&&currentPage===4&&currentLang===lang&&analysisResults===snapshot;
         button.disabled=true;output.textContent=copy.loading;
         const localDemo=['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('localRag')==='1';
+        // Do not wait for Render's cold start before showing the exact reviewed evidence.
+        // Explicitly authenticated demo requests retain the original loading/model path.
+        let localShown=false;
+        if(!token){
+            try{render(localMainRagResult(chosen,lang),copy.local);localShown=true;}
+            catch{/* Continue to the API; its response must pass the same validation. */}
+        }
         const control=new AbortController();const timer=setTimeout(()=>control.abort(),localDemo?120000:35000);
         try{
             if(!localDemo&&navigator.onLine===false)throw Error('offline');
@@ -1953,9 +1960,9 @@ function makeMainRagPanel(entries,lang) {
             if(!stillCurrent())return;
             render(data,data.mode==='model_selected'?copy.selected:copy.retrieved);
         }catch(e){
-            if(stillCurrent()){
-                // Reject altered API claims rather than displaying them. The local
-                // result goes through the same citation and completeness checks.
+            if(stillCurrent()&&!localShown){
+                // Reject altered API claims. Keep the existing checked local result,
+                // or supply it now for an authenticated demo request.
                 try{render(localMainRagResult(chosen,lang),copy.local);}
                 catch{output.textContent=copy.unavailable;}
             }

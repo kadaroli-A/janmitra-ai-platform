@@ -38,6 +38,15 @@ with sync_playwright() as p:
         assert dlg.locator(".scheme-check-question").get_attribute("data-field")=="scopeClassXI"
         assert dlg.locator("#scheme-check-answer option").count()==3
         assert dlg.locator(".scopeClassXI").count()==0
+        # No on the first scoped question explains the exact failing condition.
+        dlg.locator("#scheme-check-answer").select_option("no")
+        dlg.locator(".scheme-check-confirm").click()
+        assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+        reason={"en":"not currently studying in Class XI","ta":"தற்போது 11ஆம் வகுப்பில் படிக்கவில்லை","hi":"अभी कक्षा XI में नहीं पढ़ रहे"}[lang]
+        assert reason in dlg.locator(".scheme-check-body").inner_text()
+        assert reason in dlg.locator(".criterion-row[data-status=not_matched] p").inner_text()
+        assert not dlg.locator(".scheme-check-question").count()
+        dlg.locator(".scheme-check-reset").click()
         page.evaluate("voice=>window.testVoiceResult={text:voice}",YES[lang])
         dlg.locator(".scheme-check-mic").click()
         page.wait_for_function("document.querySelector('#scheme-check-answer').value==='yes'")
@@ -52,6 +61,8 @@ with sync_playwright() as p:
         for val in ("yes","yes","yes"):
             dlg.locator("#scheme-check-answer").select_option(val);dlg.locator(".scheme-check-confirm").click()
         assert dlg.locator(".scheme-check-outcome").get_attribute("data-status")=="notMatched"
+        exclusion={"en":"Your answer: Yes. Required answer: No","ta":"உங்கள் பதில்: ஆம். தேவையான பதில்: இல்லை","hi":"आपका उत्तर: हाँ। ज़रूरी उत्तर: नहीं"}[lang]
+        assert exclusion in dlg.locator(".criterion-row[data-status=not_matched] p").inner_text()
         dlg.locator(".scheme-check-reset").click()
         for val in ("yes","yes","no"):
             dlg.locator("#scheme-check-answer").select_option(val);dlg.locator(".scheme-check-confirm").click()

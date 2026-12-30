@@ -8,6 +8,11 @@ LOCAL_LABELS={
     "ta":"சாதனத்திலிருந்து பெற்ற அரசு ஆதாரம் · AI உருவாக்கம் இல்லை",
     "hi":"डिवाइस से प्राप्त आधिकारिक प्रमाण · मॉडल निर्माण नहीं",
 }
+REMOTE_LABELS={
+    "en":"Retrieved official evidence · no model generation",
+    "ta":"அரசு ஆதாரம் பெறப்பட்டது · AI உருவாக்கம் இல்லை",
+    "hi":"आधिकारिक प्रमाण प्राप्त · मॉडल निर्माण नहीं",
+}
 def open_results(page, lang):
     page.goto(BASE,wait_until="domcontentloaded")
     page.locator("#lang-card-"+lang).click()
@@ -28,9 +33,9 @@ def evidence(page, lang):
         item["claims"]=[{"text":r["text"],"citations":[r["id"]]} for r in item["sources"]]
     return expected
 
-def check_reviewed_output(page, expected, lang):
+def check_reviewed_output(page, expected, lang, label=None):
     out=page.locator("#main-rag-output")
-    out.get_by_text(LOCAL_LABELS[lang],exact=True).wait_for(timeout=10000)
+    out.get_by_text(label or LOCAL_LABELS[lang],exact=True).wait_for(timeout=10000)
     rows=[r for item in expected for r in item["sources"]]
     assert out.locator("p").count()==len(rows)
     assert out.locator("h4").count()==len(expected)
@@ -62,41 +67,88 @@ with sync_playwright() as p:
         assert not requests, "Must not send inferred scheme IDs without explicit tap"
         expected=evidence(page,lang)
         query={"scheme_ids":[x["scheme_id"] for x in expected],"language":lang}
-        if lang=="en":
-            reply["data"]={"mode":"model_selected","items":expected,"unindexed":[]}
-            page.locator("#main-rag-button").click()
-            page.locator("#main-rag-output").get_by_text("AI-organized official evidence",exact=False).wait_for(timeout=10000)
-            assert requests==[query], requests
-            # Change only the response, never the locally reviewed expected text.
-            bad=json.loads(json.dumps(reply["data"]))
-            bad["items"][0]["claims"][0]["text"]="Unsupported guaranteed approval"
-            reply["data"]=bad
-            page.locator("#main-rag-button").click()
-            check_reviewed_output(page,expected,lang)
-            assert "guaranteed approval" not in page.locator("#main-rag-output").inner_text()
-        reply["abort"]=True
+        # Delay the API at the fetch boundary. The initial output must already
+        # be the entire exact local result, before the server responds.
+        page.evaluate("""() => {
+            window.__realFetch=window.fetch;
+            window.fetch=(...args)=>new Promise((resolve,reject)=>{
+                window.__resolveRag=resolve;window.__rejectRag=reject;
+                window.__requestRag=args;
+            });
+        }""")
+        valid={"mode":"retrieval","items":expected,"unindexed":[]}
+        page.locator("#main-rag-button").click()
+        page.wait_for_function("typeof window.__resolveRag==='function'")
+        assert page.locator("#main-rag-button").is_disabled()
+        check_reviewed_output(page,expected,lang)
+        assert page.evaluate("JSON.parse(window.__requestRag[1].body)")==query
+        assert page.evaluate("!window.__requestRag[1].headers.Authorization")
+        page.evaluate("data=>window.__resolveRag({ok:true,json:async()=>data})",valid)
+        check_reviewed_output(page,expected,lang,REMOTE_LABELS[lang])
+        page.wait_for_function("!document.getElementById('main-rag-button').disabled")
+        # Delayed transport failure leaves the already displayed citations intact.
         page.locator("#main-rag-button").click()
         check_reviewed_output(page,expected,lang)
-        assert requests[-1]==query, requests
-        # Offline detection skips a needless request and keeps the same citations.
+        page.evaluate("window.__rejectRag(Error('delayed network failure'))")
+        page.wait_for_function("!document.getElementById('main-rag-button').disabled")
+        check_reviewed_output(page,expected,lang)
+        # Delayed malformed evidence cannot replace the exact local content.
+        bad=json.loads(json.dumps(valid))
+        bad["items"][0]["claims"][0]["text"]="Unsupported guaranteed approval"
+        page.locator("#main-rag-button").click()
+        check_reviewed_output(page,expected,lang)
+        page.evaluate("data=>window.__resolveRag({ok:true,json:async()=>data})",bad)
+        page.wait_for_function("!document.getElementById('main-rag-button').disabled")
+        check_reviewed_output(page,expected,lang)
+        assert "guaranteed approval" not in page.locator("#main-rag-output").inner_text()
+        # Actual network interception verifies privacy and offline behavior.
+        page.evaluate("window.fetch=window.__realFetch")
+        reply["abort"]=True
+        page.locator("#main-rag-button").click()
+        page.wait_for_function("!document.getElementById('main-rag-button').disabled")
+        check_reviewed_output(page,expected,lang)
+        assert requests[-1]==query,requests
         count=len(requests)
         page.evaluate("Object.defineProperty(navigator,'onLine',{configurable:true,value:false})")
         page.locator("#main-rag-button").click()
+        page.wait_for_function("!document.getElementById('main-rag-button').disabled")
         check_reviewed_output(page,expected,lang)
         assert len(requests)==count
+        page.evaluate("""() => {
+            Object.defineProperty(navigator,'onLine',{configurable:true,value:true});
+            window.fetch=(...args)=>new Promise((resolve,reject)=>{
+                window.__resolveRag=resolve;window.__rejectRag=reject;
+                window.__requestRag=args;
+            });
+        }""")
         if lang=="en":
-            page.evaluate("""() => {
-                Object.defineProperty(navigator,'onLine',{configurable:true,value:true});
-                window.__oldRagOutput=document.getElementById('main-rag-output');
-                window.fetch=()=>new Promise((_,reject)=>{window.__rejectRag=reject});
-                document.getElementById('main-rag-button').click();
-            }""")
-            page.wait_for_function("typeof window.__rejectRag==='function'")
-            page.get_by_role("button",name="Edit your details",exact=True).last.click()
-            page.evaluate("window.__rejectRag(Error('late network failure'))")
-            page.wait_for_timeout(150)
-            assert page.locator("#main-recommendation-rag").count()==0
-            assert page.evaluate("!window.__oldRagOutput.isConnected && window.__oldRagOutput.querySelectorAll('a').length===0")
+            # A key-bearing model demo retains its loading path (all calls mocked).
+            page.evaluate("history.replaceState(null,'','?localRag=1')")
+            page.locator("#main-rag-demo-key").fill("fake-test-token")
+            page.locator("#main-rag-button").click()
+            assert page.locator("#main-rag-output").inner_text()=="Retrieving the reviewed evidence…"
+            assert page.locator("#main-rag-demo-key").input_value()==""
+            assert page.evaluate("window.__requestRag[1].headers.Authorization")=="Bearer fake-test-token"
+            assert page.evaluate("window.__requestRag[0]")=="http://127.0.0.1:8000/main-recommendations"
+            selected={**valid,"mode":"model_selected"}
+            page.evaluate("data=>window.__resolveRag({ok:true,json:async()=>data})",selected)
+            page.locator("#main-rag-output").get_by_text("AI-organized official evidence",exact=False).wait_for(timeout=10000)
+            page.wait_for_function("!document.getElementById('main-rag-button').disabled")
+            page.evaluate("history.replaceState(null,'',location.pathname)")
+        # Profile editing removes the old panel; a late valid response may not
+        # modify its detached output or resurrect it.
+        page.locator("#main-rag-button").click()
+        check_reviewed_output(page,expected,lang)
+        page.evaluate("""() => {
+            window.__oldRagOutput=document.getElementById('main-rag-output');
+            window.__oldRagHTML=window.__oldRagOutput.innerHTML;
+
+        }""")
+        page.get_by_role("button",name=page.evaluate("lang=>resultCopy(lang).edit",lang),exact=True).last.click()
+        page.evaluate("data=>window.__resolveRag({ok:true,json:async()=>data})",valid)
+        page.wait_for_timeout(150)
+        assert page.locator("#main-recommendation-rag").count()==0
+        assert page.evaluate("!window.__oldRagOutput.isConnected && window.__oldRagOutput.innerHTML===window.__oldRagHTML")
         page.close()
     browser.close()
 print("PASS: explicit private request, validated online evidence, rejected malformed claims, localized exact offline fallback and stale profile protection")

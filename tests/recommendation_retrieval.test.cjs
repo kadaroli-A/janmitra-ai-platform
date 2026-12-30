@@ -1338,3 +1338,13 @@ test('TNEA waiver routes have distinct required evidence and widow checklist ret
  assert.equal(a.documentEvidence,'published');assert.equal(b.documentEvidence,'published');assert.match(a.documents.en[0],/income below ₹8 lakh/);assert.match(b.documents.en[0],/classes 6–12/);
  assert.match(b.documents.en.join(' '),/does not itself require first-graduate status/);assert.match(a.documents.en.join(' '),/Government school history only for separate 7.5% reservation/);
 });
+
+test('every catalogue document source binds to its own indexed scheme; insurance and TNEA application topics distinct',()=>{
+ const gaps=read('Object.values(VERIFIED_SCHEMES).filter(s=>!JANMITRA_OFFICIAL_EVIDENCE.some(r=>r.scheme===s.id&&r.topics.includes("documents")&&r.url===SCHEME_GUIDES[s.id].documentsSourceUrl)).map(s=>s.id)');
+ assert.equal(gaps.length,0);
+ const j=read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="pmjjby-rule-entry-benefit")');
+ const p=read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="pmsby-rule-entry-benefit")');
+ assert.match(j.summary.en,/₹436/);assert.match(p.summary.en,/₹20 annual premium/);assert.match(p.summary.en,/₹1 lakh/);assert.match(j.summary.en,/age 55/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="pmjjby-rule-apply").summary.en'),/first 30 days/);
+ assert.match(read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="tn-tfw-admission-route").summary.en'),/Tuition only/);
+});

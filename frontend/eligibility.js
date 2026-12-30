@@ -332,6 +332,75 @@ function officialCheckMessage(fields, lang, verification) {
         lang === 'hi' ? 'आधिकारिक तौर पर जाँचें: ' + list : 'Verify on the official site: ' + list + '.';
 }
 
+// Shared localized rule-question metadata used by the engine and both user flows.
+const FOLLOW_FIELDS = {
+ residence:{id:'residence',key:'residence',q:{en:'Do you live in a rural (village) or urban (town/city) area?',ta:'கிராமப்புறத்தில் வசிக்கிறீர்களா அல்லது நகர்ப்புறத்தில் வசிக்கிறீர்களா?',hi:'क्या आप ग्रामीण (गाँव) या शहरी (नगर) क्षेत्र में रहते हैं?'}},
+ income:{id:'income',key:'annualFamilyIncome',q:{en:'What is your annual family income in rupees?',ta:'உங்கள் குடும்ப ஆண்டு வருமானம் எவ்வளவு ரூபாய்?',hi:'आपकी वार्षिक पारिवारिक आय कितने रुपये है?'}},
+ govtSchoolHistory:{id:'govtschool',key:'govtSchoolHistory',q:{en:'Which type of school did you study in throughout classes 6–12: government, Tamil-medium government-aided, or other?',ta:'6 முதல் 12 வரை எந்த வகைப் பள்ளியில் படித்தீர்கள்: அரசுப் பள்ளி, அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி அல்லது பிற பள்ளியா?',hi:'कक्षा 6–12 में किस प्रकार के स्कूल में पढ़े: सरकारी, तमिल माध्यम सहायता प्राप्त या अन्य?'}},
+ firstGraduate:{id:'firstgraduate',key:'firstGraduate',q:{en:'Are you the first graduate in your family?',ta:'நீங்கள் குடும்பத்தின் முதல் பட்டதாரியா?',hi:'क्या आप अपने परिवार के पहले स्नातक हैं?'}},
+ counsellingAdmission:{id:'counselling',key:'counsellingAdmission',q:{en:'Were you admitted through single-window counselling? Leave blank if not yet admitted.',ta:'ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் சேர்ந்தீர்களா? இன்னும் சேரவில்லை என்றால் காலியாக விடுங்கள்.',hi:'एकल-खिड़की काउंसलिंग से प्रवेश लिया? अभी प्रवेश नहीं हुआ तो खाली छोड़ें।'}},
+ siblingConcession:{id:'siblingconcession',key:'siblingConcession',q:{en:'Has any sibling already used First Graduate tuition fee concession for a professional course?',ta:'சகோதரர் அல்லது சகோதரி தொழில்முறைப் படிப்புக்கான முதல் பட்டதாரி கட்டணச் சலுகையை ஏற்கெனவே பெற்றாரா?',hi:'क्या भाई या बहन व्यावसायिक पाठ्यक्रम के लिए प्रथम स्नातक शुल्क रियायत पहले ले चुके हैं?'}},
+ parentIncomeBelow8L:{id:'parentincome',key:'parentIncomeBelow8L',q:{en:'Is your parents’ combined annual income from all sources strictly below ₹8 lakh?',ta:'அனைத்து வருமானங்களையும் சேர்த்து பெற்றோரின் மொத்த ஆண்டு வருமானம் ₹8 லட்சத்திற்குக் குறைவா?',hi:'क्या सभी स्रोतों से माता-पिता की कुल वार्षिक आय ₹8 लाख से कम है?'}},
+ familyLand:{id:'familyland',key:'familyLand',q:{en:'Does your family have registered cultivable land?',ta:'உங்கள் குடும்பத்திற்கு பதிவு செய்யப்பட்ட விவசாய நிலம் உள்ளதா?',hi:'क्या आपके परिवार के पास पंजीकृत खेती की जमीन है?'}},
+ institution:{id:'institution',key:'institutionType',q:{en:'What type of institution do you study at?',ta:'நீங்கள் எந்த வகையான கல்வி நிறுவனத்தில் படிக்கிறீர்கள்?',hi:'आप किस प्रकार के संस्थान में पढ़ते हैं?'}},
+ courseType:{id:'course',key:'courseType',q:{en:'What type of course are you studying?',ta:'நீங்கள் எந்த வகையான படிப்பைப் படிக்கிறீர்கள்?',hi:'आप किस प्रकार का पाठ्यक्रम पढ़ रहे हैं?'}}
+};
+Object.assign(FOLLOW_FIELDS,{"informalWorker": {"id": "informalworker", "key": "informalWorker", "q": {"en": "Do you work in the unorganised sector and have no EPFO, ESIC or government-funded NPS membership?", "ta": "அமைப்புசாரா துறையில் பணிபுரிகிறீர்களா, மேலும் EPFO, ESIC அல்லது அரசு நிதியுதவி NPS உறுப்பினராக இல்லையா?", "hi": "क्या आप असंगठित क्षेत्र में काम करते हैं और EPFO, ESIC या सरकारी NPS सदस्य नहीं हैं?"}}, "monthlyIncome15k": {"id": "monthly15k", "key": "monthlyIncome15k", "q": {"en": "Is your own monthly income ₹15,000 or less (not family income)?", "ta": "உங்கள் தனிப்பட்ட மாத வருமானம் ₹15,000 அல்லது அதற்குக் குறைவா (குடும்ப வருமானம் அல்ல)?", "hi": "क्या आपकी व्यक्तिगत मासिक आय ₹15,000 या कम है (पारिवारिक आय नहीं)?"}}, "incomeTaxpayer": {"id": "taxpayer", "key": "incomeTaxpayer", "q": {"en": "Are you an income tax payer?", "ta": "நீங்கள் வருமானவரி செலுத்துபவரா?", "hi": "क्या आप आयकरदाता हैं?"}}, "tnStateEmployee": {"id": "tnstateemployee", "key": "tnStateEmployee", "q": {"en": "Are you a Tamil Nadu State government employee or employee of an organisation covered by TN NHIS?", "ta": "நீங்கள் தமிழக அரசு ஊழியரா அல்லது தமிழக NHIS-ல் உள்ள நிறுவன ஊழியரா?", "hi": "क्या आप तमिलनाडु राज्य सरकार या TN NHIS में शामिल संस्था के कर्मचारी हैं?"}}, "tnStatePensioner": {"id": "tnstatepensioner", "key": "tnStatePensioner", "q": {"en": "Do you draw Tamil Nadu treasury pension/family pension or qualify under the specified CPS/TAPS retirement route?", "ta": "தமிழக கருவூல ஓய்வூதியம்/குடும்ப ஓய்வூதியம் பெறுகிறீர்களா அல்லது குறிப்பிட்ட CPS/TAPS ஓய்வு பிரிவில் தகுதி உள்ளதா?", "hi": "क्या आपको तमिलनाडु कोषागार पेंशन/परिवार पेंशन मिलती है या निर्दिष्ट CPS/TAPS सेवानिवृत्ति मार्ग पात्र है?"}}, "esiInsured": {"id": "esiinsured", "key": "esiInsured", "q": {"en": "Are you already registered as an ESI-insured employee through your employer?", "ta": "உங்கள் முதலாளி மூலம் ESI காப்பீட்டில் ஏற்கெனவே பதிவு செய்யப்பட்டுள்ளீர்களா?", "hi": "क्या आप नियोक्ता द्वारा ESI बीमित कर्मचारी के रूप में पहले से पंजीकृत हैं?"}}, "firstEpfJob": {"id": "firstepfjob", "key": "firstEpfJob", "q": {"en": "Was your first-ever EPF-contributing job started between 1 Aug 2025 and 31 Jul 2027?", "ta": "உங்கள் முதல் EPF பங்களிப்பு வேலை 1 ஆகஸ்ட் 2025 முதல் 31 ஜூலை 2027 வரை தொடங்கியதா?", "hi": "क्या आपकी पहली EPF अंशदान वाली नौकरी 1 अगस्त 2025 से 31 जुलाई 2027 के बीच शुरू हुई?"}}, "epfJoiningWage": {"id": "epfwage", "key": "epfJoiningWage", "q": {"en": "Were your gross monthly wages at joining ₹1 lakh or less?", "ta": "பணியில் சேர்ந்தபோது உங்கள் மொத்த மாத ஊதியம் ₹1 லட்சம் அல்லது அதற்குக் குறைவா?", "hi": "क्या नौकरी शुरू करते समय आपका सकल मासिक वेतन ₹1 लाख या कम था?"}}, "epfSixMonths": {"id": "epfsixmonths", "key": "epfSixMonths", "q": {"en": "Have you completed the required six months of EPF contributions with the same employer (seasonal exception as applicable)?", "ta": "அதே முதலாளியிடம் தேவையான ஆறு மாத EPF பங்களிப்பை முடித்துள்ளீர்களா (பொருந்தும் பருவகால விதியுடன்)?", "hi": "क्या उसी नियोक्ता के साथ आवश्यक छह माह EPF अंशदान पूरा हुआ (लागू मौसमी नियम सहित)?"}}, "newEnterprise": {"id": "newenterprise", "key": "newEnterprise", "q": {"en": "Are you planning to start a qualifying new enterprise (not simply expand an existing one)?", "ta": "ஏற்கெனவே உள்ள தொழிலை விரிவாக்குவது அல்லாமல் தகுதியான புதிய தொழில் தொடங்கத் திட்டமிடுகிறீர்களா?", "hi": "क्या आप मौजूदा व्यवसाय के विस्तार के बजाय पात्र नया उद्यम शुरू करना चाहते हैं?"}}, "traderEligible": {"id": "tradereligible", "key": "traderEligible", "q": {"en": "Are you a trader, shopkeeper or self-employed person with annual turnover ₹1.5 crore or less, not paying income tax, and not enrolled in EPFO, ESIC, NPS or PM-SYM?", "ta": "நீங்கள் வணிகர், கடைக்காரர் அல்லது சுயதொழிலாளரா? ஆண்டு விற்றுமுதல் ₹1.5 கோடி வரை, வருமானவரி செலுத்தாதவர், EPFO, ESIC, NPS, PM-SYM உறுப்பினர் அல்லாதவரா?", "hi": "क्या आप ₹1.5 करोड़ तक वार्षिक कारोबार वाले व्यापारी, दुकानदार या स्वरोजगार वाले हैं, आयकरदाता नहीं और EPFO, ESIC, NPS या PM-SYM सदस्य नहीं?"}}, "hasBankAccount": {"id": "hasbankaccount", "key": "hasBankAccount", "q": {"en": "Do you already have a bank account? (Optional; no account details)", "ta": "உங்களுக்கு ஏற்கெனவே வங்கிக் கணக்கு உள்ளதா? (விருப்பம்; கணக்கு விவரங்கள் வேண்டாம்)", "hi": "क्या आपका पहले से बैंक खाता है? (वैकल्पिक; खाता विवरण नहीं)"}}, "insuranceAccount": {"id": "insuranceaccount", "key": "insuranceAccount", "q": {"en": "Do you have an individual account at a participating bank or post office and want to check low-cost insurance? (No enrolment or payment here.)", "ta": "பங்கேற்கும் வங்கி அல்லது அஞ்சலகத்தில் தனிப்பட்ட கணக்கு உள்ளதா, குறைந்த கட்டணக் காப்பீட்டை அறிய விரும்புகிறீர்களா? (இங்கு பதிவு அல்லது பணம் செலுத்த வேண்டாம்.)", "hi": "क्या भागीदार बैंक या डाकघर में व्यक्तिगत खाता है और कम लागत बीमा देखना चाहते हैं? (यहाँ नामांकन या भुगतान नहीं।)"}}});
+Object.assign(FOLLOW_FIELDS,{"boardMembership": {"id": "boardmembership", "key": "boardMembership", "q": {"en": "Do you have active membership in a Tamil Nadu construction, drivers or manual workers welfare board at the qualifying event?", "ta": "தகுதி நிகழ்வின்போது தமிழக கட்டுமான, ஓட்டுநர் அல்லது உடலுழைப்புத் தொழிலாளர் நலவாரியத்தில் உங்கள் பதிவு நடப்பில் இருந்ததா?", "hi": "पात्र घटना के समय क्या तमिलनाडु निर्माण, चालक या श्रमिक कल्याण बोर्ड में आपका पंजीकरण सक्रिय था?"}}, "boardSpectacles": {"id": "boardspectacles", "key": "boardSpectacles", "q": {"en": "Do you have an eye specialist prescription, a dated numbered spectacles receipt and no earlier board spectacles benefit?", "ta": "கண் மருத்துவர் பரிந்துரை, தேதி மற்றும் எண் உள்ள கண்கண்ணாடி ரசீது உள்ளதா, மேலும் இதற்கு முன் வாரிய கண்கண்ணாடி உதவி பெறவில்லையா?", "hi": "क्या आपके पास नेत्र विशेषज्ञ की पर्ची, दिनांक व क्रमांक वाली चश्मे की रसीद है और पहले बोर्ड से चश्मा सहायता नहीं ली?"}}, "parentBoardEducation": {"id": "parentboardeducation", "key": "parentBoardEducation", "q": {"en": "Is a parent actively registered with a Tamil Nadu workers welfare board, within the two-child education assistance limit, with only one parent claiming?", "ta": "தமிழக தொழிலாளர் நலவாரியத்தில் பெற்றோர் பதிவு நடப்பில் உள்ளதா, இரண்டு குழந்தைகள் கல்வி உதவி வரம்புக்குள் ஒரு பெற்றோர் மட்டும் கோருகிறாரா?", "hi": "क्या माता या पिता का तमिलनाडु श्रमिक कल्याण बोर्ड पंजीकरण सक्रिय है, दो बच्चों की शिक्षा सहायता सीमा के भीतर, और केवल एक अभिभावक दावा कर रहा है?"}}});
+Object.assign(FOLLOW_FIELDS,{"bcCommunity": {"id": "bccommunity", "key": "bcCommunity", "q": {"en": "Do you belong to a Tamil Nadu BC, MBC or DNC category? (optional; no certificate number needed)", "ta": "தமிழ்நாடு BC, MBC அல்லது DNC பிரிவைச் சேர்ந்தவரா? (விருப்பம்; சான்றிதழ் எண் தேவையில்லை)", "hi": "क्या आप तमिलनाडु BC, MBC या DNC वर्ग में आते हैं? (वैकल्पिक; प्रमाणपत्र नंबर नहीं चाहिए)"}}, "bcCourseTrack": {"id": "bccoursetrack", "key": "bcCourseTrack", "q": {"en": "Which scholarship course track applies? (optional)", "ta": "எந்த உதவித்தொகைப் படிப்பு வகை பொருந்துகிறது? (விருப்பம்)", "hi": "कौन-सा छात्रवृत्ति पाठ्यक्रम वर्ग लागू है? (वैकल्पिक)"}}, "parentIncomeAtMost250k": {"id": "bcparentincome", "key": "parentIncomeAtMost250k", "q": {"en": "Is the combined annual parent/guardian income ₹2.5 lakh or less? (optional)", "ta": "பெற்றோர்/பாதுகாவலரின் மொத்த ஆண்டு வருமானம் ₹2.5 லட்சம் அல்லது அதற்குக் குறைவா? (விருப்பம்)", "hi": "क्या माता-पिता/अभिभावक की कुल वार्षिक आय ₹2.5 लाख या कम है? (वैकल्पिक)"}}, "firstDiplomaGraduate": {"id": "bcfirstdiploma", "key": "firstDiplomaGraduate", "q": {"en": "Are you the first diploma holder or graduate in your family? (optional)", "ta": "குடும்பத்தில் முதல் பட்டயதாரி அல்லது பட்டதாரி நீங்களா? (விருப்பம்)", "hi": "क्या आप परिवार के पहले डिप्लोमा धारक या स्नातक हैं? (वैकल्पिक)"}}, "governmentQuota": {"id": "bcgovtquota", "key": "governmentQuota", "q": {"en": "For a self-financing institution, is your seat in the government quota? (optional)", "ta": "சுயநிதி நிறுவனத்தில் உங்கள் சேர்க்கை அரசு ஒதுக்கீட்டு இடமா? (விருப்பம்)", "hi": "स्ववित्तपोषित संस्थान में क्या आपकी सीट सरकारी कोटे की है? (वैकल्पिक)"}}});
+Object.assign(FOLLOW_FIELDS,{"handloomCoopMember": {"id": "handloomcoopmember", "key": "handloomCoopMember", "q": {"en": "Are you an enrolled member of a Tamil Nadu handloom weavers cooperative society? (optional)", "ta": "தமிழ்நாடு கைத்தறி நெசவாளர் கூட்டுறவு சங்கத்தின் பதிவு பெற்ற உறுப்பினரா? (விருப்பம்)", "hi": "क्या आप तमिलनाडु हथकरघा बुनकर सहकारी समिति के पंजीकृत सदस्य हैं? (वैकल्पिक)"}}, "handloomSavingsMember": {"id": "handloomsavingsmember", "key": "handloomSavingsMember", "q": {"en": "Are you enrolled in the Tamil Nadu Co-operative Handloom Weavers Savings and Security Scheme? (optional)", "ta": "தமிழ்நாடு கூட்டுறவு கைத்தறி நெசவாளர் சேமிப்பு பாதுகாப்புத் திட்டத்தில் பதிவு பெற்ற உறுப்பினரா? (விருப்பம்)", "hi": "क्या आप तमिलनाडु सहकारी हथकरघा बुनकर बचत एवं सुरक्षा योजना में पंजीकृत हैं? (वैकल्पिक)"}}});
+Object.assign(FOLLOW_FIELDS,{"streetVendor": {"id": "streetvendor", "key": "streetVendor", "q": {"en": "Do you currently sell goods or services as a street vendor or hawker in a covered town? (optional)", "ta": "பொருந்தும் நகரத்தில் தெருவோர வியாபாரியாக பொருட்கள் அல்லது சேவைகளை விற்கிறீர்களா? (விருப்பம்)", "hi": "क्या आप किसी पात्र नगर में पथ विक्रेता या फेरीवाले के रूप में सामान या सेवाएँ बेचते हैं? (वैकल्पिक)"}}, "pmvTrade": {"id": "pmvtrade", "key": "pmvTrade", "q": {"en": "Do you currently work independently with hands/tools in one of the 18 PM Vishwakarma traditional trades listed in the scheme guide? (optional)", "ta": "திட்ட வழிகாட்டியில் உள்ள PM விஸ்வகர்மாவின் 18 பாரம்பரிய தொழில்களில் ஒன்றில் கைகள்/கருவிகளுடன் சுயதொழில் செய்கிறீர்களா? (விருப்பம்)", "hi": "क्या आप योजना मार्गदर्शिका के 18 पीएम विश्वकर्मा पारंपरिक ट्रेडों में हाथ/औजार से स्वतंत्र काम करते हैं? (वैकल्पिक)"}}, "pmvFamilyClear": {"id": "pmvfamilyclear", "key": "pmvFamilyClear", "q": {"en": "Is no member of your family (self, spouse, unmarried children) already registered under PM Vishwakarma or in government service? (optional)", "ta": "குடும்பத்தில் (நீங்கள், துணை, திருமணமாகாத குழந்தைகள்) யாரும் PM விஸ்வகர்மா பதிவு செய்யாதவராகவும் அரசுப் பணியில் இல்லாதவராகவும் இருக்கிறார்களா? (விருப்பம்)", "hi": "क्या परिवार (स्वयं, जीवनसाथी, अविवाहित बच्चे) में कोई पीएम विश्वकर्मा में पहले से पंजीकृत या सरकारी सेवा में नहीं है? (वैकल्पिक)"}}, "pmvLoanClear": {"id": "pmvloanclear", "key": "pmvLoanClear", "q": {"en": "Have you avoided similar government self-employment loans in the last 5 years, or fully repaid an earlier MUDRA/PM SVANidhi loan as permitted? (optional)", "ta": "கடந்த 5 ஆண்டில் இதே போன்ற அரசு சுயதொழில் கடன் பெறவில்லையா அல்லது விதிப்படி MUDRA/PM SVANidhi கடனை முழுமையாகத் திருப்பிச் செலுத்திவிட்டீர்களா? (விருப்பம்)", "hi": "क्या पिछले 5 वर्षों में समान सरकारी स्वरोजगार ऋण नहीं लिया, या अनुमत पिछले MUDRA/PM SVANidhi ऋण को पूरा चुका दिया? (वैकल्पिक)"}}, "pmegpBasic": {"id": "pmegpBasic", "key": "pmegpBasic", "q": {"en": "Is your planned new PMEGP project non-farm, with capital expenditure, no previous subsidy for the unit and no other family member claiming this new-unit benefit? (optional)", "ta": "புதிய PMEGP திட்டம் விவசாயமல்லாதது, மூலதனச் செலவுடன், அலகுக்கு முந்தைய மானியமின்றி, குடும்பத்தில் வேறு யாரும் இதே உதவியைக் கோராததா? (விருப்பம்)", "hi": "क्या नया PMEGP गैर-कृषि उद्यम पूंजीगत खर्च वाला है, इकाई को पूर्व सब्सिडी नहीं और परिवार का कोई दूसरा सदस्य यह लाभ नहीं ले रहा? (वैकल्पिक)"}}});
+const ELIGIBILITY_ANSWER_LABELS = {
+    residence:{rural:['Rural (village)','கிராமப்புறம்','ग्रामीण (गाँव)'],urban:['Urban (town/city)','நகர்ப்புறம்','शहरी (नगर)']},
+    institution:{government:['Government institution','அரசு நிறுவனம்','सरकारी संस्था'],aided:['Government-aided institution','அரசு உதவி பெறும் நிறுவனம்','सरकारी सहायता प्राप्त संस्था'],private:['Private/self-financing institution','தனியார்/சுயநிதி நிறுவனம்','निजी/स्ववित्तपोषित संस्था'],other:['Other institution','பிற நிறுவனம்','अन्य संस्था']},
+    courseType:{engineering:['B.E./B.Tech.','B.E./B.Tech.','B.E./B.Tech.'],professional:['Other professional degree','பிற தொழில்முறை பட்டம்','अन्य व्यावसायिक डिग्री'],undergraduate:['Other undergraduate degree','பிற இளநிலை பட்டம்','अन्य स्नातक डिग्री'],diploma:['Diploma/ITI','பட்டயம்/ITI','डिप्लोमा/ITI'],postgraduate:['Postgraduate/PhD','முதுநிலை/முனைவர் பட்டம்','स्नातकोत्तर/पीएचडी'],school:['School','பள்ளி','स्कूल'],other:['Other course','பிற படிப்பு','अन्य पाठ्यक्रम']},
+    govtSchoolHistory:{yes:['Government schools, classes 6–12 throughout','6–12 வரை முழுவதும் அரசுப் பள்ளி','कक्षा 6–12 तक सरकारी स्कूल'],aided_tamil:['Tamil-medium government-aided schools, classes 6–12 throughout','6–12 வரை முழுவதும் அரசு உதவிபெறும் தமிழ்வழிப் பள்ளி','कक्षा 6–12 तक तमिल माध्यम सरकारी सहायता प्राप्त स्कूल'],no:['Other school history','பிற பள்ளிப் படிப்பு','अन्य स्कूल में पढ़ाई']},
+    bcCourseTrack:{degree3:['Three-year undergraduate degree','மூன்று ஆண்டு இளநிலை பட்டம்','तीन वर्षीय स्नातक डिग्री'],poly3:['Three-year polytechnic diploma','மூன்று ஆண்டு பாலிடெக்னிக் பட்டயம்','तीन वर्षीय पॉलिटेक्निक डिप्लोमा'],prof4:['Four-year professional undergraduate degree','நான்கு ஆண்டு தொழில்முறை இளநிலை பட்டம்','चार वर्षीय व्यावसायिक स्नातक डिग्री'],other:['Other course','பிற படிப்பு','अन्य पाठ्यक्रम']}
+};
+const eligibilityText=(lang,values)=>values[lang==='ta'?1:lang==='hi'?2:0];
+function rejectionAnswer(field,value,lang) {
+    const options=typeof SCOPED_RULE_FIELDS!=='undefined'?SCOPED_RULE_FIELDS[field]?.options:null;
+    const translated=options?.[value];
+    if(translated)return translated[lang]||translated.en;
+    const typed=ELIGIBILITY_ANSWER_LABELS[field]?.[value];
+    if(typed)return eligibilityText(lang,typed);
+    if(value==='yes')return eligibilityText(lang,['Yes','ஆம்','हाँ']);
+    if(value==='no')return eligibilityText(lang,['No','இல்லை','नहीं']);
+    return null; // Do not display or guess an unrecognized stored value.
+}
+function failureCriterionReason(field,profile,scheme,criteria,lang,reason,expected) {
+    // Numeric and state constraints have a verified threshold, not a generic explanation.
+    if(field==='income'&&Number.isFinite(criteria.maxAnnualIncome)){
+        const n=new Intl.NumberFormat('en-IN'),actual='₹'+n.format(profile.annualFamilyIncome),limit='₹'+n.format(criteria.maxAnnualIncome),op=criteria.incomeStrict?'<':'≤';
+        return eligibilityText(lang,[`Your annual family income is ${actual}; the scheme requires income ${op} ${limit}.`,`உங்கள் குடும்ப ஆண்டு வருமானம் ${actual}; இத்திட்டத்திற்கு வருமானம் ${op} ${limit} வேண்டும்.`,`आपकी वार्षिक पारिवारिक आय ${actual} है; योजना की आय सीमा ${op} ${limit} है।`]);
+    }
+    if(field==='state'&&criteria.state){
+        const label=value=>Object.entries(SCHEME_STATE_LABELS).find(([key])=>normalizeEligibilityState(key)===normalizeEligibilityState(value))?.[1];
+        const required=label(criteria.state),actual=label(profile.state);
+        if(required&&actual)return eligibilityText(lang,[`This scheme requires ${required[0]}; you selected ${actual[0]}.`,`இத்திட்டம் ${required[1]} மாநிலத்திற்கானது; நீங்கள் ${actual[1]} தேர்ந்தெடுத்தீர்கள்.`,`यह योजना ${required[2]} के लिए है; आपने ${actual[2]} चुना।`]);
+        if(required)return eligibilityText(lang,[`This scheme requires ${required[0]}; your selected state does not match.`,`இத்திட்டம் ${required[1]} மாநிலத்திற்கானது; நீங்கள் தேர்ந்தெடுத்த மாநிலம் பொருந்தவில்லை.`,`यह योजना ${required[2]} के लिए है; आपका चुना राज्य मेल नहीं खाता।`]);
+    }
+    if(field==='courseType'&&scheme.id==='vetri-laptop'&&profile.studyYear>2){
+        const answer=rejectionAnswer(field,profile.courseType,lang);
+        if(answer)return eligibilityText(lang,[`For years after year 2, the reviewed laptop rule allows professional courses up to year 4; your course is ${answer}, year ${profile.studyYear}.`,`இரண்டாம் ஆண்டிற்குப் பின், ஆய்வு செய்த மடிக்கணினி விதி தொழில்முறைப் படிப்பில் நான்காம் ஆண்டு வரை அனுமதிக்கிறது; உங்கள் படிப்பு ${answer}, ஆண்டு ${profile.studyYear}.`,`दूसरे वर्ष के बाद समीक्षित लैपटॉप नियम व्यावसायिक पाठ्यक्रम के चौथे वर्ष तक लागू है; आपका पाठ्यक्रम ${answer}, वर्ष ${profile.studyYear} है।`]);
+    }
+    if(field==='scopeClassXI'&&profile[field]==='no'&&expected==='yes')
+        return eligibilityText(lang,['This scheme is for students currently studying in Class XI; you answered that you are not currently studying in Class XI.','இந்தத் திட்டம் தற்போது 11ஆம் வகுப்பில் படிக்கும் மாணவர்களுக்கானது; நீங்கள் தற்போது 11ஆம் வகுப்பில் படிக்கவில்லை என்று பதிலளித்தீர்கள்.','यह योजना अभी कक्षा XI में पढ़ रहे विद्यार्थियों के लिए है; आपने बताया कि आप अभी कक्षा XI में नहीं पढ़ रहे हैं।']);
+    if(field==='age'||field==='gender'||field==='occupation'){
+        if(reason)return reason;
+        if(field==='age')return eligibilityText(lang,[`Your age (${profile.age}) does not meet this screening route's age condition.`,`உங்கள் வயது (${profile.age}) இந்தத் திட்டப் பிரிவின் வயது நிபந்தனையுடன் பொருந்தவில்லை.`,`आपकी उम्र (${profile.age}) इस योजना की पात्रता आयु की शर्त से मेल नहीं खाती।`]);
+    }
+    const cfg=(typeof SCOPED_RULE_FIELDS!=='undefined'?SCOPED_RULE_FIELDS[field]:null)||FOLLOW_FIELDS[field];
+    const question=cfg?.q?.[lang]||cfg?.q?.en;
+    const answer=rejectionAnswer(field,profile[cfg?.key||field],lang);
+    const accepted=(Array.isArray(expected)?expected:[expected]).map(v=>rejectionAnswer(field,v,lang)).filter(Boolean);
+    const actual=answer?eligibilityText(lang,[`Your answer: ${answer}.`,`உங்கள் பதில்: ${answer}.`,`आपका उत्तर: ${answer}।`]):'';
+    const required=accepted.length?eligibilityText(lang,[`Required answer: ${accepted.join(' / ')}.`,`தேவையான பதில்: ${accepted.join(' / ')}.`,`ज़रूरी उत्तर: ${accepted.join(' / ')}।`]):eligibilityText(lang,['This answer does not meet the screening condition.','இந்தப் பதில் தகுதி விதியுடன் பொருந்தவில்லை.','यह उत्तर पात्रता शर्त से मेल नहीं खाता।']);
+    // Keep the question exactly as reviewed. Never negate negative or compound
+    // wording: show the actual and required choices instead of inventing facts.
+    return question?[question,actual,required].filter(Boolean).join(' '):reason||required;
+}
+
 function checkEligibility(profile, scheme, lang) {
     const criteria = scheme.id==="tn-adw-occupational-tools" && profile.scopeADWToolChoice==="sewing" ? {...scheme.criteria,maxAge:45} : scheme.criteria;
     const reasons = [];
@@ -341,7 +410,8 @@ function checkEligibility(profile, scheme, lang) {
     let passed = 0;
     const matchFields = [];
     const criterionResults = [];
-    const check = (field, known, matches, reason) => {
+    const check = (field, known, matches, reason, expected) => {
+        if(known&&!matches)reason=failureCriterionReason(field,profile,scheme,criteria,lang,reason,expected);
         criterionResults.push({ field, status: !known ? 'missing' : matches ? 'matched' : 'not_matched', reason: reason || '' });
         checks++;
         if (!known) missingFields.push(field);
@@ -392,18 +462,18 @@ function checkEligibility(profile, scheme, lang) {
     // Only reject a known incompatible self-reported field; missing optional facts
     // stay as official checks, except an explicitly gated scheme like the 7.5% route.
     const detailMismatch = {en:'One of your additional details does not match the current scheme rule.', ta:'உங்கள் கூடுதல் விவரங்களில் ஒன்று திட்ட விதியுடன் பொருந்தவில்லை.', hi:'आपकी अतिरिक्त जानकारी वर्तमान योजना नियम से मेल नहीं खाती।'};
-    const knownCheck = (field, value, matches) => {
-        if (value != null && value !== '') check(field,true,matches, matches ? null : detailMismatch[lang] || detailMismatch.en);
+    const knownCheck = (field, value, matches, expected) => {
+        if (value != null && value !== '') check(field,true,matches, matches ? null : detailMismatch[lang] || detailMismatch.en,expected);
         else criterionResults.push({field, status: 'missing', reason: ''});
     };
     if (criteria.residence) {
         const residence = profile.residence;
         const known = residence === 'rural' || residence === 'urban';
-        check('residence',known,residence===criteria.residence,known&&residence!==criteria.residence?detailMismatch[lang]||detailMismatch.en:null);
+        check('residence',known,residence===criteria.residence,known&&residence!==criteria.residence?detailMismatch[lang]||detailMismatch.en:null,criteria.residence);
     }
     const professional = ['engineering','professional'].includes(profile.courseType);
     if (scheme.id === 'vetri-laptop') {
-        knownCheck('institution',profile.institutionType==='other'?null:profile.institutionType,['government','aided'].includes(profile.institutionType));
+        knownCheck('institution',profile.institutionType==='other'?null:profile.institutionType,['government','aided'].includes(profile.institutionType),['government','aided']);
         if (profile.studyYear && profile.studyYear > 2 && profile.courseType) knownCheck('courseType',profile.courseType,professional && profile.studyYear <= 4);
     }
     if (['tamil-pudhalvan','pudhumai-penn'].includes(scheme.id)) {
@@ -412,26 +482,26 @@ function checkEligibility(profile, scheme, lang) {
         const schooling=profile.govtSchoolHistory;
         if(['yes','aided_tamil'].includes(schooling)) knownCheck('govtSchoolHistory',schooling,true);
         else if(schooling==='no' && ['engineering','professional','undergraduate'].includes(profile.courseType))
-            knownCheck('govtSchoolHistory',schooling,false);
+            knownCheck('govtSchoolHistory',schooling,false,['yes','aided_tamil']);
         else criterionResults.push({field:'govtSchoolHistory',status:'missing',reason:''});
         if(['school','postgraduate'].includes(profile.courseType)) knownCheck('courseType',profile.courseType,false);
         else if(['engineering','professional','undergraduate','diploma'].includes(profile.courseType)) knownCheck('courseType',profile.courseType,true);
         else criterionResults.push({field:'courseType',status:'missing',reason:''});
     }
     if (scheme.id === 'tn-first-graduate') {
-        knownCheck('firstGraduate', profile.firstGraduate, profile.firstGraduate === 'yes');
-        knownCheck('siblingConcession',['yes','no'].includes(profile.siblingConcession)?profile.siblingConcession:null,profile.siblingConcession==='no');
-        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes');
-        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,professional);
+        knownCheck('firstGraduate', profile.firstGraduate, profile.firstGraduate === 'yes','yes');
+        knownCheck('siblingConcession',['yes','no'].includes(profile.siblingConcession)?profile.siblingConcession:null,profile.siblingConcession==='no','no');
+        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes','yes');
+        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,professional,['engineering','professional']);
     }
     if (['tn-bc-ug-free','tn-bc-polytechnic-free','tn-bc-professional-free'].includes(scheme.id)) {
         const route={'tn-bc-ug-free':'degree3','tn-bc-polytechnic-free':'poly3','tn-bc-professional-free':'prof4'}[scheme.id];
-        const yn=(field,value,expected='yes')=>check(field,['yes','no'].includes(value),value===expected, value==='no'?detailMismatch[lang]||detailMismatch.en:null);
+        const yn=(field,value,expected='yes')=>check(field,['yes','no'].includes(value),value===expected, value==='no'?detailMismatch[lang]||detailMismatch.en:null,expected);
         yn('bcCommunity',profile.bcCommunity);
         // Do not request additional sensitive or unrelated scholarship facts
         // until the applicant voluntarily confirms category and course track.
         if(profile.bcCommunity==='yes'){
-            check('bcCourseTrack',['degree3','poly3','prof4','other'].includes(profile.bcCourseTrack),profile.bcCourseTrack===route,null);
+            check('bcCourseTrack',['degree3','poly3','prof4','other'].includes(profile.bcCourseTrack),profile.bcCourseTrack===route,null,route);
             if(profile.bcCourseTrack===route){
                 const institution=profile.institutionType;
                 check('institution',['government','aided','private','other'].includes(institution),
@@ -447,18 +517,18 @@ function checkEligibility(profile, scheme, lang) {
     }
     if (scheme.id === 'tn-aicte-tfw') {
         const parentIncomeKnown=['yes','no'].includes(profile.parentIncomeBelow8L);
-        check('parentIncomeBelow8L',parentIncomeKnown,profile.parentIncomeBelow8L==='yes', parentIncomeKnown && profile.parentIncomeBelow8L==='no' ? detailMismatch[lang] || detailMismatch.en : null);
-        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes');
-        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,profile.courseType==='engineering');
-        knownCheck('institution',profile.institutionType==='other'?null:profile.institutionType,['aided','private'].includes(profile.institutionType));
+        check('parentIncomeBelow8L',parentIncomeKnown,profile.parentIncomeBelow8L==='yes', parentIncomeKnown && profile.parentIncomeBelow8L==='no' ? detailMismatch[lang] || detailMismatch.en : null,'yes');
+        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes','yes');
+        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,profile.courseType==='engineering','engineering');
+        knownCheck('institution',profile.institutionType==='other'?null:profile.institutionType,['aided','private'].includes(profile.institutionType),['aided','private']);
     }
     if (scheme.id === 'tn-govt-school-75-fee-waiver') {
-        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes');
-        check('govtSchoolHistory',!!profile.govtSchoolHistory,profile.govtSchoolHistory === 'yes',null);
-        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,profile.courseType==='engineering');
+        knownCheck('counsellingAdmission',['yes','no'].includes(profile.counsellingAdmission)?profile.counsellingAdmission:null,profile.counsellingAdmission==='yes','yes');
+        check('govtSchoolHistory',!!profile.govtSchoolHistory,profile.govtSchoolHistory === 'yes',null,'yes');
+        knownCheck('courseType',profile.courseType==='other'?null:profile.courseType,profile.courseType==='engineering','engineering');
     }
     if (['pm-kisan','pm-kisan-maandhan'].includes(scheme.id)) {
-        knownCheck('familyLand',profile.familyLand,profile.familyLand === 'yes');
+        knownCheck('familyLand',profile.familyLand,profile.familyLand === 'yes','yes');
     }
     if (Number.isFinite(criteria.maxAnnualIncome)) {
         const income = profile.annualFamilyIncome;
@@ -472,15 +542,15 @@ function checkEligibility(profile, scheme, lang) {
         const course=profile.courseType;
         knownCheck('courseType',course==='other'?null:course,['engineering','professional','undergraduate','postgraduate','diploma'].includes(course));
     }
-    if(scheme.id==='pmjdy')knownCheck('hasBankAccount',profile.hasBankAccount,profile.hasBankAccount==='no');
-    if(['pmjjby','pmsby'].includes(scheme.id))knownCheck('insuranceAccount',profile.insuranceAccount,profile.insuranceAccount==='yes');
+    if(scheme.id==='pmjdy')knownCheck('hasBankAccount',profile.hasBankAccount,profile.hasBankAccount==='no','no');
+    if(['pmjjby','pmsby'].includes(scheme.id))knownCheck('insuranceAccount',profile.insuranceAccount,profile.insuranceAccount==='yes','yes');
     // Explicit role-specific answers only. Never substitute household income,
     // state of residence or an occupation label for a missing employment fact.
     for(const [field,expected] of Object.entries(scheme.profileChecks||{})){
         if(scheme.id==='pm-vishwakarma'&&field!=='pmvTrade'&&profile.pmvTrade!=='yes')continue;
         if(scheme.id==='pm-employment-generation'&&field==='pmegpBasic'&&profile.newEnterprise!=='yes')continue;
         const value=profile[field], known=['yes','no'].includes(value);
-        check(field,known,value===expected,known&&value!==expected?detailMismatch[lang]||detailMismatch.en:null);
+        check(field,known,value===expected,known&&value!==expected?detailMismatch[lang]||detailMismatch.en:null,expected);
     }
 
     if(scheme.id==='tn-disability-pension' && scheme.scopedScreening && profile.scopeDisability40==='yes'){
@@ -513,7 +583,7 @@ function checkEligibility(profile, scheme, lang) {
     if(scheme.id==='tn-adw-phd'&&scheme.scopedScreening&&profile.scopePhdFullTime==='yes'){
         const age=profile.age,known=Number.isInteger(age)&&age>=1&&age<=120;
         const limit=profile.gender==='male'?50:profile.gender==='female'?55:null;
-        if(known&&limit)check('age',true,age<=limit,null);
+        if(known&&limit)check('age',true,age<=limit,age>limit?getAgeFailMessage(lang,age,limit,'max'):null);
         else {
             const value=profile.scopePhdAgeRule,k=['yes','no'].includes(value);
             check('scopePhdAgeRule',k,value==='yes',k&&value==='no'?detailMismatch[lang]||detailMismatch.en:null);
@@ -522,7 +592,7 @@ function checkEligibility(profile, scheme, lang) {
 
     if(scheme.id==='tn-adw-occupational-tools'&&scheme.scopedScreening&&profile.scopeADWCommunity==='yes'&&profile.scopeADWToolLivelihood==='yes'&&profile.scopeADWToolIncome==='yes'){
         const tool=profile.scopeADWToolChoice,k=['sewing','ironing','none'].includes(tool);
-        check('scopeADWToolChoice',k,tool==='sewing'||tool==='ironing',null);
+        check('scopeADWToolChoice',k,tool==='sewing'||tool==='ironing',null,['sewing','ironing']);
         if(tool==='sewing'||tool==='ironing'){
             if(tool==='sewing'){
                 const trained=profile.scopeADWSewingTraining;
@@ -552,7 +622,7 @@ function checkEligibility(profile, scheme, lang) {
     }
     if(scheme.id==='tn-aabcs'&&scheme.scopedScreening&&profile.scopeSCST==='yes'&&profile.scopeAABCSFullOwnership==='yes'){
         const route=profile.scopeAABCSRoute,activity=profile.scopeAABCSActivity;
-        check('scopeAABCSRoute',['new','expansion','none'].includes(route),['new','expansion'].includes(route),null);
+        check('scopeAABCSRoute',['new','expansion','none'].includes(route),['new','expansion'].includes(route),null,['new','expansion']);
         if(route==='new'){
             const age=profile.age,known=Number.isInteger(age)&&age>=0&&age<=120;
             check('age',known,known&&age<=55,!known?getAgeMissingMessage(lang):age>55?getAgeFailMessage(lang,age,55,'max'):getAgePassMessage(lang,age));
@@ -572,7 +642,7 @@ function checkEligibility(profile, scheme, lang) {
 
     if(scheme.id==='national-apprenticeship-naps2'&&scheme.scopedScreening){
         const age=profile.scopeNAPSRegAge;
-        check('scopeNAPSRegAge',['under14','14to17','18to35','over35'].includes(age),['14to17','18to35'].includes(age),null);
+        check('scopeNAPSRegAge',['under14','14to17','18to35','over35'].includes(age),['14to17','18to35'].includes(age),null,['14to17','18to35']);
         if(age==='14to17'){
             const h=profile.scopeNAPSHazardous;check('scopeNAPSHazardous',['yes','no'].includes(h),h==='no',null);
         }
@@ -693,7 +763,7 @@ function checkEligibility(profile, scheme, lang) {
     }
     if(scheme.id==='rj-palanhar'&&scheme.scopedScreening){
         const age=profile.scopePalanharAge,income=profile.scopePalanharIncome;
-        check('scopePalanharAge',['under2','two5','six17','adult'].includes(age),['under2','two5','six17'].includes(age),null);
+        check('scopePalanharAge',['under2','two5','six17','adult'].includes(age),['under2','two5','six17'].includes(age),null,['under2','two5','six17']);
         check('scopePalanharIncome',['below','above'].includes(income),income==='below',null);
         if(['two5','six17'].includes(age))check('scopePalanharAttendance',['yes','no'].includes(profile.scopePalanharAttendance),profile.scopePalanharAttendance==='yes',null);
     }
@@ -774,7 +844,7 @@ function checkEligibility(profile, scheme, lang) {
         const age=profile.age,known=Number.isInteger(age)&&age>=0&&age<=120;
         // Published range wording is not precise at the 60-year boundary.
         if(known&&age===60)criterionResults.push({field:'age',status:'official_check',reason:officialCheckMessage(['sourceRules'],lang,scheme.verification)});
-        else check('age',known,known&&age>=35&&age<60,null);
+        else check('age',known,known&&age>=35&&age<60,known?(age<35?getAgeFailMessage(lang,age,35,'min'):age>60?getAgeFailMessage(lang,age,59,'max'):null):null);
         if(profile.gender==='female')check('gender',true,true,null);
         else check('scopeSSWoman',['yes','no'].includes(profile.scopeSSWoman),profile.scopeSSWoman==='yes',null);
         // The official form explicitly asks daily wage work; the public notice
@@ -804,7 +874,7 @@ function checkEligibility(profile, scheme, lang) {
     const eligible = status === 'eligible';
     const ruleCoverage = {matched:passed, evaluated:checks, missing:missingFields.length, officialChecks:[...new Set(unchecked)].length};
     const explanation = status === 'need_more_info' ? missingEligibilityMessage(missingFields, lang) :
-        ['catalog_only', 'verify_official'].includes(status) ? officialCheckMessage(unchecked, lang, scheme.verification) : buildExplanation(eligible, reasons, scheme, lang, profile);
+        ['catalog_only', 'verify_official'].includes(status) ? officialCheckMessage(unchecked, lang, scheme.verification) : buildExplanation(eligible, status==='not_eligible'?[...new Set(criterionResults.filter(row=>row.status==='not_matched').map(row=>row.reason).filter(Boolean))]:reasons, scheme, lang, profile);
     const missingDocuments = getMissingDocuments(profile, scheme, lang);
     const nextSteps = ['need_more_info', 'verify_official', 'catalog_only'].includes(status) ? [] : getNextSteps(eligible, scheme, lang);
 
@@ -927,7 +997,7 @@ function buildExplanation(eligible, reasons, scheme, lang, profile) {
             text += "कारण:\n";
             reasons.forEach(r => { text += `• ${r}\n`; });
         } else {
-            text = `दी गई जानकारी के आधार पर, आप इस समय ${schemeName} के लिए पात्र नहीं हो सकते।\n\n`;
+            text = `दी गई जानकारी के आधार पर, आप इस समय ${schemeName} के लिए पात्र नहीं हो सकते। यह सरकारी पात्रता निर्णय नहीं है।\n\n`;
             text += "कारण:\n";
             reasons.forEach(r => { text += `• ${r}\n`; });
             text += "\nचिंता न करें — पात्रता मापदंड बदल सकते हैं, और अन्य योजनाएं भी हो सकती हैं जो आपके लिए उपयुक्त हों।";
@@ -939,7 +1009,7 @@ function buildExplanation(eligible, reasons, scheme, lang, profile) {
             text += "காரணங்கள்:\n";
             reasons.forEach(r => { text += `• ${r}\n`; });
         } else {
-            text = `வழங்கப்பட்ட தகவலின் அடிப்படையில், நீங்கள் இப்போது ${schemeName} திட்டத்திற்கு தகுதியற்றவராக இருக்கலாம்.\n\n`;
+            text = `வழங்கப்பட்ட தகவலின் அடிப்படையில், நீங்கள் இப்போது ${schemeName} திட்டத்திற்கு தகுதியற்றவராக இருக்கலாம். இது அரசு தகுதி முடிவு அல்ல.\n\n`;
             text += "காரணங்கள்:\n";
             reasons.forEach(r => { text += `• ${r}\n`; });
             text += "\nகவலைப்பட வேண்டாம் — தகுதி நிபந்தனைகள் மாறலாம், உங்களுக்கு பொருத்தமான பிற திட்டங்கள் இருக்கலாம்.";
@@ -987,10 +1057,11 @@ function getOccupationPassMessage(lang, occupation) {
 }
 
 function getOccupationFailMessage(lang, occupation, required, schemeName) {
-    const reqStr = required.join(", ");
-    if (lang === "hi") return `यह योजना ${reqStr} के लिए है। आपका व्यवसाय (${occupation}) इसमें शामिल नहीं है।`;
-    if (lang === "ta") return `இந்த திட்டம் ${reqStr} பிரிவினருக்கானது. உங்கள் தொழில் (${occupation}) இதில் சேர்க்கப்படவில்லை.`;
-    return `This scheme is for ${reqStr}. Your occupation (${occupation}) does not match.`;
+    const reqStr = required.map(value=>getOccupationLabel(value,lang)).join(", ");
+    const actual=getOccupationLabel(occupation,lang);
+    if (lang === "hi") return `यह योजना ${reqStr} के लिए है। आपका व्यवसाय (${actual}) इसमें शामिल नहीं है।`;
+    if (lang === "ta") return `இந்த திட்டம் ${reqStr} பிரிவினருக்கானது. உங்கள் தொழில் (${actual}) இதில் சேர்க்கப்படவில்லை.`;
+    return `This scheme is for ${reqStr}. Your occupation (${actual}) does not match.`;
 }
 
 function getOccupationOpenMessage(lang) {

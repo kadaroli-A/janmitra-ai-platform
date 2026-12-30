@@ -737,3 +737,36 @@ test('Kerala pension category screening does not infer disability, widowhood or 
  assert.equal(check('kl-old-age-pension',{...base,annualFamilyIncome:100001}).status,'not_eligible');
  for(const id of ['kl-widow-pension','kl-disability-pension','kl-unmarried-women-pension','kl-agricultural-labour-pension']){assert.equal(check(id,base).status,'need_more_info');assert.equal(check(id,base).eligible,false);}
 });
+
+test('localized rejection reasons isolate actual failed conditions, preserve unknown and official rows',()=>{
+    for(const lang of ['en','ta','hi']){
+        const assess=(id,p)=>read('checkEligibility('+JSON.stringify(p)+',VERIFIED_SCHEMES['+JSON.stringify(id)+'],'+JSON.stringify(lang)+')');
+        const profile={age:16,occupation:'student',gender:'female',state:'Tamil Nadu',scopeClassXI:'no',scopeBicycleSchool:'no',scopeResidentialSchool:'yes'};
+        const result=assess('tn-free-bicycle',profile);
+        assert.equal(result.status,'not_eligible');
+        const failures=result.criterion_results.filter(r=>r.status==='not_matched');
+        assert.equal(failures.length,3);
+        const [xi,school,hostel]=failures.map(r=>r.reason);
+        assert.ok(xi.includes({en:'not currently studying in Class XI',ta:'தற்போது 11ஆம் வகுப்பில் படிக்கவில்லை',hi:'अभी कक्षा XI में नहीं पढ़ रहे'}[lang]),xi);
+        assert.ok(school.includes({en:'Required answer: Yes',ta:'தேவையான பதில்: ஆம்',hi:'ज़रूरी उत्तर: हाँ'}[lang]),school);
+        assert.ok(hostel.includes({en:'Your answer: Yes. Required answer: No',ta:'உங்கள் பதில்: ஆம். தேவையான பதில்: இல்லை',hi:'आपका उत्तर: हाँ। ज़रूरी उत्तर: नहीं'}[lang]),hostel);
+        assert.ok(failures.every(r=>result.explanation.includes(r.reason)));
+        for(const row of result.criterion_results.filter(r=>r.status!=='not_matched'&&r.reason))assert.ok(!result.explanation.includes(row.reason));
+        const unknown=assess('tn-free-bicycle',{...profile,scopeClassXI:'',scopeBicycleSchool:'yes',scopeResidentialSchool:'no'});
+        assert.equal(unknown.status,'need_more_info');assert.equal(unknown.criterion_results.find(r=>r.field==='scopeClassXI').status,'missing');
+        const p={age:40,state:'Tamil Nadu',occupation:'self-employed',scopeKKTTrade:'none'};
+        const none=assess('tn-kalaignar-kaivinai',p);
+        const reason=none.criterion_results.find(r=>r.field==='scopeKKTTrade');
+        assert.equal(reason.status,'not_matched');assert.ok(reason.reason.includes(read('SCOPED_RULE_FIELDS.scopeKKTTrade.options.none['+JSON.stringify(lang)+']')));
+        const unsure=assess('tn-kalaignar-kaivinai',{...p,scopeKKTTrade:'unsure'});
+        assert.equal(unsure.criterion_results.find(r=>r.field==='scopeKKTTrade').status,'missing');
+        const typed=assess('tn-first-graduate',{...profile,age:20,courseType:'diploma',firstGraduate:'no',siblingConcession:'yes',counsellingAdmission:'yes'});
+        assert.equal(typed.status,'not_eligible');
+        const course=typed.criterion_results.find(r=>r.field==='courseType');
+        assert.equal(course.status,'not_matched');assert.ok(course.reason.includes(read('rejectionAnswer("courseType","diploma",'+JSON.stringify(lang)+')')));
+        assert.ok(course.reason.includes('B.E./B.Tech.'));
+        assert.ok(typed.explanation.includes(course.reason));
+        const matched=typed.criterion_results.filter(r=>r.status==='matched'&&r.reason);
+        assert.ok(matched.every(r=>!typed.explanation.includes(r.reason)));
+    }
+});

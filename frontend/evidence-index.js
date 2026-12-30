@@ -12305,5 +12305,134 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "preferredTopics": [
       "documents"
     ]
+  },
+  {
+    "scheme": "punjab-aashirwad",
+    "id": "pb-aa-published-2017-attachment",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://punjab.gov.in/wp-content/uploads/2019/04/Aashirwad-Scheme.pdf",
+    "section": "Government attachment checklist (Aug 2017, older published list)",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Older department list specifies residence proof, designated local officer verification, bride date-of-birth evidence and family-income declaration or certificate; BPL card optional on that list. Confirm current portal identity, bank, category and marriage attachments; not a complete current checklist.",
+      "ta": "பழைய துறைப் பட்டியல்: இருப்புச் சான்று, நியமித்த உள்ளூர் அதிகாரி உறுதி, மணப்பெண் பிறந்த தேதி ஆதாரம், குடும்ப வருமான உறுதிமொழி அல்லது சான்று; அந்தப் பட்டியலில் BPL விருப்பம். நடப்பு அடையாளம், வங்கி, பிரிவு, திருமணச் சான்று உறுதி; முழு நடப்பு பட்டியல் அல்ல.",
+      "hi": "पुरानी विभाग सूची: निवास प्रमाण, निर्धारित स्थानीय अधिकारी सत्यापन, वधू की जन्मतिथि व परिवार आय घोषणा/प्रमाण; उसमें BPL वैकल्पिक। वर्तमान पहचान, बैंक, श्रेणी, विवाह संलग्नक जाँचें; पूर्ण वर्तमान सूची नहीं।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "pm-kisan",
+    "id": "pm-kisan-new-farmer-route",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://www.pmkisan.gov.in/RegistrationFormupdated.aspx",
+    "section": "Official New Farmer Registration portal",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Choose New Farmer Registration on the official PM-KISAN portal or seek CSC assistance; complete government identity verification and required farmer/land and bank records only through official channels. State/UT checks eligibility and records. Use Know Your Status for progress; no registration is a payment guarantee.",
+      "ta": "அரசு PM-KISAN தளத்தில் புதிய விவசாயிப் பதிவு அல்லது CSC உதவி; அரசு வழியில் மட்டும் அடையாளம், விவசாயி/நிலம் மற்றும் வங்கிப் பதிவு. மாநிலம்/UT தகுதி உறுதி. Know Your Status மூலம் நிலை பார்க்கவும்; பதிவு பணம் உறுதி அல்ல.",
+      "hi": "सरकारी PM-KISAN में नया किसान पंजीकरण या CSC सहायता लें; पहचान, किसान/भूमि और बैंक रिकॉर्ड केवल सरकारी मार्ग पर दें। राज्य/UT पात्रता जाँचते हैं। Know Your Status में प्रगति देखें; पंजीकरण भुगतान की गारंटी नहीं।"
+    }
+  },
+  {
+    "scheme": "pmjjby",
+    "id": "pmjjby-rule-entry-benefit",
+    "topics": [
+      "eligibility",
+      "age",
+      "benefit",
+      "fee"
+    ],
+    "url": "https://www.financialservices.gov.in/pmjjby",
+    "section": "Ministry of Finance current rules; annual premium and entry",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Participating bank/post office account holder entry ages 18–50, one enrolment. Renewable life insurance pays ₹2 lakh on covered death; published annual premium ₹436, with shorter-period premiums when eligible. Existing renewals may continue until age 55, subject to policy; no guarantee of claim.",
+      "ta": "பங்கேற்கும் வங்கி/அஞ்சல் கணக்கு, சேர்க்கை 18–50, ஒரே பதிவு. புதுப்பிக்கும் உயிர் காப்பீட்டில் பொருந்தும் இறப்புக்கு ₹2 லட்சம்; ஆண்டு பிரீமியம் ₹436, பொருந்தினால் குறுகிய கால தொகை. ஏற்கெனவே உள்ளவர் 55 வயது வரை விதிப்படி புதுப்பிக்கலாம்; கோரிக்கை உறுதி அல்ல.",
+      "hi": "भागीदार बैंक/डाक खाता, प्रवेश आयु 18–50, एक नामांकन। कवर्ड मृत्यु पर नवीकरणीय जीवन बीमा ₹2 लाख; प्रकाशित वार्षिक प्रीमियम ₹436, लागू कम अवधि का प्रीमियम। मौजूदा नवीकरण 55 तक शर्तों के अनुसार; दावा सुनिश्चित नहीं."
+    }
+  },
+  {
+    "scheme": "pmjjby",
+    "id": "pmjjby-rule-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://jansuraksha.gov.in/Files/PMJJBY/ENGLISH/Rules.pdf#page=1",
+    "section": "Official PMJJBY rules §§3–7",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Use the participating bank/post office consent and auto-debit form, keep acknowledgement and confirm renewal period 1 June–31 May. Fresh/rejoined cover excludes non-accidental death during the first 30 days. Do not duplicate enrolment or assume coverage until the insurer verifies.",
+      "ta": "பங்கேற்கும் வங்கி/அஞ்சல் ஒப்புதல், தானியங்கி பிடித்தம் படிவம்; ரசீது பாதுகாப்பு, 1 ஜூன்–31 மே புதுப்பிப்பு உறுதி. புதிய/மீண்டும் சேர்ந்தவருக்கு முதல் 30 நாளில் விபத்தல்லாத இறப்பு கவர் இல்லை. இரட்டைப் பதிவு வேண்டாம்; காப்பீட்டாளர் உறுதி.",
+      "hi": "भागीदार बैंक/डाक की सहमति व ऑटो-डेबिट फॉर्म दें, पावती रखें, 1 जून–31 मई नवीकरण जाँचें। नए/फिर जुड़े कवर में पहले 30 दिन गैर-दुर्घटना मृत्यु शामिल नहीं। दोहरा नामांकन न करें; बीमाकर्ता पुष्टि जरूरी।"
+    }
+  },
+  {
+    "scheme": "pmsby",
+    "id": "pmsby-rule-entry-benefit",
+    "topics": [
+      "eligibility",
+      "age",
+      "benefit",
+      "fee"
+    ],
+    "url": "https://www.financialservices.gov.in/pmsby",
+    "section": "Ministry of Finance current PMSBY accident insurance rules",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Participating bank/post office account holders in published entry band 18–70; age-nearest-birthday cut-off and cover termination at 70 require bank verification. ₹20 annual premium; ₹2 lakh covered accidental death or specified total permanent disability, ₹1 lakh specified partial permanent disability. Not ordinary life insurance.",
+      "ta": "பங்கேற்கும் வங்கி/அஞ்சல் கணக்கு, வெளியிட்ட 18–70 வயது; அருகிலுள்ள பிறந்த நாள் கணக்கு, 70ல் கவர் நிறுத்தம் வங்கியில் உறுதி. ஆண்டு ₹20; பொருந்தும் விபத்து இறப்பு/குறிப்பிட்ட முழு நிரந்தர மாற்றுத்திறன் ₹2 லட்சம்; குறிப்பிட்ட பகுதி நிரந்தர மாற்றுத்திறன் ₹1 லட்சம். சாதாரண உயிர் காப்பீடு அல்ல.",
+      "hi": "भागीदार बैंक/डाक खाते के लिए प्रकाशित आयु 18–70; निकटतम जन्मदिन व 70 पर कवर समाप्ति बैंक से जाँचें। सालाना ₹20; कवर्ड दुर्घटना मृत्यु/निर्दिष्ट पूर्ण स्थायी दिव्यांगता ₹2 लाख, निर्दिष्ट आंशिक ₹1 लाख। सामान्य जीवन बीमा नहीं।"
+    }
+  },
+  {
+    "scheme": "pmsby",
+    "id": "pmsby-rule-apply",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/FAQ.pdf#page=1",
+    "section": "Official PMSBY FAQ Q4–Q10",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Join via participating bank or post office with signed consent for annual auto-debit. Coverage year 1 June–31 May; delayed enrolment requires full annual premium and starts on debit date. Keep acknowledgement; one account per person, claim approval subject to insurer.",
+      "ta": "பங்கேற்கும் வங்கி/அஞ்சலில் ஆண்டு தானியங்கி பிடித்த ஒப்புதல். கவர் 1 ஜூன்–31 மே; தாமதப் பதிவிற்கு முழு ஆண்டு தொகை, பிடித்த நாளில் கவர் தொடக்கம். ரசீது பாதுகாப்பு; ஒருவருக்கு ஒரு கணக்கு, காப்பீட்டாளர் கோரிக்கை உறுதி.",
+      "hi": "भागीदार बैंक/डाक में वार्षिक ऑटो-डेबिट सहमति दें। कवर 1 जून–31 मई; देर से नामांकन पर पूरा प्रीमियम तथा डेबिट तारीख से कवर। पावती रखें; प्रति व्यक्ति एक खाता, दावा बीमाकर्ता जाँचे।"
+    }
+  },
+  {
+    "scheme": "tn-aicte-tfw",
+    "id": "tn-tfw-admission-route",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
+    "section": "TNEA 2026 §§7.3,8–10",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Register for the applicable TNEA admission year; upload the income proof and required admission records, select an available TFW engineering seat during counselling, confirm allotment and join the assigned institution. Tuition only; other charges remain, no course/college switch under the scheme.",
+      "ta": "பொருந்தும் TNEA சேர்க்கைப் பதிவு; வருமானச் சான்று, சேர்க்கை ஆவணப் பதிவு; கலந்தாய்வில் கிடைக்கும் TFW பொறியியல் இருக்கை, ஒதுக்கீடு உறுதி செய்து சேரவும். கல்விக் கட்டணம் மட்டும்; மற்ற கட்டணங்கள், கல்லூரி/படிப்பு மாற்றம் இல்லை.",
+      "hi": "लागू TNEA वर्ष में पंजीकरण, आय व प्रवेश प्रमाण अपलोड; काउंसलिंग में उपलब्ध TFW इंजीनियरिंग सीट चुनें, आवंटन पुष्टि व प्रवेश। सिर्फ ट्यूशन माफ; अन्य शुल्क व कॉलेज/कोर्स परिवर्तन नहीं।"
+    }
+  },
+  {
+    "scheme": "tn-govt-school-75-fee-waiver",
+    "id": "tn-75-admission-route",
+    "topics": [
+      "apply"
+    ],
+    "url": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
+    "section": "TNEA 2026 §§7.1,8–10",
+    "checked": "2026-12-30",
+    "summary": {
+      "en": "Choose the 7.5% government-school reservation during TNEA registration. Provide eligible school-study proof for classes 6–12, complete official document verification, rank-based counselling and report to the allotted college. A reserved-seat admission is required for the engineering fee support.",
+      "ta": "TNEA பதிவில் அரசு பள்ளி 7.5% இடஒதுக்கீடு தேர்வு. 6–12 தகுதியான பள்ளிப் படிப்பு ஆதாரம், அரசு ஆவண உறுதி, தரவரிசை கலந்தாய்வு, ஒதுக்கிய கல்லூரி சேர்க்கை. பொறியியல் கட்டண உதவிக்கு இடஒதுக்கீட்டு சேர்க்கை தேவை.",
+      "hi": "TNEA पंजीकरण में 7.5% सरकारी स्कूल आरक्षण चुनें। पात्र कक्षा 6–12 विद्यालय प्रमाण, आधिकारिक प्रमाणपत्र सत्यापन, रैंक काउंसलिंग और आवंटित कॉलेज में प्रवेश। इंजीनियरिंग शुल्क सहायता के लिए आरक्षित सीट प्रवेश चाहिए।"
+    }
   }
 ];
