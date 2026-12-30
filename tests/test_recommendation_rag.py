@@ -50,7 +50,7 @@ class RecommendationRagTests(unittest.TestCase):
 
     def test_live_corpus_status(self):
         result=self.client.get("/knowledge-base-status").json()
-        self.assertEqual(result,{"passages": 817, "schemes": 174, "latest_review": "2026-12-30"})
+        self.assertEqual(result,{"passages": 820, "schemes": 174, "latest_review": "2026-12-31"})
 
     def test_local_provider_remains_opt_in_and_auth_guarded(self):
         env={"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"1","JANMITRA_RECOMMENDATION_GENERATION_TOKEN":"local-test-only",

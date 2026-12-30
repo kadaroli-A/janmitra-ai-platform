@@ -12922,5 +12922,59 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "preferredTopics": [
       "documents"
     ]
+  },
+  {
+    "scheme": "tn-solar-pumpset",
+    "id": "tn-solar-pump-aadhaar-alternatives",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://stationeryprinting.tn.gov.in/extraordinary/2022/389_Ex_II_1.pdf#page=6",
+    "section": "G.O.Ms.No.151 (11 July 2022), Notification III, §§1–3, 5–6; Gazette pp. 6–7",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "For this Tamil Nadu scheme, G.O. 151 (11 Jul 2022) requires Aadhaar proof or authentication. If not assigned Aadhaar, enrol first and provide the enrolment slip plus one listed ID, e.g. photo bank/post-office passbook, ration card, voter ID, PAN, passport, MGNREGA card, Kisan photo passbook, driving licence or officer-issued photo certificate. Other department-specified ID is also allowed. For biometric failure ask the department about OTP/TOTP and its exception procedure. Use official channels only; never send ID numbers or OTP to JanMitra.",
+      "ta": "இந்தத் தமிழ்நாடு திட்டத்திற்கு 11 ஜூலை 2022 அரசாணை 151: ஆதார் சான்று அல்லது சரிபார்ப்பு. ஆதார் இன்னும் கிடைக்காவிட்டால் பதிவு செய்து பதிவு ரசீதுடன் பட்டியலில் உள்ள ஒரு அடையாளம் அளிக்கவும்: புகைப்பட வங்கி/அஞ்சல் புத்தகம், குடும்ப அட்டை, வாக்காளர் அட்டை, PAN, பாஸ்போர்ட், MGNREGA அட்டை, விவசாயி புகைப்படப் புத்தகம், ஓட்டுநர் உரிமம் அல்லது அலுவலர் வழங்கிய புகைப்படச் சான்று போன்றவை. துறை குறிப்பிடும் பிற சான்றும் பொருந்தும். உயிர்முறை சரிபார்ப்பு தோல்விக்கு OTP/TOTP மற்றும் அதிகாரப்பூர்வ விதிவிலக்கு நடைமுறையைக் கேளுங்கள். JanMitraவில் அடையாள எண்/OTP அளிக்க வேண்டாம்.",
+      "hi": "इस तमिलनाडु योजना में 11 जुलाई 2022 के शासनादेश 151 के तहत आधार प्रमाण या सत्यापन जरूरी है। आधार अभी जारी न हो तो नामांकन करके पर्ची और सूची की एक ID दें: फोटो बैंक/डाक पासबुक, राशन कार्ड, वोटर ID, PAN, पासपोर्ट, मनरेगा कार्ड, किसान फोटो पासबुक, ड्राइविंग लाइसेंस या अधिकारी का फोटो प्रमाण। विभाग द्वारा निर्दिष्ट अन्य प्रमाण भी स्वीकार्य है। बायोमेट्रिक विफलता पर विभाग से OTP/TOTP और आधिकारिक अपवाद प्रक्रिया पूछें। JanMitra में पहचान नंबर या OTP न दें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-farm-mechanisation",
+    "id": "tn-farm-smam-aadhaar-alternatives",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://stationeryprinting.tn.gov.in/extraordinary/2022/389_Ex_II_1.pdf#page=6",
+    "section": "G.O.Ms.No.151 (11 July 2022), Notification III, §§1–3, 5–6; Gazette pp. 6–7",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "For this Tamil Nadu scheme, G.O. 151 (11 Jul 2022) requires Aadhaar proof or authentication. If not assigned Aadhaar, enrol first and provide the enrolment slip plus one listed ID, e.g. photo bank/post-office passbook, ration card, voter ID, PAN, passport, MGNREGA card, Kisan photo passbook, driving licence or officer-issued photo certificate. Other department-specified ID is also allowed. For biometric failure ask the department about OTP/TOTP and its exception procedure. Use official channels only; never send ID numbers or OTP to JanMitra.",
+      "ta": "இந்தத் தமிழ்நாடு திட்டத்திற்கு 11 ஜூலை 2022 அரசாணை 151: ஆதார் சான்று அல்லது சரிபார்ப்பு. ஆதார் இன்னும் கிடைக்காவிட்டால் பதிவு செய்து பதிவு ரசீதுடன் பட்டியலில் உள்ள ஒரு அடையாளம் அளிக்கவும்: புகைப்பட வங்கி/அஞ்சல் புத்தகம், குடும்ப அட்டை, வாக்காளர் அட்டை, PAN, பாஸ்போர்ட், MGNREGA அட்டை, விவசாயி புகைப்படப் புத்தகம், ஓட்டுநர் உரிமம் அல்லது அலுவலர் வழங்கிய புகைப்படச் சான்று போன்றவை. துறை குறிப்பிடும் பிற சான்றும் பொருந்தும். உயிர்முறை சரிபார்ப்பு தோல்விக்கு OTP/TOTP மற்றும் அதிகாரப்பூர்வ விதிவிலக்கு நடைமுறையைக் கேளுங்கள். JanMitraவில் அடையாள எண்/OTP அளிக்க வேண்டாம்.",
+      "hi": "इस तमिलनाडु योजना में 11 जुलाई 2022 के शासनादेश 151 के तहत आधार प्रमाण या सत्यापन जरूरी है। आधार अभी जारी न हो तो नामांकन करके पर्ची और सूची की एक ID दें: फोटो बैंक/डाक पासबुक, राशन कार्ड, वोटर ID, PAN, पासपोर्ट, मनरेगा कार्ड, किसान फोटो पासबुक, ड्राइविंग लाइसेंस या अधिकारी का फोटो प्रमाण। विभाग द्वारा निर्दिष्ट अन्य प्रमाण भी स्वीकार्य है। बायोमेट्रिक विफलता पर विभाग से OTP/TOTP और आधिकारिक अपवाद प्रक्रिया पूछें। JanMitra में पहचान नंबर या OTP न दें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "tn-micro-irrigation",
+    "id": "tn-pdmc-aadhaar-alternatives",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://stationeryprinting.tn.gov.in/extraordinary/2022/389_Ex_II_1.pdf#page=4",
+    "section": "G.O.Ms.No.151 (11 July 2022), Notification II, §§1–3, 5–6; Gazette pp. 4–5",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "For this Tamil Nadu scheme, G.O. 151 (11 Jul 2022) requires Aadhaar proof or authentication. If not assigned Aadhaar, enrol first and provide the enrolment slip plus one listed ID, e.g. photo bank/post-office passbook, ration card, voter ID, PAN, passport, MGNREGA card, Kisan photo passbook, driving licence or officer-issued photo certificate. Other department-specified ID is also allowed. For biometric failure ask the department about OTP/TOTP and its exception procedure. Use official channels only; never send ID numbers or OTP to JanMitra.",
+      "ta": "இந்தத் தமிழ்நாடு திட்டத்திற்கு 11 ஜூலை 2022 அரசாணை 151: ஆதார் சான்று அல்லது சரிபார்ப்பு. ஆதார் இன்னும் கிடைக்காவிட்டால் பதிவு செய்து பதிவு ரசீதுடன் பட்டியலில் உள்ள ஒரு அடையாளம் அளிக்கவும்: புகைப்பட வங்கி/அஞ்சல் புத்தகம், குடும்ப அட்டை, வாக்காளர் அட்டை, PAN, பாஸ்போர்ட், MGNREGA அட்டை, விவசாயி புகைப்படப் புத்தகம், ஓட்டுநர் உரிமம் அல்லது அலுவலர் வழங்கிய புகைப்படச் சான்று போன்றவை. துறை குறிப்பிடும் பிற சான்றும் பொருந்தும். உயிர்முறை சரிபார்ப்பு தோல்விக்கு OTP/TOTP மற்றும் அதிகாரப்பூர்வ விதிவிலக்கு நடைமுறையைக் கேளுங்கள். JanMitraவில் அடையாள எண்/OTP அளிக்க வேண்டாம்.",
+      "hi": "इस तमिलनाडु योजना में 11 जुलाई 2022 के शासनादेश 151 के तहत आधार प्रमाण या सत्यापन जरूरी है। आधार अभी जारी न हो तो नामांकन करके पर्ची और सूची की एक ID दें: फोटो बैंक/डाक पासबुक, राशन कार्ड, वोटर ID, PAN, पासपोर्ट, मनरेगा कार्ड, किसान फोटो पासबुक, ड्राइविंग लाइसेंस या अधिकारी का फोटो प्रमाण। विभाग द्वारा निर्दिष्ट अन्य प्रमाण भी स्वीकार्य है। बायोमेट्रिक विफलता पर विभाग से OTP/TOTP और आधिकारिक अपवाद प्रक्रिया पूछें। JanMitra में पहचान नंबर या OTP न दें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   }
 ];

@@ -8,7 +8,7 @@ class LiveReleaseVerifierTests(unittest.TestCase):
         self.assertEqual(status["schemes"],174)
         self.assertEqual(status["passages"],len(rows))
         self.assertGreaterEqual(status["passages"],749)
-        self.assertEqual(status["latest_review"],"2026-12-30")
+        self.assertEqual(status["latest_review"],"2026-12-31")
 
     def test_public_url_and_source_validation(self):
         for url in ("http://example.org","https://user:pass@example.org","https://example.org?a=1"):

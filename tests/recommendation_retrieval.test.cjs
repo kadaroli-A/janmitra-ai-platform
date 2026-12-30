@@ -256,7 +256,7 @@ test('current rooftop intake pause and Tamil Nadu pump assistance are separated'
  const pump=read('VERIFIED_SCHEMES["tn-solar-pumpset"]');
  assert.equal(pump.browseOnly,false);
  assert.equal(pump.criteria.state,'tamil_nadu');
- assert.equal(read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==="tn-solar-pumpset").length'),5);
+ assert.equal(read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==="tn-solar-pumpset").length'),6);
  assert.match(pump.description.en,/60–80%/);
  assert.match(read('SCHEME_GUIDES["tn-solar-pumpset"].documents.en.join(" ")'),/water source/);
  assert.match(read('SCHEME_GUIDES["tn-solar-pumpset"].apply.en.join(" ")'),/503/);
@@ -1435,4 +1435,22 @@ test('Haryana SARAL alternate age proof is stated without a mandatory universal 
  const source=read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==="hr-oas-saral-age-proof")');
  assert.match(source.url,/#page=1$/);assert.match(source.summary.en,/two-doctor civil-hospital age assessment/);
  assert.match(read('SCHEME_GUIDES["haryana-old-age-samman"].documents.en.join(" ")'),/Class 5\/8\/10/);
+});
+
+test('Farm identity exception is cited for each named scheme, distinct from official eligibility',()=>{
+ for(const [id,evidence,page,status] of [
+ ['tn-solar-pumpset','tn-solar-pump-aadhaar-alternatives','6','partial'],
+ ['tn-farm-mechanisation','tn-farm-smam-aadhaar-alternatives','6','partial'],
+ ['tn-micro-irrigation','tn-pdmc-aadhaar-alternatives','4','published']]){
+  const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+  assert.equal(g.documentEvidence,status);
+  const row=read('JANMITRA_OFFICIAL_EVIDENCE.find(r=>r.id==='+JSON.stringify(evidence)+')');
+  assert.equal(row.scheme,id);
+  assert.equal(row.url,'https://stationeryprinting.tn.gov.in/extraordinary/2022/389_Ex_II_1.pdf#page='+page);
+  assert.match(row.summary.en,/enrolment slip plus one listed ID/);
+  for(const lang of ['en','ta','hi']){
+   assert.ok(g.documents[lang].includes(row.summary[lang]));
+   assert.match(row.summary[lang],/OTP\/TOTP/);
+  }
+ }
 });
