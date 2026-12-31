@@ -13209,5 +13209,170 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "வேலைவாய்ப்பு அலுவலகப் பதிவு இன்னும் நடப்பில் இல்லையெனில் கேரள பதிவு/புதுப்பிப்பு வழிகாட்டியில் இருப்பிடம், வயது, கல்வி/அனுபவம் மற்றும் மதிப்பெண் சான்றுகளின் அசல்கள்; இடஒதுக்கீடு கோரினால் சமூகச் சான்று, பொருந்தினால் மாற்றுத்திறன் மருத்துவச் சான்று, அதற்கான முன்னுரிமை கோரினால் திருமண நிலைச் சான்று குறிப்பிடப்பட்டுள்ளது. இணையப் பதிவின் தேதியிலிருந்து பணிமூப்பு பெற 90 நாட்களுக்குள் அசல்களை அளிக்கவும். இவை பதிவிற்கானவை, முழுக் கடன் ஆவணப் பட்டியல் அல்ல.",
       "hi": "यदि रोजगार कार्यालय में पंजीकरण सक्रिय नहीं है, केरल की पंजीकरण/नवीनीकरण सूची में निवास और आयु के मूल प्रमाण, शिक्षा/अनुभव प्रमाण व अंकपत्र, आरक्षण दावा होने पर समुदाय प्रमाण, लागू होने पर दिव्यांगता मेडिकल प्रमाण और संबंधित प्राथमिकता हेतु वैवाहिक स्थिति प्रमाण हैं। ऑनलाइन पंजीकरण की तारीख से वरिष्ठता पाने के लिए 90 दिन में मूल दस्तावेज दिखाएँ। यह पंजीकरण की शर्त है, ऋण की पूरी सूची नहीं।"
     }
+  },
+  {
+    "scheme": "tamil-pudhalvan",
+    "id": "tp-ooty-application",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://gacooty.ac.in/wp-content/uploads/2024/06/Pudhumai-Penn-Tamil-Pudhalvan.pdf",
+    "section": "Government Arts College Ooty joint scheme form, student and office sections (2024)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Government Arts College Ooty’s joint application form asks for contact and parent/guardian details, date of birth, school history and school addresses, intended course and college, and the student’s signature. The office section records Aadhaar and linked bank/branch/IFSC details. This is a campus form, not a statewide enclosure list or a new eligibility rule.",
+      "ta": "ஊட்டி அரசு கலைக் கல்லூரியின் இரு திட்டங்களுக்கான பொதுப் படிவத்தில் தொடர்பு, பெற்றோர்/பாதுகாவலர், பிறந்த தேதி, பள்ளிப் படிப்பு வரலாறு மற்றும் பள்ளி முகவரி, சேரும் பாடம்/கல்லூரி, மாணவர் கையொப்பம் கேட்கப்படுகிறது. அலுவலகப் பகுதியில் ஆதார் மற்றும் இணைக்கப்பட்ட வங்கி/கிளை/IFSC விவரங்கள் உள்ளன. இது கல்லூரிப் படிவம்; மாநில அளவிலான ஆவணப் பட்டியலோ புதிய தகுதி விதியோ அல்ல.",
+      "hi": "ऊटी सरकारी कला कॉलेज के संयुक्त आवेदन में संपर्क, माता-पिता/अभिभावक, जन्मतिथि, स्कूल इतिहास व पते, पाठ्यक्रम/कॉलेज और छात्र के हस्ताक्षर मांगे जाते हैं। कार्यालय भाग में आधार और जुड़े बैंक/शाखा/IFSC का विवरण है। यह कॉलेज का फॉर्म है, राज्यव्यापी संलग्नक सूची या नया पात्रता नियम नहीं।"
+    }
+  },
+  {
+    "scheme": "tamil-pudhalvan",
+    "id": "tp-cutn-umis-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cutn.ac.in/wp-content/uploads/2025/08/UMIS-Circular-23082025.pdf#page=1",
+    "section": "Central University of Tamil Nadu, 22 Aug 2025 UMIS circular, enrolment list and attendance",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "CUTN’s campus UMIS circular lists the completed UMIS form, community and income certificates, bank passbook, Aadhaar and first-graduate certificate if applicable. The campus also asks for monthly attendance certification for these scheme beneficiaries. These are campus administrative requirements, not an income or community eligibility condition for either scheme. Confirm the current list at your own college.",
+      "ta": "தமிழ்நாடு மத்தியப் பல்கலைக்கழக UMIS சுற்றறிக்கையில் நிரப்பிய UMIS படிவம், சமூக மற்றும் வருமானச் சான்றுகள், வங்கிப் புத்தகம், ஆதார், பொருந்தினால் முதல் பட்டதாரிச் சான்று உள்ளன. இத்திட்டப் பயனாளிகளுக்கு மாதாந்திர வருகைச் சான்றும் குறிப்பிடப்பட்டுள்ளது. இவை வளாக நிர்வாகத் தேவைகள்; திட்டத்தின் வருமான அல்லது சமூகத் தகுதி விதிகள் அல்ல. உங்கள் கல்லூரியின் தற்போதைய பட்டியலை உறுதி செய்யவும்.",
+      "hi": "तमिलनाडु केंद्रीय विश्वविद्यालय के UMIS परिपत्र में भरा UMIS फॉर्म, समुदाय व आय प्रमाणपत्र, बैंक पासबुक, आधार और लागू होने पर प्रथम स्नातक प्रमाणपत्र हैं। इन योजनाओं के लाभार्थियों के लिए मासिक उपस्थिति प्रमाण भी बताया गया है। ये कॉलेज प्रशासन की मांगें हैं, योजना की आय या समुदाय पात्रता शर्तें नहीं। अपने कॉलेज की वर्तमान सूची जाँचें।"
+    }
+  },
+  {
+    "scheme": "pudhumai-penn",
+    "id": "pp-ooty-application",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://gacooty.ac.in/wp-content/uploads/2024/06/Pudhumai-Penn-Tamil-Pudhalvan.pdf",
+    "section": "Government Arts College Ooty joint scheme form, student and office sections (2024)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Government Arts College Ooty’s joint application form asks for contact and parent/guardian details, date of birth, school history and school addresses, intended course and college, and the student’s signature. The office section records Aadhaar and linked bank/branch/IFSC details. This is a campus form, not a statewide enclosure list or a new eligibility rule.",
+      "ta": "ஊட்டி அரசு கலைக் கல்லூரியின் இரு திட்டங்களுக்கான பொதுப் படிவத்தில் தொடர்பு, பெற்றோர்/பாதுகாவலர், பிறந்த தேதி, பள்ளிப் படிப்பு வரலாறு மற்றும் பள்ளி முகவரி, சேரும் பாடம்/கல்லூரி, மாணவர் கையொப்பம் கேட்கப்படுகிறது. அலுவலகப் பகுதியில் ஆதார் மற்றும் இணைக்கப்பட்ட வங்கி/கிளை/IFSC விவரங்கள் உள்ளன. இது கல்லூரிப் படிவம்; மாநில அளவிலான ஆவணப் பட்டியலோ புதிய தகுதி விதியோ அல்ல.",
+      "hi": "ऊटी सरकारी कला कॉलेज के संयुक्त आवेदन में संपर्क, माता-पिता/अभिभावक, जन्मतिथि, स्कूल इतिहास व पते, पाठ्यक्रम/कॉलेज और छात्र के हस्ताक्षर मांगे जाते हैं। कार्यालय भाग में आधार और जुड़े बैंक/शाखा/IFSC का विवरण है। यह कॉलेज का फॉर्म है, राज्यव्यापी संलग्नक सूची या नया पात्रता नियम नहीं।"
+    }
+  },
+  {
+    "scheme": "pudhumai-penn",
+    "id": "pp-cutn-umis-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cutn.ac.in/wp-content/uploads/2025/08/UMIS-Circular-23082025.pdf#page=1",
+    "section": "Central University of Tamil Nadu, 22 Aug 2025 UMIS circular, enrolment list and attendance",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "CUTN’s campus UMIS circular lists the completed UMIS form, community and income certificates, bank passbook, Aadhaar and first-graduate certificate if applicable. The campus also asks for monthly attendance certification for these scheme beneficiaries. These are campus administrative requirements, not an income or community eligibility condition for either scheme. Confirm the current list at your own college.",
+      "ta": "தமிழ்நாடு மத்தியப் பல்கலைக்கழக UMIS சுற்றறிக்கையில் நிரப்பிய UMIS படிவம், சமூக மற்றும் வருமானச் சான்றுகள், வங்கிப் புத்தகம், ஆதார், பொருந்தினால் முதல் பட்டதாரிச் சான்று உள்ளன. இத்திட்டப் பயனாளிகளுக்கு மாதாந்திர வருகைச் சான்றும் குறிப்பிடப்பட்டுள்ளது. இவை வளாக நிர்வாகத் தேவைகள்; திட்டத்தின் வருமான அல்லது சமூகத் தகுதி விதிகள் அல்ல. உங்கள் கல்லூரியின் தற்போதைய பட்டியலை உறுதி செய்யவும்.",
+      "hi": "तमिलनाडु केंद्रीय विश्वविद्यालय के UMIS परिपत्र में भरा UMIS फॉर्म, समुदाय व आय प्रमाणपत्र, बैंक पासबुक, आधार और लागू होने पर प्रथम स्नातक प्रमाणपत्र हैं। इन योजनाओं के लाभार्थियों के लिए मासिक उपस्थिति प्रमाण भी बताया गया है। ये कॉलेज प्रशासन की मांगें हैं, योजना की आय या समुदाय पात्रता शर्तें नहीं। अपने कॉलेज की वर्तमान सूची जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-professional-free",
+    "id": "bc-prof-drmcet-fresh2026",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://drmcet.ac.in/wp-content/uploads/2026/09/BC-MBC-FRESH-SCHOLARSHIP-FORM-2026-2027.pdf#page=2",
+    "section": "Dr MCET Pollachi 2026–27 fresh government-quota engineering scholarship form, checklist pp1–2; institution-specific",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Published fresh government-quota engineering checklist at Dr MCET (2026–27): TNEA allotment order, previous Class XII/diploma marks and certificates, online community and income certificates, earlier attendance certificate, Aadhaar matching Class X records, student bank passbook and Aadhaar-seeding proof, and mobile details. First-graduate certificate only for first-graduate students; government employee parent pay slip if applicable. Form also requests UMIS ID, student/HOD/nodal signatures and hosteller warden endorsement. This is the named college’s fresh route; other colleges and renewal lists must be confirmed.",
+      "ta": "பொள்ளாச்சி Dr MCET 2026–27 அரசு ஒதுக்கீடு பொறியியல் புதிய விண்ணப்பப் பட்டியல்: TNEA ஒதுக்கீட்டு ஆணை, முந்தைய 12ஆம் வகுப்பு/டிப்ளமோ மதிப்பெண் மற்றும் சான்றுகள், இணையவழி சமூக/வருமானச் சான்றுகள், முந்தைய வருகைச் சான்று, 10ஆம் வகுப்புப் பதிவுடன் பொருந்தும் ஆதார், மாணவர் வங்கிப் புத்தகம் மற்றும் ஆதார் இணைப்புச் சான்று, கைபேசி விவரம். முதல் பட்டதாரிக்கு மட்டும் அதற்கான சான்று; பெற்றோர் அரசு ஊழியரெனில் ஊதியச் சீட்டு. UMIS எண், மாணவர்/துறைத் தலைவர்/பொறுப்பு அலுவலர் கையொப்பம், விடுதி மாணவருக்கு வார்டன் ஒப்புதல். இது குறிப்பிட்ட கல்லூரியின் புதிய விண்ணப்ப வழி; மற்ற கல்லூரி/புதுப்பிப்பு தேவைகளை உறுதி செய்யவும்.",
+      "hi": "Dr MCET पोल्लाची 2026–27 सरकारी कोटा इंजीनियरिंग नए आवेदन की प्रकाशित सूची: TNEA आवंटन आदेश, पिछली बारहवीं/डिप्लोमा अंक व प्रमाण, ऑनलाइन समुदाय व आय प्रमाण, पिछली उपस्थिति प्रमाण, दसवीं के रिकॉर्ड से मेल खाता आधार, छात्र बैंक पासबुक व आधार-सीडिंग प्रमाण और मोबाइल विवरण। प्रथम स्नातक प्रमाण केवल संबंधित छात्र के लिए; सरकारी कर्मचारी अभिभावक की वेतन पर्ची लागू होने पर। UMIS ID, छात्र/HOD/नोडल हस्ताक्षर, छात्रावासी हेतु वार्डन अनुमोदन भी हैं। यह नामित कॉलेज का नया आवेदन मार्ग है; अन्य कॉलेज और नवीनीकरण की सूची जाँचें."
+    }
+  },
+  {
+    "scheme": "tn-bc-postmatric",
+    "id": "bc-post-drmcet-fresh2026",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://drmcet.ac.in/wp-content/uploads/2026/09/BC-MBC-FRESH-SCHOLARSHIP-FORM-2026-2027.pdf#page=2",
+    "section": "Dr MCET Pollachi 2026–27 fresh government-quota engineering scholarship form, checklist pp1–2; institution-specific",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Published fresh government-quota engineering checklist at Dr MCET (2026–27): TNEA allotment order, previous Class XII/diploma marks and certificates, online community and income certificates, earlier attendance certificate, Aadhaar matching Class X records, student bank passbook and Aadhaar-seeding proof, and mobile details. First-graduate certificate only for first-graduate students; government employee parent pay slip if applicable. Form also requests UMIS ID, student/HOD/nodal signatures and hosteller warden endorsement. This is the named college’s fresh route; other colleges and renewal lists must be confirmed.",
+      "ta": "பொள்ளாச்சி Dr MCET 2026–27 அரசு ஒதுக்கீடு பொறியியல் புதிய விண்ணப்பப் பட்டியல்: TNEA ஒதுக்கீட்டு ஆணை, முந்தைய 12ஆம் வகுப்பு/டிப்ளமோ மதிப்பெண் மற்றும் சான்றுகள், இணையவழி சமூக/வருமானச் சான்றுகள், முந்தைய வருகைச் சான்று, 10ஆம் வகுப்புப் பதிவுடன் பொருந்தும் ஆதார், மாணவர் வங்கிப் புத்தகம் மற்றும் ஆதார் இணைப்புச் சான்று, கைபேசி விவரம். முதல் பட்டதாரிக்கு மட்டும் அதற்கான சான்று; பெற்றோர் அரசு ஊழியரெனில் ஊதியச் சீட்டு. UMIS எண், மாணவர்/துறைத் தலைவர்/பொறுப்பு அலுவலர் கையொப்பம், விடுதி மாணவருக்கு வார்டன் ஒப்புதல். இது குறிப்பிட்ட கல்லூரியின் புதிய விண்ணப்ப வழி; மற்ற கல்லூரி/புதுப்பிப்பு தேவைகளை உறுதி செய்யவும்.",
+      "hi": "Dr MCET पोल्लाची 2026–27 सरकारी कोटा इंजीनियरिंग नए आवेदन की प्रकाशित सूची: TNEA आवंटन आदेश, पिछली बारहवीं/डिप्लोमा अंक व प्रमाण, ऑनलाइन समुदाय व आय प्रमाण, पिछली उपस्थिति प्रमाण, दसवीं के रिकॉर्ड से मेल खाता आधार, छात्र बैंक पासबुक व आधार-सीडिंग प्रमाण और मोबाइल विवरण। प्रथम स्नातक प्रमाण केवल संबंधित छात्र के लिए; सरकारी कर्मचारी अभिभावक की वेतन पर्ची लागू होने पर। UMIS ID, छात्र/HOD/नोडल हस्ताक्षर, छात्रावासी हेतु वार्डन अनुमोदन भी हैं। यह नामित कॉलेज का नया आवेदन मार्ग है; अन्य कॉलेज और नवीनीकरण की सूची जाँचें."
+    }
+  },
+  {
+    "scheme": "tn-bc-ug-free",
+    "id": "bc-ug-department-fresh-form",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://bcmbcmw.tn.gov.in/forms/form-fresh-schship.pdf#page=3",
+    "section": "Older Tamil Nadu BC Welfare department fresh scholarship form, pp2–4 and p6; administrative fields only",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The department’s older fresh application includes previous marks and attendance certificates, community documentation, student/parent declarations and hosteller warden endorsement. Do not use its outdated thresholds or infer an income/first-graduate restriction for the current three-year government/aided UG route. Confirm the current college form.",
+      "ta": "துறையின் பழைய புதிய விண்ணப்பத்தில் முந்தைய மதிப்பெண் மற்றும் வருகைச் சான்றுகள், சமூகச் சான்று, மாணவர்/பெற்றோர் உறுதிமொழி, விடுதி மாணவருக்கு வார்டன் ஒப்புதல் உள்ளன. பழைய வரம்புகளையோ இன்றைய மூன்றாண்டு அரசு/அரசு உதவி UG படிப்புக்கு வருமானம்/முதல் பட்டதாரி தடையையோ பயன்படுத்த வேண்டாம். தற்போதைய கல்லூரிப் படிவத்தை உறுதி செய்யவும்.",
+      "hi": "विभाग के पुराने नए आवेदन में पिछली अंक व उपस्थिति प्रमाणपत्र, समुदाय दस्तावेज, छात्र/अभिभावक घोषणा और छात्रावासी हेतु वार्डन अनुमोदन हैं। पुरानी सीमाएँ या वर्तमान तीन वर्षीय सरकारी/सहायता प्राप्त UG के लिए आय/प्रथम स्नातक प्रतिबंध न लगाएँ। कॉलेज का वर्तमान फॉर्म जाँचें।"
+    }
+  },
+  {
+    "scheme": "tn-bc-polytechnic-free",
+    "id": "bc-poly-department-fresh-form",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://bcmbcmw.tn.gov.in/forms/form-fresh-schship.pdf#page=3",
+    "section": "Older Tamil Nadu BC Welfare department fresh scholarship form, pp2–4 and p6; administrative fields only",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The department’s older fresh application includes marks and attendance certificates, community and income proof, student/parent declarations, hosteller endorsement if applicable, and a first-graduate certificate format signed by the specified revenue officer for the relevant free-education route. Use current BC Welfare course rules rather than the old thresholds; confirm the current polytechnic form.",
+      "ta": "துறையின் பழைய புதிய விண்ணப்பத்தில் மதிப்பெண் மற்றும் வருகைச் சான்றுகள், சமூக/வருமானச் சான்றுகள், மாணவர்/பெற்றோர் உறுதிமொழி, பொருந்தினால் வார்டன் ஒப்புதல், தொடர்புடைய இலவசக் கல்வி வழிக்கு குறிப்பிட்ட வருவாய் அலுவலர் கையொப்பமிட்ட முதல் பட்டதாரிச் சான்றுப் படிவம் உள்ளன. பழைய வரம்புக்கு பதில் தற்போதைய துறை விதியைப் பின்பற்றவும்; பாலிடெக்னிக் படிவத்தை உறுதி செய்யவும்.",
+      "hi": "विभाग के पुराने नए आवेदन में अंक व उपस्थिति प्रमाण, समुदाय व आय प्रमाण, छात्र/अभिभावक घोषणा, लागू होने पर वार्डन अनुमोदन और संबंधित निशुल्क शिक्षा मार्ग के लिए निर्दिष्ट राजस्व अधिकारी द्वारा हस्ताक्षरित प्रथम स्नातक प्रमाण का प्रारूप है। पुरानी सीमाओं के बजाय वर्तमान विभागीय नियम मानें; पॉलिटेक्निक का वर्तमान फॉर्म जाँचें।"
+    }
+  },
+  {
+    "scheme": "ap-jnanabhumi-postmatric",
+    "id": "ap-jnana-student-manual",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://jnanabhumi.ap.gov.in/downloads/User_manual_Student_login_ver01.pdf#page=6",
+    "section": "Official student login manual, fresh SAF and renewal; compare JSAF form",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The student login manual lists Aadhaar, first page of the student’s bank passbook, MeeSeva caste certificate number, white ration card or income certificate number, mobile and email for fresh admission. Keep the student copy of SAF; renewal uses college biometric processing. The separate JSAF form specifies the mother’s linked account for the applicable route. Confirm the current fee/maintenance assistance route with the college instead of treating these bank instructions as interchangeable.",
+      "ta": "மாணவர் உள்நுழைவு கையேட்டில் புதிய சேர்க்கைக்கு ஆதார், மாணவரின் வங்கிப் புத்தக முதல் பக்கம், MeeSeva சமூகச் சான்று எண், வெள்ளை குடும்ப அட்டை அல்லது வருமானச் சான்று எண், கைபேசி, மின்னஞ்சல் குறிப்பிடப்பட்டுள்ளது. SAF மாணவர் நகலை வைத்திருக்கவும்; புதுப்பிப்புக்கு கல்லூரி உயிர்முறை சான்றளிப்பு. தனி JSAF படிவத்தில் பொருந்தும் வழிக்கு தாயின் இணைக்கப்பட்ட கணக்கு குறிப்பிடப்பட்டுள்ளது. இரண்டையும் ஒன்றாகக் கருதாமல் கல்லூரியில் நடப்பு உதவி வழியை உறுதி செய்யவும்.",
+      "hi": "छात्र लॉगिन मैन्युअल में नए प्रवेश के लिए आधार, छात्र की बैंक पासबुक का पहला पन्ना, MeeSeva जाति प्रमाण संख्या, सफेद राशन कार्ड या आय प्रमाण संख्या, मोबाइल व ईमेल हैं। SAF की छात्र प्रति रखें; नवीनीकरण में कॉलेज बायोमेट्रिक प्रक्रिया है। अलग JSAF फॉर्म संबंधित मार्ग में मां का जुड़ा खाता बताता है। दोनों बैंक निर्देशों को समान न मानें; कॉलेज से वर्तमान सहायता मार्ग जाँचें।"
+    }
+  },
+  {
+    "scheme": "pm-fasal-bima",
+    "id": "pmfby-salem-kharif-2026",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/07/17839245838118.pdf#page=2",
+    "section": "Salem District PR441, 10 July 2026, Kharif notice p2",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Salem’s 2026 Kharif notice lists a current savings-account passbook copy, Aadhaar copy, crop-cultivation Adangal, application and proposal forms, and premium payment through bank/PACS/CSC. That July–August enrolment window has passed. For the next season or district, verify current crops, dates and accepted tenant/sharecropper proof instead of applying this historical list universally.",
+      "ta": "சேலம் 2026 காரீப் அறிவிப்பில் நடப்பு சேமிப்புக் கணக்குப் புத்தக நகல், ஆதார் நகல், பயிர் சாகுபடி அடங்கல், விண்ணப்பம் மற்றும் முன்மொழிவுப் படிவம், வங்கி/PACS/CSC மூலம் பிரீமியம் செலுத்துதல் குறிப்பிடப்பட்டுள்ளது. ஜூலை–ஆகஸ்ட் பதிவு காலம் முடிந்தது. அடுத்த பருவம்/மாவட்டத்துக்கு நடப்பு பயிர், தேதி மற்றும் குத்தகை/பங்குச்சாகுபடி சான்றை உறுதி செய்யவும்.",
+      "hi": "सेलम 2026 खरीफ सूचना में चालू बचत पासबुक की प्रति, आधार प्रति, फसल खेती अदंगल, आवेदन व प्रस्ताव फॉर्म और बैंक/PACS/CSC से प्रीमियम भुगतान हैं। जुलाई–अगस्त की नामांकन अवधि बीत चुकी है। अगले मौसम/जिले में वर्तमान फसल, तारीख व किरायेदार/बटाईदार प्रमाण की पुष्टि करें; इसे सार्वभौमिक सूची न मानें।"
+    }
+  },
+  {
+    "scheme": "assam-orunodoi",
+    "id": "orunodoi-dhemaji-income-doc",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://dhemaji.assam.gov.in/scheme-page/orunodoi",
+    "section": "Dhemaji district Orunodoi 3.0 scheme page, local selection and undertaking",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Dhemaji district’s Orunodoi 3.0 page states that no income certificate is needed, and one undertaking is to be provided per household. Selection is through GP/VCDC/ULB. Do not add a generic income-certificate requirement; confirm the current local form and other required records.",
+      "ta": "தேமாஜி மாவட்ட Orunodoi 3.0 பக்கத்தில் வருமானச் சான்று தேவையில்லை என்றும் ஒரு குடும்பத்திற்கு ஒரு உறுதிமொழி என்றும் குறிப்பிடப்பட்டுள்ளது. GP/VCDC/ULB வழியாக தேர்வு. பொதுவான வருமானச் சான்றை கட்டாயமாகச் சேர்க்க வேண்டாம்; நடப்பு உள்ளூர் படிவம் மற்றும் பிற பதிவுகளை உறுதி செய்யவும்.",
+      "hi": "धेमाजी जिले के Orunodoi 3.0 पृष्ठ में आय प्रमाणपत्र आवश्यक नहीं बताया गया है और प्रति परिवार एक घोषणा है। चयन GP/VCDC/ULB के माध्यम से है। सामान्य आय प्रमाणपत्र की अनिवार्यता न जोड़ें; स्थानीय वर्तमान फॉर्म व अन्य दस्तावेज जाँचें।"
+    }
   }
 ];

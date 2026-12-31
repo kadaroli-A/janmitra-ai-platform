@@ -128,7 +128,7 @@ test('student assistance evidence distinguishes source-specific proof and verifi
   for(const id of ['tamil-pudhalvan','pudhumai-penn']){
     const guide=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
     assert.equal(guide.documentEvidence,'partial');
-    assert.equal(guide.documentsChecked,'2026-12-30');
+    assert.equal(guide.documentsChecked,'2026-12-31');
     assert.match(guide.documentsSourceUrl,/tndalu\.ac\.in/);
     assert.match(guide.documents.en.join(' '),/EMIS number/);
     assert.match(guide.documents.en.join(' '),/deadline is over/);
@@ -267,8 +267,8 @@ test('Odisha, Bengal and Assam women programmes have distinct cited rules and do
  const ids=['od-subhadra','wb-kanyashree','assam-orunodoi'];
  for(const id of ids){
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(x=>x.scheme==='+JSON.stringify(id)+')');
-  assert.equal(rows.length,id==='assam-orunodoi'?7:6);
-  for(const r of rows) assert.ok(r.summary.en&&r.summary.ta&&r.summary.hi&&(r.checked==='2026-12-29'||r.id==='oru-2026-active-guidance'&&r.checked==='2026-12-30'));
+  assert.equal(rows.length,id==='assam-orunodoi'?8:6);
+  for(const r of rows) assert.ok(r.summary.en&&r.summary.ta&&r.summary.hi&&(r.checked==='2026-12-29'||r.id==='oru-2026-active-guidance'&&r.checked==='2026-12-30'||r.id==='orunodoi-dhemaji-income-doc'&&r.checked==='2026-12-31'));
  }
  assert.match(read('SCHEME_GUIDES["od-subhadra"].documents.en.join(" ")'),/Single-holder/);
  assert.match(read('SCHEME_GUIDES["wb-kanyashree"].documents.en.join(" ")'),/guardian voter ID/);
@@ -791,8 +791,8 @@ test('Kerala official blank forms carry distinct government enclosure requiremen
   assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.some(x=>x.scheme==='+JSON.stringify(id)+'&&x.url==='+JSON.stringify(g.documentsSourceUrl)+'&&x.topics.includes("documents"))'));
   assert.match(g.documents.en.join(' '),/six months/);
  }
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),114);
- assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),60);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="published").length'),116);
+ assert.equal(read('Object.values(SCHEME_GUIDES).filter(g=>g.documentEvidence==="partial").length'),58);
 });
 
 test('2026–27 premier scholarship uses distinct fresh and renewal official lists, not old specimen',()=>{
@@ -1457,7 +1457,7 @@ test('Farm identity exception is cited for each named scheme, distinct from offi
 
 test('Dec 31 official hostel route checklist, local exceptions and fresh campus scholarship docs remain source scoped',()=>{
  const h=read('SCHEME_GUIDES["tn-bc-welfare-hostels"]'),p=read('SCHEME_GUIDES["tn-bc-postmatric"]');
- assert.equal(h.documentEvidence,'published');assert.equal(p.documentEvidence,'partial');assert.match(h.documentsSourceUrl,/cuddalore/);
+ assert.equal(h.documentEvidence,'published');assert.equal(p.documentEvidence,'published');assert.match(p.documentsSourceSection,/not a statewide or renewal checklist/);assert.match(h.documentsSourceUrl,/cuddalore/);
  for(const lang of ['en','ta','hi']){assert.ok(h.documents[lang].length>=5);assert.match(p.documents[lang].join(' '),/2026/);assert.match(p.documents[lang].join(' '),/UMIS/);}
  assert.match(h.documents.en.join(' '),/after hostel admission/);assert.match(h.documents.en.join(' '),/parents’ declaration/);assert.match(h.documents.en.join(' '),/school transfer certificate/);
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["od-cm-kisan"][0].id'),'23OLHZ7yFtg');
@@ -1477,4 +1477,20 @@ test('PMMY lender routes and Kerala prerequisite lists stay scoped and source gr
    assert.equal(guide.documentEvidence,'partial');
    for(const lang of ['en','ta','hi'])assert.equal(guide.documents[lang].at(-1),source.summary[lang]);
  }
+});
+
+test('new scheme-specific forms retain campus, historical and route limits in every language',()=>{
+ const entries={'tp-ooty-application':'tamil-pudhalvan','tp-cutn-umis-docs':'tamil-pudhalvan','pp-ooty-application':'pudhumai-penn','pp-cutn-umis-docs':'pudhumai-penn','bc-prof-drmcet-fresh2026':'tn-bc-professional-free','bc-post-drmcet-fresh2026':'tn-bc-postmatric','bc-ug-department-fresh-form':'tn-bc-ug-free','bc-poly-department-fresh-form':'tn-bc-polytechnic-free','ap-jnana-student-manual':'ap-jnanabhumi-postmatric','pmfby-salem-kharif-2026':'pm-fasal-bima','orunodoi-dhemaji-income-doc':'assam-orunodoi'};
+ for(const [id,scheme] of Object.entries(entries)){
+   const row=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==='+JSON.stringify(id)+')');
+   const guide=read('SCHEME_GUIDES['+JSON.stringify(scheme)+']');
+   assert.equal(row.scheme,scheme);assert.equal(guide.documentsChecked,'2026-12-31');assert.ok(row.url.startsWith('https://'));
+   for(const lang of ['en','ta','hi'])assert.ok(guide.documents[lang].includes(row.summary[lang]),id+':'+lang);
+   assert.equal(guide.documentEvidence,scheme==='tn-bc-postmatric'||scheme==='tn-bc-professional-free'?'published':'partial');
+ }
+ assert.match(read('SCHEME_GUIDES["tn-bc-professional-free"].documents.en.join(" ")'),/TNEA allotment order.*parent pay slip if applicable/);
+ assert.match(read('SCHEME_GUIDES["tn-bc-ug-free"].documents.en.join(" ")'),/no income or first-graduate eligibility ceiling/);
+ assert.match(read('SCHEME_GUIDES["ap-jnanabhumi-postmatric"].documents.en.join(" ")'),/mother’s linked account.*interchangeable/);
+ assert.match(read('SCHEME_GUIDES["pm-fasal-bima"].documents.en.join(" ")'),/enrolment window has passed/);
+ assert.match(read('SCHEME_GUIDES["assam-orunodoi"].documents.en.join(" ")'),/no income certificate is needed/);
 });
