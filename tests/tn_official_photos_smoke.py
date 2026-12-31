@@ -41,10 +41,17 @@ with sync_playwright() as p:
     page.wait_for_function("Array.from(document.images).some(i=>i.src.endsWith('pudhumai-penn.jpg')&&i.naturalWidth>0)")
     card=img.locator('xpath=ancestor::article')
     assert card.locator("h3").bounding_box()['y'] < img.bounding_box()['y']
+    assert img.locator('xpath=parent::figure').evaluate("f=>f.previousElementSibling.matches('.scheme-card-name') && (f.nextElementSibling.matches('.scheme-website-link') ? f.nextElementSibling.nextElementSibling.matches('.scheme-result-status') : f.nextElementSibling.matches('.scheme-result-status'))")
+    assert img.bounding_box()['y'] + img.bounding_box()['height'] <= card.locator('.scheme-result-status').bounding_box()['y']
+    link=card.locator('a.scheme-website-link')
+    assert link.evaluate("a=>a.previousElementSibling.matches('.scheme-official-figure') && a.nextElementSibling.matches('.scheme-result-status')")
+    assert link.get_attribute('href').startswith('https://')
+    assert link.get_attribute('target')=='_blank'
+    assert card.locator('.scheme-photo-credit').bounding_box()['y'] < link.bounding_box()['y'] < card.locator('.scheme-result-status').bounding_box()['y']
     nsp=page.locator('#eligible-cards-page4 img[src$="scholarship-nsp.jpg"]')
     nsp.scroll_into_view_if_needed()
     page.wait_for_function("Array.from(document.images).some(i=>i.src.endsWith('scholarship-nsp.jpg')&&i.naturalWidth>0)")
     assert nsp.locator('xpath=ancestor::article').locator('h3').bounding_box()['y'] < nsp.bounding_box()['y']
     page.screenshot(path='/tmp/jan-nsp-result.png')
     browser.close()
-    print('PASS: 3 official image files decode; image above catalog titles and below compact personalized result summaries')
+    print('PASS: 3 official image files decode; image above catalog titles and directly below personalized titles')

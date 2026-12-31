@@ -2172,11 +2172,13 @@ function fillPersonalizedCards(el, entries, lang) {
         listen.onclick = () => speakText(title.textContent + '. ' + description.textContent, lang);
         actions.append(guide, listen);
         if (typeof CitizenDashboard !== "undefined") actions.appendChild(CitizenDashboard.makeSave(scheme,lang));
-        body.append(category, title, badge, description, actions, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), makeRecommendationEvidence(scheme,result,retrieval,lang));
+        body.append(category, title);
         const image = makeSchemeImage(scheme, lang);
-        if (image) card.appendChild(image);
         const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
-        if (website) card.appendChild(website);
+        if (image) body.appendChild(image);
+        if (website && image) body.appendChild(website);
+        body.append(badge, description, actions, makeApplicationStatus(scheme,lang), makeEligibilityBreakdown(result, lang, scheme), makeRecommendationEvidence(scheme,result,retrieval,lang));
+        if (website && !image) card.appendChild(website);
         card.appendChild(body);
         // Clicking the card opens the guide; the real button also supports Enter and Space.
         card.addEventListener('click', event => {

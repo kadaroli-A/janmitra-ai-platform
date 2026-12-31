@@ -95,6 +95,8 @@ with sync_playwright() as playwright:
     results.locator(".scheme-website-link").first.wait_for(state="visible")
     results.locator("img.scheme-official-image[src$='test-banner.png']").scroll_into_view_if_needed()
     results.locator("figure.scheme-official-figure.is-loaded").wait_for(state="visible")
+    # The real official image is directly after its title and before the eligibility status.
+    assert results.locator("figure.scheme-official-figure.is-loaded").evaluate("f => f.previousElementSibling.matches('.scheme-card-name') && (f.nextElementSibling.matches('.scheme-website-link') ? f.nextElementSibling.nextElementSibling.matches('.scheme-result-status') : f.nextElementSibling.matches('.scheme-result-status'))")
     # The error fixture may sit outside the lazy-loading viewport. It must be
     # invisible before loading and detached after the actual failed request.
     missing = results.locator("figure.scheme-official-figure").filter(has=page.locator("img[src$='missing-banner.png']"))

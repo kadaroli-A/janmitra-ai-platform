@@ -29,9 +29,11 @@ html[lang=ta] .welcome-title,html[lang=hi] .welcome-title{letter-spacing:0;line-
 .scheme-result-summary>div{box-shadow:none!important;background:white!important;border:1px solid #d5e2da!important}.scheme-result-summary strong{font-size:1.3rem}
 .scheme-card-realistic,.catalog-card,.guide-section{box-shadow:none!important;background:#fff!important;border:1px solid #d5e2da!important;border-radius:12px!important}
 .personalized-scheme-card{display:flex;flex-direction:column}
-.personalized-scheme-card .scheme-official-figure{order:2;padding:.65rem!important;margin:0!important;display:flex;gap:.5rem;align-items:center}
-.personalized-scheme-card .scheme-official-image{max-height:90px!important;width:auto!important;max-width:40%;object-fit:contain}
+.personalized-scheme-card .scheme-official-figure{padding:0!important;margin:.5rem 0 .65rem!important;display:block}
+.personalized-scheme-card .scheme-official-figure figcaption{min-width:0;line-height:1.4;margin:.35rem 0 0;font-size:.78rem}
+.personalized-scheme-card .scheme-official-image{width:100%!important;max-width:100%;height:auto!important;max-height:clamp(12rem,55vw,18rem)!important;object-fit:contain}
 .personalized-scheme-card>.scheme-website-link{order:3;margin:.5rem .9rem!important}
+.personalized-scheme-card .scheme-card-content > .scheme-website-link{display:block;width:fit-content;max-width:100%;min-height:32px;margin:0 0 .6rem;overflow-wrap:anywhere}
 .personalized-scheme-card .scheme-card-content{padding:.85rem!important}.scheme-card-name{font-size:1.05rem!important;line-height:1.5}.scheme-card-description{font-size:.9rem!important;line-height:1.5;margin-bottom:.5rem!important}
 .scheme-card-actions{display:flex;flex-wrap:wrap;gap:.4rem;padding:.5rem 0!important;margin:.25rem 0;border:0!important}.scheme-card-actions button{font-size:.84rem;padding:.5rem .65rem!important}
 .scheme-application-status,.eligibility-breakdown,.recommendation-evidence{background:#f7faf8!important;box-shadow:none!important;border:1px solid #d5e2da!important;margin:.35rem 0!important;padding:.55rem!important}.recommendation-evidence>summary,.eligibility-breakdown>summary{font-size:.88rem;line-height:1.5}

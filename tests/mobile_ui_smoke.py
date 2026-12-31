@@ -67,6 +67,9 @@ with sync_playwright() as p:
    assert page.evaluate("document.querySelector('.scheme-summary-explainer').nextElementSibling.className")=='scheme-result-summary'
    assert page.evaluate("(()=>{const counts=[...document.querySelectorAll('.scheme-result-summary strong')].map(x=>Number(x.textContent));return counts[0]+counts[1]===document.querySelectorAll('#eligible-cards-page4 .personalized-scheme-card').length})()")
    assert page.evaluate("document.getElementById('eligible-cards-page4').compareDocumentPosition(document.getElementById('main-recommendation-rag')) & Node.DOCUMENT_POSITION_FOLLOWING")
+   for figure in page.locator('#eligible-cards-page4 .scheme-official-figure').all():
+    assert figure.evaluate("f=>f.previousElementSibling.matches('.scheme-card-name') && (f.nextElementSibling.matches('.scheme-website-link') ? f.nextElementSibling.nextElementSibling.matches('.scheme-result-status') : f.nextElementSibling.matches('.scheme-result-status'))"),(lang,width)
+    assert figure.evaluate("f=>{const i=f.querySelector('img'), c=f.querySelector('figcaption'); return Math.abs(i.getBoundingClientRect().width-f.getBoundingClientRect().width)<2 && c.getBoundingClientRect().top>=i.getBoundingClientRect().bottom-1 && getComputedStyle(i).objectFit==='contain'}"),(lang,width)
    fit('results')
    page.locator('#eligible-cards-page4 .scheme-guide-button').first.click()
    assert page.locator('#guide-choose').is_visible()
