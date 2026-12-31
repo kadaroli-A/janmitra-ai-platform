@@ -1699,14 +1699,21 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
                 li.textContent = item;
                 list.appendChild(li);
             }
-            detail.append(heading, list);
+            detail.appendChild(heading);
+            if(tag==='ol'){
+                const video=makeApplicationVideo(scheme,guide,lang);
+                const steps=items?.length?items:[fallback];
+                if(video&&!itemsHaveSchemeTutorial(scheme))detail.appendChild(video);
+                detail.appendChild(guideAudioButton((GUIDE_AUDIO_COPY[lang]||GUIDE_AUDIO_COPY.en).steps,(GUIDE_AUDIO_COPY[lang]||GUIDE_AUDIO_COPY.en).steps,'catalog-application-listen',()=>speakApplicationGuidance(scheme,steps,lang)));
+                detail.appendChild(list);
+                if(video&&itemsHaveSchemeTutorial(scheme))detail.appendChild(video);
+            }else detail.appendChild(list);
             if(tag==='ul'){
                 heading.textContent=title+' · '+(scheme.name[lang]||scheme.name.en);
                 const evidence=document.createElement('p'); evidence.className='guide-helper document-evidence';
                 evidence.textContent=documentEvidenceText(guide,lang); heading.after(evidence);
                 const help=makeDocumentHelpLink(guide,lang);if(help)evidence.after(help);
             }
-            if (tag === 'ol') { const video = makeApplicationVideo(scheme, guide, lang); if (video) detail.appendChild(video); }
         }
         detail.addEventListener('toggle', () => { if (!detail.open) stopApplicationVideo(); });
         if (guide.sourceUrl?.startsWith('https://')) {
@@ -2442,257 +2449,704 @@ function setupGuideStages(lang) {
 // Only real, specifically sourced videos are shown. No generic animation or
 // invented walkthrough is substituted when an official tutorial is unavailable.
 const OFFICIAL_APPLICATION_VIDEOS = {
-    "kl-sthree-suraksha": [{"kind": "youtube", "id": "PeaHBjklQGg", "source": "https://melukavupanchayat.lsgkerala.gov.in/en/page/how-do-citizen-login", "publisher": "Information Kerala Mission / Kerala LSGD", "title": {"en": "K-SMART citizen account registration (first step)", "ta": "K-SMART குடிமக்கள் கணக்குப் பதிவு (முதல் படி)", "hi": "K-SMART नागरिक खाता पंजीकरण (पहला चरण)"}, "scope": {"en": "Official K-SMART account creation only, not the full Sthree Suraksha application. Then follow the scheme’s official written guide. Original video listing verified; actual playback not independently tested.", "ta": "அரசு K-SMART கணக்கு தொடங்குவது மட்டும்; முழு Sthree Suraksha விண்ணப்பம் அல்ல. பிறகு திட்டத்தின் அரசு எழுத்து வழிகாட்டியைப் பின்பற்றவும். அசல் வீடியோ பட்டியல் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.", "hi": "केवल आधिकारिक K-SMART खाता बनाना, पूरी Sthree Suraksha अर्जी नहीं। फिर योजना की आधिकारिक लिखित मार्गदर्शिका देखें। मूल वीडियो सूची सत्यापित है; प्लेबैक स्वतंत्र रूप से नहीं जाँचा गया।"}}],
-    "od-cm-kisan": [{"kind": "youtube", "id": "23OLHZ7yFtg", "source": "https://agri.odisha.gov.in/en/media-gallery/video-gallery?page=1", "publisher": "Odisha Department of Agriculture & Farmers’ Empowerment", "title": {"en": "CM Kisan Portal registration tutorial", "ta": "CM Kisan இணையதளப் பதிவு வழிகாட்டி", "hi": "CM Kisan पोर्टल पंजीकरण मार्गदर्शन"}, "scope": {"en": "Official department registration walkthrough from September 2024. Check the current CM-KISAN portal for later changes and Farmer ID requirements. Video playback/language not independently verified; registration is not approval.", "ta": "செப்டம்பர் 2024 அரசு பதிவுச் செயல்முறை வழிகாட்டி. தற்போதைய மாற்றங்கள், Farmer ID தேவைகளை CM-KISAN தளத்தில் உறுதி செய்யுங்கள். வீடியோ இயக்கம்/மொழி தனியாக உறுதி இல்லை; பதிவு ஒப்புதல் அல்ல.", "hi": "सितंबर 2024 का आधिकारिक विभागीय पंजीकरण मार्गदर्शन। नए नियम और Farmer ID की जरूरत वर्तमान CM-KISAN पोर्टल से जाँचें। वीडियो की भाषा/प्लेबैक की स्वतंत्र पुष्टि नहीं हुई; पंजीकरण मंजूरी नहीं है।"}}],
-    "employees-state-insurance": [{"kind": "page", "url": "https://www.youtube.com/watch?v=wMd-6DyUIaM", "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3", "publisher": "Employees’ State Insurance Corporation (official channel)", "title": {"en": "Submit cash benefit claim online (insured person)", "ta": "பணப் பலன் கோரிக்கையை ஆன்லைனில் சமர்ப்பிக்கவும்", "hi": "ऑनलाइन नकद लाभ दावा जमा करें"}, "scope": {"en": "For already-insured ESIC members, not first-time employee enrolment. Official original video; language and device playback not independently verified.", "ta": "ஏற்கெனவே ESIC காப்பீடு உள்ளவர்களுக்கு; முதல் பணியாளர் பதிவு அல்ல. அரசு அசல் வீடியோ; மொழி/சாதன இயக்கம் தனியாக உறுதி இல்லை.", "hi": "पहले से ESIC बीमित सदस्य के लिए, पहला कर्मचारी नामांकन नहीं। मूल आधिकारिक वीडियो; भाषा/डिवाइस प्लेबैक की स्वतंत्र पुष्टि नहीं।"}}, {"kind": "page", "url": "https://www.youtube.com/watch?v=_uIllMaOqhA", "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3", "publisher": "Employees’ State Insurance Corporation (official channel)", "title": {"en": "Check claim and service request status", "ta": "கோரிக்கை மற்றும் சேவை நிலையைப் பார்க்கவும்", "hi": "दावा और सेवा अनुरोध की स्थिति देखें"}, "scope": {"en": "For already-insured ESIC members, not first-time employee enrolment. Official original video; language and device playback not independently verified.", "ta": "ஏற்கெனவே ESIC காப்பீடு உள்ளவர்களுக்கு; முதல் பணியாளர் பதிவு அல்ல. அரசு அசல் வீடியோ; மொழி/சாதன இயக்கம் தனியாக உறுதி இல்லை.", "hi": "पहले से ESIC बीमित सदस्य के लिए, पहला कर्मचारी नामांकन नहीं। मूल आधिकारिक वीडियो; भाषा/डिवाइस प्लेबैक की स्वतंत्र पुष्टि नहीं।"}}],
-    "national-apprenticeship-naps2": [{"kind": "youtube", "id": "0dt82kfvbQ4", "source": "https://nsdcindia.org/youtube/index.php", "publisher": "NSDC India official channel", "title": {"en": "Candidate profile, uploads and application (18 Jan 2026)", "ta": "விண்ணப்பதாரர் பதிவு விவரம், ஆவணம், விண்ணப்பம் (18 ஜன 2026)", "hi": "उम्मीदवार प्रोफाइल, अपलोड और आवेदन (18 जनवरी 2026)"}, "scope": {"en": "Official NSDC candidate tutorial. Follow current Apprenticeship India portal requirements; registration is not selection or stipend approval. Actual playback/language not independently tested.", "ta": "அரசு NSDC விண்ணப்பதாரர் வழிகாட்டி. Apprenticeship India நடப்பு விதிகளைப் பின்பற்றவும்; பதிவு தேர்வு/ஊக்கத்தொகை ஒப்புதல் அல்ல. வீடியோ இயக்கம்/மொழி தனியாகச் சோதிக்கவில்லை.", "hi": "आधिकारिक NSDC उम्मीदवार मार्गदर्शिका। वर्तमान Apprenticeship India नियम जाँचें; पंजीकरण चयन या स्टाइपेंड स्वीकृति नहीं। वास्तविक प्लेबैक/भाषा स्वतंत्र रूप से जाँची नहीं।"}}, {"kind": "youtube", "id": "M-deiGe09RI", "source": "https://nsdcindia.org/youtube/index.php", "publisher": "NSDC India official channel", "title": {"en": "Candidate registration walkthrough (22 Feb 2026)", "ta": "விண்ணப்பதாரர் பதிவு வழிகாட்டி (22 பிப் 2026)", "hi": "उम्मीदवार पंजीकरण मार्गदर्शिका (22 फरवरी 2026)"}, "scope": {"en": "Official NSDC candidate tutorial. Follow current Apprenticeship India portal requirements; registration is not selection or stipend approval. Actual playback/language not independently tested.", "ta": "அரசு NSDC விண்ணப்பதாரர் வழிகாட்டி. Apprenticeship India நடப்பு விதிகளைப் பின்பற்றவும்; பதிவு தேர்வு/ஊக்கத்தொகை ஒப்புதல் அல்ல. வீடியோ இயக்கம்/மொழி தனியாகச் சோதிக்கவில்லை.", "hi": "आधिकारिक NSDC उम्मीदवार मार्गदर्शिका। वर्तमान Apprenticeship India नियम जाँचें; पंजीकरण चयन या स्टाइपेंड स्वीकृति नहीं। वास्तविक प्लेबैक/भाषा स्वतंत्र रूप से जाँची नहीं।"}}],
-    "ujjwala": [{"kind": "youtube", "id": "k0pJ3Nf-Pl8", "source": "https://pmuy.gov.in/index.aspx", "publisher": "Official PMUY portal – Ministry of Petroleum and Natural Gas", "title": {"en": "Apply for PMUY connection (official portal video)", "ta": "PMUY இணைப்பு விண்ணப்பம் (அரசு தள வீடியோ)", "hi": "PMUY कनेक्शन के लिए आवेदन (आधिकारिक पोर्टल वीडियो)"}, "scope": {"en": "The scheme portal embeds this under its application heading. Confirm current distributor guidance. Actual video language and playback not independently verified.", "ta": "திட்டத்தின் அரசு தளம் விண்ணப்பப் பகுதியில் இதைக் காட்டுகிறது. நடப்பு விநியோகஸ்தர் வழிகாட்டி உறுதி. வீடியோ மொழி/இயக்கம் தனியாக உறுதி இல்லை.", "hi": "योजना का आधिकारिक पोर्टल इसे आवेदन शीर्षक में दिखाता है। वर्तमान वितरक निर्देश जाँचें। वीडियो भाषा/प्लेबैक स्वतंत्र रूप से पुष्ट नहीं।"}}],
-    "od-krishi-vidya": [{"kind": "page", "url": "https://scholarship.odisha.gov.in/website/how-to-apply", "source": "https://agri.odisha.gov.in/en/node/193535", "publisher": "Odisha State Scholarship Portal – Government of Odisha", "title": {"en": "Official shared scholarship portal tutorial page", "ta": "அரசு பொதுவான உதவித்தொகை தள வழிகாட்டிப் பக்கம்", "hi": "आधिकारिक साझा छात्रवृत्ति पोर्टल ट्यूटोरियल पृष्ठ"}, "scope": {"en": "Use the shared portal tutorial for registration and choose Krishi Vidya Nidhi Yojana under Agriculture & FE. This is a portal-level tutorial, not a verified scheme-specific video; actual playback/language not tested.", "ta": "பதிவுக்கு பொதுவான தள வழிகாட்டி; வேளாண்மை & FE கீழ் கிருஷி வித்யா நிதி தேர்வு. இது தள வழிகாட்டி; திட்டத்துக்கான தனி வீடியோ அல்ல. இயக்கம்/மொழி சோதிக்கவில்லை.", "hi": "पंजीकरण हेतु साझा पोर्टल ट्यूटोरियल; कृषि व FE में कृषि विद्या निधि योजना चुनें। यह पोर्टल मार्गदर्शिका है, अलग योजना वीडियो नहीं; प्लेबैक/भाषा जाँची नहीं।"}}],
-    "pm-fasal-bima": [{"kind": "page", "url": "https://pmfby.gov.in/lms/", "source": "https://pmfby.gov.in/lms/", "publisher": "Ministry of Agriculture & Farmers Welfare – official PMFBY LMS", "title": {"en": "Official farmer self-enrolment / mobile app tutorial courses", "ta": "அரசு விவசாயி சுய பதிவு / கைபேசி செயலி வழிகாட்டிப் பாடங்கள்", "hi": "सरकारी किसान स्वयं-नामांकन / मोबाइल ऐप ट्यूटोरियल पाठ्यक्रम"}, "scope": {"en": "Find the listed NCIP farmer self-enrolment (Hindi) or PMFBY Crop Insurance Mobile App course; the portal may require registration. Course listing confirmed, direct media playback not verified. This is guidance, not an application submission.", "ta": "NCIP விவசாயி சுய பதிவு (இந்தி) அல்லது PMFBY கைபேசி செயலி பாடத்தைத் தேர்வு செய்யவும்; தள பதிவு தேவைப்படலாம். பாடப் பட்டியல் உறுதி; நேரடி வீடியோ இயக்கம் உறுதி இல்லை. வழிகாட்டி மட்டுமே, விண்ணப்பம் அல்ல.", "hi": "NCIP किसान स्वयं-नामांकन हिन्दी या PMFBY मोबाइल ऐप पाठ चुनें; पोर्टल पंजीकरण माँग सकता है। पाठ सूची पुष्ट, प्रत्यक्ष वीडियो प्लेबैक अपुष्ट। केवल मार्गदर्शन, आवेदन नहीं।"}}],
-    "pm-vishwakarma": [
+  "kl-sthree-suraksha": [
     {
-        "kind": "youtube",
-        "id": "eDbqRJLA7yA",
-        "language": "en",
-        "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
-        "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
-        "title": {
-            "en": "Registration and verification process — English",
-            "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — ஆங்கிலம்",
-            "hi": "पंजीकरण और सत्यापन प्रक्रिया — अंग्रेज़ी"
-        },
-        "scope": {
-            "en": "Official 14-minute walkthrough of the CSC registration and verification process, in English. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
-            "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — ஆங்கிலம். தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
-            "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — अंग्रेज़ी। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
-        }
-    },
-    {
-        "kind": "youtube",
-        "id": "09ddl_78gOE",
-        "language": "ta",
-        "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
-        "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
-        "title": {
-            "en": "Registration and verification process — Tamil",
-            "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — தமிழ்",
-            "hi": "पंजीकरण और सत्यापन प्रक्रिया — तमिल"
-        },
-        "scope": {
-            "en": "Official 14-minute walkthrough of the CSC registration and verification process, in Tamil. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
-            "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — தமிழ். தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
-            "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — तमिल। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
-        }
-    },
-    {
-        "kind": "youtube",
-        "id": "PAkbKoWP7EA",
-        "language": "hi",
-        "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
-        "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
-        "title": {
-            "en": "Registration and verification process — Hindi",
-            "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — இந்தி",
-            "hi": "पंजीकरण और सत्यापन प्रक्रिया — हिंदी"
-        },
-        "scope": {
-            "en": "Official 14-minute walkthrough of the CSC registration and verification process, in Hindi. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
-            "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — இந்தி. தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
-            "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — हिंदी। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
-        }
+      "kind": "youtube",
+      "id": "PeaHBjklQGg",
+      "source": "https://melukavupanchayat.lsgkerala.gov.in/en/page/how-do-citizen-login",
+      "publisher": "Information Kerala Mission / Kerala LSGD",
+      "title": {
+        "en": "K-SMART citizen account registration (first step)",
+        "ta": "K-SMART குடிமக்கள் கணக்குப் பதிவு (முதல் படி)",
+        "hi": "K-SMART नागरिक खाता पंजीकरण (पहला चरण)"
+      },
+      "scope": {
+        "en": "Official K-SMART account creation only, in Malayalam (English auto-dub reported). This is not the full Sthree Suraksha application. Follow the scheme’s written guide.",
+        "ta": "மலையாளத்தில் அரசு K-SMART கணக்கு தொடங்கும் வழி மட்டும் (ஆங்கில தானியங்கி மொழிமாற்றம் உள்ளது என தளம் தெரிவிக்கிறது). முழு Sthree Suraksha விண்ணப்பம் அல்ல. திட்டத்தின் எழுத்து வழிகாட்டியைப் பின்பற்றுங்கள்.",
+        "hi": "केवल मलयालम में आधिकारिक K-SMART खाता बनाना (अंग्रेज़ी ऑटो-डब की सूचना)। पूरी Sthree Suraksha अर्जी नहीं। योजना की लिखित मार्गदर्शिका देखें।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en",
+        "ml"
+      ],
+      "coverage": "related-prerequisite",
+      "language": "ml"
     }
-],
-    "tn-career-study-circle": [
-        {
-            "kind": "youtube",
-            "id": "OM-hMp2dzeA",
-            "source": "https://tamilnaducareerservices.tn.gov.in/",
-            "publisher": "TN Career Services Employment · Government of Tamil Nadu",
-            "title": {
-                "en": "Register in the Virtual Learning Portal — official tutorial",
-                "ta": "மெய்நிகர் கற்றல் தளத்தில் பதிவு — அரசு காணொளி",
-                "hi": "वर्चुअल लर्निंग पोर्टल पंजीकरण — सरकारी वीडियो"
-            },
-            "scope": {
-                "en": "Official department channel, 23 Apr 2025. Shows registration, not guaranteed admission to a district class. Metadata verified; playback not independently confirmed.",
-                "ta": "அரசுத் துறை சேனல், 23 ஏப்ரல் 2025. பதிவு வழிகாட்டி; மாவட்ட வகுப்பு சேர்க்கை உறுதி அல்ல. காணொளி விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
-                "hi": "सरकारी विभाग चैनल, 23 अप्रैल 2025। पंजीकरण मार्गदर्शिका, जिला कक्षा प्रवेश की गारंटी नहीं। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
-            }
-        }
-    ],
-    "pm-surya-ghar": [
+  ],
+  "od-cm-kisan": [
     {
-        "kind": "youtube",
-        "id": "ybAm15bn6ok",
-        "source": "https://mnre.gov.in/en/video/akshay-urja/",
-        "publisher": "mnreindia · Ministry of New and Renewable Energy",
-        "title": {
-            "en": "Consumer application — 2025-02-16",
-            "ta": "நுகர்வோர் விண்ணப்பம் — 2025-02-16",
-            "hi": "उपभोक्ता आवेदन — 2025-02-16"
-        },
-        "scope": {
-            "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
-            "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
-            "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
-        }
-    },
-    {
-        "kind": "youtube",
-        "id": "V8s0QiYYncg",
-        "source": "https://mnre.gov.in/en/video/akshay-urja/",
-        "publisher": "mnreindia · Ministry of New and Renewable Energy",
-        "title": {
-            "en": "Submit installation details — 2025-02-18",
-            "ta": "நிறுவல் விவரங்களைச் சமர்ப்பிக்கவும் — 2025-02-18",
-            "hi": "स्थापना विवरण जमा — 2025-02-18"
-        },
-        "scope": {
-            "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
-            "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
-            "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
-        }
-    },
-    {
-        "kind": "youtube",
-        "id": "xAOc5eP1mkA",
-        "source": "https://mnre.gov.in/en/video/akshay-urja/",
-        "publisher": "mnreindia · Ministry of New and Renewable Energy",
-        "title": {
-            "en": "Redeem subsidy — 2025-02-16",
-            "ta": "மானியம் கோருவது — 2025-02-16",
-            "hi": "सब्सिडी दावा — 2025-02-16"
-        },
-        "scope": {
-            "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
-            "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
-            "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
-        }
+      "kind": "youtube",
+      "id": "23OLHZ7yFtg",
+      "source": "https://agri.odisha.gov.in/en/media-gallery/video-gallery?page=1",
+      "publisher": "Odisha Department of Agriculture & Farmers’ Empowerment",
+      "title": {
+        "en": "CM Kisan Portal registration tutorial",
+        "ta": "CM Kisan இணையதளப் பதிவு வழிகாட்டி",
+        "hi": "CM Kisan पोर्टल पंजीकरण मार्गदर्शन"
+      },
+      "scope": {
+        "en": "Official department registration walkthrough from September 2024. Check the current CM-KISAN portal for later changes and Farmer ID requirements. Video playback/language not independently verified; registration is not approval.",
+        "ta": "செப்டம்பர் 2024 அரசு பதிவுச் செயல்முறை வழிகாட்டி. தற்போதைய மாற்றங்கள், Farmer ID தேவைகளை CM-KISAN தளத்தில் உறுதி செய்யுங்கள். வீடியோ இயக்கம்/மொழி தனியாக உறுதி இல்லை; பதிவு ஒப்புதல் அல்ல.",
+        "hi": "सितंबर 2024 का आधिकारिक विभागीय पंजीकरण मार्गदर्शन। नए नियम और Farmer ID की जरूरत वर्तमान CM-KISAN पोर्टल से जाँचें। वीडियो की भाषा/प्लेबैक की स्वतंत्र पुष्टि नहीं हुई; पंजीकरण मंजूरी नहीं है।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ],
+      "coverage": "application-step"
     }
-],
-    "pmay": [
+  ],
+  "employees-state-insurance": [
     {
-        "kind": "youtube",
-        "id": "7tPaQyig528",
-        "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
-        "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
-        "title": {
-            "en": "BLC: construction on eligible own land — 2026-04-07",
-            "ta": "BLC: தகுதியான சொந்த நிலத்தில் கட்டுமானம் — 2026-04-07",
-            "hi": "BLC: पात्र अपनी भूमि पर निर्माण — 2026-04-07"
-        },
-        "scope": {
-            "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
-            "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
-            "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
-        }
+      "kind": "page",
+      "url": "https://www.youtube.com/watch?v=wMd-6DyUIaM",
+      "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3",
+      "publisher": "Employees’ State Insurance Corporation (official channel)",
+      "title": {
+        "en": "Submit cash benefit claim online (insured person)",
+        "ta": "பணப் பலன் கோரிக்கையை ஆன்லைனில் சமர்ப்பிக்கவும்",
+        "hi": "ऑनलाइन नकद लाभ दावा जमा करें"
+      },
+      "scope": {
+        "en": "For already-insured ESIC members, not first-time employee enrolment. Official original video; language and device playback not independently verified.",
+        "ta": "ஏற்கெனவே ESIC காப்பீடு உள்ளவர்களுக்கு; முதல் பணியாளர் பதிவு அல்ல. அரசு அசல் வீடியோ; மொழி/சாதன இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "पहले से ESIC बीमित सदस्य के लिए, पहला कर्मचारी नामांकन नहीं। मूल आधिकारिक वीडियो; भाषा/डिवाइस प्लेबैक की स्वतंत्र पुष्टि नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "coverage": "application-step"
     },
     {
-        "kind": "youtube",
-        "id": "vGQynWezqoA",
-        "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
-        "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
-        "title": {
-            "en": "AHP: eligible affordable-housing project purchase — 2026-07-16",
-            "ta": "AHP: தகுதியான மலிவு வீட்டுத் திட்டத்தில் வாங்குதல் — 2026-07-16",
-            "hi": "AHP: पात्र किफायती आवास परियोजना में खरीद — 2026-07-16"
-        },
-        "scope": {
-            "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
-            "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
-            "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
-        }
-    },
-    {
-        "kind": "youtube",
-        "id": "LtQjfjZCgrY",
-        "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
-        "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
-        "title": {
-            "en": "ISS: eligible home-loan interest subsidy — 2026-07-16",
-            "ta": "ISS: தகுதியான வீட்டுக் கடனுக்கு வட்டி மானியம் — 2026-07-16",
-            "hi": "ISS: पात्र आवास ऋण पर ब्याज सब्सिडी — 2026-07-16"
-        },
-        "scope": {
-            "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
-            "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
-            "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
-        }
+      "kind": "page",
+      "url": "https://www.youtube.com/watch?v=_uIllMaOqhA",
+      "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3",
+      "publisher": "Employees’ State Insurance Corporation (official channel)",
+      "title": {
+        "en": "Check claim and service request status",
+        "ta": "கோரிக்கை மற்றும் சேவை நிலையைப் பார்க்கவும்",
+        "hi": "दावा और सेवा अनुरोध की स्थिति देखें"
+      },
+      "scope": {
+        "en": "For already-insured ESIC members, not first-time employee enrolment. Official original video; language and device playback not independently verified.",
+        "ta": "ஏற்கெனவே ESIC காப்பீடு உள்ளவர்களுக்கு; முதல் பணியாளர் பதிவு அல்ல. அரசு அசல் வீடியோ; மொழி/சாதன இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "पहले से ESIC बीमित सदस्य के लिए, पहला कर्मचारी नामांकन नहीं। मूल आधिकारिक वीडियो; भाषा/डिवाइस प्लेबैक की स्वतंत्र पुष्टि नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ],
+      "coverage": "application-step"
     }
-],
-    'pm-employment-generation': [{
-        kind:'youtube', id:'7ngtHGNQvcM', source:'https://www.kviconline.gov.in/kvicjagriti/pdf/September_English20.pdf#page=37', publisher:'Khadi India · Khadi and Village Industries Commission (KVIC)',
-        title:{en:'PMEGP individual online application walkthrough (2019)',ta:'PMEGP தனிநபர் ஆன்லைன் விண்ணப்ப வீடியோ (2019)',hi:'PMEGP व्यक्तिगत ऑनलाइन आवेदन वीडियो (2019)'},
-        scope:{en:'Original KVIC channel walkthrough from 2019. The form and subsidy rules may have changed; use the latest official portal and written instructions. Video metadata verified; playback not independently confirmed.',ta:'2019 அசல் KVIC வீடியோ. படிவமும் மானிய விதிகளும் மாறியிருக்கலாம்; நடப்பு அரசு தளம் மற்றும் எழுத்து வழிமுறையைப் பயன்படுத்தவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.',hi:'2019 का मूल KVIC वीडियो। फॉर्म व सब्सिडी नियम बदल सकते हैं; नवीन आधिकारिक पोर्टल और लिखित निर्देश देखें। वीडियो मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।'}
-    },{
-        kind:'page', url:'https://www.ia-pmegp.msme.gov.in/Home/PMEGVideoTutorial', source:'https://www.ia-pmegp.msme.gov.in/Home/PMEGVideoTutorial', publisher:'Ministry of MSME · PMEGP portal',
-        title:{en:'Official individual application tutorials (English / Hindi)',ta:'அரசு தனிநபர் விண்ணப்ப வழிகாட்டிகள் (ஆங்கிலம் / இந்தி)',hi:'आधिकारिक व्यक्तिगत आवेदन मार्गदर्शन (अंग्रेजी / हिंदी)'},
-        scope:{en:'The Ministry portal lists these language tutorials; the page returned a temporary error during direct testing. Follow the written steps if unavailable.',ta:'அமைச்சகத் தளத்தில் இம்மொழி வீடியோக்கள் பட்டியலிடப்பட்டுள்ளன; நேரடி சோதனையில் தற்காலிகத் தவறு. கிடைக்காவிட்டால் எழுத்து வழிமுறையைப் பின்பற்றவும்.',hi:'मंत्रालय पोर्टल में इन भाषाओं के वीडियो सूचीबद्ध हैं; सीधे परीक्षण में अस्थायी त्रुटि आई। उपलब्ध न हो तो लिखित चरण देखें।'}
-    }],
-    'e-shram-registration': [{
-        kind:'youtube', id:'xiFIAkMycC4', source:'https://www.eshram.gov.in/video-gallery', publisher:'Ministry of Labour and Employment',
-        title:{en:'A Simple Guide to Register for eShram Card',ta:'e-Shram அட்டைக்கு பதிவு செய்யும் அரசு வழிகாட்டி',hi:'ई-श्रम कार्ड पंजीकरण का सरल मार्गदर्शन'},
-        scope:{en:'Official registration explainer. Use the current e-Shram portal or CSC for actual registration.',ta:'அரசு பதிவு விளக்கம். பதிவுக்கு தற்போதைய e-Shram தளம் அல்லது CSC பயன்படுத்தவும்.',hi:'आधिकारिक पंजीकरण मार्गदर्शन। वास्तविक पंजीकरण के लिए वर्तमान ई-श्रम पोर्टल या CSC उपयोग करें।'}
-    }],
-    'scholarship-nsp': [{
-        kind:'mp4', url:'https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4',
-        source:'https://egrantz.kerala.gov.in/', publisher:'Government of Kerala · e-Grantz',
-        title:{en:'How to get your NSP One Time Registration (OTR) number',ta:'NSP ஒருமுறை பதிவெண்ணை (OTR) பெறுவது எப்படி',hi:'NSP एक बार पंजीकरण (OTR) नंबर कैसे प्राप्त करें'},
-        scope:{en:'Official registration tutorial; OTR is the first step, not the scholarship submission itself.',ta:'அரசு பதிவு வழிகாட்டி; OTR முதல் படி மட்டுமே. உதவித்தொகை விண்ணப்பத்தைத் தனியாகச் சமர்ப்பிக்க வேண்டும்.',hi:'आधिकारिक पंजीकरण वीडियो; OTR पहला चरण है, छात्रवृत्ति आवेदन अलग से करना होगा।'}
-    }, {
-        kind:'youtube', id:'gjPkUF23UTg', source:'https://scholarships.gov.in/Students', publisher:'NPCI · linked by National Scholarship Portal',
-        title:{en:'How to seed Aadhaar with your bank account',ta:'வங்கிக் கணக்குடன் ஆதாரை இணைப்பது எப்படி',hi:'बैंक खाते से आधार कैसे जोड़ें'},
-        scope:{en:'Supporting step for scholarship payment, not the scholarship application form.',ta:'உதவித்தொகை பணம் பெற உதவும் படி; இது விண்ணப்பப் படிவம் அல்ல.',hi:'छात्रवृत्ति भुगतान का सहायक चरण, आवेदन पत्र नहीं।'}
-    }],
-    'national-apprenticeship-nats': [{
-        kind:'youtube', id:'JgLfMePA31Q', source:'https://nats.education.gov.in/help_video.php', publisher:'Team Bharat · linked by Ministry of Education NATS portal',
-        title:{en:'Student registration on NATS 2.0 (Part 1)',ta:'NATS 2.0 மாணவர் பதிவு (பகுதி 1)',hi:'NATS 2.0 छात्र पंजीकरण (भाग 1)'},
-        scope:{en:'First part of student registration; not a complete registration or apprenticeship application. Follow the current official portal instructions for the remaining steps.',ta:'மாணவர் பதிவின் முதல் பகுதி; முழுப் பதிவோ பயிற்சி விண்ணப்பமோ அல்ல. மீதமுள்ள படிகளுக்கு நடப்பு அரசு தள வழிமுறைகளைப் பின்பற்றவும்.',hi:'छात्र पंजीकरण का पहला भाग; पूर्ण पंजीकरण या अप्रेंटिसशिप आवेदन नहीं। शेष चरणों के लिए वर्तमान आधिकारिक पोर्टल निर्देश देखें।'}
-    }, {
-        kind:'youtube', id:'5z8BXutpsSI', source:'https://nats.education.gov.in/student_register.php', publisher:'Team Bharat · linked by NATS registration page',
-        title:{en:'Create APAAR ID using the ABC website',ta:'ABC தளத்தில் APAAR எண்ணை உருவாக்குதல்',hi:'ABC वेबसाइट पर APAAR आईडी बनाएँ'},
-        scope:{en:'Supporting registration requirement for the passed-out student route, not an apprenticeship application.',ta:'படிப்பை முடித்த மாணவர் பதிவிற்கான துணைப் படி; பயிற்சி விண்ணப்பம் அல்ல.',hi:'उत्तीर्ण छात्र पंजीकरण का सहायक चरण; अप्रेंटिसशिप आवेदन नहीं।'}
-    }, {
-        kind:'youtube', id:'rPSltNCGT1c', source:'https://nats.education.gov.in/help_video.php', publisher:'Team Bharat · linked by Ministry of Education NATS portal',
-        title:{en:'How to apply for an advertised apprenticeship in the student dashboard',ta:'மாணவர் டாஷ்போர்டில் பயிற்சி வேலைக்கு விண்ணப்பிப்பது எப்படி',hi:'छात्र डैशबोर्ड में विज्ञापित अप्रेंटिसशिप के लिए आवेदन कैसे करें'},
-        scope:{en:'NATS portal help video for applying to an advertisement after registration.',ta:'பதிவு செய்த பிறகு அறிவிக்கப்பட்ட பயிற்சிக்கு விண்ணப்பிக்கும் NATS வழிகாட்டி.',hi:'पंजीकरण के बाद विज्ञापन में आवेदन करने के लिए NATS पोर्टल का सहायक वीडियो।'}
-    }],
-    'pm-viksit-bharat-rozgar': [{
-        kind:'youtube', id:'0UAmEicjt9E', source:'https://www.youtube.com/@officialepfo', publisher:'Employees’ Provident Fund Organisation (Official EPFO)',
-        title:{en:'PM Viksit Bharat Rozgar Yojana: eligibility, benefits and registration',ta:'PM Viksit Bharat Rozgar Yojana: தகுதி, பலன்கள் மற்றும் பதிவு',hi:'प्रधानमंत्री विकसित भारत रोजगार योजना: पात्रता, लाभ और पंजीकरण'},
-        scope:{en:'Official EPFO explanation of the registration process in Hindi; not a complete portal screen recording.',ta:'இந்தியில் EPFO அரசு பதிவு விளக்கம்; முழுக் கணினித் திரைப்பதிவு அல்ல.',hi:'EPFO का आधिकारिक पंजीकरण विवरण; संपूर्ण पोर्टल स्क्रीन रिकॉर्डिंग नहीं।'}
-    }],
-    'ayushman-bharat': [{
-        kind:'youtube', id:'Z0dY_dATErE', source:'https://ayushmanup.in/', publisher:'PMJAY-UP · State Health Agency (SACHIS)',
-        title:{en:'How to create an Ayushman Card in the Ayushman App',ta:'Ayushman செயலியில் அட்டையை உருவாக்குவது எப்படி',hi:'आयुष्मान ऐप में आयुष्मान कार्ड कैसे बनाएं'},
-        scope:{en:'Official state health agency demonstration of the national app; check your own state and eligibility.',ta:'தேசிய செயலியைப் பயன்படுத்தும் உத்தரப் பிரதேச அரசு விளக்கம்; உங்கள் மாநிலம் மற்றும் தகுதியை உறுதி செய்யுங்கள்.',hi:'राष्ट्रीय ऐप का उत्तर प्रदेश राज्य स्वास्थ्य एजेंसी प्रदर्शन; अपने राज्य और पात्रता की जाँच करें।'}
-    }],
-    'pm-kisan': [{
-        kind:'youtube', id:'tZwNxI36kU4', source:'https://www.pmkisan.gov.in/Videos.aspx', publisher:'Ministry of Information & Broadcasting',
-        title:{en:'PM-KISAN mobile app and face e-KYC',ta:'PM-KISAN செயலி மற்றும் முக அடையாள e-KYC',hi:'PM-KISAN मोबाइल ऐप और फेस e-KYC'},
-        scope:{en:'Official app and verification explainer, not the complete new farmer registration.',ta:'அரசு செயலி மற்றும் அடையாளச் சரிபார்ப்பு விளக்கம்; புதிய விவசாயி முழுப் பதிவு அல்ல.',hi:'आधिकारिक ऐप और सत्यापन की जानकारी; नए किसान का पूरा पंजीकरण नहीं।'}
-    }],
-    'tn-first-graduate': [{
-        kind:'page', url:'https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx', source:'https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx', publisher:'Tamil Nadu e-Governance Agency (TNeGA)',
-        title:{en:'First Graduate / No Graduate Certificate (REV-104) tutorial',ta:'முதல் பட்டதாரி சான்றிதழ் (REV-104) வீடியோ வழிகாட்டி',hi:'प्रथम स्नातक प्रमाणपत्र (REV-104) वीडियो मार्गदर्शन'},
-        scope:{en:'Official tutorial list, row 5 (Operator). The older tutorial is offered as a download; it covers the certificate, not TNEA fee concession. Playback could not be checked.',ta:'அரசு வீடியோ பட்டியல், வரிசை 5 (Operator). பழைய வீடியோ பதிவிறக்கமாக உள்ளது; சான்றிதழுக்கானது, TNEA கட்டணச் சலுகைக்கு அல்ல. இயக்கத்தைச் சரிபார்க்க இயலவில்லை.',hi:'सरकारी वीडियो सूची, पंक्ति 5 (Operator)। पुराना डाउनलोड प्रमाणपत्र के लिए है, TNEA शुल्क छूट के लिए नहीं। वीडियो चलने की पुष्टि नहीं हुई।'}
-    }],
-    'pm-matru-vandana': [{
-        kind:'page', url:'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html', source:'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html', publisher:'Government of India · UMANG / Ministry of Women & Child Development',
-        title:{en:'Citizen Training Video (PMMVY)',ta:'PMMVY குடிமக்களுக்கான பயிற்சி வீடியோ',hi:'PMMVY नागरिक प्रशिक्षण वीडियो'},
-        scope:{en:'Open the official scheme page and select Citizen Training Video. Direct ministry video playback could not be checked.',ta:'அரசு திட்டப் பக்கத்தில் Citizen Training Video என்பதைத் தேர்ந்தெடுக்கவும். அமைச்சக வீடியோ இயக்கத்தைச் சரிபார்க்க இயலவில்லை.',hi:'आधिकारिक योजना पृष्ठ पर Citizen Training Video चुनें। मंत्रालय के वीडियो का प्लेबैक सत्यापित नहीं हो सका।'}
-    }]
+  ],
+  "national-apprenticeship-naps2": [
+    {
+      "kind": "youtube",
+      "id": "0dt82kfvbQ4",
+      "source": "https://nsdcindia.org/youtube/index.php",
+      "publisher": "NSDC India official channel",
+      "title": {
+        "en": "Candidate profile, uploads and application (18 Jan 2026)",
+        "ta": "விண்ணப்பதாரர் பதிவு விவரம், ஆவணம், விண்ணப்பம் (18 ஜன 2026)",
+        "hi": "उम्मीदवार प्रोफाइल, अपलोड और आवेदन (18 जनवरी 2026)"
+      },
+      "scope": {
+        "en": "Official NSDC candidate tutorial. Follow current Apprenticeship India portal requirements; registration is not selection or stipend approval. Actual playback/language not independently tested.",
+        "ta": "அரசு NSDC விண்ணப்பதாரர் வழிகாட்டி. Apprenticeship India நடப்பு விதிகளைப் பின்பற்றவும்; பதிவு தேர்வு/ஊக்கத்தொகை ஒப்புதல் அல்ல. வீடியோ இயக்கம்/மொழி தனியாகச் சோதிக்கவில்லை.",
+        "hi": "आधिकारिक NSDC उम्मीदवार मार्गदर्शिका। वर्तमान Apprenticeship India नियम जाँचें; पंजीकरण चयन या स्टाइपेंड स्वीकृति नहीं। वास्तविक प्लेबैक/भाषा स्वतंत्र रूप से जाँची नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ],
+      "coverage": "application-step"
+    },
+    {
+      "kind": "youtube",
+      "id": "M-deiGe09RI",
+      "source": "https://nsdcindia.org/youtube/index.php",
+      "publisher": "NSDC India official channel",
+      "title": {
+        "en": "Candidate registration walkthrough (22 Feb 2026)",
+        "ta": "விண்ணப்பதாரர் பதிவு வழிகாட்டி (22 பிப் 2026)",
+        "hi": "उम्मीदवार पंजीकरण मार्गदर्शिका (22 फरवरी 2026)"
+      },
+      "scope": {
+        "en": "Official NSDC candidate tutorial. Follow current Apprenticeship India portal requirements; registration is not selection or stipend approval. Actual playback/language not independently tested.",
+        "ta": "அரசு NSDC விண்ணப்பதாரர் வழிகாட்டி. Apprenticeship India நடப்பு விதிகளைப் பின்பற்றவும்; பதிவு தேர்வு/ஊக்கத்தொகை ஒப்புதல் அல்ல. வீடியோ இயக்கம்/மொழி தனியாகச் சோதிக்கவில்லை.",
+        "hi": "आधिकारिक NSDC उम्मीदवार मार्गदर्शिका। वर्तमान Apprenticeship India नियम जाँचें; पंजीकरण चयन या स्टाइपेंड स्वीकृति नहीं। वास्तविक प्लेबैक/भाषा स्वतंत्र रूप से जाँची नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ],
+      "coverage": "application-step"
+    }
+  ],
+  "pm-vishwakarma": [
+    {
+      "kind": "youtube",
+      "id": "eDbqRJLA7yA",
+      "language": "en",
+      "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+      "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
+      "title": {
+        "en": "Registration and verification process — English",
+        "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — ஆங்கிலம்",
+        "hi": "पंजीकरण और सत्यापन प्रक्रिया — अंग्रेज़ी"
+      },
+      "scope": {
+        "en": "Official 14-minute walkthrough of the CSC registration and verification process, in English. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
+        "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — ஆங்கிலம். தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — अंग्रेज़ी। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en"
+      ],
+      "coverage": "application-step"
+    },
+    {
+      "kind": "youtube",
+      "id": "09ddl_78gOE",
+      "language": "ta",
+      "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+      "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
+      "title": {
+        "en": "Registration and verification process — Tamil",
+        "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — தமிழ்",
+        "hi": "पंजीकरण और सत्यापन प्रक्रिया — तमिल"
+      },
+      "scope": {
+        "en": "Official 14-minute walkthrough of the CSC registration and verification process, in Tamil. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
+        "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — தமிழ். தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — तमिल। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "ta"
+      ],
+      "coverage": "application-step"
+    },
+    {
+      "kind": "youtube",
+      "id": "PAkbKoWP7EA",
+      "language": "hi",
+      "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+      "publisher": "PM Vishwakarma official channel (linked by Press Information Bureau)",
+      "title": {
+        "en": "Registration and verification process — Hindi",
+        "ta": "பதிவு மற்றும் சரிபார்ப்பு செயல்முறை — இந்தி",
+        "hi": "पंजीकरण और सत्यापन प्रक्रिया — हिंदी"
+      },
+      "scope": {
+        "en": "Official 14-minute walkthrough of the CSC registration and verification process, in Hindi. Check current CSC availability and guidance; video listing verified, playback not independently confirmed.",
+        "ta": "அரசு CSC பதிவு, சரிபார்ப்பு பற்றி 14 நிமிட வழிகாட்டி — இந்தி. தற்போதைய CSC நிலை, விதிகளை உறுதி செய்யவும்; வீடியோ பட்டியல் உறுதி, இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "CSC पंजीकरण और सत्यापन की सरकारी 14 मिनट मार्गदर्शिका — हिंदी। वर्तमान CSC उपलब्धता और नियम जाँचें; वीडियो सूची सत्यापित, स्वतंत्र प्लेबैक पुष्टि नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ],
+      "coverage": "application-step"
+    }
+  ],
+  "tn-career-study-circle": [
+    {
+      "kind": "youtube",
+      "id": "OM-hMp2dzeA",
+      "source": "https://www.youtube.com/channel/UCJG1RI6Uiv6NvBVDca8PzUA",
+      "publisher": "TN Career Services Employment · Government of Tamil Nadu",
+      "title": {
+        "en": "Register in the Virtual Learning Portal — official tutorial",
+        "ta": "மெய்நிகர் கற்றல் தளத்தில் பதிவு — அரசு காணொளி",
+        "hi": "वर्चुअल लर्निंग पोर्टल पंजीकरण — सरकारी वीडियो"
+      },
+      "scope": {
+        "en": "Official department channel, 23 Apr 2025. Shows registration, not guaranteed admission to a district class. Metadata verified; playback not independently confirmed.",
+        "ta": "அரசுத் துறை சேனல், 23 ஏப்ரல் 2025. பதிவு வழிகாட்டி; மாவட்ட வகுப்பு சேர்க்கை உறுதி அல்ல. காணொளி விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "सरकारी विभाग चैनल, 23 अप्रैल 2025। पंजीकरण मार्गदर्शिका, जिला कक्षा प्रवेश की गारंटी नहीं। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en"
+      ],
+      "coverage": "application-step"
+    }
+  ],
+  "pm-surya-ghar": [
+    {
+      "kind": "youtube",
+      "id": "ybAm15bn6ok",
+      "source": "https://www.youtube.com/channel/UClk55sdIRCrxHtJe17bicCg",
+      "publisher": "mnreindia · Ministry of New and Renewable Energy",
+      "title": {
+        "en": "Consumer application — 2025-02-16",
+        "ta": "நுகர்வோர் விண்ணப்பம் — 2025-02-16",
+        "hi": "उपभोक्ता आवेदन — 2025-02-16"
+      },
+      "scope": {
+        "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
+        "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en"
+      ],
+      "coverage": "application-step"
+    },
+    {
+      "kind": "youtube",
+      "id": "V8s0QiYYncg",
+      "source": "https://www.youtube.com/channel/UClk55sdIRCrxHtJe17bicCg",
+      "publisher": "mnreindia · Ministry of New and Renewable Energy",
+      "title": {
+        "en": "Submit installation details — 2025-02-18",
+        "ta": "நிறுவல் விவரங்களைச் சமர்ப்பிக்கவும் — 2025-02-18",
+        "hi": "स्थापना विवरण जमा — 2025-02-18"
+      },
+      "scope": {
+        "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
+        "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en"
+      ],
+      "coverage": "application-step"
+    },
+    {
+      "kind": "youtube",
+      "id": "xAOc5eP1mkA",
+      "source": "https://www.youtube.com/channel/UClk55sdIRCrxHtJe17bicCg",
+      "publisher": "mnreindia · Ministry of New and Renewable Energy",
+      "title": {
+        "en": "Redeem subsidy — 2025-02-16",
+        "ta": "மானியம் கோருவது — 2025-02-16",
+        "hi": "सब्सिडी दावा — 2025-02-16"
+      },
+      "scope": {
+        "en": "Original ministry walkthrough for this step. Fresh applications were paused on 18 December 2026; use current official rules and check your active case/slot. Metadata verified; playback not independently confirmed.",
+        "ta": "இந்தப் படிக்கான அசல் அமைச்சக வீடியோ. 18 டிசம்பர் 2026 புதிய விண்ணப்பம் நிறுத்தப்பட்டது; நடப்பு விதி மற்றும் இடம்/உங்கள் விண்ணப்பத்தை உறுதிசெய்யவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி இல்லை.",
+        "hi": "इस चरण का मूल मंत्रालय वीडियो। 18 दिसंबर 2026 नया आवेदन रुका; वर्तमान नियम व अपना सक्रिय आवेदन/स्लॉट जाँचें। मेटाडेटा सत्यापित; प्लेबैक स्वतंत्र रूप से अपुष्ट।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en"
+      ],
+      "coverage": "application-step"
+    }
+  ],
+  "pmay": [
+    {
+      "kind": "youtube",
+      "id": "7tPaQyig528",
+      "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+      "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
+      "title": {
+        "en": "BLC: construction on eligible own land — 2026-04-07",
+        "ta": "BLC: தகுதியான சொந்த நிலத்தில் கட்டுமானம் — 2026-04-07",
+        "hi": "BLC: पात्र अपनी भूमि पर निर्माण — 2026-04-07"
+      },
+      "scope": {
+        "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
+        "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
+        "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ],
+      "coverage": "application-step"
+    },
+    {
+      "kind": "youtube",
+      "id": "vGQynWezqoA",
+      "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+      "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
+      "title": {
+        "en": "AHP: eligible affordable-housing project purchase — 2026-07-16",
+        "ta": "AHP: தகுதியான மலிவு வீட்டுத் திட்டத்தில் வாங்குதல் — 2026-07-16",
+        "hi": "AHP: पात्र किफायती आवास परियोजना में खरीद — 2026-07-16"
+      },
+      "scope": {
+        "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
+        "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
+        "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ],
+      "coverage": "application-step"
+    },
+    {
+      "kind": "youtube",
+      "id": "LtQjfjZCgrY",
+      "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+      "publisher": "PMAY-Urban · Ministry of Housing and Urban Affairs",
+      "title": {
+        "en": "ISS: eligible home-loan interest subsidy — 2026-07-16",
+        "ta": "ISS: தகுதியான வீட்டுக் கடனுக்கு வட்டி மானியம் — 2026-07-16",
+        "hi": "ISS: पात्र आवास ऋण पर ब्याज सब्सिडी — 2026-07-16"
+      },
+      "scope": {
+        "en": "Original official application walkthrough for this component only. Choose the correct route; language may differ. Metadata verified, playback not independently confirmed.",
+        "ta": "இந்தப் பிரிவுக்கு மட்டும் அசல் அரசு விண்ணப்ப வீடியோ. சரியான பிரிவைத் தேர்வு செய்யவும்; மொழி மாறலாம். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
+        "hi": "केवल इस घटक के लिए मूल आधिकारिक आवेदन वीडियो। सही घटक चुनें; भाषा अलग हो सकती है। मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ],
+      "coverage": "application-step"
+    }
+  ],
+  "pm-employment-generation": [
+    {
+      "kind": "youtube",
+      "id": "7ngtHGNQvcM",
+      "source": "https://www.kvic.gov.in/kvicres/aboutkvic.php",
+      "publisher": "Khadi India · Khadi and Village Industries Commission (KVIC)",
+      "title": {
+        "en": "PMEGP individual online application walkthrough (2019)",
+        "ta": "PMEGP தனிநபர் ஆன்லைன் விண்ணப்ப வீடியோ (2019)",
+        "hi": "PMEGP व्यक्तिगत ऑनलाइन आवेदन वीडियो (2019)"
+      },
+      "scope": {
+        "en": "Original KVIC channel walkthrough from 2019. The form and subsidy rules may have changed; use the latest official portal and written instructions. Video metadata verified; playback not independently confirmed.",
+        "ta": "2019 அசல் KVIC வீடியோ. படிவமும் மானிய விதிகளும் மாறியிருக்கலாம்; நடப்பு அரசு தளம் மற்றும் எழுத்து வழிமுறையைப் பயன்படுத்தவும். வீடியோ விவரம் உறுதி; இயக்கம் தனியாக உறுதி செய்யப்படவில்லை.",
+        "hi": "2019 का मूल KVIC वीडियो। फॉर्म व सब्सिडी नियम बदल सकते हैं; नवीन आधिकारिक पोर्टल और लिखित निर्देश देखें। वीडियो मेटाडेटा सत्यापित, प्लेबैक स्वतंत्र रूप से सत्यापित नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "coverage": "application-step"
+    }
+  ],
+  "e-shram-registration": [
+    {
+      "kind": "youtube",
+      "id": "a0fE5dlaJVM",
+      "source": "https://www.youtube.com/channel/UCqj7BBWpocS3c7Xmv5XUTQg",
+      "publisher": "Ministry of Labour & Employment, Government of India",
+      "title": {
+        "en": "Steps to register on e-Shram One Stop Solution",
+        "ta": "e-Shram ஒருங்கிணைந்த தளத்தில் பதிவு செய்யும் படிகள்",
+        "hi": "ई-श्रम वन स्टॉप सॉल्यूशन पर पंजीकरण के चरण"
+      },
+      "scope": {
+        "en": "Official ministry registration steps for unorganised workers (March 2025). Check the current portal and CSC-assisted route if needed; registration is not benefit approval.",
+        "ta": "மார்ச் 2025 அரசு அமைப்புசாரா தொழிலாளர் பதிவுப் படிகள். நடப்பு அரசு தளத்தையும் தேவைப்பட்டால் CSC உதவி வழியையும் பாருங்கள்; பதிவு பலன் ஒப்புதல் அல்ல.",
+        "hi": "मार्च 2025 के असंगठित कामगार पंजीकरण के सरकारी चरण। वर्तमान पोर्टल और जरूरत होने पर CSC सहायता मार्ग देखें; पंजीकरण लाभ की मंजूरी नहीं है।"
+      },
+      "coverage": "application-step",
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable"
+    },
+    {
+      "kind": "youtube",
+      "id": "jU2NQviABB8",
+      "source": "https://www.youtube.com/channel/UCqj7BBWpocS3c7Xmv5XUTQg",
+      "publisher": "Ministry of Labour & Employment, Government of India",
+      "title": {
+        "en": "e-Shram registration and UAN short guide (August 2026)",
+        "ta": "e-Shram பதிவு மற்றும் UAN குறு வழிகாட்டி (ஆகஸ்ட் 2026)",
+        "hi": "ई-श्रम पंजीकरण और UAN संक्षिप्त मार्गदर्शन (अगस्त 2026)"
+      },
+      "scope": {
+        "en": "Official newer registration and UAN demonstration; follow the written steps and current rules. It does not approve any particular scheme.",
+        "ta": "புதிய அரசு பதிவு மற்றும் UAN வழிகாட்டி; நடப்பு விதிகளையும் எழுத்து வழிமுறைகளையும் பின்பற்றுங்கள். எந்தத் திட்டத்திற்கும் ஒப்புதல் அல்ல.",
+        "hi": "नया सरकारी पंजीकरण और UAN प्रदर्शन; लिखित चरण व वर्तमान नियम देखें। किसी विशेष योजना की मंजूरी नहीं है।"
+      },
+      "coverage": "application-step",
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en"
+      ]
+    }
+  ],
+  "scholarship-nsp": [
+    {
+      "kind": "mp4",
+      "url": "https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4",
+      "source": "https://egrantz.kerala.gov.in/",
+      "publisher": "Government of Kerala · e-Grantz",
+      "title": {
+        "en": "How to get your NSP One Time Registration (OTR) number",
+        "ta": "NSP ஒருமுறை பதிவெண்ணை (OTR) பெறுவது எப்படி",
+        "hi": "NSP एक बार पंजीकरण (OTR) नंबर कैसे प्राप्त करें"
+      },
+      "scope": {
+        "en": "Official registration tutorial; OTR is the first step, not the scholarship submission itself.",
+        "ta": "அரசு பதிவு வழிகாட்டி; OTR முதல் படி மட்டுமே. உதவித்தொகை விண்ணப்பத்தைத் தனியாகச் சமர்ப்பிக்க வேண்டும்.",
+        "hi": "आधिकारिक पंजीकरण वीडियो; OTR पहला चरण है, छात्रवृत्ति आवेदन अलग से करना होगा।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "http-range",
+      "coverage": "application-step"
+    }
+  ],
+  "national-apprenticeship-nats": [
+    {
+      "kind": "youtube",
+      "id": "JgLfMePA31Q",
+      "source": "https://nats.education.gov.in/help_video.php",
+      "publisher": "NATS 2.0 government portal-linked tutorial (Team Bharat)",
+      "title": {
+        "en": "Student registration on NATS 2.0 (Part 1)",
+        "ta": "NATS 2.0 மாணவர் பதிவு (பகுதி 1)",
+        "hi": "NATS 2.0 छात्र पंजीकरण (भाग 1)"
+      },
+      "scope": {
+        "en": "First part of student registration; not a complete registration or apprenticeship application. Follow the current official portal instructions for the remaining steps.",
+        "ta": "மாணவர் பதிவின் முதல் பகுதி; முழுப் பதிவோ பயிற்சி விண்ணப்பமோ அல்ல. மீதமுள்ள படிகளுக்கு நடப்பு அரசு தள வழிமுறைகளைப் பின்பற்றவும்.",
+        "hi": "छात्र पंजीकरण का पहला भाग; पूर्ण पंजीकरण या अप्रेंटिसशिप आवेदन नहीं। शेष चरणों के लिए वर्तमान आधिकारिक पोर्टल निर्देश देखें।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en"
+      ],
+      "coverage": "application-step"
+    },
+    {
+      "kind": "youtube",
+      "id": "5z8BXutpsSI",
+      "source": "https://nats.education.gov.in/student_register.php",
+      "publisher": "NATS 2.0 government portal-linked tutorial (Team Bharat)",
+      "title": {
+        "en": "Create APAAR ID using the ABC website",
+        "ta": "ABC தளத்தில் APAAR எண்ணை உருவாக்குதல்",
+        "hi": "ABC वेबसाइट पर APAAR आईडी बनाएँ"
+      },
+      "scope": {
+        "en": "Supporting registration requirement for the passed-out student route, not an apprenticeship application.",
+        "ta": "படிப்பை முடித்த மாணவர் பதிவிற்கான துணைப் படி; பயிற்சி விண்ணப்பம் அல்ல.",
+        "hi": "उत्तीर्ण छात्र पंजीकरण का सहायक चरण; अप्रेंटिसशिप आवेदन नहीं।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "en"
+      ],
+      "coverage": "related-prerequisite"
+    },
+    {
+      "kind": "youtube",
+      "id": "rPSltNCGT1c",
+      "source": "https://nats.education.gov.in/help_video.php",
+      "publisher": "NATS 2.0 government portal-linked tutorial (Team Bharat)",
+      "title": {
+        "en": "How to apply for an advertised apprenticeship in the student dashboard",
+        "ta": "மாணவர் டாஷ்போர்டில் பயிற்சி வேலைக்கு விண்ணப்பிப்பது எப்படி",
+        "hi": "छात्र डैशबोर्ड में विज्ञापित अप्रेंटिसशिप के लिए आवेदन कैसे करें"
+      },
+      "scope": {
+        "en": "NATS portal help video for applying to an advertisement after registration.",
+        "ta": "பதிவு செய்த பிறகு அறிவிக்கப்பட்ட பயிற்சிக்கு விண்ணப்பிக்கும் NATS வழிகாட்டி.",
+        "hi": "पंजीकरण के बाद विज्ञापन में आवेदन करने के लिए NATS पोर्टल का सहायक वीडियो।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "ar",
+        "bn",
+        "nl",
+        "en",
+        "fr",
+        "de",
+        "iw",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "ml",
+        "pl",
+        "pt",
+        "pa",
+        "ru",
+        "es",
+        "ta",
+        "te",
+        "uk"
+      ],
+      "coverage": "application-step"
+    }
+  ],
+  "pm-viksit-bharat-rozgar": [
+    {
+      "kind": "youtube",
+      "id": "w0wP4Aiw3IA",
+      "source": "https://www.youtube.com/channel/UClmVVcYuH0ZPm3qsPm1TQIg",
+      "publisher": "Employees’ Provident Fund Organisation (OFFICIAL EPFO)",
+      "title": {
+        "en": "Employer: register your establishment for PM-VBRY",
+        "ta": "நிறுவனம்: PM-VBRY திட்டத்தில் பதிவு செய்வது",
+        "hi": "नियोक्ता: PM-VBRY के लिए प्रतिष्ठान पंजीकरण"
+      },
+      "scope": {
+        "en": "Employer/HR registration on the official PM-VBRY portal, not an employee’s personal application. Registration is not approval of the incentive.",
+        "ta": "முதலாளர் அல்லது மனிதவளப் பிரிவு அரசு PM-VBRY தளத்தில் பதிவு செய்வது; பணியாளரின் தனி விண்ணப்பம் அல்ல. பதிவு ஊக்கத்தொகை ஒப்புதல் அல்ல.",
+        "hi": "आधिकारिक PM-VBRY पोर्टल पर नियोक्ता/HR का प्रतिष्ठान पंजीकरण, कर्मचारी का निजी आवेदन नहीं। पंजीकरण प्रोत्साहन की मंजूरी नहीं है।"
+      },
+      "coverage": "application-step",
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ]
+    },
+    {
+      "kind": "youtube",
+      "id": "EO-oUZep1Bg",
+      "source": "https://www.youtube.com/channel/UClmVVcYuH0ZPm3qsPm1TQIg",
+      "publisher": "Employees’ Provident Fund Organisation (OFFICIAL EPFO)",
+      "title": {
+        "en": "Employee Part A: UAN activation and required steps",
+        "ta": "பணியாளர் பகுதி A: UAN செயல்படுத்துதல் மற்றும் தேவையான படிகள்",
+        "hi": "कर्मचारी भाग A: UAN सक्रिय करना और आवश्यक चरण"
+      },
+      "scope": {
+        "en": "Employee Part A route: UAN generation, activation, authentication and financial-literacy course for the later instalment. Official records determine entitlement.",
+        "ta": "பணியாளர் பகுதி A: UAN உருவாக்குதல், செயல்படுத்துதல், உறுதிப்படுத்துதல் மற்றும் அடுத்த தவணைக்கான நிதி அறிவுக் கற்றல். அரசு பதிவுகள் தகுதியை நிர்ணயிக்கும்.",
+        "hi": "कर्मचारी भाग A: UAN बनाना, सक्रिय करना, प्रमाणीकरण और बाद की किस्त के लिए वित्तीय साक्षरता पाठ्यक्रम। आधिकारिक रिकॉर्ड पात्रता तय करेंगे।"
+      },
+      "coverage": "application-step",
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "hi"
+      ]
+    }
+  ],
+  "ayushman-bharat": [
+    {
+      "kind": "youtube",
+      "id": "Z0dY_dATErE",
+      "source": "https://ayushmanup.in/",
+      "publisher": "PMJAY-UP · State Health Agency (SACHIS)",
+      "title": {
+        "en": "How to create an Ayushman Card in the Ayushman App",
+        "ta": "Ayushman செயலியில் அட்டையை உருவாக்குவது எப்படி",
+        "hi": "आयुष्मान ऐप में आयुष्मान कार्ड कैसे बनाएं"
+      },
+      "scope": {
+        "en": "Official state health agency demonstration of the national app; check your own state and eligibility.",
+        "ta": "தேசிய செயலியைப் பயன்படுத்தும் உத்தரப் பிரதேச அரசு விளக்கம்; உங்கள் மாநிலம் மற்றும் தகுதியை உறுதி செய்யுங்கள்.",
+        "hi": "राष्ट्रीय ऐप का उत्तर प्रदेश राज्य स्वास्थ्य एजेंसी प्रदर्शन; अपने राज्य और पात्रता की जाँच करें।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "provider-playable",
+      "autoCaptionLanguages": [
+        "bn",
+        "en",
+        "hi"
+      ],
+      "coverage": "application-step"
+    }
+  ]
+};
+// Accessible official portal references; not counted as direct verified tutorial media.
+const OFFICIAL_APPLICATION_TUTORIAL_PAGES = {
+  "od-krishi-vidya": [
+    {
+      "kind": "page",
+      "url": "https://scholarship.odisha.gov.in/website/how-to-apply",
+      "source": "https://agri.odisha.gov.in/en/node/193535",
+      "publisher": "Odisha State Scholarship Portal – Government of Odisha",
+      "title": {
+        "en": "Official shared scholarship portal tutorial page",
+        "ta": "அரசு பொதுவான உதவித்தொகை தள வழிகாட்டிப் பக்கம்",
+        "hi": "आधिकारिक साझा छात्रवृत्ति पोर्टल ट्यूटोरियल पृष्ठ"
+      },
+      "scope": {
+        "en": "Official portal reference. The page could be reached but the individual scheme video and its playback were not independently verified. Use the written instructions below.",
+        "ta": "அரசு தளக் குறிப்பு. பக்கம் கிடைத்தாலும் தனித் திட்ட வீடியோவும் அதன் இயக்கமும் தனியாக உறுதி செய்யப்படவில்லை. கீழே உள்ள எழுத்து வழிமுறைகளைப் பின்பற்றுங்கள்.",
+        "hi": "आधिकारिक पोर्टल संदर्भ। पृष्ठ उपलब्ध था, पर अलग योजना वीडियो और उसका प्लेबैक स्वतंत्र रूप से सत्यापित नहीं हुआ। नीचे लिखित चरण देखें।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "directory-only",
+      "coverage": "directory-only"
+    }
+  ],
+  "pm-fasal-bima": [
+    {
+      "kind": "page",
+      "url": "https://pmfby.gov.in/lms/",
+      "source": "https://pmfby.gov.in/lms/",
+      "publisher": "Ministry of Agriculture & Farmers Welfare – official PMFBY LMS",
+      "title": {
+        "en": "Official farmer self-enrolment / mobile app tutorial courses",
+        "ta": "அரசு விவசாயி சுய பதிவு / கைபேசி செயலி வழிகாட்டிப் பாடங்கள்",
+        "hi": "सरकारी किसान स्वयं-नामांकन / मोबाइल ऐप ट्यूटोरियल पाठ्यक्रम"
+      },
+      "scope": {
+        "en": "Official portal reference. The page could be reached but the individual scheme video and its playback were not independently verified. Use the written instructions below.",
+        "ta": "அரசு தளக் குறிப்பு. பக்கம் கிடைத்தாலும் தனித் திட்ட வீடியோவும் அதன் இயக்கமும் தனியாக உறுதி செய்யப்படவில்லை. கீழே உள்ள எழுத்து வழிமுறைகளைப் பின்பற்றுங்கள்.",
+        "hi": "आधिकारिक पोर्टल संदर्भ। पृष्ठ उपलब्ध था, पर अलग योजना वीडियो और उसका प्लेबैक स्वतंत्र रूप से सत्यापित नहीं हुआ। नीचे लिखित चरण देखें।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "directory-only",
+      "coverage": "directory-only"
+    }
+  ],
+  "pm-matru-vandana": [
+    {
+      "kind": "page",
+      "url": "https://web.umang.gov.in/landing/scheme/detail/pmmvy.html",
+      "source": "https://web.umang.gov.in/landing/scheme/detail/pmmvy.html",
+      "publisher": "Government of India · UMANG / Ministry of Women & Child Development",
+      "title": {
+        "en": "Citizen Training Video (PMMVY)",
+        "ta": "PMMVY குடிமக்களுக்கான பயிற்சி வீடியோ",
+        "hi": "PMMVY नागरिक प्रशिक्षण वीडियो"
+      },
+      "scope": {
+        "en": "Official portal reference. The page could be reached but the individual scheme video and its playback were not independently verified. Use the written instructions below.",
+        "ta": "அரசு தளக் குறிப்பு. பக்கம் கிடைத்தாலும் தனித் திட்ட வீடியோவும் அதன் இயக்கமும் தனியாக உறுதி செய்யப்படவில்லை. கீழே உள்ள எழுத்து வழிமுறைகளைப் பின்பற்றுங்கள்.",
+        "hi": "आधिकारिक पोर्टल संदर्भ। पृष्ठ उपलब्ध था, पर अलग योजना वीडियो और उसका प्लेबैक स्वतंत्र रूप से सत्यापित नहीं हुआ। नीचे लिखित चरण देखें।"
+      },
+      "reviewedOn": "2026-12-31",
+      "mediaStatus": "directory-only",
+      "coverage": "directory-only"
+    }
+  ]
 };
 const APPLICATION_VIDEO_COPY = {
-    en:{title:'Official application videos',play:'▶ Load original video',close:'Close video',open:'Watch on original website',source:'Official source',loadNote:'The original provider will load only when you tap. Video language and interface may differ. Check the current rules on the official scheme website.',fail:'Video unavailable in this browser. Use the original website link.',page:'Open official video tutorial page',missing:'No verified official application video is available here yet. Follow the written steps and official website.'},
-    ta:{title:'அரசு விண்ணப்ப வீடியோக்கள்',play:'▶ அசல் வீடியோவைத் திறக்கவும்',close:'வீடியோவை மூடு',open:'அசல் இணையதளத்தில் பார்க்கவும்',source:'அரசு ஆதாரம்',loadNote:'நீங்கள் அழுத்திய பிறகே அசல் வீடியோ சேவை திறக்கும். வீடியோ மொழியும் இணையதளத் தோற்றமும் மாறலாம். தற்போதைய விதிகளை அரசு தளத்தில் உறுதிசெய்யுங்கள்.',fail:'இந்த உலாவியில் வீடியோ இயங்கவில்லை. அசல் இணையதள இணைப்பைப் பயன்படுத்தவும்.',page:'அரசு வீடியோ வழிகாட்டி பக்கத்தைத் திறக்கவும்',missing:'இன்னும் சரிபார்க்கப்பட்ட அரசு விண்ணப்ப வீடியோ இல்லை. எழுதப்பட்ட வழிமுறைகளையும் அரசு தளத்தையும் பயன்படுத்தவும்.'},
-    hi:{title:'आधिकारिक आवेदन वीडियो',play:'▶ मूल वीडियो खोलें',close:'वीडियो बंद करें',open:'मूल वेबसाइट पर देखें',source:'आधिकारिक स्रोत',loadNote:'टैप करने पर ही मूल वीडियो प्रदाता लोड होगा। वीडियो की भाषा और इंटरफ़ेस अलग हो सकते हैं। वर्तमान नियम आधिकारिक योजना वेबसाइट पर जाँचें।',fail:'इस ब्राउज़र में वीडियो उपलब्ध नहीं है। मूल वेबसाइट का लिंक इस्तेमाल करें।',page:'आधिकारिक वीडियो मार्गदर्शन पृष्ठ खोलें',missing:'अभी सत्यापित आधिकारिक आवेदन वीडियो उपलब्ध नहीं है। लिखित चरण और आधिकारिक वेबसाइट देखें।'}
+    en:{title:'Official application videos',play:'▶ Load original video',close:'Close video',open:'Watch on original website',source:'Official source',loadNote:'The original provider will load only when you tap. Video language and interface may differ. Check the current rules on the official scheme website.',fail:'Video unavailable in this browser. Use the original website link or follow the written or audio instructions.',page:'Open official video tutorial page',missing:'An official video tutorial is currently unavailable. Please follow the step-by-step written guide below or listen to the audio instructions.'},
+    ta:{title:'அரசு விண்ணப்ப வீடியோக்கள்',play:'▶ அசல் வீடியோவைத் திறக்கவும்',close:'வீடியோவை மூடு',open:'அசல் இணையதளத்தில் பார்க்கவும்',source:'அரசு ஆதாரம்',loadNote:'நீங்கள் அழுத்திய பிறகே அசல் வீடியோ சேவை திறக்கும். வீடியோ மொழியும் இணையதளத் தோற்றமும் மாறலாம். தற்போதைய விதிகளை அரசு தளத்தில் உறுதிசெய்யுங்கள்.',fail:'இந்த உலாவியில் வீடியோ இயங்கவில்லை. அசல் இணையதள இணைப்பு அல்லது எழுத்து, குரல் வழிமுறைகளைப் பயன்படுத்தவும்.',page:'அரசு வீடியோ வழிகாட்டி பக்கத்தைத் திறக்கவும்',missing:'தற்போது அதிகாரப்பூர்வ வீடியோ வழிகாட்டி கிடைக்கவில்லை. கீழே உள்ள படிப்படியான எழுத்து வழிமுறைகளைப் பின்பற்றுங்கள் அல்லது குரல் வழிமுறைகளைக் கேளுங்கள்.'},
+    hi:{title:'आधिकारिक आवेदन वीडियो',play:'▶ मूल वीडियो खोलें',close:'वीडियो बंद करें',open:'मूल वेबसाइट पर देखें',source:'आधिकारिक स्रोत',loadNote:'टैप करने पर ही मूल वीडियो प्रदाता लोड होगा। वीडियो की भाषा और इंटरफ़ेस अलग हो सकते हैं। वर्तमान नियम आधिकारिक योजना वेबसाइट पर जाँचें।',fail:'इस ब्राउज़र में वीडियो उपलब्ध नहीं है। मूल वेबसाइट का लिंक या लिखित अथवा ऑडियो निर्देश इस्तेमाल करें।',page:'आधिकारिक वीडियो मार्गदर्शन पृष्ठ खोलें',missing:'फ़िलहाल कोई आधिकारिक वीडियो ट्यूटोरियल उपलब्ध नहीं है। कृपया नीचे दिए गए चरणबद्ध लिखित निर्देशों का पालन करें या ऑडियो निर्देश सुनें।'}
 };
 let activeApplicationVideo = null;
 function stopApplicationVideo() {
     const player = activeApplicationVideo;
     activeApplicationVideo = null;
     player?.pause();
+}
+function itemsHaveDirectVideo(scheme){return !!OFFICIAL_APPLICATION_VIDEOS[scheme.id]?.length;}
+function itemsHaveSchemeTutorial(scheme){return (OFFICIAL_APPLICATION_VIDEOS[scheme.id]||[]).some(v=>v.coverage!=='related-prerequisite');}
+function speakApplicationGuidance(scheme,steps,lang,onComplete=null) {
+    const notices=itemsHaveSchemeTutorial(scheme)?[]:[(APPLICATION_VIDEO_COPY[lang]||APPLICATION_VIDEO_COPY.en).missing];
+    speakDocumentGuidance([...notices,...steps],lang,onComplete);
 }
 function makeApplicationVideo(scheme, guide, lang) {
     const copy = APPLICATION_VIDEO_COPY[lang] || APPLICATION_VIDEO_COPY.en;
@@ -2702,13 +3156,27 @@ function makeApplicationVideo(scheme, guide, lang) {
     if (!items?.length) {
         // No false player or repetitive material for unverified schemes.
         const note = document.createElement('p'); note.className = 'application-video-missing';
-        note.textContent = copy.missing; return note;
+        note.textContent = copy.missing;
+        const pages=OFFICIAL_APPLICATION_TUTORIAL_PAGES[scheme.id]||[];
+        if(!pages.length)return note;
+        const fallback=document.createElement('section');fallback.className='application-video-fallback';fallback.appendChild(note);
+        for(const item of pages){
+            const link=document.createElement('a');link.className='official-tutorial-directory';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+            link.textContent=item.title[lang]||item.title.en;
+            const limitation=document.createElement('p');limitation.className='application-video-note';limitation.textContent=item.scope[lang]||item.scope.en;
+            fallback.append(link,limitation);
+        }
+        return fallback;
     }
     const wrapper = document.createElement('section');
     wrapper.className = 'application-video-guide';
     wrapper.dataset.schemeId = scheme.id;
     wrapper.setAttribute('aria-label',copy.title);
     const heading = document.createElement('h5'); heading.textContent = copy.title;
+    if(!itemsHaveSchemeTutorial(scheme)){
+        const missing=document.createElement('p');missing.className='application-video-missing';missing.textContent=copy.missing;wrapper.appendChild(missing);
+        heading.textContent=({en:'Related official prerequisite tutorial',ta:'தொடர்புடைய அரசு முன்நிபந்தனை வழிகாட்டி',hi:'संबंधित आधिकारिक पूर्व-शर्त मार्गदर्शिका'}[lang]||'Related official prerequisite tutorial');
+    }
     wrapper.append(heading);
     const externalLink = (label,url,cls) => {
         const a = document.createElement('a'); a.className = cls; a.href = url;
@@ -2719,11 +3187,19 @@ function makeApplicationVideo(scheme, guide, lang) {
         const entry = document.createElement('article'); entry.className = 'official-video-entry';
         const title = document.createElement('h6'); title.textContent = item.title[lang] || item.title.en;
         const publisher = document.createElement('p'); publisher.className = 'official-video-publisher'; publisher.textContent = item.publisher;
+        const language=document.createElement('p');language.className='application-video-note application-video-language';
+        const videoLanguageNames={en:{en:'English',ta:'Tamil',hi:'Hindi',ml:'Malayalam',or:'Odia',kn:'Kannada',te:'Telugu',mr:'Marathi',bn:'Bengali',gu:'Gujarati'},ta:{en:'ஆங்கிலம்',ta:'தமிழ்',hi:'இந்தி',ml:'மலையாளம்',or:'ஒடியா',kn:'கன்னடம்',te:'தெலுங்கு',mr:'மராத்தி',bn:'வங்காளம்',gu:'குஜராத்தி'},hi:{en:'अंग्रेज़ी',ta:'तमिल',hi:'हिंदी',ml:'मलयालम',or:'ओड़िया',kn:'कन्नड़',te:'तेलुगु',mr:'मराठी',bn:'बंगाली',gu:'गुजराती'}};
+        const languageCopy={en:['Video language: ','Spoken language not independently verified.'],ta:['வீடியோ மொழி: ','பேசும் மொழி தனியாக உறுதி செய்யப்படவில்லை.'],hi:['वीडियो की भाषा: ','बोली जाने वाली भाषा स्वतंत्र रूप से सत्यापित नहीं है।']}[lang]||['Video language: ','Spoken language not independently verified.'];
+        language.textContent=item.language&&videoLanguageNames[lang]?.[item.language]?languageCopy[0]+videoLanguageNames[lang][item.language]:languageCopy[1];
+        const caps=(item.autoCaptionLanguages||[]).map(code=>videoLanguageNames[lang]?.[code]||code);
+        if(caps.length)language.textContent+=' '+({en:'Auto-caption tracks: ',ta:'தானியங்கி வசனங்கள்: ',hi:'स्वचालित कैप्शन: '}[lang]||'Auto-caption tracks: ')+caps.join(', ')+'.';
+        const review=document.createElement('p');review.className='application-video-note application-video-review';
+        review.textContent=item.mediaStatus==='provider-playable'?({en:'Original provider reports playable; device playback not independently verified (31 Dec 2026).',ta:'அசல் தளம் இயக்க இயலும் எனத் தெரிவிக்கிறது; சாதனத்தில் இயக்கம் தனியாக உறுதி இல்லை (31 டிசம்பர் 2026).',hi:'मूल प्रदाता प्लेबैक उपलब्ध बताता है; डिवाइस पर स्वतंत्र पुष्टि नहीं (31 दिसंबर 2026)।'}[lang]):({en:'Original media response verified; device playback not independently verified (31 Dec 2026).',ta:'அசல் ஊடக இணைப்பு உறுதி; சாதன இயக்கம் தனியாக உறுதி இல்லை (31 டிசம்பர் 2026).',hi:'मूल मीडिया लिंक सत्यापित; डिवाइस पर प्लेबैक की स्वतंत्र पुष्टि नहीं (31 दिसंबर 2026)।'}[lang]);
         const scope = document.createElement('p'); scope.className = 'application-video-note'; scope.textContent = item.scope[lang] || item.scope.en;
         const url = item.kind === 'youtube' ? 'https://www.youtube.com/watch?v=' + item.id : item.url;
         const media = document.createElement('div'); media.className = 'official-video-player';
         const state = document.createElement('p'); state.className = 'application-video-state'; state.setAttribute('role','status');
-        entry.append(title,publisher,scope);
+        entry.append(title,publisher,language,scope,review);
         if (item.kind !== 'page') {
             const play = guideAudioButton(copy.play, copy.play, 'application-video-play', () => {
                 if (activeApplicationVideo === controller) { stopApplicationVideo(); return; }
@@ -2825,7 +3301,7 @@ function renderGuideContent(scheme, result, profile, lang) {
     listening.className = 'scheme-listen-btn';
     listening.textContent = (GUIDE_AUDIO_COPY[lang] || GUIDE_AUDIO_COPY.en).steps;
     listening.classList.add('application-listen-all');
-    listening.onclick = () => speakGuideSequence(apply, lang);
+    listening.onclick = () => speakApplicationGuidance(scheme, apply, lang);
     const docContainer = document.getElementById('guide-doc-list');
     docContainer.replaceChildren(makeDocumentChecklist(docs, scheme, lang, documentReviewable(data,lang), senior ? 'senior' : 'base'));
     const docSource = makeDocumentSource(data, lang);
@@ -2835,7 +3311,8 @@ function renderGuideContent(scheme, result, profile, lang) {
     if (docSource) docContainer.appendChild(docSource);
     const website = makeSchemeWebsiteLink(scheme, lang, scheme.officialUrl, result);
     const videoGuide = makeApplicationVideo(scheme, data, lang);
-    how.replaceChildren(listening, makeSpokenSteps(apply, lang), ...(videoGuide ? [videoGuide] : []), ...(website && website.href !== source.href ? [website] : []), source);
+    const missingVideo=!itemsHaveSchemeTutorial(scheme);
+    how.replaceChildren(...(missingVideo?[videoGuide]:[]),listening, makeSpokenSteps(apply, lang), ...(videoGuide&&!missingVideo ? [videoGuide] : []), ...(website && website.href !== source.href ? [website] : []), source);
     const statusSource = makeStatusSource(scheme, lang);
     if (statusSource) how.appendChild(statusSource);
     setupGuideStages(lang);
@@ -2951,12 +3428,13 @@ function addChatbotMessage(text, sender, readAloud = true, grounded = null) {
 // Use the exact bundled Tamil notice and every available document clip.
  // If a device lacks a Tamil voice and an item has no recording, say so visually
  // after the available sequence rather than substituting a different document.
-function speakDocumentGuidance(items,lang){
+function speakDocumentGuidance(items,lang,onComplete=null){
     if(lang==='ta'&&!findVoiceForLang(lang)){
         const available=items.filter(item=>typeof TAMIL_PROMPT_AUDIO!=='undefined'&&TAMIL_PROMPT_AUDIO[item.trim()]);
-        if(available.length){speakGuideSequence(available,lang,()=>{if(available.length!==items.length)showPlaybackStatus('noVoice',lang);});return;}
+        if(available.length){speakGuideSequence(available,lang,()=>{const partial=available.length!==items.length;if(partial)showPlaybackStatus('noVoice',lang);onComplete?.(partial);});return;}
     }
-    speakGuideSequence(items,lang);
+    if(!findVoiceForLang(lang)){stopSpeech();showPlaybackStatus('noVoice',lang);onComplete?.(true);return;}
+    speakGuideSequence(items,lang,()=>onComplete?.(false));
 }
 function readGroundedReply(text,lang,grounded) {
     // On devices without Tamil TTS, use the existing scheme-specific recordings

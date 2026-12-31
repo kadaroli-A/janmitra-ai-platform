@@ -252,8 +252,23 @@ function openSchemeEligibilityCheck(scheme,lang,trigger) {
         for(const [label,items,tag] of [[labels.documents,facts.docs,'ul'],[labels.apply,facts.apply,'ol']]){
             const h=document.createElement('h3');h.textContent=label;const list=document.createElement(tag);
             for(const item of items){const li=document.createElement('li');li.textContent=item;list.appendChild(li);}
-            body.append(h,list);
-            if(tag==='ul'){const note=document.createElement('p');note.className='guide-helper';note.textContent=documentEvidenceText(facts.data,lang);body.appendChild(note);}
+            body.appendChild(h);
+            if(tag==='ol'){
+                const video=makeApplicationVideo(scheme,facts.data,lang);
+                const missingVideo=!itemsHaveSchemeTutorial(scheme);
+                if(missingVideo)body.appendChild(video);
+                const listenCopy=(GUIDE_AUDIO_COPY[lang]||GUIDE_AUDIO_COPY.en).steps;
+                body.appendChild(guideAudioButton(listenCopy,listenCopy,'scheme-check-application-listen',()=>{playback.textContent='';
+                    const availableRecorded=lang==='ta'&&typeof TAMIL_PROMPT_AUDIO!=='undefined'&&(!itemsHaveSchemeTutorial(scheme)||items.some(t=>TAMIL_PROMPT_AUDIO[t.trim()]));
+                    if(!findVoiceForLang(lang)&&!availableRecorded){stopSpeech();stop.hidden=true;playback.textContent=copy.voiceUnavailable;return;}
+                    stop.hidden=false;speakApplicationGuidance(scheme,items,lang,partial=>{if(current()){stop.hidden=true;if(partial)playback.textContent=copy.voiceSummary;}});
+                }));
+                body.appendChild(list);
+                if(video&&!missingVideo)body.appendChild(video);
+            } else {
+                body.appendChild(list);
+                const note=document.createElement('p');note.className='guide-helper';note.textContent=documentEvidenceText(facts.data,lang);body.appendChild(note);
+            }
         }
         const website=makeSchemeWebsiteLink(scheme,lang,facts.website,result);if(website)body.appendChild(website);
         if(facts.data){const source=makeDocumentSource(facts.data,lang);if(source)body.appendChild(source);}

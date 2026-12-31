@@ -6,7 +6,6 @@ from voice_smoke import setup, enter_intake
 
 BASE=os.environ['JANMITRA_TEST_URL']
 NSP='https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4'
-YOUTUBE='https://www.youtube-nocookie.com/embed/gjPkUF23UTg'
 SOURCES={
     'kl-sthree-suraksha':'https://www.youtube.com/watch?v=PeaHBjklQGg',
     'od-cm-kisan':'https://www.youtube.com/watch?v=23OLHZ7yFtg',
@@ -14,20 +13,14 @@ SOURCES={
     'tn-career-study-circle':'https://www.youtube.com/watch?v=OM-hMp2dzeA',
     'scholarship-nsp':NSP,
     'national-apprenticeship-nats':'https://www.youtube.com/watch?v=JgLfMePA31Q',
-    'pm-viksit-bharat-rozgar':'https://www.youtube.com/watch?v=0UAmEicjt9E',
+    'pm-viksit-bharat-rozgar':'https://www.youtube.com/watch?v=w0wP4Aiw3IA',
     'ayushman-bharat':'https://www.youtube.com/watch?v=Z0dY_dATErE',
-    'pm-kisan':'https://www.youtube.com/watch?v=tZwNxI36kU4',
-    'tn-first-graduate':'https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx',
-    'pm-matru-vandana':'https://web.umang.gov.in/landing/scheme/detail/pmmvy.html',
-    'e-shram-registration':'https://www.youtube.com/watch?v=xiFIAkMycC4',
+    'e-shram-registration':'https://www.youtube.com/watch?v=a0fE5dlaJVM',
     'pmay':'https://www.youtube.com/watch?v=7tPaQyig528',
     'pm-surya-ghar':'https://www.youtube.com/watch?v=ybAm15bn6ok',
     'pm-employment-generation':'https://www.youtube.com/watch?v=7ngtHGNQvcM',
     'pm-vishwakarma':'https://www.youtube.com/watch?v=eDbqRJLA7yA',
-    'pm-fasal-bima':'https://pmfby.gov.in/lms/',
     'national-apprenticeship-naps2':'https://www.youtube.com/watch?v=0dt82kfvbQ4',
-    'ujjwala':'https://www.youtube.com/watch?v=k0pJ3Nf-Pl8',
-    'od-krishi-vidya':'https://scholarship.odisha.gov.in/website/how-to-apply',
 }
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('JANMITRA_TEST_CHROMIUM'),args=['--no-sandbox','--disable-gpu'])
@@ -83,10 +76,8 @@ with sync_playwright() as p:
         unchanged=state.evaluate("(state)=>{const before=state.textContent;window.oldJanmitraVideo.dispatchEvent(new Event('error'));return before===state.textContent;}")
         assert unchanged
 
-        player.locator('.application-video-play').nth(1).click()
-        assert player.locator('video').count()==0
-        assert player.locator('iframe').get_attribute('src')==YOUTUBE
-        assert player.locator('iframe').get_attribute('title')
+        assert player.locator('a.application-official-video').count()==1
+        assert player.locator('video').count()==1
         page.locator('#guide-stage-nav button').nth(1).click()
         assert player.locator('iframe, video').count()==0
         assert page.evaluate('activeApplicationVideo===null')
@@ -121,6 +112,7 @@ with sync_playwright() as p:
         assert page.evaluate("makeApplicationVideo(VERIFIED_SCHEMES['vetri-laptop'],SCHEME_GUIDES['vetri-laptop'],currentLang).className==='application-video-missing'")
         page.goto(BASE,wait_until='domcontentloaded')
         page.locator('#lang-card-'+lang).click()
+        if lang=='ta':page.locator('#tamil-voice-tone').select_option('b')
         page.locator('#home-official-scheme > details > summary').click()
         catalog=page.locator('#local-scheme-catalog')
         catalog.get_by_role('searchbox').fill('National Scholarship Portal')
@@ -131,8 +123,8 @@ with sync_playwright() as p:
         page.wait_for_function("document.querySelector('.catalog-card details.catalog-application-guide[open]')")
         player=card.locator('.application-video-guide')
         assert player.locator('a.application-official-video').first.get_attribute('href')==NSP
-        player.locator('.application-video-play').nth(1).click()
-        assert player.locator('iframe').get_attribute('src')==YOUTUBE
+        player.locator('.application-video-play').first.click()
+        assert player.locator('video').get_attribute('src')==NSP
         detail.locator('summary').click()
         page.wait_for_function("activeApplicationVideo===null")
         assert player.locator('iframe,video').count()==0
@@ -191,7 +183,27 @@ with sync_playwright() as p:
         card.locator('details.catalog-application-guide summary').click()
         assert card.locator('.application-video-missing').is_visible()
         assert card.locator('.application-video-guide,video,iframe').count()==0
+        expected=page.evaluate("APPLICATION_VIDEO_COPY[currentLang].missing")
+        assert card.locator('.application-video-missing').inner_text()==expected
+        assert card.locator('.catalog-application-listen').is_visible()
+        assert card.locator('.application-video-missing').evaluate("(p)=>Boolean(p.compareDocumentPosition(p.parentElement.querySelector('ol'))&Node.DOCUMENT_POSITION_FOLLOWING)")
         assert len(requests)==before
+        card.locator('.catalog-application-listen').click()
+        if lang=='ta':
+            page.wait_for_function("currentAudio?.src.includes('/ta-b/official-video-unavailable.mp3') && currentAudio.currentTime>0.1 && !currentAudio.paused",timeout=15000)
+        else:
+            page.wait_for_function("testSpoken.some(x=>x.lang==="+repr('en-IN' if lang=='en' else 'hi-IN')+" && x.text.includes("+repr('An official video tutorial' if lang=='en' else 'आधिकारिक वीडियो ट्यूटोरियल')+"))")
+        page.evaluate("stopSpeech()")
+        card.locator('.scheme-specific-check-button').click()
+        dlg=page.locator('#scheme-specific-check[open]')
+        assert dlg.locator('.application-video-missing').inner_text()==expected
+        assert dlg.locator('.scheme-check-application-listen').is_visible()
+        dlg.locator('.scheme-check-close').click()
+        # All 174 scheme records have a localized no-video message or a genuine
+        # source registry; collection references are not direct media players.
+        audited=page.evaluate("""()=>Object.values(VERIFIED_SCHEMES).map(s=>{const p=makeApplicationVideo(s,SCHEME_GUIDES[s.id],currentLang);const has=itemsHaveSchemeTutorial(s);const missing=p.classList.contains('application-video-missing')||!!p.querySelector('.application-video-missing');return {id:s.id,has,missing,media:p.querySelectorAll('video,iframe').length};})""")
+        assert len(audited)==174 and sum(r['has'] for r in audited)==13 and sum(r['missing'] for r in audited)==161
+        assert all(r['missing']==(not r['has']) and not r['media'] for r in audited)
         page.close()
-        print(f'PASS {lang}: NSP source MP4 + YouTube routing; fourteen source mappings including localized official PM Vishwakarma, no invented video, opt-in media, mobile order and navigation cleanup')
+        print(f'PASS {lang}: all 174 video/fallback routes, original NSP MP4 and official YouTube routing, localized notices, opt-in media and no fabricated tutorial')
     browser.close()

@@ -23,3 +23,21 @@ test('source audit keeps sensitive scheme browse-only and corrects conflicting s
   assert.equal(a.rows.find(r=>r.id==='kl-kasp').screenable,false);
   for(const id of ['pmjdy','tn-janani-suraksha','tn-muthulakshmi-maternity'])assert.equal(a.rows.find(r=>r.id===id).documentEvidence,'partial');
 });
+
+test('video audit has a unique reviewed outcome for all 174 entries and reconciles live registry coverage',()=>{
+ const report=require('../audits/official-video-2026-12-31.json');
+ assert.equal(report.rows.length,174);
+ assert.equal(new Set(report.rows.map(r=>r.id)).size,174);
+ assert.equal(a.schemesWithOfficialVideoSource,14);
+ assert.equal(a.schemesWithSchemeSpecificTutorial,13);
+ assert.equal(a.schemesUsingVideoFallback,161);
+ assert.equal(a.schemesWithOfficialTutorialPageOnly,3);
+ assert.equal(report.summary.schemesWithApplicationOrRegistrationTutorial,a.schemesWithSchemeSpecificTutorial);
+ for(const row of report.rows){
+  const current=a.rows.find(r=>r.id===row.id);
+  assert.ok(current,row.id);
+  assert.deepEqual(row.directTutorials.map(v=>v.url),Array.from(current.officialVideoLinks,v=>v.url),row.id);
+  assert.equal(row.classification==='application/registration tutorial',current.schemeSpecificVideo,row.id);
+  assert.ok(row.primarySources.length,row.id);
+ }
+});

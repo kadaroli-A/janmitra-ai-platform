@@ -387,6 +387,14 @@ function localSchemeAnswer(query,lang) {
         const videos=OFFICIAL_APPLICATION_VIDEOS[scheme.id]||[];
         lastGroundedAnswer.links=videos.map(v=>({label:v.title[lang]||v.title.en,url:v.kind==='youtube'?'https://www.youtube.com/watch?v='+v.id:v.url}));
         body=videos.length?videos.map(v=>'• '+(v.title[lang]||v.title.en)+'\n'+(v.scope[lang]||v.scope.en)+'\n'+v.publisher).join('\n\n'):(APPLICATION_VIDEO_COPY[lang]||APPLICATION_VIDEO_COPY.en).missing;
+        if(!itemsHaveSchemeTutorial(scheme)){
+            const steps=facts.apply||[];
+            if(videos.length)body=(APPLICATION_VIDEO_COPY[lang]||APPLICATION_VIDEO_COPY.en).missing+'\n\n'+body;
+            body+='\n\n'+resultCopy(lang).apply+':\n'+steps.map((x,i)=>(i+1)+'. '+x).join('\n');
+            lastGroundedAnswer.audioItems=[(APPLICATION_VIDEO_COPY[lang]||APPLICATION_VIDEO_COPY.en).missing,...steps];
+            lastGroundedAnswer.documentAudio=true;
+            lastGroundedAnswer.links=[...lastGroundedAnswer.links,...(OFFICIAL_APPLICATION_TUTORIAL_PAGES[scheme.id]||[]).map(v=>({label:v.title[lang]||v.title.en,url:v.url}))];
+        }
     }
     else if(intent==='benefit')body=chatText(lang,'Benefit / amount:','பலன் / தொகை:','लाभ / राशि:')+'\n'+(scheme.description[lang]||scheme.description.en);
     else if(/[?？]$/.test(query.trim())&&!/what is|tell me about|about|explain|enna|பற்றி|क्या है|बताइए/iu.test(query))body=chatText(lang,'I do not have a verified answer to that specific question. Ask about the scheme’s benefits, eligibility, documents, application process or official source.','இந்தக் குறிப்பிட்ட கேள்விக்கு உறுதிப்படுத்தப்பட்ட பதில் இல்லை. திட்டப் பலன், தகுதி, ஆவணங்கள், விண்ணப்ப முறை அல்லது அரசு ஆதாரம் பற்றி கேளுங்கள்.','इस विशेष प्रश्न का सत्यापित उत्तर नहीं है। लाभ, पात्रता, दस्तावेज़, आवेदन प्रक्रिया या आधिकारिक स्रोत के बारे में पूछें।');

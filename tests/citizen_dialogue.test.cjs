@@ -165,8 +165,9 @@ test('ordinary question families return distinct grounded answers and context',(
     const both=h.ask('documents and how to apply');
     assert.match(both,/Documents to prepare/);assert.match(both,/How to apply/);
     assert.match(h.ask('official website?'),/Use the official link below/);
-    assert.match(h.ask('video?'),/face e-KYC/);
-    assert.match(h.data().links[0].url,/tZwNxI36kU4/);
+    assert.match(h.ask('video?'),/An official video tutorial is currently unavailable/);
+    assert.match(h.ask('video?'),/How to apply/);
+    assert.equal(h.data().links.length,0);
     assert.match(h.ask('application fee?'),/fee is not separately verified/);
     assert.match(h.ask('payment date?'),/Individual payment dates/);
     assert.match(h.ask('age limit?'),/age limit|Age:/);
@@ -182,7 +183,7 @@ test('ordinary question families return distinct grounded answers and context',(
     assert.equal(h.data().links.length,3);
     assert.match(h.data().links[0].url,/ybAm15bn6ok/);
     h.ask('Vetri Laptop');
-    assert.match(h.ask('video?'),/No verified official application video/);
+    assert.match(h.ask('video?'),/An official video tutorial is currently unavailable/);
     assert.equal(h.data().links.length,0);
 });
 
@@ -212,10 +213,10 @@ test('Tamil Tanglish and Hindi questions cover distinct intents, no fake videos'
     const h=harness();
     h.ask('PM-KISAN','ta');
     assert.match(h.ask('evlo kedaikum?','ta'),/பலன் \/ தொகை/);
-    assert.match(h.ask('வீடியோ','ta'),/e-KYC/);
+    assert.match(h.ask('வீடியோ','ta'),/தற்போது அதிகாரப்பூர்வ வீடியோ வழிகாட்டி கிடைக்கவில்லை/);
     assert.match(h.ask('இணையதளம்','ta'),/அரசு இணைப்பில்/);
     h.ask('PM-KISAN','hi');
-    assert.match(h.ask('वीडियो','hi'),/e-KYC/);
+    assert.match(h.ask('वीडियो','hi'),/आधिकारिक वीडियो ट्यूटोरियल उपलब्ध नहीं है/);
     assert.match(h.ask('आय सीमा','hi'),/आय सीमा/);
     assert.match(h.ask('जनमित्र क्या है','hi'),/आवाज़-प्रथम/);
 });

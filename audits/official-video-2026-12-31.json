@@ -1,0 +1,4035 @@
+{
+  "summary": {
+    "reviewDate": "2026-12-31",
+    "schemes": 174,
+    "previousSchemeMappings": 20,
+    "previousTutorialEntries": 32,
+    "previousUnmappedSchemesTargetedSearch": 154,
+    "searchBatches": 39,
+    "distinctPrimaryAndGuideUrlsAttempted": 161,
+    "schemesWithDirectMedia": 14,
+    "schemesWithApplicationOrRegistrationTutorial": 13,
+    "schemesWithRelatedPrerequisiteOnly": 1,
+    "officialPortalReferenceOnly": 3,
+    "schemesWithWrittenAudioFallback": 161,
+    "activeDirectMediaItems": 26,
+    "existingYouTubeMetadataChecks": 26,
+    "actualPhysicalDevicePlayback": "not independently verified",
+    "paidModelCalls": 0,
+    "successfulHttpResponses": 74,
+    "unsuccessfulSourceAttempts": 87,
+    "remoteMP4BrowserPlayback": "Not confirmed: Chromium headless reported media format error despite valid HTTP206 MP4 response. Original link remains, written/audio fallback available."
+  },
+  "notes": [
+    "No absence claim beyond sources reviewed. HTTP successes do not establish media availability; 503 may be transient. Search index and provider-reported playable/embeddable do not guarantee actual phone/browser playback.",
+    "New exact EPFO and e-Shram replacements verified on original ministry channels. PM-KISAN/Ujjwala promotional clips and generic Aadhaar-seeding awareness removed. NATS Part 2 and old e-Shram assisted tutorial explicitly unavailable (oEmbed 404/player error), not integrated.",
+    "MNRE old gallery 404 replaced with exact official channel; current government listing: https://mnre.gov.in/ministry/our-division/details/solar-QjM4ETMtQWa?persona=Industry+%2F+Developer. KVIC source now direct official https://www.kvic.gov.in/kvicres/aboutkvic.php. TN Career channel named by official Labour policy note, https://www.labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2024_25.pdf#page=140.",
+    "TNeGA REV-104 directory indexed but repeated HTTP503; PMEGP old tutorial directory HTTP503. Odisha scholarship, PMFBY LMS and UMANG PMMVY are reachable portal references without independently verified direct video. They are not counted as direct video.",
+    "Spoken language is asserted only where publisher or actual original-track metadata confirms it; separately record provider-reported autocaption tracks. The applications remain governed by current official rules, not video instructions.",
+    "Actual cloud Chromium playback attempt for the NSP OTR MP4 ended with MEDIA_ELEMENT_ERROR: Format error (readyState 0). The original direct official URL remains available and the player has a visible failure message and original-link fallback. Do not claim successful playback."
+  ],
+  "rows": [
+    {
+      "id": "tn-uyegp",
+      "name": "Unemployed Youth Employment Generation Programme (UYEGP)",
+      "primarySources": [
+        {
+          "url": "https://msmeonline.tn.gov.in/uyegp/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tg-mahalaxmi-bus",
+      "name": "Mahalaxmi free bus travel (Telangana)",
+      "primarySources": [
+        {
+          "url": "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "ka-shakti",
+      "name": "Shakti free bus travel (Karnataka)",
+      "primarySources": [
+        {
+          "url": "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/SSSNAR000324.pdf",
+          "http": 200,
+          "contentType": "application/pdf",
+          "accessNote": "Non-HTML or unreadable; no video playback established"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+          "http": 200,
+          "contentType": "application/pdf",
+          "accessNote": "Non-HTML or unreadable; no video playback established"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "od-subhadra",
+      "name": "SUBHADRA (Odisha)",
+      "primarySources": [
+        {
+          "url": "https://wcd.odisha.gov.in/en/node/184943",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "wb-kanyashree",
+      "name": "Kanyashree Prakalpa (K1/K2)",
+      "primarySources": [
+        {
+          "url": "https://kanyashree.wb.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "od-cm-kisan",
+      "name": "CM-KISAN (Odisha)",
+      "primarySources": [
+        {
+          "url": "https://cmkisan.odisha.gov.in/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=23OLHZ7yFtg",
+          "title": "CM Kisan Portal registration tutorial",
+          "source": "https://agri.odisha.gov.in/en/media-gallery/video-gallery?page=1",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=23OLHZ7yFtg",
+          "title": "CM Kisan Portal registration tutorial",
+          "source": "https://agri.odisha.gov.in/en/media-gallery/video-gallery?page=1",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "od-krishi-vidya",
+      "name": "Krishi Vidya Nidhi Scholarship (Odisha)",
+      "primarySources": [
+        {
+          "url": "https://agri.odisha.gov.in/en/schemes-agriculture/agriculture/cm-kisan",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "official portal reference only; written/audio fallback",
+      "originalEntries": [
+        {
+          "url": "https://scholarship.odisha.gov.in/website/how-to-apply",
+          "title": "Official shared scholarship portal tutorial page",
+          "source": "https://agri.odisha.gov.in/en/node/193535",
+          "kind": "page",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "not established",
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [],
+      "directoryReferences": [
+        {
+          "url": "https://scholarship.odisha.gov.in/website/how-to-apply",
+          "title": "Official shared scholarship portal tutorial page",
+          "mediaStatus": "directory-only"
+        }
+      ]
+    },
+    {
+      "id": "kl-kasp",
+      "name": "Karunya Arogya Suraksha Padhathi (KASP)",
+      "primarySources": [
+        {
+          "url": "https://sha.kerala.gov.in/?lang=en",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://sha.kerala.gov.in/?page_id=1129",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "vetri-laptop",
+      "name": "Vetri Laptop Scheme (2026–27)",
+      "primarySources": [
+        {
+          "url": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR_No.1008-Hon_ble_CM_Press_Release_-_Vetri_Laptop_Scheme-Date_07.11.2026_.pdf",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "magalir-urimai",
+      "name": "Kalaignar Magalir Urimai Thogai",
+      "primarySources": [
+        {
+          "url": "https://www.tnbudget.tn.gov.in/tnweb_files/BS_2025_26_ENG_FINAL.pdf#page=24",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://www.tnesevai.tn.gov.in/citizen/ServiceList.html",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-first-graduate",
+      "name": "Tamil Nadu First Graduate Tuition Fee Concession",
+      "primarySources": [
+        {
+          "url": "https://www.dte.tn.gov.in/schemes-engineering-students",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023#page=11",
+          "http": 200,
+          "contentType": "application/pdf",
+          "accessNote": "Non-HTML or unreadable; no video playback established"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [
+        {
+          "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx",
+          "title": "First Graduate / No Graduate Certificate (REV-104) tutorial",
+          "source": "https://www.tnesevai.tn.gov.in/citizen/Pages/VideoTutorial.aspx",
+          "kind": "page",
+          "retained": false,
+          "review": {
+            "http": 503,
+            "providerPlayability": "not established",
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-postmatric-adw",
+      "name": "Tamil Nadu Adi Dravidar Welfare Post-Matric Scholarships",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/scholarships",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://tnadw.tn.gov.in/schemes/post-matric-scholarship",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "thozhi-hostel",
+      "name": "Thozhi Working Women’s Hostels",
+      "primarySources": [
+        {
+          "url": "https://tnsocialwelfare.tn.gov.in/en/state-resource-centre-for-women/working-women-hostels",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://www.tnwwhcl.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "vidiyal-payanam",
+      "name": "Magalir Vidiyal Payanam",
+      "primarySources": [
+        {
+          "url": "https://www.tnbudget.tn.gov.in/tnweb_files/BS_2025_26_ENG_FINAL.pdf#page=24",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "vetri-magalir-goats",
+      "name": "Vetri Magalir Goat Rearing Scheme",
+      "primarySources": [
+        {
+          "url": "https://tnahschemes.tn.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-free-milch-cow",
+      "name": "Free Milch Cow Scheme for Rural Women",
+      "primarySources": [
+        {
+          "url": "https://tnahschemes.tn.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-kisan",
+      "name": "PM-Kisan Samman Nidhi",
+      "primarySources": [
+        {
+          "url": "https://pmkisan.gov.in",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf?v=1#page=4",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=tZwNxI36kU4",
+          "title": "PM-KISAN mobile app and face e-KYC",
+          "source": "https://www.pmkisan.gov.in/Videos.aspx",
+          "kind": "youtube",
+          "retained": false,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-kisan-maandhan",
+      "name": "PM-Kisan Maandhan Yojana",
+      "primarySources": [
+        {
+          "url": "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pmay",
+      "name": "Pradhan Mantri Awas Yojana – Urban 2.0",
+      "primarySources": [
+        {
+          "url": "https://pmay-urban.gov.in/pmay-u-2.0-guidelines",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://www.mohua.gov.in/static/uploads/2026/12/0dd61888920ec43958e9eb0ebee8c5fc.pdf#page=10",
+          "http": 200,
+          "contentType": "application/pdf",
+          "accessNote": "Non-HTML or unreadable; no video playback established"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=7tPaQyig528",
+          "title": "BLC: construction on eligible own land — 2026-04-07",
+          "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vGQynWezqoA",
+          "title": "AHP: eligible affordable-housing project purchase — 2026-07-16",
+          "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=LtQjfjZCgrY",
+          "title": "ISS: eligible home-loan interest subsidy — 2026-07-16",
+          "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=7tPaQyig528",
+          "title": "BLC: construction on eligible own land — 2026-04-07",
+          "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=vGQynWezqoA",
+          "title": "AHP: eligible affordable-housing project purchase — 2026-07-16",
+          "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=LtQjfjZCgrY",
+          "title": "ISS: eligible home-loan interest subsidy — 2026-07-16",
+          "source": "https://www.mohua.gov.in/static/uploads/2026/03/edbb360029a90ef2efe3632e8ead794e.pdf#page=112",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "pmjdy",
+      "name": "Pradhan Mantri Jan Dhan Yojana",
+      "primarySources": [
+        {
+          "url": "https://www.pmjdy.gov.in/scheme",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://pmjdy.gov.in/scheme",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pmjjby",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+      "primarySources": [
+        {
+          "url": "https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://jansuraksha.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pmsby",
+      "name": "Pradhan Mantri Suraksha Bima Yojana",
+      "primarySources": [
+        {
+          "url": "https://jansuraksha.gov.in/Files/PMSBY/English/Rules.pdf",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "mudra",
+      "name": "Pradhan Mantri MUDRA Yojana",
+      "primarySources": [
+        {
+          "url": "https://mudra.org.in",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://ncs.gov.in/pmMudraYojna",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "ujjwala",
+      "name": "Pradhan Mantri Ujjwala Yojana",
+      "primarySources": [
+        {
+          "url": "https://pmuy.gov.in/Ujjwala2.html",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=k0pJ3Nf-Pl8",
+          "title": "Apply for PMUY connection (official portal video)",
+          "source": "https://pmuy.gov.in/index.aspx",
+          "kind": "youtube",
+          "retained": false,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "scholarship-nsp",
+      "name": "National Scholarship Portal Schemes",
+      "primarySources": [
+        {
+          "url": "https://scholarships.gov.in",
+          "http": 200,
+          "contentType": "text/html;charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://scholarships.gov.in/otrapplication/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4",
+          "title": "How to get your NSP One Time Registration (OTR) number",
+          "source": "https://egrantz.kerala.gov.in/",
+          "kind": "mp4",
+          "retained": true,
+          "review": {
+            "http": 206,
+            "providerPlayability": "HTTP206 MP4 range/header",
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gjPkUF23UTg",
+          "title": "How to seed Aadhaar with your bank account",
+          "source": "https://scholarships.gov.in/Students",
+          "kind": "youtube",
+          "retained": false,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://egrantz.kerala.gov.in/assets/video/nsp_video.mp4",
+          "title": "How to get your NSP One Time Registration (OTR) number",
+          "source": "https://egrantz.kerala.gov.in/",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [],
+          "mediaStatus": "http-range"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "ayushman-bharat",
+      "name": "Ayushman Bharat (PM-JAY)",
+      "primarySources": [
+        {
+          "url": "https://pmjay.gov.in",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://nha.gov.in/PM-JAY",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=Z0dY_dATErE",
+          "title": "How to create an Ayushman Card in the Ayushman App",
+          "source": "https://ayushmanup.in/",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "bn",
+              "en-US",
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=Z0dY_dATErE",
+          "title": "How to create an Ayushman Card in the Ayushman App",
+          "source": "https://ayushmanup.in/",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "bn",
+            "en",
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "pmkvy",
+      "name": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)",
+      "primarySources": [
+        {
+          "url": "https://www.msde.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kaushal-vikas-yojana-4-0-pmkvy-4-0-2021-ITO3ATMtQWa",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "sukanya-samriddhi",
+      "name": "Sukanya Samriddhi Yojana",
+      "primarySources": [
+        {
+          "url": "https://www.indiapost.gov.in/VAS/Pages/News/IP_24102024_Ebook_SB_English.pdf#page=22",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf#page=2",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 404: Not Found"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "atal-pension",
+      "name": "Atal Pension Yojana (APY)",
+      "primarySources": [
+        {
+          "url": "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+          "http": 200,
+          "contentType": "text/html;charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "stand-up-india",
+      "name": "Stand-Up India Scheme",
+      "primarySources": [
+        {
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-free-laptop",
+      "name": "Tamil Nadu Free Laptop Scheme",
+      "primarySources": [
+        {
+          "url": "https://elcotlaptop.tn.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-tribal-scholarship",
+      "name": "Tamil Nadu Special Scholarship for Tribal Students",
+      "primarySources": [
+        {
+          "url": "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tamil-pudhalvan",
+      "name": "Tamil Pudhalvan",
+      "primarySources": [
+        {
+          "url": "https://www.tnsocialwelfare.tn.gov.in/ta/node/6710",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pudhumai-penn",
+      "name": "Pudhumai Penn",
+      "primarySources": [
+        {
+          "url": "https://tnsocialwelfare.tn.gov.in/en/node/6675",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://it.tn.gov.in/sites/default/files/2025-08/it_e_pn_2025_26.pdf#page=85",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-surya-ghar",
+      "name": "PM Surya Ghar: Muft Bijli Yojana",
+      "primarySources": [
+        {
+          "url": "https://pmsuryaghar.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419&lang=1&reg=3",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=ybAm15bn6ok",
+          "title": "Consumer application — 2025-02-16",
+          "source": "https://mnre.gov.in/en/video/akshay-urja/",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=V8s0QiYYncg",
+          "title": "Submit installation details — 2025-02-18",
+          "source": "https://mnre.gov.in/en/video/akshay-urja/",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xAOc5eP1mkA",
+          "title": "Redeem subsidy — 2025-02-16",
+          "source": "https://mnre.gov.in/en/video/akshay-urja/",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=ybAm15bn6ok",
+          "title": "Consumer application — 2025-02-16",
+          "source": "https://www.youtube.com/channel/UClk55sdIRCrxHtJe17bicCg",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "en"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=V8s0QiYYncg",
+          "title": "Submit installation details — 2025-02-18",
+          "source": "https://www.youtube.com/channel/UClk55sdIRCrxHtJe17bicCg",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "en"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xAOc5eP1mkA",
+          "title": "Redeem subsidy — 2025-02-16",
+          "source": "https://www.youtube.com/channel/UClk55sdIRCrxHtJe17bicCg",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "en"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-viksit-bharat-rozgar",
+      "name": "PM Viksit Bharat Rozgar Yojana",
+      "primarySources": [
+        {
+          "url": "https://pmvbry.epfindia.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://pmvbry.epfindia.gov.in/wp-content/themes/epfo-child/assets/images/PMVBRY-Final.pdf",
+          "http": 200,
+          "contentType": "application/pdf",
+          "accessNote": "Non-HTML or unreadable; no video playback established"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=0UAmEicjt9E",
+          "title": "PM Viksit Bharat Rozgar Yojana: eligibility, benefits and registration",
+          "source": "https://www.youtube.com/@officialepfo",
+          "kind": "youtube",
+          "retained": false,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=w0wP4Aiw3IA",
+          "title": "Employer: register your establishment for PM-VBRY",
+          "source": "https://www.youtube.com/channel/UClmVVcYuH0ZPm3qsPm1TQIg",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EO-oUZep1Bg",
+          "title": "Employee Part A: UAN activation and required steps",
+          "source": "https://www.youtube.com/channel/UClmVVcYuH0ZPm3qsPm1TQIg",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "ap-annadata",
+      "name": "Annadata Sukhibhava (Andhra Pradesh)",
+      "primarySources": [
+        {
+          "url": "https://tirupati.ap.gov.in/agriculture/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "ap-jnanabhumi-postmatric",
+      "name": "Andhra Pradesh Post-Matric Scholarships (JnanaBhumi)",
+      "primarySources": [
+        {
+          "url": "https://jnanabhumi.ap.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "ap-deepam2",
+      "name": "Deepam 2.0 LPG Refill Benefit",
+      "primarySources": [
+        {
+          "url": "https://westgodavari.ap.gov.in/civil-supplies/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "assam-orunodoi",
+      "name": "Assam Orunodoi 3.0",
+      "primarySources": [
+        {
+          "url": "https://dhemaji.assam.gov.in/scheme-page/orunodoi",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "bihar-mvpy",
+      "name": "Bihar Mukhyamantri Vridhjan Pension Yojana",
+      "primarySources": [
+        {
+          "url": "https://www.sspmis.bihar.gov.in/RegisterNewBeneficiary.action",
+          "http": 200,
+          "contentType": "text/html;charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://www.sspmis.bihar.gov.in/CheckMvpyAadharAuth",
+          "http": 200,
+          "contentType": "text/html;charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-svanidhi",
+      "name": "PM SVANidhi Street Vendor Loan",
+      "primarySources": [
+        {
+          "url": "https://pmsvanidhi.mohua.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://ncs.gov.in/pmStreetVendorScheme",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "national-apprenticeship-nats",
+      "name": "National Apprenticeship Training Scheme (NATS)",
+      "primarySources": [
+        {
+          "url": "https://nats.education.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=JgLfMePA31Q",
+          "title": "Student registration on NATS 2.0 (Part 1)",
+          "source": "https://nats.education.gov.in/help_video.php",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5z8BXutpsSI",
+          "title": "Create APAAR ID using the ABC website",
+          "source": "https://nats.education.gov.in/student_register.php",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rPSltNCGT1c",
+          "title": "How to apply for an advertised apprenticeship in the student dashboard",
+          "source": "https://nats.education.gov.in/help_video.php",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "ar",
+              "bn",
+              "nl",
+              "en",
+              "fr",
+              "de",
+              "iw",
+              "hi",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "ml",
+              "pl",
+              "pt",
+              "pa",
+              "ru",
+              "es",
+              "ta",
+              "te",
+              "uk"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=JgLfMePA31Q",
+          "title": "Student registration on NATS 2.0 (Part 1)",
+          "source": "https://nats.education.gov.in/help_video.php",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "en"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5z8BXutpsSI",
+          "title": "Create APAAR ID using the ABC website",
+          "source": "https://nats.education.gov.in/student_register.php",
+          "coverage": "related-prerequisite",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "en"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rPSltNCGT1c",
+          "title": "How to apply for an advertised apprenticeship in the student dashboard",
+          "source": "https://nats.education.gov.in/help_video.php",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "ar",
+            "bn",
+            "nl",
+            "en",
+            "fr",
+            "de",
+            "iw",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "ml",
+            "pl",
+            "pt",
+            "pa",
+            "ru",
+            "es",
+            "ta",
+            "te",
+            "uk"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-matru-vandana",
+      "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+      "primarySources": [
+        {
+          "url": "https://wcd.gov.in/offerings/pradhan-mantri-matru-vandana-yojana",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "official portal reference only; written/audio fallback",
+      "originalEntries": [
+        {
+          "url": "https://web.umang.gov.in/landing/scheme/detail/pmmvy.html",
+          "title": "Citizen Training Video (PMMVY)",
+          "source": "https://web.umang.gov.in/landing/scheme/detail/pmmvy.html",
+          "kind": "page",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "not established",
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [],
+      "directoryReferences": [
+        {
+          "url": "https://web.umang.gov.in/landing/scheme/detail/pmmvy.html",
+          "title": "Citizen Training Video (PMMVY)",
+          "mediaStatus": "directory-only"
+        }
+      ]
+    },
+    {
+      "id": "ch-old-age-pension",
+      "name": "Chandigarh Old Age Pension",
+      "primarySources": [
+        {
+          "url": "https://chdservices.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://chdsw.gov.in/index.php/scheme/old-age-pension",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "ga-laadli-laxmi",
+      "name": "Goa Laadli Laxmi Scheme",
+      "primarySources": [
+        {
+          "url": "https://www.goa.gov.in/wp-content/uploads/2026/10/Citizen-Charter-DWCD.pdf#page=26",
+          "http": 200,
+          "contentType": "application/pdf",
+          "accessNote": "Non-HTML or unreadable; no video playback established"
+        },
+        {
+          "url": "https://www.goa.gov.in/department/women-and-child-development/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "gj-ganga-swarupa",
+      "name": "Ganga Swarupa Pension Scheme",
+      "primarySources": [
+        {
+          "url": "https://wcd.gujarat.gov.in/initiativedetails?id=231",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 500: Internal Server Error"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "haryana-old-age-samman",
+      "name": "Haryana Old Age Samman Allowance Scheme",
+      "primarySources": [
+        {
+          "url": "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "jharkhand-maiyan-samman",
+      "name": "Jharkhand Mukhyamantri Maiyan Samman Yojana",
+      "primarySources": [
+        {
+          "url": "https://dumka.nic.in/notice/important-guidelines-and-forms-related-to-mukhyamantri-maiya-samman-yojna/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "mp-ladli-behna",
+      "name": "Mukhyamantri Ladli Behna Yojana",
+      "primarySources": [
+        {
+          "url": "https://cmladlibahna.mp.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "mh-majhi-ladki-bahin",
+      "name": "Mukhyamantri Majhi Ladki Bahin Yojana",
+      "primarySources": [
+        {
+          "url": "https://pune.gov.in/en/scheme/mukhyamantri-majhi-ladki-bahin-yojana/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://ladakibahin.maharashtra.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "meghalaya-cm-scholarship",
+      "name": "Meghalaya Chief Minister’s Scholarship Scheme",
+      "primarySources": [
+        {
+          "url": "https://meghalaya.gov.in/meghalaya/index.php/node/51994",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://meghalayaone.gov.in/meghalaya-one",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "py-disability-scholarship",
+      "name": "Puducherry Scholarship for Students with Disabilities",
+      "primarySources": [
+        {
+          "url": "https://socwelfare.py.gov.in/award-scholarship-differently-abled-person-students",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "py-disability-aid",
+      "name": "Puducherry Financial Assistance for Persons with Disabilities",
+      "primarySources": [
+        {
+          "url": "https://socwelfare.py.gov.in/grant-financial-assistance-differently-abled-person",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "py-old-age-pension",
+      "name": "Puducherry Old Age and Destitute Pension",
+      "primarySources": [
+        {
+          "url": "https://wcd.py.gov.in/old-age-persons-and-destitutes-pension",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "punjab-aashirwad",
+      "name": "Punjab Aashirwad Scheme",
+      "primarySources": [
+        {
+          "url": "https://punjab.gov.in/aashirwad-scheme/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "rj-palanhar",
+      "name": "Palanhar Yojana",
+      "primarySources": [
+        {
+          "url": "https://sje.rajasthan.gov.in/Uploads/Palanhar%20Citizen%20guidline%20for%20WEB.pdf#page=1",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://sso.rajasthan.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "uk-old-age-pension",
+      "name": "Uttarakhand Old Age Pension Scheme",
+      "primarySources": [
+        {
+          "url": "https://socialwelfare.uk.gov.in/service/old-age-pension/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://ssp.uk.gov.in",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-bc-ug-free",
+      "name": "BC/MBC/DNC free education – three-year UG",
+      "primarySources": [
+        {
+          "url": "https://umis.tn.gov.in/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-bc-polytechnic-free",
+      "name": "BC/MBC/DNC free education – polytechnic",
+      "primarySources": [
+        {
+          "url": "https://umis.tn.gov.in/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-bc-professional-free",
+      "name": "BC/MBC/DNC free education – professional UG",
+      "primarySources": [
+        {
+          "url": "https://umis.tn.gov.in/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-bc-postmatric",
+      "name": "BC/MBC/DNC post-matric scholarship",
+      "primarySources": [
+        {
+          "url": "https://umis.tn.gov.in/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-bc-premier-institution",
+      "name": "BC/MBC/DNC scholarship at premier institutions",
+      "primarySources": [
+        {
+          "url": "https://www.bcw.tn.gov.in/sub_page/8",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-aicte-tfw",
+      "name": "AICTE Tuition Fee Waiver (TNEA)",
+      "primarySources": [
+        {
+          "url": "https://www.tneaonline.org/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-govt-school-75-fee-waiver",
+      "name": "7.5% government-school reservation fee support",
+      "primarySources": [
+        {
+          "url": "https://www.tneaonline.org/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-adw-higher-special",
+      "name": "ADW Higher Education Special Scholarship",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-adw-law-internship",
+      "name": "ADW Law Internship Stipend",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/scholarships/law-internship",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-adw-skill-voucher",
+      "name": "ADW Skill Training Vouchers",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-adw-phd",
+      "name": "ADW Full-time PhD Incentive",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/scholarships/phd",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-cmchis",
+      "name": "Chief Minister’s Comprehensive Health Insurance Scheme",
+      "primarySources": [
+        {
+          "url": "https://www.cmchistn.com/eligibility",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-tholkudi-fellowship",
+      "name": "Tholkudi Research Fellowship",
+      "primarySources": [
+        {
+          "url": "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-twees",
+      "name": "Tamil Nadu Women Entrepreneurs Empowerment Scheme (TWEES)",
+      "primarySources": [
+        {
+          "url": "https://msmeonline.tn.gov.in/twees/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-girl-child-protection",
+      "name": "Chief Minister’s Girl Child Protection Scheme",
+      "primarySources": [
+        {
+          "url": "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationschild-welfare/chief-ministers-girl-child-protection-scheme",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-bc-sewing-machine",
+      "name": "BC/MBC/DNC free sewing machine assistance",
+      "primarySources": [
+        {
+          "url": "https://bcw.tn.gov.in/sub_page/51",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-ignoaps",
+      "name": "Indira Gandhi National Old Age Pension (Tamil Nadu)",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/about_schemes_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-ignwps",
+      "name": "Indira Gandhi National Widow Pension (Tamil Nadu)",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/about_schemes_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-igndaps",
+      "name": "Indira Gandhi National Disability Pension (Tamil Nadu)",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/about_schemes_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-disability-pension",
+      "name": "Tamil Nadu Differently Abled Pension",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/about_schemes_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-destitute-widow-pension",
+      "name": "Destitute Widow Pension",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/about_schemes_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uzhavar-old-age-pension",
+      "name": "Chief Minister’s Uzhavar Protection Old Age Pension",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/about_schemes_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-deserted-women-pension",
+      "name": "Destitute Deserted Women Pension",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/about_schemes_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-unmarried-women-pension",
+      "name": "Destitute Unmarried Women Pension",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/about_schemes_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-unemployment-assistance",
+      "name": "Tamil Nadu Unemployment Assistance",
+      "primarySources": [
+        {
+          "url": "https://www.employmentexchange.tn.gov.in/pdf/FAQ.pdf",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-disability-unemployment-assistance",
+      "name": "Unemployment Assistance for Differently Abled Persons",
+      "primarySources": [
+        {
+          "url": "https://www.employmentexchange.tn.gov.in/pdf/FAQ.pdf",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-free-bicycle",
+      "name": "Free Bicycle for Class XI Students",
+      "primarySources": [
+        {
+          "url": "https://bcw.tn.gov.in/sub_page/9",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-rural-girls-incentive",
+      "name": "Rural Girls Education Incentive (MBC/DNC)",
+      "primarySources": [
+        {
+          "url": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-mtc-free-student-pass",
+      "name": "MTC Chennai Free Student Bus Pass",
+      "primarySources": [
+        {
+          "url": "https://mtcbus.tn.gov.in/Home/students/14",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-mtc-college-concession",
+      "name": "MTC Chennai 50% College Bus Concession",
+      "primarySources": [
+        {
+          "url": "https://mtcbus.tn.gov.in/Home/students/14",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-govt-polytechnic-waiver",
+      "name": "Government Polytechnic Tuition Fee Waiver and Free Bus Pass",
+      "primarySources": [
+        {
+          "url": "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-janani-suraksha",
+      "name": "Janani Suraksha Yojana (Tamil Nadu)",
+      "primarySources": [
+        {
+          "url": "https://nhm.tn.gov.in/jsy/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-jssk",
+      "name": "Janani Shishu Suraksha Karyakram (JSSK)",
+      "primarySources": [
+        {
+          "url": "https://nhm.tn.gov.in/maternal-health/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-vetri-illatharasi-home-garden",
+      "name": "Vetri Illatharasi Home Garden",
+      "primarySources": [
+        {
+          "url": "https://tnhorticulture.tn.gov.in/kit/public/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://tnhorticulture.tn.gov.in/kit/public/page/about?lang=en",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-disability-maintenance",
+      "name": "Tamil Nadu Disability Maintenance Allowance",
+      "primarySources": [
+        {
+          "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-high-support-caregiver",
+      "name": "High Support Needs Caregiver Allowance",
+      "primarySources": [
+        {
+          "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-air-bed-support",
+      "name": "Air Bed Assistance for Bedridden Spinal Cord Injury",
+      "primarySources": [
+        {
+          "url": "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-innuyir-kaappom-48",
+      "name": "Innuyir Kaappom – Nammai Kaakkum 48",
+      "primarySources": [
+        {
+          "url": "https://www.cmchistn.com/services/nk48-article",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-makkalai-thedi-maruthuvam",
+      "name": "Makkalai Thedi Maruthuvam",
+      "primarySources": [
+        {
+          "url": "https://nhm.tn.gov.in/makkal-thedi-maruthuvam/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-padham-paadhukappom",
+      "name": "Padham Paadhukappom Thittam",
+      "primarySources": [
+        {
+          "url": "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-fishing-ban-relief",
+      "name": "Tamil Nadu Fishing Ban Relief",
+      "primarySources": [
+        {
+          "url": "https://kanniyakumari.nic.in/welfare-assistance-schemes-for-fishermen-p-r-no-32/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uzhavar-incapacity",
+      "name": "CM Uzhavar Protection Temporary Incapacity Assistance",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/CM_UPT_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uzhavar-dependent-education",
+      "name": "CM Uzhavar Protection Dependent Education Assistance",
+      "primarySources": [
+        {
+          "url": "https://cra.tn.gov.in/CM_UPT_t.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-disability-student-scholarship",
+      "name": "Tamil Nadu State Scholarship for Students with Disabilities",
+      "primarySources": [
+        {
+          "url": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-visual-reader-allowance",
+      "name": "Reader Allowance for Students with Visual Impairment",
+      "primarySources": [
+        {
+          "url": "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-samathuva-vettu-manai",
+      "name": "Samathuva Vettu Manai Thittam",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-iniya-illam",
+      "name": "Iniya Illam – Adi Dravidar Housing",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/schemes/iniya-illam",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-fisher-savings",
+      "name": "National Fishermen Savings-cum-Relief",
+      "primarySources": [
+        {
+          "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-fisherwomen-savings",
+      "name": "Tamil Nadu Marine Fisherwomen Savings-cum-Relief",
+      "primarySources": [
+        {
+          "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-fishing-lean-relief",
+      "name": "Marine Fishing Lean Period Special Allowance",
+      "primarySources": [
+        {
+          "url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uwwb-higher-education",
+      "name": "Unorganised Workers Board Higher Education Assistance",
+      "primarySources": [
+        {
+          "url": "https://tnuwwb.tn.gov.in/claims/login",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uwwb-maternity",
+      "name": "Unorganised Workers Board Maternity Assistance",
+      "primarySources": [
+        {
+          "url": "https://tnuwwb.tn.gov.in/claims/login",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uwwb-spectacles",
+      "name": "Unorganised Workers Board Spectacles Assistance",
+      "primarySources": [
+        {
+          "url": "https://tnuwwb.tn.gov.in/claims/login",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uwwb-pension",
+      "name": "Unorganised Workers Welfare Board Old-Age Pension",
+      "primarySources": [
+        {
+          "url": "https://tnuwwb.tn.gov.in/claims/login",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-needs",
+      "name": "New Entrepreneur-cum-Enterprise Development Scheme (NEEDS)",
+      "primarySources": [
+        {
+          "url": "https://msmeonline.tn.gov.in/needs/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-aabcs",
+      "name": "Annal Ambedkar Business Champions Scheme (AABCS)",
+      "primarySources": [
+        {
+          "url": "https://msmeonline.tn.gov.in/aabcs/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-kalaignar-kaivinai",
+      "name": "Kalaignar Kaivinai Thittam (KKT)",
+      "primarySources": [
+        {
+          "url": "https://msmeonline.tn.gov.in/kkt/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-vetri-thozhil-munaivor",
+      "name": "Vetri Thozhil Munaivor Thittam",
+      "primarySources": [
+        {
+          "url": "https://newscheme.tahdco.com/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-mannin-magal",
+      "name": "Mannin Magal Thittam",
+      "primarySources": [
+        {
+          "url": "https://newscheme.tahdco.com/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-disability-bus-concession",
+      "name": "Bus Travel Concession for Persons with Disabilities",
+      "primarySources": [
+        {
+          "url": "https://www.scd.tn.gov.in/social_sec_schemes.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-career-study-circle",
+      "name": "Tamil Nadu Free Competitive Exam Coaching (Study Circle)",
+      "primarySources": [
+        {
+          "url": "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=OM-hMp2dzeA",
+          "title": "Register in the Virtual Learning Portal — official tutorial",
+          "source": "https://tamilnaducareerservices.tn.gov.in/",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=OM-hMp2dzeA",
+          "title": "Register in the Virtual Learning Portal — official tutorial",
+          "source": "https://www.youtube.com/channel/UCJG1RI6Uiv6NvBVDca8PzUA",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "en"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-adw-funeral",
+      "name": "Adi Dravidar and Tribal Funeral Assistance",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        },
+        {
+          "url": "https://tnadw.tn.gov.in/uploads/downloads/doc_1794837864_6afb0d681d6ab.pdf#page=2",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-adw-occupational-tools",
+      "name": "ADW Free Sewing Machines and Ironing Boxes",
+      "primarySources": [
+        {
+          "url": "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uwwb-family-pension",
+      "name": "Construction Workers Board Family Pension",
+      "primarySources": [
+        {
+          "url": "https://tnuwwb.tn.gov.in/claims/login",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uwwb-funeral",
+      "name": "Unorganised Workers Board Natural Death and Funeral Assistance",
+      "primarySources": [
+        {
+          "url": "https://tnuwwb.tn.gov.in/claims/login",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-uwwb-accident",
+      "name": "Unorganised Workers Board Accident Assistance",
+      "primarySources": [
+        {
+          "url": "https://tnuwwb.tn.gov.in/claims/login",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-micro-irrigation",
+      "name": "Per Drop More Crop: Tamil Nadu Micro Irrigation",
+      "primarySources": [
+        {
+          "url": "https://www.tnhorticulture.tn.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-tabcedco-individual",
+      "name": "TABCEDCO Individual Business Loan",
+      "primarySources": [
+        {
+          "url": "https://www.tabcedco.tn.gov.in/ONLINE/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-tabcedco-group",
+      "name": "TABCEDCO Self-Help Group Business Loan",
+      "primarySources": [
+        {
+          "url": "https://www.tabcedco.tn.gov.in/ONLINE/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-tabcedco-milch",
+      "name": "TABCEDCO Aavin Milch Animal Loan",
+      "primarySources": [
+        {
+          "url": "https://www.tabcedco.tn.gov.in/ONLINE/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-bc-welfare-hostels",
+      "name": "Backward Classes Welfare School and College Hostels",
+      "primarySources": [
+        {
+          "url": "https://bcw.tn.gov.in/sub_page/7",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-adw-welfare-hostels",
+      "name": "Nallosai: Adi Dravidar and Tribal Welfare Hostels",
+      "primarySources": [
+        {
+          "url": "https://nallosai.tn.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-yasasvi-prematric-girls",
+      "name": "PM-YASASVI Pre-Matric Scholarship for Tamil Nadu Girls",
+      "primarySources": [
+        {
+          "url": "https://www.bcw.tn.gov.in/sub_page/8",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-st-prematric",
+      "name": "Scheduled Tribe Pre-Matric Scholarship (Tamil Nadu)",
+      "primarySources": [
+        {
+          "url": "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-st-girls-incentive",
+      "name": "Special Education Incentive for ST Girls (Classes 3–8)",
+      "primarySources": [
+        {
+          "url": "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-adw-overseas-scholarship",
+      "name": "ADW/ST Overseas Higher Education Scholarship",
+      "primarySources": [
+        {
+          "url": "https://www.tntribalwelfare.tn.gov.in/Pages/OverseasScholarship.php",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-dharmambal-remarriage",
+      "name": "Dharmambal Ammaiyar Widow Remarriage Assistance",
+      "primarySources": [
+        {
+          "url": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-maniammaiyar-widow-daughter",
+      "name": "EVR Maniammaiyar Marriage Assistance for Daughters of Poor Widows",
+      "primarySources": [
+        {
+          "url": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-therasa-orphan-marriage",
+      "name": "Annai Therasa Marriage Assistance for Orphan Girls",
+      "primarySources": [
+        {
+          "url": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-intercaste-marriage",
+      "name": "Dr Muthulakshmi Reddy Inter-caste Marriage Assistance",
+      "primarySources": [
+        {
+          "url": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-muthulakshmi-maternity",
+      "name": "Dr Muthulakshmi Reddy Maternity Benefit Scheme (PICME)",
+      "primarySources": [
+        {
+          "url": "https://picme3.tn.gov.in/api/react2/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-farm-mechanisation",
+      "name": "Tamil Nadu Agricultural Mechanisation Subsidy 2026–27",
+      "primarySources": [
+        {
+          "url": "https://www.tnagrisnet.tn.gov.in/home/schemes/en?dept=E",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-shram-yogi-maandhan",
+      "name": "PM Shram Yogi Maan-dhan (PM-SYM)",
+      "primarySources": [
+        {
+          "url": "https://maandhan.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "e-shram-registration",
+      "name": "e-Shram unorganised worker registration",
+      "primarySources": [
+        {
+          "url": "https://eshram.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=xiFIAkMycC4",
+          "title": "A Simple Guide to Register for eShram Card",
+          "source": "https://www.eshram.gov.in/video-gallery",
+          "kind": "youtube",
+          "retained": false,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=a0fE5dlaJVM",
+          "title": "Steps to register on e-Shram One Stop Solution",
+          "source": "https://www.youtube.com/channel/UCqj7BBWpocS3c7Xmv5XUTQg",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=jU2NQviABB8",
+          "title": "e-Shram registration and UAN short guide (August 2026)",
+          "source": "https://www.youtube.com/channel/UCqj7BBWpocS3c7Xmv5XUTQg",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "en"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-nhis-employee-2026",
+      "name": "New Health Insurance Scheme 2026 – TN employees",
+      "primarySources": [
+        {
+          "url": "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
+          "http": 200,
+          "contentType": "text/html;charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-nhis-pensioner-2026",
+      "name": "New Health Insurance Scheme 2026 – TN pensioners",
+      "primarySources": [
+        {
+          "url": "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
+          "http": 200,
+          "contentType": "text/html;charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "employees-state-insurance",
+      "name": "Employees’ State Insurance (ESI) – insured worker route",
+      "primarySources": [
+        {
+          "url": "https://www.esic.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        },
+        {
+          "url": "https://esic.gov.in/attachments/citizens_charter/citizens_charter_1751627535.pdf#page=41",
+          "http": 200,
+          "contentType": "application/pdf",
+          "accessNote": "Non-HTML or unreadable; no video playback established"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=wMd-6DyUIaM",
+          "title": "Submit cash benefit claim online (insured person)",
+          "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3",
+          "kind": "page",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_uIllMaOqhA",
+          "title": "Check claim and service request status",
+          "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3",
+          "kind": "page",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=wMd-6DyUIaM",
+          "title": "Submit cash benefit claim online (insured person)",
+          "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_uIllMaOqhA",
+          "title": "Check claim and service request status",
+          "source": "https://roap.esic.gov.in/attachments/circularfile/4e24517c528d455a67cadda37159e4dc.pdf#page=3",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "nps-traders-maandhan",
+      "name": "National Pension Scheme for Traders and Self-Employed",
+      "primarySources": [
+        {
+          "url": "https://maandhan.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-handloom-savings-security",
+      "name": "TN Co-operative Handloom Weavers Savings and Security",
+      "primarySources": [
+        {
+          "url": "https://www.tnesevai.tn.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-handloom-old-age-pension",
+      "name": "TN Co-operative Handloom Weavers Old-Age Pension",
+      "primarySources": [
+        {
+          "url": "https://www.tnesevai.tn.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-handloom-family-pension",
+      "name": "TN Co-operative Handloom Weavers Family Pension",
+      "primarySources": [
+        {
+          "url": "https://www.tnesevai.tn.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-mgr-handloom-scholarship",
+      "name": "Dr MGR Handloom Weavers Welfare Trust Scholarship",
+      "primarySources": [
+        {
+          "url": "https://www.tnesevai.tn.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-vishwakarma",
+      "name": "PM Vishwakarma Artisan Support",
+      "primarySources": [
+        {
+          "url": "https://pmvishwakarma.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=eDbqRJLA7yA",
+          "title": "Registration and verification process — English",
+          "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=09ddl_78gOE",
+          "title": "Registration and verification process — Tamil",
+          "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "ta"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PAkbKoWP7EA",
+          "title": "Registration and verification process — Hindi",
+          "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=eDbqRJLA7yA",
+          "title": "Registration and verification process — English",
+          "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+          "coverage": "application-step",
+          "claimedLanguage": "en",
+          "autoCaptionLanguages": [
+            "en"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=09ddl_78gOE",
+          "title": "Registration and verification process — Tamil",
+          "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+          "coverage": "application-step",
+          "claimedLanguage": "ta",
+          "autoCaptionLanguages": [
+            "ta"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PAkbKoWP7EA",
+          "title": "Registration and verification process — Hindi",
+          "source": "https://www.youtube.com/playlist?list=PLmnKPin0sUo9CKvBXEEUAMnjfyQmQu9PI",
+          "coverage": "application-step",
+          "claimedLanguage": "hi",
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-employment-generation",
+      "name": "Prime Minister’s Employment Generation Programme (PMEGP)",
+      "primarySources": [
+        {
+          "url": "https://pmegp.msme.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=7ngtHGNQvcM",
+          "title": "PMEGP individual online application walkthrough (2019)",
+          "source": "https://www.kviconline.gov.in/kvicjagriti/pdf/September_English20.pdf#page=37",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.ia-pmegp.msme.gov.in/Home/PMEGVideoTutorial",
+          "title": "Official individual application tutorials (English / Hindi)",
+          "source": "https://www.ia-pmegp.msme.gov.in/Home/PMEGVideoTutorial",
+          "kind": "page",
+          "retained": false,
+          "review": {
+            "http": 503,
+            "providerPlayability": "not established",
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=7ngtHGNQvcM",
+          "title": "PMEGP individual online application walkthrough (2019)",
+          "source": "https://www.kvic.gov.in/kvicres/aboutkvic.php",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "national-apprenticeship-naps2",
+      "name": "National Apprenticeship Promotion Scheme 2.0 (NAPS)",
+      "primarySources": [
+        {
+          "url": "https://www.apprenticeshipindia.gov.in/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "application/registration tutorial",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=0dt82kfvbQ4",
+          "title": "Candidate profile, uploads and application (18 Jan 2026)",
+          "source": "https://nsdcindia.org/youtube/index.php",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=M-deiGe09RI",
+          "title": "Candidate registration walkthrough (22 Feb 2026)",
+          "source": "https://nsdcindia.org/youtube/index.php",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "hi"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=0dt82kfvbQ4",
+          "title": "Candidate profile, uploads and application (18 Jan 2026)",
+          "source": "https://nsdcindia.org/youtube/index.php",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=M-deiGe09RI",
+          "title": "Candidate registration walkthrough (22 Feb 2026)",
+          "source": "https://nsdcindia.org/youtube/index.php",
+          "coverage": "application-step",
+          "claimedLanguage": null,
+          "autoCaptionLanguages": [
+            "hi"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    },
+    {
+      "id": "ddu-gky",
+      "name": "DDU-GKY Rural Youth Skill Training",
+      "primarySources": [
+        {
+          "url": "https://ncs.gov.in/deenDayalGrameenScheme",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "rseti",
+      "name": "Rural Self Employment Training Institutes (RSETI)",
+      "primarySources": [
+        {
+          "url": "https://ncs.gov.in/ruralSelfEmploymentScheme",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "day-nrlm-shg",
+      "name": "DAY-NRLM Rural Women’s SHG Livelihood Support",
+      "primarySources": [
+        {
+          "url": "https://ncs.gov.in/deenDayalAntyodayScheme",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-annan-seer",
+      "name": "Annan Seer marriage assistance",
+      "primarySources": [
+        {
+          "url": "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-kesru",
+      "name": "Kerala KESRU self-employment loan",
+      "primarySources": [
+        {
+          "url": "https://employment.kerala.gov.in/en/kesru/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-job-club",
+      "name": "Kerala MPSC/JC group self-employment",
+      "primarySources": [
+        {
+          "url": "https://employment.kerala.gov.in/en/mpsc-jc/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-saranya",
+      "name": "Kerala Saranya women’s self-employment",
+      "primarySources": [
+        {
+          "url": "https://employment.kerala.gov.in/en/saranya/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-kaivalya",
+      "name": "Kerala Kaivalya disability employment support",
+      "primarySources": [
+        {
+          "url": "https://employment.kerala.gov.in/en/kaivalya/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-navajeevan",
+      "name": "Kerala Navajeevan senior self-employment",
+      "primarySources": [
+        {
+          "url": "https://spb.kerala.gov.in/sites/default/files/2026-01/ER%202025%20Volume1%20Eng%20final.pdf#page=424",
+          "http": 200,
+          "contentType": "application/pdf",
+          "accessNote": "Non-HTML or unreadable; no video playback established"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "ka-yuva-nidhi",
+      "name": "Karnataka Yuva Nidhi",
+      "primarySources": [
+        {
+          "url": "https://sevaone.karnataka.gov.in/",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "ka-anna-bhagya",
+      "name": "Karnataka Anna Bhagya food support",
+      "primarySources": [
+        {
+          "url": "https://ahara.karnataka.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "ka-udyogini",
+      "name": "Karnataka Udyogini enterprise support",
+      "primarySources": [
+        {
+          "url": "https://kswdc.karnataka.gov.in/21/udyogini/en",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-old-age-pension",
+      "name": "Kerala old age pension (IGNOAPS)",
+      "primarySources": [
+        {
+          "url": "https://welfarepension.lsgkerala.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-widow-pension",
+      "name": "Kerala widow pension (IGNWPS)",
+      "primarySources": [
+        {
+          "url": "https://welfarepension.lsgkerala.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-disability-pension",
+      "name": "Kerala disability pension (IGNDPS)",
+      "primarySources": [
+        {
+          "url": "https://welfarepension.lsgkerala.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-unmarried-women-pension",
+      "name": "Kerala unmarried women pension (50+)",
+      "primarySources": [
+        {
+          "url": "https://welfarepension.lsgkerala.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "kl-agricultural-labour-pension",
+      "name": "Kerala agricultural labour pension",
+      "primarySources": [
+        {
+          "url": "https://welfarepension.lsgkerala.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=utf-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "vb-g-ram-g",
+      "name": "VB-G RAM G Rural Wage Employment Guarantee",
+      "primarySources": [
+        {
+          "url": "https://ncs.gov.in/viksitBharatScheme",
+          "http": 200,
+          "contentType": "text/html",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "tn-solar-pumpset",
+      "name": "Tamil Nadu Solar Powered Pumpsets Scheme (PM-KUSUM route)",
+      "primarySources": [
+        {
+          "url": "https://pmkusum.tn.gov.in/",
+          "http": null,
+          "contentType": null,
+          "accessNote": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "searchReview": "Targeted scheme-name search across government/official video sources; no additional complete scheme-specific video confirmed",
+      "classification": "no verified tutorial; written/audio fallback",
+      "originalEntries": [],
+      "directTutorials": [],
+      "directoryReferences": []
+    },
+    {
+      "id": "pm-fasal-bima",
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "primarySources": [
+        {
+          "url": "https://www.pmfby.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "official portal reference only; written/audio fallback",
+      "originalEntries": [
+        {
+          "url": "https://pmfby.gov.in/lms/",
+          "title": "Official farmer self-enrolment / mobile app tutorial courses",
+          "source": "https://pmfby.gov.in/lms/",
+          "kind": "page",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "not established",
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [],
+      "directoryReferences": [
+        {
+          "url": "https://pmfby.gov.in/lms/",
+          "title": "Official farmer self-enrolment / mobile app tutorial courses",
+          "mediaStatus": "directory-only"
+        }
+      ]
+    },
+    {
+      "id": "kl-sthree-suraksha",
+      "name": "Sthree Suraksha Pension (Kerala)",
+      "primarySources": [
+        {
+          "url": "https://ksmart.lsgkerala.gov.in/",
+          "http": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "accessNote": "HTML fetched; media links require individual validation"
+        }
+      ],
+      "searchReview": "Existing mapping individually rechecked",
+      "classification": "related prerequisite only; written/audio fallback",
+      "originalEntries": [
+        {
+          "url": "https://www.youtube.com/watch?v=PeaHBjklQGg",
+          "title": "K-SMART citizen account registration (first step)",
+          "source": "https://melukavupanchayat.lsgkerala.gov.in/en/page/how-do-citizen-login",
+          "kind": "youtube",
+          "retained": true,
+          "review": {
+            "http": 200,
+            "providerPlayability": "OK",
+            "embeddable": true,
+            "captionLanguages": [
+              "en",
+              "ml"
+            ],
+            "actualDevicePlayback": "not independently observed"
+          }
+        }
+      ],
+      "directTutorials": [
+        {
+          "url": "https://www.youtube.com/watch?v=PeaHBjklQGg",
+          "title": "K-SMART citizen account registration (first step)",
+          "source": "https://melukavupanchayat.lsgkerala.gov.in/en/page/how-do-citizen-login",
+          "coverage": "related-prerequisite",
+          "claimedLanguage": "ml",
+          "autoCaptionLanguages": [
+            "en",
+            "ml"
+          ],
+          "mediaStatus": "provider-playable"
+        }
+      ],
+      "directoryReferences": []
+    }
+  ]
+}

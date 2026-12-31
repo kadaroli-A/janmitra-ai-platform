@@ -1274,9 +1274,9 @@ test('PMFBY accepts tenant or sharecropper interest, requires notified crop and 
   assert.equal(assess({...p,scopeCropProof:'no'},l).status,'need_more_info');
  }
  assert.equal(read('SCHEME_GUIDES["pm-fasal-bima"].documentEvidence'),'partial');
- assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["pm-fasal-bima"][0].kind'),'page');
- assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["pm-fasal-bima"][0].url'),'https://pmfby.gov.in/lms/');
- assert.match(read('OFFICIAL_APPLICATION_VIDEOS["pm-fasal-bima"][0].scope.en'),/direct media playback not verified/);
+ assert.equal(read('OFFICIAL_APPLICATION_TUTORIAL_PAGES["pm-fasal-bima"][0].kind'),'page');
+ assert.equal(read('OFFICIAL_APPLICATION_TUTORIAL_PAGES["pm-fasal-bima"][0].url'),'https://pmfby.gov.in/lms/');
+ assert.match(read('OFFICIAL_APPLICATION_TUTORIAL_PAGES["pm-fasal-bima"][0].scope.en'),/video and its playback were not independently verified/);
 });
 
 
@@ -1329,10 +1329,10 @@ test('Dec 30 current KSWDC closed cycle, Krishi scholarship docs, hostel excepti
  const k=read('SCHEME_GUIDES["od-krishi-vidya"]');assert.equal(k.documentEvidence,'published');assert.match(k.documents.en.join(' '),/CM-KISAN beneficiary ID/);assert.match(k.documents.en.join(' '),/last passed examination/);
  const h=read('SCHEME_GUIDES["tn-bc-welfare-hostels"]');assert.equal(h.documentEvidence,'published');assert.match(h.documents.en.join(' '),/original enrolment slip/);assert.match(h.documents.en.join(' '),/OTP\/TOTP/);
  const f=read('SCHEME_GUIDES["tn-farm-mechanisation"]');assert.equal(f.documentEvidence,'partial');assert.match(f.documents.en.join(' '),/Patta, Chitta and Adangal/);
- assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["ujjwala"][0].id'),'k0pJ3Nf-Pl8');
+ assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["ujjwala"]'),undefined);
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["national-apprenticeship-naps2"].length'),2);
- assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["od-krishi-vidya"][0].kind'),'page');
- assert.equal(read('Object.keys(OFFICIAL_APPLICATION_VIDEOS).length'),20);
+ assert.equal(read('OFFICIAL_APPLICATION_TUTORIAL_PAGES["od-krishi-vidya"][0].kind'),'page');
+ assert.equal(read('Object.keys(OFFICIAL_APPLICATION_VIDEOS).length'),14);
 });
 
 test('offline main overview preserves exact scheme-scoped source text and citations in all three locales',()=>{
@@ -1585,4 +1585,35 @@ test('nine discovery routes have unique multilingual guidance and never assert e
    assert.equal(read('chatCriterionAnswer(VERIFIED_SCHEMES['+JSON.stringify(s.id)+'],null,'+JSON.stringify(lang)+',"eligibility")'),s.discoveryGuidance[lang]);
   }
  }
+});
+
+
+test('verified application video audit excludes promotions, dead links and directory-only pages',()=>{
+ const catalog=read('Object.values(VERIFIED_SCHEMES)');
+ const direct=read('OFFICIAL_APPLICATION_VIDEOS'), dirs=read('OFFICIAL_APPLICATION_TUTORIAL_PAGES');
+ assert.equal(catalog.length,174);
+ assert.equal(Object.keys(direct).length,14);
+ assert.equal(Object.values(direct).flat().length,26);
+ assert.equal(Object.keys(dirs).length,3);
+ assert.equal(catalog.filter(s=>read('itemsHaveSchemeTutorial(VERIFIED_SCHEMES['+JSON.stringify(s.id)+'])')).length,13);
+ assert.equal(catalog.filter(s=>!read('itemsHaveSchemeTutorial(VERIFIED_SCHEMES['+JSON.stringify(s.id)+'])')).length,161);
+ for(const id of ['ujjwala','pm-kisan','tn-first-graduate','pm-fasal-bima','od-krishi-vidya','pm-matru-vandana'])assert.equal(direct[id],undefined);
+ for(const row of Object.values(direct).flat()){
+  assert.ok(['provider-playable','http-range'].includes(row.mediaStatus));
+  assert.equal(row.reviewedOn,'2026-12-31');
+  assert.ok(row.source.startsWith('https://'));
+  assert.ok(row.title.en&&row.title.ta&&row.title.hi);
+ }
+ for(const id of ['k0pJ3Nf-Pl8','tZwNxI36kU4','gjPkUF23UTg','6QoPyIYirks','0VLmO736puY','0UAmEicjt9E','xiFIAkMycC4'])assert.ok(!JSON.stringify(direct).includes(id),id);
+ assert.deepEqual(Array.from(direct['e-shram-registration'],v=>v.id),['a0fE5dlaJVM','jU2NQviABB8']);
+ assert.deepEqual(Array.from(direct['pm-viksit-bharat-rozgar'],v=>v.id),['w0wP4Aiw3IA','EO-oUZep1Bg']);
+ assert.match(direct['pm-viksit-bharat-rozgar'][0].scope.en,/not an employee/);
+ assert.equal(read('APPLICATION_VIDEO_COPY.en.missing'),'An official video tutorial is currently unavailable. Please follow the step-by-step written guide below or listen to the audio instructions.');
+ const notice=read('APPLICATION_VIDEO_COPY.ta.missing');
+ const audio=read('TAMIL_PROMPT_AUDIO['+JSON.stringify(notice)+']');
+ assert.ok(audio.includes('official-video-unavailable.mp3'));
+ const file='frontend/'+audio.split('?')[0];
+ assert.ok(fs.statSync(file).size>1000);
+ assert.deepEqual(fs.readFileSync(file),fs.readFileSync(file.replace('/ta/','/ta-a/')));
+ assert.notDeepEqual(fs.readFileSync(file),fs.readFileSync(file.replace('/ta/','/ta-b/')));
 });

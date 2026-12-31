@@ -79,7 +79,7 @@ with sync_playwright() as p:
     response=ask("How do I apply?")
     assert "Vetri" in response and "How to apply" in response
     assert "https://elcotlaptop.tn.gov.in" in response
-    assert "No verified official application video" in ask("video?")
+    assert "An official video tutorial is currently unavailable" in ask("video?")
     assert "Use the official link below" in ask("official website?")
     assert "Institution-led distribution" in ask("deadline?")
     assert "fee is not separately verified" in ask("application fee?")
