@@ -50,7 +50,7 @@ class RecommendationRagTests(unittest.TestCase):
 
     def test_live_corpus_status(self):
         result=self.client.get("/knowledge-base-status").json()
-        self.assertEqual(result,{"passages": 857, "schemes": 174, "latest_review": "2026-12-31"})
+        self.assertEqual(result,{"passages": 859, "schemes": 174, "latest_review": "2026-12-31"})
 
     def test_local_provider_remains_opt_in_and_auth_guarded(self):
         env={"JANMITRA_RECOMMENDATION_GENERATION_ENABLED":"1","JANMITRA_RECOMMENDATION_GENERATION_TOKEN":"local-test-only",
@@ -248,3 +248,13 @@ console.log(JSON.stringify(vm.runInContext('Object.fromEntries(Object.keys(VERIF
             for lang,ids in locales.items():
                 backend=[r["id"] for r in recommendation_passages(RecommendationQuery(scheme_id=scheme,language=lang))]
                 self.assertEqual(ids,backend,f"{scheme} {lang}")
+
+    def test_anna_bhagya_and_solar_screening_evidence(self):
+        from backend.evidence import EvidenceQuery, retrieve, RecommendationQuery, recommendation_passages
+        for lang in ("en", "ta", "hi"):
+            rows=retrieve(EvidenceQuery(scheme_id="ka-anna-bhagya",topic="eligibility",language=lang))
+            self.assertEqual({r["id"] for r in rows},{"ka-ab-roster-note","ka-ab-preliminary-card"})
+            rows=retrieve(EvidenceQuery(scheme_id="pm-surya-ghar",topic="eligibility",language=lang))
+            self.assertEqual([r["id"] for r in rows],["surya-intake-dec18","surya-cfa-expansion"])
+            rec=recommendation_passages(RecommendationQuery(scheme_id="pm-surya-ghar",language=lang))
+            self.assertTrue({"surya-intake-dec18","surya-cfa-expansion"} <= {r["id"] for r in rec})

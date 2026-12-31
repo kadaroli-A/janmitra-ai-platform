@@ -230,9 +230,17 @@ function openSchemeEligibilityCheck(scheme,lang,trigger) {
             }
             summary.appendChild(list);body.appendChild(summary);
             criteria.querySelector('summary').textContent=plain.criteria;criteria.open=!field;body.appendChild(criteria);
-            if(!field)body.append(guideAudioButton('🔊 '+copy.read,copy.read,'scheme-check-read',()=>speak([copy[outcome],explanation.textContent,copy.finish].join('. '),[copy[outcome],copy.finish].join('. '))),speechDisclosure);
+            if(!field)body.append(guideAudioButton('🔊 '+copy.read,copy.read,'scheme-check-read',()=>speak(result.status==='verify_official'&&['ka-anna-bhagya','pm-surya-ghar'].includes(scheme.id)?scheme.verification[lang]:[copy[outcome],explanation.textContent,copy.finish].join('. '),[copy[outcome],copy.finish].join('. '))),speechDisclosure);
             if(answered.size||skipped.size||tradeSelection)body.appendChild(guideAudioButton(copy.reset,copy.reset,'scheme-check-reset',()=>{profile={...base};tradeSelection=null;answered.clear();skipped.clear();render();}));
-        } else body.append(guideAudioButton(copy.read,copy.read,'scheme-check-read',()=>speak([copy.catalog,copy.finish].join('. '))),speechDisclosure);
+        } else {
+            const guidance=scheme.discoveryGuidance?.[lang]||scheme.discoveryGuidance?.en||copy.catalog;
+            const note=document.createElement('p');note.className='scheme-check-discovery-guidance';note.textContent=guidance;body.appendChild(note);
+            if(scheme.id==='tn-free-laptop'){
+                const link=document.createElement('a');link.href='https://elcotlaptop.tn.gov.in/';link.target='_blank';link.rel='noopener noreferrer';
+                link.textContent=({en:'Explore current Vetri Laptop scheme',ta:'தற்போதைய வெற்றி மடிக்கணினித் திட்டம்',hi:'वर्तमान Vetri Laptop योजना देखें'})[lang];body.appendChild(link);
+            }
+            body.append(guideAudioButton(copy.read,copy.read,'scheme-check-read',()=>speak(guidance,copy.catalog)),speechDisclosure);
+        }
         const disclaimer=document.createElement('p');disclaimer.className='guide-helper';disclaimer.textContent=copy.finish;body.appendChild(disclaimer);
         // Retrieve reviewed passages locally using the existing index; do not
         // send the scheme check profile, token or any answer to a provider.

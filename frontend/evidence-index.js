@@ -3954,7 +3954,11 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Direct household (non-ULA) intake paused at 72 lakh active applications. States/UTs may submit sanctioned utility-led aggregation (ULA) allocations for weaker households (around 28 lakh sanctioned). No fresh direct slot confirmed; only the national portal can confirm availability. Installation milestones do not prove reopening.",
       "ta": "72 லட்ச நேரடி (non-ULA) விண்ணப்ப வரம்பில் புதிய பதிவு நிறுத்தப்பட்டது. பொருளாதாரத்தில் பின்தங்கிய குடும்பங்களுக்கான ஒப்புதல் பெற்ற ULA ஒதுக்கீடுகளை (சுமார் 28 லட்சம்) மாநிலங்கள்/யூனியன் பிரதேசங்கள் சமர்ப்பிக்கலாம். புதிய நேரடி இடம் உறுதி இல்லை; தேசிய தளம் மட்டும் கிடைப்பதை உறுதி செய்யும். நிறுவல் எண்ணிக்கை பதிவு திறந்ததற்குச் சான்றல்ல.",
       "hi": "72 लाख सक्रिय सीधे (गैर-ULA) आवेदन की सीमा पर नया पंजीकरण रुका। कमजोर परिवारों हेतु स्वीकृत ULA आवंटन (लगभग 28 लाख) राज्य/केंद्रशासित प्रदेश जमा कर सकते हैं। नया सीधा स्लॉट अपुष्ट है; उपलब्धता केवल राष्ट्रीय पोर्टल से जाँचें। स्थापना उपलब्धि से आवेदन खुलना सिद्ध नहीं।"
-    }
+    },
+    "preferredTopics": [
+      "eligibility",
+      "apply"
+    ]
   },
   {
     "scheme": "pm-surya-ghar",
@@ -11729,7 +11733,8 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "hi": "विभाग के अन्न भाग्य वितरण रिपोर्ट में कम से कम चार सदस्यों वाले AAY कार्ड की टिप्पणी है। केवल BPL/AAY से लाभ न मानें, मूल NFSA राशन न रोकें या राशि का वादा न करें। सरकारी वर्तमान राशन सूची व लाभ जाँचें।"
     },
     "preferredTopics": [
-      "status"
+      "status",
+      "eligibility"
     ]
   },
   {
@@ -13587,5 +13592,44 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "ta": "NCS பட்டியலில் ஆதார் (அங்கீகரிக்கப்பட்ட சிறப்புத் திட்ட விலக்கு இருந்தால் அதன்படி), கைபேசி, படம், ஆதாரில் பிறந்த தேதி இல்லை என்றால் வயதுச் சான்று; பணிப் பயிற்சிக்கான கல்வி, பொருந்தும் உரிமம்/தகுதி/உடற்தகுதிச் சான்று; வழங்கப்படும் உதவிக்கான வங்கி விவரம்; பொருந்தும் சமூக/மாற்றுத்திறனாளிச் சான்று; RPL வழிக்கு மட்டும் வேலைச் சான்று, பணியளிப்பவர் சான்று, உறுதிமொழி அல்லது வேலை மாதிரிகள் உள்ளன. தேர்ந்தெடுத்த பாடத்தின் தேவையை உறுதி செய்யவும்; அனைத்தும் அனைவருக்கும் கட்டாயமில்லை.",
       "hi": "NCS में आधार (स्वीकृत विशेष परियोजना छूट सहित), सक्रिय मोबाइल, फोटो, आधार में जन्मतिथि न होने पर प्रमाण; कार्य-भूमिका की शिक्षा व लागू लाइसेंस/योग्यता/फिटनेस; देय अभ्यर्थी सहायता के लिए बैंक विवरण; लागू श्रेणी/दिव्यांगता प्रमाण; केवल RPL हेतु कार्य प्रमाण, नियोक्ता पत्र, घोषणा या नमूने हैं। चयनित पाठ्यक्रम की जरूरत जाँचें; ये सभी के लिए अनिवार्य नहीं हैं।"
     }
+  },
+  {
+    "scheme": "ka-anna-bhagya",
+    "id": "ka-ab-preliminary-card",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://bengaluruurban.nic.in/en/scheme/anna-bhagya/",
+    "section": "District programme page: qualifying ration cards",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "PHH/BPL and AAY ration-card households are the preliminary route; the department confirms active membership and roster. For a new card use the official ration-card route. Supplemental nutrition support and allocation are not guaranteed.",
+      "ta": "பி.எச்.எச் அல்லது பி.பி.எல், ஏ.ஏ.ஒய் குடும்ப அட்டை ஆரம்ப வழி; நடப்பு உறுப்பினர் மற்றும் பட்டியல் துறை உறுதி. புதிய அட்டைக்கு அரசு அட்டை வழி. கூடுதல் உணவு உதவி அல்லது ஒதுக்கீடு உறுதி இல்லை.",
+      "hi": "PHH/BPL और AAY राशन कार्ड प्रारंभिक मार्ग हैं; विभाग सक्रिय सदस्यता और सूची जाँचे। नए कार्ड हेतु सरकारी कार्ड मार्ग। पूरक पोषण और आवंटन सुनिश्चित नहीं।"
+    },
+    "preferredTopics": [
+      "eligibility"
+    ]
+  },
+  {
+    "scheme": "pm-surya-ghar",
+    "id": "surya-cfa-expansion",
+    "topics": [
+      "eligibility",
+      "benefit"
+    ],
+    "url": "https://mnre.gov.in/static/uploads/2025/07/fa89c9df8a171d9bfb30e3c7124fd12e.pdf#page=8",
+    "section": "MNRE household CAPEX guidelines §5(n–o)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Earlier CFA is not a blanket exclusion: expansion of a subsidised grid-connected residential system can receive CFA only for remaining capacity up to the overall 3 kW ceiling, subject to DISCOM checks. No repeat subsidy on an unchanged or relocated subsidised system. Intake availability is separate.",
+      "ta": "முன் மானியம் முழுமையான விலக்கு அல்ல; மின் கட்டமைப்புடன் இணைந்த வீட்டு அமைப்பு விரிவாக்கத்திற்கு மொத்தம் 3 கிலோவாட் வரம்பின் மீதித் திறனுக்கு மட்டும் மானியம், மின்வாரிய உறுதிக்கு உட்பட்டது. அதே அல்லது இடமாற்றிய மானிய அமைப்புக்கு மீண்டும் மானியம் இல்லை. விண்ணப்ப வாய்ப்பு தனி.",
+      "hi": "पूर्व CFA पूर्ण अपवर्जन नहीं है; ग्रिड-सम्बद्ध घरेलू संयंत्र के विस्तार पर कुल 3 किलोवाट सीमा की शेष क्षमता तक CFA संभव, DISCOM जाँच के अधीन। उसी या स्थानांतरित सब्सिडी वाले संयंत्र पर दोबारा सब्सिडी नहीं। आवेदन उपलब्धता अलग है।"
+    },
+    "preferredTopics": [
+      "eligibility",
+      "benefit"
+    ]
   }
 ];

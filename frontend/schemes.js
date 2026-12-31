@@ -7026,3 +7026,223 @@ Object.assign(VERIFIED_SCHEMES["ka-udyogini"],{
     "hi": "2026–27 घोषित आवेदन अवधि 30 नवंबर 2026 शाम 5:30 बजे समाप्त हुई। बाद में खुलने की पुष्टि नहीं; निगम से पूछें।"
   }
 });
+
+// Preliminary verified routes; current government roster or application intake remains official.
+Object.assign(SCOPED_RULE_FIELDS,{
+  "scopeAnnaCard": {
+    "label": {
+      "en": "Karnataka ration card",
+      "ta": "கர்நாடக குடும்ப அட்டை",
+      "hi": "कर्नाटक राशन कार्ड"
+    },
+    "q": {
+      "en": "Which active Karnataka ration card lists you or your household?",
+      "ta": "உங்கள் குடும்பத்தின் நடப்பு கர்நாடக குடும்ப அட்டை எந்த வகை?",
+      "hi": "आपके परिवार का सक्रिय कर्नाटक राशन कार्ड किस प्रकार का है?"
+    },
+    "scoped": true,
+    "options": {
+      "phh": {
+        "en": "PHH / BPL",
+        "ta": "பி.எச்.எச் / பி.பி.எல்",
+        "hi": "PHH / BPL"
+      },
+      "aay": {
+        "en": "AAY",
+        "ta": "ஏ.ஏ.ஒய்",
+        "hi": "AAY"
+      },
+      "other": {
+        "en": "NPHH / APL or other card",
+        "ta": "என்.பி.எச்.எச் / ஏ.பி.எல் அல்லது பிற அட்டை",
+        "hi": "NPHH / APL या अन्य कार्ड"
+      },
+      "none": {
+        "en": "No qualifying ration card",
+        "ta": "தகுதியான குடும்ப அட்டை இல்லை",
+        "hi": "पात्र राशन कार्ड नहीं"
+      }
+    }
+  },
+  "scopeAnnaAayMembers": {
+    "label": {
+      "en": "AAY household members",
+      "ta": "ஏ.ஏ.ஒய் குடும்ப உறுப்பினர்கள்",
+      "hi": "AAY परिवार के सदस्य"
+    },
+    "q": {
+      "en": "How many members are listed on your AAY ration card?",
+      "ta": "உங்கள் ஏ.ஏ.ஒய் குடும்ப அட்டையில் எத்தனை உறுப்பினர்கள் உள்ளனர்?",
+      "hi": "आपके AAY राशन कार्ड पर कितने सदस्य दर्ज हैं?"
+    },
+    "scoped": true,
+    "options": {
+      "fourPlus": {
+        "en": "Four or more",
+        "ta": "நான்கு அல்லது அதற்கு மேல்",
+        "hi": "चार या अधिक"
+      },
+      "threeOrLess": {
+        "en": "Three or fewer",
+        "ta": "மூன்று அல்லது அதற்கு குறைவு",
+        "hi": "तीन या कम"
+      }
+    }
+  },
+  "scopeSuryaConnection": {
+    "label": {
+      "en": "Electricity connection",
+      "ta": "மின் இணைப்பு",
+      "hi": "बिजली कनेक्शन"
+    },
+    "q": {
+      "en": "Which type of electricity connection will the rooftop system serve?",
+      "ta": "சூரிய மின் அமைப்பு எந்த வகை மின் இணைப்புக்கானது?",
+      "hi": "छत का सौर संयंत्र किस प्रकार के बिजली कनेक्शन के लिए होगा?"
+    },
+    "scoped": true,
+    "options": {
+      "residential": {
+        "en": "Grid-connected residential home",
+        "ta": "மின் கட்டமைப்புடன் இணைந்த வீடு",
+        "hi": "ग्रिड से जुड़ा घरेलू कनेक्शन"
+      },
+      "nonResidential": {
+        "en": "Commercial, industrial, government or off-grid",
+        "ta": "வணிகம், தொழிற்சாலை, அரசு அல்லது தனி மின் அமைப்பு",
+        "hi": "व्यावसायिक, औद्योगिक, सरकारी या ऑफ-ग्रिड"
+      },
+      "otherRoute": {
+        "en": "Housing society or another programme route",
+        "ta": "குடியிருப்புச் சங்கம் அல்லது வேறு திட்ட வழி",
+        "hi": "आवासीय सोसायटी या अन्य कार्यक्रम"
+      }
+    }
+  },
+  "scopeSuryaRoof": {
+    "label": {
+      "en": "Roof access",
+      "ta": "கூரைப் பயன்பாடு",
+      "hi": "छत की अनुमति"
+    },
+    "q": {
+      "en": "Do you have access and permission to install solar panels on the roof?",
+      "ta": "கூரையில் சூரிய மின் தகடுகள் அமைக்க இடமும் அனுமதியும் உள்ளதா?",
+      "hi": "क्या आपको छत पर सौर पैनल लगाने की जगह और अनुमति है?"
+    },
+    "scoped": true
+  },
+  "scopeSuryaPrior": {
+    "label": {
+      "en": "Previous solar subsidy",
+      "ta": "முந்தைய சூரிய மின் மானியம்",
+      "hi": "पूर्व सौर सब्सिडी"
+    },
+    "q": {
+      "en": "Which rooftop subsidy situation applies to you?",
+      "ta": "சூரிய மின் மானியத்தில் உங்களுக்கு எந்த நிலை பொருந்தும்?",
+      "hi": "छत की सौर सब्सिडी में आपकी स्थिति क्या है?"
+    },
+    "scoped": true,
+    "options": {
+      "new": {
+        "en": "New system, no earlier solar subsidy",
+        "ta": "புதிய அமைப்பு, முன் மானியம் இல்லை",
+        "hi": "नया संयंत्र, पूर्व सब्सिडी नहीं"
+      },
+      "expandBelow3": {
+        "en": "Earlier subsidised capacity below 3 kW; expanding",
+        "ta": "முன் மானியம் பெற்ற திறன் 3 கிலோவாட்டுக்குக் குறைவு; விரிவாக்கம்",
+        "hi": "पहले 3 किलोवाट से कम सब्सिडी वाला संयंत्र; विस्तार"
+      },
+      "noAdditional": {
+        "en": "Already subsidised 3 kW or more, or unchanged / relocated subsidised system",
+        "ta": "ஏற்கனவே 3 கிலோவாட் அல்லது மேல் மானியம், அல்லது அதே மானிய அமைப்பு மாற்றமில்லை / இடமாற்றம்",
+        "hi": "पहले 3 किलोवाट या अधिक सब्सिडी, या वही सब्सिडी वाला संयंत्र / स्थानांतरण"
+      },
+      "other": {
+        "en": "Another situation / unsure about earlier subsidy",
+        "ta": "வேறு நிலை / முன் மானியம் உறுதி இல்லை",
+        "hi": "अन्य स्थिति / पूर्व सब्सिडी अनिश्चित"
+      }
+    }
+  }
+});
+Object.assign(SCOPED_RULE_SCHEMES,{"ka-anna-bhagya":{},"pm-surya-ghar":{}});
+Object.assign(VERIFIED_SCHEMES["ka-anna-bhagya"],{
+  "browseOnly": false,
+  "scopedScreening": true,
+  "criteria": {
+    "state": "karnataka"
+  },
+  "profileChecks": {},
+  "verify": [
+    "sourceRules"
+  ],
+  "verification": {
+    "en": "Karnataka food department must verify the active PHH/BPL or AAY card and current beneficiary roster. AAY households of three or fewer need official review: state reports limit the additional Anna Bhagya route in certain records to four or more, not basic NFSA ration eligibility. Current allocation and form of assistance may change; no guaranteed additional benefit.",
+    "ta": "நடப்பு பி.எச்.எச், பி.பி.எல் அல்லது ஏ.ஏ.ஒய் குடும்ப அட்டை மற்றும் பயனாளர் பட்டியலை கர்நாடக உணவுத்துறை உறுதி செய்ய வேண்டும். மூன்று அல்லது குறைந்த உறுப்பினர் கொண்ட ஏ.ஏ.ஒய் குடும்பத்திற்கு கூடுதல் அன்ன பாக்யா உதவி அரசு உறுதி தேவை; அடிப்படை ரேஷன் தகுதி மறுப்பு அல்ல. நடப்பு உதவி வகை மற்றும் ஒதுக்கீடு மாறலாம். உதவி உறுதி இல்லை.",
+    "hi": "कर्नाटक खाद्य विभाग सक्रिय PHH/BPL या AAY कार्ड और लाभार्थी सूची जाँचे। तीन या कम सदस्य वाले AAY परिवार की अतिरिक्त अन्न भाग्य सहायता की आधिकारिक पुष्टि आवश्यक है; मूल NFSA राशन का निषेध नहीं। वर्तमान आवंटन और सहायता का रूप बदल सकते हैं; अतिरिक्त लाभ सुनिश्चित नहीं।"
+  },
+  "verifiedOn": "2026-12-31"
+});
+Object.assign(VERIFIED_SCHEMES["pm-surya-ghar"],{
+  "browseOnly": false,
+  "scopedScreening": true,
+  "criteria": {},
+  "profileChecks": {},
+  "verify": [
+    "sourceRules"
+  ],
+  "verification": {
+    "en": "This checks only the direct residential rooftop route. DISCOM verifies roof feasibility, account and capacity. Previous subsidised capacity below 3 kW may qualify for expansion only up to the remaining 3 kW ceiling; never a second subsidy on the same system. RWA/ULA and other routes need separate review. New direct registrations were paused on 18 December 2026; check the national portal for available slots. A screening result is not an open application or subsidy approval.",
+    "ta": "இது நேரடி வீட்டு சூரிய மின் வழிக்கான ஆரம்ப சரிபார்ப்பு மட்டுமே. மின்வாரியம் கூரை, இணைப்பு, திறனை உறுதி செய்யும். முன் மானியம் பெற்ற திறன் 3 கிலோவாட்டுக்குக் குறைவானால் மீதித் திறன் வரை விரிவாக்கம் பரிசீலிக்கப்படும்; அதே அமைப்புக்கு இரண்டாம் மானியம் இல்லை. குடியிருப்புச் சங்கம் மற்றும் பிற வழி தனி ஆய்வு. 18 டிசம்பர் 2026 புதிய நேரடி பதிவுகள் நிறுத்தப்பட்டன; அரசு தளத்தில் வாய்ப்பு உறுதி செய்யுங்கள். இது விண்ணப்பம் திறந்திருப்பதோ மானியம் உறுதியோ அல்ல.",
+    "hi": "यह केवल सीधे घरेलू छत मार्ग की प्रारंभिक जाँच है। DISCOM छत, कनेक्शन व क्षमता जाँचेगा। पहले 3 किलोवाट से कम सब्सिडी पर शेष सीमा तक विस्तार संभव है; उसी संयंत्र पर दूसरी सब्सिडी नहीं। RWA/ULA व अन्य मार्ग अलग जाँचें। 18 दिसंबर 2026 से नए सीधे पंजीकरण रुके हैं; राष्ट्रीय पोर्टल पर स्लॉट जाँचें। यह आवेदन उपलब्धता या अनुदान स्वीकृति नहीं है।"
+  },
+  "verifiedOn": "2026-12-31"
+});
+VERIFIED_SCHEMES["kl-kasp"].discoveryGuidance={
+  "en": "KASP coverage depends on official beneficiary records, not age or income alone. Ask a KASP empanelled hospital help desk to check your household record. Do not delay urgent treatment.",
+  "ta": "காஸ்ப் தகுதி அரசு பயனாளர் பதிவைப் பொறுத்தது; வயது அல்லது வருமானம் மட்டும் போதாது. அங்கீகரிக்கப்பட்ட காஸ்ப் மருத்துவமனை உதவி மையத்தில் குடும்பப் பதிவை உறுதி செய்யுங்கள். அவசர சிகிச்சையை தாமதிக்க வேண்டாம்.",
+  "hi": "KASP कवरेज सरकारी लाभार्थी रिकॉर्ड पर निर्भर है, केवल आय या उम्र पर नहीं। सूचीबद्ध KASP अस्पताल सहायता कक्ष में परिवार का रिकॉर्ड जाँचें। आपात उपचार में देर न करें।"
+};
+VERIFIED_SCHEMES["tn-free-laptop"].discoveryGuidance={
+  "en": "This older laptop programme is listed for reference only, not an active application. Explore the current Vetri Laptop scheme and check your institution with the official ELCOT portal.",
+  "ta": "இந்தப் பழைய மடிக்கணினித் திட்டம் குறிப்புக்காக மட்டும்; நடப்பு விண்ணப்பம் அல்ல. தற்போதைய வெற்றி மடிக்கணினித் திட்டத்தை பார்த்து கல்வி நிறுவனத்துடன் அரசு எல்காட் தளத்தில் உறுதி செய்யுங்கள்.",
+  "hi": "यह पुरानी लैपटॉप योजना केवल संदर्भ के लिए है, सक्रिय आवेदन नहीं। वर्तमान Vetri Laptop योजना देखें और आधिकारिक ELCOT पोर्टल पर संस्थान से पुष्टि करें।"
+};
+VERIFIED_SCHEMES["tn-tribal-scholarship"].discoveryGuidance={
+  "en": "This is a supplementary scholarship based on verified base scholarship and institutional records. The college scholarship office and Tribal Welfare Department must confirm the specific route and applicable fee; no separate general grant is assumed.",
+  "ta": "இது அடிப்படை கல்வி உதவித்தொகை மற்றும் கல்வி நிறுவனப் பதிவின் அடிப்படையிலான கூடுதல் உதவி. கல்லூரி உதவித்தொகை அலுவலகம் மற்றும் பழங்குடியினர் நலத்துறை பொருந்தும் வழி, கட்டணத்தை உறுதி செய்ய வேண்டும். தனி பொது உதவி உறுதி இல்லை.",
+  "hi": "यह सत्यापित मूल छात्रवृत्ति और संस्थान रिकॉर्ड पर आधारित पूरक सहायता है। कॉलेज छात्रवृत्ति कार्यालय और जनजातीय कल्याण विभाग लागू मार्ग और शुल्क जाँचें। अलग सामान्य अनुदान न मानें।"
+};
+VERIFIED_SCHEMES["tn-girl-child-protection"].discoveryGuidance={
+  "en": "Official sources conflict on an age condition for this scheme. Ask the District Social Welfare Office to confirm the current family, income and existing certificate requirements before applying. JanMitra cannot decide this route from conflicting rules.",
+  "ta": "இந்தத் திட்டத்தின் வயது நிபந்தனையில் அரசு ஆதாரங்கள் முரண்படுகின்றன. நடப்பு குடும்பம், வருமானம், ஏற்கெனவே உள்ள சான்று நிபந்தனைகளை மாவட்ட சமூக நல அலுவலகத்தில் உறுதி செய்யுங்கள். முரண்பட்ட விதிகளால் ஜனமித்ரா தகுதியை முடிவு செய்ய முடியாது.",
+  "hi": "इस योजना की आयु शर्त पर सरकारी स्रोतों में अंतर है। वर्तमान परिवार, आय और मौजूदा प्रमाणपत्र की शर्तें जिला समाज कल्याण कार्यालय से पुष्टि करें। विरोधी नियमों से JanMitra निर्णय नहीं कर सकता।"
+};
+VERIFIED_SCHEMES["tn-disability-bus-concession"].discoveryGuidance={
+  "en": "Travel concession depends on the current transport order, disability category, bus type, distance and escort rules. Confirm the applicable route with the District Differently Abled Welfare Officer or bus operator; updated fare rules are not fully verified.",
+  "ta": "பயணச் சலுகை நடப்பு போக்குவரத்து ஆணை, மாற்றுத்திறன் பிரிவு, பேருந்து வகை, தூரம், துணையாளர் விதியைப் பொறுத்தது. மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலர் அல்லது பேருந்து நிறுவனத்திடம் உறுதி செய்யுங்கள்; முழு நடப்பு கட்டண விதி உறுதி இல்லை.",
+  "hi": "यात्रा रियायत वर्तमान परिवहन आदेश, दिव्यांग श्रेणी, बस प्रकार, दूरी और सहायक के नियम पर निर्भर है। जिला दिव्यांग कल्याण अधिकारी या बस संचालक से पुष्टि करें; पूरा नया किराया नियम सत्यापित नहीं है।"
+};
+VERIFIED_SCHEMES["ka-udyogini"].discoveryGuidance={
+  "en": "The verified 2026–27 application window ended 30 November 2026. Check the Karnataka State Women Development Corporation for the next notice and the participating bank for current eligibility. No fresh opening is verified.",
+  "ta": "2026–27 உறுதி செய்யப்பட்ட விண்ணப்ப காலம் 30 நவம்பர் 2026 முடிந்தது. அடுத்த அறிவிப்பை கர்நாடக மகளிர் மேம்பாட்டுக் கழகத்திலும் நடப்பு தகுதியை சம்பந்தப்பட்ட வங்கியிலும் உறுதி செய்யுங்கள். புதிய காலம் உறுதி இல்லை.",
+  "hi": "सत्यापित 2026–27 आवेदन अवधि 30 नवंबर 2026 को समाप्त हुई। अगली सूचना कर्नाटक महिला विकास निगम से और वर्तमान पात्रता संबंधित बैंक से जाँचें। नया आवेदन खुलना सत्यापित नहीं है।"
+};
+VERIFIED_SCHEMES["tn-innuyir-kaappom-48"].discoveryGuidance={
+  "en": "For a road accident emergency, seek immediate medical treatment at the nearest appropriate hospital. The treating hospital verifies the official emergency scheme route. Do not wait for an eligibility check, documents or insurance.",
+  "ta": "சாலை விபத்து அவசரத்தில் உடனடியாக அருகிலுள்ள பொருத்தமான மருத்துவமனையில் சிகிச்சை பெறுங்கள். சிகிச்சை அளிக்கும் மருத்துவமனை திட்ட வழியை உறுதி செய்யும். தகுதி சோதனை, ஆவணம் அல்லது காப்பீட்டுக்காக காத்திருக்க வேண்டாம்.",
+  "hi": "सड़क दुर्घटना में तुरंत निकटतम उपयुक्त अस्पताल में इलाज लें। अस्पताल आधिकारिक आपात योजना की पुष्टि करेगा। पात्रता जाँच, दस्तावेज या बीमा के लिए प्रतीक्षा न करें।"
+};
+VERIFIED_SCHEMES["tn-makkalai-thedi-maruthuvam"].discoveryGuidance={
+  "en": "A healthcare outreach team must assess your care needs. Contact your nearest Primary Health Centre or local health worker for the appropriate home-care or follow-up service. No diagnosis or automatic clinical eligibility is determined here.",
+  "ta": "உங்கள் சிகிச்சை தேவையை மருத்துவக் குழு மதிப்பிட வேண்டும். வீட்டு சிகிச்சை அல்லது தொடர் சேவைக்கு அருகிலுள்ள ஆரம்ப சுகாதார நிலையம் அல்லது சுகாதாரப் பணியாளரை அணுகுங்கள். இங்கு நோயறிதல் அல்லது மருத்துவத் தகுதி முடிவு செய்யப்படாது.",
+  "hi": "स्वास्थ्य दल को आपकी देखभाल की जरूरत जाँचनी होगी। घर पर देखभाल या फॉलो-अप के लिए निकटतम प्राथमिक स्वास्थ्य केंद्र या स्वास्थ्यकर्मी से संपर्क करें। यहाँ निदान या स्वतः चिकित्सकीय पात्रता तय नहीं होती।"
+};
+VERIFIED_SCHEMES["tn-padham-paadhukappom"].discoveryGuidance={
+  "en": "A clinician must assess diabetic foot risk and the need for referral. Ask your Primary Health Centre or diabetes clinic for the appropriate screening. JanMitra does not diagnose or decide clinical eligibility.",
+  "ta": "நீரிழிவு பாத அபாயம் மற்றும் பரிந்துரை தேவையை மருத்துவர் மதிப்பிட வேண்டும். ஆரம்ப சுகாதார நிலையம் அல்லது நீரிழிவு மருத்துவ மையத்தில் பரிசோதனை கேளுங்கள். ஜனமித்ரா நோயறிதல் அல்லது மருத்துவத் தகுதியை முடிவு செய்யாது.",
+  "hi": "चिकित्सक मधुमेह संबंधी पैर के जोखिम और रेफरल की जरूरत जाँचे। प्राथमिक स्वास्थ्य केंद्र या मधुमेह क्लिनिक में उचित जाँच कराएँ। JanMitra निदान या चिकित्सकीय पात्रता तय नहीं करता।"
+};

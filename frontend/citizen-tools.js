@@ -245,6 +245,7 @@ function chatDiscovery(query,lang,topic) {
     return parts.join('\n\n');
 }
 function chatCriterionAnswer(scheme,result,lang,intent) {
+    if(scheme.discoveryGuidance&&(scheme.browseOnly||scheme.discoveryOnly))return scheme.discoveryGuidance[lang]||scheme.discoveryGuidance.en;
     const copy=citizenCopy(lang), rule=scheme.criteria, labels=guideCopy(lang).labels;
     const guide=guideCopy(lang);
     const lines=[];
@@ -380,7 +381,7 @@ function localSchemeAnswer(query,lang) {
     else if(intent==='fee')body=chatText(lang,'The current application or service fee is not separately verified here. Use the official instructions below before paying anyone.','நடப்பு விண்ணப்பம் அல்லது சேவைக் கட்டணம் இங்கு தனியாக உறுதி செய்யப்படவில்லை. பணம் செலுத்தும் முன் அரசு வழிமுறையைப் பாருங்கள்.','वर्तमान आवेदन या सेवा शुल्क यहाँ अलग से सत्यापित नहीं है। भुगतान से पहले आधिकारिक निर्देश देखें।');
     else if(intent==='payment')body=chatText(lang,'Individual payment dates and status, and personal application records, cannot be checked in JanMitra. If you have already applied, check the official beneficiary or application status route.','தனிப்பட்ட பணம் வழங்கும் தேதி, நிலை அல்லது விண்ணப்பப் பதிவுகளை ஜன்மித்ராவில் சரிபார்க்க முடியாது. விண்ணப்பித்திருந்தால் அரசு பயனாளர் அல்லது விண்ணப்ப நிலையைப் பாருங்கள்.','व्यक्तिगत भुगतान तारीख, स्थिति या आवेदन रिकॉर्ड जनमित्र में नहीं जाँचे जा सकते। आवेदन किया है तो आधिकारिक लाभार्थी या आवेदन स्थिति देखें।');
     else if(intent==='apply')body=resultCopy(lang).apply+':\n'+facts.apply.map((x,i)=>(i+1)+'. '+x).join('\n');
-    else if(['eligibility','age','income'].includes(intent))body=chatCriterionAnswer(scheme,result,lang,intent);
+    else if(['eligibility','age','income'].includes(intent)){body=chatCriterionAnswer(scheme,result,lang,intent);if(scheme.discoveryGuidance)lastGroundedAnswer.audioItems=[body];}
     else if(intent==='link')body=chatText(lang,'Use the official link below to check the scheme and current application instructions.','திட்டத்தையும் நடப்பு விண்ணப்ப வழிமுறைகளையும் கீழேயுள்ள அரசு இணைப்பில் பாருங்கள்.','योजना और वर्तमान आवेदन निर्देश नीचे दिए आधिकारिक लिंक पर देखें।')+'\n'+applicationStatusText(scheme,lang);
     else if(intent==='video'){
         const videos=OFFICIAL_APPLICATION_VIDEOS[scheme.id]||[];

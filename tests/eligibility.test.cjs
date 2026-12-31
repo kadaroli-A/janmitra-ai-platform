@@ -29,8 +29,8 @@ test('missing mandatory fields abstain rather than qualifying', () => {
 });
 
 test('state rule distinguishes missing data, mismatch and matching localized input', () => {
-    const classify = state => read('checkEligibility({age:18,occupation:"student",state:' +
-        JSON.stringify(state) + '}, VERIFIED_SCHEMES["tn-free-laptop"], "en").status');
+    const classify = state => read('checkEligibility({age:21,occupation:"student",institutionType:"government",courseType:"engineering",studyYear:4,state:' +
+        JSON.stringify(state) + '}, VERIFIED_SCHEMES["vetri-laptop"], "en").status');
     assert.equal(classify(null), 'need_more_info');
     assert.equal(classify('Kerala'), 'not_eligible');
     assert.equal(classify('Tamil Nadu'), 'verify_official');
@@ -58,7 +58,7 @@ test('other gender is not treated as a known male or female value', () => {
 test('known uncollected checks never produce a demo match', () => {
     for (const [id, field] of [['pm-kisan', 'land'], ['pm-kisan-maandhan', 'land'], ['pmay', 'income'], ['ujjwala', 'household'], ['ayushman-bharat', 'pmjay'], ['tn-free-laptop', 'institution']]) {
         const result = read(`checkEligibility({age:23,gender:"female",occupation:"${id === 'tn-free-laptop' ? 'student' : 'farmer'}",state:"Tamil Nadu"}, VERIFIED_SCHEMES[${JSON.stringify(id)}], "en")`);
-        assert.equal(result.status, 'verify_official', id);
+        assert.equal(result.status, id==='tn-free-laptop'?'catalog_only':'verify_official', id);
         assert.equal(result.eligible, false);
         assert.ok(result.unchecked_fields.includes(field), id);
         assert.equal(result.next_steps.length, 0);
@@ -90,6 +90,7 @@ test('latest entries have a source, localized names and no automatic eligibility
         const answer = read(`checkEligibility({age:22,occupation:"student",state:"Tamil Nadu",gender:"${gender}"}, VERIFIED_SCHEMES[${JSON.stringify(id)}], "ta")`);
         assert.equal(answer.eligible, false);
         if(id==='pm-viksit-bharat-rozgar')assert.equal(answer.status,'not_eligible');
+        else if(id==='pm-surya-ghar')assert.equal(answer.status,'need_more_info');
         else assert.ok(['catalog_only','verify_official'].includes(answer.status));
     }
     assert.equal(read('findSchemeByName("தமிழ் புதல்வன் பற்றி சொல்லுங்கள்").id'), 'tamil-pudhalvan');
@@ -218,7 +219,7 @@ test('expanded state and central programs are source-backed, unique, and not aut
         }
         const [scheme, guide, assessed] = read(`[VERIFIED_SCHEMES["${r.id}"], SCHEME_GUIDES["${r.id}"],
             checkEligibility({state:"${r.state}", age:65, gender:"female", occupation:"student"}, VERIFIED_SCHEMES["${r.id}"], "ta")]`);
-        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24','2026-12-28','2026-12-29','2026-12-30'].includes(scheme.verifiedOn), r.id);
+        assert.ok(['2026-12-20','2026-12-22','2026-12-23','2026-12-24','2026-12-28','2026-12-29','2026-12-30','2026-12-31'].includes(scheme.verifiedOn), r.id);
         assert.equal(assessed.eligible,false,r.id);
         assert.ok(!r.browseOnly || !assessed.profile_match,r.id);
         for (const language of ['en','ta','hi']) {
@@ -724,7 +725,7 @@ test('Karnataka schemes do not certify uncollected employment history, cards or 
  assert.equal(check('ka-yuva-nidhi',base).status,'verify_official');
  assert.equal(check('ka-yuva-nidhi',{...base,state:'Tamil Nadu'}).status,'not_eligible');
  assert.equal(check('ka-yuva-nidhi',{...base,occupation:'student'}).status,'not_eligible');
- assert.equal(check('ka-anna-bhagya',base).status,'catalog_only');
+ assert.equal(check('ka-anna-bhagya',base).status,'need_more_info');
  assert.equal(check('ka-udyogini',base).status,'catalog_only');
 });
 

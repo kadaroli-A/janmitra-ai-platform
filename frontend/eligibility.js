@@ -936,6 +936,31 @@ function checkEligibility(profile, scheme, lang) {
         else check('scopeSSGovJob',['none','permanent'].includes(job),job==='none',null);
     }
 
+
+    if(scheme.id==='ka-anna-bhagya'&&scheme.scopedScreening){
+        const card=profile.scopeAnnaCard;
+        check('scopeAnnaCard',['phh','aay','other','none'].includes(card),['phh','aay'].includes(card),
+            ['other','none'].includes(card)?({en:'The current qualifying-card route requires PHH/BPL or AAY. Check new-card guidance if needed.',ta:'நடப்பு வழிக்கு பி.எச்.எச், பி.பி.எல் அல்லது ஏ.ஏ.ஒய் அட்டை தேவை. புதிய அட்டை வழியை அரசு தளத்தில் பாருங்கள்.',hi:'वर्तमान मार्ग के लिए PHH/BPL या AAY कार्ड चाहिए। जरूरत हो तो नए कार्ड की सरकारी जानकारी देखें।'}[lang]):null,['phh','aay']);
+        if(card==='aay'){
+            const members=profile.scopeAnnaAayMembers;
+            if(members==='threeOrLess')criterionResults.push({field:'scopeAnnaAayMembers',status:'official_check',reason:scheme.verification[lang]});
+            else check('scopeAnnaAayMembers',members==='fourPlus',members==='fourPlus',null);
+        }
+    }
+    if(scheme.id==='pm-surya-ghar'&&scheme.scopedScreening){
+        const route=profile.scopeSuryaConnection;
+        if(route==='otherRoute')criterionResults.push({field:'scopeSuryaConnection',status:'official_check',reason:scheme.verification[lang]});
+        else check('scopeSuryaConnection',['residential','nonResidential'].includes(route),route==='residential',route==='nonResidential'?({en:'This direct household subsidy route requires a grid-connected residential connection.',ta:'இந்த நேரடி வீட்டு மானிய வழிக்கு மின் கட்டமைப்புடன் இணைந்த வீட்டு இணைப்பு தேவை.',hi:'इस सीधे घरेलू अनुदान मार्ग के लिए ग्रिड से जुड़ा घरेलू कनेक्शन चाहिए।'}[lang]):null,'residential');
+        if(route==='residential'){
+            const roof=profile.scopeSuryaRoof, prior=profile.scopeSuryaPrior;
+            check('scopeSuryaRoof',['yes','no'].includes(roof),roof==='yes',roof==='no'?({en:'The rooftop installation needs roof access and permission; enquire about alternative routes.',ta:'கூரையில் அமைக்க இடமும் அனுமதியும் வேண்டும். மாற்று வழிகளை அரசு தளத்தில் கேளுங்கள்.',hi:'छत पर लगाने की जगह और अनुमति चाहिए। अन्य मार्ग के बारे में पूछें।'}[lang]):null,'yes');
+            if(roof==='yes'){
+                if(prior==='other')criterionResults.push({field:'scopeSuryaPrior',status:'official_check',reason:scheme.verification[lang]});
+                else check('scopeSuryaPrior',['new','expandBelow3','noAdditional'].includes(prior),['new','expandBelow3'].includes(prior),prior==='noAdditional'?({en:'No additional central subsidy is indicated for an unchanged or relocated subsidised system, or previously subsidised capacity of 3 kW or more.',ta:'அதே மானிய அமைப்பு அல்லது இடமாற்றிய அமைப்பு, அல்லது முன் 3 கிலோவாட் அல்லது மேல் மானியம் பெற்றால் கூடுதல் மத்திய மானியம் இல்லை.',hi:'उसी या स्थानांतरित सब्सिडी वाले संयंत्र अथवा पहले 3 किलोवाट या अधिक सब्सिडी पर अतिरिक्त केंद्रीय अनुदान नहीं।'}[lang]):null,['new','expandBelow3']);
+            }
+        }
+    }
+
     // The form cannot verify these rules. Keep the scheme discoverable without
     // claiming a match, and ask the user to confirm on the official site.
     const unchecked = [...(scheme.verify || [])];
@@ -951,11 +976,12 @@ function checkEligibility(profile, scheme, lang) {
     for (const field of [...new Set(unchecked)]) {
         criterionResults.push({field, status: 'official_check', reason: officialCheckMessage([field], lang, scheme.verification)});
     }
-    const status = scheme.browseOnly ? 'catalog_only' : failed ? 'not_eligible' : missingFields.length ? 'need_more_info' :
+    const status = (scheme.browseOnly || scheme.discoveryOnly) ? 'catalog_only' : failed ? 'not_eligible' : missingFields.length ? 'need_more_info' :
         unchecked.length ? 'verify_official' : 'eligible';
     const eligible = status === 'eligible';
     const ruleCoverage = {matched:passed, evaluated:checks, missing:missingFields.length, officialChecks:[...new Set(unchecked)].length};
     const explanation = status === 'need_more_info' ? missingEligibilityMessage(missingFields, lang) :
+        status==='catalog_only'&&scheme.discoveryGuidance ? (scheme.discoveryGuidance[lang]||scheme.discoveryGuidance.en) :
         ['catalog_only', 'verify_official'].includes(status) ? officialCheckMessage(unchecked, lang, scheme.verification) : buildExplanation(eligible, status==='not_eligible'?[...new Set(criterionResults.filter(row=>row.status==='not_matched').map(row=>row.reason).filter(Boolean))]:reasons, scheme, lang, profile);
     const missingDocuments = getMissingDocuments(profile, scheme, lang);
     const nextSteps = ['need_more_info', 'verify_official', 'catalog_only'].includes(status) ? [] : getNextSteps(eligible, scheme, lang);
