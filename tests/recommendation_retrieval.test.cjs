@@ -74,10 +74,10 @@ test('new official PMUY, Maandhan and MUDRA evidence keeps scheme-specific condi
  const ids=['ujjwala','pm-kisan-maandhan','mudra'];
  for(const id of ids){
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
-  assert.ok(g.documentsSourceUrl);assert.equal(g.documentsChecked,'2026-12-29');
+  assert.ok(g.documentsSourceUrl);assert.equal(g.documentsChecked,id==='mudra'?'2026-12-31':'2026-12-29');
   for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=5);
   const rows=read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+')');
-  assert.equal(rows.length,4);
+  assert.equal(rows.length,id==='mudra'?6:4);
   assert.ok(rows.every(r=>r.summary.en&&r.summary.ta&&r.summary.hi));
  }
  assert.match(read('SCHEME_GUIDES.ujjwala.documents.en.join(" ")'),/deprivation declaration/i);
@@ -160,9 +160,9 @@ test('Kerala employment schemes distinguish individual, group, vulnerable and se
   assert.equal(s.criteria.state,'kerala');
   const g=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
   assert.equal(g.documentEvidence,'partial');
-  assert.equal(g.documentsChecked,'2026-12-29');
+  assert.equal(g.documentsChecked,'2026-12-31');
   for(const lang of ['en','ta','hi'])assert.ok(g.documents[lang].length>=3);
-  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+').length')>=4);
+  assert.ok(read('JANMITRA_OFFICIAL_EVIDENCE.filter(r=>r.scheme==='+JSON.stringify(id)+').length')>=5);
  }
  assert.match(read('SCHEME_GUIDES["kl-job-club"].documents.en.join(" ")'),/partnership agreement/);
  assert.doesNotMatch(read('SCHEME_GUIDES["kl-kesru"].documents.en.join(" ")'),/partnership/);
@@ -822,7 +822,7 @@ test('Kerala employment forms preserve distinct current document evidence and pa
   for(const lang of ['ta','hi'])assert.equal(g.documents[lang].length,g.documents.en.length);
   const e=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==='+JSON.stringify(id+'-documents')+')');
   assert.equal(e.url,g.documentsSourceUrl);
-  for(const lang of ['en','ta','hi'])assert.equal(e.summary[lang],g.documents[lang].join('; '));
+  for(const lang of ['en','ta','hi'])assert.equal(e.summary[lang],g.documents[lang].slice(0,-1).join('; '));
  }
 });
 
@@ -1463,4 +1463,18 @@ test('Dec 31 official hostel route checklist, local exceptions and fresh campus 
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["od-cm-kisan"][0].id'),'23OLHZ7yFtg');
  assert.equal(read('OFFICIAL_APPLICATION_VIDEOS["kl-sthree-suraksha"][0].id'),'PeaHBjklQGg');
  assert.match(read('SCHEME_GUIDES["tn-tribal-scholarship"].documents.en.join(" ")'),/not a verified separate/);
+});
+
+test('PMMY lender routes and Kerala prerequisite lists stay scoped and source grounded',()=>{
+ const m=read('SCHEME_GUIDES.mudra');
+ assert.equal(m.documentEvidence,'partial');
+ assert.match(m.documents.en.join(' '),/Bank of Baroda.*Other lenders may differ/);
+ assert.match(m.documents.en.join(' '),/Digital Mudra.*six-month bank statement.*not all PMMY loans/);
+ for(const id of ['kl-kesru','kl-job-club','kl-saranya','kl-kaivalya','kl-navajeevan']){
+   const guide=read('SCHEME_GUIDES['+JSON.stringify(id)+']');
+   const source=read('JANMITRA_OFFICIAL_EVIDENCE.find(x=>x.id==='+JSON.stringify(id+'-registration-prerequisites')+')');
+   assert.equal(source.url,'https://employment.kerala.gov.in/en/registration-renewal/');
+   assert.equal(guide.documentEvidence,'partial');
+   for(const lang of ['en','ta','hi'])assert.equal(guide.documents[lang].at(-1),source.summary[lang]);
+ }
 });

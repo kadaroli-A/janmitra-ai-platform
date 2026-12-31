@@ -13090,5 +13090,124 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "apply",
       "documents"
     ]
+  },
+  {
+    "scheme": "mudra",
+    "id": "pmmy-bob-branch-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://bankofbaroda.bank.in/loans/pradhan-mantri-mudra-yojana",
+    "section": "Bank of Baroda PMMY Documentation; branch lender-specific list",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Bank of Baroda's PMMY branch checklist: completed loan form, a permitted identity proof and address proof for each applicant, business identity/address records, recent photos, applicable community/minority proof, and evidence of the credit need such as supplier quotations. The bank may ask for further sanction-specific records. Other lenders may differ.",
+      "ta": "பேங்க் ஆஃப் பரோடா PMMY கிளைப் பட்டியல்: பூர்த்தி செய்த கடன் படிவம், ஒவ்வொரு விண்ணப்பதாரருக்கும் ஏற்ற அடையாள/முகவரிச் சான்று, தொழில் அடையாளம்/முகவரி ஆவணங்கள், சமீபத்திய புகைப்படம், பொருந்தும் சமூக/சிறுபான்மைச் சான்று, கடன் தேவைக்கான விற்பனையாளர் விலைப்புள்ளி போன்ற ஆதாரம். ஒப்புதலுக்கான கூடுதல் ஆவணங்களை வங்கி கேட்கலாம்; பிற வங்கிகள் வேறுபடலாம்.",
+      "hi": "बैंक ऑफ बड़ौदा की PMMY शाखा सूची: भरा हुआ ऋण फॉर्म, प्रत्येक आवेदक का स्वीकार्य पहचान व पता प्रमाण, व्यवसाय पहचान/पता दस्तावेज़, हाल की फोटो, लागू समुदाय/अल्पसंख्यक प्रमाण और ऋण आवश्यकता का प्रमाण जैसे आपूर्तिकर्ता कोटेशन। बैंक मंजूरी के लिए अतिरिक्त दस्तावेज़ माँग सकता है। अन्य ऋणदाताओं की सूची भिन्न हो सकती है."
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "mudra",
+    "id": "pmmy-bob-digital-docs",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://bankofbaroda.bank.in/business-banking/msme-banking/loans-and-advances/digital-mudra-loan",
+    "section": "Bank of Baroda Digital Mudra prerequisites; existing individual/sole-proprietor route",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Bank of Baroda's separate Digital Mudra route for existing individual/sole-proprietor businesses lists PAN, Udyam details, GST login if registered, registered mobile, digitally downloaded six-month bank statement, applicable business registration/KYC, associate concerns and existing loan details. The page lists optional email and valid mobile. This is a lender-specific digital route, not all PMMY loans.",
+      "ta": "பேங்க் ஆஃப் பரோடாவின் தனி Digital Mudra வழி ஏற்கெனவே தொழில் செய்யும் தனிநபர்/தனி உரிமையாளர்களுக்கு: PAN, உதயம் பதிவு, இருந்தால் GST உள்நுழைவு, பதிவு செய்த கைபேசி, மின்னணுவாகப் பதிவிறக்கிய ஆறு மாத வங்கி அறிக்கை, பொருந்தும் தொழில் பதிவு/KYC, தொடர்புடைய நிறுவனங்கள் மற்றும் கடன் விவரம். செல்லுபடியாகும் கைபேசி மற்றும் விருப்ப மின்னஞ்சல். இந்த வங்கியின் மின்னணு வழி மட்டுமே; அனைத்து PMMY கடன்களுக்கும் அல்ல.",
+      "hi": "बैंक ऑफ बड़ौदा का अलग डिजिटल मुद्रा मार्ग मौजूदा व्यक्तिगत/एकल स्वामित्व वाले व्यवसाय के लिए है: PAN, उद्यम विवरण, पंजीकृत होने पर GST लॉगिन, पंजीकृत मोबाइल, डिजिटल रूप से डाउनलोड छह महीने का बैंक स्टेटमेंट, लागू व्यवसाय पंजीकरण/KYC, संबद्ध कारोबार और मौजूदा ऋण विवरण। वैध मोबाइल और वैकल्पिक ईमेल। यह बैंक-विशिष्ट डिजिटल मार्ग है, सभी PMMY ऋणों का नियम नहीं।"
+    },
+    "preferredTopics": [
+      "documents",
+      "apply"
+    ]
+  },
+  {
+    "scheme": "kl-kesru",
+    "id": "kl-kesru-registration-prerequisites",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://employment.kerala.gov.in/en/registration-renewal/",
+    "section": "Kerala Employment Department: original certificates for registration/verification (prerequisite only)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "If Employment Exchange registration is not yet active, Kerala's registration/renewal page lists original residence and age proofs, education/experience certificates and marks, community proof where claiming reservation, medical disability proof where applicable, and marital-status proof where claiming the relevant preference. For online registration, produce originals within 90 days to retain registration-date seniority. These are registration prerequisites, not the full loan checklist.",
+      "ta": "வேலைவாய்ப்பு அலுவலகப் பதிவு இன்னும் நடப்பில் இல்லையெனில் கேரள பதிவு/புதுப்பிப்பு வழிகாட்டியில் இருப்பிடம், வயது, கல்வி/அனுபவம் மற்றும் மதிப்பெண் சான்றுகளின் அசல்கள்; இடஒதுக்கீடு கோரினால் சமூகச் சான்று, பொருந்தினால் மாற்றுத்திறன் மருத்துவச் சான்று, அதற்கான முன்னுரிமை கோரினால் திருமண நிலைச் சான்று குறிப்பிடப்பட்டுள்ளது. இணையப் பதிவின் தேதியிலிருந்து பணிமூப்பு பெற 90 நாட்களுக்குள் அசல்களை அளிக்கவும். இவை பதிவிற்கானவை, முழுக் கடன் ஆவணப் பட்டியல் அல்ல.",
+      "hi": "यदि रोजगार कार्यालय में पंजीकरण सक्रिय नहीं है, केरल की पंजीकरण/नवीनीकरण सूची में निवास और आयु के मूल प्रमाण, शिक्षा/अनुभव प्रमाण व अंकपत्र, आरक्षण दावा होने पर समुदाय प्रमाण, लागू होने पर दिव्यांगता मेडिकल प्रमाण और संबंधित प्राथमिकता हेतु वैवाहिक स्थिति प्रमाण हैं। ऑनलाइन पंजीकरण की तारीख से वरिष्ठता पाने के लिए 90 दिन में मूल दस्तावेज दिखाएँ। यह पंजीकरण की शर्त है, ऋण की पूरी सूची नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-job-club",
+    "id": "kl-job-club-registration-prerequisites",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://employment.kerala.gov.in/en/registration-renewal/",
+    "section": "Kerala Employment Department: original certificates for registration/verification (prerequisite only)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "If Employment Exchange registration is not yet active, Kerala's registration/renewal page lists original residence and age proofs, education/experience certificates and marks, community proof where claiming reservation, medical disability proof where applicable, and marital-status proof where claiming the relevant preference. For online registration, produce originals within 90 days to retain registration-date seniority. These are registration prerequisites, not the full loan checklist.",
+      "ta": "வேலைவாய்ப்பு அலுவலகப் பதிவு இன்னும் நடப்பில் இல்லையெனில் கேரள பதிவு/புதுப்பிப்பு வழிகாட்டியில் இருப்பிடம், வயது, கல்வி/அனுபவம் மற்றும் மதிப்பெண் சான்றுகளின் அசல்கள்; இடஒதுக்கீடு கோரினால் சமூகச் சான்று, பொருந்தினால் மாற்றுத்திறன் மருத்துவச் சான்று, அதற்கான முன்னுரிமை கோரினால் திருமண நிலைச் சான்று குறிப்பிடப்பட்டுள்ளது. இணையப் பதிவின் தேதியிலிருந்து பணிமூப்பு பெற 90 நாட்களுக்குள் அசல்களை அளிக்கவும். இவை பதிவிற்கானவை, முழுக் கடன் ஆவணப் பட்டியல் அல்ல.",
+      "hi": "यदि रोजगार कार्यालय में पंजीकरण सक्रिय नहीं है, केरल की पंजीकरण/नवीनीकरण सूची में निवास और आयु के मूल प्रमाण, शिक्षा/अनुभव प्रमाण व अंकपत्र, आरक्षण दावा होने पर समुदाय प्रमाण, लागू होने पर दिव्यांगता मेडिकल प्रमाण और संबंधित प्राथमिकता हेतु वैवाहिक स्थिति प्रमाण हैं। ऑनलाइन पंजीकरण की तारीख से वरिष्ठता पाने के लिए 90 दिन में मूल दस्तावेज दिखाएँ। यह पंजीकरण की शर्त है, ऋण की पूरी सूची नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-saranya",
+    "id": "kl-saranya-registration-prerequisites",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://employment.kerala.gov.in/en/registration-renewal/",
+    "section": "Kerala Employment Department: original certificates for registration/verification (prerequisite only)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "If Employment Exchange registration is not yet active, Kerala's registration/renewal page lists original residence and age proofs, education/experience certificates and marks, community proof where claiming reservation, medical disability proof where applicable, and marital-status proof where claiming the relevant preference. For online registration, produce originals within 90 days to retain registration-date seniority. These are registration prerequisites, not the full loan checklist.",
+      "ta": "வேலைவாய்ப்பு அலுவலகப் பதிவு இன்னும் நடப்பில் இல்லையெனில் கேரள பதிவு/புதுப்பிப்பு வழிகாட்டியில் இருப்பிடம், வயது, கல்வி/அனுபவம் மற்றும் மதிப்பெண் சான்றுகளின் அசல்கள்; இடஒதுக்கீடு கோரினால் சமூகச் சான்று, பொருந்தினால் மாற்றுத்திறன் மருத்துவச் சான்று, அதற்கான முன்னுரிமை கோரினால் திருமண நிலைச் சான்று குறிப்பிடப்பட்டுள்ளது. இணையப் பதிவின் தேதியிலிருந்து பணிமூப்பு பெற 90 நாட்களுக்குள் அசல்களை அளிக்கவும். இவை பதிவிற்கானவை, முழுக் கடன் ஆவணப் பட்டியல் அல்ல.",
+      "hi": "यदि रोजगार कार्यालय में पंजीकरण सक्रिय नहीं है, केरल की पंजीकरण/नवीनीकरण सूची में निवास और आयु के मूल प्रमाण, शिक्षा/अनुभव प्रमाण व अंकपत्र, आरक्षण दावा होने पर समुदाय प्रमाण, लागू होने पर दिव्यांगता मेडिकल प्रमाण और संबंधित प्राथमिकता हेतु वैवाहिक स्थिति प्रमाण हैं। ऑनलाइन पंजीकरण की तारीख से वरिष्ठता पाने के लिए 90 दिन में मूल दस्तावेज दिखाएँ। यह पंजीकरण की शर्त है, ऋण की पूरी सूची नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-kaivalya",
+    "id": "kl-kaivalya-registration-prerequisites",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://employment.kerala.gov.in/en/registration-renewal/",
+    "section": "Kerala Employment Department: original certificates for registration/verification (prerequisite only)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "If Employment Exchange registration is not yet active, Kerala's registration/renewal page lists original residence and age proofs, education/experience certificates and marks, community proof where claiming reservation, medical disability proof where applicable, and marital-status proof where claiming the relevant preference. For online registration, produce originals within 90 days to retain registration-date seniority. These are registration prerequisites, not the full loan checklist.",
+      "ta": "வேலைவாய்ப்பு அலுவலகப் பதிவு இன்னும் நடப்பில் இல்லையெனில் கேரள பதிவு/புதுப்பிப்பு வழிகாட்டியில் இருப்பிடம், வயது, கல்வி/அனுபவம் மற்றும் மதிப்பெண் சான்றுகளின் அசல்கள்; இடஒதுக்கீடு கோரினால் சமூகச் சான்று, பொருந்தினால் மாற்றுத்திறன் மருத்துவச் சான்று, அதற்கான முன்னுரிமை கோரினால் திருமண நிலைச் சான்று குறிப்பிடப்பட்டுள்ளது. இணையப் பதிவின் தேதியிலிருந்து பணிமூப்பு பெற 90 நாட்களுக்குள் அசல்களை அளிக்கவும். இவை பதிவிற்கானவை, முழுக் கடன் ஆவணப் பட்டியல் அல்ல.",
+      "hi": "यदि रोजगार कार्यालय में पंजीकरण सक्रिय नहीं है, केरल की पंजीकरण/नवीनीकरण सूची में निवास और आयु के मूल प्रमाण, शिक्षा/अनुभव प्रमाण व अंकपत्र, आरक्षण दावा होने पर समुदाय प्रमाण, लागू होने पर दिव्यांगता मेडिकल प्रमाण और संबंधित प्राथमिकता हेतु वैवाहिक स्थिति प्रमाण हैं। ऑनलाइन पंजीकरण की तारीख से वरिष्ठता पाने के लिए 90 दिन में मूल दस्तावेज दिखाएँ। यह पंजीकरण की शर्त है, ऋण की पूरी सूची नहीं।"
+    }
+  },
+  {
+    "scheme": "kl-navajeevan",
+    "id": "kl-navajeevan-registration-prerequisites",
+    "topics": [
+      "documents",
+      "apply"
+    ],
+    "url": "https://employment.kerala.gov.in/en/registration-renewal/",
+    "section": "Kerala Employment Department: original certificates for registration/verification (prerequisite only)",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "If Employment Exchange registration is not yet active, Kerala's registration/renewal page lists original residence and age proofs, education/experience certificates and marks, community proof where claiming reservation, medical disability proof where applicable, and marital-status proof where claiming the relevant preference. For online registration, produce originals within 90 days to retain registration-date seniority. These are registration prerequisites, not the full loan checklist.",
+      "ta": "வேலைவாய்ப்பு அலுவலகப் பதிவு இன்னும் நடப்பில் இல்லையெனில் கேரள பதிவு/புதுப்பிப்பு வழிகாட்டியில் இருப்பிடம், வயது, கல்வி/அனுபவம் மற்றும் மதிப்பெண் சான்றுகளின் அசல்கள்; இடஒதுக்கீடு கோரினால் சமூகச் சான்று, பொருந்தினால் மாற்றுத்திறன் மருத்துவச் சான்று, அதற்கான முன்னுரிமை கோரினால் திருமண நிலைச் சான்று குறிப்பிடப்பட்டுள்ளது. இணையப் பதிவின் தேதியிலிருந்து பணிமூப்பு பெற 90 நாட்களுக்குள் அசல்களை அளிக்கவும். இவை பதிவிற்கானவை, முழுக் கடன் ஆவணப் பட்டியல் அல்ல.",
+      "hi": "यदि रोजगार कार्यालय में पंजीकरण सक्रिय नहीं है, केरल की पंजीकरण/नवीनीकरण सूची में निवास और आयु के मूल प्रमाण, शिक्षा/अनुभव प्रमाण व अंकपत्र, आरक्षण दावा होने पर समुदाय प्रमाण, लागू होने पर दिव्यांगता मेडिकल प्रमाण और संबंधित प्राथमिकता हेतु वैवाहिक स्थिति प्रमाण हैं। ऑनलाइन पंजीकरण की तारीख से वरिष्ठता पाने के लिए 90 दिन में मूल दस्तावेज दिखाएँ। यह पंजीकरण की शर्त है, ऋण की पूरी सूची नहीं।"
+    }
   }
 ];
