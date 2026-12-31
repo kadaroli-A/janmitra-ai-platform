@@ -62,6 +62,10 @@ with sync_playwright() as p:
    assert page.evaluate('analysisResults.profile.govtSchoolHistory') is None
    assert page.locator('#main-rag-demo-key').count()==0
    assert page.locator('#eligible-cards-page4 .personalized-scheme-card').count()>0
+   assert page.locator('.scheme-summary-explainer').is_visible()
+   assert page.locator('.scheme-result-summary > div').count()==3
+   assert page.evaluate("document.querySelector('.scheme-summary-explainer').nextElementSibling.className")=='scheme-result-summary'
+   assert page.evaluate("(()=>{const counts=[...document.querySelectorAll('.scheme-result-summary strong')].map(x=>Number(x.textContent));return counts[0]+counts[1]===document.querySelectorAll('#eligible-cards-page4 .personalized-scheme-card').length})()")
    assert page.evaluate("document.getElementById('eligible-cards-page4').compareDocumentPosition(document.getElementById('main-recommendation-rag')) & Node.DOCUMENT_POSITION_FOLLOWING")
    fit('results')
    page.locator('#eligible-cards-page4 .scheme-guide-button').first.click()

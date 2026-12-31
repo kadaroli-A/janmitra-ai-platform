@@ -1847,15 +1847,49 @@ function relevantMissingSchemes() {
 }
 function makeResultSummary(entries, lang) {
     const copy = ({en:{match:'Profile match',verify:'Official check',missing:'More details'},ta:{match:'பொருந்தும்',verify:'அதிகாரப்பூர்வ சரிபார்ப்பு',missing:'கூடுதல் விவரம்'},hi:{match:'मेल',verify:'आधिकारिक जाँच',missing:'और विवरण'}})[lang] || CIVIC_RESULT_COPY.en;
+    const matched = entries.filter(e => e.result.status === 'eligible').length;
+    const verify = entries.filter(e => e.result.status === 'verify_official').length;
+    const missing = relevantMissingSchemes().length;
+    // Count the already-screened suggestions; pending questions are not matches.
+    // The result wording does not change eligibility or imply government approval.
+    const message = ({
+        en: {
+            potential: n => `${n} potentially relevant ${n === 1 ? 'scheme found' : 'schemes found'}. Final eligibility requires official verification.`,
+            mixed: (m,v) => `${m} ${m === 1 ? 'scheme matches' : 'schemes match'} your stated details; ${v} ${v === 1 ? 'more needs' : 'more need'} official verification. Confirm final eligibility with the official authority.`,
+            matches: n => `${n} ${n === 1 ? 'scheme matches' : 'schemes match'} your stated details. Confirm final eligibility with the official authority.`,
+            pending: 'No suggestions confirmed yet. Answer the additional questions below to discover more possibilities.',
+            empty: 'No suggestions from the details provided. Edit your profile or explore the scheme catalogue; this is not a government eligibility decision.'
+        },
+        ta: {
+            potential: n => `உங்களுக்குப் பொருந்தக்கூடிய ${n} திட்டங்கள் கண்டறியப்பட்டுள்ளன. இறுதித் தகுதிக்கு அதிகாரப்பூர்வ சரிபார்ப்பு தேவை.`,
+            mixed: (m,v) => `${m} திட்டங்கள் உங்கள் விவரங்களுடன் பொருந்துகின்றன; மேலும் ${v} திட்டங்களுக்கு அதிகாரப்பூர்வ சரிபார்ப்பு தேவை. இறுதித் தகுதியை அரசு அலுவலகத்தில் உறுதிசெய்யுங்கள்.`,
+            matches: n => `${n} திட்டங்கள் உங்கள் விவரங்களுடன் பொருந்துகின்றன. இறுதித் தகுதியை அரசு அலுவலகத்தில் உறுதிசெய்யுங்கள்.`,
+            pending: 'இன்னும் திட்டங்கள் உறுதியாகப் பரிந்துரைக்கப்படவில்லை. கூடுதல் கேள்விகளுக்குப் பதிலளித்தால் மேலும் திட்டங்களைச் சரிபார்க்கலாம்.',
+            empty: 'நீங்கள் கொடுத்த விவரங்களின் அடிப்படையில் திட்டப் பரிந்துரைகள் இல்லை. விவரங்களைத் திருத்துங்கள் அல்லது திட்டப் பட்டியலைப் பாருங்கள்; இது அரசு தகுதி முடிவல்ல.'
+        },
+        hi: {
+            potential: n => `आपके लिए ${n} संभावित योजनाएँ मिली हैं। अंतिम पात्रता के लिए आधिकारिक सत्यापन जरूरी है।`,
+            mixed: (m,v) => `${m} योजनाएँ आपके बताए विवरण से मेल खाती हैं; ${v} अन्य योजनाओं की आधिकारिक जाँच बाकी है। अंतिम पात्रता सरकारी प्राधिकरण से पुष्टि करें।`,
+            matches: n => `${n} योजनाएँ आपके बताए विवरण से मेल खाती हैं। अंतिम पात्रता सरकारी प्राधिकरण से पुष्टि करें।`,
+            pending: 'अभी कोई योजना सुझाने की पुष्टि नहीं हुई है। और संभावनाएँ जाँचने के लिए नीचे दिए अतिरिक्त सवालों के जवाब दें।',
+            empty: 'दिए गए विवरण से कोई सुझाव नहीं मिला। अपना प्रोफ़ाइल बदलें या योजना सूची देखें; यह सरकारी पात्रता निर्णय नहीं है।'
+        }
+    })[lang] || null;
+    const notice = document.createElement('p');
+    notice.className = 'page-desc scheme-summary-explainer';
+    notice.textContent = message
+        ? (matched && verify ? message.mixed(matched,verify) : verify ? message.potential(verify) :
+            matched ? message.matches(matched) : missing ? message.pending : message.empty)
+        : resultCopy(lang).disclaimer;
     const region = document.createElement('div');
     region.className = 'scheme-result-summary';
-    for (const [label, count] of [[copy.match,entries.filter(e => e.result.status === 'eligible').length],
-        [copy.verify,entries.filter(e => e.result.status === 'verify_official').length],
-        [copy.missing,relevantMissingSchemes().length]]) {
+    for (const [label, count] of [[copy.match,matched],[copy.verify,verify],[copy.missing,missing]]) {
         const box = document.createElement('div'), number = document.createElement('strong'), text = document.createElement('span');
         number.textContent = String(count); text.textContent = label; box.append(number, text); region.appendChild(box);
     }
-    return region;
+    const summary = document.createDocumentFragment();
+    summary.append(notice,region);
+    return summary;
 }
 function makeMissingSchemeSection(lang, edit) {
     const items = relevantMissingSchemes();
@@ -2179,9 +2213,6 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     title.tabIndex = -1;
     const entries = personalizedSchemes();
     title.textContent = ({en:'Suggested schemes to review',ta:'பரிசீலிக்க வேண்டிய திட்டங்கள்',hi:'जाँचने के लिए सुझाई गई योजनाएँ'})[lang] + ' (' + entries.length + ')';
-    const notice = document.createElement('p');
-    notice.className = 'page-desc';
-    notice.textContent = copy.disclaimer;
     const cards = document.createElement('div');
     cards.className = 'scheme-cards-grid';
     cards.id = 'eligible-cards-page4';
@@ -2191,7 +2222,7 @@ function goToExplanations(announceFollowUp = false, announcement = null) {
     edit.className = 'scheme-listen-btn';
     edit.textContent = copy.edit;
     edit.onclick = () => { navigateToPage(2); selectInputMode('manual', false); document.getElementById('input-age')?.focus(); };
-    container.append(title, notice, makeResultSummary(entries,lang));
+    container.append(title, makeResultSummary(entries,lang));
     const sourceFlow=document.createElement('p');sourceFlow.className='recommendation-flow';
     const counts=({en:(a,b)=>a+' rule-checked · '+b+' catalogue-only',ta:(a,b)=>a+' தகுதி சரிபார்ப்பு · '+b+' பட்டியல் மட்டும்',hi:(a,b)=>a+' नियम-जाँच · '+b+' केवल सूची'})[lang]||((a,b)=>a+' rule-checked · '+b+' catalogue-only');
     sourceFlow.textContent=(RECOMMENDATION_COPY[lang]||RECOMMENDATION_COPY.en).flow+' '+counts(analysisResults.evaluatedCount,analysisResults.catalogCount-analysisResults.evaluatedCount)+'.';

@@ -19,6 +19,33 @@ with sync_playwright() as p:
             route.abort()
     page.route("**/*",local_only)
     page.goto(BASE, wait_until="domcontentloaded")
+    # Explicit zero, verify-only, match-only, and mixed cases in every locale.
+    summary_cases = page.evaluate("""() => {
+        const rows=[];
+        for(const lang of ['en','ta','hi']){
+            for(const [m,v] of [[0,0],[0,5],[1,0],[2,3]]){
+                const entries=[...Array.from({length:m},()=>({result:{status:'eligible'}})),
+                    ...Array.from({length:v},()=>({result:{status:'verify_official'}}))];
+                const before=JSON.stringify(entries);
+                const block=makeResultSummary(entries,lang);
+                const notice=block.querySelector('.scheme-summary-explainer');
+                rows.push({lang,m,v,notice:notice?.textContent,
+                    counts:[...block.querySelectorAll('.scheme-result-summary strong')].map(x=>Number(x.textContent)),
+                    unchanged:JSON.stringify(entries)===before});
+            }
+        }
+        return rows;
+    }""")
+    for row in summary_cases:
+        assert row["counts"]==[row["m"],row["v"],0] and row["unchanged"],row
+        if row["v"]:
+            assert str(row["v"]) in row["notice"],row
+            assert any(term in row["notice"] for term in ("official verification","அதிகாரப்பூர்வ சரிபார்ப்பு","आधिकारिक")),row
+        if row["m"]:
+            assert str(row["m"]) in row["notice"],row
+    tamil=next(x for x in summary_cases if x["lang"]=="ta" and x["m"]==0 and x["v"]==5)
+    assert tamil["notice"]=="உங்களுக்குப் பொருந்தக்கூடிய 5 திட்டங்கள் கண்டறியப்பட்டுள்ளன. இறுதித் தகுதிக்கு அதிகாரப்பூர்வ சரிபார்ப்பு தேவை.",tamil
+    print("PASS: localized result explanation distinguishes zero, verification-only, matched and mixed cases")
     page.locator("#start-btn").click()
     page.locator("#manual-mode-btn").click()
     page.locator("#input-name").fill("Synthetic Student")

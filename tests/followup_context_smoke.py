@@ -43,6 +43,15 @@ with sync_playwright() as p:
             const total=document.querySelector('.scheme-result-summary > div:last-child strong')?.textContent;
             const problem=detail=>failures.push([lang,role,detail]);
             if(rows.length!==expected.length||Number(total)!==expected.length)problem('wrong count');
+            const shown=personalizedSchemes();
+            const matched=shown.filter(e=>e.result.status==='eligible').length;
+            const verify=shown.filter(e=>e.result.status==='verify_official').length;
+            const summary=document.querySelector('.scheme-summary-explainer');
+            const counters=[...document.querySelectorAll('.scheme-result-summary strong')].map(x=>Number(x.textContent));
+            if(!summary||summary.nextElementSibling?.className!=='scheme-result-summary')problem('summary absent or out of order');
+            if(counters[0]!==matched||counters[1]!==verify||counters[2]!==expected.length)problem('incorrect summary counts');
+            if(!matched&&verify&&!summary.textContent.includes(String(verify)))problem('missing potential scheme count');
+            if(verify&&!(lang==='en'?/official/i:lang==='ta'?/அதிகாரப்பூர்வ|அரசு/:/आधिकारिक|सरकारी/).test(summary.textContent))problem('missing official verification warning');
             for(const [i,e] of expected.entries()){
                 const fields=e.result.missing_fields.filter(editable);
                 if(!rows[i]?.querySelector('p')?.textContent.startsWith(missingEligibilityMessage(fields,lang)))problem('wrong row '+e.id);
