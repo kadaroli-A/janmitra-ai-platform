@@ -170,6 +170,7 @@ const SCHEME_IMAGES = {
             "ta": "அதிகாரப்பூர்வ முதல் பட்டதாரி கூட்டுப் பிரகடனப் படிவத்தின் பகுதி",
             "hi": "आधिकारिक प्रथम स्नातक संयुक्त घोषणा का अंश"
         },
+        "kind": "document",
         "reuseNote": "Excerpt from publicly available blank official form; no personal data."
     },
     "tn-girl-child-protection": {

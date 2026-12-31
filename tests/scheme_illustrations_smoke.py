@@ -80,6 +80,16 @@ with sync_playwright() as p:
         assert link.get_attribute('href') == website
         assert card.locator('h3').bounding_box()['y'] < img.bounding_box()['y'] < link.bounding_box()['y']
         assert card.locator('figure a').count() == 0
+        if file=='tn-first-graduate.webp':
+            preview=card.locator('button.scheme-document-preview')
+            assert preview.get_attribute('aria-expanded')=='false'
+            assert img.bounding_box()['height']<=89
+            preview.click()
+            assert preview.get_attribute('aria-expanded')=='true'
+            assert img.bounding_box()['height']>89
+            assert page.evaluate('currentPage')==4
+            preview.click()
+            assert preview.get_attribute('aria-expanded')=='false'
         page.screenshot(path='/tmp/jan-five-'+file+'.png')
     assert page.evaluate('analysisResults.profile.annualFamilyIncome') == 150000
     assert page.evaluate('analysisResults.profile.district') == 'Villupuram'

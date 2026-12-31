@@ -1519,7 +1519,23 @@ function makeSchemeImage(scheme, lang) {
     const credit = document.createElement('figcaption');
     credit.className = 'scheme-photo-credit';
     credit.textContent = [asset.caption?.[lang] || asset.caption?.en, asset.credit].filter(Boolean).join(' · ');
-    figure.append(image, credit);
+    if (asset.kind === 'document') {
+        figure.classList.add('scheme-document-figure');
+        const preview = document.createElement('button');
+        preview.type = 'button';
+        preview.className = 'scheme-document-preview';
+        preview.setAttribute('aria-expanded', 'false');
+        const label = document.createElement('span');
+        const copy = ({en:['Tap to enlarge document','Reduce document preview'],ta:['ஆவணத்தைப் பெரிதாக்க','ஆவணத்தைச் சிறிதாக்க'],hi:['दस्तावेज़ बड़ा करें','दस्तावेज़ छोटा करें']})[lang] || ['Tap to enlarge document','Reduce document preview'];
+        label.textContent = copy[0];
+        preview.append(image, label);
+        preview.addEventListener('click', () => {
+            const expanded = figure.classList.toggle('is-expanded');
+            preview.setAttribute('aria-expanded', String(expanded));
+            label.textContent = copy[expanded ? 1 : 0];
+        });
+        figure.append(preview, credit);
+    } else figure.append(image, credit);
     image.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });
     image.addEventListener('error', () => figure.remove(), { once: true });
     image.src = asset.file;
