@@ -27,12 +27,12 @@ Audited catalogue and knowledge-base snapshot, 31 December 2026:
 | Schemes with direct official media links | 14 |
 | Schemes with a relevant official application/registration tutorial | 13 |
 | Schemes using written/audio tutorial fallback | 161 |
-| Schemes with official visual assets | 55 |
-| Schemes without a verified reusable visual | 119 |
+| Schemes with official visual assets | 58 |
+| Schemes without a verified reusable visual | 116 |
 
 The catalogue covers central schemes, states and union territories, with particular depth in Tamil Nadu. It separates current programme information from current application windows; a running scheme does not establish that applications are presently open. Document counts distinguish published lists from partial guidance rather than implying every department has a universal checklist.
 
-[Official photo audit](PHOTO_AUDIT.md) and its [140-record audit data](audits/official-photo-2026-12-31.json) explain the 21 new visuals and remaining text-only cards.
+[Official photo audit](PHOTO_AUDIT.md) and its [140-record audit data](audits/official-photo-2026-12-31.json) and [119-record second-source audit](audits/official-photo-second-pass-2026-12-31.json) explain the 24 new visuals and remaining text-only cards.
 
 Run `node scripts/audit_coverage.cjs` for the exact checkout's current numbers and per-scheme limitations; add `--json` for machine-readable results. [Official video audit](VIDEO_AUDIT.md) and its [174-record audit data](audits/official-video-2026-12-31.json) distinguish application tutorials, related prerequisites, portal references and fallback guidance.
 

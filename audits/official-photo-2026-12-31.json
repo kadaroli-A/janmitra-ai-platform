@@ -1,11 +1,11 @@
 {
   "reviewedOn": "2026-12-31",
-  "scope": "140 schemes without a locally displayed official visual at the start of the audit; pre-existing 34 assets are outside the new reuse review.",
+  "scope": "140 originally missing official visuals audited; 119 unresolved records underwent an independent second-source pass; pre-existing 34 outside new reuse review.",
   "before": 34,
   "audited": 140,
-  "added": 21,
-  "after": 55,
-  "remainingWithoutVerifiedVisual": 119,
+  "added": 24,
+  "after": 58,
+  "remainingWithoutVerifiedVisual": 116,
   "rows": [
     {
       "id": "tn-uyegp",
@@ -19,7 +19,9 @@
         "https://www.tn.gov.in/scheme_details.php?id=MzM%3D",
         "https://msmeonline.tn.gov.in/needs/pdf/guideline_tofill_application.pdf#page=4"
       ],
-      "finding": "Only scheme text, guidelines, application/required applicant-photo records found; no verified scheme-specific reusable visual found."
+      "finding": "Only scheme text, guidelines, application/required applicant-photo records found; no verified scheme-specific reusable visual found.",
+      "firstPassFinding": "Only scheme text, guidelines, application/required applicant-photo records found; no verified scheme-specific reusable visual found.",
+      "secondPassFinding": "Targeted English exact and abbreviated UYEGP loan distribution/inauguration searches in Tamil Nadu government portals returned already-reviewed scheme text or unrelated NRLM/Unemployment Assistance Scheme. No new exact official visual."
     },
     {
       "id": "tg-mahalaxmi-bus",
@@ -30,9 +32,15 @@
         "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
         "https://www.des.telangana.gov.in/publications/Socio%20Economic%20Outlook-2024.pdf#page=194",
         "https://www.telangana.gov.in/website-policies/copyright-policy/",
-        "https://www.transport.telangana.gov.in/html/copyright-policy.html"
+        "https://www.transport.telangana.gov.in/html/copyright-policy.html",
+        "https://www.telangana.gov.in/gallery/2023/12/launch-of-mahalakshmi-and-cheyutha-schemes/",
+        "https://www.telangana.gov.in/gallery/58/",
+        "https://newsonair.gov.in/tgsrtc-says-mahalakshmi-free-bus-travel-scheme-saved-travel-costs-of-women-across-state/",
+        "https://newsonair.gov.in/copyright-policy/"
       ],
-      "finding": "Govt 2024 Socio Economic Outlook page 194 has exact launch photo, but DES-specific reuse policy not established and state portal displays mutually conflicting policy variants; district page shows generic masthead only."
+      "finding": "Govt 2024 Socio Economic Outlook page 194 has exact launch photo, but DES-specific reuse policy not established and state portal displays mutually conflicting policy variants; district page shows generic masthead only.",
+      "firstPassFinding": "Govt 2024 Socio Economic Outlook page 194 has exact launch photo, but DES-specific reuse policy not established and state portal displays mutually conflicting policy variants; district page shows generic masthead only.",
+      "secondPassFinding": "Official state gallery exact launch page fetched HTTP 200; state portal reuse policy remains contradictory from first pass, and alternative Akashvani news copyright policy restricts reproduction to personal non-commercial use. No verified new reusable visual."
     },
     {
       "id": "ka-shakti",
@@ -42,9 +50,14 @@
       "sourceUrlsAttempted": [
         "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
         "https://cdnbbsr.s3waas.gov.in/s38182fa34e3615c643a9dddca59ab80f9/uploads/2026/02/202602191242606134.pdf#page=17",
-        "https://www.digitalreports.cag.gov.in/sfar/karnataka/chapter/1"
+        "https://www.digitalreports.cag.gov.in/sfar/karnataka/chapter/1",
+        "https://kla.kar.nic.in/council/Replies/unstarred/22022024/usq830%2822022024%29.pdf#page=115",
+        "https://kla.kar.nic.in/assembly/debates/debates12022024.pdf#page=88",
+        "https://kla.kar.nic.in/council/sq08122026.pdf#page=16"
       ],
-      "finding": "Official brochures and audit text identify scheme but no scheme-specific reusable photo located."
+      "finding": "Official brochures and audit text identify scheme but no scheme-specific reusable photo located.",
+      "firstPassFinding": "Official brochures and audit text identify scheme but no scheme-specific reusable photo located.",
+      "secondPassFinding": "Karnataka legislative records disclose scheme details and discussion; no matching photograph or official scheme banner, and PIB search returned unrelated national Mission Shakti."
     },
     {
       "id": "wb-kanyashree",
@@ -121,9 +134,13 @@
         "https://agri.odisha.gov.in/en/node/193535",
         "https://cmkisan.odisha.gov.in/",
         "https://cmkisan.odisha.gov.in/assets/images/benefit-krushi-bidya.png",
-        "https://cmkisan.odisha.gov.in/assets/images/about-krushi-bidya.jpg"
+        "https://cmkisan.odisha.gov.in/assets/images/about-krushi-bidya.jpg",
+        "https://agri.odisha.gov.in/en/schemes-agriculture/agriculture/cm-kisan",
+        "https://scholarship.odisha.gov.in/website/scholarship-list-map"
       ],
-      "finding": "Official CM Kisan component section has generic family/classroom stock-style photos, no verifiable scheme-specific branded visual; not reused to avoid implying actual beneficiaries."
+      "finding": "Official CM Kisan component section has generic family/classroom stock-style photos, no verifiable scheme-specific branded visual; not reused to avoid implying actual beneficiaries.",
+      "firstPassFinding": "Official CM Kisan component section has generic family/classroom stock-style photos, no verifiable scheme-specific branded visual; not reused to avoid implying actual beneficiaries.",
+      "secondPassFinding": "Official programme page links policy documents; Odisha scholarship portal has list and scheme details, not exact Krishi Vidya Nidhi event or banner. No new verified image."
     },
     {
       "id": "kl-kasp",
@@ -135,9 +152,13 @@
         "https://sha.kerala.gov.in/wp-content/uploads/2024/05/2205-EPEPKASP-guidelines.pdf#page=4",
         "https://sha.kerala.gov.in/wp-content/uploads/2023/10/SC.pdf#page=10",
         "https://sha.kerala.gov.in/?lang=en",
-        "https://health.kerala.gov.in/gallerydetail/eyJpdiI6IkwxOVE3dXJPRzU4ejZvV0wzWlN4K2c9PSIsInZhbHVlIjoiYXNHOGxHSk9NcmZ5QmF5cEpsMWVKdz09IiwibWFjIjoiZTcxNDUxNzFkYjA5NmE5ODhmMDAxMGNiNWY4ZTMzZDEzMjQxYmMzY2FhM2Q0Njk1Nzc2NzE1OGJlYTE0MjJiYyIsInRhZyI6IiJ9"
+        "https://health.kerala.gov.in/gallerydetail/eyJpdiI6IkwxOVE3dXJPRzU4ejZvV0wzWlN4K2c9PSIsInZhbHVlIjoiYXNHOGxHSk9NcmZ5QmF5cEpsMWVKdz09IiwibWFjIjoiZTcxNDUxNzFkYjA5NmE5ODhmMDAxMGNiNWY4ZTMzZDEzMjQxYmMzY2FhM2Q0Njk1Nzc2NzE1OGJlYTE0MjJiYyIsInRhZyI6IiJ9",
+        "https://health.kerala.gov.in/emerginfoitem/eyJpdiI6Imc5SFJtRDFxZGdVVGFwMlVGdDM3Unc9PSIsInZhbHVlIjoibFZWMWhNNFpneWhXRGFJd0hIU1lkQT09IiwibWFjIjoiOTA1YTEzYTU1MTU2MDViZmFkMGFkZDYxODkwNWZlMTVmYzllODE2OGEyMGFkNDk4NjA0MzRhMDQ5ODg5NzNmZSIsInRhZyI6IiJ9)",
+        "https://health.kerala.gov.in/gallerydetail/eyJpdiI6IkVDTFlKN25NeGtNUkN2TSt4SWQ3dWc9PSIsInZhbHVlIjoianN2WHE2NmNDc01MUjlIaWRCKzFMQT09IiwibWFjIjoiNTFlZDY4YzRjNmE2ZWVmZWNjYTNmZWY5ZjJhNjM2ZTIxYmM1ZTM2ZDdiYzkwMGU3NjAxMjhhMmM5NjFjYjU3YyIsInRhZyI6IiJ9"
       ],
-      "finding": "Official health gallery indexed but direct page returned Request Rejected; SHA portal footer all rights reserved, no explicit reproduction allowance found."
+      "finding": "Official health gallery indexed but direct page returned Request Rejected; SHA portal footer all rights reserved, no explicit reproduction allowance found.",
+      "firstPassFinding": "Official health gallery indexed but direct page returned Request Rejected; SHA portal footer all rights reserved, no explicit reproduction allowance found.",
+      "secondPassFinding": "New health department gallery explicitly reports no record; emergency information page lists scheme but generic Image result does not establish exact scheme ownership/reuse."
     },
     {
       "id": "tn-postmatric-adw",
@@ -147,9 +168,14 @@
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/schemes/post-matric-scholarship",
         "https://tnadw.tn.gov.in/schemes",
-        "https://www.tnadw.tn.gov.in/fee-concessions"
+        "https://www.tnadw.tn.gov.in/fee-concessions",
+        "https://tnadw.tn.gov.in/scholarships/postmatric",
+        "https://tnadw.tn.gov.in/scholarships/state-special-postmatric",
+        "https://stationeryprinting.tn.gov.in/gazette/2018/30_II_2.pdf#page=2"
       ],
-      "finding": "Official specific scheme page 503 on byte fetch, searchable text only; no exact visual verified."
+      "finding": "Official specific scheme page 503 on byte fetch, searchable text only; no exact visual verified.",
+      "firstPassFinding": "Official specific scheme page 503 on byte fetch, searchable text only; no exact visual verified.",
+      "secondPassFinding": "Official scheme details and state gazette only rules, no distinct attributable photo. State-special scholarship is different route."
     },
     {
       "id": "vidiyal-payanam",
@@ -160,9 +186,13 @@
         "https://tnsocialwelfare.tn.gov.in/en/specilisationswomen-welfare/free-travel-for-women-in-government-buses",
         "https://mtcbus.tn.gov.in/Home/facilities",
         "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/260715685#page=2",
-        "https://www.tnsocialwelfare.tn.gov.in/en/copyright-policy"
+        "https://www.tnsocialwelfare.tn.gov.in/en/copyright-policy",
+        "https://www.tnlasdigital.tn.gov.in/jspui/women-welfare.jsp",
+        "https://cms.neva.gov.in/NeVA/TN/FileStructures/Notices/afa019db-2fe1-4e18-b897-e8ae548df256.pdf#page=6"
       ],
-      "finding": "Official social welfare and transport pages returned 503 on direct fetch; search confirms scheme text but no specific downloadable image confirmed."
+      "finding": "Official social welfare and transport pages returned 503 on direct fetch; search confirms scheme text but no specific downloadable image confirmed.",
+      "firstPassFinding": "Official social welfare and transport pages returned 503 on direct fetch; search confirms scheme text but no specific downloadable image confirmed.",
+      "secondPassFinding": "Legislative archive indexes free travel record without reusable photograph confirmation. Career material has map and illustrations with unclear provenance, not genuine scheme photo."
     },
     {
       "id": "stand-up-india",
@@ -200,9 +230,13 @@
       "sourceUrlsAttempted": [
         "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
         "https://elcotlaptop.tn.gov.in/",
-        "https://tnbudget.tn.gov.in/tnweb_files/Bud_gov_speeches/Interim%20Budget%20Speech%202016-2017-English.pdf#page=57"
+        "https://tnbudget.tn.gov.in/tnweb_files/Bud_gov_speeches/Interim%20Budget%20Speech%202016-2017-English.pdf#page=57",
+        "https://www.education.gov.in/sites/upload_files/mhrd/files/minutes/Tamil%20Nadu.pdf#page=30",
+        "https://it.delhi.gov.in/sites/default/files/generic_multiple_files/annual_report_on_electronics_and_information_technology_2012_0.pdf#page=84"
       ],
-      "finding": "Old laptop scheme is distinct from 2026 Vetri Laptop; direct DTE page 503, current ELCOT photo belongs to Vetri only. No validated historical photo located."
+      "finding": "Old laptop scheme is distinct from 2026 Vetri Laptop; direct DTE page 503, current ELCOT photo belongs to Vetri only. No validated historical photo located.",
+      "firstPassFinding": "Old laptop scheme is distinct from 2026 Vetri Laptop; direct DTE page 503, current ELCOT photo belongs to Vetri only. No validated historical photo located.",
+      "secondPassFinding": "Historical original scheme mentioned in minutes, annual report and budget, but no exact historical distribution photograph identified; modern Vetri photo distinct."
     },
     {
       "id": "tn-tribal-scholarship",
@@ -216,9 +250,13 @@
         "https://www.tntribalwelfare.tn.gov.in/Pages/SpecialScholarship.php",
         "https://www.tntribalwelfare.tn.gov.in/Pages/PostMatric.php",
         "https://tntribalwelfare.tn.gov.in/Pages/SpecialScholarship.php",
-        "https://tntribalwelfare.tn.gov.in/Pages/HigherEducation.php"
+        "https://tntribalwelfare.tn.gov.in/Pages/HigherEducation.php",
+        "https://tntribalwelfare.tn.gov.in/Pages/Education.php",
+        "https://tntribalwelfare.tn.gov.in/index.php"
       ],
-      "finding": "Specific pages/notification contain rule text; direct pages 503. No exact reusable visual verified."
+      "finding": "Specific pages/notification contain rule text; direct pages 503. No exact reusable visual verified.",
+      "firstPassFinding": "Specific pages/notification contain rule text; direct pages 503. No exact reusable visual verified.",
+      "secondPassFinding": "Specific special scholarship entry text only, homepage event photographs concern unrelated skill training and school sports."
     },
     {
       "id": "ap-annadata",
@@ -228,9 +266,15 @@
       "sourceUrlsAttempted": [
         "https://tirupati.ap.gov.in/agriculture/",
         "https://eastgodavari.ap.gov.in/district-collector-jd-agricultural-and-other-officers-participated-in-principal-secretary-agricultural-vc-on-annadata-sukhibhava-at-collectorate-kakinada/",
-        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2318899&lang=1&reg=3"
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2318899&lang=1&reg=3",
+        "https://cdnbbsr.s3waas.gov.in/s30189caa552598b845b29b17a427692d1/uploads/2025/08/2025080621.pdf#page=1",
+        "https://ap.nic.in/en/website-policies/",
+        "https://newsonair.gov.in/andhra-pradesh-3125-crore-rupees-credited-to-46-85-lakh-farmers-under-pm-kisan-annadata-sukhibhava-scheme/",
+        "https://newsonair.gov.in/copyright-policy/"
       ],
-      "finding": "2019 district VC photo predates current scheme cycle and no reuse permission established; PIB page concerns PMAY housing, only mentions Annadata."
+      "finding": "2019 district VC photo predates current scheme cycle and no reuse permission established; PIB page concerns PMAY housing, only mentions Annadata.",
+      "firstPassFinding": "2019 district VC photo predates current scheme cycle and no reuse permission established; PIB page concerns PMAY housing, only mentions Annadata.",
+      "secondPassFinding": "NIC launch report explicitly includes 2025 exact scheme event photographs, but NIC state centre policy requires prior permission by email. Akashvani exact event has restricted copyright. Neither is reusable without permission."
     },
     {
       "id": "ap-jnanabhumi-postmatric",
@@ -242,9 +286,12 @@
         "https://jnanabhumi.ap.gov.in/downloads/Jnanabhumi_Application.pdf#page=3",
         "https://jnanabhumi.ap.gov.in/downloads/User_manual_Student_login_ver01.pdf#page=6",
         "https://jnanabhumi.ap.gov.in/downloads/G.O_45_Jnanabhumi.pdf#page=2",
-        "https://jnanabhumi.ap.gov.in/downloads/College_login_USER_MANUAL_Ver02re.pdf#page=4"
+        "https://jnanabhumi.ap.gov.in/downloads/College_login_USER_MANUAL_Ver02re.pdf#page=4",
+        "https://kakinada.ap.gov.in/departments/social-welfare/"
       ],
-      "finding": "Portal 403; manuals contain portal screenshots (and private data elsewhere), no actual scheme-specific reusable banner/photos verified."
+      "finding": "Portal 403; manuals contain portal screenshots (and private data elsewhere), no actual scheme-specific reusable banner/photos verified.",
+      "firstPassFinding": "Portal 403; manuals contain portal screenshots (and private data elsewhere), no actual scheme-specific reusable banner/photos verified.",
+      "secondPassFinding": "Additional district official department page links scheme records; no distinct scheme photo. Portal screenshots are not photos and are excluded."
     },
     {
       "id": "ap-deepam2",
@@ -257,7 +304,9 @@
         "https://eluru.ap.gov.in/website-policies/",
         "https://cdn.s3waas.gov.in/s3eccbc87e4b5ce2fe28308fd9f2a7baf3/uploads/2024/11/2024111167.jpeg"
       ],
-      "finding": "Official Eluru meeting photo verified as Deepam-2 source; district policy requires prior email permission before reproduction. Not held."
+      "finding": "Official Eluru meeting photo verified as Deepam-2 source; district policy requires prior email permission before reproduction. Not held.",
+      "firstPassFinding": "Official Eluru meeting photo verified as Deepam-2 source; district policy requires prior email permission before reproduction. Not held.",
+      "secondPassFinding": "Separate PIB/official AP government exact Deepam 2.0 launch searches failed to surface an alternate authorized scheme photograph; the previous confirmed district candidate requires permission, not reused."
     },
     {
       "id": "assam-orunodoi",
@@ -274,9 +323,13 @@
         "https://kamrup.assam.gov.in/events/guardian-minister-smt-ajanta-neog-attends-launch-arunodoi-30-kamrup",
         "https://dhemaji.assam.gov.in/scheme-page/orunodoi",
         "https://kamrup.assam.gov.in/policy-page/copyright-policy",
-        "https://kamrup.assam.gov.in/sites/default/files/styles/event_details_546x307/public/public_utility/1_27.jpeg"
+        "https://kamrup.assam.gov.in/sites/default/files/styles/event_details_546x307/public/public_utility/1_27.jpeg",
+        "https://dipr.assam.gov.in/portlets/photo-release",
+        "https://assam.gov.in/scheme-page/154"
       ],
-      "finding": "Official launch event embeds six Orunodoi 3.0 photos; site explicitly requires prior email permission for reproduction. Not held."
+      "finding": "Official launch event embeds six Orunodoi 3.0 photos; site explicitly requires prior email permission for reproduction. Not held.",
+      "firstPassFinding": "Official launch event embeds six Orunodoi 3.0 photos; site explicitly requires prior email permission for reproduction. Not held.",
+      "secondPassFinding": "Kamrup is another exact district event page but no explicit reproduction license verified; Assam DIPR photo-release listing concerns older 2021 Orunodoi launch review and other events, not 3.0. State portal text is for 2020 original."
     },
     {
       "id": "bihar-mvpy",
@@ -289,9 +342,14 @@
         "https://www.sspmis.bihar.gov.in/RegisterNewBeneficiary.action",
         "https://www.sspmis.bihar.gov.in/CheckMvpyAadharAuth",
         "https://elabharthi.bihar.gov.in/link1/AboutUs.aspx",
-        "https://www.sspmis.bihar.gov.in/"
+        "https://www.sspmis.bihar.gov.in/",
+        "https://cm.bihar.gov.in/users/hi/downloadrelease.aspx?id=11637#page=1",
+        "https://des.bihar.gov.in/old/New-Publications/Bihar%20At%20A%20Glance-%202022.pdf#page=61",
+        "https://www.india.gov.in/category/benefits-social-development/subcategory/senior-citizens/details/information-on-bihar-mukhyamantri-vridhajan-pension-yojana-mvpy"
       ],
-      "finding": "Official scheme/program pages only generic portal logos and forms; no attributable scheme-specific photo verified."
+      "finding": "Official scheme/program pages only generic portal logos and forms; no attributable scheme-specific photo verified.",
+      "firstPassFinding": "Official scheme/program pages only generic portal logos and forms; no attributable scheme-specific photo verified.",
+      "secondPassFinding": "CM press release refers to umbrella pension beneficiaries; economy report is statistical data, National Portal is text. No exact reusable image located."
     },
     {
       "id": "ch-old-age-pension",
@@ -307,7 +365,9 @@
         "https://chdsw.gov.in/index.php/page/copyright-policy",
         "https://chandigarhdistrict.nic.in/website-policies/"
       ],
-      "finding": "Official pages only common header graphics/department scheme links; no verified individual scheme visual."
+      "finding": "Official pages only common header graphics/department scheme links; no verified individual scheme visual.",
+      "firstPassFinding": "Official pages only common header graphics/department scheme links; no verified individual scheme visual.",
+      "secondPassFinding": "New central service registry contains exact Chandigarh service requirements but no scheme image, and no official event image surfaced."
     },
     {
       "id": "ga-laadli-laxmi",
@@ -318,21 +378,48 @@
         "https://goaprintingpress.gov.in/downloads/2526/2526-19-SI-OG.pdf#page=44",
         "https://www.goa.gov.in/wp-content/uploads/2026/10/State-Schemes.pdf#page=2",
         "https://www.goa.gov.in/wp-content/uploads/2019/12/3.-Revised-rates-for-service-charges.pdf#page=92",
-        "https://www.goa.gov.in/wp-content/uploads/2021/07/WCD-CLARIFIES-ON-DISBURSEMENT.pdf#page=1"
+        "https://www.goa.gov.in/wp-content/uploads/2021/07/WCD-CLARIFIES-ON-DISBURSEMENT.pdf#page=1",
+        "https://www.goa.gov.in/portfolio_page/events/",
+        "https://www.goa.gov.in/copyright/",
+        "https://www.goa.gov.in/wp-content/uploads/2017/01/DSC_3255.jpg",
+        "https://www.goa.gov.in/wp-content/uploads/2017/01/DSC_3255-570x570.jpg",
+        "https://www.goa.gov.in/policy_downloads/tourism-minister-distributes-sanction-letters-of-ladli-laxmi-to-beneficiaries/"
       ],
-      "finding": "Gazette notices and press note provide text, not suitable scheme photo or banner."
+      "finding": "Gazette notices and press note provide text, not suitable scheme photo or banner.",
+      "firstPassFinding": "Gazette notices and press note provide text, not suitable scheme photo or banner.",
+      "secondPassFinding": "Goa official event gallery index and returned HTML explicitly associate DSC_3255.jpg with beneficiaries receiving scheme sanction orders in Pernem on 7 September 2019. Government policy permits accurate attributed reproduction, but direct original and separately published thumbnail both returned 403 and did not decode. Other official press page had no matching image. Not added."
     },
     {
       "id": "gj-ganga-swarupa",
       "name": "Ganga Swarupa Pension Scheme",
       "reviewedOn": "2026-12-31",
-      "status": "not_added",
+      "status": "added",
       "sourceUrlsAttempted": [
         "https://wcd.gujarat.gov.in/initiativedetails?id=231",
         "https://patan.nic.in/scheme/gujarat-ganga-swarupa-yojana/",
-        "https://patan.nic.in/website-policies/"
+        "https://patan.nic.in/website-policies/",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227457&lang=2&reg=48",
+        "https://static.pib.gov.in/WriteReadData/userfiles/image/1OC8Q.jpeg",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
       ],
-      "finding": "State WCD initiative indexed with generic alt banner but direct fetch blocked (500); Patan scheme uses common template inner banner, not scheme photo."
+      "finding": "Exact Ganga Swarupa/Widow Financial Assistance scheme press release dated 13 Feb 2026, body links this image directly following the article. Image HTTP 200 JPEG 1600x1200 decoded and resized; shows the India Post official seated at briefing desk, not beneficiaries. Caption avoids implying beneficiary or disbursement event. PIB copyright policy HTTP 200 permits accurate attributed reuse without prior approval excluding third-party material; no third-party credit found in source.",
+      "firstPassFinding": "State WCD initiative indexed with generic alt banner but direct fetch blocked (500); Patan scheme uses common template inner banner, not scheme photo.",
+      "secondPassFinding": "Exact Ganga Swarupa/Widow Financial Assistance scheme press release dated 13 Feb 2026, body links this image directly following the article. Image HTTP 200 JPEG 1600x1200 decoded and resized; shows the India Post official seated at briefing desk, not beneficiaries. Caption avoids implying beneficiary or disbursement event. PIB copyright policy HTTP 200 permits accurate attributed reuse without prior approval excluding third-party material; no third-party credit found in source.",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227457&lang=2&reg=48",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/1OC8Q.jpeg",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "credit": "Press Information Bureau, Ahmedabad / Department of Posts, Government of India",
+      "caption": {
+        "en": "Official PIB photograph accompanying the Ganga Swarupa scheme payment-account drive briefing (13 February 2026)",
+        "ta": "கங்கா ஸ்வரூபா திட்ட பணம் செலுத்தும் வங்கிக் கணக்கு இயக்கம் குறித்த அரசு செய்தியறிக்கையுடன் வெளியான புகைப்படம் (13 பிப்ரவரி 2026)",
+        "hi": "गंगा स्वरूपा योजना के भुगतान खाता अभियान की ब्रीफिंग के साथ प्रकाशित आधिकारिक पीआईबी फोटो (13 फ़रवरी 2026)"
+      },
+      "file": "assets/scheme-images/gj-ganga-swarupa.webp",
+      "dimensions": [
+        1100,
+        825
+      ],
+      "sha256": "ab6bd6436457369afaba36d3de993d4ef2e7efdbab62febd4b8efdae9f3e0b7c"
     },
     {
       "id": "haryana-old-age-samman",
@@ -349,20 +436,43 @@
         "https://www.haryana.gov.in/scheme/old-age-samman-allowance/",
         "https://socialjusticehry.gov.in/website-policies/"
       ],
-      "finding": "Reviewed official specific pages with text and generic government header; no verified scheme-specific photo."
+      "finding": "Reviewed official specific pages with text and generic government header; no verified scheme-specific photo.",
+      "firstPassFinding": "Reviewed official specific pages with text and generic government header; no verified scheme-specific photo.",
+      "secondPassFinding": "Specific state and department pages provide eligibility text only; targeted exact PIB photograph search returned no matching event."
     },
     {
       "id": "jharkhand-maiyan-samman",
       "name": "Jharkhand Mukhyamantri Maiyan Samman Yojana",
       "reviewedOn": "2026-12-31",
-      "status": "not_added",
+      "status": "added",
       "sourceUrlsAttempted": [
         "https://www.jharkhand.gov.in/Home/fileDownload?UpdFileName=D031DO009SD002706092024084629206#page=1",
         "https://cm.jharkhand.gov.in/node/15691",
         "https://cm.jharkhand.gov.in/photo-gallery-inner/state-level-jharkhand-chief-minister-maiyan-samman-yojana-program",
-        "https://cm.jharkhand.gov.in/hi/node/125"
+        "https://cm.jharkhand.gov.in/hi/node/125",
+        "https://www.jharkhand.gov.in/Home/Newsupdatesalter?newsId=7X0LNy4B2etcWsB7RJGfug%3D%3D",
+        "https://www.jharkhand.gov.in/NewsUpdates/mm1.jpg",
+        "https://www.jharkhand.gov.in/Home/CopyrightPolicy",
+        "https://cm.jharkhand.gov.in/photo-gallery-inner-archive/mukhyamantri-maiya-samman-yojana-launched-by-the-honourable-chief-minister"
       ],
-      "finding": "Official state-level Maiyan Samman 2025 image gallery indexed; copyright policy permits credited reuse, but direct photo gallery and Hindi mirror returned 503, cannot resolve or decode photo."
+      "finding": "State government news article identifies state-level Maiyan Samman Yojana programme with the chief minister at Namkum, Ranchi. HTTP 200 article contains a minister-photo div with exact mm1.jpg image; HTTP 200 JPEG 743x315 decoded, shows officials and attendees on stage. Government state portal copyright page HTTP 200 explicitly permits accurate attributed reuse without specific permission excluding third-party content; no third-party attribution found.",
+      "firstPassFinding": "Official state-level Maiyan Samman 2025 image gallery indexed; copyright policy permits credited reuse, but direct photo gallery and Hindi mirror returned 503, cannot resolve or decode photo.",
+      "secondPassFinding": "State government news article identifies state-level Maiyan Samman Yojana programme with the chief minister at Namkum, Ranchi. HTTP 200 article contains a minister-photo div with exact mm1.jpg image; HTTP 200 JPEG 743x315 decoded, shows officials and attendees on stage. Government state portal copyright page HTTP 200 explicitly permits accurate attributed reuse without specific permission excluding third-party content; no third-party attribution found.",
+      "source": "https://www.jharkhand.gov.in/Home/Newsupdatesalter?newsId=7X0LNy4B2etcWsB7RJGfug%3D%3D",
+      "original": "https://www.jharkhand.gov.in/NewsUpdates/mm1.jpg",
+      "policy": "https://www.jharkhand.gov.in/Home/CopyrightPolicy",
+      "credit": "Government of Jharkhand, State Portal",
+      "caption": {
+        "en": "State-level Jharkhand Mukhyamantri Maiyan Samman Yojana programme, Ranchi (6 January 2025)",
+        "ta": "ஜார்கண்ட் முதலமைச்சர் மையான் சம்மான் திட்ட மாநில அளவிலான நிகழ்ச்சி, ராஞ்சி (6 ஜனவரி 2025)",
+        "hi": "झारखंड मुख्यमंत्री मंईयां सम्मान योजना का राज्य स्तरीय कार्यक्रम, रांची (6 जनवरी 2025)"
+      },
+      "file": "assets/scheme-images/jharkhand-maiyan-samman.webp",
+      "dimensions": [
+        743,
+        315
+      ],
+      "sha256": "5ef03889d01590aab20e62788b909760325cf4a687bcbbaf9188d2aaae6473f1"
     },
     {
       "id": "mp-ladli-behna",
@@ -373,9 +483,15 @@
         "https://cmladlibahna.mp.gov.in/",
         "https://cmladlibahna.mp.gov.in/assets_static/images/slider.jpg",
         "https://cmladlibahna.mp.gov.in/frmException.aspx?code=404",
-        "https://jansampark.mp.gov.in/disclaimer"
+        "https://jansampark.mp.gov.in/disclaimer",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2134621&lang=2&reg=48",
+        "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2175498&lang=2&reg=48",
+        "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2156955&lang=2&reg=48",
+        "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2134899&lang=2&reg=48"
       ],
-      "finding": "Specific scheme website embeds banner but footer all rights reserved; public relations portal separately requires prior email permission. No unambiguous reuse license for banner."
+      "finding": "Specific scheme website embeds banner but footer all rights reserved; public relations portal separately requires prior email permission. No unambiguous reuse license for banner.",
+      "firstPassFinding": "Specific scheme website embeds banner but footer all rights reserved; public relations portal separately requires prior email permission. No unambiguous reuse license for banner.",
+      "secondPassFinding": "Alternative PIB event photographs cover civil service training, general farmer/multi-scheme benefits meetings and different Lakhpati Didi/PMAY events. Ladli Behna is mentioned only in remarks; photos cannot be represented as specific scheme event."
     },
     {
       "id": "mh-majhi-ladki-bahin",
@@ -417,9 +533,13 @@
         "https://megeducation.gov.in/dhte/notices_and_circulars/2026/Chief%20Minister%20Scholarship%202026.pdf#page=1",
         "https://www.megeducation.gov.in/dhte/pages/dhte_notice_board.html",
         "https://southwestkhasihills.gov.in/dbim-home-2-en/",
-        "https://southwestkhasihills.gov.in/website-policies/"
+        "https://southwestkhasihills.gov.in/website-policies/",
+        "https://www.meghalaya.gov.in/announce/content/51994",
+        "https://meghalaya.gov.in/meghalaya/index.php/node/48561"
       ],
-      "finding": "District gallery indexed a CM Scholarship poster; no reproducible bytes or unambiguous reuse permission verified; official education notice is text."
+      "finding": "District gallery indexed a CM Scholarship poster; no reproducible bytes or unambiguous reuse permission verified; official education notice is text.",
+      "firstPassFinding": "District gallery indexed a CM Scholarship poster; no reproducible bytes or unambiguous reuse permission verified; official education notice is text.",
+      "secondPassFinding": "Official academic scholarship announcement is text/pdf; other government photo is a sports scholarship event and unrelated."
     },
     {
       "id": "py-disability-scholarship",
@@ -430,9 +550,13 @@
         "https://socwelfare.py.gov.in/award-scholarship-differently-abled-person-students",
         "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=15",
         "https://socwelfare.py.gov.in/differently-abled-persons-download-forms",
-        "https://dswservices.py.gov.in/Home/ViewSchemeDetails/6"
+        "https://dswservices.py.gov.in/Home/ViewSchemeDetails/6",
+        "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=16",
+        "https://schooledn.py.gov.in/notification/2025/NSP%20Scholarship%20for%20Diff%20abled%20Students.pdf#page=1"
       ],
-      "finding": "Official departmental service page specific scheme text; source direct pages 503; no verified exact image."
+      "finding": "Official departmental service page specific scheme text; source direct pages 503; no verified exact image.",
+      "firstPassFinding": "Official departmental service page specific scheme text; source direct pages 503; no verified exact image.",
+      "secondPassFinding": "Official scheme/details and notice documents only rules; national scholarship notice covers other routes, no genuine scheme photo."
     },
     {
       "id": "py-disability-aid",
@@ -442,9 +566,12 @@
       "sourceUrlsAttempted": [
         "https://socwelfare.py.gov.in/grant-financial-assistance-differently-abled-person",
         "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=7",
-        "https://dswservices.py.gov.in/Home/ViewSchemeDetails/1"
+        "https://dswservices.py.gov.in/Home/ViewSchemeDetails/1",
+        "https://pandr.py.gov.in/sites/default/files/PhyFinAch-ConsRep-2018-19.pdf#page=46"
       ],
-      "finding": "Official service page describes scheme, direct department page 503; no suitable scheme-specific photo."
+      "finding": "Official service page describes scheme, direct department page 503; no suitable scheme-specific photo.",
+      "firstPassFinding": "Official service page describes scheme, direct department page 503; no suitable scheme-specific photo.",
+      "secondPassFinding": "Official service detail and annual report: the photograph shows specially designed scooter distribution, which is a distinct benefit from monthly financial assistance."
     },
     {
       "id": "py-old-age-pension",
@@ -457,7 +584,9 @@
         "https://wcd.py.gov.in/sites/default/files/oap-rules.pdf#page=4",
         "https://fisheries.py.gov.in/old-age-pension-0"
       ],
-      "finding": "Old-age general pension source 503; Fisheries pension image relates to distinct occupational scheme and is not suitable; no verified specific image."
+      "finding": "Old-age general pension source 503; Fisheries pension image relates to distinct occupational scheme and is not suitable; no verified specific image.",
+      "firstPassFinding": "Old-age general pension source 503; Fisheries pension image relates to distinct occupational scheme and is not suitable; no verified specific image.",
+      "secondPassFinding": "Search surfaced exact department text, no new authorized scheme-specific photograph."
     },
     {
       "id": "punjab-aashirwad",
@@ -472,9 +601,12 @@
         "https://punjab.gov.in/wp-content/uploads/2020/05/Aashirwad-Scheme.pdf#page=4",
         "https://punjab.gov.in/wp-content/uploads/2019/04/Aashirwad-Scheme.pdf",
         "https://punjab.gov.in/aashirwad-scheme/",
-        "https://negd.gov.in/isl/Directory/statedata/271"
+        "https://negd.gov.in/isl/Directory/statedata/271",
+        "https://punjab.gov.in/forms/"
       ],
-      "finding": "The Tarn Taran announcement and district page are text-only, official Punjab source is an application form and NeGD is a text description; no attributable scheme photograph or banner verified."
+      "finding": "The Tarn Taran announcement and district page are text-only, official Punjab source is an application form and NeGD is a text description; no attributable scheme photograph or banner verified.",
+      "firstPassFinding": "The Tarn Taran announcement and district page are text-only, official Punjab source is an application form and NeGD is a text description; no attributable scheme photograph or banner verified.",
+      "secondPassFinding": "Official pages give blank form/service details; no new press release with actual scheme-specific photo."
     },
     {
       "id": "rj-palanhar",
@@ -490,9 +622,13 @@
         "https://sje.rajasthan.gov.in/Uploads/Palanhar%20Citizen%20guidline%20for%20WEB.pdf#page=1",
         "https://environment.rajasthan.gov.in/content/dam/environment/RSBB/publication/APR/Final%20A.P.R.%2021_22%28%2031.03.22%29%20FFd%20.pdf#page=30",
         "https://department.rajasthan.gov.in/scheme/1000",
-        "https://cmo.rajasthan.gov.in/mega-event-detail/251897"
+        "https://cmo.rajasthan.gov.in/mega-event-detail/251897",
+        "https://jansoochna.rajasthan.gov.in/Services/Index?schemeId=14",
+        "https://finance.rajasthan.gov.in/docs/budget/statebudget/2022-2023/EconomicReviewE.pdf#page=224"
       ],
-      "finding": "Search returned an old event photograph in a different department annual report (reuse ownership not established), a multiple-scheme event and application screenshots, including personal details; none qualifies as a safe standalone scheme photograph. Department catalogue image inaccessible."
+      "finding": "Search returned an old event photograph in a different department annual report (reuse ownership not established), a multiple-scheme event and application screenshots, including personal details; none qualifies as a safe standalone scheme photograph. Department catalogue image inaccessible.",
+      "firstPassFinding": "Search returned an old event photograph in a different department annual report (reuse ownership not established), a multiple-scheme event and application screenshots, including personal details; none qualifies as a safe standalone scheme photograph. Department catalogue image inaccessible.",
+      "secondPassFinding": "Jan Soochna page describes scheme and beneficiary information; budget references another vocational programme. Further search yielded administrative app screenshots containing personal details, excluded."
     },
     {
       "id": "uk-old-age-pension",
@@ -502,9 +638,13 @@
       "sourceUrlsAttempted": [
         "https://socialwelfare.uk.gov.in/service/old-age-pension/",
         "https://socialwelfare.uk.gov.in/website-policies/",
-        "https://socialwelfare.uk.gov.in/hi/%E0%A4%AA%E0%A5%87%E0%A4%82%E0%A4%B6%E0%A4%A8-%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%8F%E0%A4%82/"
+        "https://socialwelfare.uk.gov.in/hi/%E0%A4%AA%E0%A5%87%E0%A4%82%E0%A4%B6%E0%A4%A8-%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%8F%E0%A4%82/",
+        "https://cm.uk.gov.in/dummy-home-page/",
+        "https://ifms.uk.gov.in/Uploads/DLCUserManual.pdf#page=1"
       ],
-      "finding": "Official service page is text-only; Hindi category page labels an old-age image, but the published department policy specifically requires permission by email before copying, which was not obtained."
+      "finding": "Official service page is text-only; Hindi category page labels an old-age image, but the published department policy specifically requires permission by email before copying, which was not obtained.",
+      "firstPassFinding": "Official service page is text-only; Hindi category page labels an old-age image, but the published department policy specifically requires permission by email before copying, which was not obtained.",
+      "secondPassFinding": "CM page generic scheme card image label, no independently verified authentic event photo/license; IFMS life certificate manual illustration concerns another service."
     },
     {
       "id": "tn-bc-ug-free",
@@ -516,9 +656,13 @@
         "https://bcmbcmw.tn.gov.in/forms/form-fresh-schship.pdf#page=3",
         "https://bcmbcmw.tn.gov.in/welfschemes.htm",
         "https://ariyalur.nic.in/departments/bc-mbc-dnc-and-minorities-welfare/",
-        "https://informatics.nic.in/news/232"
+        "https://informatics.nic.in/news/232",
+        "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+        "https://bcmbcmw.tn.gov.in/pdf/bcmbc_e_pb_2023_24.pdf#page=6"
       ],
-      "finding": "Only a general 2009 web-scholarship launch photograph found, not the three-year UG free-education programme specifically; department page and district results are text or inaccessible."
+      "finding": "Only a general 2009 web-scholarship launch photograph found, not the three-year UG free-education programme specifically; department page and district results are text or inaccessible.",
+      "firstPassFinding": "Only a general 2009 web-scholarship launch photograph found, not the three-year UG free-education programme specifically; department page and district results are text or inaccessible.",
+      "secondPassFinding": "Old department pages and policy budget only scholarship terms, no exact event/photo."
     },
     {
       "id": "tn-bc-polytechnic-free",
@@ -530,9 +674,13 @@
         "https://bcmbcmw.tn.gov.in/forms/form-fresh-schship.pdf#page=3",
         "https://www.tn.gov.in/scheme_details.php?id=Njg1",
         "https://bcmbcmw.tn.gov.in/welfschemes.htm",
-        "https://cg.rajasthan.gov.in/careerguidance/scholarship/free-education-schemes-for-bc-mbc-dnc-students/"
+        "https://cg.rajasthan.gov.in/careerguidance/scholarship/free-education-schemes-for-bc-mbc-dnc-students/",
+        "https://cms.tn.gov.in/cms_migrated/document/docfiles/bcmbcmw_e_cc_2020_21.pdf#page=19",
+        "https://dte.tn.gov.in/schemes-polytechnic-students"
       ],
-      "finding": "Official scheme entry is text; Rajasthan guidance links to third-party scholarship site rather than scheme-owned image, and no specific polytechnic image was verified."
+      "finding": "Official scheme entry is text; Rajasthan guidance links to third-party scholarship site rather than scheme-owned image, and no specific polytechnic image was verified.",
+      "firstPassFinding": "Official scheme entry is text; Rajasthan guidance links to third-party scholarship site rather than scheme-owned image, and no specific polytechnic image was verified.",
+      "secondPassFinding": "Alternate government pages describe scholarship and other student benefits; no exact distinct imagery."
     },
     {
       "id": "tn-bc-professional-free",
@@ -544,9 +692,12 @@
         "https://drmcet.ac.in/wp-content/uploads/2026/09/BC-MBC-FRESH-SCHOLARSHIP-FORM-2026-2027.pdf#page=2",
         "https://bcmbcmw.tn.gov.in/welfschemes.htm",
         "https://mmc.tn.gov.in/en/admissions/fees-scholarships/",
-        "https://cg.rajasthan.gov.in/careerguidance/scholarship/free-education-schemes-for-bc-mbc-dnc-students/"
+        "https://cg.rajasthan.gov.in/careerguidance/scholarship/free-education-schemes-for-bc-mbc-dnc-students/",
+        "https://stationeryprinting.tn.gov.in/extraordinary/2025/374_Ex_II_1_2025.pdf#page=2"
       ],
-      "finding": "Official sources list conditions and scholarships; the umbrella programme guidance image is not verified as an official government-owned photo of professional-UG support."
+      "finding": "Official sources list conditions and scholarships; the umbrella programme guidance image is not verified as an official government-owned photo of professional-UG support.",
+      "firstPassFinding": "Official sources list conditions and scholarships; the umbrella programme guidance image is not verified as an official government-owned photo of professional-UG support.",
+      "secondPassFinding": "Official medical college table and Gazette identify professional education scheme, no visual; not reused generic college photographs."
     },
     {
       "id": "tn-bc-postmatric",
@@ -558,9 +709,13 @@
         "https://tndalu.ac.in/public/storage/cms/6af6a449ce914.pdf#page=1",
         "https://drmcet.ac.in/wp-content/uploads/2026/09/BC-MBC-FRESH-SCHOLARSHIP-FORM-2026-2027.pdf#page=2",
         "https://coimbatore.nic.in/pm-yasasvi-post-matric-scholarship-scheme-2026-27/",
-        "https://informatics.nic.in/news/232"
+        "https://informatics.nic.in/news/232",
+        "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+        "https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx"
       ],
-      "finding": "District notice is text; 2009 web-enabled scholarship launch photograph does not specify this post-matric programme, and current form is administrative."
+      "finding": "District notice is text; 2009 web-enabled scholarship launch photograph does not specify this post-matric programme, and current form is administrative.",
+      "firstPassFinding": "District notice is text; 2009 web-enabled scholarship launch photograph does not specify this post-matric programme, and current form is administrative.",
+      "secondPassFinding": "New department welfare listing and e-Sevai list returned 503; indexed scholarship entries are text only. No exact photograph or licensed banner verified."
     },
     {
       "id": "tn-bc-premier-institution",
@@ -572,9 +727,13 @@
         "https://www.bcw.tn.gov.in/sub_page/8",
         "https://www.bcw.tn.gov.in/files/2026-2027-IIT-NIT-RenewalApplication.pdf",
         "https://www.bcw.tn.gov.in/files/2026-2027-IIT-NIT-FreshApplication.pdf",
-        "https://tiruvallur.nic.in/category/press-release/page/4/?cmonth=09&cyear=2026"
+        "https://tiruvallur.nic.in/category/press-release/page/4/?cmonth=09&cyear=2026",
+        "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+        "https://bcmbcmw.tn.gov.in/forms/Scholarship_Fresh_application.pdf#page=1"
       ],
-      "finding": "Coimbatore district page responded 200 with site logos only; separate notices describe applications but no scheme-specific photo."
+      "finding": "Coimbatore district page responded 200 with site logos only; separate notices describe applications but no scheme-specific photo.",
+      "firstPassFinding": "Coimbatore district page responded 200 with site logos only; separate notices describe applications but no scheme-specific photo.",
+      "secondPassFinding": "New department welfare listing and fresh scholarship application document returned 503; indexed information is administrative, with no exact photo verified."
     },
     {
       "id": "tn-aicte-tfw",
@@ -586,9 +745,13 @@
         "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023#page=12",
         "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
         "https://dte.tn.gov.in/Govt_orders",
-        "https://dte.tn.gov.in/schemes-engineering-students"
+        "https://dte.tn.gov.in/schemes-engineering-students",
+        "https://aicte-qa.aicte-india.org/sites/default/files/Approval%20Process%20Handbook%2022-23.pdf#page=114",
+        "https://aicte-qa.aicte-india.org/sites/default/files/Changes%20in%20Approval%20%20Process%20Handbook%202021-22.pdf#page=23"
       ],
-      "finding": "Government orders and admissions brochure identify the fee waiver administratively; targeted AICTE image search did not return a verified photo or visual with reuse policy."
+      "finding": "Government orders and admissions brochure identify the fee waiver administratively; targeted AICTE image search did not return a verified photo or visual with reuse policy.",
+      "firstPassFinding": "Government orders and admissions brochure identify the fee waiver administratively; targeted AICTE image search did not return a verified photo or visual with reuse policy.",
+      "secondPassFinding": "New official AICTE handbooks explain tuition fee waiver in text; no scheme-specific photograph or exact banner verified."
     },
     {
       "id": "tn-govt-school-75-fee-waiver",
@@ -599,9 +762,13 @@
         "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1782887713932#page=11",
         "https://dte.tn.gov.in/reservation-scheme",
         "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
-        "https://www.dte.tn.gov.in/Govt_orders"
+        "https://www.dte.tn.gov.in/Govt_orders",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1A_7f6NDOISKWiF9B72UIxcIGoNR6_D38cTnqXqMTmaahwS8J6o-a-CzjrLCmyqGrqlWtdix_uYC7WSea5-vk1A&p33_file_id=13035&request=APPLICATION_PROCESS%3DGET_FILE#page=38",
+        "https://www.tnlasdigital.tn.gov.in/jspui/retrieve/863460#page=198"
       ],
-      "finding": "Indexed DOTE page shows heading, text, table and generic chief minister/header images, no scheme photo. Orders and TNEA brochure are documents."
+      "finding": "Indexed DOTE page shows heading, text, table and generic chief minister/header images, no scheme photo. Orders and TNEA brochure are documents.",
+      "firstPassFinding": "Indexed DOTE page shows heading, text, table and generic chief minister/header images, no scheme photo. Orders and TNEA brochure are documents.",
+      "secondPassFinding": "New state budget speech and assembly archive extracts concern the 7.5% fee waiver in text; no scheme-specific photo verified. Assembly copyright page requires prior permission."
     },
     {
       "id": "tn-adw-higher-special",
@@ -611,9 +778,13 @@
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/scholarships/higher-education-special",
         "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=17",
-        "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=76"
+        "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=76",
+        "https://tntribalwelfare.tn.gov.in/Pages/HigherEducation.php",
+        "https://tnadw.tn.gov.in/schemes/higher-education-special-scholarship"
       ],
-      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only."
+      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only.",
+      "firstPassFinding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only.",
+      "secondPassFinding": "New specialist tribal welfare and ADW department programme pages returned 503; indexed information is text only."
     },
     {
       "id": "tn-adw-law-internship",
@@ -622,9 +793,13 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=18",
-        "https://tnadw.tn.gov.in/scholarships/law-internship"
+        "https://tnadw.tn.gov.in/scholarships/law-internship",
+        "https://tntribalwelfare.tn.gov.in/Pages/InternshipStipend.php",
+        "https://www.tnadw.tn.gov.in/schemes/law-internship-stipend"
       ],
-      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only."
+      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only.",
+      "firstPassFinding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only.",
+      "secondPassFinding": "New specialist tribal welfare and ADW internship pages returned 503; indexed information is text only."
     },
     {
       "id": "tn-adw-skill-voucher",
@@ -634,9 +809,13 @@
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/scholarships/skill-voucher",
         "https://tnadw.tn.gov.in/schemes/skill-voucher-scheme",
-        "https://www.tnadw.tn.gov.in/scholarships/skill-voucher"
+        "https://www.tnadw.tn.gov.in/scholarships/skill-voucher",
+        "https://www.tntribalwelfare.tn.gov.in/Pages/SkillVoucherScheme.php",
+        "https://www.tnadw.tn.gov.in/schemes"
       ],
-      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only."
+      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only.",
+      "firstPassFinding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only.",
+      "secondPassFinding": "New state tribal welfare and ADW skill-voucher pages returned 503; indexed information is text only."
     },
     {
       "id": "tn-adw-phd",
@@ -646,9 +825,13 @@
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/scholarships/phd",
         "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=19",
-        "https://tnadw.tn.gov.in/downloads/phd-go-72-2024-guidelines.pdf"
+        "https://tnadw.tn.gov.in/downloads/phd-go-72-2024-guidelines.pdf",
+        "https://tntribalwelfare.tn.gov.in/Pages/PhDIncentive.php",
+        "https://tnadw.tn.gov.in/schemes/phd-incentive-fellowship"
       ],
-      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only."
+      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only.",
+      "firstPassFinding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only.",
+      "secondPassFinding": "New official tribal welfare and ADW PhD pages returned 503; indexed information is text only."
     },
     {
       "id": "tn-cmchis",
@@ -661,9 +844,15 @@
         "https://www.cmchistn.com/Tender%20document%202022.pdf#page=4",
         "https://mmc.tn.gov.in/en/teaching-hospitals/rgggh/insurance/",
         "https://web.umang.gov.in/landing/scheme/detail/cmchis-tn.html",
-        "https://tnhandlooms.tn.gov.in/english/schemeshandloom"
+        "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://tnhsp.org/pages/view/Health_Insurance_Scheme",
+        "https://tnlasdigital.tn.gov.in/jspui/medical-scheme.jsp",
+        "https://tnlasdigital.tn.gov.in/jspui/general-info/copyright.htm",
+        "https://docs.cmchistn.com/How_to_enroll_in_Tamil_2026.pdf#page=1"
       ],
-      "finding": "Official CMCHIS portal delivered a frontend shell without image markup; indexed hospital page describes scheme but no visual and UMANG is JS-only; handloom photo context is not CMCHIS scheme-specific."
+      "finding": "Official CMCHIS portal delivered a frontend shell without image markup; indexed hospital page describes scheme but no visual and UMANG is JS-only; handloom photo context is not CMCHIS scheme-specific.",
+      "firstPassFinding": "Official CMCHIS portal delivered a frontend shell without image markup; indexed hospital page describes scheme but no visual and UMANG is JS-only; handloom photo context is not CMCHIS scheme-specific.",
+      "secondPassFinding": "TNHSP health insurance page contains generic institutional visuals, not an exact scheme banner. Assembly medical archive has historical press clippings but requires permission. The enrollment form screenshots are not a suitable photo; no authorized exact asset verified."
     },
     {
       "id": "tn-tholkudi-fellowship",
@@ -674,9 +863,12 @@
         "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
         "https://www.tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
         "https://www.tntribalwelfare.tn.gov.in/Pages/Tholkudi.php",
-        "https://www.tntribalwelfare.tn.gov.in/Pages/Education.php"
+        "https://www.tntribalwelfare.tn.gov.in/Pages/Education.php",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1NDdLYMxraFjtkzHQk3MjQkPKm23iLkvwoJ6fnxhrJyggAsb91l6hLpoijjVtvLoX0llW0atwfd7G_0MS3v2prQ&p33_file_id=14641&request=APPLICATION_PROCESS%3DGET_FILE&session=725425116646127#page=2"
       ],
-      "finding": "Fellowship page indexed as text table; photo candidates about separate Tholkudi infrastructure programme are not this research fellowship."
+      "finding": "Fellowship page indexed as text table; photo candidates about separate Tholkudi infrastructure programme are not this research fellowship.",
+      "firstPassFinding": "Fellowship page indexed as text table; photo candidates about separate Tholkudi infrastructure programme are not this research fellowship.",
+      "secondPassFinding": "New DIPR press release No.1033 dated 14 May 2025 describes the fellowship in text. Other infrastructure images for Tholkudi do not identify the fellowship."
     },
     {
       "id": "tn-bc-sewing-machine",
@@ -688,9 +880,13 @@
         "https://www.bcw.tn.gov.in/sub_page/64",
         "https://cuddalore.nic.in/new-page/",
         "https://krishnagiri.nic.in/scheme/priceless-sewing-machines/",
-        "https://tenkasi.nic.in/department-of-backward-classes-and-most-backward-classes-and-minorities-welfare/"
+        "https://tenkasi.nic.in/department-of-backward-classes-and-most-backward-classes-and-minorities-welfare/",
+        "https://www.tnsocialwelfare.tn.gov.in/en/specilisationsspecial-programme-section/free-supply-of-sewing-machine-scheme",
+        "https://bcmbcmw.tn.gov.in/welfschemes.htm"
       ],
-      "finding": "Official exact scheme page text-only; distribution photos from CSR or different welfare schemes rejected."
+      "finding": "Official exact scheme page text-only; distribution photos from CSR or different welfare schemes rejected.",
+      "firstPassFinding": "Official exact scheme page text-only; distribution photos from CSR or different welfare schemes rejected.",
+      "secondPassFinding": "New Social Welfare page concerns a different sewing machine programme, not the BC/MBC scheme. Department listing is textual and unavailable directly."
     },
     {
       "id": "tn-ignoaps",
@@ -729,9 +925,13 @@
         "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
         "https://chennai.nic.in/oap-eligibility/",
         "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160529&lang=1&reg=20",
-        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/"
+        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10400_20261106_19520601.pdf#page=55",
+        "https://pudukkottai.nic.in/social-security-schemes/"
       ],
-      "finding": "Official state sources list pension; central PIB graphic lists renamed NSAP umbrella schemes rather than a widow-only visual. No single-scheme image verified."
+      "finding": "Official state sources list pension; central PIB graphic lists renamed NSAP umbrella schemes rather than a widow-only visual. No single-scheme image verified.",
+      "firstPassFinding": "Official state sources list pension; central PIB graphic lists renamed NSAP umbrella schemes rather than a widow-only visual. No single-scheme image verified.",
+      "secondPassFinding": "New PIB NSAP policy discussion and district social security table are textual or umbrella-level, not an exact widow-pension photo."
     },
     {
       "id": "tn-igndaps",
@@ -743,9 +943,13 @@
         "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
         "https://chennai.nic.in/oap-eligibility/",
         "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160529&lang=1&reg=20",
-        "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image004_20261022141909_622915.jpg"
+        "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image004_20261022141909_622915.jpg",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/jun/doc20216451.pdf#page=2",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10400_20261106_19520601.pdf#page=55"
       ],
-      "finding": "Official central PIB has a genuine old/new disability-pension graphic, but it displays different approved benchmark and age eligibility from current TN scheme data. Avoid misleading eligibility image pending state implementation verification."
+      "finding": "Official central PIB has a genuine old/new disability-pension graphic, but it displays different approved benchmark and age eligibility from current TN scheme data. Avoid misleading eligibility image pending state implementation verification.",
+      "firstPassFinding": "Official central PIB has a genuine old/new disability-pension graphic, but it displays different approved benchmark and age eligibility from current TN scheme data. Avoid misleading eligibility image pending state implementation verification.",
+      "secondPassFinding": "New PIB NSAP policy materials are umbrella-level or textual; no exact central disability pension photo and reuse confirmed."
     },
     {
       "id": "tn-disability-pension",
@@ -756,9 +960,13 @@
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://cra.tn.gov.in/about_schemes_t.php",
         "https://pudukkottai.nic.in/district-differently-abled-welfare-office/",
-        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/"
+        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/",
+        "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=115",
+        "https://www.scd.tn.gov.in/static_site_tamil/gallery.php"
       ],
-      "finding": "Official district programme tables are text; national disability and assistive-device visuals differ from this state pension."
+      "finding": "Official district programme tables are text; national disability and assistive-device visuals differ from this state pension.",
+      "firstPassFinding": "Official district programme tables are text; national disability and assistive-device visuals differ from this state pension.",
+      "secondPassFinding": "New disability policy note and gallery contain generic commissionerate/awareness events, not an exact disability pension photograph."
     },
     {
       "id": "tn-destitute-widow-pension",
@@ -769,9 +977,13 @@
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://cra.tn.gov.in/about_schemes_t.php",
         "https://oap.tn.gov.in/",
-        "https://www.tnsocialwelfare.tn.gov.in/website-345/en/specilisationswoman-welfare/widow-and-destitute-welfare-board"
+        "https://www.tnsocialwelfare.tn.gov.in/website-345/en/specilisationswoman-welfare/widow-and-destitute-welfare-board",
+        "https://tnlegalservices.tn.gov.in/swwe/swwe_e_cc_2022.pdf#page=135",
+        "https://pudukkottai.nic.in/social-security-schemes/"
       ],
-      "finding": "Administrative list and general welfare-board meeting are separate from this pension; no scheme-specific attribution."
+      "finding": "Administrative list and general welfare-board meeting are separate from this pension; no scheme-specific attribution.",
+      "firstPassFinding": "Administrative list and general welfare-board meeting are separate from this pension; no scheme-specific attribution.",
+      "secondPassFinding": "New government citizen charter and district social-security listing identify the programme in text only."
     },
     {
       "id": "tn-uzhavar-old-age-pension",
@@ -783,9 +995,13 @@
         "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
         "https://tiruvarur.nic.in/revenue-department/",
         "https://landreforms.tn.gov.in/UPT.html",
-        "https://www.cra.tn.gov.in/CM_UPT_t.php"
+        "https://www.cra.tn.gov.in/CM_UPT_t.php",
+        "https://tnlegalservices.tn.gov.in/swwe/swwe_e_cc_2022.pdf#page=134",
+        "https://dsdcpimms.tn.gov.in/landing/assets/images/pdf_file/go/SW%20policy%202022.pdf#page=134"
       ],
-      "finding": "Umbrella farmers security programme describes multiple benefits but no specific old-age pension photo was identified."
+      "finding": "Umbrella farmers security programme describes multiple benefits but no specific old-age pension photo was identified.",
+      "firstPassFinding": "Umbrella farmers security programme describes multiple benefits but no specific old-age pension photo was identified.",
+      "secondPassFinding": "New government citizen charter and policy note identify Uzhavar pension in text only; no exact photo verified."
     },
     {
       "id": "tn-deserted-women-pension",
@@ -796,9 +1012,13 @@
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://cra.tn.gov.in/about_schemes_t.php",
         "https://oap.tn.gov.in/",
-        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/"
+        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/",
+        "https://tnlegalservices.tn.gov.in/swwe/swwe_e_cc_2022.pdf#page=135",
+        "https://pudukkottai.nic.in/social-security-schemes/"
       ],
-      "finding": "Service catalogue and district pension tables are text; no specific programme visual."
+      "finding": "Service catalogue and district pension tables are text; no specific programme visual.",
+      "firstPassFinding": "Service catalogue and district pension tables are text; no specific programme visual.",
+      "secondPassFinding": "New government citizen charter and Pudukkottai list identify the scheme in text only."
     },
     {
       "id": "tn-unmarried-women-pension",
@@ -809,9 +1029,13 @@
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://cra.tn.gov.in/about_schemes_t.php",
         "https://oap.tn.gov.in/",
-        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/"
+        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/",
+        "https://pudukkottai.nic.in/social-security-schemes/",
+        "https://www.tnesevai.tn.gov.in/citizen/ServiceList.html"
       ],
-      "finding": "Service catalogue and district pension tables are text; no specific programme visual."
+      "finding": "Service catalogue and district pension tables are text; no specific programme visual.",
+      "firstPassFinding": "Service catalogue and district pension tables are text; no specific programme visual.",
+      "secondPassFinding": "New district social security and e-Sevai listings are text, not scheme photography."
     },
     {
       "id": "tn-unemployment-assistance",
@@ -824,9 +1048,14 @@
         "https://www.stationeryprinting.tn.gov.in/gazette/2023/16_II_1_2023.pdf#page=3",
         "https://salem.nic.in/unemployment-assistance-for-educated-unemployed-youth-20-05-2026/",
         "https://pudukkottai.nic.in/employment-office/",
-        "https://ariyalur.nic.in/employment-and-career-guidance-centre/"
+        "https://ariyalur.nic.in/employment-and-career-guidance-centre/",
+        "https://labour.tn.gov.in/pdf/policy-note-lwsd_e_pn_2021_22_0.pdf#page=242",
+        "https://web.umang.gov.in/landing/scheme/detail/ueastn.html",
+        "https://labour.tn.gov.in/services/applicants/about"
       ],
-      "finding": "Ramanathapuram and Tiruvarur district pages contain logos/general page artwork, not programme image; recent district notification is text."
+      "finding": "Ramanathapuram and Tiruvarur district pages contain logos/general page artwork, not programme image; recent district notification is text.",
+      "firstPassFinding": "Ramanathapuram and Tiruvarur district pages contain logos/general page artwork, not programme image; recent district notification is text.",
+      "secondPassFinding": "New Labour Department 2021–22 policy note p.242 explicitly includes a minister issuing unemployment assistance sanction orders on 14 July 2021. Direct PDF variants returned 503; original image bytes and reproduction permission could not be verified. UMANG and department page are service text; no asset added."
     },
     {
       "id": "tn-disability-unemployment-assistance",
@@ -840,9 +1069,14 @@
         "https://tnvelaivaaippu.gov.in/pdf/dept_books/Additional_syllabus_for_Departmental_exam.pdf#page=51",
         "https://perambalur.nic.in/district-employment-and-career-guidance-centre/",
         "https://karur.nic.in/district-employment-and-career-guidance-centre/",
-        "https://salem.nic.in/unemployment-assistance-for-educated-unemployed-youth-20-05-2026/"
+        "https://salem.nic.in/unemployment-assistance-for-educated-unemployed-youth-20-05-2026/",
+        "https://www.scd.tn.gov.in/training_Employ.php",
+        "https://www.scd.tn.gov.in/social_sec_schemes.php",
+        "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=66"
       ],
-      "finding": "District sources describe assistance and forms; no specific programme visual."
+      "finding": "District sources describe assistance and forms; no specific programme visual.",
+      "firstPassFinding": "District sources describe assistance and forms; no specific programme visual.",
+      "secondPassFinding": "New commissionerate employment and social-security pages and policy note describe the scheme in text. No exact authorized picture."
     },
     {
       "id": "tn-rural-girls-incentive",
@@ -856,9 +1090,13 @@
         "https://cuddalore.nic.in/new-page/",
         "https://krishnagiri.nic.in/scheme/incentive-scheme-for-mbc-dnc-rural-girls/",
         "https://dharmapuri.nic.in/bc_welfare-department/",
-        "https://coimbatore.nic.in/district-backward-classes-welfare/"
+        "https://coimbatore.nic.in/district-backward-classes-welfare/",
+        "https://cms.tn.gov.in/cms_migrated/document/docfiles/bcmbcmw_e_cc_2020_21.pdf#page=21",
+        "https://www.bcmbcmw.tn.gov.in/pdf/bcmbc_e_pb_2023_24.pdf#page=24"
       ],
-      "finding": "Official exact scheme page and welfare department entries are text only. Generic schoolgirl photographs would not verify this payout programme."
+      "finding": "Official exact scheme page and welfare department entries are text only. Generic schoolgirl photographs would not verify this payout programme.",
+      "firstPassFinding": "Official exact scheme page and welfare department entries are text only. Generic schoolgirl photographs would not verify this payout programme.",
+      "secondPassFinding": "New rural girls incentive citizen charter and policy document identify the scheme in text; no exact photo or reuse verified."
     },
     {
       "id": "tn-mtc-free-student-pass",
@@ -870,9 +1108,13 @@
         "https://mtcbus.tn.gov.in/asset/docs/schoolfreebuspass_instruction.pdf#page=1",
         "https://mtcbus.tn.gov.in/Home/students",
         "https://chennaicorporation.gov.in/departments/education/history.htm",
-        "https://mtcbus.tn.gov.in/asset/forms/MTC-52_nd_ANNUAL_REPORT_2023-2024.pdf#page=16"
+        "https://mtcbus.tn.gov.in/asset/forms/MTC-52_nd_ANNUAL_REPORT_2023-2024.pdf#page=16",
+        "https://mtcbus.tn.gov.in/uploads/Annualreports/MTC_53rd_ANNUAL_REPORT_2024-25.pdf#page=16",
+        "https://textbookcorp.tn.gov.in/assets/pdf/11_Policy%20Note2017-2018_EN.pdf#page=110"
       ],
-      "finding": "Official MTC concession page/instruction document, school welfare text, annual-report excerpt. No specific reusable pass-distribution photo/banner confirmed; source endpoint returned HTTP 503 to direct retrieval."
+      "finding": "Official MTC concession page/instruction document, school welfare text, annual-report excerpt. No specific reusable pass-distribution photo/banner confirmed; source endpoint returned HTTP 503 to direct retrieval.",
+      "firstPassFinding": "Official MTC concession page/instruction document, school welfare text, annual-report excerpt. No specific reusable pass-distribution photo/banner confirmed; source endpoint returned HTTP 503 to direct retrieval.",
+      "secondPassFinding": "New MTC annual report 2024–25 and education policy note cite student bus passes in administrative text. Generic bus visuals are not exact scheme images."
     },
     {
       "id": "tn-mtc-college-concession",
@@ -883,9 +1125,13 @@
         "https://mtcbus.tn.gov.in/Home/students/14",
         "https://mtcbus.tn.gov.in/Home/students",
         "https://mtcbus.tn.gov.in/Home/freeconcession",
-        "https://tanii.tn.gov.in/project-catalog-old-2/"
+        "https://tanii.tn.gov.in/project-catalog-old-2/",
+        "https://mtcbus.tn.gov.in/uploads/Annualreports/MTC_53rd_ANNUAL_REPORT_2024-25.pdf#page=16",
+        "https://mtcbus.tn.gov.in/uploads/pdfs/MANUALRTIACT2005.pdf#page=11"
       ],
-      "finding": "Official ticket rates and process text but no confirmed specific image; direct MTC source HTTP 503. Generic bus image would be misleading."
+      "finding": "Official ticket rates and process text but no confirmed specific image; direct MTC source HTTP 503. Generic bus image would be misleading.",
+      "firstPassFinding": "Official ticket rates and process text but no confirmed specific image; direct MTC source HTTP 503. Generic bus image would be misleading.",
+      "secondPassFinding": "New MTC annual report and RTI manual describe concessional travel in text. Generic MTC bus pictures not exact evidence."
     },
     {
       "id": "tn-govt-polytechnic-waiver",
@@ -895,9 +1141,13 @@
       "sourceUrlsAttempted": [
         "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
         "https://dte.tn.gov.in/schemes-polytechnic-students",
-        "https://dte.tn.gov.in/Govt_orders"
+        "https://dte.tn.gov.in/Govt_orders",
+        "https://cms.tn.gov.in/cms_migrated/document/docfiles/bcmbc_e_pn_2024_25.pdf#page=34",
+        "https://mtcbus.tn.gov.in/uploads/Annualreports/MTC_53rd_ANNUAL_REPORT_2024-25.pdf#page=16"
       ],
-      "finding": "Official scheme page found, text waiver description; direct retrieval HTTP 503; no separate scheme-specific visual/reuse verified."
+      "finding": "Official scheme page found, text waiver description; direct retrieval HTTP 503; no separate scheme-specific visual/reuse verified.",
+      "firstPassFinding": "Official scheme page found, text waiver description; direct retrieval HTTP 503; no separate scheme-specific visual/reuse verified.",
+      "secondPassFinding": "New BC/MBC policy note and MTC annual report describe fee/concession terms in text; no exact polytechnic waiver photo verified."
     },
     {
       "id": "tn-janani-suraksha",
@@ -913,9 +1163,19 @@
         "https://static.pib.gov.in/WriteReadData/userfiles/image/image010MQ65.jpg",
         "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2025/Mar/M202503011.pdf#page=23",
         "https://nhm.gov.in/images/pdf/monitoring/crm/6th-crm/presentation/Uttrakhand.pdf#page=9",
-        "https://www.nhm.gov.in/index1.php?lang=1&level=3&lid=309&sublinkid=841"
+        "https://www.nhm.gov.in/index1.php?lang=1&level=3&lid=309&sublinkid=841",
+        "https://necouncil.gov.in/sites/default/files/NEC%20year%20book%202024.pdf#page=524",
+        "https://necouncil.gov.in/hi/node/53",
+        "https://vvgnli.gov.in/sites/default/files/VVGNLI%20Policy%20Perspectives-November%202021-English.pdf#page=6",
+        "https://vvgnli.gov.in/en/website-policy",
+        "https://saiindia.gov.in/webroot/uploads/download_audit_report/2016/Uttar_Pradesh_Performance_Audit_on_Empowerment_of_Women__Report_3_2016.pdf.pdf#page=61",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=158738&lang=1&reg=3",
+        "https://nhm.gov.in/rtis/index1.php?lang=1&level=3&lid=309&sublinkid=841",
+        "https://nhm.gov.in/index4.php?lang=1&level=0&linkid=8&lid=13"
       ],
-      "finding": "PIB image after JSY description downloaded and visually checked: generic national maternal mortality chart; PIB magazine has only a text box, no JSY-specific pictured visual; 2012 Uttarakhand local hospital signage contains region/period-specific guidance and is not appropriate for Tamil Nadu card."
+      "finding": "PIB image after JSY description downloaded and visually checked: generic national maternal mortality chart; PIB magazine has only a text box, no JSY-specific pictured visual; 2012 Uttarakhand local hospital signage contains region/period-specific guidance and is not appropriate for Tamil Nadu card.",
+      "firstPassFinding": "PIB image after JSY description downloaded and visually checked: generic national maternal mortality chart; PIB magazine has only a text box, no JSY-specific pictured visual; 2012 Uttarakhand local hospital signage contains region/period-specific guidance and is not appropriate for Tamil Nadu card.",
+      "secondPassFinding": "Exact ministry JSY poster indexed in NEC yearbook, but NEC reproduction policy requires prior email permission; VVGNLI publication similarly prohibits reproduction without permission. CAG audit photo shows health beneficiaries at a facility outside Tamil Nadu and is not appropriate. New PIB maternal-health release direct 200; inspected 15 inline images and found no exact JSY visual. National Health Mission detail page showed only site graphics. No qualifying original verified."
     },
     {
       "id": "tn-jssk",
@@ -959,9 +1219,15 @@
         "https://tnhorticulture.tn.gov.in/kit/public/",
         "https://tnhorticulture.tn.gov.in/kit/public/page/terms?lang=en",
         "https://tnhorticulture.tn.gov.in/kit/public/page/refund?lang=en",
-        "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=37"
+        "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=37",
+        "https://kanniyakumari.nic.in/vetri-illatharasi-veetu-thottam-thittam-pr-no-78/",
+        "https://kanniyakumari.nic.in/website-policies/",
+        "https://salem.nic.in/category/press-release/page/3/",
+        "https://cdn.s3waas.gov.in/s38fe0093bb30d6f8c31474bd0764e6ac0/uploads/2026/12/17976607848102.jpg"
       ],
-      "finding": "Official horticulture and budget-speech text confirms programme, direct department portal returned 503; no independently verified scheme-specific visual and reproduction permission."
+      "finding": "Official horticulture and budget-speech text confirms programme, direct department portal returned 503; no independently verified scheme-specific visual and reproduction permission.",
+      "firstPassFinding": "Official horticulture and budget-speech text confirms programme, direct department portal returned 503; no independently verified scheme-specific visual and reproduction permission.",
+      "secondPassFinding": "New Kanniyakumari district press release is exact and direct 200, with a candidate photo, but district website policy explicitly requires prior email permission. Salem release list says No Image. Not added; no alternative authorized source verified."
     },
     {
       "id": "tn-disability-maintenance",
@@ -974,9 +1240,13 @@
         "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
         "https://tiruvallur.nic.in/office-of-differently-abled-welfare-23-06-2022/",
         "https://cdn.s3waas.gov.in/s39431c87f273e507e6040fcb07dcb4509/uploads/2022/06/2022062440.jpg",
-        "https://tiruvallur.nic.in/website-policies/"
+        "https://tiruvallur.nic.in/website-policies/",
+        "https://www.scd.tn.gov.in/Mintantance_allowance.php",
+        "https://scd.tn.gov.in/static_site_tamil/pdf/schemes/pdf/MAINTENANCE%20ALLOWANCE%20TO%20MENTALLY%20RETARDED%20PERSONS.pdf#page=1"
       ],
-      "finding": "Specific 2022 government event photograph downloaded, but district copyright policy expressly requires permission by email before reproduction. No permission obtained; do not publish."
+      "finding": "Specific 2022 government event photograph downloaded, but district copyright policy expressly requires permission by email before reproduction. No permission obtained; do not publish.",
+      "firstPassFinding": "Specific 2022 government event photograph downloaded, but district copyright policy expressly requires permission by email before reproduction. No permission obtained; do not publish.",
+      "secondPassFinding": "New Commissionerate maintenance allowance text and policy documents describe the programme, but no authorized exact picture verified."
     },
     {
       "id": "tn-high-support-caregiver",
@@ -988,9 +1258,14 @@
         "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
         "https://chennai.nic.in/ta/differently-abled-welfare-schemes/",
         "https://tiruvallur.nic.in/differently-abled-welfare-schemes/",
-        "https://niepmd.tn.nic.in/documents/pub/man_hsn_031220.pdf#page=121"
+        "https://niepmd.tn.nic.in/documents/pub/man_hsn_031220.pdf#page=121",
+        "https://www.scd.tn.gov.in/pdf/52--PERFORM-DIFFERENTABLED-TAM.pdf#page=6",
+        "https://www.tnlegalservices.tn.gov.in/annexure_7.pdf#page=10",
+        "https://scd.tn.gov.in/pdf/52--CC-DIFFERENTABLED-TAM.pdf#page=86"
       ],
-      "finding": "Official assistance descriptions and high-support manuals; no exact statewide caregiver assistance visual verified. Erode generic gallery not attributable to this row and district reuse requires email."
+      "finding": "Official assistance descriptions and high-support manuals; no exact statewide caregiver assistance visual verified. Erode generic gallery not attributable to this row and district reuse requires email.",
+      "firstPassFinding": "Official assistance descriptions and high-support manuals; no exact statewide caregiver assistance visual verified. Erode generic gallery not attributable to this row and district reuse requires email.",
+      "secondPassFinding": "New Commissionerate and legal services texts describe the caregiver benefit; no distinct scheme photograph verified."
     },
     {
       "id": "tn-air-bed-support",
@@ -999,9 +1274,13 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
-        "https://erode.nic.in/website-policies/"
+        "https://erode.nic.in/website-policies/",
+        "https://www.scd.tn.gov.in/static_site_tamil/gallery.php",
+        "https://www.scd.tn.gov.in/static_site_tamil/assistive_device.php"
       ],
-      "finding": "Official district row describes air-bed assistance; gallery labels are generic Government Event, no exact scheme identity and reproduction requires permission."
+      "finding": "Official district row describes air-bed assistance; gallery labels are generic Government Event, no exact scheme identity and reproduction requires permission.",
+      "firstPassFinding": "Official district row describes air-bed assistance; gallery labels are generic Government Event, no exact scheme identity and reproduction requires permission.",
+      "secondPassFinding": "New Commissionerate gallery shows generic COVID, UDID and disability events; assistive-device page is textual; no exact air-bed support photograph verified."
     },
     {
       "id": "tn-innuyir-kaappom-48",
@@ -1012,9 +1291,15 @@
         "https://docs.cmchistn.com/circular/G.O.%20%28D%29%20No.1110%20Innuyir%20Kappom-%20Nammai%20Kakkum%2048%20Extended%20the%20scheme%20under%20assurance%20mode%20for%20policy%20Year%202025-2027.pdf#page=1",
         "https://www.cmchistn.com/nk-48/hospitals",
         "https://www.cmchistn.com/services/nk48-article",
-        "https://cmchistn.com/administrators/government-orders"
+        "https://cmchistn.com/administrators/government-orders",
+        "https://tnlasdigital.tn.gov.in/jspui/medical-scheme.jsp",
+        "https://tnlasdigital.tn.gov.in/jspui/general-info/copyright.htm",
+        "https://nhm.tn.gov.in/about-taei/",
+        "https://www.tnbudget.tn.gov.in/tnweb_files/GA_Eng_2022.pdf#page=7"
       ],
-      "finding": "Exact programme described on CMCHIS; cited order text and seal are not a usable scheme photo and no reuse-cleared programme graphic confirmed."
+      "finding": "Exact programme described on CMCHIS; cited order text and seal are not a usable scheme photo and no reuse-cleared programme graphic confirmed.",
+      "firstPassFinding": "Exact programme described on CMCHIS; cited order text and seal are not a usable scheme photo and no reuse-cleared programme graphic confirmed.",
+      "secondPassFinding": "New assembly medical archive has historical clippings but requires prior permission. New TAEI page describes the wider initiative only, not a distinct Innuyir Kaappom 48 picture; new budget note is textual."
     },
     {
       "id": "tn-padham-paadhukappom",
@@ -1023,9 +1308,13 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
-        "https://salem.nic.in/ta/category/press-release-ta/page/2/?cmonth=09"
+        "https://salem.nic.in/ta/category/press-release-ta/page/2/?cmonth=09",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1ciW6pI6YvkKRAPmSLjOqeqwL1tlWtdnr4ZTQ4rg2gGZKelNd8kNMJB8x9ReoqjPn6RVLzKgds6n7RrOx0wt5Vw&p33_file_id=9097&request=APPLICATION_PROCESS%3DGET_FILE#page=1",
+        "https://tnlasdigital.tn.gov.in/jspui/retrieve/939306#page=136"
       ],
-      "finding": "District index lists a relevant initiative/review meeting but exact caption/image and permission not established; NHM Tamil Nadu source HTTP 503 to direct retrieval."
+      "finding": "District index lists a relevant initiative/review meeting but exact caption/image and permission not established; NHM Tamil Nadu source HTTP 503 to direct retrieval.",
+      "firstPassFinding": "District index lists a relevant initiative/review meeting but exact caption/image and permission not established; NHM Tamil Nadu source HTTP 503 to direct retrieval.",
+      "secondPassFinding": "New DIPR launch release indexed but direct download HTTP 503, legislative debate text only; unofficial exam-prep collage rejected. No verified exact reusable photo."
     },
     {
       "id": "tn-fishing-ban-relief",
@@ -1037,9 +1326,14 @@
         "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=4",
         "https://cuddalore.nic.in/fisheries/",
         "https://chengalpattu.nic.in/departments/fisheries/",
-        "https://nagapattinam.nic.in/fisheries/"
+        "https://nagapattinam.nic.in/fisheries/",
+        "https://cms.tn.gov.in/cms_migrated/document/docfiles/IBS_t_2026_27.pdf#page=92",
+        "https://tnlasdigital.tn.gov.in/jspui/retrieve/940341#page=82",
+        "https://static.pib.gov.in/WriteReadData/userfiles/Reform_Booklet_English.pdf#page=27"
       ],
-      "finding": "District documents contain exact ban-relief tables; found distribution photos relate to insulated fish boxes/equipment, distinct scheme, excluded. No exact reusable visual verified."
+      "finding": "District documents contain exact ban-relief tables; found distribution photos relate to insulated fish boxes/equipment, distinct scheme, excluded. No exact reusable visual verified.",
+      "firstPassFinding": "District documents contain exact ban-relief tables; found distribution photos relate to insulated fish boxes/equipment, distinct scheme, excluded. No exact reusable visual verified.",
+      "secondPassFinding": "New state budget speech describes separate state relief, no photo. PIB PMMSY central programme chart bundles nationwide fishing-ban/lean support; it is not this Tamil Nadu scheme. News photos not official."
     },
     {
       "id": "tn-uzhavar-incapacity",
@@ -1052,9 +1346,13 @@
         "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=4",
         "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=5",
         "https://tiruvarur.nic.in/revenue-department/",
-        "https://ariyalur.nic.in/departments/social-security-scheme/"
+        "https://ariyalur.nic.in/departments/social-security-scheme/",
+        "https://www.cra.tn.gov.in/CM_UPT_t.php",
+        "https://cuddalore.nic.in/schems-3/"
       ],
-      "finding": "Official tables describe temporary incapacity benefit; no exact image and no verified reproduction. Main land/revenue endpoint HTTP 503."
+      "finding": "Official tables describe temporary incapacity benefit; no exact image and no verified reproduction. Main land/revenue endpoint HTTP 503.",
+      "firstPassFinding": "Official tables describe temporary incapacity benefit; no exact image and no verified reproduction. Main land/revenue endpoint HTTP 503.",
+      "secondPassFinding": "Alternate revenue and district listings text descriptions; no new independently verified temporary-incapacity assistance image."
     },
     {
       "id": "tn-uzhavar-dependent-education",
@@ -1067,9 +1365,13 @@
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://landreforms.tn.gov.in/UPT.html",
         "https://tiruvarur.nic.in/revenue-department/",
-        "https://ariyalur.nic.in/departments/social-security-scheme/"
+        "https://ariyalur.nic.in/departments/social-security-scheme/",
+        "https://cuddalore.nic.in/schems-3/",
+        "https://www.tnlasdigital.tn.gov.in/jspui/retrieve/651391#page=22"
       ],
-      "finding": "Official tables describe dependent education; generic welfare camp image would not be evidence of this distinct benefit. No specific reusable image found."
+      "finding": "Official tables describe dependent education; generic welfare camp image would not be evidence of this distinct benefit. No specific reusable image found.",
+      "firstPassFinding": "Official tables describe dependent education; generic welfare camp image would not be evidence of this distinct benefit. No specific reusable image found.",
+      "secondPassFinding": "Official listings and historic budget text do not provide a distinct dependent education benefit image."
     },
     {
       "id": "tn-disability-student-scholarship",
@@ -1080,9 +1382,13 @@
         "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
         "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
         "https://nagapattinam.nic.in/students-with-disabilities-can-apply-for-scholarships-for-the-academic-year-2025-2026/",
-        "https://dindigul.nic.in/applications-invited-from-students-with-disabilities-for-scholarships/"
+        "https://dindigul.nic.in/applications-invited-from-students-with-disabilities-for-scholarships/",
+        "https://www.scd.tn.gov.in/pdf/wda_t_pn_2023_24.pdf#page=54",
+        "https://www.tnlegalservices.tn.gov.in/annexure_7.pdf#page=7"
       ],
-      "finding": "Actual Tamil Nadu student scholarship notices found; Cuddalore page contains only generic header/branding, no confirmed exact photo."
+      "finding": "Actual Tamil Nadu student scholarship notices found; Cuddalore page contains only generic header/branding, no confirmed exact photo.",
+      "firstPassFinding": "Actual Tamil Nadu student scholarship notices found; Cuddalore page contains only generic header/branding, no confirmed exact photo.",
+      "secondPassFinding": "New policy note and government annexure text; direct SCD policy PDF HTTP503. No distinct scholarship photo identified."
     },
     {
       "id": "tn-visual-reader-allowance",
@@ -1093,9 +1399,13 @@
         "https://www.scd.tn.gov.in/pdf/schemes/pdf/READERS%20ALLOWANCE%20TO%20VISUALLY%20IMPAIRED%20PERSONS.pdf#page=1",
         "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
         "https://dindigul.nic.in/applications-invited-from-students-with-disabilities-for-scholarships/",
-        "https://www.tnlegalservices.tn.gov.in/annexure_7.pdf#page=7"
+        "https://www.tnlegalservices.tn.gov.in/annexure_7.pdf#page=7",
+        "https://cms.tn.gov.in/cms_migrated/document/press_release/pr301126_1145.pdf#page=1",
+        "https://scd.tn.gov.in/pdf/wda_t_cc_2023_24.pdf#page=19"
       ],
-      "finding": "Official reader-assistance descriptions and notices, no independently verified reader-specific visual."
+      "finding": "Official reader-assistance descriptions and notices, no independently verified reader-specific visual.",
+      "firstPassFinding": "Official reader-assistance descriptions and notices, no independently verified reader-specific visual.",
+      "secondPassFinding": "New official 2026 press release describes reader allowance; indexed text only, no actual photograph/reuse basis."
     },
     {
       "id": "tn-samathuva-vettu-manai",
@@ -1103,9 +1413,13 @@
       "reviewedOn": "2026-12-31",
       "status": "not_added",
       "sourceUrlsAttempted": [
-        "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam"
+        "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam",
+        "https://tntribalwelfare.tn.gov.in/Pages/SamathuvaVettuManai.php",
+        "https://www.tntribalwelfare.tn.gov.in/Documents/Announcements/Announcements_2026-2027.pdf#page=26"
       ],
-      "finding": "Exact official source directly inaccessible (503); English and Tamil targeted searches did not establish a reusable specific housing visual."
+      "finding": "Exact official source directly inaccessible (503); English and Tamil targeted searches did not establish a reusable specific housing visual.",
+      "firstPassFinding": "Exact official source directly inaccessible (503); English and Tamil targeted searches did not establish a reusable specific housing visual.",
+      "secondPassFinding": "New Tribal Welfare page indexed but direct HTTP503; announcement text does not identify an exact reusable image."
     },
     {
       "id": "tn-iniya-illam",
@@ -1114,9 +1428,13 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/schemes/iniya-illam",
-        "https://www.tnadw.tn.gov.in/schemes/iniya-illam"
+        "https://www.tnadw.tn.gov.in/schemes/iniya-illam",
+        "https://tnadw.tn.gov.in/housing",
+        "https://www.tnadw.tn.gov.in/uploads/services/service_doc_1795417338_4.pdf#page=1"
       ],
-      "finding": "Exact official source directly inaccessible (503); targeted searches did not find reliably matched reusable visual."
+      "finding": "Exact official source directly inaccessible (503); targeted searches did not find reliably matched reusable visual.",
+      "firstPassFinding": "Exact official source directly inaccessible (503); targeted searches did not find reliably matched reusable visual.",
+      "secondPassFinding": "Alternate housing page and official document concern programme framework; no new photo with exact programme attribution and rights."
     },
     {
       "id": "tn-fisher-savings",
@@ -1128,9 +1446,14 @@
         "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=2",
         "https://cuddalore.nic.in/fisheries/",
         "https://tiruvarur.nic.in/departments/animal/",
-        "https://nagapattinam.nic.in/fisheries/"
+        "https://nagapattinam.nic.in/fisheries/",
+        "https://www.pib.gov.in/newsite/printrelease.aspx?lang=2&reg=48&relid=131762",
+        "https://static.pib.gov.in/WriteReadData/userfiles/Reform_Booklet_English.pdf#page=27",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2241161&lang=1&reg=3"
       ],
-      "finding": "Official district tables identify National Savings-cum-Relief; photographs of general fishing gear or unrelated schemes not used. No verified scheme-specific reusable visual."
+      "finding": "Official district tables identify National Savings-cum-Relief; photographs of general fishing gear or unrelated schemes not used. No verified scheme-specific reusable visual.",
+      "firstPassFinding": "Official district tables identify National Savings-cum-Relief; photographs of general fishing gear or unrelated schemes not used. No verified scheme-specific reusable visual.",
+      "secondPassFinding": "PIB identifies savings/relief or broad PMMSY fisher support, but published infographic is aggregate PMMSY not specific national savings-cum-relief scheme as implemented in TN. No scheme-exact visual."
     },
     {
       "id": "tn-fisherwomen-savings",
@@ -1142,9 +1465,13 @@
         "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=3",
         "https://cuddalore.nic.in/fisheries/",
         "https://tiruvarur.nic.in/departments/animal/",
-        "https://www.fisheries.tn.gov.in/includes/assets/cms_uploads/pdf/glance/Fisheries_-_Policy_Note_2020-21_-_English_4605.pdf#page=44"
+        "https://www.fisheries.tn.gov.in/includes/assets/cms_uploads/pdf/glance/Fisheries_-_Policy_Note_2020-21_-_English_4605.pdf#page=44",
+        "https://cms.tn.gov.in/cms_migrated/document/docfiles/IBS_t_2026_27.pdf#page=92",
+        "https://tnlasdigital.tn.gov.in/jspui/retrieve/940341#page=82"
       ],
-      "finding": "Official text identifies state Fisherwomen Savings-cum-Relief; no separate relevant image with reuse cleared."
+      "finding": "Official text identifies state Fisherwomen Savings-cum-Relief; no separate relevant image with reuse cleared.",
+      "firstPassFinding": "Official text identifies state Fisherwomen Savings-cum-Relief; no separate relevant image with reuse cleared.",
+      "secondPassFinding": "New budget speech discusses fisherwomen savings and relief with other programmes; no separate relevant reusable image."
     },
     {
       "id": "tn-fishing-lean-relief",
@@ -1156,9 +1483,13 @@
         "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=5",
         "https://chengalpattu.nic.in/departments/fisheries/",
         "https://tiruvarur.nic.in/departments/animal/",
-        "https://www.tnesevai.tn.gov.in/Pages/UserManual.aspx"
+        "https://www.tnesevai.tn.gov.in/Pages/UserManual.aspx",
+        "https://cms.tn.gov.in/cms_migrated/document/docfiles/IBS_t_2026_27.pdf#page=92",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024913393801.pdf#page=7"
       ],
-      "finding": "Official lean-period allowance table and service listing; no specific photo separate from fishing ban or other fisheries subsidies."
+      "finding": "Official lean-period allowance table and service listing; no specific photo separate from fishing ban or other fisheries subsidies.",
+      "firstPassFinding": "Official lean-period allowance table and service listing; no specific photo separate from fishing ban or other fisheries subsidies.",
+      "secondPassFinding": "State budget text describes specific allowance; central PMMSY activities infographic is not the separate TN allowance."
     },
     {
       "id": "tn-uwwb-higher-education",
@@ -1170,9 +1501,13 @@
         "https://tiruvarur.nic.in/departments/labourdept/",
         "https://karur.nic.in/unorganized-worker-welfare-boards-01-12-2021/",
         "https://tiruvallur.nic.in/distribution-of-welfare-assistance-to-construction-workers-and-unorganised-workers-welfare-board-16-08-2022/",
-        "https://ariyalur.nic.in/pr-42_27112018/"
+        "https://ariyalur.nic.in/pr-42_27112018/",
+        "https://www.labour.tn.gov.in/pdf/policy_note_lwsd_t_pn_2025_26_tamil.pdf#page=61",
+        "https://tnlegalservices.tn.gov.in/govt_welfare_schemes/1.Labour%20Department.pdf#page=1"
       ],
-      "finding": "Exact benefit described; Karur/Tiruvallur general distribution, Ariyalur image relates to Construction Workers Board not generic UWWB higher education. Claims login only generic statue."
+      "finding": "Exact benefit described; Karur/Tiruvallur general distribution, Ariyalur image relates to Construction Workers Board not generic UWWB higher education. Claims login only generic statue.",
+      "firstPassFinding": "Exact benefit described; Karur/Tiruvallur general distribution, Ariyalur image relates to Construction Workers Board not generic UWWB higher education. Claims login only generic statue.",
+      "secondPassFinding": "New government policy note and legal services scheme guide identify benefits, no distinct higher education award photo with permission."
     },
     {
       "id": "tn-uwwb-maternity",
@@ -1183,9 +1518,13 @@
         "https://tnuwwb.tn.gov.in/claims/login",
         "https://tiruvarur.nic.in/departments/labourdept/",
         "https://coimbatore.nic.in/labour-welfare-and-skill-development/",
-        "https://thanjavur.nic.in/social-security-scheme/"
+        "https://thanjavur.nic.in/social-security-scheme/",
+        "https://www.labour.tn.gov.in/pdf/policy_note_lwsd_t_pn_2025_26_tamil.pdf#page=57",
+        "https://tnuwwb.tn.gov.in/docs/welfare-claim.pdf#page=4"
       ],
-      "finding": "Benefit-specific welfare text, claims portal only Board statue, no specific reusable maternity image."
+      "finding": "Benefit-specific welfare text, claims portal only Board statue, no specific reusable maternity image.",
+      "firstPassFinding": "Benefit-specific welfare text, claims portal only Board statue, no specific reusable maternity image.",
+      "secondPassFinding": "New official benefit schedule/claim PDF only; no reusable maternity benefit-specific photograph."
     },
     {
       "id": "tn-uwwb-spectacles",
@@ -1195,9 +1534,13 @@
       "sourceUrlsAttempted": [
         "https://tnuwwb.tn.gov.in/claims/login",
         "https://tiruvarur.nic.in/departments/labourdept/",
-        "https://coimbatore.nic.in/labour-welfare-and-skill-development/"
+        "https://coimbatore.nic.in/labour-welfare-and-skill-development/",
+        "https://tnuwwb.tn.gov.in/docs/welfare-claim.pdf#page=4",
+        "https://www.labour.tn.gov.in/pdf/policy-note-labemp_e_pn_2019_20.pdf#page=60"
       ],
-      "finding": "Published reimbursement descriptions and legal claim form, no specific confirmed reusable spectacle benefit photo."
+      "finding": "Published reimbursement descriptions and legal claim form, no specific confirmed reusable spectacle benefit photo.",
+      "firstPassFinding": "Published reimbursement descriptions and legal claim form, no specific confirmed reusable spectacle benefit photo.",
+      "secondPassFinding": "New official benefit list and claim manual; no specific spectacles reimbursement visual."
     },
     {
       "id": "tn-uwwb-pension",
@@ -1208,9 +1551,13 @@
         "https://tnuwwb.tn.gov.in/claims/login",
         "https://tiruvarur.nic.in/departments/labourdept/",
         "https://thanjavur.nic.in/social-security-scheme/",
-        "https://karur.nic.in/unorganized-worker-welfare-boards-01-12-2021/"
+        "https://karur.nic.in/unorganized-worker-welfare-boards-01-12-2021/",
+        "https://tnuwwb.tn.gov.in/applications/pensionercertificate",
+        "https://www.labour.tn.gov.in/pdf/policy_note_lwsd_t_pn_2025_26_tamil.pdf#page=65"
       ],
-      "finding": "Specific pension described in welfare tables; general Board image not proof of old-age pension. No exact reusable image."
+      "finding": "Specific pension described in welfare tables; general Board image not proof of old-age pension. No exact reusable image.",
+      "firstPassFinding": "Specific pension described in welfare tables; general Board image not proof of old-age pension. No exact reusable image.",
+      "secondPassFinding": "New pension certificate portal and policy table, not specific pension photograph. Central PMSYM photo is a different scheme."
     },
     {
       "id": "tn-needs",
@@ -1224,9 +1571,15 @@
         "https://tiruvallur.nic.in/departments/industries-and-commerce-dic/",
         "https://krishnagiri.nic.in/scheme/new-entrepreneur-cum-enterprise-development-scheme/",
         "https://ariyalur.nic.in/scheme/new-entrepreneur-cum-enterprise-development-scheme-needs/",
-        "https://erode.nic.in/website-policies/"
+        "https://erode.nic.in/website-policies/",
+        "https://msmeonline.tn.gov.in/needs/",
+        "https://web.umang.gov.in/landing/scheme/detail/new-entrepreneurcumenterprise-development-scheme_needs.html",
+        "https://msmeonline.tn.gov.in/images/TN_Schemes_Booklet_Draft_09072022_v10.pdf#page=16",
+        "https://karur.nic.in/document/new-entrepreneur-cum-enterprise-development-scheme-10-11-2021/"
       ],
-      "finding": "Exact programme described, Erode photos generic uncaptioned and district requires email authorization; no scheme-specific authorized image."
+      "finding": "Exact programme described, Erode photos generic uncaptioned and district requires email authorization; no scheme-specific authorized image.",
+      "firstPassFinding": "Exact programme described, Erode photos generic uncaptioned and district requires email authorization; no scheme-specific authorized image.",
+      "secondPassFinding": "Direct NEEDS portal HTTP503; UMANG official scheme page HTTP200 but only generic platform logo. Compendium text/table and district document not exact verified photo."
     },
     {
       "id": "tn-vetri-thozhil-munaivor",
@@ -1270,9 +1623,14 @@
         "https://cuddalore.nic.in/new-page/",
         "https://tahdco.com/schemes-and-services/nanilam-magalir-nila-udami-thittam/",
         "https://tahdco.com/schemes-services/",
-        "https://tahdco.com/home-page/website-policies/"
+        "https://tahdco.com/home-page/website-policies/",
+        "https://newscheme.tahdco.com/Home?ReturnUrl=%2FUser%2F",
+        "https://newscheme.tahdco.com/Eligibility/LoadDrillDown",
+        "https://ariyalur.nic.in/scheme/mannin-magal-thittam/"
       ],
-      "finding": "Official TAHDCO scheme page contains an explicitly indicative composite illustration; excluded because actual photographic origin is unverified and the user asked for genuine official images. Official TAHDCO page current title Manin Magazh Thittam, exact programme criteria; publishes same illustrative montage. Policy allows attributed content, no external photo credit seen; provenance of depicted persons not independently verified, do not claim actual beneficiaries. Montage appears stylistically processed; label illustration, never an authenticated event photo."
+      "finding": "Official TAHDCO scheme page contains an explicitly indicative composite illustration; excluded because actual photographic origin is unverified and the user asked for genuine official images. Official TAHDCO page current title Manin Magazh Thittam, exact programme criteria; publishes same illustrative montage. Policy allows attributed content, no external photo credit seen; provenance of depicted persons not independently verified, do not claim actual beneficiaries. Montage appears stylistically processed; label illustration, never an authenticated event photo.",
+      "firstPassFinding": "Official TAHDCO scheme page contains an explicitly indicative composite illustration; excluded because actual photographic origin is unverified and the user asked for genuine official images. Official TAHDCO page current title Manin Magazh Thittam, exact programme criteria; publishes same illustrative montage. Policy allows attributed content, no external photo credit seen; provenance of depicted persons not independently verified, do not claim actual beneficiaries. Montage appears stylistically processed; label illustration, never an authenticated event photo.",
+      "secondPassFinding": "Alternate application portal HTTP200 explicitly labels image /schemegroupicons/TN logo.png, a generic state emblem not scheme photo. Ariyalur page HTTP503. Prior illustrative collage still excluded."
     },
     {
       "id": "tn-disability-bus-concession",
@@ -1283,9 +1641,14 @@
         "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/261015114#page=2",
         "https://cuddalore.nic.in/new-page/",
         "https://madurai.nic.in/differently-abled-welfare/",
-        "https://perambalur.nic.in/differently-abled-welfare-schemes/"
+        "https://perambalur.nic.in/differently-abled-welfare-schemes/",
+        "https://scd.tn.gov.in/pdf/wda_t_cc_2023_24.pdf#page=78",
+        "https://scd.tn.gov.in/pdf/52--CC-DIFFERENTABLED-TAM.pdf#page=73",
+        "https://dindigul.nic.in/departments/district-differently-abled-welfare/"
       ],
-      "finding": "Official Madurai, Perambalur, Tenkasi and Cuddalore route descriptions are text/eligibility/application forms; no specific bus-concession visual located. Other disability assistance photos cannot be assumed to represent bus pass route."
+      "finding": "Official Madurai, Perambalur, Tenkasi and Cuddalore route descriptions are text/eligibility/application forms; no specific bus-concession visual located. Other disability assistance photos cannot be assumed to represent bus pass route.",
+      "firstPassFinding": "Official Madurai, Perambalur, Tenkasi and Cuddalore route descriptions are text/eligibility/application forms; no specific bus-concession visual located. Other disability assistance photos cannot be assumed to represent bus pass route.",
+      "secondPassFinding": "New official citizen charter benefit descriptions, no exact verified photograph. State department Terms of Use PDF also inaccessible on direct fetch."
     },
     {
       "id": "tn-career-study-circle",
@@ -1298,9 +1661,14 @@
         "https://pudukkottai.nic.in/district-collector-inaugurated-the-study-circle-29-10-2026/",
         "https://pudukkottai.nic.in/website-policies/",
         "https://perambalur.nic.in/district-collector-felicitates-students-who-secured-government-jobs-15-10-2026/",
-        "https://perambalur.nic.in/website-policies/"
+        "https://perambalur.nic.in/website-policies/",
+        "https://tamilnaducareerservices.tn.gov.in/vle/about",
+        "https://pudukkottai.nic.in/category/press-release/?cmonth=10&cyear=2026",
+        "https://employmentexchange.tn.gov.in/pdf/dept_books/Additional_syllabus_for_Departmental_exam.pdf#page=9"
       ],
-      "finding": "Relevant photos explicitly shown in Pudukkottai inauguration and Perambalur felicitation official pages. Both website copyright policies require prior email permission; do not copy without authorization."
+      "finding": "Relevant photos explicitly shown in Pudukkottai inauguration and Perambalur felicitation official pages. Both website copyright policies require prior email permission; do not copy without authorization.",
+      "firstPassFinding": "Relevant photos explicitly shown in Pudukkottai inauguration and Perambalur felicitation official pages. Both website copyright policies require prior email permission; do not copy without authorization.",
+      "secondPassFinding": "Alternate ministry site HTTP503; official district press listing points to the already withheld permission-required coverage, not a different authorised publisher."
     },
     {
       "id": "tn-adw-funeral",
@@ -1310,9 +1678,13 @@
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
         "https://pudukkottai.nic.in/adi-dravidar-and-tribal-welfare/",
-        "https://ramanathapuram.nic.in/departments/adtwd/"
+        "https://ramanathapuram.nic.in/departments/adtwd/",
+        "https://tnadw.tn.gov.in/schemes?category=Socio+Economic+Development",
+        "https://www.tnadw.tn.gov.in/schemes"
       ],
-      "finding": "Named department page indexed text but direct HTTP 503; district welfare pages returned HTML only, no scheme-specific photo."
+      "finding": "Named department page indexed text but direct HTTP 503; district welfare pages returned HTML only, no scheme-specific photo.",
+      "firstPassFinding": "Named department page indexed text but direct HTTP 503; district welfare pages returned HTML only, no scheme-specific photo.",
+      "secondPassFinding": "Alternate official welfare catalogue indexed programme descriptions only; no benefit-specific event photo."
     },
     {
       "id": "tn-adw-occupational-tools",
@@ -1322,9 +1694,13 @@
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
         "https://tenkasi.nic.in/adw-welfare-programmes/",
-        "https://tiruppur.nic.in/dadwo/"
+        "https://tiruppur.nic.in/dadwo/",
+        "https://www.tnadw.tn.gov.in/schemes?category=Socio+Economic+Development",
+        "https://www.tnadw.tn.gov.in/uploads/downloads/doc_1794837864_6afb0d681d6ab.pdf#page=2"
       ],
-      "finding": "ADW official page 503; Tenkasi ADW listing and Tiruppur district descriptions only text, no exact tool distribution photo. Do not reuse different BC or social welfare sewing machine scheme photos."
+      "finding": "ADW official page 503; Tenkasi ADW listing and Tiruppur district descriptions only text, no exact tool distribution photo. Do not reuse different BC or social welfare sewing machine scheme photos.",
+      "firstPassFinding": "ADW official page 503; Tenkasi ADW listing and Tiruppur district descriptions only text, no exact tool distribution photo. Do not reuse different BC or social welfare sewing machine scheme photos.",
+      "secondPassFinding": "New department documents list assistance; no actual Adi Dravidar-specific sewing/ironing tool award photo established."
     },
     {
       "id": "tn-uwwb-family-pension",
@@ -1334,9 +1710,13 @@
       "sourceUrlsAttempted": [
         "https://tnuwwb.tn.gov.in/claims/login",
         "https://www.labour.tn.gov.in/pdf/policy-note-labemp_e_pn_2018_19.pdf#page=184",
-        "https://tiruvallur.nic.in/distribution-of-welfare-assistance-to-construction-workers-and-unorganised-workers-welfare-board-16-08-2022/"
+        "https://tiruvallur.nic.in/distribution-of-welfare-assistance-to-construction-workers-and-unorganised-workers-welfare-board-16-08-2022/",
+        "https://www.labour.tn.gov.in/pdf/policy_note_d32_2022_23_en.pdf#page=92",
+        "https://www.labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2024_25.pdf#page=56"
       ],
-      "finding": "Claims portal shows generic welfare board statue. Older policy note depicts aggregate welfare distribution, no explicit construction family pension identification."
+      "finding": "Claims portal shows generic welfare board statue. Older policy note depicts aggregate welfare distribution, no explicit construction family pension identification.",
+      "firstPassFinding": "Claims portal shows generic welfare board statue. Older policy note depicts aggregate welfare distribution, no explicit construction family pension identification.",
+      "secondPassFinding": "New official policy tables not specific construction family-pension image; generic welfare distribution excluded."
     },
     {
       "id": "tn-uwwb-funeral",
@@ -1346,9 +1726,13 @@
       "sourceUrlsAttempted": [
         "https://tnuwwb.tn.gov.in/claims/login",
         "https://tiruvarur.nic.in/departments/labourdept/",
-        "https://tiruvallur.nic.in/distribution-of-welfare-assistance-to-construction-workers-and-unorganised-workers-welfare-board-16-08-2022/"
+        "https://tiruvallur.nic.in/distribution-of-welfare-assistance-to-construction-workers-and-unorganised-workers-welfare-board-16-08-2022/",
+        "https://tnuwwb.tn.gov.in/docs/welfare-claim.pdf#page=4",
+        "https://www.labour.tn.gov.in/pdf/policy_note_lwsd_t_pn_2025_26_tamil.pdf#page=65"
       ],
-      "finding": "Claims portal only board statue. Mixed welfare event not specifically natural death/funeral assistance."
+      "finding": "Claims portal only board statue. Mixed welfare event not specifically natural death/funeral assistance.",
+      "firstPassFinding": "Claims portal only board statue. Mixed welfare event not specifically natural death/funeral assistance.",
+      "secondPassFinding": "New official procedure and tables, no separate natural-death/funeral illustration or photo."
     },
     {
       "id": "tn-uwwb-accident",
@@ -1357,9 +1741,13 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://tnuwwb.tn.gov.in/claims/login",
-        "https://tiruvarur.nic.in/departments/labourdept/"
+        "https://tiruvarur.nic.in/departments/labourdept/",
+        "https://tnuwwb.tn.gov.in/docs/Claim4.pdf#page=1",
+        "https://www.labour.tn.gov.in/pdf/policy_note_lwsd_t_pn_2025_26_tamil.pdf#page=65"
       ],
-      "finding": "Claims portal only board statue. District descriptions identify accident payment but no scheme-specific event photograph confirmed."
+      "finding": "Claims portal only board statue. District descriptions identify accident payment but no scheme-specific event photograph confirmed.",
+      "firstPassFinding": "Claims portal only board statue. District descriptions identify accident payment but no scheme-specific event photograph confirmed.",
+      "secondPassFinding": "New claim form and policy descriptions, no event photo explicitly depicting this assistance."
     },
     {
       "id": "tn-tabcedco-individual",
@@ -1370,9 +1758,14 @@
         "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
         "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/ILS",
         "https://www.tabcedco.tn.gov.in/WEB/EN/INFO/FAQ",
-        "https://coimbatore.nic.in/loan-mela-for-tabcedco-loan-schemes-on-september-7/"
+        "https://coimbatore.nic.in/loan-mela-for-tabcedco-loan-schemes-on-september-7/",
+        "https://www.bcmbcmw.tn.gov.in/tabcedco.htm",
+        "https://nbcfdc.gov.in/nbcfdc/web/sites/default/files/2024-03/12-Tamil%20Nadu%20Report_compressed.pdf#page=104",
+        "https://nbcfdc.gov.in/nbcfdc/web/en/website-policies"
       ],
-      "finding": "Official ILS/eligibility pages HTTP 200 feature only TABCEDCO logo, not loan-specific image; district loan mela covers multiple schemes and has no exact photo."
+      "finding": "Official ILS/eligibility pages HTTP 200 feature only TABCEDCO logo, not loan-specific image; district loan mela covers multiple schemes and has no exact photo.",
+      "firstPassFinding": "Official ILS/eligibility pages HTTP 200 feature only TABCEDCO logo, not loan-specific image; district loan mela covers multiple schemes and has no exact photo.",
+      "secondPassFinding": "New actual TABCEDCO term-loan case-study photo identified in official-hosted report, downloaded PDF and cover verified submitted by Dr Ambedkar Chair, Annamalai University (third-party report, no specific photo permission). NBCFDC site policy excludes identified third-party content. Withheld."
     },
     {
       "id": "tn-tabcedco-group",
@@ -1383,9 +1776,14 @@
         "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/GLS",
         "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
         "https://www.tabcedco.tn.gov.in/ONLINE/",
-        "https://cuddalore.nic.in/new-page/"
+        "https://cuddalore.nic.in/new-page/",
+        "https://www.nbcfdc.gov.in/nbcfdc/web/node/1185",
+        "https://nbcfdc.gov.in/nbcfdc/web/sites/default/files/2024-03/12-Tamil%20Nadu%20Report_compressed.pdf#page=101",
+        "https://nbcfdc.gov.in/nbcfdc/web/en/website-policies"
       ],
-      "finding": "Official GLS page HTTP 200 features only logo and a generic accessibility image, not a group-loan photograph."
+      "finding": "Official GLS page HTTP 200 features only logo and a generic accessibility image, not a group-loan photograph.",
+      "firstPassFinding": "Official GLS page HTTP 200 features only logo and a generic accessibility image, not a group-loan photograph.",
+      "secondPassFinding": "New govt-hosted report has actual Salem SHG microcredit meeting photo, but report explicitly authored by Annamalai University, reuse not established and microcredit subtype differs from current group loan. Withheld."
     },
     {
       "id": "tn-tabcedco-milch",
@@ -1396,9 +1794,14 @@
         "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH",
         "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
         "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/SANCTION",
-        "https://tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH"
+        "https://tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH",
+        "https://bcmbcmw.tn.gov.in/tabcedco.htm",
+        "https://nbcfdc.gov.in/nbcfdc/web/sites/default/files/2024-03/12-Tamil%20Nadu%20Report_compressed.pdf#page=46",
+        "https://www.nbcfdc.gov.in/nbcfdc/web/sites/default/files/2024-03/Assam%20Success%20Stories_compressed%20%281%29.pdf#page=13"
       ],
-      "finding": "Official MILCH page HTTP 200 features only generic brand logo. Other livestock welfare scheme photos are not this loan."
+      "finding": "Official MILCH page HTTP 200 features only generic brand logo. Other livestock welfare scheme photos are not this loan.",
+      "firstPassFinding": "Official MILCH page HTTP 200 features only generic brand logo. Other livestock welfare scheme photos are not this loan.",
+      "secondPassFinding": "Alternative state scheme text and national evaluation report; dairy photo search returned Assam NBCFDC beneficiary, not TN Aavin-backed milch animal loan. No exact photo."
     },
     {
       "id": "tn-bc-welfare-hostels",
@@ -1410,9 +1813,13 @@
         "https://www.bcw.tn.gov.in/sub_page/21",
         "https://cuddalore.nic.in/new-page/",
         "https://ariyalur.nic.in/departments/bc-mbc-dnc-and-minorities-welfare/",
-        "https://cms.tn.gov.in/cms_migrated/document/docfiles/bcmbc_e_pn_2024_25.pdf#page=84"
+        "https://cms.tn.gov.in/cms_migrated/document/docfiles/bcmbc_e_pn_2024_25.pdf#page=84",
+        "https://www.bcmbcmw.tn.gov.in/pdf/bcmbc_e_pn_2023_24.pdf#page=87",
+        "https://www.bcw.tn.gov.in/sub_page/65"
       ],
-      "finding": "Official 2024–25 policy note search exposes photograph of BC/MBC hostel inauguration; no explicit reuse permission established for TN Secretariat document, not copied."
+      "finding": "Official 2024–25 policy note search exposes photograph of BC/MBC hostel inauguration; no explicit reuse permission established for TN Secretariat document, not copied.",
+      "firstPassFinding": "Official 2024–25 policy note search exposes photograph of BC/MBC hostel inauguration; no explicit reuse permission established for TN Secretariat document, not copied.",
+      "secondPassFinding": "Alternative official policy note indexed an actual BC college hostel revised menu inauguration photo; origin HTTP503, no verified image bytes or approved reuse. Department alternate page HTTP503."
     },
     {
       "id": "tn-adw-welfare-hostels",
@@ -1421,9 +1828,13 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/schemes/hostel-admission",
-        "https://www.tnadw.tn.gov.in/hostels"
+        "https://www.tnadw.tn.gov.in/hostels",
+        "https://tntribalwelfare.tn.gov.in/Pages/NallosaiPortal.php",
+        "https://nallosai.tn.gov.in/"
       ],
-      "finding": "Official Nallosai/ADW hostel pages indexed but direct 503; hostel-specific visual and reuse permission could not be verified."
+      "finding": "Official Nallosai/ADW hostel pages indexed but direct 503; hostel-specific visual and reuse permission could not be verified.",
+      "firstPassFinding": "Official Nallosai/ADW hostel pages indexed but direct 503; hostel-specific visual and reuse permission could not be verified.",
+      "secondPassFinding": "New official Nallosai programme and portal indexed; direct both HTTP503. No verified photo or authority to reuse."
     },
     {
       "id": "tn-yasasvi-prematric-girls",
@@ -1461,9 +1872,14 @@
         "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
         "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1908869&lang=2&reg=48",
         "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2352237&lang=1&reg=1",
-        "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2024/Mar/M202403161.pdf#page=27"
+        "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2024/Mar/M202403161.pdf#page=27",
+        "https://tribal.gov.in/about/divisions/scholarship",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/nov/doc20241115435301.pdf#page=5",
+        "https://tribal.nic.in/downloads/Statistics/AnnualReport/AREnglish2324.pdf#page=109"
       ],
-      "finding": "Official tribal welfare page inaccessible (503); PIB press release identifies scheme but only generic tribal budget and Eklavya school images, not this pre-matric scholarship. Magazine aggregate scholarship graphic not copied without confirmed reuse scope."
+      "finding": "Official tribal welfare page inaccessible (503); PIB press release identifies scheme but only generic tribal budget and Eklavya school images, not this pre-matric scholarship. Magazine aggregate scholarship graphic not copied without confirmed reuse scope.",
+      "firstPassFinding": "Official tribal welfare page inaccessible (503); PIB press release identifies scheme but only generic tribal budget and Eklavya school images, not this pre-matric scholarship. Magazine aggregate scholarship graphic not copied without confirmed reuse scope.",
+      "secondPassFinding": "Alternate ministry page HTTP503; PIB official chart includes five national scholarship categories, not distinct TN pre-matric scheme, and old annual report text. No new exact reusable photo."
     },
     {
       "id": "tn-st-girls-incentive",
@@ -1473,9 +1889,12 @@
       "sourceUrlsAttempted": [
         "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
         "https://tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
-        "https://chennai.nic.in/departments/social-welfare-sw/"
+        "https://chennai.nic.in/departments/social-welfare-sw/",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1CYoXycKJm7pZIM5BM25HneJ4VUfDQIF7cs-nBXegPkeNFT-lJo4_XSjzOyrpaJKc7SvdRUYrbtwBpZrPrcQ6sw&p33_file_id=10453&request=APPLICATION_PROCESS%3DGET_FILE#page=3"
       ],
-      "finding": "Named scheme information indexed but page inaccessible (503); no scheme-specific image in alternative district text sources."
+      "finding": "Named scheme information indexed but page inaccessible (503); no scheme-specific image in alternative district text sources.",
+      "firstPassFinding": "Named scheme information indexed but page inaccessible (503); no scheme-specific image in alternative district text sources.",
+      "secondPassFinding": "Indexed press release mentions SC/ST education benefits, not an attributable exact scheme image; targeted department searches no other candidate."
     },
     {
       "id": "tn-adw-overseas-scholarship",
@@ -1484,9 +1903,12 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://tnadw.tn.gov.in/schemes/annal-ambedkar-overseas-higher-education-scholarship-scheme",
-        "https://thanjavur.nic.in/announcement-regarding-the-annal-ambedkar-overseas-higher-education-scholarship-scheme-press-news/"
+        "https://thanjavur.nic.in/announcement-regarding-the-annal-ambedkar-overseas-higher-education-scholarship-scheme-press-news/",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1NDdLYMxraFjtkzHQk3MjQkPKm23iLkvwoJ6fnxhrJyggAsb91l6hLpoijjVtvLoX0llW0atwfd7G_0MS3v2prQ&p33_file_id=14641&request=APPLICATION_PROCESS%3DGET_FILE&session=725425116646127#page=2"
       ],
-      "finding": "ADW named scheme direct HTTP 503; Thanjavur announcement is PDF notice, not scheme photo."
+      "finding": "ADW named scheme direct HTTP 503; Thanjavur announcement is PDF notice, not scheme photo.",
+      "firstPassFinding": "ADW named scheme direct HTTP 503; Thanjavur announcement is PDF notice, not scheme photo.",
+      "secondPassFinding": "Indexed DIPR scholarship press text; no identifiable scheme-specific photo."
     },
     {
       "id": "tn-dharmambal-remarriage",
@@ -1498,9 +1920,14 @@
         "https://chengalpattu.nic.in/departments/social-welfare/",
         "https://tnsocialwelfare.tn.gov.in/en",
         "https://tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/dharmambal.jpg",
-        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy"
+        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy",
+        "https://www.tnsocialwelfare.tn.gov.in/en/specilisations/women-welfare",
+        "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationswoman-welfare/marriage-assistance-schemes",
+        "https://tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2022-01/citizen_chart_2017_18.pdf#page=17"
       ],
-      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy."
+      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy.",
+      "firstPassFinding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy.",
+      "secondPassFinding": "Alternative official women welfare pages and citizen charter indexed as scheme text; no exact attributable launch photo. Historical namesake portraits are not event or scheme photos."
     },
     {
       "id": "tn-maniammaiyar-widow-daughter",
@@ -1512,9 +1939,14 @@
         "https://vellore.nic.in/district-social-welfare/",
         "https://tnsocialwelfare.tn.gov.in/en",
         "https://tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/maniammai.jpg",
-        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy"
+        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy",
+        "https://www.tnsocialwelfare.tn.gov.in/en/specilisations/women-welfare",
+        "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationswoman-welfare/marriage-assistance-schemes",
+        "https://tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2022-01/citizen_chart_2017_18.pdf#page=17"
       ],
-      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy."
+      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy.",
+      "firstPassFinding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy.",
+      "secondPassFinding": "Alternative official women welfare pages and citizen charter indexed as scheme text; no exact attributable launch photo. Historical namesake portraits are not event or scheme photos."
     },
     {
       "id": "tn-therasa-orphan-marriage",
@@ -1526,9 +1958,14 @@
         "https://tiruvannamalai.nic.in/social-welfare/",
         "https://tnsocialwelfare.tn.gov.in/en",
         "https://tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/therasa.jpg",
-        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy"
+        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy",
+        "https://www.tnsocialwelfare.tn.gov.in/en/specilisations/women-welfare",
+        "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationswoman-welfare/marriage-assistance-schemes",
+        "https://tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2022-01/citizen_chart_2017_18.pdf#page=17"
       ],
-      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy."
+      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy.",
+      "firstPassFinding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy.",
+      "secondPassFinding": "Alternative official women welfare pages and citizen charter indexed as scheme text; no exact attributable launch photo. Historical namesake portraits are not event or scheme photos."
     },
     {
       "id": "tn-intercaste-marriage",
@@ -1539,9 +1976,14 @@
         "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
         "https://tnsocialwelfare.tn.gov.in/en",
         "https://tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/muthulaxmi.jpg",
-        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy"
+        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy",
+        "https://www.tnsocialwelfare.tn.gov.in/en/specilisations/women-welfare",
+        "https://tnsocialwelfare.tn.gov.in/website-345/en/specilisationswoman-welfare/marriage-assistance-schemes",
+        "https://tnsocialwelfare.tn.gov.in/website-345/sites/default/files/2022-01/citizen_chart_2017_18.pdf#page=17"
       ],
-      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy."
+      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy.",
+      "firstPassFinding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy.",
+      "secondPassFinding": "Alternative official women welfare pages and citizen charter indexed as scheme text; no exact attributable launch photo. Historical namesake portraits are not event or scheme photos."
     },
     {
       "id": "tn-muthulakshmi-maternity",
@@ -1553,9 +1995,14 @@
         "https://picme3.tn.gov.in/api/react2/",
         "https://perambalur.nic.in/department-of-public-health-and-preventive-medicine/",
         "https://chennai.nic.in/departments/social-welfare-sw/",
-        "https://informatics.nic.in/uploads/pdfs/bd3a9266_Tamil%20Nadu.pdf#page=3"
+        "https://informatics.nic.in/uploads/pdfs/bd3a9266_Tamil%20Nadu.pdf#page=3",
+        "https://nrtamils.tn.gov.in/en/sri-lankan-tamils/sri-lankan-tamils-schemes/",
+        "https://nhm.tn.gov.in/school-health/",
+        "https://dipr.tn.gov.in/ords/r/dipr/103/files/static/v404/28--PN-DIPR-2025-26-ENG-WEB.pdf#page=47"
       ],
-      "finding": "Official district scheme pages accessible and describe nutrition kit but no identifiable scheme photo; older system screenshot not appropriate, other maternity scheme photos not substituted."
+      "finding": "Official district scheme pages accessible and describe nutrition kit but no identifiable scheme photo; older system screenshot not appropriate, other maternity scheme photos not substituted.",
+      "firstPassFinding": "Official district scheme pages accessible and describe nutrition kit but no identifiable scheme photo; older system screenshot not appropriate, other maternity scheme photos not substituted.",
+      "secondPassFinding": "Scheme benefit/PICME text only; historical statue is not the maternity scheme."
     },
     {
       "id": "tn-farm-mechanisation",
@@ -1645,9 +2092,12 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
-        "https://www.tn.gov.in/scheme_details.php?id=NDM%3D"
+        "https://www.tn.gov.in/scheme_details.php?id=NDM%3D",
+        "https://www.karuvoolam.tn.gov.in/documents/45087/226865733/G.O%2B123%2B%26%2BAnnexure%2BA.pdf/dd3db5b1-603b-9def-0f5b-50c4c84fbfdb?t=1784195481365#page=7"
       ],
-      "finding": "Treasury NHIS portal HTTP 200 lists scheme; branding/compliance badge only. 2026 G.O. legal document is not a photo."
+      "finding": "Treasury NHIS portal HTTP 200 lists scheme; branding/compliance badge only. 2026 G.O. legal document is not a photo.",
+      "firstPassFinding": "Treasury NHIS portal HTTP 200 lists scheme; branding/compliance badge only. 2026 G.O. legal document is not a photo.",
+      "secondPassFinding": "Indexed legal government order, not a scheme photo."
     },
     {
       "id": "tn-nhis-pensioner-2026",
@@ -1656,9 +2106,12 @@
       "status": "not_added",
       "sourceUrlsAttempted": [
         "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
-        "https://cps.tn.gov.in/auto_cps/"
+        "https://cps.tn.gov.in/auto_cps/",
+        "https://www.karuvoolam.tn.gov.in/ta/web/tnta/health-fund"
       ],
-      "finding": "Treasury NHIS portal HTTP 200 lists scheme; branding/compliance badge only. Official G.O. legal document is not a photo."
+      "finding": "Treasury NHIS portal HTTP 200 lists scheme; branding/compliance badge only. Official G.O. legal document is not a photo.",
+      "firstPassFinding": "Treasury NHIS portal HTTP 200 lists scheme; branding/compliance badge only. Official G.O. legal document is not a photo.",
+      "secondPassFinding": "Tamil health fund resource; no exact pensioner 2026 scheme photograph evidenced."
     },
     {
       "id": "employees-state-insurance",
@@ -1690,12 +2143,32 @@
       "id": "nps-traders-maandhan",
       "name": "National Pension Scheme for Traders and Self-Employed",
       "reviewedOn": "2026-12-31",
-      "status": "not_added",
+      "status": "added",
       "sourceUrlsAttempted": [
         "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1584837&lang=2&reg=48",
-        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1584904&lang=2&reg=48"
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1584904&lang=2&reg=48",
+        "https://www.pmindia.gov.in/en/eventgallery/pm-in-ranchi-jharkhand-september-12-2019/",
+        "https://www.pmindia.gov.in/en/website-policies/",
+        "https://www.pmindia.gov.in/wp-content/uploads/2019/09/H2019091275163.jpg"
       ],
-      "finding": "Official launch press releases HTTP 200 contain no embedded scheme-specific image; Ministry annual reports contain prose. PM-SYM poster is a distinct programme and not reused."
+      "finding": "PMIndia gallery exact event caption and original EXIF corroborated; original decoded and visually checked, lower strip removed to protect beneficiary identifiers; 1200×630 WebP visually checked. PMIndia official copyright policy permits accurate attributed reuse except third-party; no third-party credit on image.",
+      "firstPassFinding": "Official launch press releases HTTP 200 contain no embedded scheme-specific image; Ministry annual reports contain prose. PM-SYM poster is a distinct programme and not reused.",
+      "secondPassFinding": "PMIndia gallery exact event caption and original EXIF corroborated; original decoded and visually checked, lower strip removed to protect beneficiary identifiers; 1200×630 WebP visually checked. PMIndia official copyright policy permits accurate attributed reuse except third-party; no third-party credit on image.",
+      "source": "https://www.pmindia.gov.in/en/eventgallery/pm-in-ranchi-jharkhand-september-12-2019/",
+      "original": "https://www.pmindia.gov.in/wp-content/uploads/2019/09/H2019091275163.jpg",
+      "policy": "https://www.pmindia.gov.in/en/website-policies/",
+      "credit": "Prime Minister’s Office, Government of India",
+      "caption": {
+        "en": "National Pension Scheme for traders and self-employed launch, Ranchi, 12 September 2019 (cropped to omit beneficiary identifiers)",
+        "ta": "வணிகர்கள் மற்றும் சுயதொழில் செய்பவர்களுக்கான தேசிய ஓய்வூதியத் திட்டத் தொடக்கம், ராஞ்சி, 12 செப்டம்பர் 2019 (தனிநபர் விவரங்கள் தவிர்க்கப்பட்ட படம்)",
+        "hi": "व्यापारियों और स्वरोजगार करने वालों की राष्ट्रीय पेंशन योजना का शुभारंभ, रांची, 12 सितंबर 2019 (व्यक्तिगत विवरण हटाने के लिए काटा गया चित्र)"
+      },
+      "file": "assets/scheme-images/nps-traders-maandhan.webp",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "5de68f3279367b7e592d684294b302a14c991a62a2f119125a46605b5c333b22"
     },
     {
       "id": "tn-handloom-savings-security",
@@ -1706,9 +2179,14 @@
         "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
-        "https://www.tnhandlooms.tn.gov.in/english/schemes"
+        "https://www.tnhandlooms.tn.gov.in/english/schemes",
+        "https://tnhandlooms.tn.gov.in/schemeshandloom",
+        "https://tnhandlooms.tn.gov.in/english/pdf/policy-2.pdf#page=84",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1pUlRf1bFaVIjaFR9cP2BxTKwYRkQAXajSQkFIIQFdPn1VjlacvZnlP3rSB3GHFV0eSwRy9AIvN9NozuvC6tT9g&p33_note_file_id=541&request=APPLICATION_PROCESS%3DGET_PRESS_NOTES#page=3"
       ],
-      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse."
+      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse.",
+      "firstPassFinding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse.",
+      "secondPassFinding": "Tamil scheme page indexed with image labels near some sections, but image relevance and reuse rights not established; indexed policy note/press note is scheme text."
     },
     {
       "id": "tn-handloom-old-age-pension",
@@ -1719,9 +2197,14 @@
         "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
-        "https://www.tnhandlooms.tn.gov.in/english/schemes"
+        "https://www.tnhandlooms.tn.gov.in/english/schemes",
+        "https://tnhandlooms.tn.gov.in/schemeshandloom",
+        "https://tnhandlooms.tn.gov.in/english/pdf/policy-2.pdf#page=84",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1pUlRf1bFaVIjaFR9cP2BxTKwYRkQAXajSQkFIIQFdPn1VjlacvZnlP3rSB3GHFV0eSwRy9AIvN9NozuvC6tT9g&p33_note_file_id=541&request=APPLICATION_PROCESS%3DGET_PRESS_NOTES#page=3"
       ],
-      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse."
+      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse.",
+      "firstPassFinding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse.",
+      "secondPassFinding": "Tamil scheme page indexed with image labels near some sections, but image relevance and reuse rights not established; indexed policy note/press note is scheme text."
     },
     {
       "id": "tn-handloom-family-pension",
@@ -1732,9 +2215,14 @@
         "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
-        "https://www.tnhandlooms.tn.gov.in/english/schemes"
+        "https://www.tnhandlooms.tn.gov.in/english/schemes",
+        "https://tnhandlooms.tn.gov.in/schemeshandloom",
+        "https://tnhandlooms.tn.gov.in/english/pdf/policy-2.pdf#page=84",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1pUlRf1bFaVIjaFR9cP2BxTKwYRkQAXajSQkFIIQFdPn1VjlacvZnlP3rSB3GHFV0eSwRy9AIvN9NozuvC6tT9g&p33_note_file_id=541&request=APPLICATION_PROCESS%3DGET_PRESS_NOTES#page=3"
       ],
-      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse."
+      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse.",
+      "firstPassFinding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse.",
+      "secondPassFinding": "Tamil scheme page indexed with image labels near some sections, but image relevance and reuse rights not established; indexed policy note/press note is scheme text."
     },
     {
       "id": "tn-mgr-handloom-scholarship",
@@ -1745,9 +2233,14 @@
         "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
         "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
         "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
-        "https://www.tnhandlooms.tn.gov.in/english/schemes"
+        "https://www.tnhandlooms.tn.gov.in/english/schemes",
+        "https://tnhandlooms.tn.gov.in/schemeshandloom",
+        "https://tnhandlooms.tn.gov.in/english/pdf/policy-2.pdf#page=84",
+        "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1pUlRf1bFaVIjaFR9cP2BxTKwYRkQAXajSQkFIIQFdPn1VjlacvZnlP3rSB3GHFV0eSwRy9AIvN9NozuvC6tT9g&p33_note_file_id=541&request=APPLICATION_PROCESS%3DGET_PRESS_NOTES#page=3"
       ],
-      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse."
+      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse.",
+      "firstPassFinding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse.",
+      "secondPassFinding": "Tamil scheme page indexed with image labels near some sections, but image relevance and reuse rights not established; indexed policy note/press note is scheme text."
     },
     {
       "id": "pm-vishwakarma",
@@ -1929,9 +2422,13 @@
         "https://stationeryprinting.tn.gov.in/extraordinary/2026/436_Ex_II_1_2026.pdf#page=1",
         "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
         "https://chengalpattu.nic.in/departments/social-welfare/",
-        "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/261015320#page=2"
+        "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/261015320#page=2",
+        "https://tnsocialwelfare.tn.gov.in/en/annan-seer-scheme-tender-information",
+        "https://tnsocialwelfare.tn.gov.in/website-345/ta/node/6749"
       ],
-      "finding": "Official Tirupathur page contains no scheme photo. Government study material mentions illustrative bride, but provenance and reuse not established."
+      "finding": "Official Tirupathur page contains no scheme photo. Government study material mentions illustrative bride, but provenance and reuse not established.",
+      "firstPassFinding": "Official Tirupathur page contains no scheme photo. Government study material mentions illustrative bride, but provenance and reuse not established.",
+      "secondPassFinding": "Official tender/information pages indexed, not a verified photo."
     },
     {
       "id": "kl-kesru",
@@ -1942,9 +2439,13 @@
         "https://employment.kerala.gov.in/en/kesru/",
         "https://employment.kerala.gov.in/en/registration-renewal/",
         "https://employment.kerala.gov.in/en/self-employment-schemes/",
-        "https://employment.kerala.gov.in/en/forms/"
+        "https://employment.kerala.gov.in/en/forms/",
+        "https://employment.kerala.gov.in/en/about-us/",
+        "https://employment.kerala.gov.in/en/government-orders/"
       ],
-      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "firstPassFinding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "secondPassFinding": "Alternative department about/government orders sources contain general programme information, no exact scheme image evidenced."
     },
     {
       "id": "kl-job-club",
@@ -1955,9 +2456,12 @@
         "https://employment.kerala.gov.in/en/mpsc-jc/",
         "https://employment.kerala.gov.in/en/registration-renewal/",
         "https://employment.kerala.gov.in/en/self-employment-schemes/",
-        "https://employment.kerala.gov.in/en/forms/"
+        "https://employment.kerala.gov.in/en/forms/",
+        "https://kile.kerala.gov.in/wp-content/uploads/2024/10/pkbnayar.pdf#page=62"
       ],
-      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "firstPassFinding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "secondPassFinding": "Indexed state labour institute employment report describes group loan; no exact government photograph evidenced."
     },
     {
       "id": "kl-saranya",
@@ -1969,9 +2473,12 @@
         "https://employment.kerala.gov.in/wp-content/uploads/2020/12/Saranya-scheme-Guidelines.pdf#page=2",
         "https://employment.kerala.gov.in/en/registration-renewal/",
         "https://employment.kerala.gov.in/en/self-employment-schemes/",
-        "https://employment.kerala.gov.in/en/forms/"
+        "https://employment.kerala.gov.in/en/forms/",
+        "https://employment.kerala.gov.in/en/2020/11/10/saranya-self-employment-scheme-for-the-destitute-women/"
       ],
-      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "firstPassFinding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "secondPassFinding": "Archived official scheme text indexed; targeted Malayalam PRD results refer to people named Saranya, not the programme; no verified visual."
     },
     {
       "id": "kl-kaivalya",
@@ -1984,9 +2491,13 @@
         "https://employment.kerala.gov.in/%E0%B4%AA%E0%B5%97%E0%B4%B0%E0%B4%BE%E0%B4%B5%E0%B4%95%E0%B4%BE%E0%B4%B6-%E0%B4%B0%E0%B5%87%E0%B4%96/10/",
         "https://employment.kerala.gov.in/en/registration-renewal/",
         "https://employment.kerala.gov.in/en/self-employment-schemes/",
-        "https://employment.kerala.gov.in/en/forms/"
+        "https://employment.kerala.gov.in/en/forms/",
+        "https://employment.kerala.gov.in/en/2020/11/10/kaivalya-comprehensive-employment-assistance-for-the-differently-abled/",
+        "https://spb.kerala.gov.in/sites/default/files/inline-files/Annual%20Plan%202024-25%20SPB_3.pdf#page=719"
       ],
-      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "firstPassFinding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "secondPassFinding": "Indexed programme texts, no identifiable exact scheme photo."
     },
     {
       "id": "kl-navajeevan",
@@ -1999,9 +2510,13 @@
         "https://employment.kerala.gov.in/wp-content/uploads/2021/03/navajeevan-GO.pdf#page=1",
         "https://employment.kerala.gov.in/en/registration-renewal/",
         "https://employment.kerala.gov.in/en/self-employment-schemes/",
-        "https://employment.kerala.gov.in/en/forms/"
+        "https://employment.kerala.gov.in/en/forms/",
+        "https://employment.kerala.gov.in/en/2021/01/13/navajeevan/",
+        "https://www.privatejobs.employment.kerala.gov.in/emp/navajeevan/dashboard"
       ],
-      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "firstPassFinding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph.",
+      "secondPassFinding": "Official archived scheme details and service dashboard, no exact visual."
     },
     {
       "id": "ka-yuva-nidhi",
@@ -2013,9 +2528,15 @@
         "https://bangalorerural.nic.in/en/district-skill-development-office-2/",
         "https://cdn.s3waas.gov.in/s36bc24fc1ab650b25b4114e93a98f1eba/uploads/2026/06/17804733636085.pdf#page=1",
         "https://bangalorerural.nic.in/en/yuvanidhi-yojane/",
-        "https://bangalorerural.nic.in/en/website-policies/"
+        "https://bangalorerural.nic.in/en/website-policies/",
+        "https://varthe.karnataka.gov.in/newsdetails/6911cd3790ac450c69745b53",
+        "https://varthe.karnataka.gov.in/api/news/6911cd3790ac450c69745b53",
+        "https://diprstorageindia.blob.core.windows.net/newsarticles/1762774034921-image.jpg",
+        "https://varthe.karnataka.gov.in/"
       ],
-      "finding": "District site image found, but official copyright policy demands permission by email before reproducing; not requested or granted."
+      "finding": "District site image found, but official copyright policy demands permission by email before reproducing; not requested or granted.",
+      "firstPassFinding": "District site image found, but official copyright policy demands permission by email before reproducing; not requested or granted.",
+      "secondPassFinding": "Official Varthe article API returns a photograph credited in article metadata as sourced from CM. Original JPEG downloaded and decoded (1280×776), visually depicts broader youth employment job fair / sewing machine distribution, not independently identifiable Yuva Nidhi stipend launch or award; official Varthe copyright text allows accurate attributed reuse, but exact relevance is not established, so withheld."
     },
     {
       "id": "ka-anna-bhagya",
@@ -2027,9 +2548,12 @@
         "https://kla.kar.nic.in/council/houseproceedings/158/debates06032026.pdf#page=158",
         "https://www.ahara.karnataka.gov.in/Home/Home",
         "https://www.ahara.karnataka.gov.in/fcs_office_statistics/stat_ration_taken_details_anna.aspx",
-        "https://bengaluruurban.nic.in/en/website-policies/"
+        "https://bengaluruurban.nic.in/en/website-policies/",
+        "https://varthe.karnataka.gov.in/newsdetails/69cb6e1b64391620c8052e7a"
       ],
-      "finding": "District site image found, but official copyright policy demands permission by email before reproducing; not requested or granted."
+      "finding": "District site image found, but official copyright policy demands permission by email before reproducing; not requested or granted.",
+      "firstPassFinding": "District site image found, but official copyright policy demands permission by email before reproducing; not requested or granted.",
+      "secondPassFinding": "Official Varthe article indexed on broader state budget; not proof of scheme-specific photograph."
     },
     {
       "id": "ka-udyogini",
@@ -2041,9 +2565,13 @@
         "https://web.umang.gov.in/landing/scheme/detail/udyogini-scheme_us.html",
         "https://kswdc.karnataka.gov.in/uploads/30-11-2026_1793340751.pdf",
         "https://kswdc.karnataka.gov.in/21/udyogini/en",
-        "https://bangalorerural.nic.in/en/website-policies/"
+        "https://bangalorerural.nic.in/en/website-policies/",
+        "https://varthe.karnataka.gov.in/",
+        "https://kswdc.karnataka.gov.in/"
       ],
-      "finding": "District corporation page includes generic department photo, not exact Udyogini image; permission policy also requires prior email."
+      "finding": "District corporation page includes generic department photo, not exact Udyogini image; permission policy also requires prior email.",
+      "firstPassFinding": "District corporation page includes generic department photo, not exact Udyogini image; permission policy also requires prior email.",
+      "secondPassFinding": "Targeted Kannada government/department searches did not identify a rights-confirmed exact photo."
     },
     {
       "id": "kl-old-age-pension",
@@ -2056,9 +2584,14 @@
         "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
         "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
         "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
-        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/kerala%20calling%20december%2024.pdf#page=26",
+        "https://spb.kerala.gov.in/en/3755/",
+        "https://document.kerala.gov.in/Porteddata/extensionpdf/documents/10180/f8b2a85d-e033-4d01-afbf-eafa027c1fa6.pdf#page=52"
       ],
-      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "firstPassFinding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "secondPassFinding": "Government publication includes identifiable vulnerable recipient photos; not used because exact image rights and privacy suitability not established; broader pension photo is not exact."
     },
     {
       "id": "kl-widow-pension",
@@ -2071,9 +2604,13 @@
         "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
         "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
         "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
-        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/kerala%20calling%20december%2024.pdf#page=26",
+        "https://spb.kerala.gov.in/en/3755/"
       ],
-      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "firstPassFinding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "secondPassFinding": "Indexed general social welfare pension coverage applies to several schemes; no individual widow pension photo confirmed."
     },
     {
       "id": "kl-disability-pension",
@@ -2086,9 +2623,14 @@
         "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
         "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
         "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
-        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/kerala%20calling%20december%2024.pdf#page=26",
+        "https://spb.kerala.gov.in/en/3755/",
+        "https://sdma.kerala.gov.in/wp-content/uploads/2026/03/LNOB_MB_CMID2026.pdf#page=103"
       ],
-      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "firstPassFinding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "secondPassFinding": "Indexed private-credit named beneficiary photo withheld; no exact rights-cleared image."
     },
     {
       "id": "kl-unmarried-women-pension",
@@ -2101,9 +2643,14 @@
         "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
         "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=2",
         "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
-        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/kerala%20calling%20december%2024.pdf#page=26",
+        "https://spb.kerala.gov.in/en/3755/",
+        "https://document.kerala.gov.in/Porteddata/extensionpdf/documents/10180/3340be79-7515-4a2d-828a-9c1c3cc8c278.pdf#page=13"
       ],
-      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "firstPassFinding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "secondPassFinding": "Indexed pension publication covers multiple schemes, no separately identified exact image."
     },
     {
       "id": "kl-agricultural-labour-pension",
@@ -2116,9 +2663,14 @@
         "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
         "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
         "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
-        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/kerala%20calling%20december%2024.pdf#page=26",
+        "https://spb.kerala.gov.in/en/3755/",
+        "https://www.dashboard.kerala.gov.in/e-services/service.php?fcgzGljlqlQrXcSXWDDRKHpqTpMzsq=ZGlkPTI3JnNlcj1BZ3JpY3VsdHVyYWwrTGFib3VyK1BlbnNpb24mYXBwPU5ldytSZWdpc3RyYXRpb24%3D"
       ],
-      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "firstPassFinding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data.",
+      "secondPassFinding": "Indexed service dashboard and general social pensions, not a distinct scheme picture."
     },
     {
       "id": "vb-g-ram-g",
@@ -2218,10 +2770,18 @@
         "https://cdn.ksmart.lsgkerala.gov.in/sthree_suraksha/Sthree_Suraksha_Citizen_Readme.pdf",
         "https://cdn.ksmart.lsgkerala.gov.in/sthree_suraksha/Sthree_Suraksha_Citizen_Readme.pdf#page=9",
         "https://ikm.gov.in/en/article/sthree-suraksha-project-inauguration-quotations-are-invited-qualified-individualsagencies?page=1",
-        "https://ksmart.lsgkerala.gov.in/ui/web-portal/"
+        "https://ksmart.lsgkerala.gov.in/ui/web-portal/",
+        "https://www.prd.kerala.gov.in/ml/node/337144",
+        "https://www.prd.kerala.gov.in/index.php/ml/node/337027",
+        "https://pressrelease.kerala.gov.in/copyright"
       ],
-      "finding": "Official scheme page and launch announcement; no verified scheme-specific image; portal screenshots and copyrighted application guide not reused."
+      "finding": "Official scheme page and launch announcement; no verified scheme-specific image; portal screenshots and copyrighted application guide not reused.",
+      "firstPassFinding": "Official scheme page and launch announcement; no verified scheme-specific image; portal screenshots and copyrighted application guide not reused.",
+      "secondPassFinding": "Indexed exact 2026 inauguration press report, but both legacy PRD URLs now return 404, no downloadable event image; pressrelease subportal copyright policy accessible but not evidence of cross-portal use."
     }
   ],
-  "note": "A withheld result means a reusable scheme-specific visual could not be verified during this review; it does not establish that no image exists. No unofficial images, artificial photos, or unauthorized district images are added."
+  "note": "A withheld result means a reusable scheme-specific visual could not be verified during this review; it does not establish that no image exists. No unofficial images, artificial photos, or unauthorized district images are added.",
+  "firstPassAdded": 21,
+  "secondPassAudited": 119,
+  "secondPassAdded": 3
 }

@@ -589,5 +589,42 @@ const SCHEME_IMAGES = {
             "ta": "PMFBY பயிர் அபாயப் பாதுகாப்பு அரசு விளக்கப்படம், 29 ஆக 2026",
             "hi": "पीएमएफबीवाई फसल जोखिम सुरक्षा का आधिकारिक इन्फोग्राफिक, 29 अगस्त 2026"
         }
+    },
+    "gj-ganga-swarupa": {
+        "file": "assets/scheme-images/gj-ganga-swarupa.webp",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227457&lang=2&reg=48",
+        "credit": "Press Information Bureau, Ahmedabad / Department of Posts, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/1OC8Q.jpeg",
+        "caption": {
+            "en": "Official PIB photograph accompanying the Ganga Swarupa scheme payment-account drive briefing (13 February 2026)",
+            "ta": "கங்கா ஸ்வரூபா திட்ட பணம் செலுத்தும் வங்கிக் கணக்கு இயக்கம் குறித்த அரசு செய்தியறிக்கையுடன் வெளியான புகைப்படம் (13 பிப்ரவரி 2026)",
+            "hi": "गंगा स्वरूपा योजना के भुगतान खाता अभियान की ब्रीफिंग के साथ प्रकाशित आधिकारिक पीआईबी फोटो (13 फ़रवरी 2026)"
+        }
+    },
+    "jharkhand-maiyan-samman": {
+        "file": "assets/scheme-images/jharkhand-maiyan-samman.webp",
+        "source": "https://www.jharkhand.gov.in/Home/Newsupdatesalter?newsId=7X0LNy4B2etcWsB7RJGfug%3D%3D",
+        "credit": "Government of Jharkhand, State Portal",
+        "policy": "https://www.jharkhand.gov.in/Home/CopyrightPolicy",
+        "original": "https://www.jharkhand.gov.in/NewsUpdates/mm1.jpg",
+        "caption": {
+            "en": "State-level Jharkhand Mukhyamantri Maiyan Samman Yojana programme, Ranchi (6 January 2025)",
+            "ta": "ஜார்கண்ட் முதலமைச்சர் மையான் சம்மான் திட்ட மாநில அளவிலான நிகழ்ச்சி, ராஞ்சி (6 ஜனவரி 2025)",
+            "hi": "झारखंड मुख्यमंत्री मंईयां सम्मान योजना का राज्य स्तरीय कार्यक्रम, रांची (6 जनवरी 2025)"
+        }
+    },
+    "nps-traders-maandhan": {
+        "file": "assets/scheme-images/nps-traders-maandhan.webp",
+        "source": "https://www.pmindia.gov.in/en/eventgallery/pm-in-ranchi-jharkhand-september-12-2019/",
+        "credit": "Prime Minister’s Office, Government of India",
+        "policy": "https://www.pmindia.gov.in/en/website-policies/",
+        "original": "https://www.pmindia.gov.in/wp-content/uploads/2019/09/H2019091275163.jpg",
+        "caption": {
+            "en": "National Pension Scheme for traders and self-employed launch, Ranchi, 12 September 2019 (cropped to omit beneficiary identifiers)",
+            "ta": "வணிகர்கள் மற்றும் சுயதொழில் செய்பவர்களுக்கான தேசிய ஓய்வூதியத் திட்டத் தொடக்கம், ராஞ்சி, 12 செப்டம்பர் 2019 (தனிநபர் விவரங்கள் தவிர்க்கப்பட்ட படம்)",
+            "hi": "व्यापारियों और स्वरोजगार करने वालों की राष्ट्रीय पेंशन योजना का शुभारंभ, रांची, 12 सितंबर 2019 (व्यक्तिगत विवरण हटाने के लिए काटा गया चित्र)"
+        },
+        "reuseNote": "Cropped lower certificate area to omit beneficiary identifiers; original event accurately credited."
     }
 };

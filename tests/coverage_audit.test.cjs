@@ -48,7 +48,11 @@ test('photo audit reconciles every missing scheme, exact source and bundled offi
  const report=require('../audits/official-photo-2026-12-31.json');
  assert.equal(report.rows.length,140);
  assert.equal(new Set(report.rows.map(r=>r.id)).size,140);
- assert.equal(report.added,21);
+ assert.equal(report.added,24);
+ const second=require('../audits/official-photo-second-pass-2026-12-31.json');
+ assert.equal(second.rows.length,119);assert.equal(new Set(second.rows.map(r=>r.id)).size,119);
+ assert.equal(second.rows.filter(r=>r.status==='added').length,3);
+ assert.equal(second.remainingWithoutVerifiedVisual,report.remainingWithoutVerifiedVisual);
  assert.equal(a.schemesWithOfficialVisual,report.after);
  assert.equal(a.schemesWithoutOfficialVisual,report.remainingWithoutVerifiedVisual);
  for(const row of report.rows){
