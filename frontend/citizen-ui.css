@@ -11,7 +11,7 @@ body,.page-welcome{background:#f7faf8!important;background-image:none!important;
 .welcome-title{font-size:clamp(1.85rem,5vw,3rem)!important;line-height:1.3!important;max-width:100%;white-space:normal;overflow-wrap:normal;color:#10382b!important;text-align:left;letter-spacing:-.035em}
 html[lang=ta] .welcome-title,html[lang=hi] .welcome-title{letter-spacing:0;line-height:1.55!important;font-size:clamp(1.5rem,5vw,2.5rem)!important}
 .civic-welcome-subtitle{color:#52665d!important;margin-bottom:1rem;max-width:100%}
-.language-selection{max-width:none;margin-bottom:1rem}.language-card{background:white!important;min-height:60px!important;padding:.4rem!important;border-radius:10px;box-shadow:none!important}.language-card.active{background:#e7f3eb!important}
+.language-selection{max-width:none;margin-bottom:1rem}.language-card{background:white!important;min-height:84px!important;padding:.6rem .3rem!important;border-radius:10px;box-shadow:none!important}.language-card.active{background:#e7f3eb!important}
 .feature-cards{order:4;display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0!important}.feature-card{min-width:0;flex:1 1 40%;display:flex;flex-direction:row;align-items:center;gap:.45rem;background:transparent!important;border:0;box-shadow:none!important;padding:.3rem!important}.feature-icon{width:1.25rem!important;height:1.25rem!important;background:transparent!important;color:#176345!important;box-shadow:none!important}.feature-icon svg{width:1rem!important;height:1rem!important}
 .hero-content #start-btn{width:100%;margin:0 0 .6rem;min-height:52px}
 .home-secondary-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;width:100%;margin-bottom:.75rem}.home-secondary-actions button{margin:0!important;width:100%;min-width:0;justify-content:center;white-space:normal;font-size:.95rem}
@@ -48,7 +48,7 @@ html[lang=ta] .welcome-title,html[lang=hi] .welcome-title{letter-spacing:0;line-
 .chatbot-fab{top:auto!important;min-height:44px;height:44px!important;margin:0!important}
 .language-card.active .lang-card-name,.language-card.active .lang-card-native{color:#10382b!important}
 .language-card.active:hover{background:#dceee3!important}
-.language-card .lang-card-native{font-size:.9rem}
+.language-card .lang-card-name{font-size:1rem;line-height:1.3}.language-card .lang-card-native{font-size:1.15rem;font-weight:750;line-height:1.5}
 .mode-buttons{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.45rem!important}
 .mode-btn{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:.35rem!important;width:100%!important;min-width:0!important;font-size:.88rem!important;padding:.5rem!important}
 .mode-icon{font-size:1.15rem!important}.mode-text{font-size:.87rem!important;white-space:normal!important}

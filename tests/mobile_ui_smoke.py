@@ -20,6 +20,9 @@ with sync_playwright() as p:
     assert dims['scroll']<=dims['w']+2,(lang,width,stage,dims)
     assert 40<=dims['fab']<=64,(lang,width,stage,dims)
    fit('home')
+   for card in page.locator('.language-card').all():
+    assert card.bounding_box()['height']>=84,(lang,width,'language touch target')
+    assert card.locator('.lang-card-native').evaluate("n=>parseFloat(getComputedStyle(n).fontSize)>=18"),(lang,width,'language text size')
    page.locator('#home-explore-btn').click()
    assert page.locator('#local-scheme-catalog').is_visible()
    page.locator('#local-scheme-catalog input[type=search]').fill('vishwakarma')
