@@ -1,5 +1,6 @@
 """Each new official visual decodes in a mobile catalog, with real scheme links."""
-import os
+import os, json
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 from wizard_helpers import submit_wizard, optional_step, set_basic_on_optional
 
@@ -9,6 +10,8 @@ IDS=['tamil-pudhalvan','tn-aabcs','tn-free-bicycle','tn-makkalai-thedi-maruthuva
      'tn-kalaignar-kaivinai','tn-twees','national-apprenticeship-nats','od-subhadra',
      'pm-viksit-bharat-rozgar','tn-micro-irrigation','pm-matru-vandana',
      'vetri-magalir-goats','pm-kisan-maandhan']
+AUDIT=json.loads((Path(__file__).resolve().parents[1]/'audits/official-photo-2026-12-31.json').read_text(encoding='utf-8'))
+IDS += [r['id'] for r in AUDIT['rows'] if r['status']=='added']
 
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=CHROMIUM,args=['--no-sandbox','--disable-gpu'])
@@ -24,7 +27,7 @@ with sync_playwright() as p:
     page.locator('#home-official-scheme > details > summary').tap()
     catalog=page.locator('#local-scheme-catalog')
     catalog.wait_for()
-    entries=page.evaluate("(ids)=>ids.map(id=>({id, name:VERIFIED_SCHEMES[id].name.en, source:SCHEME_IMAGES[id].source, credit:SCHEME_IMAGES[id].credit}))",IDS)
+    entries=page.evaluate("(ids)=>ids.map(id=>({id, name:VERIFIED_SCHEMES[id].name.en, source:SCHEME_IMAGES[id].source, credit:SCHEME_IMAGES[id].credit, website:schemeWebsiteUrl(VERIFIED_SCHEMES[id])}))",IDS)
     for item in entries:
         catalog.get_by_role('searchbox').fill(item['name'])
         image=catalog.locator(f'img[src$="/{item["id"]}.webp"]')
@@ -35,7 +38,7 @@ with sync_playwright() as p:
         assert image.get_attribute('alt')
         assert card.locator('figure a').count()==0
         assert card.locator('.scheme-website-link').get_attribute('href').startswith('https://')
-        assert card.locator('.scheme-website-link').get_attribute('href')!=item['source'] or item['source']==page.evaluate("id=>VERIFIED_SCHEMES[id].officialUrl",item['id'])
+        assert card.locator('.scheme-website-link').get_attribute('href')==item['website']
         assert image.evaluate("(img)=>getComputedStyle(img).objectFit")=='contain'
         assert card.evaluate("(card)=>Boolean(card.querySelector('figure').compareDocumentPosition(card.querySelector('a.scheme-website-link'))&Node.DOCUMENT_POSITION_FOLLOWING)")
         assert catalog.locator('.scheme-image-credits a').filter(has_text=item['credit']).count()>=1

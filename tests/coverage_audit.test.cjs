@@ -41,3 +41,26 @@ test('video audit has a unique reviewed outcome for all 174 entries and reconcil
   assert.ok(row.primarySources.length,row.id);
  }
 });
+
+
+test('photo audit reconciles every missing scheme, exact source and bundled official image',()=>{
+ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+ const report=require('../audits/official-photo-2026-12-31.json');
+ assert.equal(report.rows.length,140);
+ assert.equal(new Set(report.rows.map(r=>r.id)).size,140);
+ assert.equal(report.added,21);
+ assert.equal(a.schemesWithOfficialVisual,report.after);
+ assert.equal(a.schemesWithoutOfficialVisual,report.remainingWithoutVerifiedVisual);
+ for(const row of report.rows){
+  const current=a.rows.find(r=>r.id===row.id);assert.ok(current,row.id);
+  assert.equal(current.officialVisual,row.status==='added',row.id);
+  assert.ok(row.sourceUrlsAttempted.length,row.id);
+  if(row.status!=='added')continue;
+  for(const field of ['source','original','policy'])assert.match(row[field],/^https:\/\//,row.id);
+  assert.equal(current.officialVisualSource,row.source,row.id);
+  assert.ok(row.credit&&['en','ta','hi'].every(lang=>row.caption[lang]?.trim()),row.id);
+  assert.match(row.file,/^assets\/scheme-images\/[a-z0-9-]+\.webp$/);
+  const bytes=fs.readFileSync(path.join(__dirname,'../frontend',row.file));
+  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),row.sha256,row.id);
+ }
+});

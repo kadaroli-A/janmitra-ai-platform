@@ -335,5 +335,259 @@ const SCHEME_IMAGES = {
             "hi": "PM-किसान मानधन का आधिकारिक इन्फोग्राफिक, सितंबर 2026"
         },
         "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+    },
+    "wb-kanyashree": {
+        "file": "assets/scheme-images/wb-kanyashree.webp",
+        "source": "https://wb.gov.in/government-schemes-details-kanyashree.aspx",
+        "credit": "Information & Cultural Affairs Department, Government of West Bengal",
+        "policy": "https://wb.gov.in/copyright-policy.aspx",
+        "original": "https://wb.gov.in/images/scheme/Kanyashree.jpg",
+        "caption": {
+            "en": "Official Kanyashree scheme banner",
+            "ta": "கன்யாஸ்ரீ திட்டத்தின் அதிகாரப்பூர்வ பதாகை",
+            "hi": "कन्याश्री योजना का आधिकारिक बैनर"
+        }
+    },
+    "od-cm-kisan": {
+        "file": "assets/scheme-images/od-cm-kisan.webp",
+        "source": "https://cmkisan.odisha.gov.in/photo-gallery",
+        "credit": "Department of Agriculture & Farmers’ Empowerment, Government of Odisha (CC BY 4.0)",
+        "policy": "https://creativecommons.org/licenses/by/4.0/",
+        "original": "https://cmkisan.odisha.gov.in/assets/images/photo-gallery/galleryimg34.jpg",
+        "caption": {
+            "en": "CM-KISAN assistance launch event on Nuakhai, 8 September 2024",
+            "ta": "நுவாகாய் விழாவில் CM-KISAN உதவித் திட்ட தொடக்க நிகழ்ச்சி, 8 செப்டம்பர் 2024",
+            "hi": "नुआखाई पर सीएम-किसान सहायता का शुभारंभ, 8 सितंबर 2024"
+        },
+        "reuseNote": "CC BY 4.0; original image resized and encoded as WebP."
+    },
+    "stand-up-india": {
+        "file": "assets/scheme-images/stand-up-india.webp",
+        "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202545534701.pdf#page=1",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=11&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202545534701.pdf#page=1",
+        "caption": {
+            "en": "PIB Stand-Up India progress infographic (17 March 2025; historical figures)",
+            "ta": "ஸ்டாண்ட் அப் இந்தியா திட்டத்தின் PIB முன்னேற்ற விளக்கப்படம் (17 மார்ச் 2025; பழைய புள்ளிவிவரங்கள்)",
+            "hi": "स्टैंड-अप इंडिया की पीआईबी प्रगति इन्फोग्राफिक (17 मार्च 2025; ऐतिहासिक आंकड़े)"
+        }
+    },
+    "mh-majhi-ladki-bahin": {
+        "file": "assets/scheme-images/mh-majhi-ladki-bahin.webp",
+        "source": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2051819&lang=2&reg=48",
+        "credit": "President’s Secretariat / Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=11&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/VG5_3560FPBL.JPG",
+        "caption": {
+            "en": "President at joint Shasan Aplya Dari and Majhi Ladki Bahin beneficiary event, 4 September 2024",
+            "ta": "ஷாசன் ஆப்ல்யா தாரி மற்றும் மாஜி லட்கி பஹின் பயனாளிகள் நிகழ்ச்சியில் குடியரசுத் தலைவர், 4 செப்டம்பர் 2024",
+            "hi": "शासन आपल्या दारी और माझी लाडकी बहीण लाभार्थी कार्यक्रम में राष्ट्रपति, 4 सितंबर 2024"
+        }
+    },
+    "tn-ignoaps": {
+        "file": "assets/scheme-images/tn-ignoaps.webp",
+        "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155764&lang=2&reg=3",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx?lang=1&reg=48",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2GZ6K.jpg",
+        "caption": {
+            "en": "Official IGNOAPS national funding comparison (2020–21 and 2024–25), not the Tamil Nadu payment amount",
+            "ta": "IGNOAPS தேசிய நிதி ஒதுக்கீட்டு ஒப்பீடு (2020–21 மற்றும் 2024–25); தமிழகத்தின் தனிநபர் ஓய்வூதியத் தொகை அல்ல",
+            "hi": "IGNOAPS राष्ट्रीय निधि तुलना (2020–21 और 2024–25), तमिलनाडु की व्यक्तिगत पेंशन राशि नहीं"
+        }
+    },
+    "tn-jssk": {
+        "file": "assets/scheme-images/tn-jssk.webp",
+        "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023411179501.pdf#page=5",
+        "credit": "Press Information Bureau, Government of India / National Health Mission",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023411179501.pdf#page=5",
+        "caption": {
+            "en": "Official JSSK programme infographic (2023; check latest conditions)",
+            "ta": "ஜனனி சிசு பாதுகாப்புத் திட்டத்தின் அரசு தகவல் படம் (2023; தற்போதைய விதிகளைச் சரிபார்க்கவும்)",
+            "hi": "जेएसएसके का सरकारी सूचना चित्र (2023; वर्तमान नियम जाँचें)"
+        }
+    },
+    "tn-vetri-thozhil-munaivor": {
+        "file": "assets/scheme-images/tn-vetri-thozhil-munaivor.webp",
+        "source": "https://tahdco.com/schemes-and-services/vetri-thozhil-munaivor/",
+        "credit": "Tamil Nadu Adi Dravidar Housing and Development Corporation (TAHDCO)",
+        "policy": "https://tahdco.com/home-page/website-policies/",
+        "original": "https://tahdco.com/uploads/migrated/assets/images/home/schemes/sc-st-scheme/cm-arise-real.webp",
+        "caption": {
+            "en": "Illustrative montage on TAHDCO’s Vetri Thozhil Munaivor scheme page",
+            "ta": "வெற்றி தொழில் முனைவோர் திட்டப் பக்கத்தில் TAHDCO வெளியிட்ட விளக்கப்படத் தொகுப்பு",
+            "hi": "टीएएचडीसीओ के वेत्री उद्यमी योजना पृष्ठ पर प्रकाशित सांकेतिक चित्र-संग्रह"
+        },
+        "reuseNote": "Government-published indicative montage; does not establish that pictured individuals are beneficiaries."
+    },
+    "tn-yasasvi-prematric-girls": {
+        "file": "assets/scheme-images/tn-yasasvi-prematric-girls.webp",
+        "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612890901.pdf#page=11",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612890901.pdf#page=11",
+        "caption": {
+            "en": "National PM-YASASVI infographic including pre-matric scholarships (2024–25 progress; not Tamil Nadu girls-only figures)",
+            "ta": "மெட்ரிக்கிற்கு முந்தைய உதவித்தொகை உள்ளிட்ட தேசிய PM-YASASVI விளக்கப்படம் (2024–25 முன்னேற்றம்; தமிழ்நாட்டுப் பெண்களுக்கான தனிப்பட்ட கணக்கல்ல)",
+            "hi": "प्री-मैट्रिक छात्रवृत्ति सहित राष्ट्रीय पीएम-यशस्वी इन्फोग्राफिक (2024–25 प्रगति; केवल तमिलनाडु की छात्राओं का आँकड़ा नहीं)"
+        }
+    },
+    "tn-farm-mechanisation": {
+        "file": "assets/scheme-images/tn-farm-mechanisation.webp",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282697&lang=1&reg=3",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image00367HT.jpg",
+        "caption": {
+            "en": "National SMAM farm machinery support infographic (Tamil Nadu subsidy limits and allocation are separate)",
+            "ta": "தேசிய SMAM வேளாண் இயந்திர உதவி விளக்கப்படம் (தமிழ்நாட்டின் மானிய வரம்பும் ஒதுக்கீடும் தனியாகும்)",
+            "hi": "राष्ट्रीय एसएमएएम कृषि मशीनरी सहायता का इन्फोग्राफिक (तमिलनाडु की सब्सिडी सीमा और आवंटन अलग हैं)"
+        }
+    },
+    "pm-shram-yogi-maandhan": {
+        "file": "assets/scheme-images/pm-shram-yogi-maandhan.webp",
+        "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=2",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=2",
+        "caption": {
+            "en": "Government PM-SYM pension scheme poster, published March 2025",
+            "ta": "அரசின் PM-SYM ஓய்வூதியத் திட்ட விளம்பரப் படம், மார்ச் 2025",
+            "hi": "सरकार का पीएम-एसवाईएम पेंशन योजना पोस्टर, मार्च 2025"
+        }
+    },
+    "e-shram-registration": {
+        "file": "assets/scheme-images/e-shram-registration.webp",
+        "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159705&lang=1&reg=6",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9695_20260825_17275401.pdf#page=3",
+        "caption": {
+            "en": "Official five-year e-Shram portal infographic, August 2026",
+            "ta": "ஈ-ஷ்ரம் தளத்தின் ஐந்தாண்டு அரசு விளக்கப்படம், ஆகஸ்ட் 2026",
+            "hi": "ई-श्रम पोर्टल के पाँच वर्ष का सरकारी इन्फोग्राफिक, अगस्त 2026"
+        }
+    },
+    "employees-state-insurance": {
+        "file": "assets/scheme-images/employees-state-insurance.webp",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2255215&lang=2&reg=48",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image001A2RY.jpg",
+        "caption": {
+            "en": "ESIC hospital inaugurated at Ompora, Budgam, Jammu & Kashmir, 24 April 2026",
+            "ta": "ஜம்மு காஷ்மீர் பட்காம் ஓம்போராவில் ESIC மருத்துவமனை திறப்பு, 24 ஏப்ரல் 2026",
+            "hi": "ओम्पोरा, बडगाम, जम्मू-कश्मीर में ईएसआईसी अस्पताल उद्घाटन, 24 अप्रैल 2026"
+        }
+    },
+    "pm-vishwakarma": {
+        "file": "assets/scheme-images/pm-vishwakarma.webp",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1958246&lang=2&reg=48",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/nitin2MVP5.JPG",
+        "caption": {
+            "en": "Official PM Vishwakarma Maharashtra launch event, 17 Sep 2023",
+            "ta": "PM விஸ்வகர்மா மகாராஷ்டிரா தொடக்க நிகழ்வின் அரசுப் படம், 17 செப் 2023",
+            "hi": "पीएम विश्वकर्मा महाराष्ट्र शुभारंभ का आधिकारिक फ़ोटो, 17 सितंबर 2023"
+        }
+    },
+    "pm-employment-generation": {
+        "file": "assets/scheme-images/pm-employment-generation.webp",
+        "source": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2329819&lang=2&reg=48",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image002_20261028213057_9e5fa4.jpg",
+        "caption": {
+            "en": "Official PMEGP subsidy release event, 28 Oct 2026",
+            "ta": "PMEGP மானிய வழங்கல் நிகழ்வின் அரசுப் படம், 28 அக் 2026",
+            "hi": "पीएमईजीपी सब्सिडी जारी करने का आधिकारिक कार्यक्रम, 28 अक्टूबर 2026"
+        }
+    },
+    "national-apprenticeship-naps2": {
+        "file": "assets/scheme-images/national-apprenticeship-naps2.webp",
+        "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/oct/doc20251022671301.pdf#page=4",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/oct/doc20251022671301.pdf#page=4",
+        "caption": {
+            "en": "Official NAPS infographic (historical April 2025 statistics, not eligibility rules)",
+            "ta": "NAPS அரசு விளக்கப்படம் (ஏப்ரல் 2025 புள்ளிவிவரம்; தகுதி விதிகள் அல்ல)",
+            "hi": "एनएपीएस का आधिकारिक इन्फोग्राफिक (अप्रैल 2025 के पुराने आँकड़े, पात्रता नियम नहीं)"
+        }
+    },
+    "ddu-gky": {
+        "file": "assets/scheme-images/ddu-gky.webp",
+        "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160123&id=160123&lang=1&reg=1",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image004_20260924105036_23200e.jpg",
+        "caption": {
+            "en": "DDU-GKY 2.0 official programme infographic, 24 Sep 2026",
+            "ta": "DDU-GKY 2.0 அரசு விளக்கப்படம், 24 செப் 2026",
+            "hi": "डीडीयू-जीकेवाई 2.0 का आधिकारिक इन्फोग्राफिक, 24 सितंबर 2026"
+        }
+    },
+    "rseti": {
+        "file": "assets/scheme-images/rseti.webp",
+        "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160123&id=160123&lang=1&reg=1",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image008_20260924105135_6b971a.jpg",
+        "caption": {
+            "en": "RSETI official training and institutional reach infographic (24 Sep 2026 snapshot)",
+            "ta": "RSETI பயிற்சி மற்றும் நிறுவனப் பரவல் குறித்த அரசு விளக்கப்படம் (24 செப் 2026)",
+            "hi": "आरएसईटीआई प्रशिक्षण और संस्थागत पहुँच का आधिकारिक इन्फोग्राफिक (24 सितंबर 2026)"
+        }
+    },
+    "day-nrlm-shg": {
+        "file": "assets/scheme-images/day-nrlm-shg.webp",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2098540&lang=1&reg=3",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image006W9UB.jpg",
+        "caption": {
+            "en": "DAY-NRLM self-help group progress, official historical 2025 chart",
+            "ta": "DAY-NRLM சுயஉதவிக் குழுக்களின் முன்னேற்றம், 2025 அரசு புள்ளிவிவரம்",
+            "hi": "डीएवाई-एनआरएलएम स्वयं सहायता समूह प्रगति, 2025 का आधिकारिक ऐतिहासिक चार्ट"
+        }
+    },
+    "vb-g-ram-g": {
+        "file": "assets/scheme-images/vb-g-ram-g.webp",
+        "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156634&lang=1&reg=3",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image012ONV8.jpg",
+        "caption": {
+            "en": "VB-G RAM G Act: official labourer benefits infographic, 22 Dec 2025",
+            "ta": "VB-G RAM G சட்டம்: தொழிலாளர்களுக்கான நன்மைகள் குறித்த அரசு விளக்கப்படம், 22 டிச 2025",
+            "hi": "वीबी-जी राम जी अधिनियम: श्रमिक लाभ का आधिकारिक इन्फोग्राफिक, 22 दिसंबर 2025"
+        }
+    },
+    "tn-solar-pumpset": {
+        "file": "assets/scheme-images/tn-solar-pumpset.webp",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1639414&lang=1&reg=6",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/127QY.jpg",
+        "caption": {
+            "en": "Official solar pump photograph in PIB’s Tamil Nadu PM-KUSUM article (2020)",
+            "ta": "தமிழ்நாட்டின் PM-KUSUM திட்டம் குறித்த PIB கட்டுரையில் சூரிய மின்சார பம்ப் படம் (2020)",
+            "hi": "तमिलनाडु पीएम-कुसुम पर पीआईबी लेख में सौर पंप का आधिकारिक फ़ोटो (2020)"
+        }
+    },
+    "pm-fasal-bima": {
+        "file": "assets/scheme-images/pm-fasal-bima.webp",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2304549&lang=1&reg=48",
+        "credit": "Press Information Bureau, Government of India",
+        "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+        "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/aug/image001_20260829185113_54cc45.jpg",
+        "caption": {
+            "en": "PMFBY official crop-risk protection infographic, 29 Aug 2026",
+            "ta": "PMFBY பயிர் அபாயப் பாதுகாப்பு அரசு விளக்கப்படம், 29 ஆக 2026",
+            "hi": "पीएमएफबीवाई फसल जोखिम सुरक्षा का आधिकारिक इन्फोग्राफिक, 29 अगस्त 2026"
+        }
     }
 };

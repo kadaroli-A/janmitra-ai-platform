@@ -1,0 +1,2227 @@
+{
+  "reviewedOn": "2026-12-31",
+  "scope": "140 schemes without a locally displayed official visual at the start of the audit; pre-existing 34 assets are outside the new reuse review.",
+  "before": 34,
+  "audited": 140,
+  "added": 21,
+  "after": 55,
+  "remainingWithoutVerifiedVisual": 119,
+  "rows": [
+    {
+      "id": "tn-uyegp",
+      "name": "Unemployed Youth Employment Generation Programme (UYEGP)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.msmeonline.tn.gov.in/uyegp/pdf/faqs.pdf#page=2",
+        "https://www.msmeonline.tn.gov.in/uyegp/pdf/guideline_tofill_application.pdf#page=4",
+        "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2025/01/2025012184.pdf#page=1",
+        "https://www.tn.gov.in/scheme_details.php?id=MzM%3D",
+        "https://msmeonline.tn.gov.in/needs/pdf/guideline_tofill_application.pdf#page=4"
+      ],
+      "finding": "Only scheme text, guidelines, application/required applicant-photo records found; no verified scheme-specific reusable visual found."
+    },
+    {
+      "id": "tg-mahalaxmi-bus",
+      "name": "Mahalaxmi free bus travel (Telangana)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://bhoopalapally.telangana.gov.in/scheme/mahalaxmi-women-empowerment/",
+        "https://www.des.telangana.gov.in/publications/Socio%20Economic%20Outlook-2024.pdf#page=194",
+        "https://www.telangana.gov.in/website-policies/copyright-policy/",
+        "https://www.transport.telangana.gov.in/html/copyright-policy.html"
+      ],
+      "finding": "Govt 2024 Socio Economic Outlook page 194 has exact launch photo, but DES-specific reuse policy not established and state portal displays mutually conflicting policy variants; district page shows generic masthead only."
+    },
+    {
+      "id": "ka-shakti",
+      "name": "Shakti free bus travel (Karnataka)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+        "https://cdnbbsr.s3waas.gov.in/s38182fa34e3615c643a9dddca59ab80f9/uploads/2026/02/202602191242606134.pdf#page=17",
+        "https://www.digitalreports.cag.gov.in/sfar/karnataka/chapter/1"
+      ],
+      "finding": "Official brochures and audit text identify scheme but no scheme-specific reusable photo located."
+    },
+    {
+      "id": "wb-kanyashree",
+      "name": "Kanyashree Prakalpa (K1/K2)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://kanyashree.wb.gov.in/cash",
+        "https://wb.gov.in/duare_sarkar/Kanyashree.pdf#page=7",
+        "https://cm.wb.gov.in/ncmo/publication/Administrative_Calender_Total_Book_2019.pdf#page=8",
+        "https://kanyashree.wb.gov.in/track-application-status",
+        "https://wb.gov.in/government-schemes-details-kanyashree.aspx",
+        "https://wb.gov.in/images/scheme/Kanyashree.jpg",
+        "https://wb.gov.in/copyright-policy.aspx"
+      ],
+      "finding": "Official government state portal scheme page embeds source jpg alt Scheme - Kanyashree; actual banner names scheme and shows pupil. State portal policy permits accurate, attributed reproduction without specific permission excluding third-party content; no third-party attribution visible.",
+      "file": "assets/scheme-images/wb-kanyashree.webp",
+      "source": "https://wb.gov.in/government-schemes-details-kanyashree.aspx",
+      "original": "https://wb.gov.in/images/scheme/Kanyashree.jpg",
+      "credit": "Information & Cultural Affairs Department, Government of West Bengal",
+      "policy": "https://wb.gov.in/copyright-policy.aspx",
+      "caption": {
+        "en": "Official Kanyashree scheme banner",
+        "ta": "கன்யாஸ்ரீ திட்டத்தின் அதிகாரப்பூர்வ பதாகை",
+        "hi": "कन्याश्री योजना का आधिकारिक बैनर"
+      },
+      "dimensions": [
+        969,
+        280
+      ],
+      "sha256": "728cccf8cd126cc4275de9dad9ca3c29de39bc38d96836249897a800ebeabc29"
+    },
+    {
+      "id": "od-cm-kisan",
+      "name": "CM-KISAN (Odisha)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://gajapati.odisha.gov.in/en/departments/agriculture",
+        "https://cmkisan.odisha.gov.in/pdf/InclusionOfCm-Scheme.pdf#page=1",
+        "https://cmkisan.odisha.gov.in/pdf/SOP-for-CM-KISAN.pdf#page=3",
+        "https://cmkisan.odisha.gov.in/photo-gallery",
+        "https://cmkisan.odisha.gov.in/assets/images/photo-gallery/galleryimg34.jpg",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "finding": "Official CM KISAN Angular route photo-gallery references galleryimg34.jpg with cm-kisan-programme-photo alt key; downloaded image visibly names CM Kisan assistance and date 8 September 2024. Portal footer explicitly licenses content CC BY 4.0 (also indexed homepage). Image converted to WebP; no cropping.",
+      "file": "assets/scheme-images/od-cm-kisan.webp",
+      "source": "https://cmkisan.odisha.gov.in/photo-gallery",
+      "original": "https://cmkisan.odisha.gov.in/assets/images/photo-gallery/galleryimg34.jpg",
+      "credit": "Department of Agriculture & Farmers’ Empowerment, Government of Odisha (CC BY 4.0)",
+      "policy": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": {
+        "en": "CM-KISAN assistance launch event on Nuakhai, 8 September 2024",
+        "ta": "நுவாகாய் விழாவில் CM-KISAN உதவித் திட்ட தொடக்க நிகழ்ச்சி, 8 செப்டம்பர் 2024",
+        "hi": "नुआखाई पर सीएम-किसान सहायता का शुभारंभ, 8 सितंबर 2024"
+      },
+      "dimensions": [
+        876,
+        600
+      ],
+      "sha256": "36fae9463ab158b04f8aa2c7a01b983e3950fbaff1fabf2168413cbb546a8949"
+    },
+    {
+      "id": "od-krishi-vidya",
+      "name": "Krishi Vidya Nidhi Scholarship (Odisha)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=2",
+        "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=3",
+        "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=4",
+        "https://agri.odisha.gov.in/sites/default/files/2025-03/6728a6c09079e1730717376.pdf#page=5",
+        "https://www.myscheme.gov.in/hi/schemes/kvny",
+        "https://agri.odisha.gov.in/en/node/193535",
+        "https://cmkisan.odisha.gov.in/",
+        "https://cmkisan.odisha.gov.in/assets/images/benefit-krushi-bidya.png",
+        "https://cmkisan.odisha.gov.in/assets/images/about-krushi-bidya.jpg"
+      ],
+      "finding": "Official CM Kisan component section has generic family/classroom stock-style photos, no verifiable scheme-specific branded visual; not reused to avoid implying actual beneficiaries."
+    },
+    {
+      "id": "kl-kasp",
+      "name": "Karunya Arogya Suraksha Padhathi (KASP)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://sha.kerala.gov.in/?page_id=1129",
+        "https://sha.kerala.gov.in/wp-content/uploads/2024/05/2205-EPEPKASP-guidelines.pdf#page=4",
+        "https://sha.kerala.gov.in/wp-content/uploads/2023/10/SC.pdf#page=10",
+        "https://sha.kerala.gov.in/?lang=en",
+        "https://health.kerala.gov.in/gallerydetail/eyJpdiI6IkwxOVE3dXJPRzU4ejZvV0wzWlN4K2c9PSIsInZhbHVlIjoiYXNHOGxHSk9NcmZ5QmF5cEpsMWVKdz09IiwibWFjIjoiZTcxNDUxNzFkYjA5NmE5ODhmMDAxMGNiNWY4ZTMzZDEzMjQxYmMzY2FhM2Q0Njk1Nzc2NzE1OGJlYTE0MjJiYyIsInRhZyI6IiJ9"
+      ],
+      "finding": "Official health gallery indexed but direct page returned Request Rejected; SHA portal footer all rights reserved, no explicit reproduction allowance found."
+    },
+    {
+      "id": "tn-postmatric-adw",
+      "name": "Tamil Nadu Adi Dravidar Welfare Post-Matric Scholarships",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/schemes/post-matric-scholarship",
+        "https://tnadw.tn.gov.in/schemes",
+        "https://www.tnadw.tn.gov.in/fee-concessions"
+      ],
+      "finding": "Official specific scheme page 503 on byte fetch, searchable text only; no exact visual verified."
+    },
+    {
+      "id": "vidiyal-payanam",
+      "name": "Magalir Vidiyal Payanam",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnsocialwelfare.tn.gov.in/en/specilisationswomen-welfare/free-travel-for-women-in-government-buses",
+        "https://mtcbus.tn.gov.in/Home/facilities",
+        "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/260715685#page=2",
+        "https://www.tnsocialwelfare.tn.gov.in/en/copyright-policy"
+      ],
+      "finding": "Official social welfare and transport pages returned 503 on direct fetch; search confirms scheme text but no specific downloadable image confirmed."
+    },
+    {
+      "id": "stand-up-india",
+      "name": "Stand-Up India Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+        "https://financialservices.gov.in/stand-india-scheme-supi",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202545534701.pdf#page=1",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=11&reg=6"
+      ],
+      "finding": "Official PIB Research Unit report issued 5 April 2025. PDF page 1 embedded JPEG object 23 extracted intact; visual explicitly labeled Progress Under Stand-Up India and dated. PIB reproduction policy allows credited, accurate material excluding third-party content; no third-party attribution visible.",
+      "file": "assets/scheme-images/stand-up-india.webp",
+      "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202545534701.pdf#page=1",
+      "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202545534701.pdf#page=1",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=11&reg=6",
+      "caption": {
+        "en": "PIB Stand-Up India progress infographic (17 March 2025; historical figures)",
+        "ta": "ஸ்டாண்ட் அப் இந்தியா திட்டத்தின் PIB முன்னேற்ற விளக்கப்படம் (17 மார்ச் 2025; பழைய புள்ளிவிவரங்கள்)",
+        "hi": "स्टैंड-अप इंडिया की पीआईबी प्रगति इन्फोग्राफिक (17 मार्च 2025; ऐतिहासिक आंकड़े)"
+      },
+      "dimensions": [
+        707,
+        707
+      ],
+      "sha256": "3efa2bfb754780b045cf24529a2b8f53f1077e80053d09e6190ddd3610f3947c"
+    },
+    {
+      "id": "tn-free-laptop",
+      "name": "Tamil Nadu Free Laptop Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+        "https://elcotlaptop.tn.gov.in/",
+        "https://tnbudget.tn.gov.in/tnweb_files/Bud_gov_speeches/Interim%20Budget%20Speech%202016-2017-English.pdf#page=57"
+      ],
+      "finding": "Old laptop scheme is distinct from 2026 Vetri Laptop; direct DTE page 503, current ELCOT photo belongs to Vetri only. No validated historical photo located."
+    },
+    {
+      "id": "tn-tribal-scholarship",
+      "name": "Tamil Nadu Special Scholarship for Tribal Students",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=1",
+        "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=2",
+        "https://www.tntribalwelfare.tn.gov.in/Documents/GO_Ms_No_77_dt_16_10_2026.pdf#page=3",
+        "https://www.tntribalwelfare.tn.gov.in/Pages/SpecialScholarship.php",
+        "https://www.tntribalwelfare.tn.gov.in/Pages/PostMatric.php",
+        "https://tntribalwelfare.tn.gov.in/Pages/SpecialScholarship.php",
+        "https://tntribalwelfare.tn.gov.in/Pages/HigherEducation.php"
+      ],
+      "finding": "Specific pages/notification contain rule text; direct pages 503. No exact reusable visual verified."
+    },
+    {
+      "id": "ap-annadata",
+      "name": "Annadata Sukhibhava (Andhra Pradesh)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tirupati.ap.gov.in/agriculture/",
+        "https://eastgodavari.ap.gov.in/district-collector-jd-agricultural-and-other-officers-participated-in-principal-secretary-agricultural-vc-on-annadata-sukhibhava-at-collectorate-kakinada/",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2318899&lang=1&reg=3"
+      ],
+      "finding": "2019 district VC photo predates current scheme cycle and no reuse permission established; PIB page concerns PMAY housing, only mentions Annadata."
+    },
+    {
+      "id": "ap-jnanabhumi-postmatric",
+      "name": "Andhra Pradesh Post-Matric Scholarships (JnanaBhumi)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://jnanabhumi.ap.gov.in/",
+        "https://jnanabhumi.ap.gov.in/downloads/Jnanabhumi_Application.pdf#page=3",
+        "https://jnanabhumi.ap.gov.in/downloads/User_manual_Student_login_ver01.pdf#page=6",
+        "https://jnanabhumi.ap.gov.in/downloads/G.O_45_Jnanabhumi.pdf#page=2",
+        "https://jnanabhumi.ap.gov.in/downloads/College_login_USER_MANUAL_Ver02re.pdf#page=4"
+      ],
+      "finding": "Portal 403; manuals contain portal screenshots (and private data elsewhere), no actual scheme-specific reusable banner/photos verified."
+    },
+    {
+      "id": "ap-deepam2",
+      "name": "Deepam 2.0 LPG Refill Benefit",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://westgodavari.ap.gov.in/civil-supplies/",
+        "https://eluru.ap.gov.in/%E0%B0%A6%E0%B1%80%E0%B0%AA%E0%B0%82-2-%E0%B0%AA%E0%B0%A7%E0%B0%95%E0%B0%82%E0%B0%AA%E0%B1%88-%E0%B0%97%E0%B1%8D%E0%B0%AF%E0%B0%BE%E0%B0%B8%E0%B1%8D-%E0%B0%A1%E0%B1%80%E0%B0%B2%E0%B0%B0%E0%B1%8D/",
+        "https://eluru.ap.gov.in/website-policies/",
+        "https://cdn.s3waas.gov.in/s3eccbc87e4b5ce2fe28308fd9f2a7baf3/uploads/2024/11/2024111167.jpeg"
+      ],
+      "finding": "Official Eluru meeting photo verified as Deepam-2 source; district policy requires prior email permission before reproduction. Not held."
+    },
+    {
+      "id": "assam-orunodoi",
+      "name": "Assam Orunodoi 3.0",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=4",
+        "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=1",
+        "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=2",
+        "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=3",
+        "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=6",
+        "https://finance.assam.gov.in/sites/default/files/swf1/dms46_orunodoi_3.0_guidelines.pdf#page=5",
+        "https://kamrup.assam.gov.in/events/guardian-minister-smt-ajanta-neog-attends-launch-arunodoi-30-kamrup",
+        "https://dhemaji.assam.gov.in/scheme-page/orunodoi",
+        "https://kamrup.assam.gov.in/policy-page/copyright-policy",
+        "https://kamrup.assam.gov.in/sites/default/files/styles/event_details_546x307/public/public_utility/1_27.jpeg"
+      ],
+      "finding": "Official launch event embeds six Orunodoi 3.0 photos; site explicitly requires prior email permission for reproduction. Not held."
+    },
+    {
+      "id": "bihar-mvpy",
+      "name": "Bihar Mukhyamantri Vridhjan Pension Yojana",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.sspmis.bihar.gov.in/aboutUs",
+        "https://www.sspmis.bihar.gov.in/Epic%20Verification%20Doc_1.pdf",
+        "https://www.sspmis.bihar.gov.in/RegisterNewBeneficiary.action",
+        "https://www.sspmis.bihar.gov.in/CheckMvpyAadharAuth",
+        "https://elabharthi.bihar.gov.in/link1/AboutUs.aspx",
+        "https://www.sspmis.bihar.gov.in/"
+      ],
+      "finding": "Official scheme/program pages only generic portal logos and forms; no attributable scheme-specific photo verified."
+    },
+    {
+      "id": "ch-old-age-pension",
+      "name": "Chandigarh Old Age Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://chandigarhdistrict.nic.in/social-welfare/",
+        "https://serviceonline.gov.in/dbt/getServiceDesc.html?serviceId=15950001",
+        "https://chdsw.gov.in/index.php/scheme/old-age-pension",
+        "https://chdsw.gov.in/uploads/media/1602674701-Pension_Old.pdf#page=2",
+        "https://sansad.in/getFile/debatestextmk/18/IV/11.03.2025.pdf?source=loksabhadocs#page=441",
+        "https://chdsw.gov.in/index.php/page/copyright-policy",
+        "https://chandigarhdistrict.nic.in/website-policies/"
+      ],
+      "finding": "Official pages only common header graphics/department scheme links; no verified individual scheme visual."
+    },
+    {
+      "id": "ga-laadli-laxmi",
+      "name": "Goa Laadli Laxmi Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://goaprintingpress.gov.in/downloads/2526/2526-19-SI-OG.pdf#page=44",
+        "https://www.goa.gov.in/wp-content/uploads/2026/10/State-Schemes.pdf#page=2",
+        "https://www.goa.gov.in/wp-content/uploads/2019/12/3.-Revised-rates-for-service-charges.pdf#page=92",
+        "https://www.goa.gov.in/wp-content/uploads/2021/07/WCD-CLARIFIES-ON-DISBURSEMENT.pdf#page=1"
+      ],
+      "finding": "Gazette notices and press note provide text, not suitable scheme photo or banner."
+    },
+    {
+      "id": "gj-ganga-swarupa",
+      "name": "Ganga Swarupa Pension Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://wcd.gujarat.gov.in/initiativedetails?id=231",
+        "https://patan.nic.in/scheme/gujarat-ganga-swarupa-yojana/",
+        "https://patan.nic.in/website-policies/"
+      ],
+      "finding": "State WCD initiative indexed with generic alt banner but direct fetch blocked (500); Patan scheme uses common template inner banner, not scheme photo."
+    },
+    {
+      "id": "haryana-old-age-samman",
+      "name": "Haryana Old Age Samman Allowance Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://socialjusticehry.gov.in/old-age-samman-allowance-scheme/",
+        "https://sewa.haryana.gov.in/pro-active-service/",
+        "https://cdnbbsr.s3waas.gov.in/s392bbd31f8e0e43a7da8a6295b251725f/uploads/2024/07/202407091260933721.pdf#page=1",
+        "https://haryanaassembly.gov.in/wp-content/uploads/2023/04/q-71.pdf#page=2",
+        "https://cdnbbsr.s3waas.gov.in/s392bbd31f8e0e43a7da8a6295b251725f/uploads/2021/11/20250423543069203.pdf#page=2",
+        "https://cdnbbsr.s3waas.gov.in/s392bbd31f8e0e43a7da8a6295b251725f/uploads/2021/11/20250423543069203.pdf#page=1",
+        "https://www.haryana.gov.in/scheme/old-age-samman-allowance/",
+        "https://socialjusticehry.gov.in/website-policies/"
+      ],
+      "finding": "Reviewed official specific pages with text and generic government header; no verified scheme-specific photo."
+    },
+    {
+      "id": "jharkhand-maiyan-samman",
+      "name": "Jharkhand Mukhyamantri Maiyan Samman Yojana",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.jharkhand.gov.in/Home/fileDownload?UpdFileName=D031DO009SD002706092024084629206#page=1",
+        "https://cm.jharkhand.gov.in/node/15691",
+        "https://cm.jharkhand.gov.in/photo-gallery-inner/state-level-jharkhand-chief-minister-maiyan-samman-yojana-program",
+        "https://cm.jharkhand.gov.in/hi/node/125"
+      ],
+      "finding": "Official state-level Maiyan Samman 2025 image gallery indexed; copyright policy permits credited reuse, but direct photo gallery and Hindi mirror returned 503, cannot resolve or decode photo."
+    },
+    {
+      "id": "mp-ladli-behna",
+      "name": "Mukhyamantri Ladli Behna Yojana",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cmladlibahna.mp.gov.in/",
+        "https://cmladlibahna.mp.gov.in/assets_static/images/slider.jpg",
+        "https://cmladlibahna.mp.gov.in/frmException.aspx?code=404",
+        "https://jansampark.mp.gov.in/disclaimer"
+      ],
+      "finding": "Specific scheme website embeds banner but footer all rights reserved; public relations portal separately requires prior email permission. No unambiguous reuse license for banner."
+    },
+    {
+      "id": "mh-majhi-ladki-bahin",
+      "name": "Mukhyamantri Majhi Ladki Bahin Yojana",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://www.womenchild.maharashtra.gov.in/sites/default/files/inline-files/2627_0.pdf#page=46",
+        "https://www.ladakibahin.maharashtra.gov.in/DOCUMENTS.pdf",
+        "https://ladakibahin.maharashtra.gov.in/Working_Guidelines_for_MMLBY.pdf#page=3",
+        "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2051819&lang=2&reg=48",
+        "https://static.pib.gov.in/WriteReadData/userfiles/image/VG5_3560FPBL.JPG",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=11&reg=6"
+      ],
+      "finding": "PIB President Secretariat official release names both schemes explicitly and embeds this exact JPG; visible Majhi Ladki Bahin podium banner. Selected actual event photo rather than low-resolution news-style image in separate PIB post. PIB reproduction policy applies to government-origin image without third-party attribution.",
+      "file": "assets/scheme-images/mh-majhi-ladki-bahin.webp",
+      "source": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2051819&lang=2&reg=48",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/VG5_3560FPBL.JPG",
+      "credit": "President’s Secretariat / Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=11&reg=6",
+      "caption": {
+        "en": "President at joint Shasan Aplya Dari and Majhi Ladki Bahin beneficiary event, 4 September 2024",
+        "ta": "ஷாசன் ஆப்ல்யா தாரி மற்றும் மாஜி லட்கி பஹின் பயனாளிகள் நிகழ்ச்சியில் குடியரசுத் தலைவர், 4 செப்டம்பர் 2024",
+        "hi": "शासन आपल्या दारी और माझी लाडकी बहीण लाभार्थी कार्यक्रम में राष्ट्रपति, 4 सितंबर 2024"
+      },
+      "dimensions": [
+        1100,
+        733
+      ],
+      "sha256": "c12f9627b4e7342fd0fdb437681d910ce24d0f2c40cddf5b046cb7f81c6a9011"
+    },
+    {
+      "id": "meghalaya-cm-scholarship",
+      "name": "Meghalaya Chief Minister’s Scholarship Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://megeducation.gov.in/edu_dept/notices_and_circulars/2025/CM%20Scholarship%20guidelines.pdf#page=2",
+        "https://megeducation.gov.in/dhte/notices_and_circulars/2026/Chief%20Minister%20Scholarship%202026.pdf#page=1",
+        "https://www.megeducation.gov.in/dhte/pages/dhte_notice_board.html",
+        "https://southwestkhasihills.gov.in/dbim-home-2-en/",
+        "https://southwestkhasihills.gov.in/website-policies/"
+      ],
+      "finding": "District gallery indexed a CM Scholarship poster; no reproducible bytes or unambiguous reuse permission verified; official education notice is text."
+    },
+    {
+      "id": "py-disability-scholarship",
+      "name": "Puducherry Scholarship for Students with Disabilities",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://socwelfare.py.gov.in/award-scholarship-differently-abled-person-students",
+        "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=15",
+        "https://socwelfare.py.gov.in/differently-abled-persons-download-forms",
+        "https://dswservices.py.gov.in/Home/ViewSchemeDetails/6"
+      ],
+      "finding": "Official departmental service page specific scheme text; source direct pages 503; no verified exact image."
+    },
+    {
+      "id": "py-disability-aid",
+      "name": "Puducherry Financial Assistance for Persons with Disabilities",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://socwelfare.py.gov.in/grant-financial-assistance-differently-abled-person",
+        "https://socwelfare.py.gov.in/sites/default/files/citizen-charter.pdf#page=7",
+        "https://dswservices.py.gov.in/Home/ViewSchemeDetails/1"
+      ],
+      "finding": "Official service page describes scheme, direct department page 503; no suitable scheme-specific photo."
+    },
+    {
+      "id": "py-old-age-pension",
+      "name": "Puducherry Old Age and Destitute Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://wcd.py.gov.in/old-age-persons-and-destitutes-pension",
+        "https://styandptg.py.gov.in/2026/JANUARY/EXTRAORDINARYPART-II/1/03-PART-II%20dated%2012-01-2026.pdf#page=2",
+        "https://wcd.py.gov.in/sites/default/files/oap-rules.pdf#page=4",
+        "https://fisheries.py.gov.in/old-age-pension-0"
+      ],
+      "finding": "Old-age general pension source 503; Fisheries pension image relates to distinct occupational scheme and is not suitable; no verified specific image."
+    },
+    {
+      "id": "punjab-aashirwad",
+      "name": "Punjab Aashirwad Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://faridkot.nic.in/department-of-social-justice-empowerment-minorities/",
+        "https://tarntaran.nic.in/punjab-government-increases-financial-assistance-under-ashirwad-scheme-from-rs-21000-to-rs-51000-deputy-commissioner/",
+        "https://punjab.gov.in/wp-content/uploads/2020/05/Aashirwad-Scheme.pdf#page=2",
+        "https://cdnbbsr.s3waas.gov.in/s3f8bf09f5fceaea80e1f864a1b48938bf/uploads/2026/11/2026111265.pdf#page=44",
+        "https://punjab.gov.in/wp-content/uploads/2020/05/Aashirwad-Scheme.pdf#page=4",
+        "https://punjab.gov.in/wp-content/uploads/2019/04/Aashirwad-Scheme.pdf",
+        "https://punjab.gov.in/aashirwad-scheme/",
+        "https://negd.gov.in/isl/Directory/statedata/271"
+      ],
+      "finding": "The Tarn Taran announcement and district page are text-only, official Punjab source is an application form and NeGD is a text description; no attributable scheme photograph or banner verified."
+    },
+    {
+      "id": "rj-palanhar",
+      "name": "Palanhar Yojana",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://sje.rajasthan.gov.in/Misc/GuidlineofPalanharScheme.pdf#page=2",
+        "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402191521248425.pdf#page=2",
+        "https://sje.rajasthan.gov.in/schemes/Palanhar.html",
+        "https://sje.rajasthan.gov.in/siteadmin/Uploads/202402061159256361.pdf",
+        "https://sje.rajasthan.gov.in/schemes/palanhar.html",
+        "https://sje.rajasthan.gov.in/Uploads/Palanhar%20Citizen%20guidline%20for%20WEB.pdf#page=1",
+        "https://environment.rajasthan.gov.in/content/dam/environment/RSBB/publication/APR/Final%20A.P.R.%2021_22%28%2031.03.22%29%20FFd%20.pdf#page=30",
+        "https://department.rajasthan.gov.in/scheme/1000",
+        "https://cmo.rajasthan.gov.in/mega-event-detail/251897"
+      ],
+      "finding": "Search returned an old event photograph in a different department annual report (reuse ownership not established), a multiple-scheme event and application screenshots, including personal details; none qualifies as a safe standalone scheme photograph. Department catalogue image inaccessible."
+    },
+    {
+      "id": "uk-old-age-pension",
+      "name": "Uttarakhand Old Age Pension Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://socialwelfare.uk.gov.in/service/old-age-pension/",
+        "https://socialwelfare.uk.gov.in/website-policies/",
+        "https://socialwelfare.uk.gov.in/hi/%E0%A4%AA%E0%A5%87%E0%A4%82%E0%A4%B6%E0%A4%A8-%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%8F%E0%A4%82/"
+      ],
+      "finding": "Official service page is text-only; Hindi category page labels an old-age image, but the published department policy specifically requires permission by email before copying, which was not obtained."
+    },
+    {
+      "id": "tn-bc-ug-free",
+      "name": "BC/MBC/DNC free education – three-year UG",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.bcw.tn.gov.in/sub_page/8",
+        "https://bcmbcmw.tn.gov.in/forms/form-fresh-schship.pdf#page=3",
+        "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+        "https://ariyalur.nic.in/departments/bc-mbc-dnc-and-minorities-welfare/",
+        "https://informatics.nic.in/news/232"
+      ],
+      "finding": "Only a general 2009 web-scholarship launch photograph found, not the three-year UG free-education programme specifically; department page and district results are text or inaccessible."
+    },
+    {
+      "id": "tn-bc-polytechnic-free",
+      "name": "BC/MBC/DNC free education – polytechnic",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.bcw.tn.gov.in/sub_page/8",
+        "https://bcmbcmw.tn.gov.in/forms/form-fresh-schship.pdf#page=3",
+        "https://www.tn.gov.in/scheme_details.php?id=Njg1",
+        "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+        "https://cg.rajasthan.gov.in/careerguidance/scholarship/free-education-schemes-for-bc-mbc-dnc-students/"
+      ],
+      "finding": "Official scheme entry is text; Rajasthan guidance links to third-party scholarship site rather than scheme-owned image, and no specific polytechnic image was verified."
+    },
+    {
+      "id": "tn-bc-professional-free",
+      "name": "BC/MBC/DNC free education – professional UG",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.bcw.tn.gov.in/sub_page/8",
+        "https://drmcet.ac.in/wp-content/uploads/2026/09/BC-MBC-FRESH-SCHOLARSHIP-FORM-2026-2027.pdf#page=2",
+        "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+        "https://mmc.tn.gov.in/en/admissions/fees-scholarships/",
+        "https://cg.rajasthan.gov.in/careerguidance/scholarship/free-education-schemes-for-bc-mbc-dnc-students/"
+      ],
+      "finding": "Official sources list conditions and scholarships; the umbrella programme guidance image is not verified as an official government-owned photo of professional-UG support."
+    },
+    {
+      "id": "tn-bc-postmatric",
+      "name": "BC/MBC/DNC post-matric scholarship",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.bcw.tn.gov.in/sub_page/8",
+        "https://tndalu.ac.in/public/storage/cms/6af6a449ce914.pdf#page=1",
+        "https://drmcet.ac.in/wp-content/uploads/2026/09/BC-MBC-FRESH-SCHOLARSHIP-FORM-2026-2027.pdf#page=2",
+        "https://coimbatore.nic.in/pm-yasasvi-post-matric-scholarship-scheme-2026-27/",
+        "https://informatics.nic.in/news/232"
+      ],
+      "finding": "District notice is text; 2009 web-enabled scholarship launch photograph does not specify this post-matric programme, and current form is administrative."
+    },
+    {
+      "id": "tn-bc-premier-institution",
+      "name": "BC/MBC/DNC scholarship at premier institutions",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://coimbatore.nic.in/educational-scholarship-for-bc-mbc-dnc-students-in-central-educational-institutions-2026-27/",
+        "https://www.bcw.tn.gov.in/sub_page/8",
+        "https://www.bcw.tn.gov.in/files/2026-2027-IIT-NIT-RenewalApplication.pdf",
+        "https://www.bcw.tn.gov.in/files/2026-2027-IIT-NIT-FreshApplication.pdf",
+        "https://tiruvallur.nic.in/category/press-release/page/4/?cmonth=09&cyear=2026"
+      ],
+      "finding": "Coimbatore district page responded 200 with site logos only; separate notices describe applications but no scheme-specific photo."
+    },
+    {
+      "id": "tn-aicte-tfw",
+      "name": "AICTE Tuition Fee Waiver (TNEA)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1782887713932#page=12",
+        "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1778630400023#page=12",
+        "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
+        "https://dte.tn.gov.in/Govt_orders",
+        "https://dte.tn.gov.in/schemes-engineering-students"
+      ],
+      "finding": "Government orders and admissions brochure identify the fee waiver administratively; targeted AICTE image search did not return a verified photo or visual with reuse policy."
+    },
+    {
+      "id": "tn-govt-school-75-fee-waiver",
+      "name": "7.5% government-school reservation fee support",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1782887713932#page=11",
+        "https://dte.tn.gov.in/reservation-scheme",
+        "https://static.tneaonline.org/docs/2_Information_Brochure_2026.pdf?t=1780381408811#page=13",
+        "https://www.dte.tn.gov.in/Govt_orders"
+      ],
+      "finding": "Indexed DOTE page shows heading, text, table and generic chief minister/header images, no scheme photo. Orders and TNEA brochure are documents."
+    },
+    {
+      "id": "tn-adw-higher-special",
+      "name": "ADW Higher Education Special Scholarship",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/scholarships/higher-education-special",
+        "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=17",
+        "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=76"
+      ],
+      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only."
+    },
+    {
+      "id": "tn-adw-law-internship",
+      "name": "ADW Law Internship Stipend",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=18",
+        "https://tnadw.tn.gov.in/scholarships/law-internship"
+      ],
+      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only."
+    },
+    {
+      "id": "tn-adw-skill-voucher",
+      "name": "ADW Skill Training Vouchers",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/scholarships/skill-voucher",
+        "https://tnadw.tn.gov.in/schemes/skill-voucher-scheme",
+        "https://www.tnadw.tn.gov.in/scholarships/skill-voucher"
+      ],
+      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only."
+    },
+    {
+      "id": "tn-adw-phd",
+      "name": "ADW Full-time PhD Incentive",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/scholarships/phd",
+        "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=19",
+        "https://tnadw.tn.gov.in/downloads/phd-go-72-2024-guidelines.pdf"
+      ],
+      "finding": "Direct fetch 503; indexed official page has scheme text and header portraits/emblems only."
+    },
+    {
+      "id": "tn-cmchis",
+      "name": "Chief Minister’s Comprehensive Health Insurance Scheme",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.cmchistn.com/eligibility",
+        "https://cmchistn.com/enrollment/eligibility-check",
+        "https://www.cmchistn.com/Tender%20document%202022.pdf#page=4",
+        "https://mmc.tn.gov.in/en/teaching-hospitals/rgggh/insurance/",
+        "https://web.umang.gov.in/landing/scheme/detail/cmchis-tn.html",
+        "https://tnhandlooms.tn.gov.in/english/schemeshandloom"
+      ],
+      "finding": "Official CMCHIS portal delivered a frontend shell without image markup; indexed hospital page describes scheme but no visual and UMANG is JS-only; handloom photo context is not CMCHIS scheme-specific."
+    },
+    {
+      "id": "tn-tholkudi-fellowship",
+      "name": "Tholkudi Research Fellowship",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+        "https://www.tntribalwelfare.tn.gov.in/Pages/TholkudiFellowship.php",
+        "https://www.tntribalwelfare.tn.gov.in/Pages/Tholkudi.php",
+        "https://www.tntribalwelfare.tn.gov.in/Pages/Education.php"
+      ],
+      "finding": "Fellowship page indexed as text table; photo candidates about separate Tholkudi infrastructure programme are not this research fellowship."
+    },
+    {
+      "id": "tn-bc-sewing-machine",
+      "name": "BC/MBC/DNC free sewing machine assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://bcw.tn.gov.in/sub_page/51",
+        "https://www.bcw.tn.gov.in/sub_page/64",
+        "https://cuddalore.nic.in/new-page/",
+        "https://krishnagiri.nic.in/scheme/priceless-sewing-machines/",
+        "https://tenkasi.nic.in/department-of-backward-classes-and-most-backward-classes-and-minorities-welfare/"
+      ],
+      "finding": "Official exact scheme page text-only; distribution photos from CSR or different welfare schemes rejected."
+    },
+    {
+      "id": "tn-ignoaps",
+      "name": "Indira Gandhi National Old Age Pension (Tamil Nadu)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155764&lang=2&reg=3",
+        "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx?lang=1&reg=48"
+      ],
+      "finding": "PIB article labels chart as IGNOAPS and chart title explicitly names it; historic national funding data, not a Tamil Nadu individual entitlement. Image downloaded and decoded; unchanged proportions compressed WebP; PIB policy permits reuse with acknowledgement; no third-party claim visible.",
+      "file": "assets/scheme-images/tn-ignoaps.webp",
+      "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155764&lang=2&reg=3",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2GZ6K.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx?lang=1&reg=48",
+      "caption": {
+        "en": "Official IGNOAPS national funding comparison (2020–21 and 2024–25), not the Tamil Nadu payment amount",
+        "ta": "IGNOAPS தேசிய நிதி ஒதுக்கீட்டு ஒப்பீடு (2020–21 மற்றும் 2024–25); தமிழகத்தின் தனிநபர் ஓய்வூதியத் தொகை அல்ல",
+        "hi": "IGNOAPS राष्ट्रीय निधि तुलना (2020–21 और 2024–25), तमिलनाडु की व्यक्तिगत पेंशन राशि नहीं"
+      },
+      "dimensions": [
+        527,
+        331
+      ],
+      "sha256": "3f76343d248414cb517d9759747f49e7fb6377fdbed127359938e7848a16156b"
+    },
+    {
+      "id": "tn-ignwps",
+      "name": "Indira Gandhi National Widow Pension (Tamil Nadu)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cra.tn.gov.in/about_schemes_t.php",
+        "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+        "https://chennai.nic.in/oap-eligibility/",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160529&lang=1&reg=20",
+        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/"
+      ],
+      "finding": "Official state sources list pension; central PIB graphic lists renamed NSAP umbrella schemes rather than a widow-only visual. No single-scheme image verified."
+    },
+    {
+      "id": "tn-igndaps",
+      "name": "Indira Gandhi National Disability Pension (Tamil Nadu)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cra.tn.gov.in/about_schemes_t.php",
+        "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+        "https://chennai.nic.in/oap-eligibility/",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160529&lang=1&reg=20",
+        "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image004_20261022141909_622915.jpg"
+      ],
+      "finding": "Official central PIB has a genuine old/new disability-pension graphic, but it displays different approved benchmark and age eligibility from current TN scheme data. Avoid misleading eligibility image pending state implementation verification."
+    },
+    {
+      "id": "tn-disability-pension",
+      "name": "Tamil Nadu Differently Abled Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://cra.tn.gov.in/about_schemes_t.php",
+        "https://pudukkottai.nic.in/district-differently-abled-welfare-office/",
+        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/"
+      ],
+      "finding": "Official district programme tables are text; national disability and assistive-device visuals differ from this state pension."
+    },
+    {
+      "id": "tn-destitute-widow-pension",
+      "name": "Destitute Widow Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://cra.tn.gov.in/about_schemes_t.php",
+        "https://oap.tn.gov.in/",
+        "https://www.tnsocialwelfare.tn.gov.in/website-345/en/specilisationswoman-welfare/widow-and-destitute-welfare-board"
+      ],
+      "finding": "Administrative list and general welfare-board meeting are separate from this pension; no scheme-specific attribution."
+    },
+    {
+      "id": "tn-uzhavar-old-age-pension",
+      "name": "Chief Minister’s Uzhavar Protection Old Age Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cra.tn.gov.in/about_schemes_t.php",
+        "https://tnesevai.tn.gov.in/Citizen/Pages/ServiceList.aspx",
+        "https://tiruvarur.nic.in/revenue-department/",
+        "https://landreforms.tn.gov.in/UPT.html",
+        "https://www.cra.tn.gov.in/CM_UPT_t.php"
+      ],
+      "finding": "Umbrella farmers security programme describes multiple benefits but no specific old-age pension photo was identified."
+    },
+    {
+      "id": "tn-deserted-women-pension",
+      "name": "Destitute Deserted Women Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://cra.tn.gov.in/about_schemes_t.php",
+        "https://oap.tn.gov.in/",
+        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/"
+      ],
+      "finding": "Service catalogue and district pension tables are text; no specific programme visual."
+    },
+    {
+      "id": "tn-unmarried-women-pension",
+      "name": "Destitute Unmarried Women Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://cra.tn.gov.in/about_schemes_t.php",
+        "https://oap.tn.gov.in/",
+        "https://karur.nic.in/departments/social-welfare-and-women-empowerment-department/social-security-schemes/"
+      ],
+      "finding": "Service catalogue and district pension tables are text; no specific programme visual."
+    },
+    {
+      "id": "tn-unemployment-assistance",
+      "name": "Tamil Nadu Unemployment Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+        "https://tiruvarur.nic.in/departments/district-employment-office/",
+        "https://www.stationeryprinting.tn.gov.in/gazette/2023/16_II_1_2023.pdf#page=3",
+        "https://salem.nic.in/unemployment-assistance-for-educated-unemployed-youth-20-05-2026/",
+        "https://pudukkottai.nic.in/employment-office/",
+        "https://ariyalur.nic.in/employment-and-career-guidance-centre/"
+      ],
+      "finding": "Ramanathapuram and Tiruvarur district pages contain logos/general page artwork, not programme image; recent district notification is text."
+    },
+    {
+      "id": "tn-disability-unemployment-assistance",
+      "name": "Unemployment Assistance for Differently Abled Persons",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://ramanathapuram.nic.in/departments/district-employment-and-career-guidance-centre/",
+        "https://www.employmentexchange.tn.gov.in/pdf/dept_books/Additional_syllabus_for_Departmental_exam.pdf#page=51",
+        "https://tiruvarur.nic.in/departments/district-employment-office/",
+        "https://tnvelaivaaippu.gov.in/pdf/dept_books/Additional_syllabus_for_Departmental_exam.pdf#page=51",
+        "https://perambalur.nic.in/district-employment-and-career-guidance-centre/",
+        "https://karur.nic.in/district-employment-and-career-guidance-centre/",
+        "https://salem.nic.in/unemployment-assistance-for-educated-unemployed-youth-20-05-2026/"
+      ],
+      "finding": "District sources describe assistance and forms; no specific programme visual."
+    },
+    {
+      "id": "tn-rural-girls-incentive",
+      "name": "Rural Girls Education Incentive (MBC/DNC)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.bcmbcmw.tn.gov.in/pdf/bcmbc_e_pn_2023_24.pdf#page=38",
+        "https://tenkasi.nic.in/department-of-backward-classes-and-most-backward-classes-and-minorities-welfare/",
+        "https://ariyalur.nic.in/departments/bc-mbc-dnc-and-minorities-welfare/",
+        "https://cuddalore.nic.in/new-page/",
+        "https://krishnagiri.nic.in/scheme/incentive-scheme-for-mbc-dnc-rural-girls/",
+        "https://dharmapuri.nic.in/bc_welfare-department/",
+        "https://coimbatore.nic.in/district-backward-classes-welfare/"
+      ],
+      "finding": "Official exact scheme page and welfare department entries are text only. Generic schoolgirl photographs would not verify this payout programme."
+    },
+    {
+      "id": "tn-mtc-free-student-pass",
+      "name": "MTC Chennai Free Student Bus Pass",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://mtcbus.tn.gov.in/Home/students/14",
+        "https://mtcbus.tn.gov.in/asset/docs/schoolfreebuspass_instruction.pdf#page=1",
+        "https://mtcbus.tn.gov.in/Home/students",
+        "https://chennaicorporation.gov.in/departments/education/history.htm",
+        "https://mtcbus.tn.gov.in/asset/forms/MTC-52_nd_ANNUAL_REPORT_2023-2024.pdf#page=16"
+      ],
+      "finding": "Official MTC concession page/instruction document, school welfare text, annual-report excerpt. No specific reusable pass-distribution photo/banner confirmed; source endpoint returned HTTP 503 to direct retrieval."
+    },
+    {
+      "id": "tn-mtc-college-concession",
+      "name": "MTC Chennai 50% College Bus Concession",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://mtcbus.tn.gov.in/Home/students/14",
+        "https://mtcbus.tn.gov.in/Home/students",
+        "https://mtcbus.tn.gov.in/Home/freeconcession",
+        "https://tanii.tn.gov.in/project-catalog-old-2/"
+      ],
+      "finding": "Official ticket rates and process text but no confirmed specific image; direct MTC source HTTP 503. Generic bus image would be misleading."
+    },
+    {
+      "id": "tn-govt-polytechnic-waiver",
+      "name": "Government Polytechnic Tuition Fee Waiver and Free Bus Pass",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://dte.tn.gov.in/schemes-polytechnic-students?s=2025",
+        "https://dte.tn.gov.in/schemes-polytechnic-students",
+        "https://dte.tn.gov.in/Govt_orders"
+      ],
+      "finding": "Official scheme page found, text waiver description; direct retrieval HTTP 503; no separate scheme-specific visual/reuse verified."
+    },
+    {
+      "id": "tn-janani-suraksha",
+      "name": "Janani Suraksha Yojana (Tamil Nadu)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://nhm.tn.gov.in/jsy/",
+        "https://nhm.gov.in/images/pdf/programmes/jsy/imp-govt-orders/JSY_removal_of_conditionalities_13.5.13.pdf#page=2",
+        "https://chennai.nic.in/departments/social-welfare-sw/",
+        "https://thanjavur.nic.in/municipal-corporation/",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=158798&lang=1&reg=48",
+        "https://static.pib.gov.in/WriteReadData/userfiles/image/image010MQ65.jpg",
+        "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2025/Mar/M202503011.pdf#page=23",
+        "https://nhm.gov.in/images/pdf/monitoring/crm/6th-crm/presentation/Uttrakhand.pdf#page=9",
+        "https://www.nhm.gov.in/index1.php?lang=1&level=3&lid=309&sublinkid=841"
+      ],
+      "finding": "PIB image after JSY description downloaded and visually checked: generic national maternal mortality chart; PIB magazine has only a text box, no JSY-specific pictured visual; 2012 Uttarakhand local hospital signage contains region/period-specific guidance and is not appropriate for Tamil Nadu card."
+    },
+    {
+      "id": "tn-jssk",
+      "name": "Janani Shishu Suraksha Karyakram (JSSK)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://nhm.tn.gov.in/maternal-health/",
+        "https://nhm.gov.in/index4.php?lang=1&level=0&lid=171&linkid=150",
+        "https://nhm.gov.in/index1.php?lang=1&level=2&lid=218&sublinkid=822",
+        "https://nhm.gov.in/nhm/nrhm/index1.php?lang=1&level=3&lid=308&sublinkid=842",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023411179501.pdf#page=5",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Exact JSSK informational artwork in PIB report page 5, PDF image xref 64 extracted without cropping other schemes, original image 680×680. Visually confirmed title and four illustrated programme benefits. PIB copyright policy permits accurate non-third-party reuse with attribution.",
+      "file": "assets/scheme-images/tn-jssk.webp",
+      "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023411179501.pdf#page=5",
+      "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023411179501.pdf#page=5",
+      "credit": "Press Information Bureau, Government of India / National Health Mission",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "Official JSSK programme infographic (2023; check latest conditions)",
+        "ta": "ஜனனி சிசு பாதுகாப்புத் திட்டத்தின் அரசு தகவல் படம் (2023; தற்போதைய விதிகளைச் சரிபார்க்கவும்)",
+        "hi": "जेएसएसके का सरकारी सूचना चित्र (2023; वर्तमान नियम जाँचें)"
+      },
+      "dimensions": [
+        680,
+        680
+      ],
+      "sha256": "2202d9dc7b04fc5e340932d9891565d8a2f4127f9da93509adac77fa3b88b9ff"
+    },
+    {
+      "id": "tn-vetri-illatharasi-home-garden",
+      "name": "Vetri Illatharasi Home Garden",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnhorticulture.tn.gov.in/kit/public/page/about?lang=en",
+        "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=139",
+        "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=140",
+        "https://tnhorticulture.tn.gov.in/kit/public/",
+        "https://tnhorticulture.tn.gov.in/kit/public/page/terms?lang=en",
+        "https://tnhorticulture.tn.gov.in/kit/public/page/refund?lang=en",
+        "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=37"
+      ],
+      "finding": "Official horticulture and budget-speech text confirms programme, direct department portal returned 503; no independently verified scheme-specific visual and reproduction permission."
+    },
+    {
+      "id": "tn-disability-maintenance",
+      "name": "Tamil Nadu Disability Maintenance Allowance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=63",
+        "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=64",
+        "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+        "https://tiruvallur.nic.in/office-of-differently-abled-welfare-23-06-2022/",
+        "https://cdn.s3waas.gov.in/s39431c87f273e507e6040fcb07dcb4509/uploads/2022/06/2022062440.jpg",
+        "https://tiruvallur.nic.in/website-policies/"
+      ],
+      "finding": "Specific 2022 government event photograph downloaded, but district copyright policy expressly requires permission by email before reproduction. No permission obtained; do not publish."
+    },
+    {
+      "id": "tn-high-support-caregiver",
+      "name": "High Support Needs Caregiver Allowance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.scd.tn.gov.in/pdf/wdap_e_pn_2025_26.pdf#page=65",
+        "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+        "https://chennai.nic.in/ta/differently-abled-welfare-schemes/",
+        "https://tiruvallur.nic.in/differently-abled-welfare-schemes/",
+        "https://niepmd.tn.nic.in/documents/pub/man_hsn_031220.pdf#page=121"
+      ],
+      "finding": "Official assistance descriptions and high-support manuals; no exact statewide caregiver assistance visual verified. Erode generic gallery not attributable to this row and district reuse requires email."
+    },
+    {
+      "id": "tn-air-bed-support",
+      "name": "Air Bed Assistance for Bedridden Spinal Cord Injury",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://erode.nic.in/department-for-welfare-of-the-differently-abled/",
+        "https://erode.nic.in/website-policies/"
+      ],
+      "finding": "Official district row describes air-bed assistance; gallery labels are generic Government Event, no exact scheme identity and reproduction requires permission."
+    },
+    {
+      "id": "tn-innuyir-kaappom-48",
+      "name": "Innuyir Kaappom – Nammai Kaakkum 48",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://docs.cmchistn.com/circular/G.O.%20%28D%29%20No.1110%20Innuyir%20Kappom-%20Nammai%20Kakkum%2048%20Extended%20the%20scheme%20under%20assurance%20mode%20for%20policy%20Year%202025-2027.pdf#page=1",
+        "https://www.cmchistn.com/nk-48/hospitals",
+        "https://www.cmchistn.com/services/nk48-article",
+        "https://cmchistn.com/administrators/government-orders"
+      ],
+      "finding": "Exact programme described on CMCHIS; cited order text and seal are not a usable scheme photo and no reuse-cleared programme graphic confirmed."
+    },
+    {
+      "id": "tn-padham-paadhukappom",
+      "name": "Padham Paadhukappom Thittam",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://nhm.tn.gov.in/padham-paadhukappom-thittam/",
+        "https://salem.nic.in/ta/category/press-release-ta/page/2/?cmonth=09"
+      ],
+      "finding": "District index lists a relevant initiative/review meeting but exact caption/image and permission not established; NHM Tamil Nadu source HTTP 503 to direct retrieval."
+    },
+    {
+      "id": "tn-fishing-ban-relief",
+      "name": "Tamil Nadu Fishing Ban Relief",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=4",
+        "https://cuddalore.nic.in/fisheries/",
+        "https://chengalpattu.nic.in/departments/fisheries/",
+        "https://nagapattinam.nic.in/fisheries/"
+      ],
+      "finding": "District documents contain exact ban-relief tables; found distribution photos relate to insulated fish boxes/equipment, distinct scheme, excluded. No exact reusable visual verified."
+    },
+    {
+      "id": "tn-uzhavar-incapacity",
+      "name": "CM Uzhavar Protection Temporary Incapacity Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cra.tn.gov.in/CM_UPT_t.php",
+        "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=3",
+        "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=4",
+        "https://landreforms.tn.gov.in/DATA/Exe_Instruction.pdf#page=5",
+        "https://tiruvarur.nic.in/revenue-department/",
+        "https://ariyalur.nic.in/departments/social-security-scheme/"
+      ],
+      "finding": "Official tables describe temporary incapacity benefit; no exact image and no verified reproduction. Main land/revenue endpoint HTTP 503."
+    },
+    {
+      "id": "tn-uzhavar-dependent-education",
+      "name": "CM Uzhavar Protection Dependent Education Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cra.tn.gov.in/CM_UPT_t.php",
+        "https://www.landreforms.tn.gov.in/GOs/GO_333.pdf#page=3",
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://landreforms.tn.gov.in/UPT.html",
+        "https://tiruvarur.nic.in/revenue-department/",
+        "https://ariyalur.nic.in/departments/social-security-scheme/"
+      ],
+      "finding": "Official tables describe dependent education; generic welfare camp image would not be evidence of this distinct benefit. No specific reusable image found."
+    },
+    {
+      "id": "tn-disability-student-scholarship",
+      "name": "Tamil Nadu State Scholarship for Students with Disabilities",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+        "https://cuddalore.nic.in/notice/students-with-disabilities-in-cuddalore-district-can-apply-for-educational-scholarships/",
+        "https://nagapattinam.nic.in/students-with-disabilities-can-apply-for-scholarships-for-the-academic-year-2025-2026/",
+        "https://dindigul.nic.in/applications-invited-from-students-with-disabilities-for-scholarships/"
+      ],
+      "finding": "Actual Tamil Nadu student scholarship notices found; Cuddalore page contains only generic header/branding, no confirmed exact photo."
+    },
+    {
+      "id": "tn-visual-reader-allowance",
+      "name": "Reader Allowance for Students with Visual Impairment",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.scd.tn.gov.in/pdf/schemes/pdf/READERS%20ALLOWANCE%20TO%20VISUALLY%20IMPAIRED%20PERSONS.pdf#page=1",
+        "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/08/17863437172512.pdf",
+        "https://dindigul.nic.in/applications-invited-from-students-with-disabilities-for-scholarships/",
+        "https://www.tnlegalservices.tn.gov.in/annexure_7.pdf#page=7"
+      ],
+      "finding": "Official reader-assistance descriptions and notices, no independently verified reader-specific visual."
+    },
+    {
+      "id": "tn-samathuva-vettu-manai",
+      "name": "Samathuva Vettu Manai Thittam",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/schemes/samathuva-vettu-manai-thittam"
+      ],
+      "finding": "Exact official source directly inaccessible (503); English and Tamil targeted searches did not establish a reusable specific housing visual."
+    },
+    {
+      "id": "tn-iniya-illam",
+      "name": "Iniya Illam – Adi Dravidar Housing",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/schemes/iniya-illam",
+        "https://www.tnadw.tn.gov.in/schemes/iniya-illam"
+      ],
+      "finding": "Exact official source directly inaccessible (503); targeted searches did not find reliably matched reusable visual."
+    },
+    {
+      "id": "tn-fisher-savings",
+      "name": "National Fishermen Savings-cum-Relief",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=2",
+        "https://cuddalore.nic.in/fisheries/",
+        "https://tiruvarur.nic.in/departments/animal/",
+        "https://nagapattinam.nic.in/fisheries/"
+      ],
+      "finding": "Official district tables identify National Savings-cum-Relief; photographs of general fishing gear or unrelated schemes not used. No verified scheme-specific reusable visual."
+    },
+    {
+      "id": "tn-fisherwomen-savings",
+      "name": "Tamil Nadu Marine Fisherwomen Savings-cum-Relief",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=3",
+        "https://cuddalore.nic.in/fisheries/",
+        "https://tiruvarur.nic.in/departments/animal/",
+        "https://www.fisheries.tn.gov.in/includes/assets/cms_uploads/pdf/glance/Fisheries_-_Policy_Note_2020-21_-_English_4605.pdf#page=44"
+      ],
+      "finding": "Official text identifies state Fisherwomen Savings-cum-Relief; no separate relevant image with reuse cleared."
+    },
+    {
+      "id": "tn-fishing-lean-relief",
+      "name": "Marine Fishing Lean Period Special Allowance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf#page=5",
+        "https://chengalpattu.nic.in/departments/fisheries/",
+        "https://tiruvarur.nic.in/departments/animal/",
+        "https://www.tnesevai.tn.gov.in/Pages/UserManual.aspx"
+      ],
+      "finding": "Official lean-period allowance table and service listing; no specific photo separate from fishing ban or other fisheries subsidies."
+    },
+    {
+      "id": "tn-uwwb-higher-education",
+      "name": "Unorganised Workers Board Higher Education Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnuwwb.tn.gov.in/claims/login",
+        "https://tiruvarur.nic.in/departments/labourdept/",
+        "https://karur.nic.in/unorganized-worker-welfare-boards-01-12-2021/",
+        "https://tiruvallur.nic.in/distribution-of-welfare-assistance-to-construction-workers-and-unorganised-workers-welfare-board-16-08-2022/",
+        "https://ariyalur.nic.in/pr-42_27112018/"
+      ],
+      "finding": "Exact benefit described; Karur/Tiruvallur general distribution, Ariyalur image relates to Construction Workers Board not generic UWWB higher education. Claims login only generic statue."
+    },
+    {
+      "id": "tn-uwwb-maternity",
+      "name": "Unorganised Workers Board Maternity Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnuwwb.tn.gov.in/claims/login",
+        "https://tiruvarur.nic.in/departments/labourdept/",
+        "https://coimbatore.nic.in/labour-welfare-and-skill-development/",
+        "https://thanjavur.nic.in/social-security-scheme/"
+      ],
+      "finding": "Benefit-specific welfare text, claims portal only Board statue, no specific reusable maternity image."
+    },
+    {
+      "id": "tn-uwwb-spectacles",
+      "name": "Unorganised Workers Board Spectacles Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnuwwb.tn.gov.in/claims/login",
+        "https://tiruvarur.nic.in/departments/labourdept/",
+        "https://coimbatore.nic.in/labour-welfare-and-skill-development/"
+      ],
+      "finding": "Published reimbursement descriptions and legal claim form, no specific confirmed reusable spectacle benefit photo."
+    },
+    {
+      "id": "tn-uwwb-pension",
+      "name": "Unorganised Workers Welfare Board Old-Age Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnuwwb.tn.gov.in/claims/login",
+        "https://tiruvarur.nic.in/departments/labourdept/",
+        "https://thanjavur.nic.in/social-security-scheme/",
+        "https://karur.nic.in/unorganized-worker-welfare-boards-01-12-2021/"
+      ],
+      "finding": "Specific pension described in welfare tables; general Board image not proof of old-age pension. No exact reusable image."
+    },
+    {
+      "id": "tn-needs",
+      "name": "New Entrepreneur-cum-Enterprise Development Scheme (NEEDS)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://erode.nic.in/district-industries-centre/",
+        "https://msmeonline.tn.gov.in/needs/pdf/check_your_eligibility.pdf",
+        "https://cuddalore.nic.in/new-page/",
+        "https://tiruvallur.nic.in/departments/industries-and-commerce-dic/",
+        "https://krishnagiri.nic.in/scheme/new-entrepreneur-cum-enterprise-development-scheme/",
+        "https://ariyalur.nic.in/scheme/new-entrepreneur-cum-enterprise-development-scheme-needs/",
+        "https://erode.nic.in/website-policies/"
+      ],
+      "finding": "Exact programme described, Erode photos generic uncaptioned and district requires email authorization; no scheme-specific authorized image."
+    },
+    {
+      "id": "tn-vetri-thozhil-munaivor",
+      "name": "Vetri Thozhil Munaivor Thittam",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://tiruvallur.nic.in/departments/tahdco/",
+        "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=106",
+        "https://cuddalore.nic.in/new-page/",
+        "https://tahdco.com/schemes-and-services/vetri-thozhil-munaivor/",
+        "https://tahdco.com/schemes-services/",
+        "https://tahdco.com/home-page/website-policies/"
+      ],
+      "finding": "Exact current TAHDCO scheme page publishes same illustrative photographic montage (migrated CM-ARISE filename). Government corporation copyright policy allows accurately attributed non-third-party material; photos stipulated indicative. No third-party image credit seen. Do not imply individuals are verified beneficiaries or current rules.",
+      "file": "assets/scheme-images/tn-vetri-thozhil-munaivor.webp",
+      "source": "https://tahdco.com/schemes-and-services/vetri-thozhil-munaivor/",
+      "original": "https://tahdco.com/uploads/migrated/assets/images/home/schemes/sc-st-scheme/cm-arise-real.webp",
+      "credit": "Tamil Nadu Adi Dravidar Housing and Development Corporation (TAHDCO)",
+      "policy": "https://tahdco.com/home-page/website-policies/",
+      "caption": {
+        "en": "Illustrative montage on TAHDCO’s Vetri Thozhil Munaivor scheme page",
+        "ta": "வெற்றி தொழில் முனைவோர் திட்டப் பக்கத்தில் TAHDCO வெளியிட்ட விளக்கப்படத் தொகுப்பு",
+        "hi": "टीएएचडीसीओ के वेत्री उद्यमी योजना पृष्ठ पर प्रकाशित सांकेतिक चित्र-संग्रह"
+      },
+      "dimensions": [
+        500,
+        750
+      ],
+      "sha256": "9747b88c057eb2ec108398a4ae8d86334d2ba6f3671d48f1ec1e60179c33fa42"
+    },
+    {
+      "id": "tn-mannin-magal",
+      "name": "Mannin Magal Thittam",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tahdco.com/assets/documents/goforms/mannin-magal.pdf#page=3",
+        "https://tahdco.com/assets/documents/goforms/mannin-magal.pdf#page=4",
+        "https://tahdco.com/assets/documents/goforms/eng-policy-note.pdf#page=106",
+        "https://cuddalore.nic.in/new-page/",
+        "https://tahdco.com/schemes-and-services/nanilam-magalir-nila-udami-thittam/",
+        "https://tahdco.com/schemes-services/",
+        "https://tahdco.com/home-page/website-policies/"
+      ],
+      "finding": "Official TAHDCO scheme page contains an explicitly indicative composite illustration; excluded because actual photographic origin is unverified and the user asked for genuine official images. Official TAHDCO page current title Manin Magazh Thittam, exact programme criteria; publishes same illustrative montage. Policy allows attributed content, no external photo credit seen; provenance of depicted persons not independently verified, do not claim actual beneficiaries. Montage appears stylistically processed; label illustration, never an authenticated event photo."
+    },
+    {
+      "id": "tn-disability-bus-concession",
+      "name": "Bus Travel Concession for Persons with Disabilities",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/261015114#page=2",
+        "https://cuddalore.nic.in/new-page/",
+        "https://madurai.nic.in/differently-abled-welfare/",
+        "https://perambalur.nic.in/differently-abled-welfare-schemes/"
+      ],
+      "finding": "Official Madurai, Perambalur, Tenkasi and Cuddalore route descriptions are text/eligibility/application forms; no specific bus-concession visual located. Other disability assistance photos cannot be assumed to represent bus pass route."
+    },
+    {
+      "id": "tn-career-study-circle",
+      "name": "Tamil Nadu Free Competitive Exam Coaching (Study Circle)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tamilnaducareerservices.tn.gov.in/vle/faq",
+        "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+        "https://pudukkottai.nic.in/district-collector-inaugurated-the-study-circle-29-10-2026/",
+        "https://pudukkottai.nic.in/website-policies/",
+        "https://perambalur.nic.in/district-collector-felicitates-students-who-secured-government-jobs-15-10-2026/",
+        "https://perambalur.nic.in/website-policies/"
+      ],
+      "finding": "Relevant photos explicitly shown in Pudukkottai inauguration and Perambalur felicitation official pages. Both website copyright policies require prior email permission; do not copy without authorization."
+    },
+    {
+      "id": "tn-adw-funeral",
+      "name": "Adi Dravidar and Tribal Funeral Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+        "https://pudukkottai.nic.in/adi-dravidar-and-tribal-welfare/",
+        "https://ramanathapuram.nic.in/departments/adtwd/"
+      ],
+      "finding": "Named department page indexed text but direct HTTP 503; district welfare pages returned HTML only, no scheme-specific photo."
+    },
+    {
+      "id": "tn-adw-occupational-tools",
+      "name": "ADW Free Sewing Machines and Ironing Boxes",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/schemes/sewing-machines-ironing-boxes",
+        "https://tenkasi.nic.in/adw-welfare-programmes/",
+        "https://tiruppur.nic.in/dadwo/"
+      ],
+      "finding": "ADW official page 503; Tenkasi ADW listing and Tiruppur district descriptions only text, no exact tool distribution photo. Do not reuse different BC or social welfare sewing machine scheme photos."
+    },
+    {
+      "id": "tn-uwwb-family-pension",
+      "name": "Construction Workers Board Family Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnuwwb.tn.gov.in/claims/login",
+        "https://www.labour.tn.gov.in/pdf/policy-note-labemp_e_pn_2018_19.pdf#page=184",
+        "https://tiruvallur.nic.in/distribution-of-welfare-assistance-to-construction-workers-and-unorganised-workers-welfare-board-16-08-2022/"
+      ],
+      "finding": "Claims portal shows generic welfare board statue. Older policy note depicts aggregate welfare distribution, no explicit construction family pension identification."
+    },
+    {
+      "id": "tn-uwwb-funeral",
+      "name": "Unorganised Workers Board Natural Death and Funeral Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnuwwb.tn.gov.in/claims/login",
+        "https://tiruvarur.nic.in/departments/labourdept/",
+        "https://tiruvallur.nic.in/distribution-of-welfare-assistance-to-construction-workers-and-unorganised-workers-welfare-board-16-08-2022/"
+      ],
+      "finding": "Claims portal only board statue. Mixed welfare event not specifically natural death/funeral assistance."
+    },
+    {
+      "id": "tn-uwwb-accident",
+      "name": "Unorganised Workers Board Accident Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnuwwb.tn.gov.in/claims/login",
+        "https://tiruvarur.nic.in/departments/labourdept/"
+      ],
+      "finding": "Claims portal only board statue. District descriptions identify accident payment but no scheme-specific event photograph confirmed."
+    },
+    {
+      "id": "tn-tabcedco-individual",
+      "name": "TABCEDCO Individual Business Loan",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+        "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/ILS",
+        "https://www.tabcedco.tn.gov.in/WEB/EN/INFO/FAQ",
+        "https://coimbatore.nic.in/loan-mela-for-tabcedco-loan-schemes-on-september-7/"
+      ],
+      "finding": "Official ILS/eligibility pages HTTP 200 feature only TABCEDCO logo, not loan-specific image; district loan mela covers multiple schemes and has no exact photo."
+    },
+    {
+      "id": "tn-tabcedco-group",
+      "name": "TABCEDCO Self-Help Group Business Loan",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/GLS",
+        "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+        "https://www.tabcedco.tn.gov.in/ONLINE/",
+        "https://cuddalore.nic.in/new-page/"
+      ],
+      "finding": "Official GLS page HTTP 200 features only logo and a generic accessibility image, not a group-loan photograph."
+    },
+    {
+      "id": "tn-tabcedco-milch",
+      "name": "TABCEDCO Aavin Milch Animal Loan",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH",
+        "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/ELIGIBILITY",
+        "https://www.tabcedco.tn.gov.in/WEB/EN/LOAN/SANCTION",
+        "https://tabcedco.tn.gov.in/WEB/EN/SCHEME/MILCH"
+      ],
+      "finding": "Official MILCH page HTTP 200 features only generic brand logo. Other livestock welfare scheme photos are not this loan."
+    },
+    {
+      "id": "tn-bc-welfare-hostels",
+      "name": "Backward Classes Welfare School and College Hostels",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://bcw.tn.gov.in/sub_page/7",
+        "https://www.bcw.tn.gov.in/sub_page/21",
+        "https://cuddalore.nic.in/new-page/",
+        "https://ariyalur.nic.in/departments/bc-mbc-dnc-and-minorities-welfare/",
+        "https://cms.tn.gov.in/cms_migrated/document/docfiles/bcmbc_e_pn_2024_25.pdf#page=84"
+      ],
+      "finding": "Official 2024–25 policy note search exposes photograph of BC/MBC hostel inauguration; no explicit reuse permission established for TN Secretariat document, not copied."
+    },
+    {
+      "id": "tn-adw-welfare-hostels",
+      "name": "Nallosai: Adi Dravidar and Tribal Welfare Hostels",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/schemes/hostel-admission",
+        "https://www.tnadw.tn.gov.in/hostels"
+      ],
+      "finding": "Official Nallosai/ADW hostel pages indexed but direct 503; hostel-specific visual and reuse permission could not be verified."
+    },
+    {
+      "id": "tn-yasasvi-prematric-girls",
+      "name": "PM-YASASVI Pre-Matric Scholarship for Tamil Nadu Girls",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://www.bcw.tn.gov.in/sub_page/8",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612890901.pdf#page=11",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "PIB PDF HTTP 200, embedded graphic p11 explicitly names YASASVI pre-matric component. National programme historical 2024–25 totals, clearly distinguished from Tamil Nadu girls route; no specific TN grant claim.",
+      "file": "assets/scheme-images/tn-yasasvi-prematric-girls.webp",
+      "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612890901.pdf#page=11",
+      "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026612890901.pdf#page=11",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "National PM-YASASVI infographic including pre-matric scholarships (2024–25 progress; not Tamil Nadu girls-only figures)",
+        "ta": "மெட்ரிக்கிற்கு முந்தைய உதவித்தொகை உள்ளிட்ட தேசிய PM-YASASVI விளக்கப்படம் (2024–25 முன்னேற்றம்; தமிழ்நாட்டுப் பெண்களுக்கான தனிப்பட்ட கணக்கல்ல)",
+        "hi": "प्री-मैट्रिक छात्रवृत्ति सहित राष्ट्रीय पीएम-यशस्वी इन्फोग्राफिक (2024–25 प्रगति; केवल तमिलनाडु की छात्राओं का आँकड़ा नहीं)"
+      },
+      "dimensions": [
+        1000,
+        563
+      ],
+      "sha256": "906288768111537e9797809f85863df31d87992d2462d63afab770823a1cb605"
+    },
+    {
+      "id": "tn-st-prematric",
+      "name": "Scheduled Tribe Pre-Matric Scholarship (Tamil Nadu)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tntribalwelfare.tn.gov.in/Pages/PreMatric.php",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1908869&lang=2&reg=48",
+        "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2352237&lang=1&reg=1",
+        "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2024/Mar/M202403161.pdf#page=27"
+      ],
+      "finding": "Official tribal welfare page inaccessible (503); PIB press release identifies scheme but only generic tribal budget and Eklavya school images, not this pre-matric scholarship. Magazine aggregate scholarship graphic not copied without confirmed reuse scope."
+    },
+    {
+      "id": "tn-st-girls-incentive",
+      "name": "Special Education Incentive for ST Girls (Classes 3–8)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+        "https://tntribalwelfare.tn.gov.in/Pages/GirlsIncentive.php",
+        "https://chennai.nic.in/departments/social-welfare-sw/"
+      ],
+      "finding": "Named scheme information indexed but page inaccessible (503); no scheme-specific image in alternative district text sources."
+    },
+    {
+      "id": "tn-adw-overseas-scholarship",
+      "name": "ADW/ST Overseas Higher Education Scholarship",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnadw.tn.gov.in/schemes/annal-ambedkar-overseas-higher-education-scholarship-scheme",
+        "https://thanjavur.nic.in/announcement-regarding-the-annal-ambedkar-overseas-higher-education-scholarship-scheme-press-news/"
+      ],
+      "finding": "ADW named scheme direct HTTP 503; Thanjavur announcement is PDF notice, not scheme photo."
+    },
+    {
+      "id": "tn-dharmambal-remarriage",
+      "name": "Dharmambal Ammaiyar Widow Remarriage Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes",
+        "https://chengalpattu.nic.in/departments/social-welfare/",
+        "https://tnsocialwelfare.tn.gov.in/en",
+        "https://tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/dharmambal.jpg",
+        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy"
+      ],
+      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy."
+    },
+    {
+      "id": "tn-maniammaiyar-widow-daughter",
+      "name": "EVR Maniammaiyar Marriage Assistance for Daughters of Poor Widows",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tirupathur.nic.in/scheme/e-v-r-maniammaiyar-ninaivu-widow-daughter-marriage-assistance-scheme/",
+        "https://vellore.nic.in/district-social-welfare/",
+        "https://tnsocialwelfare.tn.gov.in/en",
+        "https://tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/maniammai.jpg",
+        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy"
+      ],
+      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy."
+    },
+    {
+      "id": "tn-therasa-orphan-marriage",
+      "name": "Annai Therasa Marriage Assistance for Orphan Girls",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tirupathur.nic.in/scheme/annai-teresa-ninaivu-marriage-orphan-girl-marriage-assistance-scheme/",
+        "https://tiruvannamalai.nic.in/social-welfare/",
+        "https://tnsocialwelfare.tn.gov.in/en",
+        "https://tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/therasa.jpg",
+        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy"
+      ],
+      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy."
+    },
+    {
+      "id": "tn-intercaste-marriage",
+      "name": "Dr Muthulakshmi Reddy Inter-caste Marriage Assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tirupathur.nic.in/scheme/dr-muthulakshmi-reddy-ninaivu-inter-caste-marriage-assistance-scheme/",
+        "https://tnsocialwelfare.tn.gov.in/en",
+        "https://tnsocialwelfare.tn.gov.in/sites/default/files/inline-images/muthulaxmi.jpg",
+        "https://tnsocialwelfare.tn.gov.in/en/copyright-policy"
+      ],
+      "finding": "Official Social Welfare homepage associates a historical individual portrait with the named scheme. The site alternative direct request for portrait returned HTTP 503, web index rendered it, but underlying photograph ownership is not identified and it does not depict the scheme or beneficiaries; do not copy."
+    },
+    {
+      "id": "tn-muthulakshmi-maternity",
+      "name": "Dr Muthulakshmi Reddy Maternity Benefit Scheme (PICME)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://erode.nic.in/public-health-and-preventive-medicine/",
+        "https://picme3.tn.gov.in/api/react2/",
+        "https://perambalur.nic.in/department-of-public-health-and-preventive-medicine/",
+        "https://chennai.nic.in/departments/social-welfare-sw/",
+        "https://informatics.nic.in/uploads/pdfs/bd3a9266_Tamil%20Nadu.pdf#page=3"
+      ],
+      "finding": "Official district scheme pages accessible and describe nutrition kit but no identifiable scheme photo; older system screenshot not appropriate, other maternity scheme photos not substituted."
+    },
+    {
+      "id": "tn-farm-mechanisation",
+      "name": "Tamil Nadu Agricultural Mechanisation Subsidy 2026–27",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://coimbatore.nic.in/agricultural-machinery-and-equipment-to-be-provided-at-subsidised-rates/",
+        "https://www.tnagrisnet.tn.gov.in/people_app/goScheme/pending_ajax_list",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282697&lang=1&reg=3",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Official PIB July 2026 scheme-specific SMAM graphic downloaded and visually inspected. Tamil Nadu official Pudukkottai Agriculture Engineering page identifies agricultural machinery distribution under SMAM/NADP; nationwide scheme component is relevant but caption explicitly does not imply a TN-specific allocation or eligibility guarantee.",
+      "file": "assets/scheme-images/tn-farm-mechanisation.webp",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282697&lang=1&reg=3",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image00367HT.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "National SMAM farm machinery support infographic (Tamil Nadu subsidy limits and allocation are separate)",
+        "ta": "தேசிய SMAM வேளாண் இயந்திர உதவி விளக்கப்படம் (தமிழ்நாட்டின் மானிய வரம்பும் ஒதுக்கீடும் தனியாகும்)",
+        "hi": "राष्ट्रीय एसएमएएम कृषि मशीनरी सहायता का इन्फोग्राफिक (तमिलनाडु की सब्सिडी सीमा और आवंटन अलग हैं)"
+      },
+      "dimensions": [
+        576,
+        351
+      ],
+      "sha256": "386848b2b2d31086d6d83c293373f40d550ff4b1e1b701c798a55996083ed159"
+    },
+    {
+      "id": "pm-shram-yogi-maandhan",
+      "name": "PM Shram Yogi Maan-dhan (PM-SYM)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=2",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "PIB PDF downloaded HTTP 200; p2 embedded 936×709 poster explicitly names PM-SYM and Ministry of Labour & Employment. Visually inspected intact government design. Source is attributed; PIB copyright policy permits accurate reproduction without approval of its material.",
+      "file": "assets/scheme-images/pm-shram-yogi-maandhan.webp",
+      "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=2",
+      "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=2",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "Government PM-SYM pension scheme poster, published March 2025",
+        "ta": "அரசின் PM-SYM ஓய்வூதியத் திட்ட விளம்பரப் படம், மார்ச் 2025",
+        "hi": "सरकार का पीएम-एसवाईएम पेंशन योजना पोस्टर, मार्च 2025"
+      },
+      "dimensions": [
+        936,
+        709
+      ],
+      "sha256": "40ffe87986b67d9edcab34822a8acd6f42ec7355d695d6fd8b0c5632701ff1a6"
+    },
+    {
+      "id": "e-shram-registration",
+      "name": "e-Shram unorganised worker registration",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://eshram.gov.in/faqs",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159705&lang=1&reg=6",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "PIB press note and full PDF HTTP 200. Embedded 602×295 image explicitly labelled five years of e-Shram portal; Ministry of Labour & Employment source visible; dated overview, not eligibility claim.",
+      "file": "assets/scheme-images/e-shram-registration.webp",
+      "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159705&lang=1&reg=6",
+      "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9695_20260825_17275401.pdf#page=3",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "Official five-year e-Shram portal infographic, August 2026",
+        "ta": "ஈ-ஷ்ரம் தளத்தின் ஐந்தாண்டு அரசு விளக்கப்படம், ஆகஸ்ட் 2026",
+        "hi": "ई-श्रम पोर्टल के पाँच वर्ष का सरकारी इन्फोग्राफिक, अगस्त 2026"
+      },
+      "dimensions": [
+        602,
+        295
+      ],
+      "sha256": "52c47f74c0ee092d3274c48fb87a48fba827c9136f5e7df60638a63bfa5b4905"
+    },
+    {
+      "id": "tn-nhis-employee-2026",
+      "name": "New Health Insurance Scheme 2026 – TN employees",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
+        "https://www.tn.gov.in/scheme_details.php?id=NDM%3D"
+      ],
+      "finding": "Treasury NHIS portal HTTP 200 lists scheme; branding/compliance badge only. 2026 G.O. legal document is not a photo."
+    },
+    {
+      "id": "tn-nhis-pensioner-2026",
+      "name": "New Health Insurance Scheme 2026 – TN pensioners",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.karuvoolam.tn.gov.in/web/tnta/nhis",
+        "https://cps.tn.gov.in/auto_cps/"
+      ],
+      "finding": "Treasury NHIS portal HTTP 200 lists scheme; branding/compliance badge only. Official G.O. legal document is not a photo."
+    },
+    {
+      "id": "employees-state-insurance",
+      "name": "Employees’ State Insurance (ESI) – insured worker route",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2255215&lang=2&reg=48",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "PIB page HTTP 200 specifically identifies ESIC hospital inauguration and the insured-worker scheme. First event photograph HTTP 200 shows inauguration plaque; no cheque or recipient personal identifiers displayed. Caption names the dated actual location.",
+      "file": "assets/scheme-images/employees-state-insurance.webp",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2255215&lang=2&reg=48",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image001A2RY.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "ESIC hospital inaugurated at Ompora, Budgam, Jammu & Kashmir, 24 April 2026",
+        "ta": "ஜம்மு காஷ்மீர் பட்காம் ஓம்போராவில் ESIC மருத்துவமனை திறப்பு, 24 ஏப்ரல் 2026",
+        "hi": "ओम्पोरा, बडगाम, जम्मू-कश्मीर में ईएसआईसी अस्पताल उद्घाटन, 24 अप्रैल 2026"
+      },
+      "dimensions": [
+        642,
+        459
+      ],
+      "sha256": "16eb63de7c1ac156829330b2546ce057f0aec5acaaae7b85a0a124e894601680"
+    },
+    {
+      "id": "nps-traders-maandhan",
+      "name": "National Pension Scheme for Traders and Self-Employed",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1584837&lang=2&reg=48",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1584904&lang=2&reg=48"
+      ],
+      "finding": "Official launch press releases HTTP 200 contain no embedded scheme-specific image; Ministry annual reports contain prose. PM-SYM poster is a distinct programme and not reused."
+    },
+    {
+      "id": "tn-handloom-savings-security",
+      "name": "TN Co-operative Handloom Weavers Savings and Security",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://www.tnhandlooms.tn.gov.in/english/schemes"
+      ],
+      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse."
+    },
+    {
+      "id": "tn-handloom-old-age-pension",
+      "name": "TN Co-operative Handloom Weavers Old-Age Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://www.tnhandlooms.tn.gov.in/english/schemes"
+      ],
+      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse."
+    },
+    {
+      "id": "tn-handloom-family-pension",
+      "name": "TN Co-operative Handloom Weavers Family Pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://www.tnhandlooms.tn.gov.in/english/schemes"
+      ],
+      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse."
+    },
+    {
+      "id": "tn-mgr-handloom-scholarship",
+      "name": "Dr MGR Handloom Weavers Welfare Trust Scholarship",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+        "https://www.tnhandlooms.tn.gov.in/english/schemeshandloom",
+        "https://www.tnhandlooms.tn.gov.in/english/schemes"
+      ],
+      "finding": "Official scheme text indexed, direct origin 406; no scheme-specific image with verified reuse."
+    },
+    {
+      "id": "pm-vishwakarma",
+      "name": "PM Vishwakarma Artisan Support",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://ncs.gov.in/pmVishwakarmaScheme",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155216&lang=2&reg=3",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159998&id=159998&lang=1&reg=1",
+        "https://sansad.in/getFile/rsnew/Committee_site/Committee_File/ReportFile/17/215/333_2026_4_10.pdf?source=rajyasabha#page=75",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1958246&lang=2&reg=48",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Official release directly identifies Maharashtra launch events; visually checked high-resolution stage photo. PIB attributed reproduction policy.",
+      "file": "assets/scheme-images/pm-vishwakarma.webp",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1958246&lang=2&reg=48",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/nitin2MVP5.JPG",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "Official PM Vishwakarma Maharashtra launch event, 17 Sep 2023",
+        "ta": "PM விஸ்வகர்மா மகாராஷ்டிரா தொடக்க நிகழ்வின் அரசுப் படம், 17 செப் 2023",
+        "hi": "पीएम विश्वकर्मा महाराष्ट्र शुभारंभ का आधिकारिक फ़ोटो, 17 सितंबर 2023"
+      },
+      "dimensions": [
+        1100,
+        729
+      ],
+      "sha256": "90f4e85023a7faa678e64ff6a2e53979cb8275216c806c87c851aad2e7b5019c"
+    },
+    {
+      "id": "pm-employment-generation",
+      "name": "Prime Minister’s Employment Generation Programme (PMEGP)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://ncs.gov.in/pmEmploymentGeneration",
+        "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2329819&lang=2&reg=48",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Direct official article or exact embedded PIB infographic; pixels visually checked; dated captions distinguish historical statistics. PIB copyright policy allows accurate attributed reproduction; no third-party credit identified.",
+      "file": "assets/scheme-images/pm-employment-generation.webp",
+      "source": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2329819&lang=2&reg=48",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image002_20261028213057_9e5fa4.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "Official PMEGP subsidy release event, 28 Oct 2026",
+        "ta": "PMEGP மானிய வழங்கல் நிகழ்வின் அரசுப் படம், 28 அக் 2026",
+        "hi": "पीएमईजीपी सब्सिडी जारी करने का आधिकारिक कार्यक्रम, 28 अक्टूबर 2026"
+      },
+      "dimensions": [
+        624,
+        255
+      ],
+      "sha256": "4e474108d7a81775cacd5e5265353699091d4372f76ac69c26265b4ebebd02c0"
+    },
+    {
+      "id": "national-apprenticeship-naps2",
+      "name": "National Apprenticeship Promotion Scheme 2.0 (NAPS)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://ncs.gov.in/naps2",
+        "https://www.msde.gov.in/offerings/schemes-and-services/details/national-apprenticeship-promotion-scheme-naps-YjM4ATMtQWa?persona=Business-owner",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/oct/doc20251022671301.pdf#page=4",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Direct official article or exact embedded PIB infographic; pixels visually checked; dated captions distinguish historical statistics. PIB copyright policy allows accurate attributed reproduction; no third-party credit identified.",
+      "file": "assets/scheme-images/national-apprenticeship-naps2.webp",
+      "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/oct/doc20251022671301.pdf#page=4",
+      "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/oct/doc20251022671301.pdf#page=4",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "Official NAPS infographic (historical April 2025 statistics, not eligibility rules)",
+        "ta": "NAPS அரசு விளக்கப்படம் (ஏப்ரல் 2025 புள்ளிவிவரம்; தகுதி விதிகள் அல்ல)",
+        "hi": "एनएपीएस का आधिकारिक इन्फोग्राफिक (अप्रैल 2025 के पुराने आँकड़े, पात्रता नियम नहीं)"
+      },
+      "dimensions": [
+        1080,
+        750
+      ],
+      "sha256": "013c1e42f0c57a8363a625b1028153b6291adc1a89ff0fd15316310b65b1bf43"
+    },
+    {
+      "id": "ddu-gky",
+      "name": "DDU-GKY Rural Youth Skill Training",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://www.kaushal.rural.gov.in/assets/files/Deen%20Dayal%20Upadhyaya%20Grameen%20Kaushal%20Yojana.pdf#page=25",
+        "https://www.kaushal.rural.gov.in/assets/files/DDUGKYWorkshop_v1.pdf#page=8",
+        "https://ncs.gov.in/deenDayalGrameenScheme",
+        "https://www.kaushal.rural.gov.in/assets/files/Deen%20Dayal%20Upadhyaya%20Grameen%20Kaushal%20Yojana.pdf#page=1",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160123&id=160123&lang=1&reg=1",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Direct official article or exact embedded PIB infographic; pixels visually checked; dated captions distinguish historical statistics. PIB copyright policy allows accurate attributed reproduction; no third-party credit identified.",
+      "file": "assets/scheme-images/ddu-gky.webp",
+      "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160123&id=160123&lang=1&reg=1",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image004_20260924105036_23200e.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "DDU-GKY 2.0 official programme infographic, 24 Sep 2026",
+        "ta": "DDU-GKY 2.0 அரசு விளக்கப்படம், 24 செப் 2026",
+        "hi": "डीडीयू-जीकेवाई 2.0 का आधिकारिक इन्फोग्राफिक, 24 सितंबर 2026"
+      },
+      "dimensions": [
+        499,
+        289
+      ],
+      "sha256": "124330241c4ce9c186d83ff2bbf12e3edf3c02cdae82b4d7567be892f013ef97"
+    },
+    {
+      "id": "rseti",
+      "name": "Rural Self Employment Training Institutes (RSETI)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://ncs.gov.in/ruralSelfEmploymentScheme",
+        "https://www.kaushal.rural.gov.in/assets/files/RSETI%20Workshop%20Technical%20Director%20Presentation.pdf#page=10",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160123&id=160123&lang=1&reg=1",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Direct official article or exact embedded PIB infographic; pixels visually checked; dated captions distinguish historical statistics. PIB copyright policy allows accurate attributed reproduction; no third-party credit identified.",
+      "file": "assets/scheme-images/rseti.webp",
+      "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160123&id=160123&lang=1&reg=1",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image008_20260924105135_6b971a.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "RSETI official training and institutional reach infographic (24 Sep 2026 snapshot)",
+        "ta": "RSETI பயிற்சி மற்றும் நிறுவனப் பரவல் குறித்த அரசு விளக்கப்படம் (24 செப் 2026)",
+        "hi": "आरएसईटीआई प्रशिक्षण और संस्थागत पहुँच का आधिकारिक इन्फोग्राफिक (24 सितंबर 2026)"
+      },
+      "dimensions": [
+        491,
+        301
+      ],
+      "sha256": "0ca2040cff0130fd8e28937a04e1ad8f56c5120dd5b81a740dc06808227972df"
+    },
+    {
+      "id": "day-nrlm-shg",
+      "name": "DAY-NRLM Rural Women’s SHG Livelihood Support",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://ncs.gov.in/deenDayalAntyodayScheme",
+        "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13811&Mode=0",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2098540&lang=1&reg=3",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Direct official article or exact embedded PIB infographic; pixels visually checked; dated captions distinguish historical statistics. PIB copyright policy allows accurate attributed reproduction; no third-party credit identified.",
+      "file": "assets/scheme-images/day-nrlm-shg.webp",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2098540&lang=1&reg=3",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image006W9UB.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "DAY-NRLM self-help group progress, official historical 2025 chart",
+        "ta": "DAY-NRLM சுயஉதவிக் குழுக்களின் முன்னேற்றம், 2025 அரசு புள்ளிவிவரம்",
+        "hi": "डीएवाई-एनआरएलएम स्वयं सहायता समूह प्रगति, 2025 का आधिकारिक ऐतिहासिक चार्ट"
+      },
+      "dimensions": [
+        669,
+        332
+      ],
+      "sha256": "7ff7fb3ad44fb72b4a319d8ddb5ac51e7dcf68d7a66b020cb3e6de153daed827"
+    },
+    {
+      "id": "tn-annan-seer",
+      "name": "Annan Seer marriage assistance",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://stationeryprinting.tn.gov.in/extraordinary/2026/436_Ex_II_1_2026.pdf#page=1",
+        "https://tirupathur.nic.in/scheme/annan-seer-scheme/",
+        "https://chengalpattu.nic.in/departments/social-welfare/",
+        "https://tamilnaducareerservices.tn.gov.in/Vle/download_master_course_material/261015320#page=2"
+      ],
+      "finding": "Official Tirupathur page contains no scheme photo. Government study material mentions illustrative bride, but provenance and reuse not established."
+    },
+    {
+      "id": "kl-kesru",
+      "name": "Kerala KESRU self-employment loan",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://employment.kerala.gov.in/en/kesru/",
+        "https://employment.kerala.gov.in/en/registration-renewal/",
+        "https://employment.kerala.gov.in/en/self-employment-schemes/",
+        "https://employment.kerala.gov.in/en/forms/"
+      ],
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+    },
+    {
+      "id": "kl-job-club",
+      "name": "Kerala MPSC/JC group self-employment",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://employment.kerala.gov.in/en/mpsc-jc/",
+        "https://employment.kerala.gov.in/en/registration-renewal/",
+        "https://employment.kerala.gov.in/en/self-employment-schemes/",
+        "https://employment.kerala.gov.in/en/forms/"
+      ],
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+    },
+    {
+      "id": "kl-saranya",
+      "name": "Kerala Saranya women’s self-employment",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://employment.kerala.gov.in/en/saranya/",
+        "https://employment.kerala.gov.in/wp-content/uploads/2020/12/Saranya-scheme-Guidelines.pdf#page=2",
+        "https://employment.kerala.gov.in/en/registration-renewal/",
+        "https://employment.kerala.gov.in/en/self-employment-schemes/",
+        "https://employment.kerala.gov.in/en/forms/"
+      ],
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+    },
+    {
+      "id": "kl-kaivalya",
+      "name": "Kerala Kaivalya disability employment support",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://employment.kerala.gov.in/en/kaivalya/",
+        "https://employment.kerala.gov.in/wp-content/uploads/2020/12/Kaivalya_Application_Form.pdf#page=1",
+        "https://employment.kerala.gov.in/%E0%B4%AA%E0%B5%97%E0%B4%B0%E0%B4%BE%E0%B4%B5%E0%B4%95%E0%B4%BE%E0%B4%B6-%E0%B4%B0%E0%B5%87%E0%B4%96/10/",
+        "https://employment.kerala.gov.in/en/registration-renewal/",
+        "https://employment.kerala.gov.in/en/self-employment-schemes/",
+        "https://employment.kerala.gov.in/en/forms/"
+      ],
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+    },
+    {
+      "id": "kl-navajeevan",
+      "name": "Kerala Navajeevan senior self-employment",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://spb.kerala.gov.in/sites/default/files/2026-01/ER%202025%20Volume1%20Eng%20final.pdf#page=424",
+        "https://employment.kerala.gov.in/wp-content/uploads/2021/01/U1-Navajeevan-Application-Form-dtd-18-11-2020-NEW.pdf#page=1",
+        "https://employment.kerala.gov.in/wp-content/uploads/2021/03/navajeevan-GO.pdf#page=1",
+        "https://employment.kerala.gov.in/en/registration-renewal/",
+        "https://employment.kerala.gov.in/en/self-employment-schemes/",
+        "https://employment.kerala.gov.in/en/forms/"
+      ],
+      "finding": "Official Employment Department programme text/forms indexed; scheme pages direct HTTP 503, no verified reusable scheme-specific photograph."
+    },
+    {
+      "id": "ka-yuva-nidhi",
+      "name": "Karnataka Yuva Nidhi",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://cdn.s3waas.gov.in/s386b122d4358357d834a87ce618a55de0/uploads/2026/06/17809193916774.pdf#page=1",
+        "https://bangalorerural.nic.in/en/district-skill-development-office-2/",
+        "https://cdn.s3waas.gov.in/s36bc24fc1ab650b25b4114e93a98f1eba/uploads/2026/06/17804733636085.pdf#page=1",
+        "https://bangalorerural.nic.in/en/yuvanidhi-yojane/",
+        "https://bangalorerural.nic.in/en/website-policies/"
+      ],
+      "finding": "District site image found, but official copyright policy demands permission by email before reproducing; not requested or granted."
+    },
+    {
+      "id": "ka-anna-bhagya",
+      "name": "Karnataka Anna Bhagya food support",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://bengaluruurban.nic.in/en/scheme/anna-bhagya/",
+        "https://kla.kar.nic.in/council/houseproceedings/158/debates06032026.pdf#page=158",
+        "https://www.ahara.karnataka.gov.in/Home/Home",
+        "https://www.ahara.karnataka.gov.in/fcs_office_statistics/stat_ration_taken_details_anna.aspx",
+        "https://bengaluruurban.nic.in/en/website-policies/"
+      ],
+      "finding": "District site image found, but official copyright policy demands permission by email before reproducing; not requested or granted."
+    },
+    {
+      "id": "ka-udyogini",
+      "name": "Karnataka Udyogini enterprise support",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://bangalorerural.nic.in/en/karnataka-state-women-development-corporation/",
+        "https://web.umang.gov.in/landing/scheme/detail/udyogini-scheme_us.html",
+        "https://kswdc.karnataka.gov.in/uploads/30-11-2026_1793340751.pdf",
+        "https://kswdc.karnataka.gov.in/21/udyogini/en",
+        "https://bangalorerural.nic.in/en/website-policies/"
+      ],
+      "finding": "District corporation page includes generic department photo, not exact Udyogini image; permission policy also requires prior email."
+    },
+    {
+      "id": "kl-old-age-pension",
+      "name": "Kerala old age pension (IGNOAPS)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=2",
+        "https://welfarepension.lsgkerala.gov.in/Application%20form/IGNOAPS.pdf",
+        "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+        "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+        "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+      ],
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+    },
+    {
+      "id": "kl-widow-pension",
+      "name": "Kerala widow pension (IGNWPS)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=6",
+        "https://welfarepension.lsgkerala.gov.in/Application%20form/IGNWPS.pdf",
+        "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+        "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+        "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+      ],
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+    },
+    {
+      "id": "kl-disability-pension",
+      "name": "Kerala disability pension (IGNDPS)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://welfarepension.lsgkerala.gov.in/fAQsEng.aspx?pentypeid=3",
+        "https://welfarepension.lsgkerala.gov.in/Application%20form/IGNDPS.pdf",
+        "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+        "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+        "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+      ],
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+    },
+    {
+      "id": "kl-unmarried-women-pension",
+      "name": "Kerala unmarried women pension (50+)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+        "https://welfarepension.lsgkerala.gov.in/Application%20form/UNWP.pdf",
+        "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+        "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=2",
+        "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+      ],
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+    },
+    {
+      "id": "kl-agricultural-labour-pension",
+      "name": "Kerala agricultural labour pension",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://welfarepension.lsgkerala.gov.in/FAQsEng.aspx?pentypeid=1",
+        "https://welfarepension.lsgkerala.gov.in/Application%20form/ALP.pdf",
+        "https://chempupanchayat.lsgkerala.gov.in/en/node/116",
+        "https://panachikkadpanchayat.lsgkerala.gov.in/en/node/133",
+        "https://lsgd.kerala.gov.in/en/centrally-sponsored-schemes/through-lsgd/mord/nsap/",
+        "https://www.prd.kerala.gov.in/sites/default/files/inline-files/KC%20NOVEMBER%2023.pdf#page=34"
+      ],
+      "finding": "Official pension text and historical common social security material located; no distinct scheme-specific image with verified reuse. Avoid generic pension photos and beneficiary personal data."
+    },
+    {
+      "id": "vb-g-ram-g",
+      "name": "VB-G RAM G Rural Wage Employment Guarantee",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=158511&lang=1&reg=6",
+        "https://ncs.gov.in/viksitBharatScheme",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156634&lang=1&reg=3",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Direct official article or exact embedded PIB infographic; pixels visually checked; dated captions distinguish historical statistics. PIB copyright policy allows accurate attributed reproduction; no third-party credit identified.",
+      "file": "assets/scheme-images/vb-g-ram-g.webp",
+      "source": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156634&lang=1&reg=3",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image012ONV8.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "VB-G RAM G Act: official labourer benefits infographic, 22 Dec 2025",
+        "ta": "VB-G RAM G சட்டம்: தொழிலாளர்களுக்கான நன்மைகள் குறித்த அரசு விளக்கப்படம், 22 டிச 2025",
+        "hi": "वीबी-जी राम जी अधिनियम: श्रमिक लाभ का आधिकारिक इन्फोग्राफिक, 22 दिसंबर 2025"
+      },
+      "dimensions": [
+        604,
+        387
+      ],
+      "sha256": "a66fb5ffb778d8c0742e2895676def95deb7836e62f46a9b70b35c734292165f"
+    },
+    {
+      "id": "tn-solar-pumpset",
+      "name": "Tamil Nadu Solar Powered Pumpsets Scheme (PM-KUSUM route)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/budget_speech/Agri-BS-English-2026.pdf#page=56",
+        "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=184",
+        "https://pmkusum.mnre.gov.in/assets/pdf/PM%20KUSUM%20FAQs%20-%20Revised_%20April%20%28Brand%29.pdf#page=8",
+        "https://tnhorticulture.tn.gov.in/tnhorticulture/site_assets/site-pdfs/citizen_charter/5--CC-Agriculture-2026-27-TAM-WEB.pdf#page=185",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1639414&lang=1&reg=6",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Direct official article or exact embedded PIB infographic; pixels visually checked; dated captions distinguish historical statistics. PIB copyright policy allows accurate attributed reproduction; no third-party credit identified.",
+      "file": "assets/scheme-images/tn-solar-pumpset.webp",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1639414&lang=1&reg=6",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/127QY.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "Official solar pump photograph in PIB’s Tamil Nadu PM-KUSUM article (2020)",
+        "ta": "தமிழ்நாட்டின் PM-KUSUM திட்டம் குறித்த PIB கட்டுரையில் சூரிய மின்சார பம்ப் படம் (2020)",
+        "hi": "तमिलनाडु पीएम-कुसुम पर पीआईबी लेख में सौर पंप का आधिकारिक फ़ोटो (2020)"
+      },
+      "dimensions": [
+        617,
+        301
+      ],
+      "sha256": "4b1cc86bbd131c68fe4f81b86216a9875dff61b654e19f59fb80719cc360b7f0"
+    },
+    {
+      "id": "pm-fasal-bima",
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "reviewedOn": "2026-12-31",
+      "status": "added",
+      "sourceUrlsAttempted": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2304549&lang=1&reg=48",
+        "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2353221&lang=1&reg=48",
+        "https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf#page=79",
+        "https://www.pmfby.gov.in/farmerRegistrationForm",
+        "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6"
+      ],
+      "finding": "Direct official article or exact embedded PIB infographic; pixels visually checked; dated captions distinguish historical statistics. PIB copyright policy allows accurate attributed reproduction; no third-party credit identified.",
+      "file": "assets/scheme-images/pm-fasal-bima.webp",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2304549&lang=1&reg=48",
+      "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/aug/image001_20260829185113_54cc45.jpg",
+      "credit": "Press Information Bureau, Government of India",
+      "policy": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "caption": {
+        "en": "PMFBY official crop-risk protection infographic, 29 Aug 2026",
+        "ta": "PMFBY பயிர் அபாயப் பாதுகாப்பு அரசு விளக்கப்படம், 29 ஆக 2026",
+        "hi": "पीएमएफबीवाई फसल जोखिम सुरक्षा का आधिकारिक इन्फोग्राफिक, 29 अगस्त 2026"
+      },
+      "dimensions": [
+        416,
+        326
+      ],
+      "sha256": "cece1f375b99981d14213beccea78147b48e19563fa951f38957b450612142a1"
+    },
+    {
+      "id": "kl-sthree-suraksha",
+      "name": "Sthree Suraksha Pension (Kerala)",
+      "reviewedOn": "2026-12-31",
+      "status": "not_added",
+      "sourceUrlsAttempted": [
+        "https://vengadpanchayat.lsgkerala.gov.in/en/page/sthree-suraksha-pension",
+        "https://kerala.gov.in/articledetail/MTAwOTE0OTc4Ni4wNA%3D%3D/utttt",
+        "https://cdn.ksmart.lsgkerala.gov.in/sthree_suraksha/Sthree_Suraksha_Citizen_Readme.pdf",
+        "https://cdn.ksmart.lsgkerala.gov.in/sthree_suraksha/Sthree_Suraksha_Citizen_Readme.pdf#page=9",
+        "https://ikm.gov.in/en/article/sthree-suraksha-project-inauguration-quotations-are-invited-qualified-individualsagencies?page=1",
+        "https://ksmart.lsgkerala.gov.in/ui/web-portal/"
+      ],
+      "finding": "Official scheme page and launch announcement; no verified scheme-specific image; portal screenshots and copyrighted application guide not reused."
+    }
+  ],
+  "note": "A withheld result means a reusable scheme-specific visual could not be verified during this review; it does not establish that no image exists. No unofficial images, artificial photos, or unauthorized district images are added."
+}
