@@ -3562,7 +3562,10 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "For 70+ only, Aadhaar is the listed enrollment document. Apply at the NHA beneficiary portal or Ayushman app; other 70+ family members can be added. No waiting period after enrollment, subject to covered treatment.",
       "ta": "70+ வழிக்கு ஆதார் மட்டும் பதிவு ஆவணம். NHA பயனாளர் தளம்/ஆயுஷ்மான் செயலியில் பதிவு; மற்ற 70+ குடும்ப உறுப்பினர் சேர்க்கலாம். பதிவுக்குப் பின் காத்திருப்பு இல்லை; பொருந்தும் சிகிச்சை மட்டும்.",
       "hi": "केवल 70+ मार्ग में नामांकन दस्तावेज आधार। NHA पोर्टल/आयुष्मान ऐप से आवेदन; अन्य 70+ परिवार सदस्य जोड़ सकते हैं। नामांकन बाद प्रतीक्षा नहीं; कवर उपचार लागू।"
-    }
+    },
+    "preferredTopics": [
+      "documents"
+    ]
   },
   {
     "scheme": "pmkvy",
@@ -6381,13 +6384,13 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
     "topics": [
       "documents"
     ],
-    "url": "https://www.tnadw.tn.gov.in/schemes/funeral-rites-assistance",
-    "section": "Directorate expanded Documents needed; shorter official page omits list",
-    "checked": "2026-12-30",
+    "url": "https://tnadw.tn.gov.in/schemes/funeral-rites-assistance",
+    "section": "Directorate Documents needed section; local form and timing must be checked",
+    "checked": "2026-12-31",
     "summary": {
-      "en": "The expanded official Directorate listing names death, community and family income certificates, plus the applicant’s Aadhaar and bank passbook. The shorter state page omits the list; confirm current originals/copies, form and deadline with the local office rather than assuming a universal checklist.",
-      "ta": "விரிவான இயக்குநரகப் பக்கத்தில் இறப்புச் சான்று, சமூகச் சான்று, குடும்ப வருமானச் சான்று மற்றும் விண்ணப்பதாரரின் ஆதார், வங்கிப் புத்தகம் குறிப்பிடப்பட்டுள்ளன. சுருக்கப் பக்கத்தில் பட்டியல் இல்லை; அசல்/நகல், படிவம் மற்றும் காலக்கெடுவை உள்ளூர் அலுவலகத்தில் உறுதி செய்யவும்.",
-      "hi": "निदेशालय की विस्तृत सूची में मृत्यु, समुदाय और पारिवारिक आय प्रमाणपत्र तथा आवेदक का आधार और बैंक पासबुक हैं। संक्षिप्त राज्य पृष्ठ पर सूची नहीं है; मूल/प्रतियों, फॉर्म और समयसीमा की स्थानीय कार्यालय से पुष्टि करें।"
+      "en": "The official Directorate checklist names the deceased’s death certificate, qualifying family community and income certificates, and the applicant’s Aadhaar and bank passbook. Confirm current local originals/copies, form and deadline with the relevant office. Providing these records does not guarantee sanction.",
+      "ta": "அதிகாரப்பூர்வ இயக்குநரகப் பட்டியலில் இறந்தவரின் இறப்புச் சான்று, தகுதியான குடும்பத்தின் சமூக மற்றும் வருமானச் சான்றுகள், விண்ணப்பதாரரின் ஆதார் மற்றும் வங்கிப் புத்தகம் இடம்பெறுகின்றன. நடப்பு அசல்/நகல், படிவம் மற்றும் காலக்கெடுவை உள்ளூர் அலுவலகத்தில் உறுதி செய்யவும். ஆவணங்கள் அளிப்பது அனுமதியை உறுதி செய்யாது.",
+      "hi": "निदेशालय की आधिकारिक सूची में मृतक का मृत्यु प्रमाण, पात्र परिवार के समुदाय और आय प्रमाण, आवेदक का आधार और बैंक पासबुक हैं। स्थानीय कार्यालय में वर्तमान मूल/प्रति, फॉर्म व समयसीमा की पुष्टि करें। दस्तावेज देना स्वीकृति की गारंटी नहीं है।"
     },
     "preferredTopics": [
       "documents"
@@ -13373,6 +13376,216 @@ const JANMITRA_OFFICIAL_EVIDENCE = [
       "en": "Dhemaji district’s Orunodoi 3.0 page states that no income certificate is needed, and one undertaking is to be provided per household. Selection is through GP/VCDC/ULB. Do not add a generic income-certificate requirement; confirm the current local form and other required records.",
       "ta": "தேமாஜி மாவட்ட Orunodoi 3.0 பக்கத்தில் வருமானச் சான்று தேவையில்லை என்றும் ஒரு குடும்பத்திற்கு ஒரு உறுதிமொழி என்றும் குறிப்பிடப்பட்டுள்ளது. GP/VCDC/ULB வழியாக தேர்வு. பொதுவான வருமானச் சான்றை கட்டாயமாகச் சேர்க்க வேண்டாம்; நடப்பு உள்ளூர் படிவம் மற்றும் பிற பதிவுகளை உறுதி செய்யவும்.",
       "hi": "धेमाजी जिले के Orunodoi 3.0 पृष्ठ में आय प्रमाणपत्र आवश्यक नहीं बताया गया है और प्रति परिवार एक घोषणा है। चयन GP/VCDC/ULB के माध्यम से है। सामान्य आय प्रमाणपत्र की अनिवार्यता न जोड़ें; स्थानीय वर्तमान फॉर्म व अन्य दस्तावेज जाँचें।"
+    }
+  },
+  {
+    "scheme": "ayushman-bharat",
+    "id": "pmjay-bis-family-proof",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://sha.kerala.gov.in/wp-content/uploads/2023/06/GuidelinesonProcessofBeneficiaryIdentification_0.pdf#page=8",
+    "section": "NHA Beneficiary Identification Guidelines, section C, printed p7; general listed family route only",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "For the ordinary listed PM-JAY family route, the published beneficiary-identification guide asks for Aadhaar or a state-accepted government ID when Aadhaar is unavailable, plus a ration card or accepted family proof. The alternatives include a government-certified family-member list, RSBY card, PM letter or a state-specified record. Confirm the local accepted option; being on the beneficiary list must still be verified. This is not the separate 70+ Aadhaar-only e-KYC route or a hospital claim checklist.",
+      "ta": "சாதாரண PM-JAY பட்டியலில் உள்ள குடும்பத்துக்கு வெளியிடப்பட்ட அடையாளச் சரிபார்ப்புக் கையேடு ஆதார் அல்லது ஆதார் இல்லாதபோது மாநிலம் ஏற்கும் அரசு அடையாளச் சான்று, மற்றும் குடும்ப அட்டை அல்லது ஏற்கப்படும் குடும்பச் சான்றைக் கேட்கிறது. அரசு சான்றளித்த குடும்ப உறுப்பினர் பட்டியல், RSBY அட்டை, PM கடிதம் அல்லது மாநிலம் குறிப்பிட்ட பதிவு மாற்று வழிகள். உள்ளூரில் ஏற்கப்படும் சான்றையும் பயனாளிப் பட்டியலையும் உறுதி செய்யவும். இது தனி 70+ ஆதார் e-KYC வழியோ மருத்துவமனை கோரிக்கைப் பட்டியலோ அல்ல.",
+      "hi": "सामान्य सूचीबद्ध PM-JAY परिवार के पहचान निर्देश में आधार या आधार न होने पर राज्य-स्वीकृत सरकारी ID, तथा राशन कार्ड या वैकल्पिक परिवार प्रमाण शामिल हैं। सरकारी प्रमाणित सदस्य सूची, RSBY कार्ड, PM पत्र या राज्य द्वारा निर्धारित रिकॉर्ड विकल्प हैं। स्थानीय स्वीकृत प्रमाण और लाभार्थी सूची की पुष्टि करें। यह अलग 70+ आधार e-KYC मार्ग अथवा अस्पताल दावा सूची नहीं है।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "ka-yuva-nidhi",
+    "id": "ka-yn-bengaluru-rural-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://bangalorerural.nic.in/en/district-skill-development-office-2/",
+    "section": "Bengaluru Rural District Skill Development Office, Yuva Nidhi required documents; district scope",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Bengaluru Rural District Skill Development Office publishes this application list: Aadhaar, domicile or residence certificate, education certificates, annual income certificate, bank details, mobile number, passport-size photograph and signature. Treat the income certificate as a document listed by this district, not an independently verified income ceiling. For the applicable passing cohort, compare current Seva Sindhu instructions and the 2026 district note (SSLC/PUC, degree or diploma, bank details); confirm any differences.",
+      "ta": "பெங்களூரு ஊரக மாவட்ட திறன் மேம்பாட்டு அலுவலகத்தின் விண்ணப்பப் பட்டியல்: ஆதார், இருப்பிடம் அல்லது வசிப்பிடச் சான்று, கல்விச் சான்றுகள், ஆண்டு வருமானச் சான்று, வங்கி விவரங்கள், கைபேசி எண், கடவுச்சீட்டு அளவுப் படம் மற்றும் கையொப்பம். வருமானச் சான்று இந்த மாவட்டப் பட்டியலில் உள்ள ஆவணம்; தனியாக உறுதிப்படுத்தப்பட்ட வருமானத் தகுதி வரம்பு அல்ல. சம்பந்தப்பட்ட தேர்ச்சி ஆண்டுக்கு நடப்பு Seva Sindhu அறிவுறுத்தலையும் 2026 மாவட்டக் குறிப்பையும் (SSLC/PUC, பட்டம் அல்லது டிப்ளமோ, வங்கி விவரம்) ஒப்பிட்டு உறுதி செய்யவும்.",
+      "hi": "बेंगलुरु ग्रामीण जिला कौशल विकास कार्यालय की आवेदन सूची: आधार, निवास या अधिवास प्रमाण, शिक्षा प्रमाणपत्र, वार्षिक आय प्रमाणपत्र, बैंक विवरण, मोबाइल, पासपोर्ट आकार का फोटो और हस्ताक्षर। आय प्रमाणपत्र इस जिले की सूची का दस्तावेज है, स्वतंत्र रूप से सत्यापित आय पात्रता सीमा नहीं। लागू उत्तीर्ण वर्ष के लिए वर्तमान Seva Sindhu निर्देश और 2026 जिला नोट (SSLC/PUC, डिग्री या डिप्लोमा, बैंक विवरण) मिलाकर अंतर की पुष्टि करें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "ddu-gky",
+    "id": "ddu-gky-ncs-admission-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://ncs.gov.in/deenDayalGrameenScheme",
+    "section": "National Career Service, Documents to keep ready, updated 28 Sep 2026; conditional training admission list",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The official NCS DDU-GKY admission preparation list includes photo ID (Aadhaar or an alternative), age evidence such as birth or Class 10 certificate, passport-size photos, active mobile and bank/passbook details. Bring rural residence and applicable household evidence (eligible PDS card, MGNREGS work record or DAY-NRLM SHG membership, as relevant). Bring applicable caste/minority declaration, disability/UDID or other special-category evidence, job-role qualifications, and guardian consent if under 18. Confirm the centre’s additional form. These are alternatives and conditional items, not a demand for every certificate; verify the DDU-GKY 2.0 age-at-completion rule separately.",
+      "ta": "அரசின் NCS DDU-GKY சேர்க்கை ஆயத்தப் பட்டியலில் ஆதார் அல்லது வேறு புகைப்பட அடையாளம், பிறப்புச் சான்று அல்லது 10ஆம் வகுப்புச் சான்று போன்ற வயதுச் சான்று, கடவுச்சீட்டு அளவுப் படங்கள், செயல்படும் கைபேசி, வங்கி/வங்கிப் புத்தக விவரங்கள் உள்ளன. கிராமப்புற வசிப்பிடமும் பொருந்தும் குடும்பச் சான்றும் (தகுந்த PDS அட்டை, MGNREGS வேலைப் பதிவு அல்லது DAY-NRLM சுயஉதவிக் குழு உறுப்பினர் சான்று) தேவை. பொருந்தும் சமூக/சிறுபான்மை உறுதிமொழி, மாற்றுத்திறனாளி/UDID அல்லது சிறப்புப் பிரிவுச் சான்று, பணிப் பயிற்சிக்கான கல்வித் தகுதி, 18 வயதுக்குக் கீழ் பாதுகாவலர் ஒப்புதல் ஆகியவற்றை எடுத்துச் செல்லவும். மையத்தின் கூடுதல் படிவத்தை உறுதி செய்யவும். அனைத்துச் சான்றுகளும் அனைவருக்கும் கட்டாயமில்லை; DDU-GKY 2.0 பயிற்சி முடிவு வயது விதியைத் தனியே உறுதி செய்யவும்.",
+      "hi": "सरकारी NCS DDU-GKY प्रवेश तैयारी सूची में आधार या अन्य फोटो ID, जन्म या कक्षा 10 का आयु प्रमाण, पासपोर्ट आकार के फोटो, सक्रिय मोबाइल और बैंक/पासबुक विवरण हैं। ग्रामीण निवास और लागू परिवार प्रमाण (पात्र PDS कार्ड, MGNREGS कार्य रिकॉर्ड या DAY-NRLM SHG सदस्यता) लें। लागू जाति/अल्पसंख्यक घोषणा, दिव्यांगता/UDID या विशेष श्रेणी प्रमाण, कार्य-भूमिका की शैक्षिक योग्यता और 18 से कम आयु में अभिभावक सहमति लें। केंद्र का अतिरिक्त फॉर्म जाँचें। सभी प्रमाण सभी के लिए अनिवार्य नहीं हैं; DDU-GKY 2.0 की प्रशिक्षण समाप्ति आयु अलग से जाँचें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "pmjdy",
+    "id": "jdy-official-account-form",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.pmjdy.gov.in/files/forms/account-opening/English.pdf#page=1",
+    "section": "Ministry of Finance PMJDY website linked paper account-opening form; old specimen, fields only",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The official PMJDY paper account-opening form records applicant and address/contact details, DOB, identification fields, occupation/income and household information, signature or thumb impression and optional nomination details. It has a photograph box (system capture or recent photo within six months). This is an older specimen: use the bank’s current KYC and account form, not the old overdraft terms or a demand for every ID field. The existing no-OVD Small Account option remains separate.",
+      "ta": "அதிகாரப்பூர்வ PMJDY காகிதக் கணக்குத் தொடக்கப் படிவத்தில் விண்ணப்பதாரர், முகவரி/தொடர்பு, பிறந்த தேதி, அடையாள விவரம், தொழில்/வருமானம் மற்றும் குடும்பத் தகவல், கையொப்பம் அல்லது கைரேகை, விரும்பினால் நியமனதாரர் விவரம் உள்ளன. கணினியில் எடுக்கப்பட்ட அல்லது ஆறு மாதத்திற்குள் எடுத்த படம் இடம்பெறும். இது பழைய மாதிரிப் படிவம்; பழைய மிகைப்பற்று விதியையோ எல்லா அடையாளப் புலங்களையும் கட்டாயமாக்குவதையோ தவிர்த்து வங்கியின் நடப்பு KYC மற்றும் படிவத்தைக் கேட்கவும். அடையாள ஆவணம் இல்லாதவர்களின் Small Account வழி தனியானது.",
+      "hi": "आधिकारिक PMJDY कागजी खाता फॉर्म में आवेदक, पता/संपर्क, जन्मतिथि, पहचान विवरण, पेशा/आय व परिवार की जानकारी, हस्ताक्षर या अंगूठा और वैकल्पिक नामांकन हैं। फोटो सिस्टम से लिया जा सकता है या छह महीने के भीतर का हो। यह पुराना नमूना है; पुरानी ओवरड्राफ्ट शर्तें या हर पहचान फील्ड अनिवार्य न मानें, बैंक का वर्तमान KYC और फॉर्म लें। OVD न होने पर Small Account का अलग विकल्प है।"
+    }
+  },
+  {
+    "scheme": "employees-state-insurance",
+    "id": "esi-declaration-registration",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.esic.gov.in/attachments/actfile/ec890b0f0333e87d22533a0d22194370.pdf#page=8",
+    "section": "ESI General Regulations (as on 17 May 2023), regulations 11–15A, employer declaration/initial family registration",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "For initial ESIC registration, the employer obtains the employee declaration (Form 1) with correct employee and family details and photos, plus signature/thumb impression. If the employee already has an ESIC identity card, use the existing record. This is employer-led insurance registration, not a separate citizen cash-benefit application. Benefit-specific claims and later family changes require different records.",
+      "ta": "ஆரம்ப ESIC பதிவுக்கு பணியளிப்பவர் ஊழியர் உறுதிமொழிப் படிவம் 1, ஊழியர் மற்றும் குடும்பத்தினரின் சரியான விவரங்கள், படங்கள், கையொப்பம்/கைரேகையைப் பெறுகிறார். ஏற்கெனவே ESIC அடையாள அட்டை இருந்தால் அதே பதிவைப் பயன்படுத்தவும். இது பணியளிப்பவர் வழி காப்பீட்டுப் பதிவு; தனியான குடிமகன் பண உதவி விண்ணப்பம் அல்ல. தனிப்பட்ட பயன் கோரிக்கைகள் மற்றும் பின்னர் குடும்ப மாற்றங்களுக்கு வேறு பதிவுகள் தேவை.",
+      "hi": "प्रारंभिक ESIC पंजीकरण में नियोक्ता कर्मचारी का घोषणा फॉर्म 1, कर्मचारी व परिवार के सही विवरण व फोटो तथा हस्ताक्षर/अंगूठा लेता है। पहले से ESIC पहचान कार्ड हो तो मौजूदा रिकॉर्ड इस्तेमाल करें। यह नियोक्ता द्वारा बीमा पंजीकरण है, अलग नागरिक नकद लाभ आवेदन नहीं। लाभ दावे और बाद में परिवार बदलाव के अलग रिकॉर्ड होते हैं।"
+    }
+  },
+  {
+    "scheme": "employees-state-insurance",
+    "id": "esi-online-claims-no-routine-paper",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://esic.gov.in/attachments/circularfile/ce164df395c1bdc7016d0643b8ba26d1.pdf#page=1",
+    "section": "ESIC HQ 5 Nov 2024 cash-benefit claim circular; sickness and maternity online claims",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The ESIC headquarters circular directs branch offices not to routinely demand paper regulation certificates again for sickness and maternity cash-benefit claims submitted online. Staff may verify doubts with the issuing dispensary or office. Confirm required electronic benefit-specific records and bank details through the insured-person portal; do not delay urgent treatment or send records to JanMitra.",
+      "ta": "ESIC தலைமை அலுவலகச் சுற்றறிக்கை இணையத்தில் சமர்ப்பித்த நோய் மற்றும் மகப்பேறு பணப் பயன் கோரிக்கைகளுக்கு விதிமுறைச் சான்றுகளின் காகித நகல்களை மீண்டும் வழக்கமாகக் கேட்க வேண்டாம் என அறிவுறுத்துகிறது. சந்தேகமெனில் வழங்கிய மருந்தகம் அல்லது அலுவலகம் மூலம் உறுதி செய்யலாம். பயனுக்குரிய மின்னணுப் பதிவுகளையும் வங்கி விவரங்களையும் காப்பீடு பெற்றோர் போர்ட்டலில் உறுதி செய்யவும்; அவசர சிகிச்சையைத் தாமதிக்கவோ JanMitra-க்கு பதிவுகளை அனுப்பவோ வேண்டாம்.",
+      "hi": "ESIC मुख्यालय के परिपत्र के अनुसार ऑनलाइन जमा बीमारी और मातृत्व नकद लाभ दावों में नियम प्रमाणपत्रों की कागजी प्रतियाँ दोबारा नियमित रूप से न मांगें। संदेह पर जारी करने वाले चिकित्सालय/कार्यालय से पुष्टि हो सकती है। बीमित व्यक्ति पोर्टल पर लाभ-विशिष्ट इलेक्ट्रॉनिक रिकॉर्ड और बैंक विवरण जाँचें; आपात उपचार में देरी न करें और रिकॉर्ड JanMitra को न भेजें।"
+    }
+  },
+  {
+    "scheme": "scholarship-nsp",
+    "id": "nsp-haryana-pms-2025-docs",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://scholarships.gov.in/public/FAQ/FAQs_3099.pdf#page=1",
+    "section": "NSP Haryana PMS-SC/OBC onboarding FAQ, AY 2025–26, Q8; not a universal NSP list",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "An official NSP FAQ for Haryana PMS-SC/OBC onboarding in academic year 2025–26 lists Family ID (PPP), domicile, Aadhaar, income and caste certificates, Class 10 and latest marksheets, and institution-nodal-officer-verified fee structure. This is an example for the named Haryana scholarships and past cycle only; do not require Haryana PPP or category documents for unrelated NSP awards. Check the selected scheme’s current AY 2026–27 requirements.",
+      "ta": "2025–26 கல்வியாண்டுக்கான ஹரியானா PMS-SC/OBC திட்டங்களை NSP-ல் சேர்ப்பது பற்றிய அதிகாரப்பூர்வ FAQ-ல் குடும்ப எண் PPP, இருப்பிடச் சான்று, ஆதார், வருமானம் மற்றும் சமூகச் சான்றுகள், 10ஆம் வகுப்பு மற்றும் கடைசி மதிப்பெண் பட்டியல், நிறுவனப் பொறுப்பு அலுவலர் உறுதி செய்த கட்டண விவரம் உள்ளன. இது அந்த ஹரியானா திட்டங்களின் கடந்த கல்வியாண்டு உதாரணம் மட்டுமே; பிற NSP உதவித்தொகைகளுக்கு PPP அல்லது சமூகச் சான்றைக் கட்டாயமாக்க வேண்டாம். தேர்ந்தெடுத்த திட்டத்தின் 2026–27 தேவையை உறுதி செய்யவும்.",
+      "hi": "शैक्षणिक वर्ष 2025–26 के हरियाणा PMS-SC/OBC को NSP पर जोड़ने की आधिकारिक FAQ में परिवार ID PPP, अधिवास, आधार, आय और जाति प्रमाण, दसवीं व अंतिम परीक्षा की अंकतालिका, और संस्थान नोडल अधिकारी से सत्यापित शुल्क विवरण हैं। यह नामित हरियाणा छात्रवृत्तियों के पिछले वर्ष का उदाहरण मात्र है; अन्य NSP पुरस्कारों पर PPP या श्रेणी प्रमाण अनिवार्य न करें। चुनी योजना की 2026–27 की वर्तमान सूची देखें।"
+    }
+  },
+  {
+    "scheme": "ka-yuva-nidhi",
+    "id": "ka-yn-kannada-2026-notice",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://cdn.s3waas.gov.in/s36bc24fc1ab650b25b4114e93a98f1eba/uploads/2026/06/17804733636085.pdf#page=1",
+    "section": "Kannada Yuvanidhi notice uploaded June 2026, Required documents section",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The Kannada application notice gives degree, postgraduate or diploma certificate or registration number; SSLC/PUC and other marks cards documenting six years of Karnataka study; Aadhaar, Aadhaar-seeded bank account, Aadhaar-linked phone and email. It also lists caste, income and residence records under other documents; confirm applicability rather than imposing an income ceiling. The notice describes a monthly online employment-status declaration separately from the initial document list.",
+      "ta": "2026 கன்னட விண்ணப்ப அறிவிப்பில் பட்டம், முதுகலை அல்லது டிப்ளமோ சான்று அல்லது பதிவு எண்; கர்நாடகத்தில் ஆறு ஆண்டுகள் படித்ததற்கான SSLC/PUC மற்றும் பிற மதிப்பெண் பட்டியல்கள்; ஆதார், ஆதார் இணைத்த வங்கிக் கணக்கு, ஆதார் இணைத்த கைபேசி, மின்னஞ்சல் உள்ளன. பிற ஆவணங்களில் சமூக, வருமான, வசிப்பிடச் சான்றுகள் உள்ளன; பொருந்துவதை உறுதி செய்யவும், வருமான உச்சவரம்பாகக் கருத வேண்டாம். மாதாந்திர வேலை நிலை இணையவழிச் சுய உறுதிமொழி ஆரம்ப ஆவணப் பட்டியலிலிருந்து தனியானது.",
+      "hi": "कन्नड़ आवेदन सूचना में डिग्री, स्नातकोत्तर या डिप्लोमा प्रमाणपत्र अथवा पंजीकरण संख्या; कर्नाटक में छह वर्ष की पढ़ाई के SSLC/PUC और अन्य अंकपत्र; आधार, आधार-सीडेड बैंक खाता, आधार-लिंक मोबाइल और ईमेल हैं। अन्य दस्तावेजों में जाति, आय और निवास प्रमाण भी हैं; लागू प्रमाण की पुष्टि करें, आय सीमा न मानें। मासिक ऑनलाइन रोजगार-स्थिति घोषणा प्रारंभिक दस्तावेजों से अलग है।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "mudra",
+    "id": "pmmy-union-shishu-checklist",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.unionbankofindia.bank.in/pdf/mudra-shishu-loan-application-form-bilingual-hindi.pdf#page=4",
+    "section": "Union Bank of India PMMY Shishu form, published checklist p4 only",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "Union Bank’s Shishu application checklist lists self-attested identity proof; accepted residence evidence such as a recent utility bill, voter card, passport, Aadhaar or attested bank record; two photographs taken within six months; item or machine quotation and supplier details; applicable business address, registration or licence proof; and category proof where applicable. Confirm the current Shishu form with this bank. Do not transfer the list automatically to Kishore, Tarun or Tarun Plus.",
+      "ta": "Union Bank சிசு கடன் விண்ணப்பப் பட்டியலில் சுய சான்றிட்ட அடையாளம்; அண்மைய பயன்பாட்டுக் கட்டண ரசீது, வாக்காளர் அட்டை, கடவுச்சீட்டு, ஆதார் அல்லது வங்கி உறுதி செய்த பதிவு போன்ற ஏற்கப்படும் வசிப்பிடச் சான்று; ஆறு மாதத்திற்குள் எடுத்த இரண்டு படங்கள்; பொருள் அல்லது இயந்திர விலைப்புள்ளி மற்றும் விற்பனையாளர் விவரம்; பொருந்தும் தொழில் முகவரி, பதிவு அல்லது உரிமச் சான்று, சமூகப் பிரிவுச் சான்று உள்ளன. இந்த வங்கியின் நடப்பு சிசு படிவத்தை உறுதி செய்யவும்; கிஷோர், தருண் அல்லது தருண் பிளஸ் திட்டங்களுக்கு அப்படியே பயன்படுத்த வேண்டாம்.",
+      "hi": "यूनियन बैंक के शिशु आवेदन में स्व-प्रमाणित पहचान; हाल का उपयोगिता बिल, वोटर कार्ड, पासपोर्ट, आधार या बैंक-प्रमाणित रिकॉर्ड जैसे स्वीकार्य निवास प्रमाण; छह महीने के भीतर के दो फोटो; मशीन या सामान का कोटेशन व आपूर्तिकर्ता विवरण; लागू व्यवसाय पता, पंजीकरण या लाइसेंस और श्रेणी प्रमाण हैं। इस बैंक से वर्तमान शिशु फॉर्म जाँचें। इसे किशोर, तरुण या तरुण प्लस पर स्वतः लागू न करें।"
+    },
+    "preferredTopics": [
+      "documents"
+    ]
+  },
+  {
+    "scheme": "magalir-urimai",
+    "id": "kmut-tambaram-2023-camp-checklist",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://www.tnurbantree.tn.gov.in/tambaram/wp-content/uploads/sites/19/2023/07/PR-No.52-Kalaignar-Magalir-Urimai-Thittam-Press-Release-19.07.2023.pdf#page=1",
+    "section": "Tambaram City Municipal Corporation press release 19 July 2023, historic camp verification list",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The July 2023 Tambaram camp notice asked applicants to bring Aadhaar, family card, electricity bill receipt and bank passbook; it specifically said not to obtain separate revenue income or land certificates for that application. That camp is over. Confirm the current camp’s instructions and accepted identity alternatives; this historical list is not a statewide requirement today.",
+      "ta": "2023 ஜூலை தாம்பரம் முகாம் அறிவிப்பில் ஆதார், குடும்ப அட்டை, மின் கட்டண ரசீது, வங்கிப் புத்தகம் எடுத்துவரக் கூறப்பட்டது; அந்த விண்ணப்பத்துக்கு தனியாக வருவாய்த் துறை வருமானச் சான்று அல்லது நில ஆவணம் பெறத் தேவையில்லை என்றும் கூறியது. அந்த முகாம் முடிந்தது. நடப்பு முகாம் அறிவுறுத்தல்கள் மற்றும் அடையாள மாற்று வழிகளை உறுதி செய்யவும்; இது இன்றைய மாநில அளவிலான கட்டாயப் பட்டியல் அல்ல.",
+      "hi": "जुलाई 2023 तांबरम शिविर सूचना में आधार, परिवार कार्ड, बिजली बिल रसीद और बैंक पासबुक लाने को कहा गया था; उस आवेदन के लिए अलग राजस्व आय या भूमि प्रमाणपत्र लेने की जरूरत नहीं बताई गई। वह शिविर समाप्त है। वर्तमान शिविर निर्देश व पहचान विकल्प देखें; पुरानी सूची आज की राज्यव्यापी अनिवार्यता नहीं है।"
+    }
+  },
+  {
+    "scheme": "tn-muthulakshmi-maternity",
+    "id": "picme-registration-address-alternatives",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://gccapp.chennaicorporation.gov.in/birth_death_tn/images/PICME_FAQ.pdf#page=2",
+    "section": "Greater Chennai Corporation PICME FAQ pp2–4, older registration and maternity claim guidance",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The older official PICME FAQ distinguishes pregnancy registration (address proof and Aadhaar are not compulsory according to that FAQ) from applying for maternity benefit. For the payment claim its address-proof options include a photo bank passbook, voter ID, ration card, passport, driving licence, MGNREGS job card, CMCHIS card or another government photo ID. Confirm the present claim/instalment rules and Aadhaar alternatives with the nurse; do not delay antenatal registration or urgent care for paperwork.",
+      "ta": "பழைய அதிகாரப்பூர்வ PICME FAQ கர்ப்பப் பதிவையும் மகப்பேறு உதவி விண்ணப்பத்தையும் வேறுபடுத்துகிறது; அதன்படி கர்ப்பப் பதிவுக்கு முகவரிச் சான்றும் ஆதாரும் கட்டாயமில்லை. உதவித்தொகை கோரிக்கைக்கு புகைப்பட வங்கிப் புத்தகம், வாக்காளர் அட்டை, குடும்ப அட்டை, கடவுச்சீட்டு, ஓட்டுநர் உரிமம், MGNREGS வேலை அட்டை, CMCHIS அட்டை அல்லது வேறு அரசு புகைப்பட அடையாளம் ஆகியவை முகவரிச் சான்று விருப்பங்கள். தற்போதைய கோரிக்கை/தவணை விதிகள் மற்றும் ஆதார் மாற்று வழிகளை செவிலியரிடம் உறுதி செய்யவும்; கர்ப்பப் பதிவையோ அவசர சிகிச்சையையோ தாமதிக்க வேண்டாம்.",
+      "hi": "पुरानी सरकारी PICME FAQ गर्भावस्था पंजीकरण (उस FAQ के अनुसार पता प्रमाण और आधार अनिवार्य नहीं) को मातृत्व भुगतान आवेदन से अलग करती है। भुगतान हेतु पता प्रमाण के विकल्प फोटो बैंक पासबुक, वोटर ID, राशन कार्ड, पासपोर्ट, ड्राइविंग लाइसेंस, MGNREGS जॉब कार्ड, CMCHIS कार्ड या अन्य सरकारी फोटो ID हैं। नर्स से वर्तमान दावा/किस्त और आधार विकल्प पूछें; गर्भावस्था पंजीकरण या जरूरी उपचार में देरी न करें।"
+    }
+  },
+  {
+    "scheme": "tn-career-study-circle",
+    "id": "tn-vle-optional-id-fields",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://tamilnaducareerservices.tn.gov.in/Registration/vle_candidate_register",
+    "section": "Official virtual learning candidate registration form, identity details",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "The virtual-learning candidate registration form explicitly labels Aadhaar number, ration card number and employment registration number as optional. Personal/contact, educational and account fields are separate. Apply only through the government form and ask the district study circle about any additional batch-specific admission records; do not turn the optional ID fields into required uploads.",
+      "ta": "மெய்நிகர் கற்றல் விண்ணப்பப் படிவத்தில் ஆதார் எண், குடும்ப அட்டை எண் மற்றும் வேலைவாய்ப்பு பதிவு எண் விருப்பப் புலங்கள் எனத் தெளிவாகக் குறிப்பிடப்பட்டுள்ளன. தனிப்பட்ட/தொடர்பு, கல்வி மற்றும் கணக்கு விவரங்கள் தனியானவை. அரசுப் படிவத்தில் மட்டும் பதிவு செய்யவும்; பயிற்சித் தொகுதிக்கான கூடுதல் ஆவணத்தை மாவட்டப் பயிற்சி மையத்தில் உறுதி செய்யவும். விருப்பப் புலங்களைக் கட்டாயப் பதிவேற்றமாக மாற்ற வேண்டாம்.",
+      "hi": "वर्चुअल लर्निंग अभ्यर्थी फॉर्म में आधार नंबर, राशन कार्ड नंबर और रोजगार पंजीकरण संख्या स्पष्ट रूप से वैकल्पिक हैं। व्यक्तिगत/संपर्क, शिक्षा और खाता फील्ड अलग हैं। केवल सरकारी फॉर्म में पंजीकरण करें; बैच-विशिष्ट अतिरिक्त प्रमाण जिला अध्ययन केंद्र से पूछें। वैकल्पिक ID को अनिवार्य अपलोड न बनाएं।"
+    }
+  },
+  {
+    "scheme": "pmkvy",
+    "id": "pmkvy-ncs-role-document-list",
+    "topics": [
+      "documents"
+    ],
+    "url": "https://ncs.gov.in/pmKaushalYojna",
+    "section": "National Career Service PMKVY 4.0 documents to keep ready, 28 Sep 2026",
+    "checked": "2026-12-31",
+    "summary": {
+      "en": "NCS lists Aadhaar (with approved special-project exceptions), active mobile, photo and date-of-birth proof if Aadhaar lacks it; job-role education and applicable licence, qualification or fitness records; bank details for payable candidate support; applicable category or disability certificate; and work proof, employer certificate, declaration or samples only for RPL. Confirm the selected course’s requirements; these are not all mandatory for every candidate.",
+      "ta": "NCS பட்டியலில் ஆதார் (அங்கீகரிக்கப்பட்ட சிறப்புத் திட்ட விலக்கு இருந்தால் அதன்படி), கைபேசி, படம், ஆதாரில் பிறந்த தேதி இல்லை என்றால் வயதுச் சான்று; பணிப் பயிற்சிக்கான கல்வி, பொருந்தும் உரிமம்/தகுதி/உடற்தகுதிச் சான்று; வழங்கப்படும் உதவிக்கான வங்கி விவரம்; பொருந்தும் சமூக/மாற்றுத்திறனாளிச் சான்று; RPL வழிக்கு மட்டும் வேலைச் சான்று, பணியளிப்பவர் சான்று, உறுதிமொழி அல்லது வேலை மாதிரிகள் உள்ளன. தேர்ந்தெடுத்த பாடத்தின் தேவையை உறுதி செய்யவும்; அனைத்தும் அனைவருக்கும் கட்டாயமில்லை.",
+      "hi": "NCS में आधार (स्वीकृत विशेष परियोजना छूट सहित), सक्रिय मोबाइल, फोटो, आधार में जन्मतिथि न होने पर प्रमाण; कार्य-भूमिका की शिक्षा व लागू लाइसेंस/योग्यता/फिटनेस; देय अभ्यर्थी सहायता के लिए बैंक विवरण; लागू श्रेणी/दिव्यांगता प्रमाण; केवल RPL हेतु कार्य प्रमाण, नियोक्ता पत्र, घोषणा या नमूने हैं। चयनित पाठ्यक्रम की जरूरत जाँचें; ये सभी के लिए अनिवार्य नहीं हैं।"
     }
   }
 ];

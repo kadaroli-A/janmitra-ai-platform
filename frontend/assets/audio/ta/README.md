@@ -49,3 +49,11 @@ Fifth screening batch: seven Tamil prompts for registered worker maternity,
 construction family pension and natural-death/funeral claims. Generated with
 the same pinned Piper model and two speakers under the attribution above;
 all 14 unique clips decoded and non-silent. No paid calls or applicant data.
+
+Dec 31 document guidance: 49 new Tamil recordings cover the exact confidence
+notices, scheme-specific referral contacts and new reviewed document passages.
+Generated locally with the pinned Google Tamil medium Piper model noted above,
+speaker 1 for default/A and speaker 2 for B, length scale 1.05; no applicant
+data or metered calls. The document read-aloud uses the matching device voice
+for uncovered text, and explicitly signals unavailable narration on a device
+without a Tamil voice. The fallback never substitutes an unrelated document.

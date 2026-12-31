@@ -295,11 +295,12 @@ function speakText(text, lang, onComplete = null) {
 // Read individual guide items in order, so bundled Tamil clips work even
 // when the browser does not have a matching synthetic voice. Stop cancels
 // the current item without advancing to the rest of the queue.
-function speakGuideSequence(items, lang) {
+function speakGuideSequence(items, lang, onComplete = null) {
     const queue = items.filter(text => typeof text === 'string' && text.trim());
     let index = 0;
     const next = () => {
         if (index < queue.length) speakText(queue[index++], lang, next);
+        else onComplete?.();
     };
     next();
 }
@@ -1268,12 +1269,14 @@ function makeDocumentChecklist(docs, scheme, lang, verified, variant) {
     list.className = 'document-review-list';
     const notice = document.createElement('p');
     notice.className = 'guide-helper';
-    notice.textContent = verified ? copy.review : copy.unknown;
+    notice.textContent = verified ? copy.review : '';
     const evidence=document.createElement('p');
     evidence.className='guide-helper document-evidence';
     const guide=SCHEME_GUIDES[scheme.id];
     evidence.textContent=documentEvidenceText(variant==='senior'?guide?.variants?.seniorPmjay:guide,lang);
-    wrapper.append(evidence,notice);
+    wrapper.append(evidence); if(verified)wrapper.append(notice);
+    const activeGuide=variant==='senior'?guide?.variants?.seniorPmjay:guide;
+    const helpLink=makeDocumentHelpLink(activeGuide,lang); if(helpLink)wrapper.append(helpLink);
     const key = scheme.id + ':' + lang + ':' + variant;
     if (!guideReview.has(key)) guideReview.set(key, new Set());
     const reviewed = guideReview.get(key);
@@ -1307,7 +1310,7 @@ function makeDocumentChecklist(docs, scheme, lang, verified, variant) {
     }
     if (verified) { refresh(); wrapper.append(progress, progressBar); }
     wrapper.appendChild(guideAudioButton(audioCopy.documents, audioCopy.documents,
-        'document-listen-all', () => speakGuideSequence(docs, lang)));
+        'document-listen-all', () => speakDocumentGuidance([...documentNoticeParts(activeGuide,lang),...docs], lang)));
     wrapper.appendChild(list);
     return wrapper;
 }
@@ -1593,6 +1596,14 @@ function makeJanMitraIllustration(scheme, lang, asset) {
     return fragment;
 }
 
+function makeDocumentHelpLink(guide,lang) {
+    const help=documentSupportLink(guide,lang);
+    if(!help)return null;
+    const link=document.createElement('a');
+    link.className='document-official-source document-centre-link';
+    link.href=help.url;link.textContent=help.label;link.target='_blank';link.rel='noopener noreferrer';
+    return link;
+}
 function makeDocumentSource(guide, lang) {
     const url=safePublicUrl(guide?.documentsSourceUrl)||safePublicUrl(guide?.sourceUrl);
     if (!url) return null;
@@ -1693,6 +1704,7 @@ function makeCatalogCard(scheme, lang, note, url = scheme.officialUrl) {
                 heading.textContent=title+' · '+(scheme.name[lang]||scheme.name.en);
                 const evidence=document.createElement('p'); evidence.className='guide-helper document-evidence';
                 evidence.textContent=documentEvidenceText(guide,lang); heading.after(evidence);
+                const help=makeDocumentHelpLink(guide,lang);if(help)evidence.after(help);
             }
             if (tag === 'ol') { const video = makeApplicationVideo(scheme, guide, lang); if (video) detail.appendChild(video); }
         }
@@ -2815,7 +2827,7 @@ function renderGuideContent(scheme, result, profile, lang) {
     listening.classList.add('application-listen-all');
     listening.onclick = () => speakGuideSequence(apply, lang);
     const docContainer = document.getElementById('guide-doc-list');
-    docContainer.replaceChildren(makeDocumentChecklist(docs, scheme, lang, Array.isArray(data?.documents?.[lang]) && !!data.documents[lang].length, senior ? 'senior' : 'base'));
+    docContainer.replaceChildren(makeDocumentChecklist(docs, scheme, lang, documentReviewable(data,lang), senior ? 'senior' : 'base'));
     const docSource = makeDocumentSource(data, lang);
     const docTitle=document.createElement('h3');
     docTitle.className='guide-stage-heading'; docTitle.textContent=copy.documents+' · '+(scheme.name[lang]||scheme.name.en);
@@ -2936,9 +2948,20 @@ function addChatbotMessage(text, sender, readAloud = true, grounded = null) {
     if (sender === 'bot' && readAloud) readGroundedReply(text,currentLang,grounded);
 }
 
+// Use the exact bundled Tamil notice and every available document clip.
+ // If a device lacks a Tamil voice and an item has no recording, say so visually
+ // after the available sequence rather than substituting a different document.
+function speakDocumentGuidance(items,lang){
+    if(lang==='ta'&&!findVoiceForLang(lang)){
+        const available=items.filter(item=>typeof TAMIL_PROMPT_AUDIO!=='undefined'&&TAMIL_PROMPT_AUDIO[item.trim()]);
+        if(available.length){speakGuideSequence(available,lang,()=>{if(available.length!==items.length)showPlaybackStatus('noVoice',lang);});return;}
+    }
+    speakGuideSequence(items,lang);
+}
 function readGroundedReply(text,lang,grounded) {
     // On devices without Tamil TTS, use the existing scheme-specific recordings
     // for verified documents/steps rather than reading an unrelated prompt.
+    if(grounded?.documentAudio && grounded.audioItems?.length){speakDocumentGuidance(grounded.audioItems,lang);return;}
     if(lang==='ta'&&!findVoiceForLang(lang)&&grounded?.audioItems?.length &&
         grounded.audioItems.every(item=>typeof TAMIL_PROMPT_AUDIO!=='undefined'&&TAMIL_PROMPT_AUDIO[item.trim()])) {
         speakGuideSequence(grounded.audioItems,lang);

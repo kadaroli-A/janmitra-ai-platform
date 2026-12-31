@@ -120,7 +120,7 @@ test('published document requirements are distinct, sources are visible, and par
     assert.match(lists[5],/APAAR ID/);
     assert.match(h.ask('NATS documents to be eligible?'),/APAAR ID/);
     assert.equal(h.data().documentSource,'https://nats.education.gov.in/student_register.php');
-    assert.match(h.ask('Vetri Laptop documents'),/complete current government checklist is not confirmed/);
+    assert.match(h.ask('Vetri Laptop documents'),/could not verify a separate official document checklist/);
     assert.match(h.read('SCHEME_GUIDES["tn-bc-ug-free"].documents.en.join(" ")'),/no income or first-graduate/);
     assert.match(h.read('SCHEME_GUIDES["tn-bc-polytechnic-free"].documents.en.join(" ")'),/₹2.5 lakh/);
 });

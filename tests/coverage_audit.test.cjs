@@ -4,6 +4,7 @@ test('offline coverage audit counts unique scheme records and distinguishes actu
   assert.equal(a.catalogSchemes,174);assert.equal(new Set(a.rows.map(r=>r.id)).size,a.catalogSchemes);
   assert.equal(a.personalizedScreening+a.discoveryOnly,a.catalogSchemes);
   assert.equal(a.publishedDocuments+a.partialDocuments+a.unverifiedDocuments,a.catalogSchemes);
+  assert.equal(a.routeScopedDocuments,19);assert.equal(a.someRecordsOnly,30);assert.equal(a.providerGuidanceOnly,9);
   assert.equal(a.schemesWithEvidence,a.catalogSchemes);assert.equal(a.rows.reduce((n,r)=>n+r.sourcePassages,0),a.knowledgeBasePassages);
   assert.ok(a.rows.every(r=>r.sourceUrls.length>0&&r.sourceUrls.every(u=>u.startsWith('https://'))));
   for(const id of ['tn-free-laptop','tn-innuyir-kaappom-48'])assert.equal(a.rows.find(r=>r.id===id).screenable,false);

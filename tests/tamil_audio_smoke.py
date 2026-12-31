@@ -60,10 +60,10 @@ with sync_playwright() as p:
     page.locator("#guide-stage-nav button").nth(1).tap()
     page.locator("#guide-doc-list .document-item-listen").first.tap()
     page.wait_for_function("currentAudio?.src.includes('/docs-vetri-laptop-1.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
-    assert not page.locator("#guide-doc-list input[type=checkbox]").first.is_checked()
+    assert page.locator("#guide-doc-list input[type=checkbox]").count() == 0
     page.locator("#speech-stop").tap()
     page.locator("#guide-doc-list .document-listen-all").tap()
-    page.wait_for_function("currentAudio?.src.includes('/docs-vetri-laptop-1.mp3') && currentAudio.currentTime > 0.15",timeout=15000)
+    page.wait_for_function("currentAudio?.src.includes('/document-guidance-') && currentAudio.currentTime > 0.15",timeout=15000)
     page.locator("#speech-stop").tap()
     page.locator("#guide-stage-nav button").nth(2).tap()
     page.locator("#guide-how-to-apply-content .application-listen-all").tap()

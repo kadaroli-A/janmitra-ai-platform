@@ -113,14 +113,12 @@ with sync_playwright() as p:
     assert not page.locator('#guide-docs').is_visible()
     page.locator('#guide-stage-actions .guide-stage-next').click()
     assert page.locator('#guide-docs').is_visible() and not page.locator('#guide-eligibility').is_visible()
-    checkbox = page.locator("#guide-doc-list input[type=checkbox]").first
-    checkbox.check()
-    assert "1 /" in page.locator("#guide-doc-list .checklist-progress").inner_text()
-    assert page.locator('#guide-doc-list progress').evaluate('(el) => el.value') == 1
+    assert page.locator("#guide-doc-list input[type=checkbox]").count() == 0
+    assert page.locator("#guide-doc-list .document-evidence").inner_text().strip()
     page.locator('#guide-stage-actions .guide-stage-next').click()
     assert page.locator('#guide-how-to-apply').is_visible() and not page.locator('#guide-docs').is_visible()
     page.locator('#guide-stage-actions .guide-stage-previous').click()
-    assert checkbox.is_checked()
+    assert page.locator("#guide-doc-list input[type=checkbox]").count() == 0
     page.locator('#guide-stage-nav button').nth(2).click()
     assert page.locator("#guide-how-to-apply-content .application-step-listen").count()
     laptop_url = page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href")
@@ -130,9 +128,18 @@ with sync_playwright() as p:
     assert "மகளிர் உரிமைத் தொகை" in page.locator("#page5-title").inner_text()
     assert page.locator("#guide-how-to-apply-content .scheme-website-link").get_attribute("href") != laptop_url
     page.locator('#guide-stage-nav button').nth(1).click()
-    assert page.locator("#guide-doc-list input[type=checkbox]").first.is_checked() is False
+    checkbox = page.locator("#guide-doc-list input[type=checkbox]").first
+    assert checkbox.is_checked() is False
+    checkbox.check()
+    assert "1 /" in page.locator("#guide-doc-list .checklist-progress").inner_text()
+    assert page.locator("#guide-doc-list progress").evaluate("(el) => el.value") == 1
     page.locator(".guide-tab-disclosure summary").click()
     page.locator("#guide-scheme-selector button",has_text="வெற்றி மடிக்கணினி").click()
+    page.locator("#guide-stage-nav button").nth(1).click()
+    assert page.locator("#guide-doc-list input[type=checkbox]").count() == 0
+    if not page.locator("#guide-scheme-selector button",has_text="கலைஞர் மகளிர்").is_visible():
+        page.locator(".guide-tab-disclosure summary").click()
+    page.locator("#guide-scheme-selector button",has_text="கலைஞர் மகளிர்").click()
     page.locator("#guide-stage-nav button").nth(1).click()
     assert page.locator("#guide-doc-list input[type=checkbox]").first.is_checked()
     page.screenshot(path="/tmp/jan-guide-desktop.png",full_page=True)

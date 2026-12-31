@@ -136,15 +136,30 @@ function parseFollowUpAnswer(key,text,control) {
     }
     return null;
 }
-function documentEvidenceText(guide,lang) {
-    const published=guide?.documentEvidence==='published';
+function documentNoticeParts(guide,lang) {
+    const state=guide?.documentsListState;
+    const kind=guide?.documentsServiceOnly?'service':state==='no-separate-list'?'none':state==='route-published'?'route':guide?.documentEvidence==='published'?'published':'partial';
     const copy={
-        en:published?'Published government checklist; confirm local/current instructions before submitting.':'Scheme-specific preparation guidance. A complete current government checklist is not confirmed; check the source before submitting.',
-        ta:published?'அரசு வெளியிட்ட ஆவணப் பட்டியல்; சமர்ப்பிப்பதற்கு முன் நடப்பு மாவட்ட வழிமுறைகளை உறுதி செய்யுங்கள்.':'இந்தத் திட்டத்திற்கான ஆவண வழிகாட்டி. முழுமையான நடப்பு அரசு ஆவணப் பட்டியல் உறுதி செய்யப்படவில்லை; சமர்ப்பிப்பதற்கு முன் ஆதாரத்தைப் பாருங்கள்.',
-        hi:published?'सरकार की प्रकाशित दस्तावेज़ सूची; जमा करने से पहले वर्तमान स्थानीय निर्देश जाँचें।':'इस योजना के लिए तैयारी मार्गदर्शन। पूर्ण वर्तमान सरकारी सूची पुष्ट नहीं है; आवेदन से पहले स्रोत जाँचें।'
+        published:{en:'Published official checklist; confirm current local instructions before applying.',ta:'அதிகாரப்பூர்வ ஆவணப் பட்டியல் வெளியிடப்பட்டுள்ளது. விண்ணப்பிக்கும் முன் நடப்பு உள்ளூர் வழிமுறைகளை உறுதி செய்யவும்.',hi:'आधिकारिक दस्तावेज़ सूची प्रकाशित है। आवेदन से पहले वर्तमान स्थानीय निर्देश जाँचें।'},
+        route:{en:'Published checklist for the named application route. Other institutions, lenders, regions or stages may require different documents. Verify current requirements on the official website.',ta:'குறிப்பிடப்பட்ட விண்ணப்ப வழிக்கான ஆவணப் பட்டியல் வெளியிடப்பட்டுள்ளது. மற்ற நிறுவனம், வங்கி, மாவட்டம் அல்லது கட்டத்துக்கு ஆவணங்கள் மாறலாம். நடப்பு தேவையை அதிகாரப்பூர்வ இணையதளத்தில் உறுதி செய்யவும்.',hi:'बताए गए आवेदन मार्ग की प्रकाशित सूची है। दूसरे संस्थान, बैंक, जिले या चरण में दस्तावेज़ अलग हो सकते हैं। आधिकारिक वेबसाइट पर वर्तमान आवश्यकता जाँचें।'},
+        partial:{en:'These are the documents or preparation details we could verify. Additional documents may be required. Check the official scheme website before applying.',ta:'கீழே உள்ள ஆவணங்கள் அல்லது ஆயத்த விவரங்களை உறுதி செய்ய முடிந்தது. கூடுதல் ஆவணங்கள் தேவைப்படலாம். விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ இணையதளத்தில் பார்க்கவும்.',hi:'ये वे दस्तावेज़ या तैयारी विवरण हैं जिनकी पुष्टि हुई। अतिरिक्त दस्तावेज़ लग सकते हैं। आवेदन से पहले आधिकारिक योजना वेबसाइट देखें।'},
+        none:{en:'We could not verify a separate official document checklist for this scheme. Check the official scheme website or contact the concerned office for guidance.',ta:'இந்தத் திட்டத்திற்கான தனி அதிகாரப்பூர்வ ஆவணப் பட்டியலை உறுதி செய்ய முடியவில்லை. மேலும் விவரங்களுக்கு அதிகாரப்பூர்வ இணையதளத்தைப் பார்க்கவும் அல்லது சம்பந்தப்பட்ட அலுவலகத்தை அணுகவும்.',hi:'इस योजना की अलग आधिकारिक दस्तावेज़ सूची की पुष्टि नहीं हो सकी। मार्गदर्शन के लिए आधिकारिक वेबसाइट देखें या संबंधित कार्यालय से संपर्क करें।'},
+        service:{en:'Follow the service-specific guidance below; do not treat it as a grant application checklist.',ta:'கீழே உள்ள சேவைக்குரிய வழிகாட்டுதலைப் பின்பற்றுங்கள். இதை உதவித்தொகை விண்ணப்ப ஆவணப் பட்டியலாகக் கருத வேண்டாம்.',hi:'नीचे संबंधित सेवा के निर्देश मानें। इसे अनुदान आवेदन की दस्तावेज़ सूची न समझें।'}
     };
+    return [copy[kind][lang]||copy[kind].en,guide?.documentsHelp?.[lang]||guide?.documentsHelp?.en].filter(Boolean);
+}
+function documentEvidenceText(guide,lang) {
     const label={en:"Source checked",ta:"ஆதாரம் சரிபார்த்த நாள்",hi:"स्रोत जाँच तिथि"}[lang]||"Source checked";
-    return (copy[lang]||copy.en)+(guide?.documentsChecked?" "+label+": "+guide.documentsChecked+".":"")+(guide?.documentsSourceSection?" "+guide.documentsSourceSection+".":"");
+    return documentNoticeParts(guide,lang).join(' ')+(guide?.documentsChecked?" "+label+": "+guide.documentsChecked+".":"")+(guide?.documentsSourceSection?" "+guide.documentsSourceSection+".":"");
+}
+function documentReviewable(guide,lang) {
+    return !!guide?.documents?.[lang]?.length && guide.documentsListState!=='no-separate-list' && !guide.documentsServiceOnly;
+}
+function documentSupportLink(guide,lang){
+    const url=safePublicUrl(guide?.documentsServiceCentreUrl);
+    if(!url)return null;
+    const labels=guide.documentsServiceCentreType==='esevai'?{en:'Find an official e-Sevai centre',ta:'அரசு இ-சேவை மையத்தைக் கண்டறிய',hi:'सरकारी ई-सेवा केंद्र खोजें'}:{en:'Find a participating CSC (confirm service first)',ta:'பங்கேற்கும் CSC மையத்தைக் கண்டறிய (சேவையை உறுதி செய்யவும்)',hi:'भाग लेने वाला CSC खोजें (सेवा पहले जाँचें)'};
+    return {label:labels[lang]||labels.en,url};
 }
 function schemeGuideFacts(scheme,result,lang) {
     const base=typeof SCHEME_GUIDES==='undefined'?null:SCHEME_GUIDES[scheme.id];
@@ -153,7 +168,7 @@ function schemeGuideFacts(scheme,result,lang) {
     return {data, variant:senior?'senior':'base',
         docs:data?.documents?.[lang]?.length?data.documents[lang]:[copy.docsUnknown],
         apply:data?.apply?.[lang]?.length?data.apply[lang]:[copy.applyUnknown],
-        docsVerified:!!data?.documents?.[lang]?.length,
+        docsVerified:documentReviewable(data,lang),
         website:schemeWebsiteUrl(scheme,scheme.officialUrl,result),
         source:safePublicUrl(data?.sourceUrl)||safePublicUrl(scheme.officialUrl),
         documentSource:safePublicUrl(data?.documentsSourceUrl)||safePublicUrl(data?.sourceUrl)||safePublicUrl(scheme.officialUrl)};
@@ -346,13 +361,15 @@ function localSchemeAnswer(query,lang) {
     }
     const result=analysisResults?.profile?checkEligibility(analysisResults.profile,scheme,lang):null;
     const facts=schemeGuideFacts(scheme,result,lang), title=scheme.name[lang]||scheme.name.en;
-    lastGroundedAnswer={website:facts.website||facts.source,documentSource:intent==='documents'?facts.documentSource:null,audioItems:intent==='documents'?facts.docs:intent==='apply'?facts.apply:null};
+    lastGroundedAnswer={website:facts.website||facts.source,documentSource:intent==='documents'?facts.documentSource:null,audioItems:intent==='documents'?[...documentNoticeParts(facts.data,lang),...facts.docs]:intent==='apply'?facts.apply:null};
     let body;
     if(intent==='documents'){
+        lastGroundedAnswer.documentAudio=true;
+        const support=documentSupportLink(facts.data,lang);if(support)lastGroundedAnswer.links=[support];
         body=resultCopy(lang).documents+':\n'+facts.docs.map(x=>'• '+x).join('\n')+'\n\n'+documentEvidenceText(facts.data,lang);
         if(/(?:and|also|மற்றும்|और)\s+(?:how (?:do i|to) apply|application steps|how can i apply|விண்ணப்பிப்பது எப்படி|आवेदन कैसे)/iu.test(query)){
             body+='\n\n'+resultCopy(lang).apply+':\n'+facts.apply.map((x,i)=>(i+1)+'. '+x).join('\n');
-            lastGroundedAnswer.audioItems=[...facts.docs,...facts.apply];
+            lastGroundedAnswer.audioItems=[...documentNoticeParts(facts.data,lang),...facts.docs,...facts.apply];
         }
     }
     else if(intent==='status'){
@@ -418,7 +435,7 @@ async function printApplicationChecklist(scheme,result,lang){
     facts.docs.forEach((doc,i)=>{const li=document.createElement('li');li.textContent=(facts.docsVerified?'['+(reviewed.has(i)?'x':' ')+'] ':'')+doc;docs.append(li);});sheet.append(docs);
     add('h3',resultCopy(lang).apply);
     const steps=document.createElement('ol');facts.apply.forEach(step=>{const li=document.createElement('li');li.textContent=step;steps.append(li);});sheet.append(steps);
-    for(const url of [...new Set([facts.website,facts.source,facts.documentSource].filter(Boolean))]){
+    for(const url of [...new Set([facts.website,facts.source,facts.documentSource,documentSupportLink(facts.data,lang)?.url].filter(Boolean))]){
         const p=add('p',copy.source+': '); p.className='print-source-link'; const link=document.createElement('a');link.href=url;link.textContent=url;p.append(link);
     }
     document.body.append(sheet);stopSpeech();

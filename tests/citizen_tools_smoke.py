@@ -73,7 +73,7 @@ with sync_playwright() as p:
     assert "document" in response.lower()
     assert page.locator(".chatbot-msg-bot").last.locator("a").first.get_attribute("href").startswith("https://elcotlaptop.tn.gov.in")
     assert page.locator(".chatbot-msg-bot").last.get_by_text("Document source", exact=True).count()==1
-    assert "complete current government checklist is not confirmed" in response
+    assert "could not verify a separate official document checklist" in response
     response=ask("enna enna documents venum?")
     assert "Vetri" in response and "Documents to prepare" in response
     response=ask("How do I apply?")
