@@ -45,6 +45,11 @@ class CloudQwenTests(unittest.TestCase):
                 self.assertEqual(payload["max_completion_tokens"], cloud_qwen.MAX_COMPLETION_TOKENS)
                 self.assertEqual(payload["chat_template_kwargs"], {"enable_thinking": False})
                 self.assertNotIn("reasoning_effort", payload)
+                self.assertEqual(payload["response_format"]["type"], "json_schema")
+                props = payload["response_format"]["json_schema"]["schema"]["properties"]
+                for j, rows in enumerate(items.values()):
+                    self.assertEqual(props[str(j)]["items"]["enum"], list(range(len(rows))))
+                    self.assertEqual(props[str(j)]["minItems"], len(rows))
                 input_data = json.loads(payload["messages"][1]["content"])
                 self.assertEqual(set(input_data), {"0", "1", "2"})
                 self.assertTrue(all(set(g) == {"scheme", "passages"} for g in input_data.values()))
