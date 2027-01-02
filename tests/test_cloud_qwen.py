@@ -43,6 +43,8 @@ class CloudQwenTests(unittest.TestCase):
                 payload = model.call_args.args[0]
                 self.assertEqual(payload["model"], cloud_qwen.MODEL_ID)
                 self.assertEqual(payload["max_completion_tokens"], cloud_qwen.MAX_COMPLETION_TOKENS)
+                self.assertEqual(payload["chat_template_kwargs"], {"enable_thinking": False})
+                self.assertNotIn("reasoning_effort", payload)
                 input_data = json.loads(payload["messages"][1]["content"])
                 self.assertEqual(set(input_data), {"0", "1", "2"})
                 self.assertTrue(all(set(g) == {"scheme", "passages"} for g in input_data.values()))

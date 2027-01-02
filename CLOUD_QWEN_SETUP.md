@@ -17,7 +17,7 @@ eligibility, collect profiles or generate unverified facts.
   Workers AI access to the exact model is permitted within its no-charge daily
   quota. Do not upgrade, add payment methods, or buy credits.
 - In the Workers AI dashboard, use the official REST API setup and create a
-  narrowly scoped account token for Workers AI Read/Edit. Use the account ID
+  narrowly scoped account token with Workers AI Read (invocation permission). Use the account ID
   and token only as secret configuration in the existing Render backend,
   never in frontend code, source control, or chat.
 - Add these backend environment variables via the Render dashboard:
@@ -40,7 +40,7 @@ eligibility, collect profiles or generate unverified facts.
   the opt-in header and the backend has all required settings. The application
   permits at most 20 attempts per backend process; this is not a durable
   billing cap. The provider's Workers Free plan and no-charge limit are the
-  cost boundary. Responses with unexpected models, omissions, duplicated
+  cost boundary. Qwen uses non-thinking mode for bounded evidence ordering. Responses with unexpected models, omissions, duplicated
   indexes, invalid JSON, network errors or quota exhaustion fall back to
   unchanged retrieval. No paid retries or alternate paid provider.
 
