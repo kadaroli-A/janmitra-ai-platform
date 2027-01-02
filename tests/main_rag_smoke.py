@@ -52,7 +52,7 @@ with sync_playwright() as p:
         def route_request(route):
             if route.request.url.endswith("/main-recommendations"):
                 if route.request.method=="OPTIONS":
-                    route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"content-type,authorization"})
+                    route.fulfill(status=204,headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"POST","Access-Control-Allow-Headers":"content-type,authorization,x-janmitra-model"})
                     return
                 requests.append(route.request.post_data_json)
                 if reply["abort"]:
@@ -84,8 +84,16 @@ with sync_playwright() as p:
         check_reviewed_output(page,expected,lang)
         assert page.evaluate("JSON.parse(window.__requestRag[1].body)")==query
         assert page.evaluate("!window.__requestRag[1].headers.Authorization")
+        assert page.evaluate("window.__requestRag[1].headers['X-JanMitra-Model']")=="qwen"
         page.evaluate("data=>window.__resolveRag({ok:true,json:async()=>data})",valid)
         check_reviewed_output(page,expected,lang,REMOTE_LABELS[lang])
+        page.wait_for_function("!document.getElementById('main-rag-button').disabled")
+        # A verified model-selected response explicitly names Qwen without introducing new text.
+        cloud={**valid,"mode":"model_selected","provider":"cloudflare_qwen","model_id":"@cf/qwen/qwen3.8-27b"}
+        page.locator("#main-rag-button").click()
+        page.evaluate("data=>window.__resolveRag({ok:true,json:async()=>data})",cloud)
+        selected_label=page.evaluate("lang=>MAIN_RAG_COPY[lang].selected",lang)+" · Qwen 3.8 27B (Cloudflare)"
+        check_reviewed_output(page,expected,lang,selected_label)
         page.wait_for_function("!document.getElementById('main-rag-button').disabled")
         # Delayed transport failure leaves the already displayed citations intact.
         page.locator("#main-rag-button").click()

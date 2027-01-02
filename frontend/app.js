@@ -2093,12 +2093,16 @@ function makeMainRagPanel(entries,lang) {
         try{
             if(!localDemo&&navigator.onLine===false)throw Error('offline');
             const headers={'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;
+            // Public explicit click requests bounded cloud Qwen only if the
+            // backend is configured; otherwise it returns reviewed retrieval.
+            if(!localDemo)headers['X-JanMitra-Model']='qwen';
             const endpoint=(localDemo?'http://127.0.0.1:8000':'https://janmitra-backend.onrender.com')+'/main-recommendations';
             const response=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({scheme_ids:[...chosen.keys()],language:lang}),signal:control.signal,credentials:'omit'});
             if(!response.ok)throw Error('unavailable');
             const data=await response.json();
             if(!stillCurrent())return;
-            render(data,data.mode==='model_selected'?copy.selected:copy.retrieved);
+            const cloudQwen=data.mode==='model_selected'&&data.provider==='cloudflare_qwen'&&data.model_id==='@cf/qwen/qwen3.8-27b';
+            render(data,data.mode==='model_selected'?(copy.selected+(cloudQwen?' · Qwen 3.8 27B (Cloudflare)':'')):copy.retrieved);
             networkStatus.textContent=UI_COPY[lang].connected;
         }catch(e){
             if(stillCurrent())networkStatus.textContent=UI_COPY[lang].fallback;

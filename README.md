@@ -165,6 +165,10 @@ Do not activate live generation without verified active AWS credentials and expl
 
 The explicit provider checks `python -m backend.test_bedrock --allow-metered` and `python -m backend.test_polly --allow-metered` can make paid requests; do not include them in normal verification. No working live Bedrock invocation is asserted here.
 
+## Optional online Qwen (Workers Free)
+
+The cloud Qwen adapter remains disabled until its dedicated Workers Free account configuration is verified. See [Cloud Qwen setup and verification](CLOUD_QWEN_SETUP.md). The existing online link and retrieval features continue without this provider.
+
 ## Test and verify
 
 With Python 3, Node.js and the backend dependencies installed:

@@ -21,10 +21,11 @@ from pydantic import BaseModel, Field, field_validator
 # Local development uses uvicorn backend.app:app from the repository root.
 if __package__:
     from .evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis, index
-    from . import main_rag
+    from . import main_rag, cloud_qwen
 else:
     from evidence import EvidenceQuery, retrieve, validate_selection, RecommendationQuery, recommendation_passages, validate_synthesis, index
     import main_rag
+    import cloud_qwen
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="JanMitra AI prototype")
@@ -35,7 +36,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=list(dict.fromkeys([origin.strip() for origin in origins.split(",") if origin.strip()] + ["https://janmitra-ai-platform.vercel.app"])),
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type", "Authorization"],
+    allow_headers=["Content-Type", "Authorization", "X-JanMitra-Model"],
 )
 AUDIO_DIR = Path(__file__).resolve().parent / "audio"
 AUDIO_NAME = re.compile(r"speech_[a-f0-9]{32}\.mp3")
@@ -258,7 +259,8 @@ def main_rag_client():
 
 
 @app.post("/main-recommendations")
-def main_recommendations(data: main_rag.MainRecommendationQuery, authorization: str | None = Header(default=None)):
+def main_recommendations(data: main_rag.MainRecommendationQuery, authorization: str | None = Header(default=None),
+                         x_janmitra_model: str | None = Header(default=None)):
     """Retrieve a bounded batch of already-discovered public schemes, never the profile."""
     items, missing = main_rag.collect(data)
     fallback = {"mode": "retrieval" if items else "abstain", "items": main_rag.render_items(items),
@@ -266,10 +268,18 @@ def main_recommendations(data: main_rag.MainRecommendationQuery, authorization: 
     provider = os.getenv("JANMITRA_MAIN_RAG_PROVIDER", "bedrock")
     model_id = os.getenv("JANMITRA_MAIN_RAG_MODEL_ID", "").strip()
     local_path = os.getenv("JANMITRA_LOCAL_MODEL_PATH", "").strip()
-    configured = (provider == "bedrock" and bool(model_id)) or (provider == "local" and bool(local_path))
+    configured = ((provider == "bedrock" and bool(model_id)) or
+                  (provider == "local" and bool(local_path)) or
+                  (provider == "cloudflare" and cloud_qwen.configured()))
     token = os.getenv("JANMITRA_MAIN_RAG_TOKEN", "")
-    if (not items or os.getenv("JANMITRA_MAIN_RAG_ENABLED") != "1" or not configured or
-            not token or not authorization or not hmac.compare_digest(authorization, "Bearer " + token)):
+    authorized_demo = bool(token and authorization and hmac.compare_digest(authorization, "Bearer " + token))
+    # Browser sends only an explicit opt-in marker, not a secret. This mode
+    # must be enabled separately on a confirmed free account. Ordinary API
+    # calls, including live retrieval regression tests, stay retrieval-only.
+    public_cloud = (provider == "cloudflare" and x_janmitra_model == "qwen" and
+                    os.getenv("JANMITRA_MAIN_RAG_PUBLIC_CLOUDFLARE") == "1")
+    if (not items or (public_cloud and missing) or os.getenv("JANMITRA_MAIN_RAG_ENABLED") != "1" or
+            not configured or not (authorized_demo or public_cloud)):
         return fallback
     if not main_rag.reserve_generation_attempt():
         return fallback
@@ -280,11 +290,16 @@ def main_recommendations(data: main_rag.MainRecommendationQuery, authorization: 
             else:
                 from local_rag import order_main_local
             answer = order_main_local(items)
+        elif provider == "cloudflare":
+            answer = cloud_qwen.order_main_cloud(items)
         else:
             answer = main_rag.order_with_model(main_rag_client(), model_id, items, LANGUAGES[data.language])
         ordered = main_rag.validate_order(answer, items)
         if ordered is not None:
-            return {"mode": "model_selected", "items": main_rag.render_items(ordered), "unindexed": missing}
+            result = {"mode": "model_selected", "items": main_rag.render_items(ordered), "unindexed": missing}
+            if provider == "cloudflare":
+                result.update(provider="cloudflare_qwen", model_id=cloud_qwen.MODEL_ID)
+            return result
     except Exception as exc:
         log.warning("Main recommendation provider unavailable (%s)", type(exc).__name__)
     return fallback
