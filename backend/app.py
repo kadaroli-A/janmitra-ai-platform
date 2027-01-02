@@ -278,10 +278,17 @@ def main_recommendations(data: main_rag.MainRecommendationQuery, authorization: 
     # calls, including live retrieval regression tests, stay retrieval-only.
     public_cloud = (provider == "cloudflare" and x_janmitra_model == "qwen" and
                     os.getenv("JANMITRA_MAIN_RAG_PUBLIC_CLOUDFLARE") == "1")
+    if x_janmitra_model == "qwen" and provider == "cloudflare":
+        logging.getLogger("uvicorn.error").info(
+            "Cloud Qwen opt-in: configured=%s public=%s enabled=%s indexed=%s",
+            bool(configured), public_cloud, os.getenv("JANMITRA_MAIN_RAG_ENABLED") == "1",
+            bool(items and not missing))
     if (not items or (public_cloud and missing) or os.getenv("JANMITRA_MAIN_RAG_ENABLED") != "1" or
             not configured or not (authorized_demo or public_cloud)):
         return fallback
     if not main_rag.reserve_generation_attempt():
+        if public_cloud:
+            logging.getLogger("uvicorn.error").info("Cloud Qwen attempt ceiling reached")
         return fallback
     try:
         if provider == "local":
@@ -300,8 +307,12 @@ def main_recommendations(data: main_rag.MainRecommendationQuery, authorization: 
             if provider == "cloudflare":
                 result.update(provider="cloudflare_qwen", model_id=cloud_qwen.MODEL_ID)
             return result
+        if public_cloud:
+            logging.getLogger("uvicorn.error").warning("Cloud Qwen returned unvalidated ordering")
     except Exception as exc:
         log.warning("Main recommendation provider unavailable (%s)", type(exc).__name__)
+        if public_cloud:
+            logging.getLogger("uvicorn.error").warning("Cloud Qwen request error: %s", type(exc).__name__)
     return fallback
 
 

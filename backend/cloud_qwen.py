@@ -5,8 +5,10 @@ questions, credentials in JSON, or user identifiers. The caller validates the
 complete permutation and renders the untouched localized official passages.
 """
 import json
+import logging
 import os
 import re
+from urllib.error import HTTPError
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 
 if __package__:
@@ -48,8 +50,12 @@ def request_completion(payload):
         headers={"Authorization": "Bearer " + token, "Content-Type": "application/json", "Accept": "application/json"},
     )
     # No redirects, no automatic retry, no arbitrary URL, no provider fallback.
-    with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=20) as response:
-        raw = response.read(MAX_RESPONSE_BYTES + 1)
+    try:
+        with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=20) as response:
+            raw = response.read(MAX_RESPONSE_BYTES + 1)
+    except HTTPError as err:
+        logging.getLogger("uvicorn.error").warning("Cloud Qwen HTTP status: %s", err.code)
+        raise
     if len(raw) > MAX_RESPONSE_BYTES:
         raise ValueError("Cloud Qwen response exceeds bounded size")
     return json.loads(raw)
@@ -78,12 +84,17 @@ def order_main_cloud(items):
     # The OpenAI-compatible Cloudflare endpoint returns its own model and choices.
     # It is not the OpenAI service. Reject a different model or incomplete output.
     if result.get("model") != MODEL_ID:
+        logging.getLogger("uvicorn.error").warning("Cloud Qwen response model mismatch")
         return None
     choices = result.get("choices")
     if not isinstance(choices, list) or len(choices) != 1 or choices[0].get("finish_reason") != "stop":
+        reason = choices[0].get("finish_reason") if isinstance(choices, list) and len(choices) == 1 else None
+        logging.getLogger("uvicorn.error").warning("Cloud Qwen response incomplete: %s",
+            reason if reason in ("length", "content_filter", "tool_calls", "stop") else "unknown")
         return None
     content = choices[0].get("message", {}).get("content")
     if not isinstance(content, str) or len(content) > 4000:
+        logging.getLogger("uvicorn.error").warning("Cloud Qwen response content invalid")
         return None
     answer = json.loads(content)
     expected_keys = {str(i) for i in range(len(groups))}
