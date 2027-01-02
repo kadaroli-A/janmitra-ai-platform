@@ -59,8 +59,8 @@ flowchart TD
     E --> F["Source-backed recommended scheme cards"]
     F --> G["Scheme-specific eligibility and application guide"]
     F --> H["Reviewed official passages retrieved from knowledge base"]
-    H --> I["Optional authorized model-assisted evidence ordering"]
-    H --> J["Public retrieval-only response"]
+    H --> I["Explicit free Cloudflare Qwen evidence ordering (or local model)"]
+    H --> J["Immediate retrieval fallback"]
     I --> K["Validate all evidence IDs; render original passages"]
     I --> J
 ```
@@ -74,8 +74,8 @@ flowchart TD
 | Profile and rules | Confirmed user inputs, deterministic JavaScript screening, consistent follow-up filtering |
 | Knowledge base | Curated JavaScript/JSON evidence index with source URLs, source sections, review dates, topics and English/Tamil/Hindi summaries |
 | Backend | Python, FastAPI, Pydantic, Uvicorn |
-| Optional model providers | AWS Bedrock (Meta Llama), local Qwen3-1.7B through llama.cpp |
-| Deployment | GitHub source, Vercel frontend, Render retrieval backend |
+| Model providers | Live Cloudflare Workers AI Qwen 3.8 27B; optional local Qwen3-1.7B through llama.cpp; historical AWS Bedrock Meta Llama integration |
+| Deployment | GitHub source, Vercel frontend, Render FastAPI backend and free Cloudflare Workers AI inference |
 | Verification | Node.js tests, Python unittest, Playwright/Chromium browser regression suites |
 
 The profile stays in the browser. State/occupation retrieval prioritizes relevant candidates; every screenable candidate is still checked by the deterministic rules. The 9 discovery-only records remain available in the catalogue without an automatic eligibility decision. These include programmes dependent on official rosters, medical or emergency assessment, an expired/historical route, or unresolved official conditions. Emergency services direct users to care rather than a lengthy eligibility questionnaire.
@@ -86,7 +86,7 @@ Relevant source facts appear in the main recommendation cards and guides; retrie
 
 | Mode | Status |
 | --- | --- |
-| Public website / Render | **Retrieval-only**. Displays reviewed source passages and deterministic rule results; does not invoke a paid LLM. |
+| Public website / Render | **Live model-assisted RAG verified 2 January 2027.** The explicit Source-backed recommendation overview invokes Cloudflare Qwen 3.8 27B (Workers Free); default results and fallback are deterministic retrieval. |
 | Local model-assisted RAG | **Tested** on an actual Windows CPU laptop with Qwen3-1.7B Q8_0 GGUF via the portable llama.cpp runtime. The model orders evidence rather than authoring unrestricted claims. |
 | Original AWS prototype | Amazon Bedrock Meta Llama 3 8B Instruct integration is present (`meta.llama3-8b-instruct-v1:0` for the native invocation path). Live activation requires an active AWS account, valid credentials, supported account/region model access and cost authorization. It is not currently enabled on the public deployment. |
 
@@ -167,7 +167,7 @@ The explicit provider checks `python -m backend.test_bedrock --allow-metered` an
 
 ## Optional online Qwen (Workers Free)
 
-The cloud Qwen adapter remains disabled until its dedicated Workers Free account configuration is verified. See [Cloud Qwen setup and verification](CLOUD_QWEN_SETUP.md). The existing online link and retrieval features continue without this provider.
+The public deployment is connected to a verified Workers Free account. On the results page select **Get recommendation overview**. A successful response displays **AI-organized official evidence · unchanged text · Qwen 3.8 27B (Cloudflare)**. Actual model inference and exact official citations were verified in English, Tamil and Hindi on 2 January 2027. The existing URL is unchanged and does not depend on a laptop or AWS. The provider’s free daily allocation and a bounded per-process attempt ceiling limit usage; a timeout, quota limit or invalid response leaves the normal verified retrieval guidance available. No payment method or paid plan was enabled. See [Cloud Qwen setup and verification](CLOUD_QWEN_SETUP.md).
 
 ## Test and verify
 
@@ -183,7 +183,7 @@ python scripts/verify_release.py
 
 The release verifier launches a local server and browser, blocks paid generation, and exits nonzero for any failed or missing check. Pass `--chromium /path/to/chromium` when using an installed Chromium binary; `--logic-only` deliberately reports partial verification (exit 2), not a release pass. JavaScript and Python tests run without contacting metered providers. Browser suites use synthetic profiles and locally controlled speech events.
 
-**2 January 2027 final verification:** Windows checkout synchronized, 248/248 logic tests passed; 19/19 browser suites and real Qwen 3/3 passed on a fresh Linux checkout; 234 live retrieval queries passed. See [final verification report](FINAL_VERIFICATION.md) for the Windows memory limitation and remaining device checks.
+**2 January 2027 cloud verification:** 253 automated logic checks passed (196 JS + 57 Python), 19/19 browser suites passed, 13 exact frontend assets and 234 live retrieval queries passed. Actual Cloudflare Qwen 3.8 27B inference passed in all three languages with 6/6 exact citations each; the live website displayed the Qwen label and official citations for a synthetic Tamil Nadu student. The earlier Windows checkout was synchronized before this cloud update. See [final verification report](FINAL_VERIFICATION.md) for full results and remaining device checks.
 
 Last fully verified UI/card release: 247 automated JS/Python tests and 19 browser suites passed; the subsequent larger language-button change passed all 18 language/viewport browser flows and exact live assets. Real Android Tamil voice intake and playback were confirmed for a tested student journey. Physical microphone recognition, individual external video playback, physical Windows model rerun, PDF appearance and screen-reader behavior still deserve the device-specific checks in [DEMO_REHEARSAL.md](DEMO_REHEARSAL.md).
 
