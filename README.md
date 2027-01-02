@@ -179,7 +179,9 @@ python scripts/verify_release.py
 
 The release verifier launches a local server and browser, blocks paid generation, and exits nonzero for any failed or missing check. Pass `--chromium /path/to/chromium` when using an installed Chromium binary; `--logic-only` deliberately reports partial verification (exit 2), not a release pass. JavaScript and Python tests run without contacting metered providers. Browser suites use synthetic profiles and locally controlled speech events.
 
-Last fully verified UI/card release: 247 automated JS/Python tests and 19 browser suites passed; the subsequent larger language-button change passed all 18 language/viewport browser flows and exact live assets. Real Android Tamil voice intake and playback were confirmed for a tested student journey. Physical microphone recognition, individual external video playback, latest Windows synchronization, PDF appearance and screen-reader behavior still deserve the device-specific checks in [DEMO_REHEARSAL.md](DEMO_REHEARSAL.md).
+**2 January 2027 final verification:** Windows checkout synchronized, 248/248 logic tests passed; 19/19 browser suites and real Qwen 3/3 passed on a fresh Linux checkout; 234 live retrieval queries passed. See [final verification report](FINAL_VERIFICATION.md) for the Windows memory limitation and remaining device checks.
+
+Last fully verified UI/card release: 247 automated JS/Python tests and 19 browser suites passed; the subsequent larger language-button change passed all 18 language/viewport browser flows and exact live assets. Real Android Tamil voice intake and playback were confirmed for a tested student journey. Physical microphone recognition, individual external video playback, physical Windows model rerun, PDF appearance and screen-reader behavior still deserve the device-specific checks in [DEMO_REHEARSAL.md](DEMO_REHEARSAL.md).
 
 To check current coverage and the public retrieval backend (no account secrets or model token):
 

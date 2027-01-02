@@ -1,0 +1,43 @@
+# JanMitra AI final verification - 2 January 2027
+
+Runtime source revision: `4da94707ea87273ac7756d00ce10c893952d6ee7`. The Windows checkout was fast-forwarded to the exact GitHub release. All checks used synthetic profiles and no paid model calls.
+
+## Verification results
+
+| Verification | Result | Environment |
+| --- | --- | --- |
+| JavaScript regression | 196/196 passed | Windows laptop |
+| Python regression | 52/52 passed | Windows laptop |
+| Complete browser suite | 19/19 passed | Fresh Linux checkout, headless Chromium |
+| Responsive and multilingual layout | 18/18 combinations passed (320, 360, 390, 430, 768, 1280 px x 3 languages) | Linux |
+| Public frontend exact deployed assets | 13/13 matched committed Git blobs | Live Vercel |
+| Public source retrieval and main recommendation overview | 234/234 checks passed (77 preferred queries + 1 overview per language) | Live Render |
+| Public evidence corpus | 174 schemes, 859 passages, latest review 2026-12-31 | Live Render |
+| Local model-assisted retrieval | 3/3 actual inference requests; 6 reviewed citations per language preserved exactly | Linux, pinned Qwen3-1.7B Q8_0 with llama-cpp-python |
+| Tamil recorded audio, stop/replay, mocked speech events, profile/intake and source-backed guides | Passed in full browser suite | Linux |
+| Windows real model and full browser suite today | Incomplete: memory pressure / browser paging-file error; model timed out and correctly fell back to retrieval | Windows laptop |
+
+The initial exact-file public verifier encountered a Windows CRLF checkout transformation. Repeating it against the exact committed Git blob bytes confirmed all 13 deployed assets; this was a verification environment issue, not a live asset mismatch.
+
+## Real local model inference
+
+The official pinned 1.8 GB model was freshly downloaded and independently SHA-256 verified in temporary cloud storage. The actual model organized reviewed PM Vishwakarma passages in all three languages; the authoritative validator preserved every source exactly. No AWS calls were permitted.
+
+| Language | Mode | Exact citations | Result |
+| --- | --- | --- | --- |
+| English | model_selected | 6/6 | PASS |
+| Tamil | model_selected | 6/6 | PASS |
+| Hindi | model_selected | 6/6 | PASS |
+
+This is local CPU inference in a Linux test environment, not cloud LLM inference in the public service. The Windows Qwen model and launcher are installed; a new Windows CPU run was interrupted by the available-memory limit. Earlier Windows real-model verification passed, but the fresh run should be repeated when sufficient memory is available. The retrieval-only browser demo does not need a model.
+
+## Functional scope and limitations
+
+- 174 schemes; 165 support verified preliminary eligibility screening; 9 are discovery-only with scheme-specific reasons.
+- 859 source passages; 3 supported languages; 12 occupation paths. The deterministic eligibility engine decides preliminary matches; retrieved official evidence grounds the guidance. Model inference is optional.
+- All 174 schemes were audited for official videos; real media is used when verified, otherwise written/voice guidance. 58 verified official visuals. Scheme-specific and partial document guidance must not be represented as a complete official checklist where sources are unavailable.
+- Actual Android Tamil voice intake/playback was confirmed on 31 December. Browser suites verify real bundled media playback and simulated microphone events, not physical laptop microphone capture or speaker/printer quality.
+- The physical Windows laptop had less than 1 GB free RAM, and Chrome reported a paging-file shortage. Do not close other user applications or change system memory settings automatically. Free memory before launching the optional local model and repeat the Windows real-device voice check when possible.
+- AWS Bedrock is an optional historical integration; public deployment is retrieval-only. No active AWS subscription or paid calls are required for the static offline demo or local Qwen mode. Government eligibility approval and external media availability are not guaranteed.
+
+See [README](README.md), [demo rehearsal](DEMO_REHEARSAL.md), [photo audit](PHOTO_AUDIT.md), and [video audit](VIDEO_AUDIT.md).
