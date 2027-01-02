@@ -41,3 +41,8 @@ This is local CPU inference in a Linux test environment, not cloud LLM inference
 - AWS Bedrock is an optional historical integration; public deployment is retrieval-only. No active AWS subscription or paid calls are required for the static offline demo or local Qwen mode. Government eligibility approval and external media availability are not guaranteed.
 
 See [README](README.md), [demo rehearsal](DEMO_REHEARSAL.md), [photo audit](PHOTO_AUDIT.md), and [video audit](VIDEO_AUDIT.md).
+## Windows device follow-up (2 January 2027)
+
+The synchronized local JanMitra frontend opened on the physical Windows browser and served the bundled Tamil welcome MP3 (HTTP 200); the interface showed narration active then returned to idle. A local, two-second Windows hardware diagnostic confirmed one input and one output device, successful default-output playback and 64,000 bytes of non-silent microphone PCM. No raw microphone audio was saved or shared; volume and preferences were unchanged. This verifies device availability, actual input data and application playback, not a human-spoken end-to-end speech-recognition accuracy test or subjective speaker quality. Android Tamil speech recognition and playback were user-confirmed earlier.
+
+After stopping temporary project test servers and closing the temporary browser tab, available physical memory was approximately 411 MiB and available virtual memory approximately 1.07 GiB. A second Windows Qwen inference attempt would risk another paging failure, so it was not started. Save and close unnecessary applications, then rerun the installed local model verifier. The fresh Linux model passed all three languages and the Windows retrieval fallback remains working.
